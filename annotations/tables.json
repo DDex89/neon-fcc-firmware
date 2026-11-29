@@ -1108,7 +1108,7 @@
  },
  "BEBA": {
   "cname": "MAPFAC",
-  "desc": "Compensates for MAP pressure effect on differential fuel pressure.",
+  "desc": "Unsigned Q8 injector pressure factor from max(BARO minus MAP, 0); applied to pulse width before latency. Cannot exceed 255/256.",
   "group": "1_-_Fuel\\Running\\",
   "lname": "FuelPressureFactor",
   "type": "0",
@@ -1243,7 +1243,7 @@
  },
  "C27D": {
   "cname": "WOTMUL",
-  "desc": "WOT Factor multiplier",
+  "desc": "Subtracts round(ThrottleEnrichmentFactor x WOTMUL / 256) from BaseFuelModifier before the enrichment multiplication; zero removes this subtractive term.",
   "group": "1_-_Fuel\\Modifiers\\",
   "lname": "MultiplierForWOTENR",
   "type": "3",
@@ -1927,7 +1927,7 @@
  },
  "C522": {
   "cname": "MPSHFT",
-  "desc": "If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM. Overboost - $ff to disable",
+  "desc": "Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown is reloaded.",
   "group": "4_-_OB,_Speed,_and_Rev_Limiter\\Overboost\\",
   "lname": "OverboostFuelShutoffEnablePointFromMap_Timer",
   "type": "3",
@@ -1936,7 +1936,7 @@
  },
  "C523": {
   "cname": "MPSHFA",
-  "desc": "If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM. Overboost - $ff to disable",
+  "desc": "Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP minus BARO minus MPSHFT is strictly greater than this byte.",
   "group": "4_-_OB,_Speed,_and_Rev_Limiter\\Overboost\\",
   "lname": "OverboostFuelShutoffEnablePointFromMap_Absolute",
   "type": "3",
@@ -1945,7 +1945,7 @@
  },
  "C524": {
   "cname": "TRNTIM",
-  "desc": "Overboost shutoff duration - $ff to disable - stock $5a",
+  "desc": "Countdown reload value for timed overboost cut; decremented on qualifying checks. $FF is not an explicit disable in the code.",
   "group": "4_-_OB,_Speed,_and_Rev_Limiter\\Overboost\\",
   "lname": "OverboostFuelShutoffDuration",
   "type": "3",
