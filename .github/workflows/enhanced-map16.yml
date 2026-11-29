@@ -33,3 +33,9 @@ jobs:
         run: |
           python3 enhanced/build_map16.py --base B4CC 5007033 --profile example-250 --bench-only
           python3 enhanced/build_map16.py --base B4CC 5007033 --profile example-300 --bench-only
+
+      - name: Assemble experimental B4CC Fuel16 variants
+        run: |
+          python3 enhanced/build_map16.py --base B4CC --fuel16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC 5007033 --fuel16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC 5007033 --fuel16 --profile example-300 --bench-only
