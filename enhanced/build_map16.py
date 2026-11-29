@@ -452,17 +452,18 @@ def patch_pressure16(src, variants, p, cfg):
     replace_once(path,"jsr     >SaveBaroPressure","jsr     >EnhancedBaroInit")
     path=src/"code/18_fuel_cutoff_limiters.asm"
     s=path.read_text(encoding="utf-8")
-    for start_label, next_label, jump_label in (
-        ("L7086","L708E","L70A3"),("L71C3","Cutout_BeginOverboostTimerCountdownAgain","L71D2")):
+    # Check pressure once at the common running-engine entry, before any
+    # original deceleration/re-enable path. Preserve all original addresses.
+    old="L705E:\n        ldd     <VehicleSpeed_HB\n        asld\n        asld\n"
+    if s.count(old)!=1:
+        raise RuntimeError("pressure gate anchor mismatch")
+    s=s.replace(old,"L705E:\n        jmp     >EnhancedPressureGate\n        nop\nEnhancedPressureGateResume:\n")
+    for start_label, next_label, target in (
+        ("L7086","L708E","L70BF"),
+        ("L71C3","Cutout_BeginOverboostTimerCountdownAgain","Cutout_DetermineLimpModeCutoutRPM")):
         a=s.index("\n"+start_label+":")+1
         b=s.index("\n"+next_label+":",a)+1
-        s=s[:a]+f"{start_label}:\n        bra     {jump_label}\n        dcb.b   6,$FF\n"+s[b:]
-    for start_label,next_label,reset,cut,cont in (
-        ("L70A3","Cutout_SetOBCodeAndShutdown","Cutout_BeginOverboostTimerCountdown","Cutout_SetOBCodeAndShutdown","L70BF"),
-        ("L71D2","L71E5","Cutout_BeginOverboostTimerCountdownAgain","L71E5","Cutout_DetermineLimpModeCutoutRPM")):
-        a=s.index("\n"+start_label+":")+1
-        b=s.index("\n"+next_label+":",a)+1
-        s=s[:a]+f"{start_label}:\n        jsr     >EnhancedOverboostCheck\n        cmpa    #$02\n        beq     {cut}\n        tsta\n        beq     {reset}\n        bra     {cont}\n        dcb.b   7,$FF\n"+s[b:]
+        s=s[:a]+f"{start_label}:\n        bra     {target}\n        dcb.b   6,$FF\n"+s[b:]
     path.write_text(s,encoding="utf-8")
     # Do not reinterpret stock TPS-simulated sensor counts with the new sensor calibration.
     path=src/"code/20_crank_cam_fuel.asm"
@@ -754,23 +755,17 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=Fa
     if pressure16:
         # In-place BARO block and the two cut/restore paths.
         allowed.update(range(at(0xE85D),at(0xE8D2)))
-        for start,end,target in ((0x7086,0x708E,0x70A3),(0x71C3,0x71CB,0x71D2)):
+        i=at(0x705E)
+        if stock[i:i+4]!=bytes.fromhex("DC 49 05 05"):
+            raise RuntimeError("unexpected running-engine gate signature")
+        if image[i]!=0x7E or image[i+3]!=0x01 or not 0xDA0C<=int.from_bytes(image[i+1:i+3],"big")<0xE000:
+            raise RuntimeError("invalid running-engine pressure gate")
+        allowed.update(range(i,i+4))
+        for start,end,target in ((0x7086,0x708E,0x70BF),(0x71C3,0x71CB,0x71EC)):
             a,b=at(start),at(end)
             if image[a:b]!=bytes([0x20,target-start-2]+[255]*6):
-                raise RuntimeError("incorrect pressure branch footprint")
+                raise RuntimeError("incorrect pressure bypass footprint")
             allowed.update(range(a,b))
-        targets=set()
-        for start,end in ((0x70A3,0x70B6),(0x71D2,0x71E5)):
-            a,b=at(start),at(end)
-            if image[a]!=0xBD or image[b-7:b]!=bytes([255]*7):
-                raise RuntimeError("incorrect pressure checker footprint")
-            dest=int.from_bytes(image[a+1:a+3],"big")
-            if not 0xDA0C<dest<0xE000:
-                raise RuntimeError("pressure checker target outside extension")
-            targets.add(dest)
-            allowed.update(range(a,b))
-        if len(targets)!=1:
-            raise RuntimeError("cut and restore do not share pressure checker")
         for sig,opcode,lo,hi in (("B1 E0 25",0xBD,0xE85D,0xE8D2),
                                  ("B6 E0 23",0xB6,0xDA0C,0xE000),
                                  ("BD E8 D2",0xBD,0xE85D,0xE8D2)):
