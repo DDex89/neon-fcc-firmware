@@ -1,46 +1,45 @@
-name: Enhanced MAP16 (experimental)
-
-# Manual only: avoid compiling vasm and rebuilding ROMs on each development commit.
+name: Publish verified FCC bench artifacts (one-time)
 on:
-  workflow_dispatch:
-    inputs:
-      scope:
-        description: "Smoke: one B4CC 255 kPa main ROM; Full: all development regression targets"
-        type: choice
-        options:
-          - smoke
-          - full
-        default: smoke
-
-concurrency:
-  group: enhanced-map16-${{ github.ref }}
-  cancel-in-progress: true
-
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/enhanced-map16.yml'
+permissions:
+  contents: write
+  actions: read
 jobs:
-  verify:
+  publish:
+    if: >-
+      github.event.head_commit.message == 'CI publish verified FCC bench images once'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Build vasm (same revision as stock workflow)
+        with:
+          fetch-depth: 0
+      - name: Confirm source equals verified revision
         run: |
-          git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
-          cd vasm
-          git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
-          make CPU=6800 SYNTAX=mot -j2
-          echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
-      - name: B4CC OBD16 smoke test (includes stock SHA and arithmetic tests)
-        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-255 --bench-only
-      - name: Full regression (only on explicit request)
-        if: inputs.scope == 'full'
+          git diff --exit-code da0f7186ea7f8186e91891b9edaffef1fcd07c2a HEAD -- src src_b559 src_b4f3 src_b4c2 annotations tools enhanced/code enhanced/build_map16.py enhanced/tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: FCC-255-VERIFY-NOT-RELEASE
+          run-id: 46321447551
+          github-token: ${{ github.token }}
+          path: downloaded
+      - name: Verify and publish the two exact checked bench binaries
         run: |
-          python3 enhanced/build_map16.py --base ALL --bench-only
-          python3 enhanced/build_map16.py --base B4CC --fuel16 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --spark16 --bench-only
-          python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --pressure16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --enrichment16 --profile example-250 --bench-only
-
-          python3 enhanced/build_map16.py --base B4CC --knock16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --transient16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --obd16 --profile example-250 --bench-only
+          set -eu
+          d=enhanced/test-binaries
+          for pn in 5007033 5269718; do
+            src=$(find downloaded -type f -name "$pn-obd16-custom-BENCH-ONLY.bin")
+            test "$(wc -l <<< "$src")" -eq 1
+            test "$(wc -c < "$src")" -eq 60928
+            cp "$src" "$d/$pn-FCC-Enhanced-255-BENCH-ONLY.bin"
+          done
+          (cd "$d" && sha256sum -c SHA256SUMS)
+          git add --force "$d/5007033-FCC-Enhanced-255-BENCH-ONLY.bin" "$d/5269718-FCC-Enhanced-255-BENCH-ONLY.bin"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --stat
+          git commit -m "[skip ci] Publish two verified FCC pre-alpha isolated-bench images"
+          git push origin HEAD:main
