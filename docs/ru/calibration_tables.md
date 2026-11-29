@@ -100,7 +100,7 @@
 | `$C166` | `CURV3D` | CurveABC 3DTable | 17 | Fuel Modifier from coolant temp and time. |
 | `$C1C3` | `CLDLDP` | ColdLoad3DTableOffIdle | 17 | Base Fuel Modifier for Off-Idle |
 | `$C220` | `CLDLDI` | ColdLoad3DTableIdle | 17 | Base Fuel Modifier for Idle |
-| `$C27D` | `WOTMUL` | MultiplierForWOTENR | 3 | WOT Factor multiplier |
+| `$C27D` | `WOTMUL` | MultiplierForWOTENR | 3 | Subtractive term round(ThrottleEnrichmentFactor x WOTMUL / 256) in BaseFuelModifier. |
 | `$C4F5` | `AMLIML` | MinMultiplierCannotBeBelow80 | 3 | AutoCal Range Of Authority where MinMultiplier=.5+AMLIML/512 (cannot be below $80) |
 | `$C4F9` | `PEFMUL` | PumpingEfficiencyMAPMultiplier | 0 | Pumping Efficiency multiplier from MAP |
 | `$C510` | `PEFTBL` | PumpingEfficiency FromRpm | 0 | Pumping Efficiency |
@@ -190,7 +190,7 @@
 | `$BEA5` | `BATOFF` | FuelBatteryOffset | 0 | Compensates for slower opening times of injectors with lower voltage. |
 | `$BEB8` | `DFPART` | DensityFactorPartThrottle | 3 | DensityFactor for part throttle. Multiplied by MAP and the 3D table value. |
 | `$BEB9` | `MAPMIN` | MinimumMAPForFuelCalculation | 3 |  |
-| `$BEBA` | `MAPFAC` | FuelPressureFactor | 0 | Compensates for MAP pressure effect on differential fuel pressure. |
+| `$BEBA` | `MAPFAC` | FuelPressureFactor | 0 | Unsigned Q8 pressure factor from max(BARO minus MAP, 0); applied before latency. |
 | `$BEC9` | `PRTTBL` | FuelFromRPMAndMAP | 7 |  |
 | `$C0B4` | `UNLOAD` | DeltaThrottleFrom MINTHR ToUnloadCrankingFuel | 3 |  |
 
@@ -490,9 +490,9 @@
 | Адрес | Имя | Полное имя | Тип | Описание |
 |---|---|---|---|---|
 | `$C520` | `MAXKNR` | MaximumKnockEnrichment | 3 | Maximum knock enrich factor. |
-| `$C522` | `MPSHFT` | OverboostFuelShutoffEnablePointFromMap Timer | 3 | If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM. Overboost - $ff to disable |
-| `$C523` | `MPSHFA` | OverboostFuelShutoffEnablePointFromMap Absolute | 3 | If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM. Overboost - $ff to disable |
-| `$C524` | `TRNTIM` | OverboostFuelShutoffDuration | 3 | Overboost shutoff duration - $ff to disable - stock $5a |
+| `$C522` | `MPSHFT` | OverboostFuelShutoffEnablePointFromMap Timer | 3 | Timed gauge threshold: MAP minus BARO; below it reload countdown. |
+| `$C523` | `MPSHFA` | OverboostFuelShutoffEnablePointFromMap Absolute | 3 | Additional gauge increment above MPSHFT; strict greater-than triggers immediate cut. |
+| `$C524` | `TRNTIM` | OverboostFuelShutoffDuration | 3 | Countdown reload value, not cut duration; $FF is not an explicit disable. |
 
 ## 4 - OB, Speed, and Rev Limiter / Rev Limiter
 
