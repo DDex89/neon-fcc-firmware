@@ -83,10 +83,10 @@ EnhancedTransientNegate:
         sec
         rts
 
-; Crank monitor uses unsigned magnitude instead of signed 8-bit wrap.
+; Main-loop stability monitor uses a coherent sample/history snapshot.
 EnhancedTransientMagnitude:
         pshb
-        jsr     >EnhancedTransientDelta
+        jsr     >EnhancedTransientDeltaMain
         bcc     EnhancedTransientMagnitudeDone
         negb
 EnhancedTransientMagnitudeDone:
