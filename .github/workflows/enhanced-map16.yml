@@ -1,0 +1,35 @@
+name: Enhanced MAP16 (experimental)
+
+on:
+  push:
+    paths:
+      - 'enhanced/**'
+      - 'src/**'
+      - 'src_b559/**'
+      - 'src_b4f3/**'
+      - 'src_b4c2/**'
+      - 'annotations/**'
+      - 'tools/build.py'
+      - '.github/workflows/enhanced-map16.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build vasm (same revision as stock workflow)
+        run: |
+          git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
+          cd vasm
+          git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
+          make CPU=6800 SYNTAX=mot -j2
+          echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
+      - name: Arithmetic model
+        run: python3 enhanced/build_map16.py --self-test
+      - name: Assemble all 17 stock-profile Enhanced variants
+        run: python3 enhanced/build_map16.py --base ALL --bench-only
+      - name: Assemble synthetic extended-range examples
+        run: |
+          python3 enhanced/build_map16.py --base B4CC 5007033 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC 5007033 --profile example-300 --bench-only
