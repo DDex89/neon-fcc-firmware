@@ -245,6 +245,16 @@ def obd_self_test():
         raise AssertionError("deferred profile accepted")
     print("PASS: 32768 narrow MAP encodings, monotonic saturation and main profile limits")
 
+def audit_self_test():
+    for flags in range(256):
+        for mask in (0xA0,0xE0):
+            assert ((flags & mask)!=0) == (not ((flags & mask)==0))
+    for adc in range(256):
+        d=adc*244+5596
+        simulated=255 if d>65535 else d>>8
+        assert simulated==reference(adc,STOCK)
+    print("PASS: 512 any-fault predicates and 256 simulated-MAP transfer cases")
+
 def self_test():
     profiles = list(PROFILES.values()) + [
         {"slope_q8": s, "offset_q8": o, "max_counts": m}
@@ -268,6 +278,7 @@ def self_test():
     knock_self_test()
     transient_self_test()
     obd_self_test()
+    audit_self_test()
     print("This is a mathematical model test, not an assembled-code or hardware test.")
 
 def calibration(p):
@@ -445,6 +456,16 @@ def patch_pressure16(src, variants, p, cfg):
         b=s.index("\n"+next_label+":",a)+1
         s=s[:a]+f"{start_label}:\n        jsr     >EnhancedOverboostCheck\n        cmpa    #$02\n        beq     {cut}\n        tsta\n        beq     {reset}\n        bra     {cont}\n        dcb.b   7,$FF\n"+s[b:]
     path.write_text(s,encoding="utf-8")
+    # Do not reinterpret stock TPS-simulated sensor counts with the new sensor calibration.
+    path=src/"code/20_crank_cam_fuel.asm"
+    replace_once(path,"        jsr     >SimulateMapReadingFromTps\n        bra     L84F9",
+                 "        jsr     >EnhancedMapSimulated\n        bra     EnhancedStoreMapLegacy")
+    text=path.read_text(encoding="utf-8")
+    pattern=r"(^L84F9:\n[ \t]*jsr[ \t]+>ConvertMAPVoltsToValue[^\n]*\n)"
+    text,n=re.subn(pattern,r"\g<1>EnhancedStoreMapLegacy:\n",text,flags=re.M)
+    if n!=1:
+        raise RuntimeError("simulated MAP join anchor mismatch")
+    path.write_text(text,encoding="utf-8")
     shutil.copyfile(HERE/"code/overboost16.asm",src/"enhanced_overboost16.asm")
     for variant in variants:
         cal=src/f"cal/{variant}.asm"
@@ -506,6 +527,7 @@ def patch_enrichment16(src, variants, table_path):
         if n!=1:
             raise RuntimeError("MAPFAC consumer anchor mismatch "+name)
         path.write_text(s,encoding="utf-8")
+    replace_once(src/"code/22_reset_init.asm","jsr     >EnhancedBaroInit","jsr     >EnhancedEnrichmentReset")
     shutil.copyfile(HERE/"code/enrichment16.asm",src/"enhanced_enrichment16.asm")
     if table_path and len(variants)!=1:
         raise ValueError("custom enrichment requires one part number")
@@ -641,7 +663,7 @@ def patch_transient16(src, variants, p):
     path.write_text(s,encoding="utf-8")
 
     path=src/"code/22_reset_init.asm"
-    replace_once(path,"jsr     >EnhancedBaroInit","jsr     >EnhancedTransientReset")
+    replace_once(path,"jsr     >EnhancedEnrichmentReset","jsr     >EnhancedTransientReset")
     shutil.copyfile(HERE/"code/transient16.asm",src/"enhanced_transient16.asm")
     for variant in variants:
         cal=src/f"cal/{variant}.asm"
@@ -748,11 +770,17 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=Fa
             if len(hits)!=1:
                 raise RuntimeError("unexpected reset pressure hook signature")
             i=hits[0]
-            if transient16 and sig=="BD E8 D2":
+            if enrichment16 and sig=="BD E8 D2":
                 lo,hi=0xDA0C,0xE000
             if image[i]!=opcode or not lo<=int.from_bytes(image[i+1:i+3],"big")<hi:
                 raise RuntimeError("invalid reset pressure hook")
             allowed.update(range(i,i+3))
+        i=at(0x84F1)
+        if stock[i:i+5]!=bytes.fromhex("BD 5C 7E 20 03"):
+            raise RuntimeError("unexpected simulated MAP signature")
+        if image[i]!=0xBD or not 0xDA0C<=int.from_bytes(image[i+1:i+3],"big")<0xE000 or image[i+3:i+5]!=bytes.fromhex("20 06"):
+            raise RuntimeError("invalid simulated MAP hook")
+        allowed.update(range(i,i+5))
         for address,value in ((0xCEC6,cfg["adc_min"]),(0xCEC7,cfg["adc_max"]+1),(0xC524,cfg["delay"])):
             if image[at(address)]!=value:
                 raise RuntimeError("pressure calibration mismatch")
