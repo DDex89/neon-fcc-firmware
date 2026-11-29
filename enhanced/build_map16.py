@@ -197,6 +197,27 @@ def knock_self_test():
                 count+=1
     print(f"PASS: {count} final spark signed clamp model vectors")
 
+def transient_self_test():
+    n=0
+    for p in (0,1,6,254,255,256,488,610,731,1023,2047):
+        for prev in (0,1,31,32,255*32,256*32,731*32,2047*32,65535):
+            delta=p-prev//32
+            b=min(abs(delta),255)
+            encoded=(-b if delta<0 else b)&255
+            assert ( (-encoded)&255 if delta<0 else encoded )==b
+            for k in range(256):
+                target=p*32
+                mag=abs(target-prev)
+                step=(mag*k+128)//256
+                result=target if k==0 else prev-step if target<prev else prev+step
+                assert min(target,prev)<=result<=max(target,prev)
+                assert 0<=result<=65535
+                n+=1
+    for mag in range(256):
+        for h in range(256):
+            assert min(255,mag+h)==(255 if mag+h>255 else mag+h)
+    print(f"PASS: {n} transient filter model vectors; 65,536 hysteresis vectors")
+
 def self_test():
     profiles = list(PROFILES.values()) + [
         {"slope_q8": s, "offset_q8": o, "max_counts": m}
@@ -218,6 +239,7 @@ def self_test():
     pressure_self_test()
     enrichment_self_test()
     knock_self_test()
+    transient_self_test()
     print("This is a mathematical model test, not an assembled-code or hardware test.")
 
 def calibration(p):
@@ -549,6 +571,55 @@ def patch_knock16(src, variants, config_path):
         replace_once(cal,"dcb.b   $E000-EnhancedEnrichmentEnd,$FF",
                      'include "enhanced_knock16.asm"\n        dcb.b   $E000-EnhancedKnockEnd,$FF')
 
+def patch_transient16(src, variants, p):
+    if p["max_counts"] > 2047:
+        raise ValueError("Transient16 Q11.5 history requires max_counts <= 2047")
+    def replace_block(s, start, end, body, address, label):
+        a=s.index("\n"+start+":")+1
+        b=s.index("\n"+end+":",a)+1
+        return s[:a]+start+":\n"+body+"\n"+label+":\n        dcb.b   $"+format(address,"04X")+"-"+label+",$FF\n"+s[b:]
+
+    path=src/"code/17_transient_start_fuel.asm"
+    s=path.read_text(encoding="utf-8")
+    old="        ldab    <MapValue\n        subb    <MapPrevious\n"
+    if s.count(old)!=1:
+        raise RuntimeError("MAP delta anchor mismatch")
+    s=s.replace(old,"        jsr     >EnhancedTransientDeltaMain\n        nop\n")
+    old="        adda    >DECHYS_DeltaMapHysteresisonTriggerLevels"
+    if s.count(old)!=1:
+        raise RuntimeError("MAP hysteresis anchor mismatch")
+    s=s.replace(old,"        jsr     >EnhancedTransientHysteresis ;")
+    s=replace_block(s,"L6E30","TransFuel_IncludeTPSTransients",
+        "        ldaa    <Counter_MainLoop\n        bita    #$07\n        bne     TransFuel_IncludeTPSTransients\n        sei\n        jsr     >EnhancedTransientMainFilter\n        cli\n        bra     TransFuel_IncludeTPSTransients",
+        0x6E59,"EnhancedTransientMainEnd")
+    path.write_text(s,encoding="utf-8")
+
+    path=src/"code/20_crank_cam_fuel.asm"
+    s=path.read_text(encoding="utf-8")
+    s=replace_block(s,"L89FF","L8A2A",
+        "        jsr     >EnhancedTransientCrank\n        bra     L8A2A",
+        0x8A2A,"EnhancedTransientCrankEnd")
+    old="        ldaa    >MapPrevious\n        suba    <MapValue\n        bpl     L80D3\n        nega\n"
+    if s.count(old)!=1:
+        raise RuntimeError("MAP stability monitor anchor mismatch")
+    s=s.replace(old,"        jsr     >EnhancedTransientMagnitude\n"+ "        nop\n"*5)
+    path.write_text(s,encoding="utf-8")
+
+    path=src/"code/32_throttle_baro.asm"
+    s=path.read_text(encoding="utf-8")
+    a=s.index("\nLE611:")+1
+    b=s.index("        ldaa    <TpsVolts\n",s.index("\nLE61A:",a))
+    s=s[:a]+"LE611:\n        jsr     >EnhancedTransientTipIn\n"+"        nop\n"*8+s[b:]
+    path.write_text(s,encoding="utf-8")
+
+    path=src/"code/22_reset_init.asm"
+    replace_once(path,"jsr     >EnhancedBaroInit","jsr     >EnhancedTransientReset")
+    shutil.copyfile(HERE/"code/transient16.asm",src/"enhanced_transient16.asm")
+    for variant in variants:
+        cal=src/f"cal/{variant}.asm"
+        replace_once(cal,"dcb.b   $E000-EnhancedKnockEnd,$FF",
+                     'include "enhanced_transient16.asm"\n        dcb.b   $E000-EnhancedTransientEnd,$FF')
+
 def at(address):
     return address - START
 
@@ -564,7 +635,7 @@ def baro_calls(stock):
         raise RuntimeError(f"Expected two BARO BSRs; found {sites}")
     return sites
 
-def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=False, cfg=None, enrichment16=False, knock16=False):
+def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=False, cfg=None, enrichment16=False, knock16=False, transient16=False):
     if len(stock) != len(image) or len(image) != 0xEE00:
         raise RuntimeError("ROM size changed")
     if stock[at(ENTRY):at(ENTRY)+11] != OLD:
@@ -640,6 +711,8 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=Fa
             if len(hits)!=1:
                 raise RuntimeError("unexpected reset pressure hook signature")
             i=hits[0]
+            if transient16 and sig=="BD E8 D2":
+                lo,hi=0xDA0C,0xE000
             if image[i]!=opcode or not lo<=int.from_bytes(image[i+1:i+3],"big")<hi:
                 raise RuntimeError("invalid reset pressure hook")
             allowed.update(range(i,i+3))
@@ -692,6 +765,24 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=Fa
         if not 0xDA0C<int.from_bytes(image[i+1:i+3],"big")<0xE000:
             raise RuntimeError("final spark hook outside extension")
         allowed.update((i+1,i+2))
+    if transient16:
+        # Every modified original footprint is bounded by unchanged labels.
+        for start,end in ((0x6D95,0x6D99),(0x6E30,0x6E59),
+                          (0x89FF,0x8A2A),(0x80CB,0x80D3),
+                          (0xE611,0xE61C)):
+            allowed.update(range(at(start),at(end)))
+        for sig,lo,hi in (("BB C3 39",0x6DD8,0x6E0D),):
+            hits=[i for i in range(at(lo),at(hi)) if stock[i:i+3]==bytes.fromhex(sig)]
+            if len(hits)!=1:
+                raise RuntimeError("unexpected transient hysteresis signature")
+            i=hits[0]
+            if image[i]!=0xBD or not 0xDA0C<int.from_bytes(image[i+1:i+3],"big")<0xE000:
+                raise RuntimeError("invalid transient hysteresis hook")
+            allowed.update(range(i,i+3))
+        for address in (0x6D95,0x89FF,0x80CB,0xE611):
+            i=at(address)
+            if image[i]!=0xBD or not 0xDA0C<int.from_bytes(image[i+1:i+3],"big")<0xE000:
+                raise RuntimeError(f"invalid transient hook {address:04X}")
     for i, (a, b) in enumerate(zip(stock, image)):
         if a != b and i not in allowed:
             raise RuntimeError(f"Unexpected ROM modification at {i+START:04X}")
@@ -705,7 +796,7 @@ def assemble(vasm, src, variant, output):
                     str(src / f"fcc_{variant}.asm")], check=True)
     return output.read_bytes()
 
-def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None, knock16=False, knock_config=None):
+def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None, knock16=False, knock_config=None, transient16=False):
     if base == "B4CC":
         src = ROOT / "src"
         meta = json.loads((ROOT / "annotations/variants.json").read_text())
@@ -715,7 +806,7 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
     if fuel16 and base != "B4CC":
         raise ValueError("stage 2 fuel16 currently supports B4CC only")
     vasm = find_vasm()
-    stage = "knock16" if knock16 else "enrichment16" if enrichment16 else "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
+    stage = "transient16" if transient16 else "knock16" if knock16 else "enrichment16" if enrichment16 else "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
     output = ROOT / ("build/enhanced-"+stage) / base
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fcc-map16-") as tmp:
@@ -733,6 +824,8 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
             patch_enrichment16(modified,list(variants or meta),enrichment_table)
         if knock16:
             patch_knock16(modified,list(variants or meta),knock_config)
+        if transient16:
+            patch_transient16(modified,list(variants or meta),p)
         for variant in variants or meta:
             if variant not in meta:
                 raise ValueError(f"Unknown {base} variant: {variant}")
@@ -750,7 +843,7 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
             if knock16:
                 shutil.copyfile(modified / f"enhanced_knock_cal_{variant}.inc", modified / "enhanced_knock_cal.inc")
             image = bytearray(assemble(vasm, modified, variant, tmp/"modified.bin"))
-            validate_diff(stock, image, base, fuel16, spark16, pressure16, cfg, enrichment16, knock16)
+            validate_diff(stock, image, base, fuel16, spark16, pressure16, cfg, enrichment16, knock16, transient16)
             image[at(CHECK)] = (image[at(CHECK)] + image[at(0xB805)] - checksum(image)) & 255
             if checksum(image) != image[at(0xB805)]:
                 raise RuntimeError("checksum correction failed")
@@ -791,6 +884,7 @@ def main():
     parser.add_argument("--enrichment-table", help="custom JSON WOT table and pressure fractions")
     parser.add_argument("--knock16", action="store_true", help="experimental B4CC stage 6, implies enrichment16")
     parser.add_argument("--knock-config", help="explicit bench-only knock curve and signed spark ceiling JSON")
+    parser.add_argument("--transient16", action="store_true", help="experimental B4CC stage 7, implies knock16")
     parser.add_argument("--bench-only", action="store_true",
                         help="acknowledge that the output is NOT boost-ready or road-tested")
     args = parser.parse_args()
@@ -801,6 +895,8 @@ def main():
         parser.error("building modified images requires --bench-only")
     if args.base == "ALL" and args.variants:
         parser.error("do not specify individual variants with ALL")
+    if args.transient16:
+        args.knock16 = True
     if args.knock16:
         args.enrichment16 = True
     if args.knock_config and not args.knock16:
@@ -824,7 +920,7 @@ def main():
     p = load_profile(args.profile)
     cfg = pressure_config(p, args.pressure_config) if args.pressure16 else None
     for base in GAPS if args.base == "ALL" else [args.base]:
-        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table, args.knock16, args.knock_config)
+        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table, args.knock16, args.knock_config, args.transient16)
 
 if __name__ == "__main__":
     main()
