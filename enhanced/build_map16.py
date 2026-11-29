@@ -169,9 +169,8 @@ def patch_fuel16(src, variants, table_path):
     old = s[start:end]
     if not all(x in old for x in ("L8AA8:", "L8AD1:", "PRTTBL_FuelFromRPMAndMAP", "ScaleYbyA")):
         raise RuntimeError("unexpected base fuel routine")
-    path.write_text(s[:start] + "CalculateInjectorPulsewidthForEngineRunning:\n"
-                    "        jmp     >EnhancedFuelBase\n"
-                    "        dcb.b   59,$FF\n" + s[end:], encoding="utf-8")
+    entry = (HERE / "code/fuel16_entry.asm").read_text(encoding="utf-8")
+    path.write_text(s[:start] + entry.rstrip() + "\n" + s[end:], encoding="utf-8")
     if table_path and len(variants) != 1:
         raise ValueError("a custom boost table requires exactly one part number")
     # Per-variant table has a common include name; build() writes it before assembly.
@@ -242,9 +241,11 @@ def validate_diff(stock, image, base, fuel16=False):
         extra = range(at(0xDA0C), at(0xE000))
         if any(stock[i] != 255 for i in extra):
             raise RuntimeError("fuel extension gap is not blank")
-        if image[start] != 0x7E or int.from_bytes(image[start+1:start+3],"big") != 0xDA0C:
-            raise RuntimeError("fuel entry is not JMP DA0C")
-        if any(image[i] != 255 for i in range(start+3, stop)):
+        if image[start:start+10] != stock[start:start+10]:
+            raise RuntimeError("stock shared MAPHI calculation changed")
+        if image[stop-7:stop-4] != bytes.fromhex("7E DA 0C"):
+            raise RuntimeError("fuel entry does not end with JMP DA0C")
+        if image[stop-4:stop] != bytes.fromhex("FF FF FF FF"):
             raise RuntimeError("fuel replacement footprint incorrect")
         allowed.update(range(start,stop))
         allowed.update(extra)
