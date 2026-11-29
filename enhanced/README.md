@@ -50,3 +50,20 @@ python3 enhanced/build_map16.py --base B4CC 5007033 --fuel16 --profile example-3
 ```
 
 Stage 2 arithmetic model passed 19,800 vectors and 33,576 axis inputs. Assembly, CPU timing and bench validation remain outstanding.
+
+## Spark16 — stage 3 (B4CC only, experimental)
+
+- Three original HOTMRP/WOTMRP lookups now dispatch to an independent signed 9x17 boost map above the legacy 255-count boundary.
+- Keeps the stock table inputs and lookup below the boundary. All original corrections and retard paths remain in place; their pressure-dependent behavior is not yet migrated.
+- No permanent RAM added; one shared boost map minimizes ROM cost. Default zero-filled table is a bench fixture, NOT an ignition calibration.
+- See [Spark16 design](docs/spark16.md) and [dispatcher](code/spark16.asm). The original MaxAdvanceLookup is not a proven final spark ceiling.
+
+```sh
+python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-300 --bench-only
+```
+
+Host model: 12,528 selector vectors and 256 signed-byte encodings passed. Assembly and hardware validation remain outstanding.
+
+## CI policy
+
+Enhanced workflow is now manual: choose **smoke** (default, one B4CC Spark16 build) or **full** (all regression targets). Original stock workflow automatically runs only for changes to stock build inputs. No automatic Enhanced rebuild on each development commit.
