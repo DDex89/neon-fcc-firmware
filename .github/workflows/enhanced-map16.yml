@@ -1,7 +1,11 @@
 name: Enhanced MAP16 (experimental)
 
-# Manual only: avoid compiling vasm and rebuilding ROMs on each development commit.
+# One-time authorized smoke trigger; restore manual-only after this commit.
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/enhanced-map16.yml'
   workflow_dispatch:
     inputs:
       scope:
@@ -18,6 +22,7 @@ concurrency:
 
 jobs:
   verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'ci: one-time FCC Enhanced 255 kPa smoke'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
