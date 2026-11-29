@@ -8,7 +8,8 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 
 - [x] Static pass 1: corrected bit-mask semantics, reset initialization and legacy simulated MAP transfer. See [verification report](docs/verification_pass1.md).
 - [x] Smoke assembly and automated ROM-diff/checksum validation; full build regression passed. See [CI verification](docs/verification_ci.md).
-- [ ] Independent listing and instruction-level audit (CI did not retain listing artifacts).
+- [x] Execute selected actual ROM instructions on both 255 kPa builds; 28,230 cases passed. See [opcode verification](docs/verification_opcode.md).
+- [ ] Full listing/control-flow audit, ISR timing/nesting and hardware bench validation. The current isolated interpreter is not a full ECU simulator.
 - [ ] Instruction-level register/CCR, interrupt deadline, stack, fault/recovery and scanner tests.
 
 ## Deferred: 3-bar absolute and beyond
