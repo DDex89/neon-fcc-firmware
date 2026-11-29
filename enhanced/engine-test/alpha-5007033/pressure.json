@@ -1,0 +1,8 @@
+{
+  "adc_min": 10,
+  "adc_max": 246,
+  "absolute_limit": 316,
+  "gauge_timed": 49,
+  "gauge_instant": 60,
+  "delay": 9
+}
