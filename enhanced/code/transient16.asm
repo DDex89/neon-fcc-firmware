@@ -114,7 +114,7 @@ EnhancedTransientMainFilter:
         jsr     >EnhancedTransientTarget
 EnhancedTransientFilter:
         ; D=target Q5. Zero coefficient retains stock snap behavior.
-        tst     <Factor_LeanoutOrEnrichTime_MAP
+        tst     >Factor_LeanoutOrEnrichTime_MAP
         beq     EnhancedTransientStore
         subd    <MapPrevious
         bcs     EnhancedTransientFilterDown
