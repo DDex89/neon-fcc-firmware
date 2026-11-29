@@ -6,7 +6,9 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 
 ## Deferred: 3-bar absolute and beyond
 
-Previous experimental native OBD16 implementation is preserved in Git at [4207ff7](https://github.com/DDex89/neon-fcc-firmware/tree/4207ff773d7398c40beeb7fd26b8b0de8c589e31/enhanced), including its dispatcher, PID 33/87 handlers, builder and documentation. This is a source checkpoint, not an assembled/validated release.
+Standalone archived ASM: [Future Experiment — OBD16 extended](experiments/obd16_extended_future.asm). It is deliberately excluded from the main builder and CI; it is an alternative to code/obd16.asm, not a second include.
+
+Previous experimental native OBD16 integration is preserved in Git at [4207ff7](https://github.com/DDex89/neon-fcc-firmware/tree/4207ff773d7398c40beeb7fd26b8b0de8c589e31/enhanced), including its dispatcher, PID 33/87 handlers, builder and documentation. This is a source checkpoint, not an assembled/validated release.
 
 - [ ] Establish a verified 255 kPa baseline (assembly, ROM placement, instruction/CCR and stack tests, bench diagnostics).
 - [ ] Add an explicit separate 300 kPa build profile; do not change the main profile. Validate the real sensor's ADC transfer curve, electrical limits and headroom; do not equate sensor saturation with a safe cutoff.
