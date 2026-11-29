@@ -15,7 +15,7 @@ EnhancedTransientToQ5:
 
 ; Initialize history after reset-only BARO setup (both reset paths converge).
 EnhancedTransientReset:
-        jsr     >EnhancedBaroInit
+        jsr     >EnhancedEnrichmentReset
         jsr     >EnhancedTransientTarget
         std     <MapPrevious
         rts
