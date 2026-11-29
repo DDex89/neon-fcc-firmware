@@ -49,7 +49,7 @@ See [Fuel16 design](docs/fuel16.md), [in-place entry](code/fuel16_entry.asm), an
 python3 enhanced/build_map16.py --base B4CC 5007033 --fuel16 --profile example-255 --bench-only
 ```
 
-Stage 2 arithmetic model passed 19,800 vectors and 33,576 axis inputs. Assembly, CPU timing and bench validation remain outstanding.
+Stage 2 arithmetic model passed 19,800 vectors and 33,576 axis inputs. Assembly and selected instruction checks have passed; CPU timing and physical bench validation remain outstanding.
 
 ## Spark16 — stage 3 (B4CC only, experimental)
 
@@ -62,7 +62,7 @@ Stage 2 arithmetic model passed 19,800 vectors and 33,576 axis inputs. Assembly,
 python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-255 --bench-only
 ```
 
-Host model: 12,528 selector vectors and 256 signed-byte encodings passed. Assembly and hardware validation remain outstanding.
+Host model: 12,528 selector vectors and 256 signed-byte encodings passed. Assembly and selected instruction checks have passed; hardware validation remains outstanding.
 
 ## CI policy
 
@@ -71,7 +71,7 @@ Enhanced workflow is now manual: choose **smoke** (default, one cumulative B4CC 
 ## Pressure16 — stage 4 (B4CC, experimental extended profiles)
 
 - Fixed key-on atmospheric pressure; separate validity flag, original 8-bit BARO retained.
-- In-place BARO replacement and shared 16-bit absolute/gauge pressure protection for both normal and recovery paths.
+- In-place BARO replacement and shared 16-bit absolute/gauge pressure gate at the common running-engine entry before normal and recovery paths.
 - Three independent pressure limits and sensor electrical bounds; default fixture deliberately prevents boost operation.
 - Adds one candidate RAM byte at $0466; no new timer. Stock builds unchanged.
 - See [Pressure16 design](docs/pressure16.md), [BARO entry](code/baro16_entry.asm), [overboost checker](code/overboost16.asm).
@@ -80,7 +80,7 @@ Enhanced workflow is now manual: choose **smoke** (default, one cumulative B4CC 
 python3 enhanced/build_map16.py --base B4CC 5007033 --pressure16 --profile example-255 --bench-only
 ```
 
-Host models: 23,424 pressure/restore vectors and 12 boundary cases passed. Assembly, CPU and bench validation remain outstanding. The safety logic is experimental, not a comprehensive engine protection guarantee.
+Host models: 23,424 pressure/restore vectors and 12 boundary cases passed. Assembly and selected instruction checks have passed; full CPU timing and physical bench validation remain outstanding. The safety logic is experimental, not a comprehensive engine protection guarantee.
 
 ## Enrichment16 — stage 5 (B4CC, experimental)
 
@@ -93,7 +93,7 @@ Host models: 23,424 pressure/restore vectors and 12 boundary cases passed. Assem
 python3 enhanced/build_map16.py --base B4CC 5007033 --enrichment16 --profile example-255 --bench-only
 ```
 
-Host tests: 8,192 MAPFAC scale vectors and 1,464 WOT selection vectors. Assembly and bench validation remain outstanding. Placeholder calibration and restrictive pressure protection remain in effect.
+Host tests: 8,192 MAPFAC scale vectors and 1,464 WOT selection vectors. Assembly and selected instruction checks have passed; physical bench validation remains outstanding. Placeholder calibration and restrictive pressure protection remain in effect.
 
 ## Knock16 — stage 6 (B4CC, experimental)
 
@@ -106,7 +106,7 @@ Host tests: 8,192 MAPFAC scale vectors and 1,464 WOT selection vectors. Assembly
 python3 enhanced/build_map16.py --base B4CC 5007033 --knock16 --profile example-255 --bench-only
 ```
 
-76,288 host ceiling-model vectors passed. No assembled or hardware verification yet; CI remains manual. Stock knock detection may be effectively inactive in these calibrations, and this stage does not establish safe boost operation.
+76,288 host ceiling-model vectors passed. Selected assembled-code tests now pass; hardware verification remains open and CI stays manual. Stock knock detection may be effectively inactive in these calibrations, and this stage does not establish safe boost operation.
 
 ## Transient16 — stage 7 (B4CC, experimental)
 
@@ -119,12 +119,12 @@ python3 enhanced/build_map16.py --base B4CC 5007033 --knock16 --profile example-
 python3 enhanced/build_map16.py --base B4CC 5007033 --transient16 --profile example-255 --bench-only
 ```
 
-Host models: 25,344 filter and 65,536 hysteresis combinations passed. Assembler, instruction timing and hardware checks remain outstanding. Existing protective limits and bench-only status remain unchanged.
+Host models: 25,344 filter and 65,536 hysteresis combinations passed. Assembly and selected instruction checks have passed; instruction timing and hardware checks remain outstanding. Existing protective limits and bench-only status remain unchanged.
 
 ## Main Enhanced — 255 kPa absolute, standard OBD (B4CC)
 
 - Default cumulative build: example-255, capped at 621 legacy pressure counts (254.707 kPa nominal, displayed as 255 kPa). 16-bit internal pressure, existing extended fuel/spark/pressure/transient architecture retained.
-- Standard Mode 01 PID 0B returns actual absolute kPa. Original ISO request dispatcher, supported PID bitmap and response framing remain unchanged. No additional PID 33/87 in main. No extra diagnostic RAM.
+- Standard Mode 01 PID 0B returns actual absolute kPa. Original ISO request dispatcher, supported PID bitmap and response framing remain unchanged. No additional PID 33/87 in main. One additional candidate diagnostic RAM byte ($046B), separate from engine MAP16.
 - Original SCI channels and Mode 02 freeze frame remain legacy; optional SCI bench utility is developer-only.
 - 3-bar build and any additional diagnostics are deferred to [TODO.md](TODO.md), with the previous experimental source checkpoint preserved in Git.
 - See [diagnostic design](docs/obd16.md). Custom profiles above the main limit are rejected. Sensor fixtures and pressure cutoffs remain bench-only.
@@ -133,4 +133,4 @@ Host models: 25,344 filter and 65,536 hysteresis combinations passed. Assembler,
 python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --bench-only
 ```
 
-Host arithmetic and source-level changes are not a verified ROM build. Next: one manual smoke build, machine-code audit and isolated bench scanner testing.
+Both cumulative 255 kPa images assembled and passed 14,115 selected machine-code cases each. See [current opcode verification](docs/verification_opcode.md) and the **[two published isolated-bench test binaries, hashes and risk instructions](test-binaries/README.md)**. Physical ECU testing, full interrupt/stack timing and engine calibration remain outstanding. Do not install these pre-alpha images in a running vehicle.
