@@ -94,3 +94,16 @@ python3 enhanced/build_map16.py --base B4CC 5007033 --enrichment16 --profile exa
 ```
 
 Host tests: 8,192 MAPFAC scale vectors and 1,464 WOT selection vectors. Assembly and bench validation remain outstanding. Placeholder calibration and restrictive pressure protection remain in effect.
+
+## Knock16 — stage 6 (B4CC, experimental)
+
+- Corrected stock knock documentation: a shared retard accumulator, not independent per-cylinder storage.
+- Pressure-aware MAXRTD, RETMAX and ARMAP lookup dispatch; OEM high endpoints retained by default.
+- Signed upper advance ceiling in ScheduleIgnitionCoils after diagnostic override, before the stock clamp. No extra permanent RAM. Default ceiling is a bench fixture, not an engine calibration.
+- See [Knock16 design and audit](docs/knock16.md) and [assembly](code/knock16.asm).
+
+```sh
+python3 enhanced/build_map16.py --base B4CC 5007033 --knock16 --profile example-300 --bench-only
+```
+
+76,288 host ceiling-model vectors passed. No assembled or hardware verification yet; CI remains manual. Stock knock detection may be effectively inactive in these calibrations, and this stage does not establish safe boost operation.
