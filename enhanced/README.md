@@ -66,7 +66,7 @@ Host model: 12,528 selector vectors and 256 signed-byte encodings passed. Assemb
 
 ## CI policy
 
-Enhanced workflow is now manual: choose **smoke** (default, one B4CC Spark16 build) or **full** (all regression targets). Original stock workflow automatically runs only for changes to stock build inputs. No automatic Enhanced rebuild on each development commit.
+Enhanced workflow is now manual: choose **smoke** (default, one cumulative B4CC build) or **full** (all regression targets). Original stock workflow automatically runs only for changes to stock build inputs. No automatic Enhanced rebuild on each development commit.
 
 ## Pressure16 — stage 4 (B4CC, experimental extended profiles)
 
@@ -120,3 +120,16 @@ python3 enhanced/build_map16.py --base B4CC 5007033 --transient16 --profile exam
 ```
 
 Host models: 25,344 filter and 65,536 hysteresis combinations passed. Assembler, instruction timing and hardware checks remain outstanding. Existing protective limits and bench-only status remain unchanged.
+
+## Enhanced Diagnostics — host-side bench logger
+
+- No added ROM/RAM: use the original SCI $15 read-memory handler with a strict address whitelist.
+- [Host logger](tools/diagnostics.py) decodes extended MAP/history, BARO, RPM, ignition, knock, fuel state and loop timing. Raw PW values remain raw; fuel-cut flags are not overboost-specific.
+- Offline JSON decoding, mock transport self-test, live bench-only readout and CSV logging. Live mode requires a matching assembled ROM and checks selected signature bytes.
+- See [diagnostic protocol and limitations](docs/diagnostics.md).
+
+```sh
+python3 enhanced/tools/diagnostics.py --self-test
+```
+
+The planned first feature cycle is complete at source level; cumulative assembly, CPU-level verification and bench testing are the next milestone. No engine-ready binary or calibration has been validated.
