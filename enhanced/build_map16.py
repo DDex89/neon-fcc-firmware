@@ -218,6 +218,19 @@ def transient_self_test():
             assert min(255,mag+h)==(255 if mag+h>255 else mag+h)
     print(f"PASS: {n} transient filter model vectors; 65,536 hysteresis vectors")
 
+def obd_self_test():
+    for p in range(2048):
+        wide=13*p+(p+4)//8
+        assert wide==(105*p+4)//8 and 0<=wide<=65535
+        narrow=min(255,(105*p+128)//256)
+        assert 0<=narrow<=255
+        assert abs(wide/32-p*105/256)<=1/64
+    for start,mask,expected in ((0x20,0x00002001,{0x33,0x40}),
+                                (0x40,1,{0x60}),(0x60,1,{0x80}),
+                                (0x80,0x02000000,{0x87})):
+        assert {start+i for i in range(1,33) if mask & (1<<(32-i))}==expected
+    print("PASS: 2048 standard MAP encodings and four supported-PID pages")
+
 def self_test():
     profiles = list(PROFILES.values()) + [
         {"slope_q8": s, "offset_q8": o, "max_counts": m}
@@ -240,6 +253,7 @@ def self_test():
     enrichment_self_test()
     knock_self_test()
     transient_self_test()
+    obd_self_test()
     print("This is a mathematical model test, not an assembled-code or hardware test.")
 
 def calibration(p):
@@ -620,6 +634,28 @@ def patch_transient16(src, variants, p):
         replace_once(cal,"dcb.b   $E000-EnhancedKnockEnd,$FF",
                      'include "enhanced_transient16.asm"\n        dcb.b   $E000-EnhancedTransientEnd,$FF')
 
+def patch_obd16(src):
+    # Separate ROM gap, stopping before the reserved checksum adjustment byte.
+    shutil.copyfile(HERE/"code/obd16.asm",src/"enhanced_obd16.asm")
+    path=src/"code/36_variable_rev_limit.asm"
+    replace_once(path,"dcb.b   457,$FF",
+                 'include "enhanced_obd16.asm"\n        dcb.b   $FF50-EnhancedObdEnd,$FF\n        dcb.b   $FFA3-$FF50,$FF')
+    path=src/"code/06_iso_diagnostics.asm"
+    replace_once(path,"dc.w    ObdPid0B_Map","dc.w    EnhancedObdMap0B")
+    old=("        ldab    >IsoReqPid\n"
+         "        clra\n        asld\n        addd    #$1AEA\n"
+         "        cpd     #$1B14\n        bhi     L1EA7\n"
+         "        xgdx\n        ldx     $00,x\n")
+    replace_once(path,old,"        jsr     >EnhancedObdLookup\n"
+                 "        dcb.b   14,$01\n")
+    old=("        ldx     #$1AEA\n        ldab    >IsoReqPid\n"
+         "        stab    >IsoReqPid\n        aslb\n        abx\n"
+         "        ldx     $00,x\n        jmp     $00,x\n")
+    replace_once(path,old,"        jsr     >EnhancedObdLookup\n"
+                 "        jmp     $00,x\n        dcb.b   10,$FF\n")
+    replace_once(path,"L21E6:\n        staa    >IsoRespData3\n        ldaa    #$00",
+                 "L21E6:\n        staa    >IsoRespData3\n        ldaa    #$01")
+
 def at(address):
     return address - START
 
@@ -635,7 +671,7 @@ def baro_calls(stock):
         raise RuntimeError(f"Expected two BARO BSRs; found {sites}")
     return sites
 
-def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=False, cfg=None, enrichment16=False, knock16=False, transient16=False):
+def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=False, cfg=None, enrichment16=False, knock16=False, transient16=False, obd16=False):
     if len(stock) != len(image) or len(image) != 0xEE00:
         raise RuntimeError("ROM size changed")
     if stock[at(ENTRY):at(ENTRY)+11] != OLD:
@@ -783,6 +819,36 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=Fa
             i=at(address)
             if image[i]!=0xBD or not 0xDA0C<int.from_bytes(image[i+1:i+3],"big")<0xE000:
                 raise RuntimeError(f"invalid transient hook {address:04X}")
+    if obd16:
+        gap2=range(at(0xFDDA),at(0xFF50))
+        if any(stock[i]!=255 for i in gap2):
+            raise RuntimeError("OBD ROM gap is not blank")
+        allowed.update(gap2)
+        a,b=at(0x1B00),at(0x1B02)
+        if stock[a:b]!=bytes.fromhex("22 73"):
+            raise RuntimeError("unexpected stock MAP PID pointer")
+        if not 0xFDDA<=int.from_bytes(image[a:b],"big")<0xFF50:
+            raise RuntimeError("invalid MAP PID pointer")
+        allowed.update(range(a,b))
+        targets=set()
+        for start,size,pad in ((0x1E56,17,14),(0x1F39,15,10)):
+            a,b=at(start),at(start+size)
+            if image[a]!=0xBD:
+                raise RuntimeError("OBD dispatcher hook missing")
+            target=int.from_bytes(image[a+1:a+3],"big")
+            if not 0xFDDA<=target<0xFF50:
+                raise RuntimeError("OBD dispatcher outside gap")
+            targets.add(target)
+            tail=bytes([1]*pad) if start==0x1E56 else bytes.fromhex("6E 00")+bytes([255]*pad)
+            if image[a+3:b]!=tail:
+                raise RuntimeError("OBD hook footprint mismatch")
+            allowed.update(range(a,b))
+        if len(targets)!=1:
+            raise RuntimeError("OBD validator and dispatcher disagree")
+        i=at(0x21EA)
+        if stock[i-1:i+1]!=bytes.fromhex("86 00") or image[i-1:i+1]!=bytes.fromhex("86 01"):
+            raise RuntimeError("OBD supported PID continuation missing")
+        allowed.add(i)
     for i, (a, b) in enumerate(zip(stock, image)):
         if a != b and i not in allowed:
             raise RuntimeError(f"Unexpected ROM modification at {i+START:04X}")
@@ -796,7 +862,7 @@ def assemble(vasm, src, variant, output):
                     str(src / f"fcc_{variant}.asm")], check=True)
     return output.read_bytes()
 
-def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None, knock16=False, knock_config=None, transient16=False):
+def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None, knock16=False, knock_config=None, transient16=False, obd16=False):
     if base == "B4CC":
         src = ROOT / "src"
         meta = json.loads((ROOT / "annotations/variants.json").read_text())
@@ -806,7 +872,7 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
     if fuel16 and base != "B4CC":
         raise ValueError("stage 2 fuel16 currently supports B4CC only")
     vasm = find_vasm()
-    stage = "transient16" if transient16 else "knock16" if knock16 else "enrichment16" if enrichment16 else "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
+    stage = "obd16" if obd16 else "transient16" if transient16 else "knock16" if knock16 else "enrichment16" if enrichment16 else "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
     output = ROOT / ("build/enhanced-"+stage) / base
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fcc-map16-") as tmp:
@@ -826,6 +892,8 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
             patch_knock16(modified,list(variants or meta),knock_config)
         if transient16:
             patch_transient16(modified,list(variants or meta),p)
+        if obd16:
+            patch_obd16(modified)
         for variant in variants or meta:
             if variant not in meta:
                 raise ValueError(f"Unknown {base} variant: {variant}")
@@ -843,7 +911,7 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
             if knock16:
                 shutil.copyfile(modified / f"enhanced_knock_cal_{variant}.inc", modified / "enhanced_knock_cal.inc")
             image = bytearray(assemble(vasm, modified, variant, tmp/"modified.bin"))
-            validate_diff(stock, image, base, fuel16, spark16, pressure16, cfg, enrichment16, knock16, transient16)
+            validate_diff(stock, image, base, fuel16, spark16, pressure16, cfg, enrichment16, knock16, transient16, obd16)
             image[at(CHECK)] = (image[at(CHECK)] + image[at(0xB805)] - checksum(image)) & 255
             if checksum(image) != image[at(0xB805)]:
                 raise RuntimeError("checksum correction failed")
@@ -885,6 +953,7 @@ def main():
     parser.add_argument("--knock16", action="store_true", help="experimental B4CC stage 6, implies enrichment16")
     parser.add_argument("--knock-config", help="explicit bench-only knock curve and signed spark ceiling JSON")
     parser.add_argument("--transient16", action="store_true", help="experimental B4CC stage 7, implies knock16")
+    parser.add_argument("--obd16", action="store_true", help="native OBD-II stage, implies transient16")
     parser.add_argument("--bench-only", action="store_true",
                         help="acknowledge that the output is NOT boost-ready or road-tested")
     args = parser.parse_args()
@@ -895,6 +964,8 @@ def main():
         parser.error("building modified images requires --bench-only")
     if args.base == "ALL" and args.variants:
         parser.error("do not specify individual variants with ALL")
+    if args.obd16:
+        args.transient16 = True
     if args.transient16:
         args.knock16 = True
     if args.knock16:
@@ -920,7 +991,7 @@ def main():
     p = load_profile(args.profile)
     cfg = pressure_config(p, args.pressure_config) if args.pressure16 else None
     for base in GAPS if args.base == "ALL" else [args.base]:
-        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table, args.knock16, args.knock_config, args.transient16)
+        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table, args.knock16, args.knock_config, args.transient16, args.obd16)
 
 if __name__ == "__main__":
     main()
