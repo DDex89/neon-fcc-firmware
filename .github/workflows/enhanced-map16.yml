@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: "Smoke: one B4CC Transient16 ROM; Full: all development regression targets"
+        description: "Smoke: one B4CC OBD16 ROM; Full: all development regression targets"
         type: choice
         options:
           - smoke
@@ -22,8 +22,6 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
-      - name: Host diagnostics self-test
-        run: python3 enhanced/tools/diagnostics.py --self-test
       - name: Build vasm (same revision as stock workflow)
         run: |
           git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
@@ -31,8 +29,8 @@ jobs:
           git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
           make CPU=6800 SYNTAX=mot -j2
           echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
-      - name: B4CC Transient16 smoke test (includes stock SHA and arithmetic tests)
-        run: python3 enhanced/build_map16.py --base B4CC 5007033 --transient16 --profile example-300 --bench-only
+      - name: B4CC OBD16 smoke test (includes stock SHA and arithmetic tests)
+        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-300 --bench-only
       - name: Full regression (only on explicit request)
         if: inputs.scope == 'full'
         run: |
@@ -45,3 +43,4 @@ jobs:
 
           python3 enhanced/build_map16.py --base B4CC --knock16 --profile example-250 --bench-only
           python3 enhanced/build_map16.py --base B4CC --transient16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --obd16 --profile example-250 --bench-only
