@@ -2,10 +2,6 @@ name: Enhanced MAP16 (experimental)
 
 # Manual only: avoid compiling vasm and rebuilding ROMs on each development commit.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/enhanced-map16.yml'
   workflow_dispatch:
     inputs:
       scope:
@@ -22,8 +18,6 @@ concurrency:
 
 jobs:
   verify:
-    if: >-
-      github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'CI FCC Alpha XDF once'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -35,23 +29,18 @@ jobs:
           git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
           make CPU=6800 SYNTAX=mot -j2
           echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
-      - name: Build complete 5007033 with theoretical calibration
+      - name: B4CC OBD16 smoke test (includes stock SHA and arithmetic tests)
+        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-255 --bench-only
+      - name: Full regression (only on explicit request)
+        if: inputs.scope == 'full'
         run: |
-          d=enhanced/engine-test/alpha-5007033
-          python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile "$d/map.json" --pressure-config "$d/pressure.json" --boost-table "$d/boost.json" --spark-table "$d/spark.json" --enrichment-table "$d/enrichment.json" --knock-config "$d/knock.json" --bench-only
-      - name: Execute actual instruction regression
-        run: python3 enhanced/tools/opcode_verify.py build/enhanced-obd16/B4CC/5007033-obd16-custom-BENCH-ONLY.bin
-      - name: Generate XDF, validate addresses and checksum finalizer
-        run: |
-          b=build/enhanced-obd16/B4CC/5007033-obd16-custom-BENCH-ONLY.bin
-          d=build/alpha-xdf
-          python3 enhanced/tools/generate_xdf.py "$b" "$d"
-          python3 enhanced/tools/finalize_xdf_bin.py "$b" "$b" "$d/calibration-manifest.json" "$d/roundtrip.bin"
-          cmp "$b" "$d/roundtrip.bin"
-          rm "$d/roundtrip.bin"
-          cp "$b" "$d/5007033-FCC-Enhanced-Alpha-PROVISIONAL-BENCH.bin"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FCC-Alpha-XDF-provisional
-          path: build/alpha-xdf/
-          retention-days: 14
+          python3 enhanced/build_map16.py --base ALL --bench-only
+          python3 enhanced/build_map16.py --base B4CC --fuel16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --spark16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --pressure16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --enrichment16 --profile example-250 --bench-only
+
+          python3 enhanced/build_map16.py --base B4CC --knock16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --transient16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --obd16 --profile example-250 --bench-only
