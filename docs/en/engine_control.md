@@ -32,7 +32,7 @@ checked against the code.
   | 0 | `CrankInterrupt_FallingEdge` | period and slot-width bookkeeping, rev limiter, MAP plausibility checks, idle spark scatter, injector hand-off |
   | 1 | `CrankInterrupt_HandleCamSensorRisingEdgeA` | injector scheduling for the next cylinders |
   | 2 | `CrankInterrupt_HandleCamSensorRisingEdgeB` | injector scheduling, adaptive retard index, running-time counters |
-  | 3 | `CrankInterrupt_CalculateFuel` | RPM, MAP sampling, knock window, coil forcing, running fuel, per-cylinder knock retard |
+  | 3 | `CrankInterrupt_CalculateFuel` | RPM, MAP sampling, knock window, coil forcing, running fuel, shared knock-retard accumulator |
 
   (The "CamSensorRisingEdge" names are historical; all four run from the crank interrupt.)
 - **MAP** is sampled at a fixed crank angle: phase 3 starts an A/D scan of channels 0-3 (`ADCTL = $10`).
@@ -228,13 +228,9 @@ vs the RPM error); the AIS motor makes the slower corrections.
 
 **Knock:**
 - The sensor is sampled at the end of the window timed by OC4 (`Isr_TOC4_KnockSample`).
-- `CalculateKnockRetard_MM` (main loop) declares knock when the sample exceeds the background average
-  (`CalculateAverageKnockVolts_SM`) by `DLTKNK` (vs RPM), above `KNKMAP` and `KNKRPM`; total retard
-  is limited by `RETMAX` (vs MAP).
-- The per-cylinder retard is updated in the crank interrupt
-  (`CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT`): rate `RTRDRT`, recovery `INCSRT`, limit `MAXRTD` (vs MAP).
-- The long-term **adaptive retard** (`ARMAP`, `ARRPM`) is learned from repeated knock; `ARMPIC = $FF`
-  disables it. The total knock retard also enriches the fuel (`KNNRCH`, `MAXKNR`).
+- `CalculateKnockRetard_MM` builds a threshold from the background average plus DLTKNK (RPM), saturating at 255; it sets the applied-retard ceiling from RETMAX or KNKLIM and decrements the shared accumulator according to INCSRT.
+- The crank interrupt tests sensor excess, KNKMAP, KNKRPM and throttle state; RTRDRT uses the voltage excess. INNBNK/INNBSK scale the increment, and MAXRTD caps the single shared accumulator at $00C9. No separate per-cylinder retard storage is demonstrated. At ignition scheduling min($00C9,$00CA) is subtracted.
+- The long-term **adaptive retard** (`ARMAP`, `ARRPM`) is learned from repeated knock; `ARMPIC` is a minimum MAP gate; $FF can still pass at MAP=$FF. The shared knock-retard accumulator can also enrich the fuel (`KNNRCH`, `MAXKNR`).
 
 Advance values are signed bytes in 0.5 degree steps (`raw / 2` = degrees BTDC).
 
