@@ -3,14 +3,16 @@
 ; Preserve original lookup args in the legacy/fault path.
 EnhancedKnockLookup:
         psha
+        pshb
         brclr   <b58_IPL1,#$E0,EnhancedKnockCheckRange
         bra     EnhancedKnockLegacy
 EnhancedKnockCheckRange:
-        ldaa    >MapPressure16
-        beq     EnhancedKnockLegacy
-        pula
-        pshx
         ldd     >MapPressure16
+        tsta
+        beq     EnhancedKnockLegacy
+        ins
+        ins
+        pshx
         jsr     >EnhancedEnrichmentAxis
         pulx
         cpx     #MAXRTD_MaximumKnockRetardPerCylinder
@@ -27,6 +29,7 @@ EnhancedKnockApplied:
 EnhancedKnockDispatch:
         jmp     >Lookup4ByteTable
 EnhancedKnockLegacy:
+        pulb
         pula
         jmp     >Lookup4ByteTable
 
