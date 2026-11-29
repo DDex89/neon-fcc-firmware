@@ -1,6 +1,6 @@
 {
-  "adc_min": 10,
-  "adc_max": 246,
+  "adc_min": 15,
+  "adc_max": 245,
   "absolute_limit": 316,
   "gauge_timed": 49,
   "gauge_instant": 60,
