@@ -1,38 +1,7 @@
 ; FCC Enhanced MAP16 stage 2, B4CC, bench only.
-; Replaces the base-PW section $8A95-$8AD2, returns at L8AD3.
-; Keep shared MAPRescaledfor3D stock-compatible for ignition/idle.
-; Separate boost VE map only when absolute MAP exceeds 255 legacy counts.
-; No new RAM. Four stack scratch bytes, plus subroutine calls.
+; Called via JMP from original $8A95 block; returns to stock L8AD3.
+; No new RAM. Four stack scratch bytes plus subroutine calls.
 
-EnhancedFuelBase:
-        ldaa    <MapValue
-        ldx     #MAPHI_HiMAP3DInputModifierFromMAP
-        jsr     >Lookup4ByteTable
-        staa    <MAPRescaledfor3D
-        ldd     >MapPressure16
-        cpd     #$00FF
-        bls     EnhancedFuelStockAxis
-        cpd     >MapPressureMax
-        bcc     EnhancedFuelAxisFull
-        subd    #$00FF
-        pshb
-        psha
-        ldd     >MapPressureMax
-        subd    #$00FF
-        xgdx
-        pula
-        pulb
-        fdiv                        ; X = floor(65536 * delta / range)
-        xgdx                        ; A = high byte of fraction
-        bra     EnhancedFuelBoostAxis
-EnhancedFuelAxisFull:
-        ldaa    #$FF
-EnhancedFuelBoostAxis:
-        ldx     #EnhancedBoostFuelTable
-        bra     EnhancedFuelLookup
-EnhancedFuelStockAxis:
-        ldaa    <MAPRescaledfor3D
-        ldx     #PRTTBL_FuelFromRPMAndMAP
 EnhancedFuelLookup:
         ldab    <RPMRescaledfor3D
         jsr     >Lookup3DTableRoutine_2
