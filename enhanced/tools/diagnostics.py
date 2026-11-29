@@ -63,7 +63,7 @@ def decode(raw):
         out["fuel_pressure_factor"]=(255+mode if mode else raw["fuel_pressure_legacy"])/256
     for key in ("loop_last","loop_worst"):
         if key in raw:
-            out[key+"_ms_nominal"]=raw[key]*0.128
+            out[key+"_ms_nominal"]=raw[key]*0.512
     return out
 
 class ReadOnlySCI:
@@ -122,7 +122,7 @@ def self_test():
     assert out["rpm"]==3000 and out["spark_calculated_deg"]==-8
     assert out["spark_scheduled_deg"]==-20 and out["knock_applied_deg"]==4
     assert out["fuel_cut_flag"] and out["fuel_pressure_factor"]==1
-    assert abs(out["loop_worst_ms_nominal"]-2.688)<1e-9
+    assert abs(out["loop_worst_ms_nominal"]-10.752)<1e-9
     assert decode(dict(map16=610,baro=240,baro_valid=0,map_fault_flags=0))["gauge_kpa_nominal"] is None
     assert decode(dict(map16=610,baro=240,baro_valid=1,map_fault_flags=0x80))["gauge_kpa_nominal"] is None
     class Fake:
@@ -137,6 +137,9 @@ def self_test():
     fake=Fake([0x15,0x04,0x64,2,0x15,0x04,0x65,98,0x15,0x04,0x64,2])
     assert ReadOnlySCI(fake).word(0x0464)==610
     assert fake.tx==[0x15,0x04,0x64,0x15,0x04,0x65,0x15,0x04,0x64]
+    fake=Fake([0x15,4,0x64,1,0x15,4,0x65,255,0x15,4,0x64,2,
+               0x15,4,0x64,2,0x15,4,0x65,0,0x15,4,0x64,2])
+    assert ReadOnlySCI(fake).word(0x0464)==512
     for rx,err in (([0x14],IOError),([],TimeoutError)):
         fake=Fake(rx)
         try:
