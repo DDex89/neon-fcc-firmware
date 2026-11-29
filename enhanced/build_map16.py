@@ -246,9 +246,17 @@ def obd_self_test():
     print("PASS: 32768 narrow MAP encodings, monotonic saturation and main profile limits")
 
 def audit_self_test():
+    misses = {0xA0:0, 0xE0:0}
     for flags in range(256):
         for mask in (0xA0,0xE0):
-            assert ((flags & mask)!=0) == (not ((flags & mask)==0))
+            expected = any((flags & (1<<bit)) and (mask & (1<<bit))
+                           for bit in range(8))
+            brclr = (flags & mask)==0
+            old_brset = (flags & mask)==mask
+            assert (not brclr)==expected
+            if expected and not old_brset:
+                misses[mask]+=1
+    assert misses=={0xA0:128,0xE0:192}
     for adc in range(256):
         d=adc*244+5596
         simulated=255 if d>65535 else d>>8
