@@ -7,7 +7,8 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 ## Main verification
 
 - [x] Static pass 1: corrected bit-mask semantics, reset initialization and legacy simulated MAP transfer. See [verification report](docs/verification_pass1.md).
-- [ ] One manual smoke assembly and binary/listing validation.
+- [x] Smoke assembly and automated ROM-diff/checksum validation; full build regression passed. See [CI verification](docs/verification_ci.md).
+- [ ] Independent listing and instruction-level audit (CI did not retain listing artifacts).
 - [ ] Instruction-level register/CCR, interrupt deadline, stack, fault/recovery and scanner tests.
 
 ## Deferred: 3-bar absolute and beyond
