@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: "Smoke: one B4CC Enrichment16 ROM; Full: all development regression targets"
+        description: "Smoke: one B4CC Knock16 ROM; Full: all development regression targets"
         type: choice
         options:
           - smoke
@@ -29,8 +29,8 @@ jobs:
           git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
           make CPU=6800 SYNTAX=mot -j2
           echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
-      - name: B4CC Enrichment16 smoke test (includes stock SHA and arithmetic tests)
-        run: python3 enhanced/build_map16.py --base B4CC 5007033 --enrichment16 --profile example-300 --bench-only
+      - name: B4CC Knock16 smoke test (includes stock SHA and arithmetic tests)
+        run: python3 enhanced/build_map16.py --base B4CC 5007033 --knock16 --profile example-300 --bench-only
       - name: Full regression (only on explicit request)
         if: inputs.scope == 'full'
         run: |
@@ -40,3 +40,5 @@ jobs:
           python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-250 --bench-only
           python3 enhanced/build_map16.py --base B4CC --pressure16 --profile example-250 --bench-only
           python3 enhanced/build_map16.py --base B4CC --enrichment16 --profile example-250 --bench-only
+
+          python3 enhanced/build_map16.py --base B4CC --knock16 --profile example-250 --bench-only
