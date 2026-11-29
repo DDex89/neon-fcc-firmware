@@ -183,6 +183,20 @@ def enrichment_self_test():
             selection+=1
     print(f"PASS: {count} MAPFAC scale model vectors; {selection} WOT selection vectors")
 
+def knock_self_test():
+    count=0
+    for raw in range(256):
+        a=raw if raw<128 else raw-256
+        for ceiling in range(-40,109):
+            for boost in (False,True):
+                out=min(a,ceiling) if boost else a
+                out=max(-40,min(108,out))
+                assert out==max(-40,min(108,a,ceiling)) if boost else out==max(-40,min(108,a))
+                if boost:
+                    assert out<=max(-40,min(108,a))
+                count+=1
+    print(f"PASS: {count} final spark signed clamp model vectors")
+
 def self_test():
     profiles = list(PROFILES.values()) + [
         {"slope_q8": s, "offset_q8": o, "max_counts": m}
@@ -203,6 +217,7 @@ def self_test():
     spark_self_test()
     pressure_self_test()
     enrichment_self_test()
+    knock_self_test()
     print("This is a mathematical model test, not an assembled-code or hardware test.")
 
 def calibration(p):
@@ -476,6 +491,64 @@ def patch_enrichment16(src, variants, table_path):
         replace_once(cal,"dcb.b   $E000-EnhancedPressureEnd,$FF",
                      'include "enhanced_enrichment16.asm"\n        dcb.b   $E000-EnhancedEnrichmentEnd,$FF')
 
+def patch_knock16(src, variants, config_path):
+    for name, labels in (
+        ("20_crank_cam_fuel.asm", ("MAXRTD_MaximumKnockRetardPerCylinder",)),
+        ("27_dwell_knock.asm", ("RETMAX_MaxKnockRetardFromMap",)),
+        ("26_spark_advance.asm", ("ARMAP_AdaptiveRetardFromMAP",))):
+        path=src/"code"/name
+        s=path.read_text(encoding="utf-8")
+        for label in labels:
+            pattern=r"(^[ \t]*ldx[ \t]+#"+re.escape(label)+r"[^\n]*\n[ \t]*jsr[ \t]+>)Lookup4ByteTable\b"
+            s,n=re.subn(pattern,r"\g<1>EnhancedKnockLookup",s,flags=re.M)
+            if n!=1:
+                raise RuntimeError("knock lookup anchor mismatch "+label)
+        if name=="20_crank_cam_fuel.asm":
+            pattern=r"(^ScheduleIgnitionCoils:\n[ \t]*ldaa[ \t]+<Temp5[^\n]*\n[ \t]*jsr[ \t]+>)L6887\b"
+            s,n=re.subn(pattern,r"\g<1>EnhancedFinalSpark",s,flags=re.M)
+            if n!=1:
+                raise RuntimeError("spark ceiling anchor mismatch")
+        path.write_text(s,encoding="utf-8")
+    shutil.copyfile(HERE/"code/knock16.asm",src/"enhanced_knock16.asm")
+    if config_path and len(variants)!=1:
+        raise ValueError("custom knock configuration requires one part number")
+    for variant in variants:
+        cal=src/f"cal/{variant}.asm"
+        stock_cal=cal.read_text(encoding="utf-8")
+        def endpoint(label):
+            match=re.search(r"^"+re.escape(label)+r":\s*\n\s*dc\.b[^\n]*\n((?:[ \t]*dc\.b[^\n]*\n)+)",stock_cal,re.M)
+            if not match:
+                raise RuntimeError("missing stock knock table "+label)
+            end=re.search(r"dc\.b\s+\$[0-9A-Fa-f]{2},\$([0-9A-Fa-f]{2})\s*;[^\n]*\(end\)",match[1])
+            if not end:
+                raise RuntimeError("missing stock knock endpoint "+label)
+            return int(end[1],16)
+        defaults={k:[endpoint(label)]*3 for k,label in (
+            ("maxrtd","MAXRTD_MaximumKnockRetardPerCylinder"),
+            ("retmax","RETMAX_MaxKnockRetardFromMap"),
+            ("armap","ARMAP_AdaptiveRetardFromMAP"))}
+        defaults["advance_ceiling"]=0
+        cfg=json.loads(pathlib.Path(config_path).read_text()) if config_path else defaults
+        if not isinstance(cfg,dict) or set(cfg)!={"maxrtd","retmax","armap","advance_ceiling"}:
+            raise ValueError("knock config requires maxrtd, retmax, armap, advance_ceiling")
+        if type(cfg["advance_ceiling"]) is not int or not -40<=cfg["advance_ceiling"]<=108:
+            raise ValueError("advance ceiling outside stock signed clamp range")
+        # Bench fixtures only: values are raw bytes, not engine calibration.
+        content="EnhancedBoostAdvanceCeiling: dc.b $"+format(cfg["advance_ceiling"]&255,"02X")+"\n"
+        for key,label in (("maxrtd","EnhancedBoostMaxrtd"),("retmax","EnhancedBoostRetmax"),("armap","EnhancedBoostArmap")):
+            vals=cfg[key]
+            if not isinstance(vals,list) or len(vals)!=3 or any(type(v) is not int or not 0<=v<=127 for v in vals):
+                raise ValueError(key+" requires three unsigned raw values 0..127")
+            content+=label+":\n        dc.b $03\n"
+            for i,(x,nx) in enumerate(((0,128),(128,255))):
+                slope=((vals[i+1]-vals[i])*256)//(nx-x)
+                content+="        dc.b "+",".join("$"+format(v,"02X") for v in (x,vals[i],(slope>>8)&255,slope&255))+"\n"
+            content+="        dc.b $FF,$"+format(vals[2],"02X")+"\n"
+        (src/f"enhanced_knock_cal_{variant}.inc").write_text(content,encoding="utf-8")
+        (src/f"enhanced_knock_cal_{variant}.json").write_text(json.dumps(cfg,indent=2)+"\n",encoding="utf-8")
+        replace_once(cal,"dcb.b   $E000-EnhancedEnrichmentEnd,$FF",
+                     'include "enhanced_knock16.asm"\n        dcb.b   $E000-EnhancedKnockEnd,$FF')
+
 def at(address):
     return address - START
 
@@ -491,7 +564,7 @@ def baro_calls(stock):
         raise RuntimeError(f"Expected two BARO BSRs; found {sites}")
     return sites
 
-def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=False, cfg=None, enrichment16=False):
+def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=False, cfg=None, enrichment16=False, knock16=False):
     if len(stock) != len(image) or len(image) != 0xEE00:
         raise RuntimeError("ROM size changed")
     if stock[at(ENTRY):at(ENTRY)+11] != OLD:
@@ -597,6 +670,28 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=Fa
                 allowed.update((i+1,i+2))
             if len(targets)!=1:
                 raise RuntimeError("MAPFAC call sites must share target")
+    if knock16:
+        targets=set()
+        for sig,lo,hi in (("CE BB BE BD FA 9D",0x8926,0x897E),
+                          ("CE BB C9 BD FA 9D",0xACD9,0xAD7F),
+                          ("CE BB D4 BD FA 9D",0xA94A,0xA97A)):
+            hits=[i+3 for i in range(at(lo),at(hi)) if stock[i:i+6]==bytes.fromhex(sig)]
+            if len(hits)!=1:
+                raise RuntimeError("unexpected knock lookup signature "+sig)
+            i=hits[0]
+            target=int.from_bytes(image[i+1:i+3],"big")
+            if image[i]!=0xBD or not 0xDA0C<target<0xE000:
+                raise RuntimeError("invalid knock lookup hook")
+            targets.add(target)
+            allowed.update((i+1,i+2))
+        if len(targets)!=1:
+            raise RuntimeError("knock lookup targets differ")
+        i=at(0x7B7C)
+        if stock[i:i+3]!=bytes.fromhex("BD 68 87") or image[i]!=0xBD:
+            raise RuntimeError("unexpected final spark signature")
+        if not 0xDA0C<int.from_bytes(image[i+1:i+3],"big")<0xE000:
+            raise RuntimeError("final spark hook outside extension")
+        allowed.update((i+1,i+2))
     for i, (a, b) in enumerate(zip(stock, image)):
         if a != b and i not in allowed:
             raise RuntimeError(f"Unexpected ROM modification at {i+START:04X}")
@@ -610,7 +705,7 @@ def assemble(vasm, src, variant, output):
                     str(src / f"fcc_{variant}.asm")], check=True)
     return output.read_bytes()
 
-def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None):
+def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None, knock16=False, knock_config=None):
     if base == "B4CC":
         src = ROOT / "src"
         meta = json.loads((ROOT / "annotations/variants.json").read_text())
@@ -620,7 +715,7 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
     if fuel16 and base != "B4CC":
         raise ValueError("stage 2 fuel16 currently supports B4CC only")
     vasm = find_vasm()
-    stage = "enrichment16" if enrichment16 else "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
+    stage = "knock16" if knock16 else "enrichment16" if enrichment16 else "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
     output = ROOT / ("build/enhanced-"+stage) / base
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fcc-map16-") as tmp:
@@ -636,6 +731,8 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
             patch_pressure16(modified, list(variants or meta), p, cfg)
         if enrichment16:
             patch_enrichment16(modified,list(variants or meta),enrichment_table)
+        if knock16:
+            patch_knock16(modified,list(variants or meta),knock_config)
         for variant in variants or meta:
             if variant not in meta:
                 raise ValueError(f"Unknown {base} variant: {variant}")
@@ -650,8 +747,10 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
                 shutil.copyfile(modified / f"enhanced_pressure_cal_{variant}.inc", modified / "enhanced_pressure_cal.inc")
             if enrichment16:
                 shutil.copyfile(modified / f"enhanced_enrichment_cal_{variant}.inc", modified / "enhanced_enrichment_cal.inc")
+            if knock16:
+                shutil.copyfile(modified / f"enhanced_knock_cal_{variant}.inc", modified / "enhanced_knock_cal.inc")
             image = bytearray(assemble(vasm, modified, variant, tmp/"modified.bin"))
-            validate_diff(stock, image, base, fuel16, spark16, pressure16, cfg, enrichment16)
+            validate_diff(stock, image, base, fuel16, spark16, pressure16, cfg, enrichment16, knock16)
             image[at(CHECK)] = (image[at(CHECK)] + image[at(0xB805)] - checksum(image)) & 255
             if checksum(image) != image[at(0xB805)]:
                 raise RuntimeError("checksum correction failed")
@@ -671,6 +770,8 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
                 path.with_suffix(".pressure.json").write_text(json.dumps(cfg,indent=2)+"\n")
             if enrichment16:
                 shutil.copyfile(modified / f"enhanced_enrichment_cal_{variant}.json", path.with_suffix(".enrichment.json"))
+            if knock16:
+                shutil.copyfile(modified / f"enhanced_knock_cal_{variant}.json", path.with_suffix(".knock.json"))
             print(f"{base}/{variant}: {used} bytes in ROM gap; checksum OK; {path}")
             print("SHA-256:", hashlib.sha256(image).hexdigest())
 
@@ -688,6 +789,8 @@ def main():
     parser.add_argument("--pressure-config", help="JSON pressure/ADC limits for bench-only stage")
     parser.add_argument("--enrichment16", action="store_true", help="experimental B4CC stage 5, implies pressure16")
     parser.add_argument("--enrichment-table", help="custom JSON WOT table and pressure fractions")
+    parser.add_argument("--knock16", action="store_true", help="experimental B4CC stage 6, implies enrichment16")
+    parser.add_argument("--knock-config", help="explicit bench-only knock curve and signed spark ceiling JSON")
     parser.add_argument("--bench-only", action="store_true",
                         help="acknowledge that the output is NOT boost-ready or road-tested")
     args = parser.parse_args()
@@ -698,6 +801,10 @@ def main():
         parser.error("building modified images requires --bench-only")
     if args.base == "ALL" and args.variants:
         parser.error("do not specify individual variants with ALL")
+    if args.knock16:
+        args.enrichment16 = True
+    if args.knock_config and not args.knock16:
+        parser.error("--knock-config requires --knock16")
     if args.enrichment16:
         args.pressure16 = True
     if args.enrichment_table and not args.enrichment16:
@@ -717,7 +824,7 @@ def main():
     p = load_profile(args.profile)
     cfg = pressure_config(p, args.pressure_config) if args.pressure16 else None
     for base in GAPS if args.base == "ALL" else [args.base]:
-        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table)
+        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table, args.knock16, args.knock_config)
 
 if __name__ == "__main__":
     main()
