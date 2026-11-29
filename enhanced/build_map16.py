@@ -164,6 +164,25 @@ def pressure_self_test():
                     count+=1
     print(f"PASS: {count} pressure/restore model vectors; {len(cases)} boundary cases")
 
+def enrichment_self_test():
+    count=0
+    for y in (0,1,255,256,1023,4095,32767,65535):
+        for mode in range(256):
+            for stock in (0,222,254,255):
+                frac=mode-1 if mode else stock
+                result=min(65535,(y if mode else 0)+(y*frac+128)//256)
+                expected=min(65535,(y*(255+mode if mode else stock)+128)//256)
+                assert result==expected
+                count+=1
+    selection=0
+    for pressure in range(732):
+        for throttle in (False,True):
+            actual="boost" if pressure>>8 else "stock-wot" if throttle else "stock-pte"
+            expected="boost" if pressure>255 else "stock-wot" if throttle else "stock-pte"
+            assert actual==expected
+            selection+=1
+    print(f"PASS: {count} MAPFAC scale model vectors; {selection} WOT selection vectors")
+
 def self_test():
     profiles = list(PROFILES.values()) + [
         {"slope_q8": s, "offset_q8": o, "max_counts": m}
@@ -183,6 +202,7 @@ def self_test():
     fuel_self_test()
     spark_self_test()
     pressure_self_test()
+    enrichment_self_test()
     print("This is a mathematical model test, not an assembled-code or hardware test.")
 
 def calibration(p):
