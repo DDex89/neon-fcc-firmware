@@ -31,7 +31,7 @@ calls `DRBFunctionTable[command - $10]`.
 | `$12` | `SetupHiSpeedDataTransfer` | Switches the SCI to 62500 baud for fast logging | [code] |
 | `$13` | `SetupATM` | Starts actuator test *n* (parameter, up to `$40`); refused while the engine runs | [code] |
 | `$14` | `SendDiagnosticDataToSCI` | Sends a live data value by ID (parameter below `$40`) | [code] |
-| `$15` | `SendECUIDToSCI` | Reads an EEPROM byte (address from the two parameters) | [code] |
+| `$15` | `SendECUIDToSCI` | Reads one byte at a 16-bit address (including RAM and ROM); EEPROM-range reads are gated by PPROG bit 1 | [code] |
 | `$16` | `SendConstValues` | Constant / EEPROM values; parameter `$80` checks `PPROG` | [inferred] |
 | `$17` | `ClearErrorCodes` | Clears the stored faults and the freeze frame | [code] |
 | `$18`, `$19`, `$24` | `DRB_Return` | No function | [code] |
