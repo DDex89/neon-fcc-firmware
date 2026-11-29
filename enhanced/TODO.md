@@ -12,6 +12,8 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 - [ ] Full listing/control-flow audit, ISR timing/nesting and hardware bench validation. The current isolated interpreter is not a full ECU simulator.
 - [ ] Instruction-level register/CCR, interrupt deadline, stack, fault/recovery and scanner tests.
 
+- [x] Publish two hash-verified pre-alpha images for isolated ECU bench testing, with risks and test instructions in [test-binaries](test-binaries/README.md). No live-engine release.
+
 ## Deferred: 3-bar absolute and beyond
 
 Standalone archived ASM: [Future Experiment — OBD16 extended](experiments/obd16_extended_future.asm). It is deliberately excluded from the main builder and CI; it is an alternative to code/obd16.asm, not a second include.
