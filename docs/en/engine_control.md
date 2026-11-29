@@ -106,8 +106,8 @@ Most maps are 3D tables whose axes are 0-255 coordinates produced by transfer cu
 | Curve | Input -> output | Used by |
 |---|---|---|
 | `RPMSCL` | engine RPM -> column coordinate (`RPMRescaledfor3D`) | all RPM x MAP maps |
-| `MAPHI` | MAP -> row coordinate (`MAPRescaledfor3D`) | PRTTBL, HOTMRP, WOTMRP |
-| `MAPWOT` | MAP -> row coordinate for WOT enrichment | WOTENR |
+| `MAPHI` | MAP -> row coordinate (`MAPRescaledfor3D`) | PRTTBL, HOTMRP |
+| `MAPWOT` | MAP -> row coordinate for WOT enrichment / advance | WOTENR, WOTMRP |
 | `MAPPTE` | MAP -> row coordinate for part-throttle enrichment | PTEADJ |
 | `MAPHIP`, `MAPHII` | MAP -> row coordinate, off idle / idle | CLDLDP, CLDLDI |
 | `MAPMOD` | MAP -> coordinate for the cold/base advance map | BASADV |
@@ -135,8 +135,8 @@ sampled at the same crank angle and is computed once per cylinder event.
 ### Running
 
 ```
-air      = (MAP - MAPMIN) x DFPART / 2
-base_pw  = air + air x PRTTBL(rpm, map) / 256
+T        = max(MAP - MAPMIN, 0) x DFPART
+base_pw  = min(65535, floor(T/2) + round(T x PRTTBL(rpm, map) / 256))
 pw       = base_pw x throttle_enrichment x SumOfFuelModifiers  (+ knock enrichment)
          + pump-shot pulse
 pw       = max(pw, decaying start pulse)        while the start flag is set
@@ -212,11 +212,11 @@ main       = WOTMRP(rpm, MAPWOT)                         at wide open throttle (
 advance    = main + correction + ADVNGM(vacuum vs baro)
            - adaptive retard (ARRPM + ARMAP) x AdaptiveRetardIndex
            - TPS retard (TPSRT1 / TPSRT2) - speed retard (RETSPD) - delta-RPM retard
-           limited by MaxAdvanceLookup and by the minimum-advance clamp
+           with signed-byte saturation in the stock calculation
 ```
 
 `MaxAdvanceLookup` is the WOT map value; at part throttle with MAP at or above the `RPMMAP` switch
-point it is lowered to the part-throttle value. Every step saturates to a signed byte.
+point it is lowered to the part-throttle value if the unsigned comparison allows it. The RAM cross-reference shows no separate reader enforcing this as a final ignition ceiling.
 
 **Idle** (`CalculateIdleAdvance`): `HOTMRP` + charge-air / MAP correction `IDLIAT x ILDMAP` + coolant
 corrections `IDLADV` / `IDLAD2` + a closed-loop trim from the O2 feedback counter (`ADO2C1`,
@@ -272,7 +272,7 @@ Fuel is cut for whole engine revolutions:
 - **Rev limiter:** `REVLMT5` / `REVLMT6` (RPM / 32).
 - **Speed limiter:** `SPDLMH` / `SPDLML`.
 - **Limp-mode limits** when the MAP or TPS signal is bad (`REVLMT` .. `REVLMT4`).
-- **MAP / "overboost" cut-off** (`MPSHFT`, `MPSHFA`, `TRNTIM`), inherited from the turbo code.
+- **MAP / "overboost" cut-off** (`MPSHFT`, `MPSHFA`, `TRNTIM`), inherited from the turbo code. The tested difference is MAP - BARO: below MPSHFT the timer reloads; above MPSHFT + MPSHFA the cut is immediate (strict comparison); otherwise the TRNTIM countdown decrements until zero.
 
 ## Emissions
 
