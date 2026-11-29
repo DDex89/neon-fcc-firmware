@@ -243,9 +243,9 @@ that the main loop prepares every 10.75 ms.
 
 Speed-density calculation:
 1. MAP is rescaled through MAPHI to the row coordinate of the 3D tables (MAPRescaledfor3D).
-2. Temp5 = (MAP - MAPMIN) x DFPART / 2: air mass proportional to manifold pressure.
-3. PRTTBL (RPM x MAP, 3D) adds a volumetric-efficiency style correction:
-   base = Temp5 + Temp5 x PRTTBL / 256 (saturated at $FFFF) -> BaseInjectorPulsewidthX.
+2. T = max(MAP - MAPMIN, 0) x DFPART; Temp5 = floor(T/2). The full T is saved on the stack.
+3. PRTTBL (RPM x MAP, 3D) adds a correction to the half-product:
+   base = min(65535, Temp5 + round(T x PRTTBL / 256)) -> BaseInjectorPulsewidthX.
 4. The throttle-enrichment factor (part throttle / WOT blend, scaled by WOTMUL) is combined with
    BaseFuelModifier, then multiplied by SumOfFuelModifiers (temperature, barometric, charge-air,
    closed-loop and adaptive corrections) and by the base pulse width.
@@ -363,7 +363,7 @@ Off-idle advance: main map, vacuum adder, adaptive retard and the retard functio
 1. MaxAdvanceLookup = WOTMRP(RPM, MAPWOT(MAP)).
 2. Wide open throttle (BitFlags65 bit 0): advance = WOTMRP + Temp0.
    Part throttle: advance = HOTMRP + ADOTFN(off-throttle enrichment timer) + Temp0; when MAP is at
-   or above the RPMMAP switch point, MaxAdvanceLookup is lowered to this value if it is smaller.
+   or above the RPMMAP switch point, MaxAdvanceLookup is lowered if the unsigned comparison allows it. No separate reader enforces this variable as a final ignition ceiling.
 3. ADVNGM adds advance from manifold vacuum relative to baro (when BitFlags66 bit 0 is set).
 4. Adaptive retard: (ARRPM + ARMAP) scaled by AdaptiveRetardIndex -> AdaptiveRetardValue_A.
 5. Falls into CheckForOtherRetardFactors: TPS retard (TPSRT1 without / TPSRT2 with adaptive retard,
