@@ -391,6 +391,71 @@ def patch_pressure16(src, variants, p, cfg):
         replace_once(cal,"dcb.b   $E000-EnhancedSparkEnd,$FF",
                      'include "enhanced_overboost16.asm"\n        dcb.b   $E000-EnhancedPressureEnd,$FF')
 
+def patch_enrichment16(src, variants, table_path):
+    ram=src/"inc/ram.inc"
+    s=ram.read_text(encoding="utf-8")
+    if re.search(r"\bequ\s+\$0467\b",s,re.I):
+        raise RuntimeError("enrichment RAM collision")
+    with ram.open("a",encoding="utf-8") as f:
+        f.write("\nBoostFuelPressureMode equ $0467\n")
+    path=src/"code/19_fuel_modifiers.asm"
+    s=path.read_text(encoding="utf-8")
+    pattern=r"(^L7402:\n)[ \t]*brclr[ \t]+<BitFlags65,#\$01,PTESaveFractionToThrottleFactor[^\n]*"
+    s,n=re.subn(pattern,r"\g<1>        jmp     >EnhancedWotSelect\n        nop\nEnhancedWotStock:",s,flags=re.M)
+    if n!=1:
+        raise RuntimeError("WOT branch anchor mismatch")
+    pattern=r"(^[ \t]*ldx[ \t]+#WOTENR_WOTEnrichmentFromRPMAndMAP[^\n]*\n[ \t]*jsr[ \t]+>Lookup3DTableRoutine_2[^\n]*\n)"
+    s,n=re.subn(pattern,r"\g<1>EnhancedWotPostLookup:\n",s,flags=re.M)
+    if n!=1:
+        raise RuntimeError("WOT lookup anchor mismatch")
+    pattern=r"(^[ \t]*ldx[ \t]+#MAPFAC_FuelPressureFactor[^\n]*\n[ \t]*jsr[ \t]+>)Lookup4ByteTable\b"
+    s,n=re.subn(pattern,r"\g<1>EnhancedMapfacUpdate",s,flags=re.M)
+    if n!=1:
+        raise RuntimeError("MAPFAC lookup anchor mismatch")
+    path.write_text(s,encoding="utf-8")
+    for name in ("19_fuel_modifiers.asm","20_crank_cam_fuel.asm"):
+        path=src/"code"/name
+        s=path.read_text(encoding="utf-8")
+        s,n=re.subn(r"(^[ \t]*ldaa[ \t]+>FuelPressureFactor[^\n]*\n[ \t]*jsr[ \t]+>)ScaleYbyA\b",
+                     r"\g<1>EnhancedMapfacScale",s,flags=re.M)
+        if n!=1:
+            raise RuntimeError("MAPFAC consumer anchor mismatch "+name)
+        path.write_text(s,encoding="utf-8")
+    shutil.copyfile(HERE/"code/enrichment16.asm",src/"enhanced_enrichment16.asm")
+    if table_path and len(variants)!=1:
+        raise ValueError("custom enrichment requires one part number")
+    for variant in variants:
+        cal=src/f"cal/{variant}.asm"
+        original=cal.read_text(encoding="utf-8")
+        rows=re.findall(r"^\s*dc\.b\s+([^;\n]+); row (\d+)\s*$",
+                        original.split("WOTENR_WOTEnrichmentFromRPMAndMAP:",1)[1].split("; ===",1)[0],re.M)
+        if len(rows)!=9 or rows[-1][1]!="8":
+            raise RuntimeError("unexpected WOTENR shape")
+        last=[int(v.strip().lstrip("$"),16) for v in rows[-1][0].split(",")]
+        cfg=json.loads(pathlib.Path(table_path).read_text()) if table_path else {
+            "wot":[last[:] for _ in range(9)],"pressure_fraction":[0,0,0]}
+        if not isinstance(cfg,dict) or set(cfg)!={"wot","pressure_fraction"}:
+            raise ValueError("enrichment JSON requires wot and pressure_fraction")
+        table, frac=cfg["wot"],cfg["pressure_fraction"]
+        if (not isinstance(table,list) or len(table)!=9 or any(not isinstance(row,list) or len(row)!=17 or
+            any(type(v) is not int or not 0<=v<=255 for v in row) for row in table)):
+            raise ValueError("WOT table must be 9x17 unsigned bytes")
+        if (not isinstance(frac,list) or len(frac)!=3 or any(type(v) is not int or not 0<=v<=254 for v in frac)
+            or frac!=sorted(frac)):
+            raise ValueError("pressure_fraction requires three nondecreasing integers 0..254")
+        # Use floor slopes so interpolation cannot overshoot the endpoint.
+        content="EnhancedBoostWotTable:\n        dc.b $09,$11,$00\n"
+        content+="".join("        dc.b "+",".join("$"+format(v,"02X") for v in row)+"\n" for row in table)
+        content+="EnhancedBoostMapfacCurve:\n        dc.b $03\n"
+        for i,(x,next_x) in enumerate(((0,128),(128,255))):
+            slope=(frac[i+1]-frac[i])*256//(next_x-x)
+            content+="        dc.b "+",".join("$"+format(v,"02X") for v in (x,frac[i],slope>>8,slope&255))+"\n"
+        content+="        dc.b $FF,$"+format(frac[2],"02X")+"\n"
+        (src/f"enhanced_enrichment_cal_{variant}.inc").write_text(content,encoding="utf-8")
+        (src/f"enhanced_enrichment_cal_{variant}.json").write_text(json.dumps(cfg,indent=2)+"\n",encoding="utf-8")
+        replace_once(cal,"dcb.b   $E000-EnhancedPressureEnd,$FF",
+                     'include "enhanced_enrichment16.asm"\n        dcb.b   $E000-EnhancedEnrichmentEnd,$FF')
+
 def at(address):
     return address - START
 
@@ -406,7 +471,7 @@ def baro_calls(stock):
         raise RuntimeError(f"Expected two BARO BSRs; found {sites}")
     return sites
 
-def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=False, cfg=None):
+def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=False, cfg=None, enrichment16=False):
     if len(stock) != len(image) or len(image) != 0xEE00:
         raise RuntimeError("ROM size changed")
     if stock[at(ENTRY):at(ENTRY)+11] != OLD:
@@ -489,6 +554,29 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=Fa
             if image[at(address)]!=value:
                 raise RuntimeError("pressure calibration mismatch")
             allowed.add(at(address))
+    if enrichment16:
+        i=at(0x7402)
+        if stock[i:i+4]!=bytes.fromhex("13 65 01 38") or image[i]!=0x7E or image[i+3]!=0x01:
+            raise RuntimeError("WOT branch footprint mismatch")
+        if not 0xDA0C<int.from_bytes(image[i+1:i+3],"big")<0xE000:
+            raise RuntimeError("WOT dispatcher target outside extension")
+        allowed.update(range(i,i+4))
+        for sig,lo,hi,n in (("CE BE BA BD FA 9D",0x781B,0x7832,1),
+                            ("B6 04 52 BD FA CF",0x7300,0x8C00,2)):
+            hits=[i+3 for i in range(at(lo),at(hi)) if stock[i:i+6]==bytes.fromhex(sig)]
+            if len(hits)!=n:
+                raise RuntimeError("unexpected MAPFAC binary call count")
+            targets=set()
+            for i in hits:
+                if image[i]!=0xBD:
+                    raise RuntimeError("MAPFAC must retain JSR")
+                target=int.from_bytes(image[i+1:i+3],"big")
+                if not 0xDA0C<target<0xE000:
+                    raise RuntimeError("MAPFAC target outside extension")
+                targets.add(target)
+                allowed.update((i+1,i+2))
+            if len(targets)!=1:
+                raise RuntimeError("MAPFAC call sites must share target")
     for i, (a, b) in enumerate(zip(stock, image)):
         if a != b and i not in allowed:
             raise RuntimeError(f"Unexpected ROM modification at {i+START:04X}")
@@ -502,7 +590,7 @@ def assemble(vasm, src, variant, output):
                     str(src / f"fcc_{variant}.asm")], check=True)
     return output.read_bytes()
 
-def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None):
+def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None):
     if base == "B4CC":
         src = ROOT / "src"
         meta = json.loads((ROOT / "annotations/variants.json").read_text())
@@ -512,7 +600,7 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
     if fuel16 and base != "B4CC":
         raise ValueError("stage 2 fuel16 currently supports B4CC only")
     vasm = find_vasm()
-    stage = "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
+    stage = "enrichment16" if enrichment16 else "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
     output = ROOT / ("build/enhanced-"+stage) / base
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fcc-map16-") as tmp:
@@ -526,6 +614,8 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
             patch_spark16(modified, list(variants or meta), spark_table)
         if pressure16:
             patch_pressure16(modified, list(variants or meta), p, cfg)
+        if enrichment16:
+            patch_enrichment16(modified,list(variants or meta),enrichment_table)
         for variant in variants or meta:
             if variant not in meta:
                 raise ValueError(f"Unknown {base} variant: {variant}")
@@ -538,8 +628,10 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
                 shutil.copyfile(modified / f"enhanced_boost_spark_{variant}.inc", modified / "enhanced_boost_spark.inc")
             if pressure16:
                 shutil.copyfile(modified / f"enhanced_pressure_cal_{variant}.inc", modified / "enhanced_pressure_cal.inc")
+            if enrichment16:
+                shutil.copyfile(modified / f"enhanced_enrichment_cal_{variant}.inc", modified / "enhanced_enrichment_cal.inc")
             image = bytearray(assemble(vasm, modified, variant, tmp/"modified.bin"))
-            validate_diff(stock, image, base, fuel16, spark16, pressure16, cfg)
+            validate_diff(stock, image, base, fuel16, spark16, pressure16, cfg, enrichment16)
             image[at(CHECK)] = (image[at(CHECK)] + image[at(0xB805)] - checksum(image)) & 255
             if checksum(image) != image[at(0xB805)]:
                 raise RuntimeError("checksum correction failed")
@@ -557,6 +649,8 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
                 shutil.copyfile(modified / f"enhanced_boost_spark_{variant}.json", path.with_suffix(".spark.json"))
             if pressure16:
                 path.with_suffix(".pressure.json").write_text(json.dumps(cfg,indent=2)+"\n")
+            if enrichment16:
+                shutil.copyfile(modified / f"enhanced_enrichment_cal_{variant}.json", path.with_suffix(".enrichment.json"))
             print(f"{base}/{variant}: {used} bytes in ROM gap; checksum OK; {path}")
             print("SHA-256:", hashlib.sha256(image).hexdigest())
 
@@ -572,6 +666,8 @@ def main():
     parser.add_argument("--spark-table", help="custom signed 9x17 JSON table for one part number")
     parser.add_argument("--pressure16", action="store_true", help="experimental B4CC BARO and overboost stage (implies --spark16)")
     parser.add_argument("--pressure-config", help="JSON pressure/ADC limits for bench-only stage")
+    parser.add_argument("--enrichment16", action="store_true", help="experimental B4CC stage 5, implies pressure16")
+    parser.add_argument("--enrichment-table", help="custom JSON WOT table and pressure fractions")
     parser.add_argument("--bench-only", action="store_true",
                         help="acknowledge that the output is NOT boost-ready or road-tested")
     args = parser.parse_args()
@@ -582,6 +678,10 @@ def main():
         parser.error("building modified images requires --bench-only")
     if args.base == "ALL" and args.variants:
         parser.error("do not specify individual variants with ALL")
+    if args.enrichment16:
+        args.pressure16 = True
+    if args.enrichment_table and not args.enrichment16:
+        parser.error("--enrichment-table requires --enrichment16")
     if args.pressure16:
         args.spark16 = True
     if args.pressure_config and not args.pressure16:
@@ -597,7 +697,7 @@ def main():
     p = load_profile(args.profile)
     cfg = pressure_config(p, args.pressure_config) if args.pressure16 else None
     for base in GAPS if args.base == "ALL" else [args.base]:
-        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg)
+        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table)
 
 if __name__ == "__main__":
     main()
