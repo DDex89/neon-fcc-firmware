@@ -16,7 +16,7 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 
 ## Engine validation preparation
 
-- [x] Separate stock-scale ABI baseline and differential test source: [engine-test](engine-test/README.md).
+- [x] Separate stock-scale ABI baseline assembled; 4,608 differential instruction comparisons passed: [engine-test](engine-test/README.md).
 - [ ] Actual bench waveform, timing, stack and fault validation before any engine run.
 - [ ] Obtain exact engine/ECU, MAP sensor and fuel-system data; develop separately calibrated 255 kPa candidate.
 
