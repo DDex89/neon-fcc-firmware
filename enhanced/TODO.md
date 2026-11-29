@@ -1,0 +1,20 @@
+# FCC Enhanced — TODO
+
+## Main release: 255 kPa absolute
+
+Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nominal, displayed as 255 kPa by standard Mode 01 PID 0B). 255 kPa is the diagnostic encoding limit, not an operating boost target. Sensor transfer function and independent protective cutoffs must be established before engine use. Keep original Mode 01 dispatch and supported-PID bitmap unchanged; no extended PID or custom scaled diagnostic in this release.
+
+## Deferred: 3-bar absolute and beyond
+
+Previous experimental native OBD16 implementation is preserved in Git at [4207ff7](https://github.com/DDex89/neon-fcc-firmware/tree/4207ff773d7398c40beeb7fd26b8b0de8c589e31/enhanced), including its dispatcher, PID 33/87 handlers, builder and documentation. This is a source checkpoint, not an assembled/validated release.
+
+- [ ] Establish a verified 255 kPa baseline (assembly, ROM placement, instruction/CCR and stack tests, bench diagnostics).
+- [ ] Add an explicit separate 300 kPa build profile; do not change the main profile. Validate the real sensor's ADC transfer curve, electrical limits and headroom; do not equate sensor saturation with a safe cutoff.
+- [ ] Lift the main build cap only in the separate experimental configuration. Existing MAP16, 24-bit fuel arithmetic, pressure protection, boost axis, and Q11.5 history were designed with wider internal ranges; recheck actual arithmetic, table boundaries, diagnostic coherence, faults and protection against the chosen range. Recalibrate against real sensor/engine data; never reuse synthetic bench fixtures as engine calibration.
+- [ ] Keep standard PID 0B in actual absolute kPa, saturating at 255. Never silently halve its value.
+- [ ] Evaluate extended diagnostics only as a separate option: restore standards-based PID 87 and the required supported-PID pages if the existing scanner actually supports them. PID 33 may be useful for BARO if supported. Verify the previously experimental dispatcher and response length against actual ISO transport before enabling.
+- [ ] Alternative for legacy dataloggers: explicitly named proprietary read-only channel, preferably via an existing logger's configurable SCI memory/channel definition (no new protocol unless needed). A one-byte absolute-pressure channel at 2 kPa/count would represent 0..510 kPa; logger must decode raw x 2 kPa. A two-byte raw MAP channel is preferable when supported. If using gauge pressure instead, define the signed/offset format and BARO validity explicitly. Do not repurpose an unrelated standard OBD PID or confuse absolute and gauge pressure. These channels are deferred, not enabled in main.
+- [ ] For any range beyond 3 bar, omit added diagnostics from the main build; evaluate separate extended channels only on demand. No commitment to 5-bar calibration or engine operation.
+- [ ] Test both modes with the actual scanner/datalogger and document limits, scaling, saturation and units. Check stock SCI and Mode 02 freeze frame separately (they remain legacy in the current main build).
+- [ ] Keep CI manual: one main smoke build first; wide-range regression only when the separate extension is being developed.
+
