@@ -199,6 +199,45 @@ def patch_fuel16(src, variants, table_path):
                      'include "enhanced_fuel16.asm"\n'
                      '        dcb.b   $E000-EnhancedFuelEnd,$FF')
 
+def patch_spark16(src, variants, table_path):
+    """Spark16 shares the Fuel16 ROM extension, without changing OEM maps."""
+    shutil.copyfile(HERE / "code/spark16.asm", src / "enhanced_spark16.asm")
+    path = src / "code/26_spark_advance.asm"
+    s = path.read_text(encoding="utf-8")
+    pattern = (r"(^[ \t]*ldx[ \t]+#(?:HOTMRP_AdvanceFromMAPAndRPMWarmIdlePart|"
+               r"WOTMRP_AdvanceFromMAPAndRPMWarmFull)[^\n]*\n[ \t]*jsr[ \t]+>)"
+               r"Lookup3DTableRoutine_2\b")
+    s, n = re.subn(pattern, r"\g<1>EnhancedSparkLookup", s, flags=re.M)
+    if n != 3:
+        raise RuntimeError(f"Expected exactly three main spark map lookups, got {n}")
+    path.write_text(s, encoding="utf-8")
+    if table_path and len(variants) != 1:
+        raise ValueError("a custom spark table requires exactly one part number")
+    for variant in variants:
+        cal = src / f"cal/{variant}.asm"
+        # Zero-filled synthetic bench fixture: NOT a calibrated ignition map.
+        table = json.loads(pathlib.Path(table_path).read_text()) if table_path else [[0]*17 for _ in range(9)]
+        if (not isinstance(table,list) or len(table)!=9 or
+            any(not isinstance(row,list) or len(row)!=17 or
+                any(type(v) is not int or not -128<=v<=127 for v in row) for row in table)):
+            raise ValueError("spark table must be 9 rows x 17 signed byte values (-128..127)")
+        content = "EnhancedBoostSparkTable:\n        dc.b $09,$11,$80\n"
+        content += "".join("        dc.b "+",".join("$"+format(v&255,"02X") for v in row)+"\n" for row in table)
+        (src / f"enhanced_boost_spark_{variant}.inc").write_text(content, encoding="utf-8")
+        (src / f"enhanced_boost_spark_{variant}.json").write_text(json.dumps(table,indent=2)+"\n", encoding="utf-8")
+        replace_once(cal, "dcb.b   $E000-EnhancedFuelEnd,$FF",
+                     'include "enhanced_spark16.asm"\n'
+                     '        dcb.b   $E000-EnhancedSparkEnd,$FF')
+
+def spark_call_sites(stock):
+    # LDX #HOTMRP/WOTMRP followed by JSR Lookup3DTableRoutine_2, B4CC.
+    signatures = {bytes.fromhex("CE B8 29 BD B4 37"), bytes.fromhex("CE BA E6 BD B4 37")}
+    sites = [i+3 for i in range(at(0xA7AC),at(0xA91B))
+             if stock[i:i+6] in signatures]
+    if len(sites) != 3:
+        raise RuntimeError(f"Expected three stock spark call sites, got {sites}")
+    return sites
+
 def at(address):
     return address - START
 
@@ -214,7 +253,7 @@ def baro_calls(stock):
         raise RuntimeError(f"Expected two BARO BSRs; found {sites}")
     return sites
 
-def validate_diff(stock, image, base, fuel16=False):
+def validate_diff(stock, image, base, fuel16=False, spark16=False):
     if len(stock) != len(image) or len(image) != 0xEE00:
         raise RuntimeError("ROM size changed")
     if stock[at(ENTRY):at(ENTRY)+11] != OLD:
@@ -249,6 +288,18 @@ def validate_diff(stock, image, base, fuel16=False):
             raise RuntimeError("fuel replacement footprint incorrect")
         allowed.update(range(start,stop))
         allowed.update(extra)
+    if spark16:
+        targets = set()
+        for i in spark_call_sites(stock):
+            if image[i] != 0xBD:
+                raise RuntimeError("spark patch must retain JSR")
+            target = int.from_bytes(image[i+1:i+3], "big")
+            if not 0xDA0C < target < 0xE000 or image[at(target):at(target)+2] != bytes.fromhex("36 37"):
+                raise RuntimeError("spark dispatcher target outside extension or invalid")
+            targets.add(target)
+            allowed.update((i+1,i+2))
+        if len(targets)!=1:
+            raise RuntimeError("spark call sites must share one dispatcher")
     for i, (a, b) in enumerate(zip(stock, image)):
         if a != b and i not in allowed:
             raise RuntimeError(f"Unexpected ROM modification at {i+START:04X}")
@@ -262,7 +313,7 @@ def assemble(vasm, src, variant, output):
                     str(src / f"fcc_{variant}.asm")], check=True)
     return output.read_bytes()
 
-def build(base, variants, p, fuel16=False, boost_table=None):
+def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None):
     if base == "B4CC":
         src = ROOT / "src"
         meta = json.loads((ROOT / "annotations/variants.json").read_text())
@@ -272,7 +323,8 @@ def build(base, variants, p, fuel16=False, boost_table=None):
     if fuel16 and base != "B4CC":
         raise ValueError("stage 2 fuel16 currently supports B4CC only")
     vasm = find_vasm()
-    output = ROOT / ("build/enhanced-fuel16" if fuel16 else "build/enhanced-map16") / base
+    stage = "spark16" if spark16 else "fuel16" if fuel16 else "map16"
+    output = ROOT / ("build/enhanced-"+stage) / base
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fcc-map16-") as tmp:
         tmp = pathlib.Path(tmp)
@@ -281,6 +333,8 @@ def build(base, variants, p, fuel16=False, boost_table=None):
         patch_source(modified, base, p)
         if fuel16:
             patch_fuel16(modified, list(variants or meta), boost_table)
+        if spark16:
+            patch_spark16(modified, list(variants or meta), spark_table)
         for variant in variants or meta:
             if variant not in meta:
                 raise ValueError(f"Unknown {base} variant: {variant}")
@@ -289,13 +343,14 @@ def build(base, variants, p, fuel16=False, boost_table=None):
                 raise RuntimeError("stock SHA-256 mismatch")
             if fuel16:
                 shutil.copyfile(modified / f"enhanced_boost_table_{variant}.inc", modified / "enhanced_boost_table.inc")
+            if spark16:
+                shutil.copyfile(modified / f"enhanced_boost_spark_{variant}.inc", modified / "enhanced_boost_spark.inc")
             image = bytearray(assemble(vasm, modified, variant, tmp/"modified.bin"))
-            validate_diff(stock, image, base, fuel16)
+            validate_diff(stock, image, base, fuel16, spark16)
             image[at(CHECK)] = (image[at(CHECK)] + image[at(0xB805)] - checksum(image)) & 255
             if checksum(image) != image[at(0xB805)]:
                 raise RuntimeError("checksum correction failed")
             label = "stock" if p == STOCK else "custom"
-            stage = "fuel16" if fuel16 else "map16"
             path = output / f"{variant}-{stage}-{label}-BENCH-ONLY.bin"
             path.write_bytes(image)
             shutil.copyfile(tmp/"modified.lst", path.with_suffix(".lst"))
@@ -304,7 +359,9 @@ def build(base, variants, p, fuel16=False, boost_table=None):
             if fuel16:
                 shutil.copyfile(modified / f"enhanced_boost_table_{variant}.json", path.with_suffix(".boost.json"))
                 extra_used = max(i for i in range(at(0xDA0C), at(0xE000)) if image[i]!=255)-at(0xDA0C)+1
-                print(f"Fuel16 extension: {extra_used} bytes")
+                print(f"Fuel/Spark extension: {extra_used} bytes")
+            if spark16:
+                shutil.copyfile(modified / f"enhanced_boost_spark_{variant}.json", path.with_suffix(".spark.json"))
             print(f"{base}/{variant}: {used} bytes in ROM gap; checksum OK; {path}")
             print("SHA-256:", hashlib.sha256(image).hexdigest())
 
@@ -316,6 +373,8 @@ def main():
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--fuel16", action="store_true", help="experimental B4CC stage 2")
     parser.add_argument("--boost-table", help="custom 9x17 JSON table for one part number")
+    parser.add_argument("--spark16", action="store_true", help="experimental B4CC stage 3 (implies --fuel16)")
+    parser.add_argument("--spark-table", help="custom signed 9x17 JSON table for one part number")
     parser.add_argument("--bench-only", action="store_true",
                         help="acknowledge that the output is NOT boost-ready or road-tested")
     args = parser.parse_args()
@@ -326,13 +385,17 @@ def main():
         parser.error("building modified images requires --bench-only")
     if args.base == "ALL" and args.variants:
         parser.error("do not specify individual variants with ALL")
+    if args.spark16:
+        args.fuel16 = True
+    if args.spark_table and not args.spark16:
+        parser.error("--spark-table requires --spark16")
     if args.fuel16 and args.base != "B4CC":
         parser.error("--fuel16 is currently B4CC only")
     if args.boost_table and not args.fuel16:
         parser.error("--boost-table requires --fuel16")
     p = load_profile(args.profile)
     for base in GAPS if args.base == "ALL" else [args.base]:
-        build(base, args.variants, p, args.fuel16, args.boost_table)
+        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table)
 
 if __name__ == "__main__":
     main()
