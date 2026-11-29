@@ -2,14 +2,17 @@
 ; B4CC, after Pressure16. Legacy paths retained below MAP count 256.
 ; WOT enrichment uses the extended table independently of the throttle flag.
 EnhancedWotSelect:
-        ldaa    >MapPressure16
+        pshb
+        ldd     >MapPressure16
+        tsta
         bne     EnhancedWotBoost
+        pulb
         brset   <BitFlags65,#$01,EnhancedWotLegacy
         jmp     >PTESaveFractionToThrottleFactor
 EnhancedWotLegacy:
         jmp     >EnhancedWotStock
 EnhancedWotBoost:
-        ldd     >MapPressure16
+        ins
         jsr     >EnhancedEnrichmentAxis
         ldab    <RPMRescaledfor3D
         ldx     #EnhancedBoostWotTable
@@ -37,11 +40,10 @@ EnhancedEnrichmentAxisFull:
         rts
 
 ; Replaces MAPFAC lookup call only. A/X = original vacuum lookup args.
-; Publish legacy value before the single-byte boost-mode selector.
+; Compute both values before publishing the pair with IRQs masked.
 ; 0 = legacy Q8; 1..255 = extended Q8 factor 256..510.
 EnhancedMapfacUpdate:
         jsr     >Lookup4ByteTable
-        staa    >FuelPressureFactor
         psha
         ldd     >MapPressure16
         cpd     #$00FF
@@ -50,12 +52,16 @@ EnhancedMapfacUpdate:
         ldx     #EnhancedBoostMapfacCurve
         jsr     >Lookup4ByteTable
         inca
-        staa    >BoostFuelPressureMode
-        pula
-        rts
+        tab
+        bra     EnhancedMapfacPublish
 EnhancedMapfacLegacy:
-        clr     >BoostFuelPressureMode
+        clrb
+EnhancedMapfacPublish:
         pula
+        sei
+        staa    >FuelPressureFactor
+        stab    >BoostFuelPressureMode
+        cli
         rts
 
 ; Replaces both ScaleYbyA calls immediately following FuelPressureFactor load.
