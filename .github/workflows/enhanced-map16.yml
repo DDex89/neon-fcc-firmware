@@ -1,21 +1,25 @@
 name: Enhanced MAP16 (experimental)
 
+# Manual only: avoid compiling vasm and rebuilding ROMs on each development commit.
 on:
-  push:
-    paths:
-      - 'enhanced/**'
-      - 'src/**'
-      - 'src_b559/**'
-      - 'src_b4f3/**'
-      - 'src_b4c2/**'
-      - 'annotations/**'
-      - 'tools/build.py'
-      - '.github/workflows/enhanced-map16.yml'
   workflow_dispatch:
+    inputs:
+      scope:
+        description: "Smoke: one B4CC Spark16 ROM; Full: all development regression targets"
+        type: choice
+        options:
+          - smoke
+          - full
+        default: smoke
+
+concurrency:
+  group: enhanced-map16-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
       - name: Build vasm (same revision as stock workflow)
@@ -25,17 +29,12 @@ jobs:
           git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
           make CPU=6800 SYNTAX=mot -j2
           echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
-      - name: Arithmetic model
-        run: python3 enhanced/build_map16.py --self-test
-      - name: Assemble all 17 stock-profile Enhanced variants
-        run: python3 enhanced/build_map16.py --base ALL --bench-only
-      - name: Assemble synthetic extended-range examples
+      - name: B4CC Spark16 smoke test (includes stock SHA and arithmetic tests)
+        run: python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-300 --bench-only
+      - name: Full regression (only on explicit request)
+        if: inputs.scope == 'full'
         run: |
-          python3 enhanced/build_map16.py --base B4CC 5007033 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC 5007033 --profile example-300 --bench-only
-
-      - name: Assemble experimental B4CC Fuel16 variants
-        run: |
+          python3 enhanced/build_map16.py --base ALL --bench-only
           python3 enhanced/build_map16.py --base B4CC --fuel16 --bench-only
-          python3 enhanced/build_map16.py --base B4CC 5007033 --fuel16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC 5007033 --fuel16 --profile example-300 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --spark16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-250 --bench-only
