@@ -1,14 +1,36 @@
 # FCC Enhanced
 
-Development area for modified FCC firmware routines, separate from the byte-identical original firmware reconstruction.
+Development area for modified 1995 FCC firmware, independent of the byte-identical stock reconstruction.
 
-## First development target: 16-bit MAP support
+## MAP16 — stage 1 (experimental, bench only)
 
-- Configurable MAP sensor transfer function for 1, 2, 2.5 and 3 bar absolute sensors.
-- Separate 16-bit absolute manifold pressure representation, with the final fixed-point format and RAM allocation to be verified.
-- Replace the original conversion routine at `$E8DF` where practical. Preserve its entry point and neighboring code; use minimal additional ROM if an in-place implementation cannot fit.
-- Audit calling conventions, register and condition-code effects, interrupt safety, and all legacy MAP consumers before integration.
-- Migrate fuel, ignition, barometric compensation, diagnostics and overboost protection in subsequent stages.
-- Keep stock source and byte-identical build targets unchanged until a separate Enhanced build target is established.
+- Original conversion entry `$E8DF` is replaced in the Enhanced build, preserving its 11-byte footprint and all adjacent routine addresses.
+- Two original BARO BSR calls are retargeted to `$E8E2`; they share the conversion arithmetic but do not write live MAP.
+- New unsigned big-endian word `MapPressure16` at `$0464-$0465` (candidate RAM region documented as unused; verify with hardware and indexed-access audit).
+- Pressure is represented in nominal legacy MAP counts (105/256 kPa/count, based on the stock diagnostic scaling). This preserves exact legacy integer output for the stock transfer function; it is not a precision physical-pressure calibration.
+- Calibration in ROM: unsigned 16-bit slope (Q8), signed 24-bit offset (Q8), unsigned 16-bit upper limit.
+- No stock source files are modified. The build uses a temporary source overlay, preserves the original stock hash check, checks changed ROM regions, and corrects the ROM checksum.
+- Existing fuel and spark algorithms still use the clipped 8-bit MAP. Extended range readings are **NOT** sufficient to control a boosted engine. All images are explicitly bench-only, including the default stock profile.
 
-Status: development directory initialized. No modified firmware is implemented or validated yet.
+### Files
+
+- [code/map_entry.asm](code/map_entry.asm) — replacement for the stock 11-byte entry.
+- [code/map_conversion.asm](code/map_conversion.asm) — shared pressure conversion and legacy projection.
+- [build_map16.py](build_map16.py) — source overlay, calibration generation, arithmetic tests, ROM diff validation and checksum correction.
+- [docs/map16.md](docs/map16.md) — implementation details, limitations and next steps.
+
+### Build and test
+
+Use the same vasm toolchain as the original firmware.
+
+```sh
+python3 enhanced/build_map16.py --self-test
+python3 enhanced/build_map16.py --base B4CC 5007033 --bench-only
+python3 enhanced/build_map16.py --base ALL --bench-only
+python3 enhanced/build_map16.py --base B4CC 5007033 --profile example-250 --bench-only
+python3 enhanced/build_map16.py --base B4CC 5007033 --profile example-300 --bench-only
+```
+
+The example profiles use synthetic endpoints, not real sensor specifications. A custom JSON file can be passed to `--profile`. See the design document. Outputs are kept under `build/enhanced-map16/`, with the calibration and listing alongside each image.
+
+Status: conversion and source overlay implemented; arithmetic model checked. Assembler/ROM tests are a separate validation step; bench and engine testing have not been performed.
