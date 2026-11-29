@@ -303,7 +303,7 @@ def replace_once(path, old, new):
         raise RuntimeError(f"Unexpected source layout: {path}: {old!r}")
     path.write_text(s.replace(old, new), encoding="utf-8")
 
-def patch_source(src, base, p):
+def patch_source(src, base, p, stock_abi=False):
     # RAM candidate checked against the documented map; no stock symbol overwritten.
     ram = src / "inc/ram.inc"
     s = ram.read_text(encoding="utf-8")
@@ -312,7 +312,8 @@ def patch_source(src, base, p):
     with ram.open("a", encoding="utf-8") as f:
         f.write("\nMapPressure16 equ $0464 ; word, high byte first\n")
     (src / "enhanced_map_cal.inc").write_text(calibration(p), encoding="utf-8")
-    shutil.copyfile(HERE / "code/map_conversion.asm", src / "enhanced_map_conversion.asm")
+    conversion = "engine-test/stock_map_abi.asm" if stock_abi else "code/map_conversion.asm"
+    shutil.copyfile(HERE / conversion, src / "enhanced_map_conversion.asm")
     path = src / "code/30_math_rpm.asm"
     gap_size = 0xB600 - GAPS[base]
     replace_once(path, f"dcb.b   {gap_size},$FF",
@@ -890,7 +891,9 @@ def assemble(vasm, src, variant, output):
                     str(src / f"fcc_{variant}.asm")], check=True)
     return output.read_bytes()
 
-def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None, knock16=False, knock_config=None, transient16=False, obd16=False):
+def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None, knock16=False, knock_config=None, transient16=False, obd16=False, stock_abi=False):
+    if stock_abi and (base != "B4CC" or p != STOCK or any((fuel16,spark16,pressure16,enrichment16,knock16,transient16,obd16))):
+        raise ValueError("stock ABI candidate requires B4CC stock profile and no extended stages")
     if p["max_counts"] > MAIN_MAX_COUNTS:
         raise ValueError("main build exceeds 255 kPa range")
     if base == "B4CC":
@@ -902,14 +905,14 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
     if fuel16 and base != "B4CC":
         raise ValueError("stage 2 fuel16 currently supports B4CC only")
     vasm = find_vasm()
-    stage = "obd16" if obd16 else "transient16" if transient16 else "knock16" if knock16 else "enrichment16" if enrichment16 else "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
+    stage = "stock-abi" if stock_abi else "obd16" if obd16 else "transient16" if transient16 else "knock16" if knock16 else "enrichment16" if enrichment16 else "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
     output = ROOT / ("build/enhanced-"+stage) / base
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fcc-map16-") as tmp:
         tmp = pathlib.Path(tmp)
         modified = tmp / "src"
         shutil.copytree(src, modified)
-        patch_source(modified, base, p)
+        patch_source(modified, base, p, stock_abi)
         if fuel16:
             patch_fuel16(modified, list(variants or meta), boost_table)
         if spark16:
@@ -972,6 +975,7 @@ def main():
     parser.add_argument("--base", choices=[*GAPS, "ALL"], default="B4CC")
     parser.add_argument("--profile", help="stock, example-200/250/255, or JSON file; default example-255 with --obd16")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--stock-abi", action="store_true", help="isolated bench stock-scale engine-validation baseline; no extended stages")
     parser.add_argument("--fuel16", action="store_true", help="experimental B4CC stage 2")
     parser.add_argument("--boost-table", help="custom 9x17 JSON table for one part number")
     parser.add_argument("--spark16", action="store_true", help="experimental B4CC stage 3 (implies --fuel16)")
@@ -1019,9 +1023,11 @@ def main():
     if args.boost_table and not args.fuel16:
         parser.error("--boost-table requires --fuel16")
     p = load_profile(args.profile or ("example-255" if args.obd16 else "stock"))
+    if args.stock_abi and (args.base != "B4CC" or p != STOCK or args.fuel16):
+        parser.error("--stock-abi requires B4CC stock profile and no extended stages")
     cfg = pressure_config(p, args.pressure_config) if args.pressure16 else None
     for base in GAPS if args.base == "ALL" else [args.base]:
-        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table, args.knock16, args.knock_config, args.transient16, args.obd16)
+        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table, args.knock16, args.knock_config, args.transient16, args.obd16, args.stock_abi)
 
 if __name__ == "__main__":
     main()
