@@ -67,3 +67,17 @@ Host model: 12,528 selector vectors and 256 signed-byte encodings passed. Assemb
 ## CI policy
 
 Enhanced workflow is now manual: choose **smoke** (default, one B4CC Spark16 build) or **full** (all regression targets). Original stock workflow automatically runs only for changes to stock build inputs. No automatic Enhanced rebuild on each development commit.
+
+## Pressure16 — stage 4 (B4CC, experimental extended profiles)
+
+- Fixed key-on atmospheric pressure; separate validity flag, original 8-bit BARO retained.
+- In-place BARO replacement and shared 16-bit absolute/gauge pressure protection for both normal and recovery paths.
+- Three independent pressure limits and sensor electrical bounds; default fixture deliberately prevents boost operation.
+- Adds one candidate RAM byte at $0466; no new timer. Stock builds unchanged.
+- See [Pressure16 design](docs/pressure16.md), [BARO entry](code/baro16_entry.asm), [overboost checker](code/overboost16.asm).
+
+```sh
+python3 enhanced/build_map16.py --base B4CC 5007033 --pressure16 --profile example-300 --bench-only
+```
+
+Host models: 23,424 pressure/restore vectors and 12 boundary cases passed. Assembly, CPU and bench validation remain outstanding. The safety logic is experimental, not a comprehensive engine protection guarantee.
