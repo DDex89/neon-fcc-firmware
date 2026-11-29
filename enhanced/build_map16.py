@@ -96,6 +96,26 @@ def fuel_self_test():
         assert last == 255
     print(f"PASS: {count} fuel arithmetic vectors and monotone boost axes")
 
+def spark_dispatch_model(pressure, maximum, row, column, table):
+    if pressure <= 255:
+        return row, column, table
+    return boost_axis(pressure, maximum), column, "BOOST"
+
+def spark_self_test():
+    count = 0
+    for maximum in (255, 488, 610, 731):
+        for pressure in range(maximum+1):
+            for table in ("HOTMRP", "WOTMRP"):
+                for row, column in ((0,0),(128,127),(255,255)):
+                    result = spark_dispatch_model(pressure, maximum, row, column, table)
+                    if pressure <= 255:
+                        assert result == (row, column, table)
+                    else:
+                        assert result == (min(255,(pressure-255)*256//(maximum-255)), column, "BOOST")
+                    count += 1
+    assert all(int.from_bytes(bytes([v&255]),"big",signed=True)==v for v in range(-128,128))
+    print(f"PASS: {count} spark dispatch model vectors; 256 signed cell encodings")
+
 def self_test():
     profiles = list(PROFILES.values()) + [
         {"slope_q8": s, "offset_q8": o, "max_counts": m}
@@ -113,6 +133,7 @@ def self_test():
         assert reference(230, p) == reference(255, p) == p["max_counts"]
     print(f"PASS: {len(profiles)*256} split arithmetic vectors; 256 stock compatibility vectors")
     fuel_self_test()
+    spark_self_test()
     print("This is a mathematical model test, not an assembled-code or hardware test.")
 
 def calibration(p):
