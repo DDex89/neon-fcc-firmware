@@ -14,6 +14,12 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 
 - [x] Publish two hash-verified pre-alpha images for isolated ECU bench testing, with risks and test instructions in [test-binaries](test-binaries/README.md). No live-engine release.
 
+## Engine validation preparation
+
+- [x] Separate stock-scale ABI baseline and differential test source: [engine-test](engine-test/README.md).
+- [ ] Actual bench waveform, timing, stack and fault validation before any engine run.
+- [ ] Obtain exact engine/ECU, MAP sensor and fuel-system data; develop separately calibrated 255 kPa candidate.
+
 ## Deferred: 3-bar absolute and beyond
 
 Standalone archived ASM: [Future Experiment — OBD16 extended](experiments/obd16_extended_future.asm). It is deliberately excluded from the main builder and CI; it is an alternative to code/obd16.asm, not a second include.
