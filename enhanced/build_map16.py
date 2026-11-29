@@ -116,6 +116,54 @@ def spark_self_test():
     assert all(int.from_bytes(bytes([v&255]),"big",signed=True)==v for v in range(-128,128))
     print(f"PASS: {count} spark dispatch model vectors; 256 signed cell encodings")
 
+def pressure_model(p, baro, valid, adc, fault, timer, cfg):
+    if fault or not cfg["adc_min"] <= adc <= cfg["adc_max"] or p >= cfg["absolute_limit"]:
+        return 2, timer
+    if p < baro:
+        return 0, cfg["delay"]
+    gauge = p-baro
+    if not valid:
+        return (2,timer) if gauge else (0,cfg["delay"])
+    if gauge > cfg["gauge_instant"]:
+        return 2,timer
+    if gauge < cfg["gauge_timed"]:
+        return 0,cfg["delay"]
+    return (1,timer-1) if timer else (2,0)
+
+def pressure_self_test():
+    cfg = dict(adc_min=26, adc_max=230, absolute_limit=600,
+               gauge_timed=250, gauge_instant=300, delay=46)
+    cases = [
+        (200,240,True,100,False,0,(0,46)),
+        (489,240,True,100,False,0,(0,46)),
+        (490,240,True,100,False,2,(1,1)),
+        (490,240,True,100,False,0,(2,0)),
+        (540,240,True,100,False,1,(1,0)),
+        (541,240,True,100,False,46,(2,46)),
+        (600,240,True,100,False,46,(2,46)),
+        (240,240,False,100,False,0,(0,46)),
+        (241,240,False,100,False,46,(2,46)),
+        (100,240,True,25,False,46,(2,46)),
+        (100,240,True,231,False,46,(2,46)),
+        (100,240,True,100,True,46,(2,46)),
+    ]
+    for *args, expected in cases:
+        assert pressure_model(*args,cfg)==expected
+    count=0
+    for p in range(732):
+        for baro in (130,211,240,255):
+            for valid in (False,True):
+                for timer in (0,1,46,255):
+                    state,newtimer=pressure_model(p,baro,valid,100,False,timer,cfg)
+                    expected = (2 if p>=600 or (not valid and p>baro) or
+                                (valid and p-baro>300) or
+                                (valid and p-baro>=250 and timer==0)
+                                else 1 if valid and p-baro>=250 else 0)
+                    assert state==expected
+                    assert newtimer==(46 if state==0 else timer-1 if state==1 else timer)
+                    count+=1
+    print(f"PASS: {count} pressure/restore model vectors; {len(cases)} boundary cases")
+
 def self_test():
     profiles = list(PROFILES.values()) + [
         {"slope_q8": s, "offset_q8": o, "max_counts": m}
@@ -134,6 +182,7 @@ def self_test():
     print(f"PASS: {len(profiles)*256} split arithmetic vectors; 256 stock compatibility vectors")
     fuel_self_test()
     spark_self_test()
+    pressure_self_test()
     print("This is a mathematical model test, not an assembled-code or hardware test.")
 
 def calibration(p):
@@ -259,6 +308,89 @@ def spark_call_sites(stock):
         raise RuntimeError(f"Expected three stock spark call sites, got {sites}")
     return sites
 
+def pressure_config(p, path):
+    if p["max_counts"] <= 255:
+        raise ValueError("pressure16 requires an extended-range profile; stock builds retain stock BARO/protection")
+    # Default is a restrictive synthetic bench fixture, NOT a boost calibration.
+    if not path and p not in [PROFILES[k] for k in ("example-200","example-250","example-300")]:
+        raise ValueError("custom MAP profiles require explicit --pressure-config")
+    cfg = json.loads(pathlib.Path(path).read_text()) if path else dict(
+        adc_min=26, adc_max=230, absolute_limit=255,
+        gauge_timed=255, gauge_instant=264, delay=46)
+    keys = {"adc_min","adc_max","absolute_limit","gauge_timed","gauge_instant","delay"}
+    if set(cfg)!=keys or any(type(v) is not int for v in cfg.values()):
+        raise ValueError("pressure configuration requires integer fields: "+", ".join(sorted(keys)))
+    if not (1<=cfg["adc_min"]<cfg["adc_max"]<=254 and
+            1<=cfg["absolute_limit"]<p["max_counts"] and
+            1<=cfg["gauge_timed"]<=cfg["gauge_instant"]<p["max_counts"] and
+            0<=cfg["delay"]<=254):
+        raise ValueError("pressure configuration outside safe arithmetic/calibration bounds")
+    if reference(cfg["adc_max"],p)<cfg["absolute_limit"]:
+        raise ValueError("absolute limit must be reachable within valid ADC range")
+    return cfg
+
+def patch_pressure16(src, variants, p, cfg):
+    ram = src / "inc/ram.inc"
+    s = ram.read_text(encoding="utf-8")
+    if re.search(r"\bequ\s+\$0466\b",s,re.I):
+        raise RuntimeError("BARO validity RAM collides with an existing symbol")
+    with ram.open("a",encoding="utf-8") as f:
+        f.write("\nBaroValid16 equ $0466\n")
+    path=src/"code/32_throttle_baro.asm"
+    s=path.read_text(encoding="utf-8")
+    start=s.index("\nHandleBaroReadRequirement_MM:")+1
+    end=s.index("\nSaveBaroPressure:",start)+1
+    entry=(HERE/"code/baro16_entry.asm").read_text(encoding="utf-8")
+    path.write_text(s[:start]+entry.rstrip()+"\n"+s[end:],encoding="utf-8")
+    path=src/"code/22_reset_init.asm"
+    replace_once(path,"cmpa    >MinMAPVolts","jsr     >EnhancedMapKeyOnCheck")
+    replace_once(path,"ldaa    >DefaultVoltsForBadMAP","ldaa    >EnhancedFallbackADC")
+    replace_once(path,"jsr     >SaveBaroPressure","jsr     >EnhancedBaroInit")
+    path=src/"code/18_fuel_cutoff_limiters.asm"
+    s=path.read_text(encoding="utf-8")
+    for start_label, next_label, jump_label in (
+        ("L7086","L708E","L70A3"),("L71C3","Cutout_BeginOverboostTimerCountdownAgain","L71D2")):
+        a=s.index("\n"+start_label+":")+1
+        b=s.index("\n"+next_label+":",a)+1
+        s=s[:a]+f"{start_label}:\n        bra     {jump_label}\n        dcb.b   6,$FF\n"+s[b:]
+    for start_label,next_label,reset,cut,cont in (
+        ("L70A3","Cutout_SetOBCodeAndShutdown","Cutout_BeginOverboostTimerCountdown","Cutout_SetOBCodeAndShutdown","L70BF"),
+        ("L71D2","L71E5","Cutout_BeginOverboostTimerCountdownAgain","L71E5","Cutout_DetermineLimpModeCutoutRPM")):
+        a=s.index("\n"+start_label+":")+1
+        b=s.index("\n"+next_label+":",a)+1
+        s=s[:a]+f"{start_label}:\n        jsr     >EnhancedOverboostCheck\n        cmpa    #$02\n        beq     {cut}\n        tsta\n        beq     {reset}\n        bra     {cont}\n        dcb.b   7,$FF\n"+s[b:]
+    path.write_text(s,encoding="utf-8")
+    shutil.copyfile(HERE/"code/overboost16.asm",src/"enhanced_overboost16.asm")
+    for variant in variants:
+        cal=src/f"cal/{variant}.asm"
+        s=cal.read_text(encoding="utf-8")
+        def byte_value(label):
+            m=re.search(r"^"+re.escape(label)+r":\s*\n\s*dc\.b\s+\$([0-9A-Fa-f]{2})\b",s,re.M)
+            if not m:
+                raise RuntimeError("missing calibration "+label)
+            return int(m[1],16)
+        def set_byte(label,value):
+            nonlocal s
+            pattern=r"(^"+re.escape(label)+r":\s*\n\s*dc\.b\s+)\$[0-9A-Fa-f]{2}\b[^\n]*"
+            s,n=re.subn(pattern,lambda m:m[1]+"$"+format(value,"02X")+" ; Enhanced calibration",s,flags=re.M)
+            if n!=1:
+                raise RuntimeError("missing or duplicate calibration "+label)
+        default=byte_value("BARDFT_BaroReadDefaultValue")
+        fallback=min(range(cfg["adc_min"],cfg["adc_max"]+1),key=lambda a:abs(reference(a,p)-default))
+        if abs(reference(fallback,p)-default)>max(1,(p["slope_q8"]+255)//256):
+            raise ValueError("sensor cannot represent default BARO")
+        set_byte("MAPLOW_MapSensorLowerLimit",cfg["adc_min"])
+        set_byte("MAPHIG_MapSensorUpperLimit",cfg["adc_max"]+1)
+        set_byte("TRNTIM_OverboostFuelShutoffDelay",cfg["delay"])
+        cal.write_text(s,encoding="utf-8")
+        content="".join(name+": dc.w $"+format(cfg[key],"04X")+"\n" for name,key in (
+            ("EnhancedAbsoluteLimit","absolute_limit"),("EnhancedGaugeTimed","gauge_timed"),
+            ("EnhancedGaugeInstant","gauge_instant")))
+        content+="EnhancedFallbackADC: dc.b $"+format(fallback,"02X")+"\n"
+        (src/f"enhanced_pressure_cal_{variant}.inc").write_text(content,encoding="utf-8")
+        replace_once(cal,"dcb.b   $E000-EnhancedSparkEnd,$FF",
+                     'include "enhanced_overboost16.asm"\n        dcb.b   $E000-EnhancedPressureEnd,$FF')
+
 def at(address):
     return address - START
 
@@ -274,7 +406,7 @@ def baro_calls(stock):
         raise RuntimeError(f"Expected two BARO BSRs; found {sites}")
     return sites
 
-def validate_diff(stock, image, base, fuel16=False, spark16=False):
+def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=False, cfg=None):
     if len(stock) != len(image) or len(image) != 0xEE00:
         raise RuntimeError("ROM size changed")
     if stock[at(ENTRY):at(ENTRY)+11] != OLD:
@@ -291,11 +423,13 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False):
     if any(stock[i] != 255 for i in gap):
         raise RuntimeError("original ROM gap is not blank")
     sites = baro_calls(stock)
-    for address in sites:
-        i = at(address)
-        if image[i] != 0x8D or image[i+1] != (stock[i+1]+3)&255:
-            raise RuntimeError("BARO branch did not retarget correctly")
-    allowed = set(gap) | set(range(at(ENTRY), at(ENTRY)+11)) | {at(a)+1 for a in sites}
+    allowed = set(gap) | set(range(at(ENTRY), at(ENTRY)+11))
+    if not pressure16:
+        for address in sites:
+            i = at(address)
+            if image[i] != 0x8D or image[i+1] != (stock[i+1]+3)&255:
+                raise RuntimeError("BARO branch did not retarget correctly")
+        allowed.update(at(a)+1 for a in sites)
     if fuel16:
         start, stop = at(0x8A95), at(0x8AD3)
         extra = range(at(0xDA0C), at(0xE000))
@@ -321,6 +455,40 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False):
             allowed.update((i+1,i+2))
         if len(targets)!=1:
             raise RuntimeError("spark call sites must share one dispatcher")
+    if pressure16:
+        # In-place BARO block and the two cut/restore paths.
+        allowed.update(range(at(0xE85D),at(0xE8D2)))
+        for start,end,target in ((0x7086,0x708E,0x70A3),(0x71C3,0x71CB,0x71D2)):
+            a,b=at(start),at(end)
+            if image[a:b]!=bytes([0x20,target-start-2]+[255]*6):
+                raise RuntimeError("incorrect pressure branch footprint")
+            allowed.update(range(a,b))
+        targets=set()
+        for start,end in ((0x70A3,0x70B6),(0x71D2,0x71E5)):
+            a,b=at(start),at(end)
+            if image[a]!=0xBD or image[b-7:b]!=bytes([255]*7):
+                raise RuntimeError("incorrect pressure checker footprint")
+            dest=int.from_bytes(image[a+1:a+3],"big")
+            if not 0xDA0C<dest<0xE000:
+                raise RuntimeError("pressure checker target outside extension")
+            targets.add(dest)
+            allowed.update(range(a,b))
+        if len(targets)!=1:
+            raise RuntimeError("cut and restore do not share pressure checker")
+        for sig,opcode,lo,hi in (("B1 E0 25",0xBD,0xE85D,0xE8D2),
+                                 ("B6 E0 23",0xB6,0xDA0C,0xE000),
+                                 ("BD E8 D2",0xBD,0xE85D,0xE8D2)):
+            hits=[i for i in range(at(0x8F00),at(0x8F80)) if stock[i:i+3]==bytes.fromhex(sig)]
+            if len(hits)!=1:
+                raise RuntimeError("unexpected reset pressure hook signature")
+            i=hits[0]
+            if image[i]!=opcode or not lo<=int.from_bytes(image[i+1:i+3],"big")<hi:
+                raise RuntimeError("invalid reset pressure hook")
+            allowed.update(range(i,i+3))
+        for address,value in ((0xCEC6,cfg["adc_min"]),(0xCEC7,cfg["adc_max"]+1),(0xC524,cfg["delay"])):
+            if image[at(address)]!=value:
+                raise RuntimeError("pressure calibration mismatch")
+            allowed.add(at(address))
     for i, (a, b) in enumerate(zip(stock, image)):
         if a != b and i not in allowed:
             raise RuntimeError(f"Unexpected ROM modification at {i+START:04X}")
@@ -334,7 +502,7 @@ def assemble(vasm, src, variant, output):
                     str(src / f"fcc_{variant}.asm")], check=True)
     return output.read_bytes()
 
-def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None):
+def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None):
     if base == "B4CC":
         src = ROOT / "src"
         meta = json.loads((ROOT / "annotations/variants.json").read_text())
@@ -344,7 +512,7 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
     if fuel16 and base != "B4CC":
         raise ValueError("stage 2 fuel16 currently supports B4CC only")
     vasm = find_vasm()
-    stage = "spark16" if spark16 else "fuel16" if fuel16 else "map16"
+    stage = "pressure16" if pressure16 else "spark16" if spark16 else "fuel16" if fuel16 else "map16"
     output = ROOT / ("build/enhanced-"+stage) / base
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fcc-map16-") as tmp:
@@ -356,6 +524,8 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
             patch_fuel16(modified, list(variants or meta), boost_table)
         if spark16:
             patch_spark16(modified, list(variants or meta), spark_table)
+        if pressure16:
+            patch_pressure16(modified, list(variants or meta), p, cfg)
         for variant in variants or meta:
             if variant not in meta:
                 raise ValueError(f"Unknown {base} variant: {variant}")
@@ -366,8 +536,10 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
                 shutil.copyfile(modified / f"enhanced_boost_table_{variant}.inc", modified / "enhanced_boost_table.inc")
             if spark16:
                 shutil.copyfile(modified / f"enhanced_boost_spark_{variant}.inc", modified / "enhanced_boost_spark.inc")
+            if pressure16:
+                shutil.copyfile(modified / f"enhanced_pressure_cal_{variant}.inc", modified / "enhanced_pressure_cal.inc")
             image = bytearray(assemble(vasm, modified, variant, tmp/"modified.bin"))
-            validate_diff(stock, image, base, fuel16, spark16)
+            validate_diff(stock, image, base, fuel16, spark16, pressure16, cfg)
             image[at(CHECK)] = (image[at(CHECK)] + image[at(0xB805)] - checksum(image)) & 255
             if checksum(image) != image[at(0xB805)]:
                 raise RuntimeError("checksum correction failed")
@@ -383,6 +555,8 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
                 print(f"Fuel/Spark extension: {extra_used} bytes")
             if spark16:
                 shutil.copyfile(modified / f"enhanced_boost_spark_{variant}.json", path.with_suffix(".spark.json"))
+            if pressure16:
+                path.with_suffix(".pressure.json").write_text(json.dumps(cfg,indent=2)+"\n")
             print(f"{base}/{variant}: {used} bytes in ROM gap; checksum OK; {path}")
             print("SHA-256:", hashlib.sha256(image).hexdigest())
 
@@ -396,6 +570,8 @@ def main():
     parser.add_argument("--boost-table", help="custom 9x17 JSON table for one part number")
     parser.add_argument("--spark16", action="store_true", help="experimental B4CC stage 3 (implies --fuel16)")
     parser.add_argument("--spark-table", help="custom signed 9x17 JSON table for one part number")
+    parser.add_argument("--pressure16", action="store_true", help="experimental B4CC BARO and overboost stage (implies --spark16)")
+    parser.add_argument("--pressure-config", help="JSON pressure/ADC limits for bench-only stage")
     parser.add_argument("--bench-only", action="store_true",
                         help="acknowledge that the output is NOT boost-ready or road-tested")
     args = parser.parse_args()
@@ -406,6 +582,10 @@ def main():
         parser.error("building modified images requires --bench-only")
     if args.base == "ALL" and args.variants:
         parser.error("do not specify individual variants with ALL")
+    if args.pressure16:
+        args.spark16 = True
+    if args.pressure_config and not args.pressure16:
+        parser.error("--pressure-config requires --pressure16")
     if args.spark16:
         args.fuel16 = True
     if args.spark_table and not args.spark16:
@@ -415,8 +595,9 @@ def main():
     if args.boost_table and not args.fuel16:
         parser.error("--boost-table requires --fuel16")
     p = load_profile(args.profile)
+    cfg = pressure_config(p, args.pressure_config) if args.pressure16 else None
     for base in GAPS if args.base == "ALL" else [args.base]:
-        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table)
+        build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg)
 
 if __name__ == "__main__":
     main()
