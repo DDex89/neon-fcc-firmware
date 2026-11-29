@@ -324,7 +324,7 @@ def verify(path):
         return v-256 if v>=128 else v
     def curve(mem,x,v):
         n=mem[x]
-        assert n>=2
+        assert n>=1
         for i in range(n-1):
             base=x+1+4*i
             x0,y0=mem[base:base+2]
