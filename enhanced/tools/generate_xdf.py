@@ -132,6 +132,21 @@ def make(binpath,out):
     curve("OEM AESLOP",0xC307,6,"raw")
     for name,a in (("O2LIMH",0xC46B),("O2LIML",0xC46C),("AMLIMH",0xC4F4),("AMLIML",0xC4F5)):
         scalar(name,a,6,"raw signed",signed=True)
+    for name,a in (("MAPMAX",0xC305),("DTRG2",0xC338),("MAPLIM",0xC4EE),("MAPDEC",0xC4EF)):
+        scalar(name,a,6,"kPa nominal",KPA)
+    for name,a in (("RPMLM2",0xC4F0),("RPMLIM",0xC4F1)):
+        scalar(name,a,6,"rpm","X*32")
+    scalar("WOTMUL",0xC27D,4,"raw")
+    curve("OEM STRTFL starting fuel",0xBDBC,2,"raw")
+    curve("OEM BARMAP",0xC29C,2,"raw")
+    curve("OEM LMAPTC",0xC353,6,"raw")
+    curve("OEM CLTIME",0xC458,6,"raw")
+    scalar("OEM CLTEMP",0xC457,6,"raw")
+    for name,a in (("OEM MAPHI",0xCEEB),("OEM MAPWOT",0xCEFE),("OEM MAPPTE",0xCF11),("OEM RPMSCL",0xCF5D)):
+        curve(name,a,6,"normalized coordinate")
+    for name,a in (("KNKLIM",0xBBB1),("INNBNK",0xBBB6),("INNBSK",0xBBB7),("INCSRT",0xBBBC),("KNNRCH",0xC51F),("MAXKNR",0xC520)):
+        scalar(name,a,5,"raw")
+    curve("OEM RTRDRT",0xBBAA,5,"deg",DEG)
     # All table headers and data spans are checked against the assembled BIN.
     manifest={"reference_sha256":sha(data),"size":SIZE,"entries":records,"curves":curves,
               "symbols":{n:addr(n)-START for n in ("MapSlopeInt","MapOffsetHigh","MapPressureMax","EnhancedAbsoluteLimit","EnhancedGaugeTimed","EnhancedGaugeInstant","EnhancedFallbackADC","EnhancedBoostFuelTable","EnhancedBoostMapfacCurve","EnhancedBoostAdvanceCeiling")}}
