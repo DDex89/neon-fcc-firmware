@@ -1,46 +1,46 @@
-name: Publish matched provisional FCC Alpha package (one-time)
+name: Enhanced MAP16 (experimental)
+
+# Manual only: avoid compiling vasm and rebuilding ROMs on each development commit.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/enhanced-map16.yml'
-permissions:
-  contents: write
-  actions: read
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Smoke: one B4CC 255 kPa main ROM; Full: all development regression targets"
+        type: choice
+        options:
+          - smoke
+          - full
+        default: smoke
+
+concurrency:
+  group: enhanced-map16-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  publish:
-    if: >-
-      github.event.head_commit.message == 'CI publish matched FCC Alpha XDF once'
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - name: Confirm firmware and tools equal verified revision
+      - name: Build vasm (same revision as stock workflow)
         run: |
-          git diff --exit-code e18d42a0385f97fba9a6a0f76926e348cf83fb98 HEAD -- src annotations tools enhanced/code enhanced/build_map16.py enhanced/tools 'enhanced/engine-test/alpha-5007033/*.json'
-      - uses: actions/download-artifact@v4
-        with:
-          name: FCC-Alpha-XDF-provisional
-          run-id: 46323246062
-          github-token: ${{ github.token }}
-          path: downloaded
-      - name: Verify and publish exact matching BIN and XDF
+          git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
+          cd vasm
+          git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
+          make CPU=6800 SYNTAX=mot -j2
+          echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
+      - name: B4CC OBD16 smoke test (includes stock SHA and arithmetic tests)
+        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-255 --bench-only
+      - name: Full regression (only on explicit request)
+        if: inputs.scope == 'full'
         run: |
-          set -eu
-          d=enhanced/engine-test/alpha-5007033
-          b=5007033-FCC-Enhanced-Alpha-PROVISIONAL-BENCH.bin
-          x=FCC-Enhanced-5007033-Alpha.xdf
-          m=calibration-manifest.json
-          test "$(wc -c < downloaded/$b)" -eq 60928
-          echo "248750deaa471a466f95bb2b6dc68ac8573b293ca7693311614812809f9094f9  downloaded/$b" | sha256sum -c
-          python3 enhanced/tools/finalize_xdf_bin.py "downloaded/$b" "downloaded/$b" "downloaded/$m" checked.bin
-          cmp checked.bin "downloaded/$b"
-          cp "downloaded/$b" "downloaded/$x" "downloaded/$m" "$d/"
-          git add --force "$d/$b" "$d/$x" "$d/$m"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --cached --stat
-          git commit -m "[skip ci] Publish matched provisional FCC Alpha BIN and TunerPro XDF"
-          git push origin HEAD:main
+          python3 enhanced/build_map16.py --base ALL --bench-only
+          python3 enhanced/build_map16.py --base B4CC --fuel16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --spark16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --pressure16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --enrichment16 --profile example-250 --bench-only
+
+          python3 enhanced/build_map16.py --base B4CC --knock16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --transient16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --obd16 --profile example-250 --bench-only
