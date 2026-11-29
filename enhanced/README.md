@@ -34,3 +34,19 @@ python3 enhanced/build_map16.py --base B4CC 5007033 --profile example-300 --benc
 The example profiles use synthetic endpoints, not real sensor specifications. A custom JSON file can be passed to `--profile`. See the design document. Outputs are kept under `build/enhanced-map16/`, with the calibration and listing alongside each image.
 
 Status: conversion and source overlay implemented; arithmetic model checked. Assembler/ROM tests are a separate validation step; bench and engine testing have not been performed.
+
+## Fuel16 — stage 2 (B4CC only, experimental)
+
+- Reuses the original 62-byte base-fuel routine slot for the new pressure-axis selection.
+- Extends the pressure-density product to 24 bits, retaining the actual OEM base-fuel formula and rounding.
+- Keeps the stock 17x17 fuel map; adds a separate 9x17 boost map with an overlap row, for effectively 25 unique load rows.
+- Preserves the original ignition/idle MAPHI coordinate. No new permanent RAM.
+- Default boost rows are placeholders, not a real calibration. The 16-bit MAP and extended fuel calculation do not make the ECU boost-ready.
+
+See [Fuel16 design](docs/fuel16.md), [in-place entry](code/fuel16_entry.asm), and [wide arithmetic](code/fuel16.asm).
+
+```sh
+python3 enhanced/build_map16.py --base B4CC 5007033 --fuel16 --profile example-300 --bench-only
+```
+
+Stage 2 arithmetic model passed 19,800 vectors and 33,576 axis inputs. Assembly, CPU timing and bench validation remain outstanding.
