@@ -1,6 +1,6 @@
 ; B4CC bench-only MAP16 protection.
 ; A=0 reset countdown, 1 continue (countdown decremented), 2 cut/hold.
-; Original callers retain their own shutdown, restore and DTC paths.
+; One running-engine main-loop gate precedes every stock cut/restore branch.
 ; Invalid sensor or positive gauge pressure with invalid BARO -> cut.
 EnhancedOverboostCheck:
         brclr   <b58_IPL1,#$A0,EnhancedPressureCheckADC
@@ -39,6 +39,27 @@ EnhancedPressureReset:
 EnhancedPressureCut:
         ldaa    #$02
         rts
+
+; Running-engine entry from $705E. The original stopped-engine early
+; return is unchanged. Evaluate pressure exactly once before any stock
+; limiter can clear the fuel-cut bit. Main-loop caller has IRQs enabled.
+EnhancedPressureGate:
+        sei
+        jsr     >EnhancedOverboostCheck
+        cli
+        cmpa    #$02
+        beq     EnhancedPressureGateCut
+        tsta
+        bne     EnhancedPressureGateContinue
+        ldaa    >TRNTIM_OverboostFuelShutoffDelay
+        staa    <Timer_OverboostCountdown
+EnhancedPressureGateContinue:
+        ldd     <VehicleSpeed_HB
+        asld
+        asld
+        jmp     >EnhancedPressureGateResume
+EnhancedPressureGateCut:
+        jmp     >Cutout_SetOBCodeAndShutdown
 
 ; TPS-simulated MAP is a legacy sensor-equivalent value, not a raw
 ; extended-range sensor sample. Keep the original stock transfer and
