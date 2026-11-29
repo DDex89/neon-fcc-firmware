@@ -1,5 +1,5 @@
 {
-  "slope_q8": 610,
-  "offset_q8": 6242,
+  "slope_q8": 660,
+  "offset_q8": -1028,
   "max_counts": 621
 }
