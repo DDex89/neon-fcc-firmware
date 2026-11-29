@@ -107,3 +107,16 @@ python3 enhanced/build_map16.py --base B4CC 5007033 --knock16 --profile example-
 ```
 
 76,288 host ceiling-model vectors passed. No assembled or hardware verification yet; CI remains manual. Stock knock detection may be effectively inactive in these calibrations, and this stage does not establish safe boost operation.
+
+## Transient16 — stage 7 (B4CC, experimental)
+
+- Reuse MapPrevious ($0083-$0084) as unsigned Q11.5 pressure history in this opt-in stage. No additional RAM or calibration tables.
+- Compute full-range pressure delta, then saturate magnitude to the original byte interface. Preserve direction via carry and avoid hysteresis wrap.
+- Update reset, throttle tip-in, crank/main-loop filter and stability monitor; TPS/AIS paths remain stock. Q11.5 limits this stage to profiles of at most 2047 pressure counts.
+- See [Transient16 design](docs/transient16.md) and [assembly](code/transient16.asm).
+
+```sh
+python3 enhanced/build_map16.py --base B4CC 5007033 --transient16 --profile example-300 --bench-only
+```
+
+Host models: 25,344 filter and 65,536 hysteresis combinations passed. Assembler, instruction timing and hardware checks remain outstanding. Existing protective limits and bench-only status remain unchanged.
