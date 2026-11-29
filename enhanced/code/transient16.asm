@@ -85,11 +85,13 @@ EnhancedTransientNegate:
 
 ; Crank monitor uses unsigned magnitude instead of signed 8-bit wrap.
 EnhancedTransientMagnitude:
+        pshb
         jsr     >EnhancedTransientDelta
         bcc     EnhancedTransientMagnitudeDone
         negb
 EnhancedTransientMagnitudeDone:
         tba
+        pulb
         rts
 
 ; Add decel hysteresis without byte wrap; preserve B.
