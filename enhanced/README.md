@@ -81,3 +81,16 @@ python3 enhanced/build_map16.py --base B4CC 5007033 --pressure16 --profile examp
 ```
 
 Host models: 23,424 pressure/restore vectors and 12 boundary cases passed. Assembly, CPU and bench validation remain outstanding. The safety logic is experimental, not a comprehensive engine protection guarantee.
+
+## Enrichment16 — stage 5 (B4CC, experimental)
+
+- Separate 9x17 WOT enrichment table above MAP16=255, original atmospheric WOT/PTE path retained.
+- MAPFAC extension with a three-point Q8 curve above unity, using the existing saturating multiplier. Both original pressure-factor consumers are redirected.
+- Keeps WOTMUL unchanged (zero in both B4CC stock calibrations). Corrected OEM pressure, fuel and spark documentation in both languages and authoritative annotations.
+- One additional candidate RAM byte at $0467. Tables use 167 ROM bytes plus dispatcher code. See [design and limitations](docs/enrichment16.md).
+
+```sh
+python3 enhanced/build_map16.py --base B4CC 5007033 --enrichment16 --profile example-300 --bench-only
+```
+
+Host tests: 8,192 MAPFAC scale vectors and 1,464 WOT selection vectors. Assembly and bench validation remain outstanding. Placeholder calibration and restrictive pressure protection remain in effect.
