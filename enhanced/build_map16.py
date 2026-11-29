@@ -22,18 +22,23 @@ CHECK = 0xFF50
 GAPS = {"B4CC": 0xB4CD, "B559": 0xB55A, "B4F3": 0xB4F4, "B4C2": 0xB4C3}
 OLD = bytes.fromhex("C6 F4 3D C3 15 DC 24 02 86 FF 39")
 STOCK = {"slope_q8": 244, "offset_q8": 5596, "max_counts": 255}
+# Conservative integer pressure limit; rounds to 255 kPa on PID 0B.
+MAIN_MAX_KPA = 255
+MAIN_MAX_COUNTS = MAIN_MAX_KPA * 256 // 105
 
 def example(kpa):
     # Synthetic endpoints only: ADC 26..230, pressure 0..kpa.
     # Nominal FCC count = 105/256 kPa; actual sensor data are required.
-    maximum = (kpa * 256 + 52) // 105
+    maximum = min(MAIN_MAX_COUNTS, (kpa * 256 + 52) // 105)
     slope = (maximum * 256 + 203) // 204
     return {"slope_q8": slope, "offset_q8": -26 * slope,
             "max_counts": maximum}
 
-PROFILES = {"stock": STOCK, **{f"example-{k}": example(k) for k in (200, 250, 300)}}
+PROFILES = {"stock": STOCK, **{f"example-{k}": example(k) for k in (200, 250, 255)}}
 
 def load_profile(name):
+    if name == "example-300":
+        raise ValueError("3-bar builds are deferred; see enhanced/TODO.md")
     p = PROFILES[name] if name in PROFILES else json.loads(pathlib.Path(name).read_text())
     if set(p) != set(STOCK) or any(type(v) is not int for v in p.values()):
         raise ValueError("profile requires integer slope_q8, offset_q8, max_counts")
@@ -41,6 +46,8 @@ def load_profile(name):
             -0x100000 <= p["offset_q8"] <= 0x100000 and
             1 <= p["max_counts"] <= 0x7FFF):
         raise ValueError("profile outside supported arithmetic bounds")
+    if p["max_counts"] > MAIN_MAX_COUNTS:
+        raise ValueError("main build is limited to 255 kPa absolute; see enhanced/TODO.md")
     return p
 
 def reference(adc, p):
@@ -219,17 +226,24 @@ def transient_self_test():
     print(f"PASS: {n} transient filter model vectors; 65,536 hysteresis vectors")
 
 def obd_self_test():
-    for p in range(2048):
-        wide=13*p+(p+4)//8
-        assert wide==(105*p+4)//8 and 0<=wide<=65535
-        narrow=min(255,(105*p+128)//256)
-        assert 0<=narrow<=255
-        assert abs(wide/32-p*105/256)<=1/64
-    for start,mask,expected in ((0x20,0x00002001,{0x33,0x40}),
-                                (0x40,1,{0x60}),(0x60,1,{0x80}),
-                                (0x80,0x02000000,{0x87})):
-        assert {start+i for i in range(1,33) if mask & (1<<(32-i))}==expected
-    print("PASS: 2048 standard MAP encodings and four supported-PID pages")
+    previous = -1
+    for p in range(32768):
+        narrow = min(255,(105*p+128)//256)
+        assert 0<=narrow<=255 and narrow>=previous
+        previous = narrow
+    assert MAIN_MAX_COUNTS == 621
+    assert MAIN_MAX_COUNTS*105 <= 255*256 < (MAIN_MAX_COUNTS+1)*105
+    assert (MAIN_MAX_COUNTS*105+128)//256 == 255
+    assert PROFILES["example-255"]["max_counts"] == MAIN_MAX_COUNTS
+    for name in PROFILES:
+        assert load_profile(name)["max_counts"] <= MAIN_MAX_COUNTS
+    try:
+        load_profile("example-300")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("deferred profile accepted")
+    print("PASS: 32768 narrow MAP encodings, monotonic saturation and main profile limits")
 
 def self_test():
     profiles = list(PROFILES.values()) + [
@@ -242,7 +256,7 @@ def self_test():
             assert split_model(a, p) == reference(a, p), (a, p)
     for a in range(256):
         assert reference(a, STOCK) == min(255, (a*244+5596)//256)
-    for kpa in (200, 250, 300):
+    for kpa in (200, 250, 255):
         p = PROFILES[f"example-{kpa}"]
         assert reference(0, p) == reference(26, p) == 0
         assert reference(230, p) == reference(255, p) == p["max_counts"]
@@ -383,7 +397,7 @@ def pressure_config(p, path):
     if p["max_counts"] <= 255:
         raise ValueError("pressure16 requires an extended-range profile; stock builds retain stock BARO/protection")
     # Default is a restrictive synthetic bench fixture, NOT a boost calibration.
-    if not path and p not in [PROFILES[k] for k in ("example-200","example-250","example-300")]:
+    if not path and p not in [PROFILES[k] for k in ("example-200","example-250","example-255")]:
         raise ValueError("custom MAP profiles require explicit --pressure-config")
     cfg = json.loads(pathlib.Path(path).read_text()) if path else dict(
         adc_min=26, adc_max=230, absolute_limit=255,
@@ -635,26 +649,13 @@ def patch_transient16(src, variants, p):
                      'include "enhanced_transient16.asm"\n        dcb.b   $E000-EnhancedTransientEnd,$FF')
 
 def patch_obd16(src):
-    # Separate ROM gap, stopping before the reserved checksum adjustment byte.
+    # Main release: only the original 0B pointer changes; no extended dispatcher.
     shutil.copyfile(HERE/"code/obd16.asm",src/"enhanced_obd16.asm")
     path=src/"code/36_variable_rev_limit.asm"
     replace_once(path,"dcb.b   457,$FF",
                  'include "enhanced_obd16.asm"\n        dcb.b   $FF50-EnhancedObdEnd,$FF\n        dcb.b   $FFA3-$FF50,$FF')
     path=src/"code/06_iso_diagnostics.asm"
     replace_once(path,"dc.w    ObdPid0B_Map","dc.w    EnhancedObdMap0B")
-    old=("        ldab    >IsoReqPid\n"
-         "        clra\n        asld\n        addd    #$1AEA\n"
-         "        cpd     #$1B14\n        bhi     L1EA7\n"
-         "        xgdx\n        ldx     $00,x\n")
-    replace_once(path,old,"        jsr     >EnhancedObdLookup\n"
-                 "        dcb.b   14,$01\n")
-    old=("        ldx     #$1AEA\n        ldab    >IsoReqPid\n"
-         "        stab    >IsoReqPid\n        aslb\n        abx\n"
-         "        ldx     $00,x\n        jmp     $00,x\n")
-    replace_once(path,old,"        jsr     >EnhancedObdLookup\n"
-                 "        jmp     $00,x\n        dcb.b   10,$FF\n")
-    replace_once(path,"L21E6:\n        staa    >IsoRespData3\n        ldaa    #$00",
-                 "L21E6:\n        staa    >IsoRespData3\n        ldaa    #$01")
 
 def at(address):
     return address - START
@@ -823,32 +824,14 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=Fa
         gap2=range(at(0xFDDA),at(0xFF50))
         if any(stock[i]!=255 for i in gap2):
             raise RuntimeError("OBD ROM gap is not blank")
-        allowed.update(gap2)
         a,b=at(0x1B00),at(0x1B02)
         if stock[a:b]!=bytes.fromhex("22 73"):
             raise RuntimeError("unexpected stock MAP PID pointer")
-        if not 0xFDDA<=int.from_bytes(image[a:b],"big")<0xFF50:
+        if image[a:b]!=bytes.fromhex("FD DA"):
             raise RuntimeError("invalid MAP PID pointer")
+        # Only the small handler and original pointer may differ.
+        allowed.update(gap2)
         allowed.update(range(a,b))
-        targets=set()
-        for start,size,pad in ((0x1E56,17,14),(0x1F39,15,10)):
-            a,b=at(start),at(start+size)
-            if image[a]!=0xBD:
-                raise RuntimeError("OBD dispatcher hook missing")
-            target=int.from_bytes(image[a+1:a+3],"big")
-            if not 0xFDDA<=target<0xFF50:
-                raise RuntimeError("OBD dispatcher outside gap")
-            targets.add(target)
-            tail=bytes([1]*pad) if start==0x1E56 else bytes.fromhex("6E 00")+bytes([255]*pad)
-            if image[a+3:b]!=tail:
-                raise RuntimeError("OBD hook footprint mismatch")
-            allowed.update(range(a,b))
-        if len(targets)!=1:
-            raise RuntimeError("OBD validator and dispatcher disagree")
-        i=at(0x21EA)
-        if stock[i-1:i+1]!=bytes.fromhex("86 00") or image[i-1:i+1]!=bytes.fromhex("86 01"):
-            raise RuntimeError("OBD supported PID continuation missing")
-        allowed.add(i)
     for i, (a, b) in enumerate(zip(stock, image)):
         if a != b and i not in allowed:
             raise RuntimeError(f"Unexpected ROM modification at {i+START:04X}")
@@ -863,6 +846,8 @@ def assemble(vasm, src, variant, output):
     return output.read_bytes()
 
 def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spark_table=None, pressure16=False, cfg=None, enrichment16=False, enrichment_table=None, knock16=False, knock_config=None, transient16=False, obd16=False):
+    if p["max_counts"] > MAIN_MAX_COUNTS:
+        raise ValueError("main build exceeds 255 kPa range")
     if base == "B4CC":
         src = ROOT / "src"
         meta = json.loads((ROOT / "annotations/variants.json").read_text())
@@ -940,7 +925,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("variants", nargs="*")
     parser.add_argument("--base", choices=[*GAPS, "ALL"], default="B4CC")
-    parser.add_argument("--profile", default="stock", help="stock, example-200/250/300, or JSON file")
+    parser.add_argument("--profile", help="stock, example-200/250/255, or JSON file; default example-255 with --obd16")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--fuel16", action="store_true", help="experimental B4CC stage 2")
     parser.add_argument("--boost-table", help="custom 9x17 JSON table for one part number")
@@ -988,7 +973,7 @@ def main():
         parser.error("--fuel16 is currently B4CC only")
     if args.boost_table and not args.fuel16:
         parser.error("--boost-table requires --fuel16")
-    p = load_profile(args.profile)
+    p = load_profile(args.profile or ("example-255" if args.obd16 else "stock"))
     cfg = pressure_config(p, args.pressure_config) if args.pressure16 else None
     for base in GAPS if args.base == "ALL" else [args.base]:
         build(base, args.variants, p, args.fuel16, args.boost_table, args.spark16, args.spark_table, args.pressure16, cfg, args.enrichment16, args.enrichment_table, args.knock16, args.knock_config, args.transient16, args.obd16)
