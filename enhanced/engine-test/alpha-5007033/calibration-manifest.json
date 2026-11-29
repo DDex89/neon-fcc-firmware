@@ -1,0 +1,994 @@
+{
+  "reference_sha256": "248750deaa471a466f95bb2b6dc68ac8573b293ca7693311614812809f9094f9",
+  "size": 60928,
+  "entries": [
+    {
+      "name": "MAP slope Q8",
+      "cpu_address": "0xb50f",
+      "offset": 41743,
+      "length": 2,
+      "original": "0294"
+    },
+    {
+      "name": "MAP offset high (signed byte)",
+      "cpu_address": "0xb511",
+      "offset": 41745,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "MAP offset low (unsigned word)",
+      "cpu_address": "0xb512",
+      "offset": 41746,
+      "length": 2,
+      "original": "fbfc"
+    },
+    {
+      "name": "MAP cap absolute",
+      "cpu_address": "0xb514",
+      "offset": 41748,
+      "length": 2,
+      "original": "026d"
+    },
+    {
+      "name": "MAP ADC minimum inclusive",
+      "cpu_address": "0xcec6",
+      "offset": 48326,
+      "length": 1,
+      "original": "0f"
+    },
+    {
+      "name": "MAP ADC upper exclusive",
+      "cpu_address": "0xcec7",
+      "offset": 48327,
+      "length": 1,
+      "original": "f6"
+    },
+    {
+      "name": "MAP fallback ADC",
+      "cpu_address": "0xdc51",
+      "offset": 51793,
+      "length": 1,
+      "original": "54"
+    },
+    {
+      "name": "BARO maximum",
+      "cpu_address": "0xcade",
+      "offset": 47326,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "BARO minimum",
+      "cpu_address": "0xcadf",
+      "offset": 47327,
+      "length": 1,
+      "original": "82"
+    },
+    {
+      "name": "BARO fallback",
+      "cpu_address": "0xcae0",
+      "offset": 47328,
+      "length": 1,
+      "original": "d3"
+    },
+    {
+      "name": "Absolute pressure cut",
+      "cpu_address": "0xdc4b",
+      "offset": 51787,
+      "length": 2,
+      "original": "013c"
+    },
+    {
+      "name": "Gauge timed cut",
+      "cpu_address": "0xdc4d",
+      "offset": 51789,
+      "length": 2,
+      "original": "0031"
+    },
+    {
+      "name": "Gauge instantaneous cut",
+      "cpu_address": "0xdc4f",
+      "offset": 51791,
+      "length": 2,
+      "original": "003c"
+    },
+    {
+      "name": "Pressure countdown reload",
+      "cpu_address": "0xc524",
+      "offset": 45860,
+      "length": 1,
+      "original": "09"
+    },
+    {
+      "name": "OEM REVLMT",
+      "cpu_address": "0xc56d",
+      "offset": 45933,
+      "length": 1,
+      "original": "fe"
+    },
+    {
+      "name": "OEM REVLMT2",
+      "cpu_address": "0xc56e",
+      "offset": 45934,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "OEM REVLMT3",
+      "cpu_address": "0xc56f",
+      "offset": 45935,
+      "length": 1,
+      "original": "e1"
+    },
+    {
+      "name": "OEM REVLMT4",
+      "cpu_address": "0xc570",
+      "offset": 45936,
+      "length": 1,
+      "original": "e0"
+    },
+    {
+      "name": "OEM REVLMT5",
+      "cpu_address": "0xc571",
+      "offset": 45937,
+      "length": 1,
+      "original": "e1"
+    },
+    {
+      "name": "OEM REVLMT6",
+      "cpu_address": "0xc572",
+      "offset": 45938,
+      "length": 1,
+      "original": "e0"
+    },
+    {
+      "name": "DFPART density factor",
+      "cpu_address": "0xbeb8",
+      "offset": 44216,
+      "length": 1,
+      "original": "0a"
+    },
+    {
+      "name": "MAPMIN minimum fuel pressure",
+      "cpu_address": "0xbeb9",
+      "offset": 44217,
+      "length": 1,
+      "original": "0d"
+    },
+    {
+      "name": "OEM PRTTBL fuel",
+      "cpu_address": "0xbecc",
+      "offset": 44236,
+      "length": 289,
+      "original": "4a4a4a4e557584849898b3b3b3b2b2b2b24a4a4a4e5555646478788b8b8b85858a8a4a4a4a4e555564647878878787878686864a4a4a4e555564647878868686858585854a4a5055555564647a7a898f8f8f8f84844e4e565b5c6270677c7c8e9aa7b78e8e8e5a53565b5c6271677a7c7b8cbacaa19c9c5f53565b5c65716782827b8bbacaa1a1a1625b5b5b5e65716b7c7c778fb9c9a0a0a0626265656567716c7c7c7788aaaa9f9f9f62626565656b716c7c7c7993acb7a9a9a962626565656b71717b7b7b8da8a8a8b4b462626565656c71717b7b7b8da8a8b5b5b56262656565696c6d7f7f838da8c4c3c3c36262656565676c6d7f82828cb8c4c3c3c3656565656b6d7b7b828282a0b9c5c4c4c4656565656b6d7d7d828282a1bac5c4c4c4"
+    },
+    {
+      "name": "Boost fuel",
+      "cpu_address": "0xda6a",
+      "offset": 51306,
+      "length": 153,
+      "original": "656565656b6d7d7d828282a1bac5c4c4c4656565656b6d7d7d828282a1bac5c4c4c4656565656b6d7d7d828282a1bac5c4c4c4656565656b6d7d7d828282a1bac5c4c4c4656565656b6d7d7d828282a1bac5c4c4c4656565656b6d7d7d828282a1bac5c4c4c4656565656b6d7d7d828282a1bac5c4c4c4656565656b6d7d7d828282a1bac5c4c4c4656565656b6d7d7d828282a1bac5c4c4c4"
+    },
+    {
+      "name": "OEM HOTMRP ignition",
+      "cpu_address": "0xb82c",
+      "offset": 42540,
+      "length": 289,
+      "original": "262626262626262f353544444444444444262626262626262f353544444444444444262626262626262f353544444444444444262626262626262f353544444444444444262626262626262f35354444444444444426262626262e3544444444444444444444262626262a2e36484a4a4a4a4a4a4a4a4a262626262a3236484a4a4a4a4a4a4a4a4a262626262c323c484a4949494946464646262626262c323c4646464644403a3a3a3a262626262c32343f434344403a3632323220202020272d33323c40423b34322a2a2a1a1a1a1a1f232a2d333a3c302c2c26262614141414181d242a3135352825252323230c0c0c0c11161a1f282c2c262323222222060606060d14171a24292a2a282828282806060606090c0d101a1f20262828282828"
+    },
+    {
+      "name": "OEM WOTMRP ignition",
+      "cpu_address": "0xbae9",
+      "offset": 43241,
+      "length": 153,
+      "original": "1e1e1e1e2828333e4042474c4c4e5354541e1e1e1e2828323b4040464a4b4d4e50521e1e1e1e282831394038393a3b3d4043461a1a1a1a2322293038323434343e424246191919192121272d353b3d3c383c404144141414141b1c21262e36383838383a3c3e121212121b1c21262e3236363636363636121212121b1c21262e3236363636363636121212121b1c21262e3236363636363636"
+    },
+    {
+      "name": "Boost spark",
+      "cpu_address": "0xdb3a",
+      "offset": 51514,
+      "length": 153,
+      "original": "04040404070a0b0e181d1e24262626262600000000020506091318191f212121212100000000000102050f14151b1d1d1d1d1d00000000000000000a0f101618181818180000000000000000060b0c12141414141400000000000000000106070d0f0f0f0f0f0000000000000000000203090b0b0b0b0b00000000000000000000000406060606060000000000000000000000000202020202"
+    },
+    {
+      "name": "Boost final advance ceiling",
+      "cpu_address": "0xddbf",
+      "offset": 52159,
+      "length": 1,
+      "original": "28"
+    },
+    {
+      "name": "OEM WOT enrichment",
+      "cpu_address": "0xc0cd",
+      "offset": 44749,
+      "length": 153,
+      "original": "2a2a2a2a2a2a282828253629181a1a1a1a2a2a2a2a2a2a282828253629181a1a1a1a4848486833333333392f2a21131c2107074848486833333333392f23190c160808085151515139392a252325221c0a050303035151515139392a252325221c0a050303035a5a5a5a4c57414835322b0502070b07025a5a5a5a4c57414835322b0502070b07025a5a5a5a4c57414835322b0502070b0702"
+    },
+    {
+      "name": "OEM PTE enrichment",
+      "cpu_address": "0xbff0",
+      "offset": 44528,
+      "length": 153,
+      "original": "ffff0501010101010101010101010101010101010101010101010101010101010101010101010101010101010c050505101010010101010101010101011105050510101010101010101010101013180a0a0a1010101010101010101010101a1f10101024241010101010101010101d232710101a24241a10101010101010152a2d3010101424241a10101010101010152a2d3010101a24241a"
+    },
+    {
+      "name": "Boost WOT enrichment",
+      "cpu_address": "0xdcd2",
+      "offset": 51922,
+      "length": 153,
+      "original": "7676767667725b624e4a431a171c201c17848484847480686f5a574f2421272b27218e8e8e8e7e8a71796360582c292e332e298e8e8e8e7e8a71796360582c292e332e298e8e8e8e7e8a71796360582c292e332e298e8e8e8e7e8a71796360582c292e332e298e8e8e8e7e8a71796360582c292e332e298e8e8e8e7e8a71796360582c292e332e298e8e8e8e7e8a71796360582c292e332e29"
+    },
+    {
+      "name": "OEM MAPFAC [0] x=0",
+      "cpu_address": "0xbebc",
+      "offset": 44220,
+      "length": 1,
+      "original": "fe"
+    },
+    {
+      "name": "OEM MAPFAC [1] x=65",
+      "cpu_address": "0xbec0",
+      "offset": 44224,
+      "length": 1,
+      "original": "f5"
+    },
+    {
+      "name": "OEM MAPFAC [2] x=130",
+      "cpu_address": "0xbec4",
+      "offset": 44228,
+      "length": 1,
+      "original": "eb"
+    },
+    {
+      "name": "OEM MAPFAC [3] x=255",
+      "cpu_address": "0xbec8",
+      "offset": 44232,
+      "length": 1,
+      "original": "de"
+    },
+    {
+      "name": "Boost MAPFAC [0] x=0",
+      "cpu_address": "0xdd6d",
+      "offset": 52077,
+      "length": 1,
+      "original": "02"
+    },
+    {
+      "name": "Boost MAPFAC [1] x=128",
+      "cpu_address": "0xdd71",
+      "offset": 52081,
+      "length": 1,
+      "original": "25"
+    },
+    {
+      "name": "Boost MAPFAC [2] x=255",
+      "cpu_address": "0xdd75",
+      "offset": 52085,
+      "length": 1,
+      "original": "5b"
+    },
+    {
+      "name": "OEM BATOFF injector latency [0] x=97",
+      "cpu_address": "0xbea7",
+      "offset": 44199,
+      "length": 1,
+      "original": "c9"
+    },
+    {
+      "name": "OEM BATOFF injector latency [1] x=142",
+      "cpu_address": "0xbeab",
+      "offset": 44203,
+      "length": 1,
+      "original": "5e"
+    },
+    {
+      "name": "OEM BATOFF injector latency [2] x=194",
+      "cpu_address": "0xbeaf",
+      "offset": 44207,
+      "length": 1,
+      "original": "36"
+    },
+    {
+      "name": "OEM BATOFF injector latency [3] x=226",
+      "cpu_address": "0xbeb3",
+      "offset": 44211,
+      "length": 1,
+      "original": "28"
+    },
+    {
+      "name": "OEM BATOFF injector latency [4] x=255",
+      "cpu_address": "0xbeb7",
+      "offset": 44215,
+      "length": 1,
+      "original": "1e"
+    },
+    {
+      "name": "OEM MAXRTD [0] x=162",
+      "cpu_address": "0xbbc0",
+      "offset": 43456,
+      "length": 1,
+      "original": "06"
+    },
+    {
+      "name": "OEM MAXRTD [1] x=178",
+      "cpu_address": "0xbbc4",
+      "offset": 43460,
+      "length": 1,
+      "original": "0c"
+    },
+    {
+      "name": "OEM RETMAX [0] x=162",
+      "cpu_address": "0xbbcb",
+      "offset": 43467,
+      "length": 1,
+      "original": "06"
+    },
+    {
+      "name": "OEM RETMAX [1] x=178",
+      "cpu_address": "0xbbcf",
+      "offset": 43471,
+      "length": 1,
+      "original": "0c"
+    },
+    {
+      "name": "OEM ARMAP [0] x=162",
+      "cpu_address": "0xbbd6",
+      "offset": 43478,
+      "length": 1,
+      "original": "00"
+    },
+    {
+      "name": "OEM ARMAP [1] x=178",
+      "cpu_address": "0xbbda",
+      "offset": 43482,
+      "length": 1,
+      "original": "04"
+    },
+    {
+      "name": "Boost MAXRTD [0] x=0",
+      "cpu_address": "0xddc2",
+      "offset": 52162,
+      "length": 1,
+      "original": "0c"
+    },
+    {
+      "name": "Boost MAXRTD [1] x=128",
+      "cpu_address": "0xddc6",
+      "offset": 52166,
+      "length": 1,
+      "original": "0c"
+    },
+    {
+      "name": "Boost MAXRTD [2] x=255",
+      "cpu_address": "0xddca",
+      "offset": 52170,
+      "length": 1,
+      "original": "0c"
+    },
+    {
+      "name": "Boost RETMAX [0] x=0",
+      "cpu_address": "0xddcd",
+      "offset": 52173,
+      "length": 1,
+      "original": "0c"
+    },
+    {
+      "name": "Boost RETMAX [1] x=128",
+      "cpu_address": "0xddd1",
+      "offset": 52177,
+      "length": 1,
+      "original": "0c"
+    },
+    {
+      "name": "Boost RETMAX [2] x=255",
+      "cpu_address": "0xddd5",
+      "offset": 52181,
+      "length": 1,
+      "original": "0c"
+    },
+    {
+      "name": "Boost ARMAP [0] x=0",
+      "cpu_address": "0xddd8",
+      "offset": 52184,
+      "length": 1,
+      "original": "04"
+    },
+    {
+      "name": "Boost ARMAP [1] x=128",
+      "cpu_address": "0xdddc",
+      "offset": 52188,
+      "length": 1,
+      "original": "04"
+    },
+    {
+      "name": "Boost ARMAP [2] x=255",
+      "cpu_address": "0xdde0",
+      "offset": 52192,
+      "length": 1,
+      "original": "04"
+    },
+    {
+      "name": "OEM KNKMAP threshold",
+      "cpu_address": "0xbb86",
+      "offset": 43398,
+      "length": 1,
+      "original": "fe"
+    },
+    {
+      "name": "OEM KNKRPM threshold",
+      "cpu_address": "0xbbb4",
+      "offset": 43444,
+      "length": 1,
+      "original": "26"
+    },
+    {
+      "name": "OEM DLTKNK [0] x=31",
+      "cpu_address": "0xbb95",
+      "offset": 43413,
+      "length": 1,
+      "original": "fe"
+    },
+    {
+      "name": "MAPTRG",
+      "cpu_address": "0xc304",
+      "offset": 45316,
+      "length": 1,
+      "original": "13"
+    },
+    {
+      "name": "OCTAE",
+      "cpu_address": "0xc306",
+      "offset": 45318,
+      "length": 1,
+      "original": "40"
+    },
+    {
+      "name": "DECTRG",
+      "cpu_address": "0xc337",
+      "offset": 45367,
+      "length": 1,
+      "original": "15"
+    },
+    {
+      "name": "DECHYS",
+      "cpu_address": "0xc339",
+      "offset": 45369,
+      "length": 1,
+      "original": "04"
+    },
+    {
+      "name": "BOOSTP",
+      "cpu_address": "0xc46d",
+      "offset": 45677,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "OEM AESLOP [0] x=88",
+      "cpu_address": "0xc309",
+      "offset": 45321,
+      "length": 1,
+      "original": "23"
+    },
+    {
+      "name": "OEM AESLOP [1] x=144",
+      "cpu_address": "0xc30d",
+      "offset": 45325,
+      "length": 1,
+      "original": "0b"
+    },
+    {
+      "name": "OEM AESLOP [2] x=177",
+      "cpu_address": "0xc311",
+      "offset": 45329,
+      "length": 1,
+      "original": "04"
+    },
+    {
+      "name": "O2LIMH",
+      "cpu_address": "0xc46b",
+      "offset": 45675,
+      "length": 1,
+      "original": "7f"
+    },
+    {
+      "name": "O2LIML",
+      "cpu_address": "0xc46c",
+      "offset": 45676,
+      "length": 1,
+      "original": "80"
+    },
+    {
+      "name": "AMLIMH",
+      "cpu_address": "0xc4f4",
+      "offset": 45812,
+      "length": 1,
+      "original": "7f"
+    },
+    {
+      "name": "AMLIML",
+      "cpu_address": "0xc4f5",
+      "offset": 45813,
+      "length": 1,
+      "original": "80"
+    },
+    {
+      "name": "MAPMAX",
+      "cpu_address": "0xc305",
+      "offset": 45317,
+      "length": 1,
+      "original": "35"
+    },
+    {
+      "name": "DTRG2",
+      "cpu_address": "0xc338",
+      "offset": 45368,
+      "length": 1,
+      "original": "19"
+    },
+    {
+      "name": "MAPLIM",
+      "cpu_address": "0xc4ee",
+      "offset": 45806,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "MAPDEC",
+      "cpu_address": "0xc4ef",
+      "offset": 45807,
+      "length": 1,
+      "original": "29"
+    },
+    {
+      "name": "RPMLM2",
+      "cpu_address": "0xc4f0",
+      "offset": 45808,
+      "length": 1,
+      "original": "5e"
+    },
+    {
+      "name": "RPMLIM",
+      "cpu_address": "0xc4f1",
+      "offset": 45809,
+      "length": 1,
+      "original": "59"
+    },
+    {
+      "name": "WOTMUL",
+      "cpu_address": "0xc27d",
+      "offset": 45181,
+      "length": 1,
+      "original": "00"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [0] x=94",
+      "cpu_address": "0xbdbe",
+      "offset": 43966,
+      "length": 1,
+      "original": "74"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [1] x=99",
+      "cpu_address": "0xbdc2",
+      "offset": 43970,
+      "length": 1,
+      "original": "6d"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [2] x=110",
+      "cpu_address": "0xbdc6",
+      "offset": 43974,
+      "length": 1,
+      "original": "4f"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [3] x=132",
+      "cpu_address": "0xbdca",
+      "offset": 43978,
+      "length": 1,
+      "original": "37"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [4] x=144",
+      "cpu_address": "0xbdce",
+      "offset": 43982,
+      "length": 1,
+      "original": "31"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [5] x=155",
+      "cpu_address": "0xbdd2",
+      "offset": 43986,
+      "length": 1,
+      "original": "2a"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [6] x=194",
+      "cpu_address": "0xbdd6",
+      "offset": 43990,
+      "length": 1,
+      "original": "1e"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [7] x=205",
+      "cpu_address": "0xbdda",
+      "offset": 43994,
+      "length": 1,
+      "original": "1c"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [8] x=216",
+      "cpu_address": "0xbdde",
+      "offset": 43998,
+      "length": 1,
+      "original": "1c"
+    },
+    {
+      "name": "OEM STRTFL starting fuel [9] x=227",
+      "cpu_address": "0xbde2",
+      "offset": 44002,
+      "length": 1,
+      "original": "1e"
+    },
+    {
+      "name": "OEM BARMAP [0] x=81",
+      "cpu_address": "0xc29e",
+      "offset": 45214,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "OEM BARMAP [1] x=105",
+      "cpu_address": "0xc2a2",
+      "offset": 45218,
+      "length": 1,
+      "original": "8d"
+    },
+    {
+      "name": "OEM BARMAP [2] x=130",
+      "cpu_address": "0xc2a6",
+      "offset": 45222,
+      "length": 1,
+      "original": "8d"
+    },
+    {
+      "name": "OEM BARMAP [3] x=162",
+      "cpu_address": "0xc2aa",
+      "offset": 45226,
+      "length": 1,
+      "original": "7f"
+    },
+    {
+      "name": "OEM LMAPTC [0] x=177",
+      "cpu_address": "0xc355",
+      "offset": 45397,
+      "length": 1,
+      "original": "3a"
+    },
+    {
+      "name": "OEM LMAPTC [1] x=199",
+      "cpu_address": "0xc359",
+      "offset": 45401,
+      "length": 1,
+      "original": "5a"
+    },
+    {
+      "name": "OEM CLTIME [0] x=130",
+      "cpu_address": "0xc45a",
+      "offset": 45658,
+      "length": 1,
+      "original": "0f"
+    },
+    {
+      "name": "OEM CLTIME [1] x=138",
+      "cpu_address": "0xc45e",
+      "offset": 45662,
+      "length": 1,
+      "original": "0d"
+    },
+    {
+      "name": "OEM CLTIME [2] x=147",
+      "cpu_address": "0xc462",
+      "offset": 45666,
+      "length": 1,
+      "original": "08"
+    },
+    {
+      "name": "OEM CLTIME [3] x=155",
+      "cpu_address": "0xc466",
+      "offset": 45670,
+      "length": 1,
+      "original": "08"
+    },
+    {
+      "name": "OEM CLTIME [4] x=203",
+      "cpu_address": "0xc46a",
+      "offset": 45674,
+      "length": 1,
+      "original": "04"
+    },
+    {
+      "name": "OEM CLTEMP",
+      "cpu_address": "0xc457",
+      "offset": 45655,
+      "length": 1,
+      "original": "82"
+    },
+    {
+      "name": "OEM MAPHI [0] x=32",
+      "cpu_address": "0xceed",
+      "offset": 48365,
+      "length": 1,
+      "original": "00"
+    },
+    {
+      "name": "OEM MAPHI [1] x=112",
+      "cpu_address": "0xcef1",
+      "offset": 48369,
+      "length": 1,
+      "original": "80"
+    },
+    {
+      "name": "OEM MAPHI [2] x=240",
+      "cpu_address": "0xcef5",
+      "offset": 48373,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "OEM MAPWOT [0] x=128",
+      "cpu_address": "0xcf00",
+      "offset": 48384,
+      "length": 1,
+      "original": "00"
+    },
+    {
+      "name": "OEM MAPWOT [1] x=240",
+      "cpu_address": "0xcf04",
+      "offset": 48388,
+      "length": 1,
+      "original": "e0"
+    },
+    {
+      "name": "OEM MAPWOT [2] x=255",
+      "cpu_address": "0xcf08",
+      "offset": 48392,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "OEM MAPPTE [0] x=112",
+      "cpu_address": "0xcf13",
+      "offset": 48403,
+      "length": 1,
+      "original": "00"
+    },
+    {
+      "name": "OEM MAPPTE [1] x=240",
+      "cpu_address": "0xcf17",
+      "offset": 48407,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "OEM RPMSCL [0] x=17",
+      "cpu_address": "0xcf5f",
+      "offset": 48479,
+      "length": 1,
+      "original": "00"
+    },
+    {
+      "name": "OEM RPMSCL [1] x=26",
+      "cpu_address": "0xcf63",
+      "offset": 48483,
+      "length": 1,
+      "original": "30"
+    },
+    {
+      "name": "OEM RPMSCL [2] x=47",
+      "cpu_address": "0xcf67",
+      "offset": 48487,
+      "length": 1,
+      "original": "50"
+    },
+    {
+      "name": "OEM RPMSCL [3] x=63",
+      "cpu_address": "0xcf6b",
+      "offset": 48491,
+      "length": 1,
+      "original": "70"
+    },
+    {
+      "name": "OEM RPMSCL [4] x=203",
+      "cpu_address": "0xcf6f",
+      "offset": 48495,
+      "length": 1,
+      "original": "ff"
+    },
+    {
+      "name": "KNKLIM",
+      "cpu_address": "0xbbb1",
+      "offset": 43441,
+      "length": 1,
+      "original": "00"
+    },
+    {
+      "name": "INNBNK",
+      "cpu_address": "0xbbb6",
+      "offset": 43446,
+      "length": 1,
+      "original": "06"
+    },
+    {
+      "name": "INNBSK",
+      "cpu_address": "0xbbb7",
+      "offset": 43447,
+      "length": 1,
+      "original": "06"
+    },
+    {
+      "name": "INCSRT",
+      "cpu_address": "0xbbbc",
+      "offset": 43452,
+      "length": 1,
+      "original": "1f"
+    },
+    {
+      "name": "KNNRCH",
+      "cpu_address": "0xc51f",
+      "offset": 45855,
+      "length": 1,
+      "original": "00"
+    },
+    {
+      "name": "MAXKNR",
+      "cpu_address": "0xc520",
+      "offset": 45856,
+      "length": 1,
+      "original": "80"
+    },
+    {
+      "name": "OEM RTRDRT [0] x=255",
+      "cpu_address": "0xbbac",
+      "offset": 43436,
+      "length": 1,
+      "original": "ff"
+    }
+  ],
+  "curves": [
+    {
+      "name": "OEM MAPFAC",
+      "address": 44218,
+      "count": 4,
+      "signed": false
+    },
+    {
+      "name": "Boost MAPFAC",
+      "address": 52075,
+      "count": 3,
+      "signed": false
+    },
+    {
+      "name": "OEM BATOFF injector latency",
+      "address": 44197,
+      "count": 5,
+      "signed": false
+    },
+    {
+      "name": "OEM MAXRTD",
+      "address": 43454,
+      "count": 2,
+      "signed": false
+    },
+    {
+      "name": "OEM RETMAX",
+      "address": 43465,
+      "count": 2,
+      "signed": false
+    },
+    {
+      "name": "OEM ARMAP",
+      "address": 43476,
+      "count": 2,
+      "signed": false
+    },
+    {
+      "name": "Boost MAXRTD",
+      "address": 52160,
+      "count": 3,
+      "signed": false
+    },
+    {
+      "name": "Boost RETMAX",
+      "address": 52171,
+      "count": 3,
+      "signed": false
+    },
+    {
+      "name": "Boost ARMAP",
+      "address": 52182,
+      "count": 3,
+      "signed": false
+    },
+    {
+      "name": "OEM DLTKNK",
+      "address": 43411,
+      "count": 1,
+      "signed": false
+    },
+    {
+      "name": "OEM AESLOP",
+      "address": 45319,
+      "count": 3,
+      "signed": false
+    },
+    {
+      "name": "OEM STRTFL starting fuel",
+      "address": 43964,
+      "count": 10,
+      "signed": false
+    },
+    {
+      "name": "OEM BARMAP",
+      "address": 45212,
+      "count": 4,
+      "signed": false
+    },
+    {
+      "name": "OEM LMAPTC",
+      "address": 45395,
+      "count": 2,
+      "signed": false
+    },
+    {
+      "name": "OEM CLTIME",
+      "address": 45656,
+      "count": 5,
+      "signed": false
+    },
+    {
+      "name": "OEM MAPHI",
+      "address": 48363,
+      "count": 3,
+      "signed": false
+    },
+    {
+      "name": "OEM MAPWOT",
+      "address": 48382,
+      "count": 3,
+      "signed": false
+    },
+    {
+      "name": "OEM MAPPTE",
+      "address": 48401,
+      "count": 2,
+      "signed": false
+    },
+    {
+      "name": "OEM RPMSCL",
+      "address": 48477,
+      "count": 5,
+      "signed": false
+    },
+    {
+      "name": "OEM RTRDRT",
+      "address": 43434,
+      "count": 1,
+      "signed": false
+    }
+  ],
+  "symbols": {
+    "MapSlopeInt": 41743,
+    "MapOffsetHigh": 41745,
+    "MapPressureMax": 41748,
+    "EnhancedAbsoluteLimit": 51787,
+    "EnhancedGaugeTimed": 51789,
+    "EnhancedGaugeInstant": 51791,
+    "EnhancedFallbackADC": 51793,
+    "EnhancedBoostFuelTable": 51303,
+    "EnhancedBoostMapfacCurve": 52075,
+    "EnhancedBoostAdvanceCeiling": 52159
+  }
+}

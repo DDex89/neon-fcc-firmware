@@ -1,0 +1,1900 @@
+<?xml version='1.0' encoding='utf-8'?>
+<XDFFORMAT version="1.70">
+  <XDFHEADER>
+    <flags>0x1</flags>
+    <deftitle>FCC Enhanced B4CC 5007033 - provisional Alpha</deftitle>
+    <description>Exact matching 60928-byte BIN only. Theoretical calibration; isolated bench validation required. Checksum must be repaired after editing.</description>
+    <author>neon-fcc-firmware</author>
+    <BASEOFFSET offset="0" subtract="0" />
+    <DEFAULTS datasizeinbits="8" sigdigits="3" outputtype="1" signed="0" lsbfirst="0" float="0" />
+    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0xee00" regionflags="0x0" name="Binary File" desc="ROM window $1200-$FFFF" />
+    <CATEGORY index="0x0" name="MAP sensor" />
+    <CATEGORY index="0x1" name="Boost protection" />
+    <CATEGORY index="0x2" name="Fuel" />
+    <CATEGORY index="0x3" name="Ignition" />
+    <CATEGORY index="0x4" name="Enrichment and MAPFAC" />
+    <CATEGORY index="0x5" name="Knock" />
+    <CATEGORY index="0x6" name="Stock transient / feedback" />
+    <CATEGORY index="0x7" name="Stock limits" />
+  </XDFHEADER>
+  <XDFCONSTANT uniqueid="0x1000" flags="0x0">
+    <title>MAP slope Q8</title>
+    <description>Unsigned Q8 slope. Offset high/low must be edited together.</description>
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xa30f" mmedelementsizebits="16" mmedtypeflags="0x00" />
+    <units>counts/ADC</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/256">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1001" flags="0x0">
+    <title>MAP offset high (signed byte)</title>
+    <description>Signed 24-bit offset = high*65536 + unsigned low; units Q8 counts.</description>
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xa311" mmedelementsizebits="8" mmedtypeflags="0x01" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1002" flags="0x0">
+    <title>MAP offset low (unsigned word)</title>
+    <description />
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xa312" mmedelementsizebits="16" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1003" flags="0x0">
+    <title>MAP cap absolute</title>
+    <description>Main cap &lt;=621 counts. Changing this also changes normalized boost axis; regenerate XDF labels.</description>
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xa314" mmedelementsizebits="16" mmedtypeflags="0x00" />
+    <units>kPa abs</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1004" flags="0x0">
+    <title>MAP ADC minimum inclusive</title>
+    <description />
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xbcc6" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>ADC counts</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1005" flags="0x0">
+    <title>MAP ADC upper exclusive</title>
+    <description />
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xbcc7" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>ADC counts</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1006" flags="0x0">
+    <title>MAP fallback ADC</title>
+    <description>Must match BARDFT using the edited MAP profile; finalizer recalculates.</description>
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xca51" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>ADC counts</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1007" flags="0x0">
+    <title>BARO maximum</title>
+    <description />
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xb8de" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa abs</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1008" flags="0x0">
+    <title>BARO minimum</title>
+    <description />
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xb8df" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa abs</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1009" flags="0x0">
+    <title>BARO fallback</title>
+    <description />
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedaddress="0xb8e0" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa abs</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x100a" flags="0x0">
+    <title>Absolute pressure cut</title>
+    <description>Independent cut, NOT a boost control target. Instant is strict &gt;; absolute is &gt;=.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <EMBEDDEDDATA mmedaddress="0xca4b" mmedelementsizebits="16" mmedtypeflags="0x00" />
+    <units>kPa abs</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x100b" flags="0x0">
+    <title>Gauge timed cut</title>
+    <description>Independent cut, NOT a boost control target. Instant is strict &gt;; absolute is &gt;=.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <EMBEDDEDDATA mmedaddress="0xca4d" mmedelementsizebits="16" mmedtypeflags="0x00" />
+    <units>kPa gauge</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x100c" flags="0x0">
+    <title>Gauge instantaneous cut</title>
+    <description>Independent cut, NOT a boost control target. Instant is strict &gt;; absolute is &gt;=.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <EMBEDDEDDATA mmedaddress="0xca4f" mmedelementsizebits="16" mmedtypeflags="0x00" />
+    <units>kPa gauge</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x100d" flags="0x0">
+    <title>Pressure countdown reload</title>
+    <description>Main-loop checks, not seconds.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <EMBEDDEDDATA mmedaddress="0xb324" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>checks</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x100e" flags="0x0">
+    <title>OEM REVLMT</title>
+    <description>Stock limiter calibration; retain verified mechanical limit.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0xb36d" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*32">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x100f" flags="0x0">
+    <title>OEM REVLMT2</title>
+    <description>Stock limiter calibration; retain verified mechanical limit.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0xb36e" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*32">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1010" flags="0x0">
+    <title>OEM REVLMT3</title>
+    <description>Stock limiter calibration; retain verified mechanical limit.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0xb36f" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*32">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1011" flags="0x0">
+    <title>OEM REVLMT4</title>
+    <description>Stock limiter calibration; retain verified mechanical limit.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0xb370" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*32">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1012" flags="0x0">
+    <title>OEM REVLMT5</title>
+    <description>Stock limiter calibration; retain verified mechanical limit.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0xb371" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*32">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1013" flags="0x0">
+    <title>OEM REVLMT6</title>
+    <description>Stock limiter calibration; retain verified mechanical limit.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <EMBEDDEDDATA mmedaddress="0xb372" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*32">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1014" flags="0x0">
+    <title>DFPART density factor</title>
+    <description />
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xacb8" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1015" flags="0x0">
+    <title>MAPMIN minimum fuel pressure</title>
+    <description />
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xacb9" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa abs</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x1016" flags="0x0">
+    <title>OEM PRTTBL fuel</title>
+    <description>OEM normalized lookup axes (0..255), not linear physical RPM or MAP. See RPMSCL/MAPHI/MAPWOT.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>RPM coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>MAP coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0xaccc" mmedelementsizebits="8" mmedtypeflags="0x00" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% base density</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="50+X*100/256">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1017" flags="0x0">
+    <title>Boost fuel</title>
+    <description>OEM normalized lookup axes; 0..255. Extended Y labels are nominal kPa for the original MAP cap; regenerate XDF after cap changes. Stock axes are normalized, not linear RPM or kPa.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>RPM coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>9</indexcount>
+      <units>nominal kPa abs</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="104.59" />
+      <LABEL index="1" value="123.35" />
+      <LABEL index="2" value="142.12" />
+      <LABEL index="3" value="160.88" />
+      <LABEL index="4" value="179.65" />
+      <LABEL index="5" value="198.41" />
+      <LABEL index="6" value="217.18" />
+      <LABEL index="7" value="235.94" />
+      <LABEL index="8" value="254.71" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0xc86a" mmedelementsizebits="8" mmedtypeflags="0x00" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% base density</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="50+X*100/256">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1018" flags="0x0">
+    <title>OEM HOTMRP ignition</title>
+    <description>OEM normalized lookup axes (0..255), not linear physical RPM or MAP. See RPMSCL/MAPHI/MAPWOT.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>RPM coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>MAP coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0xa62c" mmedelementsizebits="8" mmedtypeflags="0x01" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1019" flags="0x0">
+    <title>OEM WOTMRP ignition</title>
+    <description>OEM normalized lookup axes (0..255), not linear physical RPM or MAP. See RPMSCL/MAPHI/MAPWOT.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>RPM coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>9</indexcount>
+      <units>MAP coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="32.0" />
+      <LABEL index="2" value="64.0" />
+      <LABEL index="3" value="96.0" />
+      <LABEL index="4" value="128.0" />
+      <LABEL index="5" value="160.0" />
+      <LABEL index="6" value="192.0" />
+      <LABEL index="7" value="224.0" />
+      <LABEL index="8" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0xa8e9" mmedelementsizebits="8" mmedtypeflags="0x01" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x101a" flags="0x0">
+    <title>Boost spark</title>
+    <description>OEM normalized lookup axes; 0..255. Extended Y labels are nominal kPa for the original MAP cap; regenerate XDF after cap changes. Stock axes are normalized, not linear RPM or kPa.</description>
+    <CATEGORYMEM index="0" category="4" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>RPM coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>9</indexcount>
+      <units>nominal kPa abs</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="104.59" />
+      <LABEL index="1" value="123.35" />
+      <LABEL index="2" value="142.12" />
+      <LABEL index="3" value="160.88" />
+      <LABEL index="4" value="179.65" />
+      <LABEL index="5" value="198.41" />
+      <LABEL index="6" value="217.18" />
+      <LABEL index="7" value="235.94" />
+      <LABEL index="8" value="254.71" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0xc93a" mmedelementsizebits="8" mmedtypeflags="0x01" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X/2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFCONSTANT uniqueid="0x101b" flags="0x0">
+    <title>Boost final advance ceiling</title>
+    <description />
+    <CATEGORYMEM index="0" category="4" />
+    <EMBEDDEDDATA mmedaddress="0xcbbf" mmedelementsizebits="8" mmedtypeflags="0x01" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x101c" flags="0x0">
+    <title>OEM WOT enrichment</title>
+    <description>OEM normalized lookup axes (0..255), not linear physical RPM or MAP. See RPMSCL/MAPHI/MAPWOT.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>RPM coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>9</indexcount>
+      <units>MAP coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="32.0" />
+      <LABEL index="2" value="64.0" />
+      <LABEL index="3" value="96.0" />
+      <LABEL index="4" value="128.0" />
+      <LABEL index="5" value="160.0" />
+      <LABEL index="6" value="192.0" />
+      <LABEL index="7" value="224.0" />
+      <LABEL index="8" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0xaecd" mmedelementsizebits="8" mmedtypeflags="0x00" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% added</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*100/256">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x101d" flags="0x0">
+    <title>OEM PTE enrichment</title>
+    <description>OEM normalized lookup axes (0..255), not linear physical RPM or MAP. See RPMSCL/MAPHI/MAPWOT.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>RPM coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>9</indexcount>
+      <units>MAP coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="32.0" />
+      <LABEL index="2" value="64.0" />
+      <LABEL index="3" value="96.0" />
+      <LABEL index="4" value="128.0" />
+      <LABEL index="5" value="160.0" />
+      <LABEL index="6" value="192.0" />
+      <LABEL index="7" value="224.0" />
+      <LABEL index="8" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0xadf0" mmedelementsizebits="8" mmedtypeflags="0x00" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% added</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*100/256">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x101e" flags="0x0">
+    <title>Boost WOT enrichment</title>
+    <description>OEM normalized lookup axes; 0..255. Extended Y labels are nominal kPa for the original MAP cap; regenerate XDF after cap changes. Stock axes are normalized, not linear RPM or kPa.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>17</indexcount>
+      <units>RPM coordinate</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="0.0" />
+      <LABEL index="1" value="16.0" />
+      <LABEL index="2" value="32.0" />
+      <LABEL index="3" value="48.0" />
+      <LABEL index="4" value="64.0" />
+      <LABEL index="5" value="80.0" />
+      <LABEL index="6" value="96.0" />
+      <LABEL index="7" value="112.0" />
+      <LABEL index="8" value="128.0" />
+      <LABEL index="9" value="144.0" />
+      <LABEL index="10" value="160.0" />
+      <LABEL index="11" value="176.0" />
+      <LABEL index="12" value="192.0" />
+      <LABEL index="13" value="208.0" />
+      <LABEL index="14" value="224.0" />
+      <LABEL index="15" value="240.0" />
+      <LABEL index="16" value="255" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>9</indexcount>
+      <units>nominal kPa abs</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <LABEL index="0" value="104.59" />
+      <LABEL index="1" value="123.35" />
+      <LABEL index="2" value="142.12" />
+      <LABEL index="3" value="160.88" />
+      <LABEL index="4" value="179.65" />
+      <LABEL index="5" value="198.41" />
+      <LABEL index="6" value="217.18" />
+      <LABEL index="7" value="235.94" />
+      <LABEL index="8" value="254.71" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0xcad2" mmedelementsizebits="8" mmedtypeflags="0x00" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>% added</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*100/256">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFCONSTANT uniqueid="0x101f" flags="0x0">
+    <title>OEM MAPFAC [0] x=0</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0xacbc" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>%</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*100/256">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1020" flags="0x0">
+    <title>OEM MAPFAC [1] x=65</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0xacc0" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>%</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*100/256">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1021" flags="0x0">
+    <title>OEM MAPFAC [2] x=130</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0xacc4" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>%</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*100/256">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1022" flags="0x0">
+    <title>OEM MAPFAC [3] x=255</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0xacc8" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>%</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*100/256">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1023" flags="0x0">
+    <title>Boost MAPFAC [0] x=0</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0xcb6d" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>%</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="100+X*100/256">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1024" flags="0x0">
+    <title>Boost MAPFAC [1] x=128</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0xcb71" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>%</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="100+X*100/256">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1025" flags="0x0">
+    <title>Boost MAPFAC [2] x=255</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0xcb75" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>%</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="100+X*100/256">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1026" flags="0x0">
+    <title>OEM BATOFF injector latency [0] x=97</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xaca7" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1027" flags="0x0">
+    <title>OEM BATOFF injector latency [1] x=142</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xacab" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1028" flags="0x0">
+    <title>OEM BATOFF injector latency [2] x=194</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xacaf" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1029" flags="0x0">
+    <title>OEM BATOFF injector latency [3] x=226</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xacb3" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x102a" flags="0x0">
+    <title>OEM BATOFF injector latency [4] x=255</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xacb7" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x102b" flags="0x0">
+    <title>OEM MAXRTD [0] x=162</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9c0" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x102c" flags="0x0">
+    <title>OEM MAXRTD [1] x=178</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9c4" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x102d" flags="0x0">
+    <title>OEM RETMAX [0] x=162</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9cb" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x102e" flags="0x0">
+    <title>OEM RETMAX [1] x=178</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9cf" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x102f" flags="0x0">
+    <title>OEM ARMAP [0] x=162</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9d6" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1030" flags="0x0">
+    <title>OEM ARMAP [1] x=178</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9da" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1031" flags="0x0">
+    <title>Boost MAXRTD [0] x=0</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xcbc2" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1032" flags="0x0">
+    <title>Boost MAXRTD [1] x=128</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xcbc6" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1033" flags="0x0">
+    <title>Boost MAXRTD [2] x=255</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xcbca" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1034" flags="0x0">
+    <title>Boost RETMAX [0] x=0</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xcbcd" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1035" flags="0x0">
+    <title>Boost RETMAX [1] x=128</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xcbd1" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1036" flags="0x0">
+    <title>Boost RETMAX [2] x=255</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xcbd5" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1037" flags="0x0">
+    <title>Boost ARMAP [0] x=0</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xcbd8" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1038" flags="0x0">
+    <title>Boost ARMAP [1] x=128</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xcbdc" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1039" flags="0x0">
+    <title>Boost ARMAP [2] x=255</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xcbe0" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x103a" flags="0x0">
+    <title>OEM KNKMAP threshold</title>
+    <description />
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa986" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa abs</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x103b" flags="0x0">
+    <title>OEM KNKRPM threshold</title>
+    <description />
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9b4" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*32">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x103c" flags="0x0">
+    <title>OEM DLTKNK [0] x=31</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa995" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw ADC</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x103d" flags="0x0">
+    <title>MAPTRG</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb104" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa delta</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x103e" flags="0x0">
+    <title>OCTAE</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb106" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa delta</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x103f" flags="0x0">
+    <title>DECTRG</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb137" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa delta</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1040" flags="0x0">
+    <title>DECHYS</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb139" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa delta</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1041" flags="0x0">
+    <title>BOOSTP</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb26d" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa abs</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1042" flags="0x0">
+    <title>OEM AESLOP [0] x=88</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb109" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1043" flags="0x0">
+    <title>OEM AESLOP [1] x=144</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb10d" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1044" flags="0x0">
+    <title>OEM AESLOP [2] x=177</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb111" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1045" flags="0x0">
+    <title>O2LIMH</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb26b" mmedelementsizebits="8" mmedtypeflags="0x01" />
+    <units>raw signed</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1046" flags="0x0">
+    <title>O2LIML</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb26c" mmedelementsizebits="8" mmedtypeflags="0x01" />
+    <units>raw signed</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1047" flags="0x0">
+    <title>AMLIMH</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb2f4" mmedelementsizebits="8" mmedtypeflags="0x01" />
+    <units>raw signed</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1048" flags="0x0">
+    <title>AMLIML</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb2f5" mmedelementsizebits="8" mmedtypeflags="0x01" />
+    <units>raw signed</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1049" flags="0x0">
+    <title>MAPMAX</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb105" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa nominal</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x104a" flags="0x0">
+    <title>DTRG2</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb138" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa nominal</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x104b" flags="0x0">
+    <title>MAPLIM</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb2ee" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa nominal</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x104c" flags="0x0">
+    <title>MAPDEC</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb2ef" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>kPa nominal</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.41015625">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x104d" flags="0x0">
+    <title>RPMLM2</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb2f0" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*32">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x104e" flags="0x0">
+    <title>RPMLIM</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb2f1" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*32">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x104f" flags="0x0">
+    <title>WOTMUL</title>
+    <description />
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedaddress="0xb07d" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1050" flags="0x0">
+    <title>OEM STRTFL starting fuel [0] x=94</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabbe" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1051" flags="0x0">
+    <title>OEM STRTFL starting fuel [1] x=99</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabc2" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1052" flags="0x0">
+    <title>OEM STRTFL starting fuel [2] x=110</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabc6" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1053" flags="0x0">
+    <title>OEM STRTFL starting fuel [3] x=132</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabca" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1054" flags="0x0">
+    <title>OEM STRTFL starting fuel [4] x=144</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabce" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1055" flags="0x0">
+    <title>OEM STRTFL starting fuel [5] x=155</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabd2" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1056" flags="0x0">
+    <title>OEM STRTFL starting fuel [6] x=194</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabd6" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1057" flags="0x0">
+    <title>OEM STRTFL starting fuel [7] x=205</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabda" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1058" flags="0x0">
+    <title>OEM STRTFL starting fuel [8] x=216</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabde" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1059" flags="0x0">
+    <title>OEM STRTFL starting fuel [9] x=227</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xabe2" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x105a" flags="0x0">
+    <title>OEM BARMAP [0] x=81</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xb09e" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x105b" flags="0x0">
+    <title>OEM BARMAP [1] x=105</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xb0a2" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x105c" flags="0x0">
+    <title>OEM BARMAP [2] x=130</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xb0a6" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x105d" flags="0x0">
+    <title>OEM BARMAP [3] x=162</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedaddress="0xb0aa" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x105e" flags="0x0">
+    <title>OEM LMAPTC [0] x=177</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb155" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x105f" flags="0x0">
+    <title>OEM LMAPTC [1] x=199</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb159" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1060" flags="0x0">
+    <title>OEM CLTIME [0] x=130</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb25a" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1061" flags="0x0">
+    <title>OEM CLTIME [1] x=138</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb25e" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1062" flags="0x0">
+    <title>OEM CLTIME [2] x=147</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb262" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1063" flags="0x0">
+    <title>OEM CLTIME [3] x=155</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb266" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1064" flags="0x0">
+    <title>OEM CLTIME [4] x=203</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb26a" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1065" flags="0x0">
+    <title>OEM CLTEMP</title>
+    <description />
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xb257" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1066" flags="0x0">
+    <title>OEM MAPHI [0] x=32</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbced" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1067" flags="0x0">
+    <title>OEM MAPHI [1] x=112</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbcf1" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1068" flags="0x0">
+    <title>OEM MAPHI [2] x=240</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbcf5" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1069" flags="0x0">
+    <title>OEM MAPWOT [0] x=128</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd00" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x106a" flags="0x0">
+    <title>OEM MAPWOT [1] x=240</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd04" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x106b" flags="0x0">
+    <title>OEM MAPWOT [2] x=255</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd08" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x106c" flags="0x0">
+    <title>OEM MAPPTE [0] x=112</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd13" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x106d" flags="0x0">
+    <title>OEM MAPPTE [1] x=240</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd17" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x106e" flags="0x0">
+    <title>OEM RPMSCL [0] x=17</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd5f" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x106f" flags="0x0">
+    <title>OEM RPMSCL [1] x=26</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd63" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1070" flags="0x0">
+    <title>OEM RPMSCL [2] x=47</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd67" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1071" flags="0x0">
+    <title>OEM RPMSCL [3] x=63</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd6b" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1072" flags="0x0">
+    <title>OEM RPMSCL [4] x=203</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedaddress="0xbd6f" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>normalized coordinate</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1073" flags="0x0">
+    <title>KNKLIM</title>
+    <description />
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9b1" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1074" flags="0x0">
+    <title>INNBNK</title>
+    <description />
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9b6" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1075" flags="0x0">
+    <title>INNBSK</title>
+    <description />
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9b7" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1076" flags="0x0">
+    <title>INCSRT</title>
+    <description />
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9bc" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1077" flags="0x0">
+    <title>KNNRCH</title>
+    <description />
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xb31f" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1078" flags="0x0">
+    <title>MAXKNR</title>
+    <description />
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xb320" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>raw</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1079" flags="0x0">
+    <title>OEM RTRDRT [0] x=255</title>
+    <description>Point value; finalizer recomputes signed Q8 slopes. X breakpoints fixed.</description>
+    <CATEGORYMEM index="0" category="6" />
+    <EMBEDDEDDATA mmedaddress="0xa9ac" mmedelementsizebits="8" mmedtypeflags="0x00" />
+    <units>deg</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X/2">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+</XDFFORMAT>
