@@ -3,7 +3,9 @@
 ; Original callers retain their own shutdown, restore and DTC paths.
 ; Invalid sensor or positive gauge pressure with invalid BARO -> cut.
 EnhancedOverboostCheck:
-        brset   <b58_IPL1,#$A0,EnhancedPressureCut
+        brclr   <b58_IPL1,#$A0,EnhancedPressureCheckADC
+        bra     EnhancedPressureCut
+EnhancedPressureCheckADC:
         ldaa    <MapVolts
         cmpa    >MAPLOW_MapSensorLowerLimit
         bcs     EnhancedPressureCut
@@ -36,6 +38,23 @@ EnhancedPressureReset:
         rts
 EnhancedPressureCut:
         ldaa    #$02
+        rts
+
+; TPS-simulated MAP is a legacy sensor-equivalent value, not a raw
+; extended-range sensor sample. Keep the original stock transfer and
+; publish both representations in the old 0..255-count domain.
+EnhancedMapSimulated:
+        jsr     >SimulateMapReadingFromTps
+        ldab    #$F4
+        mul
+        addd    #$15DC
+        bcc     EnhancedMapSimulatedStore
+        ldaa    #$FF
+EnhancedMapSimulatedStore:
+        tab
+        clra
+        std     >MapPressure16
+        tba
         rts
 
         include "enhanced_pressure_cal.inc"
