@@ -680,7 +680,15 @@ def patch_transient16(src, variants, p):
                      'include "enhanced_transient16.asm"\n        dcb.b   $E000-EnhancedTransientEnd,$FF')
 
 def patch_obd16(src):
-    # Main release: only the original 0B pointer changes; no extended dispatcher.
+    # Main release: original 0B dispatcher, fresh diagnostic ADC conversion.
+    ram=src/"inc/ram.inc"
+    if re.search(r"\bequ\s+\$046B\b",ram.read_text(encoding="utf-8"),re.I):
+        raise RuntimeError("OBD MAP cache RAM collision")
+    with ram.open("a",encoding="utf-8") as f:
+        f.write("\nObdMapKpa equ $046B\n")
+    path=src/"code/02_charging_drb_ram.asm"
+    replace_once(path,"        ldab    #$F4\n        mul\n        addd    #$15DC\n        bcc     L141C\n        ldaa    #$FF\nL141C:",
+                 "        jsr     >EnhancedObdRefresh\n"+"        nop\n"*7+"L141C:")
     shutil.copyfile(HERE/"code/obd16.asm",src/"enhanced_obd16.asm")
     path=src/"code/36_variable_rev_limit.asm"
     replace_once(path,"dcb.b   457,$FF",
@@ -863,6 +871,12 @@ def validate_diff(stock, image, base, fuel16=False, spark16=False, pressure16=Fa
         # Only the small handler and original pointer may differ.
         allowed.update(gap2)
         allowed.update(range(a,b))
+        i=at(0x1412)
+        if stock[i:i+10]!=bytes.fromhex("C6 F4 3D C3 15 DC 24 02 86 FF"):
+            raise RuntimeError("unexpected diagnostic ADC conversion signature")
+        if image[i]!=0xBD or not 0xFDDA<int.from_bytes(image[i+1:i+3],"big")<0xFF50 or image[i+3:i+10]!=bytes([1]*7):
+            raise RuntimeError("invalid independent diagnostic ADC hook")
+        allowed.update(range(i,i+10))
     for i, (a, b) in enumerate(zip(stock, image)):
         if a != b and i not in allowed:
             raise RuntimeError(f"Unexpected ROM modification at {i+START:04X}")
