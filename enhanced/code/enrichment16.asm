@@ -74,5 +74,12 @@ EnhancedMapfacScale:
 EnhancedMapfacScaleLegacy:
         jmp     >ScaleYbyA
 
+; Reset clears RAM only through $02FF in the original ECU.
+; Initialize the new pressure mode before any injection consumer can run.
+EnhancedEnrichmentReset:
+        jsr     >EnhancedBaroInit
+        clr     >BoostFuelPressureMode
+        rts
+
         include "enhanced_enrichment_cal.inc"
 EnhancedEnrichmentEnd:
