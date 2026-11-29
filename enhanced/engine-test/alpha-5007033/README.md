@@ -11,6 +11,8 @@ This package is specific to the 60,928-byte B4CC 5007033 Mopar Performance SOHC 
 
 Reference SHA-256: `248750deaa471a466f95bb2b6dc68ac8573b293ca7693311614812809f9094f9`. [CI verification](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46323246062): assembly, original SHA, checksum/ROM differences, 14,115 selected actual instruction cases, XDF address validation and unchanged-BIN checksum roundtrip passed. Actual TunerPro GUI import/edit, ECU hardware, complete interrupt timing and engine tests have not been performed.
 
+See [Technical overview and MAP sensor options](TECHNICAL_OVERVIEW.md) for a consolidated English specification.
+
 ## Initial assumptions (not measurements)
 
 - Reference sensor: Bosch 0 281 002 593, 20–250 kPa absolute, nominal 0.40–4.65 V at 5 V, from [Bosch datasheet](https://finjector.com/documents/4df06426d66fd/0281002593.pdf). Assumes ratiometric ADC, sensor and ADC reference equal, 256 ADC counts full scale. Q8 slope 660, offset -1028, cap 621 internal counts (254.707 kPa nominal). Sensor accuracy is specified only over 20–250 kPa; overrun vacuum may be below that range. Confirm exact sensor and actual readings; do not assume interchangeability of GM/VAG part numbers. ADC limits 15..245 inclusive are preliminary electrical bounds, not proof of a valid physical pressure.
