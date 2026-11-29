@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: "Smoke: one B4CC OBD16 ROM; Full: all development regression targets"
+        description: "Smoke: one B4CC 255 kPa main ROM; Full: all development regression targets"
         type: choice
         options:
           - smoke
@@ -30,7 +30,7 @@ jobs:
           make CPU=6800 SYNTAX=mot -j2
           echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
       - name: B4CC OBD16 smoke test (includes stock SHA and arithmetic tests)
-        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-300 --bench-only
+        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-255 --bench-only
       - name: Full regression (only on explicit request)
         if: inputs.scope == 'full'
         run: |
