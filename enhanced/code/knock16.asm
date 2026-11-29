@@ -3,7 +3,9 @@
 ; Preserve original lookup args in the legacy/fault path.
 EnhancedKnockLookup:
         psha
-        brset   <b58_IPL1,#$E0,EnhancedKnockLegacy
+        brclr   <b58_IPL1,#$E0,EnhancedKnockCheckRange
+        bra     EnhancedKnockLegacy
+EnhancedKnockCheckRange:
         ldaa    >MapPressure16
         beq     EnhancedKnockLegacy
         pula
