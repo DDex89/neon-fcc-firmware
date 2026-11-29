@@ -56,6 +56,46 @@ def split_model(adc, p):
         d -= 65536
     return max(0, min(p["max_counts"], d))
 
+def fuel_reference(pressure, minimum, density, factor):
+    t = max(pressure-minimum, 0)*density
+    return min(65535, t//2 + (t*factor+128)//256)
+
+def fuel_split_model(pressure, minimum, density, factor):
+    d = max(pressure-minimum, 0)
+    lo_product = (d & 255)*density
+    hi_product = (d >> 8)*density + (lo_product >> 8)
+    high, middle, low = hi_product >> 8, hi_product & 255, lo_product & 255
+    if high >= 2:
+        return 65535
+    word = middle*256+low
+    return min(65535, (word//2)+(high*32768)+(word*factor+128)//256+high*256*factor)
+
+def boost_axis(pressure, maximum):
+    if pressure <= 255:
+        return None
+    if pressure >= maximum:
+        return 255
+    return ((pressure-255)*256)//(maximum-255)
+
+def fuel_self_test():
+    count = 0
+    for pressure in list(range(256)) + [256, 257, 488, 610, 731, 1023, 4096, 32767]:
+        for minimum in (0, 13, 255):
+            for density in (0, 1, 10, 128, 255):
+                for factor in (0, 1, 127, 128, 255):
+                    assert fuel_split_model(pressure, minimum, density, factor) == fuel_reference(pressure, minimum, density, factor)
+                    count += 1
+    for maximum in (488, 610, 731, 32767):
+        last = -1
+        for pressure in range(256, maximum+1):
+            value = boost_axis(pressure, maximum)
+            assert 0 <= value <= 255 and value >= last
+            if pressure < maximum:
+                assert value == (((pressure-255)*65536)//(maximum-255)) >> 8
+            last = value
+        assert last == 255
+    print(f"PASS: {count} fuel arithmetic vectors and monotone boost axes")
+
 def self_test():
     profiles = list(PROFILES.values()) + [
         {"slope_q8": s, "offset_q8": o, "max_counts": m}
@@ -72,6 +112,7 @@ def self_test():
         assert reference(0, p) == reference(26, p) == 0
         assert reference(230, p) == reference(255, p) == p["max_counts"]
     print(f"PASS: {len(profiles)*256} split arithmetic vectors; 256 stock compatibility vectors")
+    fuel_self_test()
     print("This is a mathematical model test, not an assembled-code or hardware test.")
 
 def calibration(p):
@@ -118,6 +159,47 @@ def patch_source(src, base, p):
     path.write_text(s.replace("bsr     ConvertMAPVoltsToValue",
                               "bsr     EnhancedMapBaroEntry"), encoding="utf-8")
 
+def patch_fuel16(src, variants, table_path):
+    # Stage 2 is intentionally restricted to B4CC until its binary is verified.
+    shutil.copyfile(HERE / "code/fuel16.asm", src / "enhanced_fuel16.asm")
+    path = src / "code/20_crank_cam_fuel.asm"
+    s = path.read_text(encoding="utf-8")
+    start = s.index("\nCalculateInjectorPulsewidthForEngineRunning:") + 1
+    end = s.index("\nL8AD3:", start) + 1
+    old = s[start:end]
+    if not all(x in old for x in ("L8AA8:", "L8AD1:", "PRTTBL_FuelFromRPMAndMAP", "ScaleYbyA")):
+        raise RuntimeError("unexpected base fuel routine")
+    path.write_text(s[:start] + "CalculateInjectorPulsewidthForEngineRunning:\n"
+                    "        jmp     >EnhancedFuelBase\n"
+                    "        dcb.b   59,$FF\n" + s[end:], encoding="utf-8")
+    if table_path and len(variants) != 1:
+        raise ValueError("a custom boost table requires exactly one part number")
+    # Per-variant table has a common include name; build() writes it before assembly.
+    for variant in variants:
+        cal = src / f"cal/{variant}.asm"
+        original = cal.read_text(encoding="utf-8")
+        rows = re.findall(r"^\s*dc\.b\s+([^;\n]+); row (\d+)\s*$",
+                          original.split("PRTTBL_FuelFromRPMAndMAP:",1)[1].split("; ===",1)[0], re.M)
+        if len(rows) != 17 or rows[-1][1] != "16":
+            raise RuntimeError("unexpected PRTTBL format")
+        top = [int(v.strip().lstrip("$"),16) for v in rows[-1][0].split(",")]
+        if len(top) != 17:
+            raise RuntimeError("unexpected PRTTBL width")
+        table = json.loads(pathlib.Path(table_path).read_text()) if table_path else [top[:] for _ in range(9)]
+        if (not isinstance(table,list) or len(table) != 9 or
+            any(not isinstance(row,list) or len(row)!=17 or
+                any(type(v) is not int or not 0<=v<=255 for v in row) for row in table)):
+            raise ValueError("boost table must be 9 rows x 17 unsigned byte values")
+        if table[0] != top:
+            raise ValueError("boost table row 0 must equal stock PRTTBL row 16")
+        content = "EnhancedBoostFuelTable:\n        dc.b $09,$11,$00\n"
+        content += "".join("        dc.b "+",".join(f"${v:02X}" for v in row)+"\n" for row in table)
+        (src / f"enhanced_boost_table_{variant}.inc").write_text(content, encoding="utf-8")
+        (src / f"enhanced_boost_table_{variant}.json").write_text(json.dumps(table,indent=2)+"\n", encoding="utf-8")
+        replace_once(cal, "dcb.b   1524,$FF",
+                     'include "enhanced_fuel16.asm"\n'
+                     '        dcb.b   $E000-EnhancedFuelEnd,$FF')
+
 def at(address):
     return address - START
 
@@ -133,7 +215,7 @@ def baro_calls(stock):
         raise RuntimeError(f"Expected two BARO BSRs; found {sites}")
     return sites
 
-def validate_diff(stock, image, base):
+def validate_diff(stock, image, base, fuel16=False):
     if len(stock) != len(image) or len(image) != 0xEE00:
         raise RuntimeError("ROM size changed")
     if stock[at(ENTRY):at(ENTRY)+11] != OLD:
@@ -155,6 +237,17 @@ def validate_diff(stock, image, base):
         if image[i] != 0x8D or image[i+1] != (stock[i+1]+3)&255:
             raise RuntimeError("BARO branch did not retarget correctly")
     allowed = set(gap) | set(range(at(ENTRY), at(ENTRY)+11)) | {at(a)+1 for a in sites}
+    if fuel16:
+        start, stop = at(0x8A95), at(0x8AD3)
+        extra = range(at(0xDA0C), at(0xE000))
+        if any(stock[i] != 255 for i in extra):
+            raise RuntimeError("fuel extension gap is not blank")
+        if image[start] != 0x7E or int.from_bytes(image[start+1:start+3],"big") != 0xDA0C:
+            raise RuntimeError("fuel entry is not JMP DA0C")
+        if any(image[i] != 255 for i in range(start+3, stop)):
+            raise RuntimeError("fuel replacement footprint incorrect")
+        allowed.update(range(start,stop))
+        allowed.update(extra)
     for i, (a, b) in enumerate(zip(stock, image)):
         if a != b and i not in allowed:
             raise RuntimeError(f"Unexpected ROM modification at {i+START:04X}")
@@ -168,38 +261,49 @@ def assemble(vasm, src, variant, output):
                     str(src / f"fcc_{variant}.asm")], check=True)
     return output.read_bytes()
 
-def build(base, variants, p):
+def build(base, variants, p, fuel16=False, boost_table=None):
     if base == "B4CC":
         src = ROOT / "src"
         meta = json.loads((ROOT / "annotations/variants.json").read_text())
     else:
         cfg = json.loads((ROOT / f"annotations/bases/{base}/base.json").read_text())
         src, meta = ROOT / cfg["src"], cfg["variants"]
+    if fuel16 and base != "B4CC":
+        raise ValueError("stage 2 fuel16 currently supports B4CC only")
     vasm = find_vasm()
-    output = ROOT / "build/enhanced-map16" / base
+    output = ROOT / ("build/enhanced-fuel16" if fuel16 else "build/enhanced-map16") / base
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fcc-map16-") as tmp:
         tmp = pathlib.Path(tmp)
         modified = tmp / "src"
         shutil.copytree(src, modified)
         patch_source(modified, base, p)
+        if fuel16:
+            patch_fuel16(modified, list(variants or meta), boost_table)
         for variant in variants or meta:
             if variant not in meta:
                 raise ValueError(f"Unknown {base} variant: {variant}")
             stock = assemble(vasm, src, variant, tmp/"stock.bin")
             if hashlib.sha256(stock).hexdigest() != meta[variant]["sha256"]:
                 raise RuntimeError("stock SHA-256 mismatch")
+            if fuel16:
+                shutil.copyfile(modified / f"enhanced_boost_table_{variant}.inc", modified / "enhanced_boost_table.inc")
             image = bytearray(assemble(vasm, modified, variant, tmp/"modified.bin"))
-            validate_diff(stock, image, base)
+            validate_diff(stock, image, base, fuel16)
             image[at(CHECK)] = (image[at(CHECK)] + image[at(0xB805)] - checksum(image)) & 255
             if checksum(image) != image[at(0xB805)]:
                 raise RuntimeError("checksum correction failed")
             label = "stock" if p == STOCK else "custom"
-            path = output / f"{variant}-map16-{label}-BENCH-ONLY.bin"
+            stage = "fuel16" if fuel16 else "map16"
+            path = output / f"{variant}-{stage}-{label}-BENCH-ONLY.bin"
             path.write_bytes(image)
             shutil.copyfile(tmp/"modified.lst", path.with_suffix(".lst"))
             path.with_suffix(".json").write_text(json.dumps(p, indent=2)+"\n")
             used = max(i for i in range(at(GAPS[base]),at(0xB600)) if image[i]!=255)-at(GAPS[base])+1
+            if fuel16:
+                shutil.copyfile(modified / f"enhanced_boost_table_{variant}.json", path.with_suffix(".boost.json"))
+                extra_used = max(i for i in range(at(0xDA0C), at(0xE000)) if image[i]!=255)-at(0xDA0C)+1
+                print(f"Fuel16 extension: {extra_used} bytes")
             print(f"{base}/{variant}: {used} bytes in ROM gap; checksum OK; {path}")
             print("SHA-256:", hashlib.sha256(image).hexdigest())
 
@@ -209,6 +313,8 @@ def main():
     parser.add_argument("--base", choices=[*GAPS, "ALL"], default="B4CC")
     parser.add_argument("--profile", default="stock", help="stock, example-200/250/300, or JSON file")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--fuel16", action="store_true", help="experimental B4CC stage 2")
+    parser.add_argument("--boost-table", help="custom 9x17 JSON table for one part number")
     parser.add_argument("--bench-only", action="store_true",
                         help="acknowledge that the output is NOT boost-ready or road-tested")
     args = parser.parse_args()
@@ -219,9 +325,13 @@ def main():
         parser.error("building modified images requires --bench-only")
     if args.base == "ALL" and args.variants:
         parser.error("do not specify individual variants with ALL")
+    if args.fuel16 and args.base != "B4CC":
+        parser.error("--fuel16 is currently B4CC only")
+    if args.boost_table and not args.fuel16:
+        parser.error("--boost-table requires --fuel16")
     p = load_profile(args.profile)
     for base in GAPS if args.base == "ALL" else [args.base]:
-        build(base, args.variants, p)
+        build(base, args.variants, p, args.fuel16, args.boost_table)
 
 if __name__ == "__main__":
     main()
