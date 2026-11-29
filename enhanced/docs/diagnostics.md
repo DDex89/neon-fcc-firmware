@@ -1,4 +1,6 @@
-# Enhanced Diagnostics — B4CC, cumulative Transient16 bench build
+# Optional developer-only SCI bench utility — B4CC
+
+**Superseded as the primary scanner interface by [native OBD16](obd16.md).** This utility is retained only for internal RAM inspection on an isolated bench. It is not required for ordinary OBD scanner or datalogger operation.
 
 ## No additional firmware memory
 
@@ -48,7 +50,7 @@ Use --full for all 26 raw fields; default fast set uses 13. Live mode is not pas
 
 ## Validation
 
-A host-only self-test covers decoder scaling, invalid BARO/MAP handling, signed advance, echo checks, word retry and whitelist rejection, using a mock serial port. No ECU communications or physical bench measurements performed. The cumulative Enhanced ROM is still unassembled/unverified in this session; the diagnostic tool is not a reason to flash it. The manual CI workflow adds this inexpensive host-only check before the existing single-ROM smoke target.
+A host-only self-test covers decoder scaling, invalid BARO/MAP handling, signed advance, echo checks, word retry and whitelist rejection, using a mock serial port. No ECU communications or physical bench measurements performed. The cumulative Enhanced ROM is still unassembled/unverified in this session; the diagnostic tool is not a reason to flash it. The normal manual CI smoke target is native OBD16; this optional utility is not part of that target.
 
 ## Next phase: verification, not more features
 
