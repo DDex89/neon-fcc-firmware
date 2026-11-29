@@ -220,7 +220,7 @@ Crank event handler for event phase 3 (9 degree BTDC slot, probable): the main c
   sensor when it expires.
 - Forces the coil output of the active pair through CFORC (FOC3 or FOC5, chosen by SyncFlags74 bit 0)
   when BitFlags71 bit 1 requests it.
-- Calculates the running fuel (MAPHI, PRTTBL, modifiers, transient factors), the per-cylinder knock
+- Calculates the running fuel (MAPHI, PRTTBL, modifiers, transient factors), the shared knock
   retard (KNKMAP, KNKRPM, MAXRTD, RTRDRT) and writes the injector pulse-width registers.
 
 ## 8B4D IncludeInjectorLatency
@@ -368,23 +368,18 @@ Off-idle advance: main map, vacuum adder, adaptive retard and the retard functio
 4. Adaptive retard: (ARRPM + ARMAP) scaled by AdaptiveRetardIndex -> AdaptiveRetardValue_A.
 5. Falls into CheckForOtherRetardFactors: TPS retard (TPSRT1 without / TPSRT2 with adaptive retard,
    inside the MAPLMx / RPMRTx / TPSLMx windows), retard from vehicle speed (RETSPD) and the
-   delta-RPM (surge) retard, then the minimum-advance clamp (CheckAndSetMinSparkAdvance).
+   delta-RPM (surge) retard, then signed-byte saturation (CheckAndSetMinSparkAdvance). The actual scheduler clamp follows at $7B7A.
 Each addition saturates to a signed byte ($7F / $80).
 
 ## ACD9 CalculateKnockRetard_MM
 Knock detection: compares the knock sample with the background average (main loop). [reviewed - data flow]
 
-Knock is declared when KnockVolts exceeds the running average (CalculateAverageKnockVolts_SM) by
-DLTKNK (vs RPM, MAP above KNKMAP and RPM above KNKRPM). The total retard is limited by RETMAX (vs
-MAP). The per-cylinder retard itself is updated in the crank interrupt
-(CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT: rate RTRDRT, recovery INCSRT, limit MAXRTD per cylinder) and
-its sum also drives the knock enrichment of the fuel (KNNRCH).
+Builds KnockSensorThreshold from DLTKNK(RPM) plus AverageKnockVolts, saturated at $FF. Sets $00CA to the applied-retard ceiling (RETMAX or KNKLIM, or zero at low RPM). Decrements the shared accumulator $00C9 on the INCSRT counter mask. Crank code performs the actual threshold/gate test.
 
 ## 8926 CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT
-Per-cylinder knock retard update in the crank interrupt (part of the phase-3 code path). [reviewed - data flow]
+Shared knock-retard accumulator update in the crank interrupt (phase 3). [reviewed - data flow]
 
-Increases the retard of the cylinder that knocked at RTRDRT, lets it recover otherwise (INCSRT,
-INNBNK / INNBSK factors) and limits it per cylinder with MAXRTD (vs MAP). This code shares the
+Tests KNKMAP, KNKRPM, throttle and sensor voltage excess. RTRDRT uses the excess voltage; INNBNK/INNBSK scale the increment. MAXRTD caps $00C9, and the scheduler subtracts min($00C9,$00CA). No independent cylinder accumulator is demonstrated. Recovery occurs in the main loop via INCSRT. This code shares the
 crank-synchronous path with the running fuel calculation.
 
 ## AD7F CalculateAverageKnockVolts_SM
