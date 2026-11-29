@@ -4,6 +4,12 @@
 
 Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nominal, displayed as 255 kPa by standard Mode 01 PID 0B). 255 kPa is the diagnostic encoding limit, not an operating boost target. Sensor transfer function and independent protective cutoffs must be established before engine use. Keep original Mode 01 dispatch and supported-PID bitmap unchanged; no extended PID or custom scaled diagnostic in this release.
 
+## Main verification
+
+- [x] Static pass 1: corrected bit-mask semantics, reset initialization and legacy simulated MAP transfer. See [verification report](docs/verification_pass1.md).
+- [ ] One manual smoke assembly and binary/listing validation.
+- [ ] Instruction-level register/CCR, interrupt deadline, stack, fault/recovery and scanner tests.
+
 ## Deferred: 3-bar absolute and beyond
 
 Standalone archived ASM: [Future Experiment — OBD16 extended](experiments/obd16_extended_future.asm). It is deliberately excluded from the main builder and CI; it is an alternative to code/obd16.asm, not a second include.
