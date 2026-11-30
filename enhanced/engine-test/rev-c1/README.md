@@ -67,3 +67,6 @@ No engine approval. Manual CI restored after successful one-time publication.
 ## Separate C2 transaction experiment
 
 [Rev C2](../rev-c2/README.md) verifies atomic fuel-factor publication, dirty-generation discard, initialization and fault-helper I-mask changes. C2 intentionally locks the normal injector command sites during stale load state and positive gauge, so it is a separate isolated-bench experiment, not a replacement for C1 or an engine release.
+
+
+[Rev C3](../rev-c3/README.md) is now available for coherent vacuum snapshot bench experiments. C1 retains its documented concurrency defects and must not be considered engine-ready. C3 is not a boost-capable replacement.
