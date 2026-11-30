@@ -2,6 +2,10 @@
 
 Development area for modified 1995 FCC firmware, independent of the byte-identical stock reconstruction.
 
+## Current Alpha distribution — 5007033
+
+**[Alpha Rev C1](engine-test/rev-c1/README.md)** is the current isolated-bench candidate, with matched BIN, XDF and manifest. It supersedes the first Alpha and Rev C. The staged source builder below remains a development baseline and does not automatically include the exact-image C1 overlay. No engine approval.
+
 ## MAP16 — stage 1 (experimental, bench only)
 
 - Original conversion entry `$E8DF` is replaced in the Enhanced build, preserving its 11-byte footprint and all adjacent routine addresses.
