@@ -87,6 +87,7 @@ No ROM dump is needed to build. Dumps are only needed to regenerate the source w
 - [RAM map](docs/en/ram_map.md) (generated): every RAM and I/O address with its readers and writers
 - [Code bases](docs/en/code_bases.md): which program version each known part number uses
 - [Free space](docs/en/free_space.md): unused ROM, RAM and EEPROM for changes to the firmware
+- [Main program against interrupts](docs/en/isr_races.md): candidate races found by tools/isr_races.py, with review status
 - [Calibration table reference](docs/en/calibration_tables.md) (generated)
 - [Differences between the two calibrations](docs/en/calibration_variants.md) (generated)
 
