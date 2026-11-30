@@ -126,3 +126,15 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [ ] Execute new repository Python regression independently; complete full vector dispatch, dynamic calls, nested stack and timing proof. C2 FaultMask preserves incoming I; prior C1 CLI finding alone does not establish actual nested IRQ in C4. The 59-byte nominal stack region is not a proven bound.
 - [ ] Full 16-bit pressure / full RPM word / $97 generation and other asynchronous inputs, BARO trust, physical knock calibration, all output paths, and real hardware remain open. Positive-gauge command lockout unchanged. No new distributed BIN/XDF; manual-only CI unchanged and not invoked. Do not promote to released C4.
 
+
+
+### Critical inherited early-return defect — 2026-12-01
+
+- [x] Compare actual C1/C2/C3 ROM bytes: C2 patch NOP-filled live OEM RTS at $8058/$8D03; five external absolute JMP predecessors confirmed, plus conditional branches. Mark C2/C3 historical images **DO NOT EXECUTE**. No historical BIN/XDF edits.
+- [x] Restore both RTS in the source-only C4 experiment (125 changed bytes vs C3, checksum $33, 145 calibration ranges and interrupt vectors unchanged; corrected SHA-256 f11359929c023378acb88e1abd5ffcea7fb5738f71c182473b66bcbf1286b0f4).
+- [x] Execute selected command-suffix model on actual ROM bytes: 8,064 corrected cases, 6,480 C3 missing-return paths reproduced, 66 permitted / 7,998 blocked, balanced stack. Add repository Python regression including the five direct JMP paths. Python execution remains pending.
+- [x] Bounded static exploration: 3,330 TIC1 states, 28-byte isolated abstract depth, no resolved CLI after RTS restoration and I-preserving FaultMask summary; TOC1 1,895 states, 22-byte depth, two unresolved indexed jumps; main 18,174 states, 18-byte depth with unresolved calls/jumps and unknown CCR. Not a whole-system/nesting bound.
+- [x] Selected masked capture/commit cycle-model audit: 80 capture combinations, +18 cycles (76..112), commit/discard +9 (29/36/67). No complete WCET or physical timing claim.
+- [ ] Full Python regression on corrected SHA, whole overlay incoming-edge inventory (relative/indexed/indirect), remaining indirect targets, actual vectors and nesting/timing, BARO validity, physical knock calibration, and all output paths. Preserve bench-only positive-gauge lockout and manual-only CI. No new published BIN/XDF or engine approval.
+- See [extended control-flow audit](engine-test/rev-c4-experiment/control-flow-audit.md). Historical stack-only test counts are not a full rerun against corrected SHA.
+
