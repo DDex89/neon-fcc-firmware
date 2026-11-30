@@ -23,6 +23,10 @@ trims, the variable rev limit and several sensor checks no longer called. The la
 on code bases B4F3 (5269709, 5269712, 5269738) and B4C2 (5269646) are ported and rebuild the same
 way; see [docs/en/code_bases.md](docs/en/code_bases.md#feature-summary).
 
+## FCC Enhanced — current Alpha
+
+The modified 5007033 SOHC manual firmware is now distributed as **[Alpha Rev C1 (bench only)](enhanced/engine-test/rev-c1/README.md)** with a matched BIN, TunerPro XDF and manifest. The original Alpha and Rev C are superseded; the byte-identical stock reconstruction below is unaffected.
+
 ## What is in here
 
 ```
