@@ -83,3 +83,10 @@ Previous experimental native OBD16 integration is preserved in Git at [4207ff7](
 - [x] 56,303 numerical and 9,983 selected stateful cases passed. 0/752 mixed generation placements, 805 dirty discards among 807 actual MAP-change IRQ fixtures. [CI](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46410573225).
 - [ ] Do not promote the strict C2 command lockout as the normal fuel strategy: develop non-disruptive coherent snapshot and validated fallback/pressure-regime semantics; assess ordinary vacuum transients and missed commands, all actuator paths, timing and stack (40 observed bytes).
 - [ ] Real atmospheric/reset validity and knock sensor/background characterization remain open. Complete nested IRQ and indirect RAM analysis. C1 stays current bench-only, with prior documented blockers.
+
+
+## C3 coherent vacuum snapshot — 2026-11-30
+
+- [x] Publish separate [Rev C3 bench candidate](engine-test/rev-c3/README.md); coherent sampled vacuum MAP and atomic commit; normal vacuum MAP changes no longer invalidate ready. 56,303 numerical and 6,906 stateful cases passed, including 5,292 synthetic vacuum IRQ placements with no mixed publication or blocked normal command, and 840 BARO excursion/recovery placements. [CI](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46448816255).
+- [x] Provisional $046A allocation: no pre-existing direct/local-index alias resolved, six expected C3 direct references. 1,097 indexed accesses remain unresolved.
+- [ ] Establish full snapshot freshness/other input concurrency, complete indirect RAM and nested stack/timing analysis, repeated main/crank event cadence, physical reset/BARO validity and knock detection. C3 retains positive-gauge command lockout; no boost-capable release promotion or engine approval.
