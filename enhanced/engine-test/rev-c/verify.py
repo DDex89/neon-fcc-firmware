@@ -4,10 +4,26 @@ import argparse, json,sys,hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"tools"))
 import opcode_verify as ov
+from timing_verify import cycles as hc11_cycles
+TIMING={}
 from opcode_verify import C,V,N,Z,I,MAP16
 class CPU(ov.CPU):
+    def __init__(self,rom):
+        super().__init__(rom);self.cycles=0;self.masked=0;self.max_masked=0;self.original=False
+    def run(self,entry,stops=(ov.END,),call=True):
+        before=self.cycles
+        r=super().run(entry,stops,call)
+        key=('old' if self.original else 'revC')+f' {entry:04X}'
+        v=TIMING.setdefault(key,[0,0,0])
+        v[0]=max(v[0],self.cycles-before);v[1]=max(v[1],self.max_masked);v[2]=max(v[2],0x4ff-self.low_sp)
+        return r
     def step(self):
         op=self.m[self.pc]
+        n=2 if op in (0x10,0x11,0x48,0x58) else hc11_cycles(self.m,self.pc)
+        self.cycles+=n
+        if self.cc&I or op==0x0f:
+            self.masked+=n;self.max_masked=max(self.masked,self.max_masked)
+        if op==0x0e:self.masked=0
         if op in (0x10,0x11,0x48,0x58):
             self.pc+=1;self.steps+=1
             if op in (0x10,0x11):
@@ -38,7 +54,7 @@ def main():
         assert c.sp==0x4ff-depth,(hex(c.pc),hex(c.sp))
         n+=1;stack=max(stack,0x4ff-c.low_sp)
     def fresh(pressure,baro=244,valid=1,fault=0,stopped=0,original=False):
-        c=CPU(old if original else rom)
+        c=CPU(old if original else rom);c.original=original
         c.sw(MAP16,pressure);c.m[0x8b]=min(255,pressure)
         c.m[0x33]=baro;c.m[0x466]=valid;c.m[0x58]=fault;c.m[0x71]=stopped
         c.m[0x82]=100
@@ -118,6 +134,39 @@ def main():
         expected=signed(raw) if p16<=224 else min(signed(raw),cap)
         assert signed(c.a)==expected and c.b==0x5a,(p16,raw,c.a,c.b)
         done(c)
+    # WOT numerical seam, not actual AFR. Other PTE modes retain old
+    # behavior and require separate engine-state validation.
+    def wot(p16,rpm,original):
+        c=fresh(p16,original=original);c.m[0x97]=rpm;c.m[0x65]=1
+        c.run(0x7402,(0x7416,),False);done(c);return c.a
+    wsteps=[]
+    for rpm in range(256):
+        target=wot(256,rpm,True);last=None
+        for p16 in (224,225,232,240,248,254,255,256,257,300):
+            ref=wot(p16,rpm,True);got=wot(p16,rpm,False)
+            delta=max(0,target-ref)
+            expected=ref if p16<=224 or p16>=256 else ref+(delta if p16==255 else (delta*weight(p16)+128)//256)
+            assert got==expected and got>=ref,(p16,rpm,ref,got,expected)
+            if p16==255:last=got
+            if p16==256:wsteps.append(got-last)
+    assert min(wsteps)==max(wsteps)==0,wsteps
+    print("WOT seam raw steps",min(wsteps),max(wsteps))
+    def fac(p16,vac,original):
+        c=fresh(p16,original=original);c.a=vac;c.x=0xbeba
+        c.run(0x7825,(0x7828,),False)
+        assert c.a==c.m[0x452] and not c.cc&I
+        mode=c.m[0x467];q=255+mode if mode else c.a
+        done(c);return q
+    for vac in range(256):
+        target=fac(256,vac,True);last=None
+        for p16 in (224,225,232,240,248,254,255,256,257,300):
+            ref=fac(p16,vac,True);got=fac(p16,vac,False)
+            delta=target-ref
+            expected=ref if p16<=224 or p16>=256 else ref+(delta if p16==255 else (delta*weight(p16)+128)//256)
+            assert got==expected,(p16,vac,ref,got,expected)
+            if p16==255:last=got
+            if p16==256:assert got==last
+    print("MAPFAC effective Q8 seam: all 256 vacuum coordinates, zero step")
     # Saturated threshold guard, original pressure logic otherwise intact.
     for p16 in (0,200,244,245,256,315,316,621):
       for baro in (200,244,255):
@@ -133,4 +182,5 @@ def main():
          assert not c.cc&I
          done(c)
     print("Rev C selected actual-opcode cases",n,"max isolated stack",stack)
+    for key,v in sorted(TIMING.items()):print("REV_C_TIMING",key,"max_cycles/masked/stack",*v)
 if __name__=="__main__":main()
