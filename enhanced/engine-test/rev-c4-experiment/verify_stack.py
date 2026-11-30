@@ -30,10 +30,67 @@ def fixture(rom, p=220, rpm=80, baro=244, pumping=1, edited=False):
     return c
 
 
+def verify_early_returns(old, rom):
+    """Exercise OEM early exits from actual suffixes, not guard entry only.
+
+    Stop before stepping a known bad C3 tail; do not execute adjacent data.
+    Every corrected call must return with balanced SP and expected command.
+    """
+    assert old[0x8058-0x1200] == old[0x8d03-0x1200] == 0x01
+    assert rom[0x8058-0x1200] == rom[0x8d03-0x1200] == 0x39
+    assert old[0xff76-0x1200:0xffa1-0x1200] == rom[0xff76-0x1200:0xffa1-0x1200]
+    total = early = allowed = missing = 0
+    for site in (0x8043, 0x8cea):
+        for pw in (0, 1, 124, 125, 126, 255, 65535):
+            for port in (0, 16):
+                for mask in (0, 1, 2, 4, 8, 15):
+                    for flags in (0, 1, 0x41, 0x61):
+                        for p in (220, 244, 245, 256):
+                            for fault in (0, 0x20, 0x80):
+                                skip = pw <= 125 or not port or (site == 0x8cea and not mask)
+                                permit = not skip and flags & 0x61 == 0x41 and p <= 244 and not fault
+                                for image in (old, rom):
+                                    c = fixture(image, p)
+                                    c.d = pw
+                                    c.cc |= I
+                                    c.m[0x400] = port
+                                    c.m[0xfd] = mask
+                                    c.m[0x466] = flags
+                                    c.m[0x58] = fault
+                                    c.m[0x410] = 0
+                                    if image is old and skip:
+                                        at = c.execute(site, (0x8058, 0x8d03, 0x100))
+                                        assert at in (0x8058, 0x8d03)
+                                        assert c.m[at] == 1 and c.sp == 0x4fd
+                                        missing += 1
+                                    else:
+                                        c.execute(site)
+                                        assert c.sp == 0x4ff
+                                        assert c.m[0x410] == (4 if permit else 0)
+                                        assert c.cc & I
+                                total += 1
+                                early += int(skip)
+                                allowed += int(permit)
+    # Explicit OEM long jumps to the shared returns.
+    for source, target in ((0x7f53, 0x8058), (0x7ff7, 0x8058),
+                           (0x8001, 0x8058), (0x8c19, 0x8d03), (0x8ca3, 0x8d03)):
+        assert old[source-0x1200:source-0x1200+3] == bytes((0x7e, target >> 8, target & 255))
+        c = fixture(rom)
+        c.cc |= I
+        c.execute(source)
+        assert c.sp == 0x4ff and c.cc & I
+    assert (total, early, missing, allowed) == (8064, 6480, 6480, 66)
+    print("OEM early return regression",
+          json.dumps(dict(cases=total, early_returns=early, C3_missing_RTS=missing,
+                          allowed=allowed, blocked=total-allowed, long_jumps=5)),
+          flush=True)
+
+
 def main():
     old = (BASE / NAME).read_bytes()
     manifest = json.loads((BASE / "calibration-manifest-RevC3.json").read_text())
     rom = build(old, manifest)
+    verify_early_returns(old, rom)
     result = dict(stable=0, edited_coherent=0, irq_sweep=0,
                   discarded=0, committed=0, post_commit_invalidated=0,
                   retained_passes=0, events=0, allowed=0, blocked=0,
