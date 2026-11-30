@@ -29,8 +29,14 @@ def fixture(rom, p, rpm):
     return c
 
 
-def run(rom, p, rpm, next_rpm=None, at=None):
+def run(rom, p, rpm, next_rpm=None, at=None, baro=244, edited=False):
     c = fixture(rom, p, rpm)
+    c.m[0x33] = baro
+    if edited:
+        # Artificial monotone two-point tables, in emulator memory only.
+        # Both original tables have sufficient adjacent FF padding.
+        for addr in (0xc2ab, 0xc510):
+            c.m[addr:addr + 7] = bytes((2, 0, 0, 1, 0, 255, 255))
     trace = []
     changes = 0
 
@@ -74,6 +80,38 @@ def rpm_sweep(rom):
                           examples=examples)), flush=True)
 
 
+def edited_rpm_sweep(rom):
+    """Expose numerical mixed-generation results hidden by stock tables.
+
+    Fixtures are intentionally artificial, not engine calibrations.
+    Do not emit an edited image.
+    """
+    total = mixed = 0
+    example = None
+    for baro in (130, 180, 200, 244):
+        for p in (40, 80, 100, 120):
+            for a, b in ((0, 255), (20, 180), (60, 140)):
+                _, old = run(rom, p, a, baro=baro, edited=True)
+                _, new = run(rom, p, b, baro=baro, edited=True)
+                for at, expected in ((0x7790, [a, b, b]),
+                                     (0x77fe, [a, a, b])):
+                    trace, got = run(rom, p, a, b, at,
+                                     baro=baro, edited=True)
+                    assert trace == expected
+                    total += 1
+                    if got not in (old, new):
+                        mixed += 1
+                        if example is None:
+                            example = dict(baro=baro, p=p, a=a, b=b,
+                                           pc=hex(at), old=old,
+                                           new=new, mixed=got)
+    # Expected findings for exact C3, not acceptance criteria for C4.
+    assert total == 96 and mixed > 0, (total, mixed)
+    print("Artificial calibration RPM mixed-result finding",
+          json.dumps(dict(cases=total, mixed=mixed, example=example)),
+          flush=True)
+
+
 def selected_cadence(rom):
     # Preserve RAM across a sequence of modifier passes and three selected
     # synthetic crank events within each pass. This is NOT MainProgramLoop
@@ -88,7 +126,6 @@ def selected_cadence(rom):
         for plan in plans:
             index = 0
             prior = snapshot(c)
-            previous_ready = bool(c.m[0x466] & 0x40)
             trace = []
 
             def hook(x):
@@ -156,6 +193,7 @@ def main():
         assert rom[pc - 0x1200:pc - 0x1200 + 2] == bytes.fromhex("96 7a")
     assert rom[0x8565 - 0x1200:0x8567 - 0x1200] == bytes.fromhex("dd 7a")
     rpm_sweep(rom)
+    edited_rpm_sweep(rom)
     selected_cadence(rom)
 
 
