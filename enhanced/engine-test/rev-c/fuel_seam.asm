@@ -1,7 +1,7 @@
 ; Numerical load seam for the original Alpha WOT and MAPFAC curves.
 ; Bench-only, not measured fuel delivery or AFR. No reduction of the
 ; original WOT factor; no change to the extended table or its thresholds.
-        org $B550
+        org $B530
 WotSeam:
         jsr     >$B437
         psha
