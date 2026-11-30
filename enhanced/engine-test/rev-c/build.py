@@ -22,7 +22,7 @@ def main():
     assert len(orig)==0xee00 and sha(orig)==HASH and checksum(orig)==orig[off(0xb805)]
     out=bytearray(orig); changed=set();sym={}
     with tempfile.TemporaryDirectory() as tmp:
-        for source,lo,hi,end in (("feedback.asm",0xdf00,0xe000,"FeedbackEnd"),("spark_seam.asm",0xfe40,0xff50,"SparkEnd")):
+        for source,lo,hi,end in (("feedback.asm",0xdf00,0xe000,"FeedbackEnd"),("spark_seam.asm",0xfe40,0xff50,"SparkEnd"),("fuel_seam.asm",0xb530,0xb600,"FuelSeamEnd")):
             assert orig[off(lo):off(hi)]==bytes([255])*(hi-lo)
             f=Path(tmp)/"overlay.bin";lst=f.with_suffix(".lst")
             subprocess.run([a.vasm,"-m68hc11","-Fbin","-quiet","-L",str(lst),"-o",str(f),str(ROOT/source)],check=True)
@@ -40,7 +40,9 @@ def main():
            (0x77c4,"12 65 01 18","FeedbackConsume",0x7e),
            (0xdb34,"7E B4 37","SparkSeam",0x7e),
            (0x7b7c,"BD DD AA","FinalSparkSeam",0xbd),
-           (0x705e,"7E DC 1C 01","KnockPressureGate",0x7e))
+           (0x705e,"7E DC 1C 01","KnockPressureGate",0x7e),
+           (0x7413,"BD B4 37","WotSeam",0xbd),
+           (0x7825,"BD DC 8D","MapfacSeam",0xbd))
     for addr,old,target,op in hooks:
         p=off(addr);old=bytes.fromhex(old);assert orig[p:p+len(old)]==old,(hex(addr),orig[p:p+len(old)].hex())
         new=bytes([op])+sym[target].to_bytes(2,"big")+bytes([1])*(len(old)-3)
