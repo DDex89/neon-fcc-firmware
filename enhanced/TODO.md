@@ -32,6 +32,14 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 - [ ] Resolve remaining indirect and derived MAP consumers, complete actual ISR timing and full-stack bound; hardware and TunerPro GUI verification outstanding.
 - [ ] Generate and test a new separately identified Alpha candidate before replacing or promoting any published image.
 
+## Alpha Rev C candidate (2026-11-30)
+
+- [x] Publish a separate exact-hash 5007033 bench candidate with pressure-aware O2/adaptive gates, retard-only spark seam, WOT and effective MAPFAC transition, and saturated knock-threshold cut guard. [Rev C package](engine-test/rev-c/README.md).
+- [x] Run 34,912 selected reference/candidate actual-opcode cases, verify matched XDF/manifest and finalizer after an edit; [CI](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46365842565).
+- [ ] Complete whole-controller feedback-state/ISR validation, hysteresis and stale modifier analysis; do not treat selected entry-point tests as full control-loop verification.
+- [ ] Validate actual knock detection, background and sensor calibration; saturation guard is only a protective lockout.
+- [ ] Optimize added lookup costs; prove whole-ECU ISR deadlines and stack bound. Resolve remaining legacy MAP deltas and PTE transitions. No live-engine approval.
+
 ## Deferred: 3-bar absolute and beyond
 
 Standalone archived ASM: [Future Experiment — OBD16 extended](experiments/obd16_extended_future.asm). It is deliberately excluded from the main builder and CI; it is an alternative to code/obd16.asm, not a second include.
