@@ -1,0 +1,18 @@
+feedback.asm bytes 224 free 32
+spark_seam.asm bytes 238 free 34
+fuel_seam.asm bytes 170 free 38
+crank_delta.asm bytes 71 free 41
+48E7: O2Entry -> DF48
+4CA9: AdaptiveEntry -> DF64
+4D2D: AdaptiveWrite -> DF79
+4C66: O2Write -> DF8F
+77C4: FeedbackConsume -> DFA1
+DB34: SparkSeam -> FE40
+7B7C: FinalSparkSeam -> FE80
+705E: KnockPressureGate -> FEB6
+7413: WotSeam -> B530
+7825: MapfacSeam -> B570
+DC52: PteDispatch -> DFB3
+84F1: CrankSimDelta -> DEA1
+84F9: CrankLiveDelta -> DE90
+Candidate SHA256 79c7e9148e3ccb7804221b7b0f62943baf2e2c5234d18a06dc834f123c83ca6d changed bytes 724
