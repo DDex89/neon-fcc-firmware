@@ -75,3 +75,11 @@ Previous experimental native OBD16 integration is preserved in Git at [4207ff7](
 - [ ] BLOCKER: initial knock threshold not guaranteed valid before pressure gate; retain saturation lockout and characterize sensor.
 - [ ] BLOCKER: distinguish atmospheric BARO from warm-reset manifold vacuum. Selected reset accepts 53.32–103.77 kPa.
 - [ ] Resolve conditional CLI at $5FED on the statically explored TIC1 graph, TOC1 indexed jump $1AC4 and other indirect accesses; complete nested IRQ/stack/timing and actual ECU bench verification.
+
+
+## C2 transactional bench experiment — 2026-11-30
+
+- [x] Separate exact-C1 overlay; staged stack publication, dirty/ready bits, guarded normal injection command sites, threshold initialization/reordered call, retained reset BARO containment and incoming IRQ mask preservation. [C2 package](engine-test/rev-c2/README.md).
+- [x] 56,303 numerical and 9,983 selected stateful cases passed. 0/752 mixed generation placements, 805 dirty discards among 807 actual MAP-change IRQ fixtures. [CI](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46410573225).
+- [ ] Do not promote the strict C2 command lockout as the normal fuel strategy: develop non-disruptive coherent snapshot and validated fallback/pressure-regime semantics; assess ordinary vacuum transients and missed commands, all actuator paths, timing and stack (40 observed bytes).
+- [ ] Real atmospheric/reset validity and knock sensor/background characterization remain open. Complete nested IRQ and indirect RAM analysis. C1 stays current bench-only, with prior documented blockers.
