@@ -20,6 +20,18 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 - [ ] Actual bench waveform, timing, stack and fault validation before any engine run.
 - [ ] Obtain exact engine/ECU, MAP sensor and fuel-system data; develop separately calibrated 255 kPa candidate.
 
+## Alpha six-point audit (2026-11-30)
+
+- [x] Instrument and rerun 14,115 selected actual-ROM tests with instruction-cycle and isolated stack accounting; [audit results](docs/alpha_six_point_audit.md).
+- [x] Reproduce O2 decision at boost with WOT clear and quantify 255/256 MAP table seam across 256 RPM coordinates.
+- [x] Inventory 170 stock direct MAP references and identify knock threshold saturation and clipped legacy load consumers.
+- [x] Verify original XDF write spans and finalizer mutations; add separate matched 145-entry Rev B XDF and manifest for unchanged published Alpha BIN.
+- [ ] BLOCKER: explicit pressure-aware open-loop, adaptive update/consumption gating and state transition tests (do not globally force WOT).
+- [ ] BLOCKER: reconcile fuel/WOT/spark/MAPFAC seam; validate effective final scheduled outputs across transition.
+- [ ] BLOCKER: validate knock sensor background/threshold and detectability; OEM DLTKNK=254 plus background saturates to 255 for 5007033. Do not guess replacement thresholds.
+- [ ] Resolve remaining indirect and derived MAP consumers, complete actual ISR timing and full-stack bound; hardware and TunerPro GUI verification outstanding.
+- [ ] Generate and test a new separately identified Alpha candidate before replacing or promoting any published image.
+
 ## Deferred: 3-bar absolute and beyond
 
 Standalone archived ASM: [Future Experiment — OBD16 extended](experiments/obd16_extended_future.asm). It is deliberately excluded from the main builder and CI; it is an alternative to code/obd16.asm, not a second include.
