@@ -19,6 +19,10 @@ START = 0x1200
 # 68HC11 opcodes. Companion stack ABI and instruction listing in README.
 # Tuple: address, exact C3 bytes, equal-length replacement bytes.
 PATCHES = (
+    # Preserve the main-loop knock recovery read/modify/write against TIC1.
+    # Original A and condition-code behavior retained for normal main entry.
+    (0xAD20, "96 c9 27 03 4a 97 c9", "bd b5 16 01 01 01 01"),
+    (0xB516, "ff ff ff ff ff ff ff ff ff ff", "0f 96 c9 27 03 4a 97 c9 0e 39"),
     (0xFE0A, "ff " * 46,
      "0f 96 8b 36 96 7a 36 3c 37 7e df e3 "
      "30 a6 05 ce c2 ab 39 30 a6 05 ce c2 e8 39 "
