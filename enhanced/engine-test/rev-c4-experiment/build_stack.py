@@ -19,6 +19,11 @@ START = 0x1200
 # 68HC11 opcodes. Companion stack ABI and instruction listing in README.
 # Tuple: address, exact C3 bytes, equal-length replacement bytes.
 PATCHES = (
+    # OEM MAP diagnostic read can observe TOC4 knock ADC instead of MAP.
+    # Preserve the early scan; reacquire AN0 under IRQ mask at the actual read.
+    (0x5F99, "b6 10 31", "bd b5 20"),
+    (0xB520, "ff " * 16,
+     "0f 86 10 b7 10 30 86 07 4a 26 fd b6 10 31 0e 39"),
     # Preserve the main-loop knock recovery read/modify/write against TIC1.
     # Original A and condition-code behavior retained for normal main entry.
     (0xAD20, "96 c9 27 03 4a 97 c9", "bd b5 16 01 01 01 01"),
