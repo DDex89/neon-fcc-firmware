@@ -38,8 +38,8 @@ O2ForceOpen:
         bclr    <$65,#$10
         ldaa    #$04
         staa    >$043B
-        clr     <$B8
-        clr     <$BC
+        clr     >$00B8
+        clr     >$00BC
         jmp     >$4972
 
 AdaptiveEntry:
@@ -49,8 +49,8 @@ AdaptiveEntry:
         jmp     >$4CAC
 AdaptiveInhibit:
         bset    <$66,#$04
-        clr     <$BA
-        clr     <$B8
+        clr     >$00BA
+        clr     >$00B8
         rts
 
 ; Recheck immediately before the actual adaptive-cell write. The stock
@@ -65,7 +65,7 @@ AdaptiveWrite:
         jmp     >$4D30
 AdaptiveWriteBlocked:
         bset    <$66,#$04
-        clr     <$B8
+        clr     >$00B8
         cli
         jmp     >$4D30
 
@@ -78,7 +78,7 @@ O2Write:
         cli
         rts
 O2WriteBlocked:
-        clr     <$AF
+        clr     >$00AF
         bset    <$66,#$14
         cli
         rts
