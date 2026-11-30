@@ -1,5 +1,8 @@
 # FCC Enhanced Alpha Rev C2 — transactional isolated-bench candidate
 
+> **CRITICAL CONTROL-FLOW DEFECT (2026-12-01): do not execute this published image, even for normal connected bench operation.** The C2 command-site overlay replaced live OEM shared return instructions at $8058 and $8D03 with NOP. Existing conditional and absolute jumps still reach those addresses; paths can fall into a main-loop routine or data. The historical BIN/XDF remain byte-for-byte unchanged for forensic reproduction. The source-only [C4 experiment](../rev-c4-experiment/README.md) restores the returns; it is not an engine-ready release. See [extended audit](../rev-c4-experiment/control-flow-audit.md). Earlier command-site test counts did not cover these alternate exits.
+
+
 **Separate regression-tested bench experiment. Not a replacement for current C1 or a running-engine firmware.** C2 deliberately suppresses the two normal crank-path injector command sites when the load snapshot is not ready/clean, BARO is invalid, MAP fault is present, or gauge pressure is positive. It may suppress commands during ordinary vacuum transients as well as after a retained/warm reset. Do not use it on a running vehicle. This is a diagnostic containment policy, not an approved fuel-control strategy.
 
 ## Package
