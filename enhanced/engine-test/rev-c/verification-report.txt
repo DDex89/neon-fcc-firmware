@@ -1,0 +1,23 @@
+Feedback guard, decision, both write hooks, modifier dispatch: 8400 cases
+Spark seam raw steps 0 0
+WOT seam raw steps 0 0
+MAPFAC effective Q8 seam: all 256 vacuum coordinates, zero step
+Rev C selected actual-opcode cases 34912 max isolated stack 16
+REV_C_TIMING old 705E max_cycles/masked/stack 129 103 2
+REV_C_TIMING old 7402 max_cycles/masked/stack 516 0 12
+REV_C_TIMING old 7825 max_cycles/masked/stack 402 12 7
+REV_C_TIMING old DB03 max_cycles/masked/stack 476 0 12
+REV_C_TIMING old FA9D max_cycles/masked/stack 121 0 3
+REV_C_TIMING revC 48E7 max_cycles/masked/stack 137 0 6
+REV_C_TIMING revC 4C66 max_cycles/masked/stack 96 88 6
+REV_C_TIMING revC 4CA9 max_cycles/masked/stack 98 0 6
+REV_C_TIMING revC 4D2D max_cycles/masked/stack 94 88 4
+REV_C_TIMING revC 705E max_cycles/masked/stack 172 146 2
+REV_C_TIMING revC 7402 max_cycles/masked/stack 971 0 16
+REV_C_TIMING revC 77C4 max_cycles/masked/stack 84 0 4
+REV_C_TIMING revC 7825 max_cycles/masked/stack 440 12 9
+REV_C_TIMING revC DB03 max_cycles/masked/stack 856 0 16
+REV_C_TIMING revC DF00 max_cycles/masked/stack 63 63 4
+REV_C_TIMING revC FA9D max_cycles/masked/stack 121 0 3
+REV_C_TIMING revC FE81 max_cycles/masked/stack 120 0 5
+Checksum finalizer: unchanged roundtrip and DFPART edit passed

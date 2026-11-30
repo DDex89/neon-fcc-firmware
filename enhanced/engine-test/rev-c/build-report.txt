@@ -1,0 +1,14 @@
+feedback.asm bytes 147 free 109
+spark_seam.asm bytes 153 free 119
+fuel_seam.asm bytes 171 free 37
+48E7: O2Entry -> DF28
+4CA9: AdaptiveEntry -> DF44
+4D2D: AdaptiveWrite -> DF59
+4C66: O2Write -> DF6F
+77C4: FeedbackConsume -> DF81
+DB34: SparkSeam -> FE40
+7B7C: FinalSparkSeam -> FE81
+705E: KnockPressureGate -> FEB7
+7413: WotSeam -> B530
+7825: MapfacSeam -> B571
+Candidate SHA256 64bd57da2985a469d9e63f1a659ed50f7191ab674f3a332a93f1d8e6c1c1abf3 changed bytes 486
