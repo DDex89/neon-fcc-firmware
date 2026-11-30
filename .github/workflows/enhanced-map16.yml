@@ -1,46 +1,80 @@
-name: Enhanced MAP16 (experimental)
-
-# Manual only: avoid compiling vasm and rebuilding ROMs on each development commit.
+name: FCC Alpha C1 candidate validation (one-time)
 on:
-  workflow_dispatch:
-    inputs:
-      scope:
-        description: "Smoke: one B4CC 255 kPa main ROM; Full: all development regression targets"
-        type: choice
-        options:
-          - smoke
-          - full
-        default: smoke
-
-concurrency:
-  group: enhanced-map16-${{ github.ref }}
-  cancel-in-progress: true
-
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/enhanced-map16.yml'
+permissions:
+  contents: write
 jobs:
   verify:
+    if: >-
+      github.event.head_commit.message == 'CI FCC Alpha C1 optimized candidate'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
-      - name: Build vasm (same revision as stock workflow)
+        with:
+          fetch-depth: 0
+      - name: Build pinned VASM
         run: |
           git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
           cd vasm
           git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
           make CPU=6800 SYNTAX=mot -j2
           echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
-      - name: B4CC OBD16 smoke test (includes stock SHA and arithmetic tests)
-        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-255 --bench-only
-      - name: Full regression (only on explicit request)
-        if: inputs.scope == 'full'
+      - name: Assemble C1 from exact historical Alpha
         run: |
-          python3 enhanced/build_map16.py --base ALL --bench-only
-          python3 enhanced/build_map16.py --base B4CC --fuel16 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --spark16 --bench-only
-          python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --pressure16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --enrichment16 --profile example-250 --bench-only
-
-          python3 enhanced/build_map16.py --base B4CC --knock16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --transient16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --obd16 --profile example-250 --bench-only
+          set -eo pipefail
+          python3 enhanced/engine-test/rev-c1/build.py --vasm "$VASM" --out candidate --bench-only | tee /tmp/c1-build.txt
+          cp /tmp/c1-build.txt candidate/build-report.txt
+      - name: Regression including edited cells, hysteresis, PTE and crank delta
+        run: |
+          set -eo pipefail
+          python3 enhanced/engine-test/rev-c1/verify.py candidate | tee candidate/verification-report.txt
+      - name: Validate C1 XDF and mutation constraints
+        run: |
+          set -eu
+          p=candidate/5007033-FCC-Enhanced-Alpha-RevC1-BENCH.bin
+          m=candidate/calibration-manifest-RevC1.json
+          python3 enhanced/tools/finalize_xdf_bin.py "$p" "$p" "$m" /tmp/roundtrip.bin
+          cmp "$p" /tmp/roundtrip.bin
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0,"enhanced/tools")
+          from finalize_xdf_bin import finish
+          p=Path("candidate/5007033-FCC-Enhanced-Alpha-RevC1-BENCH.bin")
+          m=Path("candidate/calibration-manifest-RevC1.json")
+          b=p.read_bytes()
+          for address,value,label,valid in [(0xbeb8,b[0xbeb8-0x1200]+1,"DFPART",True),(0xb514,1,"cap",False),(0xdb3a,127,"spark seam",False),(0xdcd2,0,"WOT seam",False)]:
+              out=bytearray(b);out[address-0x1200]=value;edit=Path("/tmp/mutation.bin");edit.write_bytes(out)
+              try: finish(p,edit,m)
+              except ValueError as e:
+                  assert not valid,(label,e)
+                  print("Rejected",label,e)
+              else:
+                  assert valid,label
+                  print("Accepted",label)
+          PY
+          printf '%s\n' 'Finalizer: unchanged roundtrip, valid edit, invalid cap/spark/WOT rejection passed' >> candidate/verification-report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FCC-Alpha-C1
+          path: candidate/
+          retention-days: 14
+      - name: Publish C1 after regression
+        run: |
+          set -eu
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          d=enhanced/engine-test/rev-c1
+          for f in 5007033-FCC-Enhanced-Alpha-RevC1-BENCH.bin FCC-Enhanced-5007033-Alpha-RevC1.xdf calibration-manifest-RevC1.json symbols.json build-report.txt verification-report.txt; do
+            test ! -e "$d/$f"
+            cp "candidate/$f" "$d/$f"
+            git add -f "$d/$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "[skip ci] Publish verified FCC Alpha C1 bench image"
+          git push origin HEAD:main
