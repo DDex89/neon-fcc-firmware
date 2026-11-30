@@ -1,0 +1,140 @@
+# FCC Enhanced — C4 stack snapshot experiment (source only)
+
+**Bench research, not a released firmware. No engine approval. No positive-gauge injection commands. C3 BIN and XDF remain unchanged.**
+
+## Why replace the C3 global snapshot
+
+C3 uses provisional $046A for its MAP sample. $046B is already
+ObdMapKpa. The OEM DRB FASTDAX table also references both bytes.
+A concrete indirect writer exists in stock source:
+DRB_UseRAM2ForSpecialProgramRoutine ($52E4) sets X=$0438 and
+branches to $5303; that routine adds the unsigned DRBPointer2 byte
+and stores DRBPointer3 at 0,X. Its address domain is $0438-$0537,
+including $046A (offset $32), $046B and the nominal stack.
+DRBIIOuput_MM dispatches it through DRBFunctionTable, from the main
+loop; this is a diagnostic operation, not evidence of an ordinary
+asynchronous writer during modifier computation. Special RAM
+program execution remains outside normal operating assumptions.
+Do not claim a globally collision-free RAM map.
+
+The experimental overlay removes the C3 MAP store and all six
+direct references to that snapshot byte (one store, five reads).
+Instead, mask normal IRQ and push clipped MAP ($8B) and RPM high
+byte ($7A), then reuse the original C3 regime check. The caller is
+the main-loop modifier; the two frame bytes are owned by that call
+only. Retain atomic publication and existing dirty/ready logic.
+No additional global RAM. Do not confuse RPM high-byte coherence
+with a full RPM word or coherent $97 coordinate; do not confuse
+clipped MAP with a 16-bit boost snapshot.
+
+## Exact stack ABI
+
+Capture entry $FE0A:
+```asm
+        sei
+        ldaa    <$8B
+        psha
+        ldaa    <$7A
+        psha
+        pshx
+        pshb
+        jmp     >$DFE3
+```
+C3 restores B/X and reenables interrupts on its original main-only
+path. Before staged base and other temporaries, TSX points to
+RPM, then MAP, then the original caller return word. At every
+lookup, account for return address and intervening pushes:
+
+| Main or helper PC | Input | Offset from TSX |
+|---|---|---:|
+| $76F5 -> $FFC0 | MAP cold-load | 3 |
+| $775F -> $FFC7 | MAP BARO factor | 6 |
+| $7783 -> $FFCE | MAP air factor | 6 |
+| $776C/$7790/$77FE -> $FE16/$FE1D/$FE24 | RPM | 5 |
+| $77F0/$781B -> $FF49 | BARO minus MAP | 5 |
+| $B572 -> $FF2E | MAPFAC, two temporary bytes | 11 |
+| $B587/$DC91 -> $FF34 | MAPFAC, one temporary byte | 10 |
+
+MAPFAC stubs save X before TSX, use the clipped sample only if
+flags & $21 == $01, otherwise return live MAP16 for diagnostic
+arithmetic. Each original caller immediately compares D, so
+condition-code differences from the new selector are dead there.
+The vacuum stub clobbers X; both original callers reload X before
+using it. The lookup stubs restore their original table X.
+
+Success path $FF6D -> $FE2B: set READY, remove the two snapshot
+bytes, CLI, RTS. Discard $FF72 -> $FE32: remove the two staged
+base and two snapshot bytes, CLI, RTS. No return address overwrite.
+The single selected direct main entry is $935A -> $76A1.
+Raw absolute JSR/JMP scan found only $7825 -> $B570 and only
+$B5D7 -> $DC8D, and precisely the three known MAPFAC selector
+calls. This is not a complete indirect-call proof.
+
+The overlay uses 46 bytes of the exact $FE0A-$FE3F FF padding
+between existing OBD and spark helpers, plus existing C3 stubs
+and verified hook sites. Source builder checks C3 SHA-256 and
+each old byte; 123 bytes differ including checksum; all 145
+manifest calibration entries are unchanged. Original image
+length 60,928 bytes and checksum $33 retained.
+
+## Executed selected-opcode checks
+
+Executed the patched image derived from the committed builder
+against exact C3 using a separate JavaScript instruction model
+of the same selected HC11 opcode subset. The repository Python
+regression is provided for independent reproduction but has not
+itself been executed in this follow-up.
+
+| Check | Result |
+|---|---:|
+| Stable numeric/flags equivalence C3, including synthetic edited tables | 1,280 PASS |
+| Previously vulnerable artificial RPM transitions | 96/96 coherent |
+| Individual unmasked IRQ placements with actual MAP conversion and synthetic RPM stores | 5,544 PASS |
+| Published snapshot matching the captured MAP/RPM | 3,698 |
+| Discarded transaction retaining prior publication | 1,846 |
+| Post-commit invalidation of ready without undoing the commit | 2 |
+| Retained-RAM selected cadence passes | 96 |
+| Synthetic events in retained-RAM cadence | 144 |
+| Permitted / blocked fresh command writes | 208 / 80 |
+| Explicit vacuum recoveries | 48 PASS |
+| Largest selected stack use | 42 bytes |
+
+All checked calls returned to SP=$04FF and preserved the sentinel
+at $046A. No mixed tuple observed in these tested cases. The first
+IRQ sweep had an incorrect test oracle: it treated dirty/ready
+after commit as proof the transaction was discarded. At $FE31,
+an IRQ can invalidate a completed publication without reverting
+its data. The corrected test records reaching the success RTS;
+the full sweep passed on the same overlay, without code changes.
+
+## Interrupt stack status
+
+Reset initializes SP=$04FF. Prior audit identifies the nominal
+$04C5-$04FF region (59 bytes). The observed 42-byte depth leaves
+17 bytes relative to that nominal region in these fixtures only.
+A second 9-byte hardware frame alone is not a proof that nested
+handlers fit; their own calls and pushes must be included.
+
+Earlier C1 analysis identified possible CLI through the fault
+helper at $5FED. C2 replaced this helper with FaultMask at $FED8,
+which preserves the incoming I bit; the replacement is inherited.
+That removes the previously identified unmasking mechanism on
+the tested masked-entry path, not a full nested-vector proof.
+The current experiment adds two stack bytes and new indexed
+reads of that stack frame; unresolved dynamic targets, trap
+paths, nested interrupts and timing remain release blockers.
+
+## Reproduce locally (no CI)
+
+```sh
+python3 enhanced/engine-test/rev-c4-experiment/verify_stack.py
+python3 enhanced/engine-test/rev-c4-experiment/build_stack.py --bench-only --out build/c4-stack-experiment
+```
+
+The second command produces an explicitly named isolated-bench
+experimental BIN locally. No BIN or XDF is distributed here.
+No C4 release, no replacement of C3 or Alpha C1. No change to
+positive-gauge command lockout. Still required: whole interrupt
+and main-loop scheduling, full indirect-writer and stack analysis,
+actual timing, full RPM/MAP16 and other asynchronous inputs,
+valid BARO and physical knock calibration, and hardware validation.
