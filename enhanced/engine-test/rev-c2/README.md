@@ -46,3 +46,8 @@ The builder requires exact C1 hash and verifies every original hook signature an
 ## Next step before promotion
 
 Atomic transaction works in tested paths, but strict invalidation on every MAP change can suppress injection on ordinary transients. Do not promote C2 as an engine-ready Alpha. Design a non-disruptive coherent snapshot with a separately validated untrimmed factor and explicit regime/freshness semantics; evaluate realistic event cadence, complete command paths and latency. Resolve actual reset/atmosphere validity, knock calibration, full timing/stack, remaining indirect memory accesses and physical ECU behavior. C1 remains the current isolated-bench Alpha and its integration blockers remain documented.
+
+
+## Follow-up C3
+
+[Rev C3](../rev-c3/README.md) is the newer isolated-bench experiment for vacuum continuity: sampled MAP, atomic publication and no routine vacuum-update command suppression in 5,292 synthetic placements. C2 is retained as the strict-invalidation comparison. C3 retains the positive-gauge lockout.
