@@ -6,6 +6,8 @@
 
 **Latest 2026-12-01 correction:** CheckRegime inherited a multi-bit BRSET bug from C3. Either fault now invalidates the publication; 90,112 selected state cases and 15,360 BARO reset cases are documented in [fault/BARO audit](fault-baro-audit.md). Current source-only SHA-256 is `d60a63c301c489f19cfb78ab09c0bba8d978b885b3c0bd4a61091d1adb1b0612` (147 bytes changed versus C3). The earlier stack-only and stack+RTS SHA results are historical, not a full regression of this revision.
 
+**Latest knock recovery audit:** the OEM main-loop decrement of $C9 could overwrite an intervening crank increment. Corrected with a short IRQ-masked helper; 19,320 selected IRQ placements, zero nonserial results. Current reconstructed SHA-256 `cf20d0a7264a5eba99de209e10a249dbf21c9cfb76bed75efd0dc93b51e9eb0f`, 164 changed bytes versus C3. See [knock/state audit](knock-state-audit.md). Earlier SHA values and test suites are historical.
+
 ## Why replace the C3 global snapshot
 
 C3 uses provisional $046A for its MAP sample. $046B is already
@@ -136,6 +138,7 @@ paths, nested interrupts and timing remain release blockers.
 python3 enhanced/engine-test/rev-c4-experiment/verify_stack.py
 python3 enhanced/engine-test/rev-c4-experiment/verify_faults.py
 python3 enhanced/engine-test/rev-c4-experiment/verify_baro.py
+python3 enhanced/engine-test/rev-c4-experiment/verify_knock_recovery.py
 python3 enhanced/engine-test/rev-c4-experiment/build_stack.py --bench-only --out build/c4-stack-experiment
 ```
 
