@@ -1,4 +1,6 @@
-# FCC Enhanced Alpha — Technical overview
+# FCC Enhanced Alpha — historical technical overview
+
+**Superseded as a firmware distribution by [Alpha Rev C1](../rev-c1/README.md).** The initial calibration assumptions below remain historical reference data; use the current matched package and current limitations.
 
 ## Firmware
 
