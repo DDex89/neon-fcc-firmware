@@ -1,46 +1,40 @@
-name: Enhanced MAP16 (experimental)
-
-# Manual only: avoid compiling vasm and rebuilding ROMs on each development commit.
+name: FCC Rev C candidate verification (one-time)
 on:
-  workflow_dispatch:
-    inputs:
-      scope:
-        description: "Smoke: one B4CC 255 kPa main ROM; Full: all development regression targets"
-        type: choice
-        options:
-          - smoke
-          - full
-        default: smoke
-
-concurrency:
-  group: enhanced-map16-${{ github.ref }}
-  cancel-in-progress: true
-
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/enhanced-map16.yml'
+permissions:
+  contents: read
 jobs:
   verify:
+    if: >-
+      github.event.head_commit.message == 'CI FCC Rev C first guarded overlay'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
-      - name: Build vasm (same revision as stock workflow)
+      - name: Build pinned VASM
         run: |
           git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
           cd vasm
           git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
           make CPU=6800 SYNTAX=mot -j2
           echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
-      - name: B4CC OBD16 smoke test (includes stock SHA and arithmetic tests)
-        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-255 --bench-only
-      - name: Full regression (only on explicit request)
-        if: inputs.scope == 'full'
+      - name: Assemble separate Rev C candidate and verify base hash
+        run: python3 enhanced/engine-test/rev-c/build.py --vasm "$VASM" --out candidate --bench-only
+      - name: Execute Rev C guard and transition tests
+        run: python3 enhanced/engine-test/rev-c/verify.py candidate
+      - name: Check matched XDF finalizer after real edit
         run: |
-          python3 enhanced/build_map16.py --base ALL --bench-only
-          python3 enhanced/build_map16.py --base B4CC --fuel16 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --spark16 --bench-only
-          python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --pressure16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --enrichment16 --profile example-250 --bench-only
-
-          python3 enhanced/build_map16.py --base B4CC --knock16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --transient16 --profile example-250 --bench-only
-          python3 enhanced/build_map16.py --base B4CC --obd16 --profile example-250 --bench-only
+          set -eu
+          p=candidate/5007033-FCC-Enhanced-Alpha-RevC-BENCH.bin
+          python3 enhanced/tools/finalize_xdf_bin.py "$p" "$p" candidate/calibration-manifest-RevC.json /tmp/roundtrip.bin
+          cmp "$p" /tmp/roundtrip.bin
+          python3 -c 'from pathlib import Path;p=Path("candidate/5007033-FCC-Enhanced-Alpha-RevC-BENCH.bin");b=bytearray(p.read_bytes());b[0xBEB8-0x1200]+=1;Path("/tmp/edit.bin").write_bytes(b)'
+          python3 enhanced/tools/finalize_xdf_bin.py "$p" /tmp/edit.bin candidate/calibration-manifest-RevC.json /tmp/final.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FCC-RevC-candidate
+          path: candidate/
+          retention-days: 14
