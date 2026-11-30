@@ -65,3 +65,13 @@ Previous experimental native OBD16 integration is preserved in Git at [4207ff7](
 - [ ] Test both modes with the actual scanner/datalogger and document limits, scaling, saturation and units. Check stock SCI and Mode 02 freeze frame separately (they remain legacy in the current main build).
 - [ ] Keep CI manual: one main smoke build first; wide-range regression only when the separate extension is being developed.
 
+
+
+## C1 integration audit — 2026-11-30
+
+- [x] Add and execute stateful fuel/spark integration, actual TOC4 vector and selected reset paths; [report](docs/alpha_c1_integration_audit.md).
+- [x] Sweep synthetic IRQ placements and explore actual-ROM call/stack graph; preserve reproduced defects as tests.
+- [ ] BLOCKER: atomic and fresh fuel-factor generation. 325/744 mixed publication cases; stale correction remains consumed after O2 disable.
+- [ ] BLOCKER: initial knock threshold not guaranteed valid before pressure gate; retain saturation lockout and characterize sensor.
+- [ ] BLOCKER: distinguish atmospheric BARO from warm-reset manifold vacuum. Selected reset accepts 53.32–103.77 kPa.
+- [ ] Resolve conditional CLI at $5FED on the statically explored TIC1 graph, TOC1 indexed jump $1AC4 and other indirect accesses; complete nested IRQ/stack/timing and actual ECU bench verification.
