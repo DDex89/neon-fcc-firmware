@@ -41,6 +41,10 @@ PATCHES = (
     (0x781B, "bd ff 43 01", "bd ff 49 01"),
     (0xFF6D, "1c 00 40 0e 39", "7e fe 2b 01 01"),
     (0xFF72, "31 31 0e 39", "7e fe 32 01"),
+    # C2/C3 command hooks erased live OEM early-return targets.
+    # Restore alternate returns without modifying the guard or its entry.
+    (0x8058, "01", "39"),
+    (0x8D03, "01", "39"),
 )
 
 
