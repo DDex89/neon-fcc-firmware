@@ -1,5 +1,7 @@
 # FCC Enhanced Alpha Rev C — separate bench candidate
 
+**SUPERSEDED by [Alpha Rev C1](../rev-c1/README.md).** Retained for historical comparison and reproducibility, not the current distribution.
+
 **Experimental bench-only image. Not an engine-validated calibration.** The original Alpha BIN is unchanged. This candidate is an exact-hash post-link overlay for B4CC 5007033 only, not a replacement for the general Enhanced builder or original stock source. No ECU, live engine, real sensor, or TunerPro GUI validation was performed.
 
 ## Package
