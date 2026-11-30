@@ -1,0 +1,7 @@
+Stable modifier numerical equivalence 135
+Atomic snapshot sweep {"tested": 752, "mixed": 0, "old": [288, 267, 251, 0], "new": [284, 307, 254, 3], "states": {"(288, 267, 251, 0)": 751, "(284, 307, 254, 3)": 1}}
+Real MAP-change IRQ sweep {"tested": 807, "dirty_discarded": 805, "positive_gauge_commands": 0}
+Both normal command-site guards 1120 PASS
+Reset subset/threshold initialization 3072 PASS; main knock before pressure verified
+Fault-mask IRQ state 4096 PASS
+C2 integration cases 9983 max selected/synthetic stack 40

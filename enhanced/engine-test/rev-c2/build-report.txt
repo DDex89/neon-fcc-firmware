@@ -1,0 +1,7 @@
+publish 80 of 82 bytes
+start 21 of 32 bytes
+stage 32 of 38 bytes
+dirty 22 of 41 bytes
+reset 29 of 34 bytes
+irq 29 of 40 bytes
+C2 SHA256 0cc2ebec1765cc4853b27691b418f35dd059990ba2c7a351f172a06f242c341b changed bytes vs C1 311
