@@ -1,47 +1,46 @@
-name: FCC C3 publish verified isolated-bench artifact (one-time)
+name: Enhanced MAP16 (experimental)
+
+# Manual only: avoid compiling vasm and rebuilding ROMs on each development commit.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/enhanced-map16.yml'
-permissions:
-  contents: write
-  actions: read
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Smoke: one B4CC 255 kPa main ROM; Full: all development regression targets"
+        type: choice
+        options:
+          - smoke
+          - full
+        default: smoke
+
+concurrency:
+  group: enhanced-map16-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  publish:
-    if: >-
-      github.event.head_commit.message == 'CI FCC C3 publish exact verified bench artifact'
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          name: FCC-C3-vacuum-snapshot
-          run-id: 46448816255
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: candidate
-      - name: Verify exact tested sources and artifact
+      - name: Build vasm (same revision as stock workflow)
         run: |
-          set -eu
-          git diff --exit-code ea8f8b99c6656ac41e9a2e3c0a16e81164b9737c HEAD -- enhanced src
-          p=candidate/5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin
-          echo "3afc652c94525275edd3d57b830b70195ebd43a9143b03d0bd894a93c889409b  $p" | sha256sum -c
-          test "$(wc -c < "$p")" -eq 60928
-          grep -q 'C3 integration selected cases 6906' candidate/state-report.txt
-          grep -q 'selected actual-opcode cases 56303' candidate/numeric-report.txt
-          grep -q 'No pre-existing direct/local-index alias resolved' candidate/ram-report.txt
-          git fetch origin main
-          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
-          d=enhanced/engine-test/rev-c3
-          for f in 5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin FCC-Enhanced-5007033-Alpha-RevC3.xdf calibration-manifest-RevC3.json symbols.json build-report.txt state-report.txt numeric-report.txt ram-report.txt; do
-            test ! -e "$d/$f"
-            cp "candidate/$f" "$d/$f"
-            git add -f "$d/$f"
-          done
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "[skip ci] Publish verified C3 coherent vacuum bench experiment"
-          git push origin HEAD:main
+          git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
+          cd vasm
+          git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
+          make CPU=6800 SYNTAX=mot -j2
+          echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
+      - name: B4CC OBD16 smoke test (includes stock SHA and arithmetic tests)
+        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-255 --bench-only
+      - name: Full regression (only on explicit request)
+        if: inputs.scope == 'full'
+        run: |
+          python3 enhanced/build_map16.py --base ALL --bench-only
+          python3 enhanced/build_map16.py --base B4CC --fuel16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --spark16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --pressure16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --enrichment16 --profile example-250 --bench-only
+
+          python3 enhanced/build_map16.py --base B4CC --knock16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --transient16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --obd16 --profile example-250 --bench-only
