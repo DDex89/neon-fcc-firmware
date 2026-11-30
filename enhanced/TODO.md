@@ -138,3 +138,15 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [ ] Full Python regression on corrected SHA, whole overlay incoming-edge inventory (relative/indexed/indirect), remaining indirect targets, actual vectors and nesting/timing, BARO validity, physical knock calibration, and all output paths. Preserve bench-only positive-gauge lockout and manual-only CI. No new published BIN/XDF or engine approval.
 - See [extended control-flow audit](engine-test/rev-c4-experiment/control-flow-audit.md). Historical stack-only test counts are not a full rerun against corrected SHA.
 
+
+
+### C4 fault-mask and BARO reset audit — 2026-12-01
+
+- [x] Reproduce inherited C3 CheckRegime multi-bit BRSET #$A0 defect. Correct either-fault invalidation using BRCLR + BRA in existing padding; preserve entry addresses, guard, vectors and all calibration ranges. Current source-only SHA-256 d60a63c301c489f19cfb78ab09c0bba8d978b885b3c0bd4a61091d1adb1b0612; 147 changed bytes vs C3 including checksum $33.
+- [x] Execute 90,112 selected actual-opcode fault cases per image: previous 16,000 invalidation errors and 6,400 synthetic fault-clear stale commands; corrected 0/0. Immediate live-fault command remains blocked in both. Repository verify_faults.py added; independent Python execution pending.
+- [x] Execute 15,360 selected actual reset-helper combinations: all raw ADC values, three retained signatures, four trap states, five initial flag states. Zero deviations; accepted cold ADC 52..100 (49 codes), warm signature and recorded trap reject trust. verify_baro.py added; independent Python execution pending.
+- [x] Verify current SHA/checksum, raw absolute incoming-interior edges across 12 C3 and 17 C4 windows. Current 11 interior targets match expected helper entries; no raw absolute edge into new CheckRegime interior. Relative/indexed/indirect coverage still open.
+- [ ] Qualify physical BARO acquisition using stationary/stabilized pressure or independent sensor; cold marker alone cannot prove atmosphere after power loss while rotating. Fallback must stay untrusted. Review TST $0466 in inherited pressure/feedback/knock readers against explicit bit-0 validity; no ordinary-reachability proof yet.
+- [ ] Rerun entire regression against latest SHA, including updated timing and static stack, full actual ISR scheduling, all command paths, and physical hardware. Prior stack/RTS/timing results refer to earlier experimental SHA. No CI, new published BIN/XDF, or positive-gauge command authorization.
+- See [fault/BARO audit](engine-test/rev-c4-experiment/fault-baro-audit.md).
+
