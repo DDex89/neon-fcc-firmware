@@ -57,3 +57,8 @@ The historical first Alpha exact hash is a required build input. Do not overwrit
 - TunerPro GUI verification.
 
 No engine approval. Manual CI restored after successful one-time publication.
+
+
+## Integration audit update (2026-11-30)
+
+[Stateful integration and concurrency audit](../../docs/alpha_c1_integration_audit.md): full selected fuel arithmetic, register handoff, spark scheduling, reset helpers, TOC4 IRQ/RTI and bounded stack analysis executed on this exact image. **New release blockers:** stale/mixed fuel modifiers, initial knock-threshold ordering and warm-reset BARO ambiguity. C1 is unchanged and remains isolated-bench-only. A passing CI job means these experiments ran, including deliberate defect reproduction; it does not establish engine readiness.
