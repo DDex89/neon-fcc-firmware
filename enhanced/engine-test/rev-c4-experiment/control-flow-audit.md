@@ -110,6 +110,30 @@ full nesting, trap/reset, hardware interrupt priority and ADC/
 timer semantics remain necessary. Neither timing nor WCET is
 certified. Do not run an engine with this experiment.
 
+
+## Selected interrupt-masked timing
+
+Actual capture/commit opcodes were executed with a separate
+selected-instruction interpreter using the existing timing_verify.py
+cycle model (SEI through CLI inclusive; no peripheral waits).
+80 combinations of validity/dirty flags, pressure and MAP fault bits
+covered capture/CheckRegime branches. Five flag combinations
+covered commit and discard.
+
+| Critical section | C3 cycles | Corrected C4 cycles | Delta |
+|---|---:|---:|---:|
+| Capture and regime check (min..max) | 58..94 | 76..112 | +18 |
+| Commit success | 58 | 67 | +9 |
+| Discard: invalid | 20 | 29 | +9 |
+| Discard: dirty | 27 | 36 | +9 |
+
+At a nominal 2 MHz E-clock, the worst selected capture is 56 us
+and successful commit 33.5 us, conditional on the clock and timing
+model. This is not a physical measurement or total calculation
+runtime. The capture/commit measurement excludes IRQ service time,
+as the respective sections are masked. The complete main-loop
+WCET and maximum event-service latency remain unproven.
+
 ## Reproduction and next gates
 
 Run verify_stack.py for the new suffix regression and the older
