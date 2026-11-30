@@ -8,6 +8,8 @@
 
 **Latest knock recovery audit:** the OEM main-loop decrement of $C9 could overwrite an intervening crank increment. Corrected with a short IRQ-masked helper; 19,320 selected IRQ placements, zero nonserial results. Current reconstructed SHA-256 `cf20d0a7264a5eba99de209e10a249dbf21c9cfb76bed75efd0dc93b51e9eb0f`, 164 changed bytes versus C3. See [knock/state audit](knock-state-audit.md). Earlier SHA values and test suites are historical.
 
+**Current 2026-12-01 ADC audit:** OEM MAP diagnostic ADR1 can be overwritten by TOC4 knock sampling. A fresh IRQ-masked AN0 acquisition is added at the actual diagnostic read. Selected model: 11,850 wrong classifications before, zero after. Current SHA-256 `40a27288db75d5db562d090ec3af5a45d9e05b4cc071210845aa1b1b453b547e` (183 changed bytes). [ADC/knock audit](adc-knock-audit.md). Keep OEM `src/` immutable; fixes are Enhanced-only overlays. All earlier SHA values are historical.
+
 ## Why replace the C3 global snapshot
 
 C3 uses provisional $046A for its MAP sample. $046B is already
@@ -140,9 +142,12 @@ python3 enhanced/engine-test/rev-c4-experiment/verify_faults.py
 python3 enhanced/engine-test/rev-c4-experiment/verify_baro.py
 python3 enhanced/engine-test/rev-c4-experiment/verify_knock_recovery.py
 python3 enhanced/engine-test/rev-c4-experiment/build_stack.py --bench-only --out build/c4-stack-experiment
+node enhanced/engine-test/rev-c4-experiment/verify_adc_ownership.mjs \
+  enhanced/engine-test/rev-c3/5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin \
+  build/c4-stack-experiment/5007033-FCC-Enhanced-C4-STACK-EXPERIMENT-NOT-ENGINE-READY.bin
 ```
 
-The second command produces an explicitly named isolated-bench
+The build command produces an explicitly named isolated-bench
 experimental BIN locally. No BIN or XDF is distributed here.
 No C4 release, no replacement of C3 or Alpha C1. No change to
 positive-gauge command lockout. Still required: whole interrupt
