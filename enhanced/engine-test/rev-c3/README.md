@@ -1,5 +1,8 @@
 # FCC Enhanced Alpha Rev C3 — coherent vacuum snapshot bench candidate
 
+> **CRITICAL CONTROL-FLOW DEFECT (2026-12-01): do not execute this published image, even for normal connected bench operation.** The C2 command-site overlay replaced live OEM shared return instructions at $8058 and $8D03 with NOP. Existing conditional and absolute jumps still reach those addresses; paths can fall into a main-loop routine or data. The historical BIN/XDF remain byte-for-byte unchanged for forensic reproduction. The source-only [C4 experiment](../rev-c4-experiment/README.md) restores the returns; it is not an engine-ready release. See [extended audit](../rev-c4-experiment/control-flow-audit.md). Earlier command-site test counts did not cover these alternate exits.
+
+
 **Isolated-bench experiment only. Positive-gauge injector command lockout from C2 remains in place. Not an engine-ready release, not a replacement for the theoretical boost-capable C1 image.** C3 is the preferred candidate for the vacuum snapshot/concurrency bench experiments; C1 and C2 remain available with their documented defects/limitations.
 
 ## Verified package
