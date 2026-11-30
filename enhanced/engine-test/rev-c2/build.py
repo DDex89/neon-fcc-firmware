@@ -23,7 +23,7 @@ def main():
             ("publish",0xff51,0xffa3,"PublishEnd"),("start",0xdfe0,0xe000,"StartEnd"),
             ("stage",0xb5da,0xb600,"StageEnd"),("dirty",0xded7,0xdf00,"DirtyEnd"),
             ("reset",0xe8b0,0xe8d2,"ResetEnd"),("irq",0xfed8,0xff00,"FaultEnd")):
-            assert old[off(lo):off(hi)]==b"\xff"*(hi-lo),name
+            assert old[off(lo):off(hi)]==(b"\x00" if name=="irq" else b"\xff")*(hi-lo),name  # C1 ORG padding is zero-filled in this exact gap
             f=Path(tmp)/(name+".bin");lst=f.with_suffix(".lst")
             subprocess.run([a.vasm,"-m68hc11","-Fbin","-quiet","-L",str(lst),"-o",str(f),str(ROOT/(name+".asm"))],check=True)
             s=parse_symbols(lst);b=f.read_bytes()
