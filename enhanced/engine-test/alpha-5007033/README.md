@@ -13,6 +13,8 @@ Reference SHA-256: `248750deaa471a466f95bb2b6dc68ac8573b293ca7693311614812809f90
 
 See [Technical overview and MAP sensor options](TECHNICAL_OVERVIEW.md) for a consolidated English specification.
 
+**New separate candidate:** [FCC Enhanced Alpha Rev C](../rev-c/README.md) contains pressure-aware feedback gates, numerical seam changes and a saturated knock-threshold lockout. This original Alpha BIN remains unchanged.
+
 **2026-11-30 audit update:** [Six-point Alpha audit](../../docs/alpha_six_point_audit.md) reproduced three release blockers (boost closed-loop decision, WOT spark seam, knock threshold saturation). The BIN is unchanged and remains bench-only. A separately expanded [145-entry Rev B XDF](FCC-Enhanced-5007033-Alpha-RevB.xdf) and [matching Rev B manifest](calibration-manifest-RevB.json) target the same exact reference BIN. The original 122-entry pair is retained. Rev B additional fields are address/byte-checked, not tested in the TunerPro GUI; use its corresponding manifest with the finalizer.
 
 ## Initial assumptions (not measurements)
