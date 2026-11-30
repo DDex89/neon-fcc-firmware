@@ -90,3 +90,18 @@ Previous experimental native OBD16 integration is preserved in Git at [4207ff7](
 - [x] Publish separate [Rev C3 bench candidate](engine-test/rev-c3/README.md); coherent sampled vacuum MAP and atomic commit; normal vacuum MAP changes no longer invalidate ready. 56,303 numerical and 6,906 stateful cases passed, including 5,292 synthetic vacuum IRQ placements with no mixed publication or blocked normal command, and 840 BARO excursion/recovery placements. [CI](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46448816255).
 - [x] Provisional $046A allocation: no pre-existing direct/local-index alias resolved, six expected C3 direct references. 1,097 indexed accesses remain unresolved.
 - [ ] Establish full snapshot freshness/other input concurrency, complete indirect RAM and nested stack/timing analysis, repeated main/crank event cadence, physical reset/BARO validity and knock detection. C3 retains positive-gauge command lockout; no boost-capable release promotion or engine approval.
+
+
+### C3 follow-up: RPM coherence and selected repeated crank cadence (2026-11-30)
+
+- [x] Exact C3 ROM opcode inspection: three independent LDAA $7A reads at $776C (BARRPM), $7790 (AIRRPM), $77FE (PEFTBL); crank RPM word store STD $7A at $8565. Separate atomic factor publication does not make the input reads coherent.
+- [x] Executed selected modifier opcodes from the published 60,928-byte C3 image in a separate instruction interpreter, with synthetic RPM word changes at the second and third read sites: 30/30 mixed RPM input traces across 15 fixtures, 0/30 third published tuples (different from both stable endpoints). Stock BARRPM and PEFTBL are single-point constant tables, so this test does not establish a numerical fueling error with the original calibration. Do not extrapolate to edited tables.
+- [x] Added [verify_rpm_cadence.py](engine-test/rev-c3/verify_rpm_cadence.py), covering the reproducible RPM finding with the repository emulator and adding a repeated selected-event test on retained RAM. The latter schedules 48 groups of three synthetic IRQs with actual MAP conversion/guard code, plus explicit vacuum recovery passes. **Repository Python test not executed in this follow-up; no CI run.** It is not a full main-loop/crank ISR or timing model.
+- [ ] Run the new Python regression against the exact C3 BIN; include nonconstant calibration fixtures and independently trace the source/consumer of RPMRescaledfor3D ($97), raw RPM word ($7A/$7B), time and transient correction fields, and the temperature sub-loop before choosing a snapshot ABI. Avoid allocating another provisional RAM byte until indexed alias analysis is extended. Keep stock calibration and published C3 binary unchanged.
+- [ ] Implement real vector dispatch, interrupt masks/priority, timer/ADC and external command register semantics in the stateful emulator; exercise contiguous crank/cam/main-loop event sequences before proving timing or promoting C4. Preserve positive-gauge lockout and manual-only CI meanwhile.
+
+Manual invocation:
+
+```sh
+python3 enhanced/engine-test/rev-c3/verify_rpm_cadence.py enhanced/engine-test/rev-c3/5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin
+```
