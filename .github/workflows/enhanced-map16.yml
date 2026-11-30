@@ -1,38 +1,46 @@
-name: FCC Alpha six-point audit (one-time)
+name: Enhanced MAP16 (experimental)
+
+# Manual only: avoid compiling vasm and rebuilding ROMs on each development commit.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/enhanced-map16.yml'
-permissions:
-  contents: read
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Smoke: one B4CC 255 kPa main ROM; Full: all development regression targets"
+        type: choice
+        options:
+          - smoke
+          - full
+        default: smoke
+
+concurrency:
+  group: enhanced-map16-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  audit:
-    if: >-
-      github.event.head_commit.message == 'CI FCC Alpha six-point read-only audit'
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
-      - name: Profile published Alpha machine code (no rebuild)
+      - name: Build vasm (same revision as stock workflow)
         run: |
-          set -eu
-          d=enhanced/engine-test/alpha-5007033
-          mkdir -p audit
-          cp "$d/5007033-FCC-Enhanced-Alpha-PROVISIONAL-BENCH.bin" audit/alpha.bin
-          echo "248750deaa471a466f95bb2b6dc68ac8573b293ca7693311614812809f9094f9  audit/alpha.bin" | sha256sum -c
-          for k in pressure boost spark enrichment knock; do cp "$d/$k.json" "audit/alpha.$k.json"; done
-          cp "$d/map.json" audit/alpha.json
-          python3 enhanced/tools/timing_verify.py audit/alpha.bin --output audit/timing.json
-      - name: Audit closed loop, map boundaries, legacy consumers and XDF
+          git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
+          cd vasm
+          git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
+          make CPU=6800 SYNTAX=mot -j2
+          echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
+      - name: B4CC OBD16 smoke test (includes stock SHA and arithmetic tests)
+        run: python3 enhanced/build_map16.py --base B4CC 5007033 --obd16 --profile example-255 --bench-only
+      - name: Full regression (only on explicit request)
+        if: inputs.scope == 'full'
         run: |
-          set -eu
-          python3 enhanced/tools/alpha_audit.py enhanced/engine-test/alpha-5007033 | tee audit/results.txt
-      - uses: actions/upload-artifact@v4
-        if: success()
-        with:
-          name: FCC-Alpha-six-point-audit
-          path: |
-            audit/timing.json
-            audit/results.txt
-          retention-days: 14
+          python3 enhanced/build_map16.py --base ALL --bench-only
+          python3 enhanced/build_map16.py --base B4CC --fuel16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --spark16 --bench-only
+          python3 enhanced/build_map16.py --base B4CC 5007033 --spark16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --pressure16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --enrichment16 --profile example-250 --bench-only
+
+          python3 enhanced/build_map16.py --base B4CC --knock16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --transient16 --profile example-250 --bench-only
+          python3 enhanced/build_map16.py --base B4CC --obd16 --profile example-250 --bench-only
