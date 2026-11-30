@@ -1,0 +1,33 @@
+Feedback guard, decision, both write hooks, modifier dispatch: 8400 cases
+Spark seam raw steps 0 0
+WOT seam raw steps 0 0
+MAPFAC effective Q8 seam: all 256 vacuum coordinates, zero step
+Hysteresis latch PASS
+Row0 exact stock rounding PASS
+Non-WOT PTE seam PASS
+Crank full-width signed delta and register equivalence PASS
+Rev C3 selected actual-opcode cases 56303 max isolated stack 17
+REV_C_TIMING old 705E max_cycles/masked/stack 129 103 2
+REV_C_TIMING old 7402 max_cycles/masked/stack 516 0 12
+REV_C_TIMING old 7825 max_cycles/masked/stack 402 12 7
+REV_C_TIMING old 84F1 max_cycles/masked/stack 215 0 7
+REV_C_TIMING old 84F9 max_cycles/masked/stack 147 0 10
+REV_C_TIMING old DB03 max_cycles/masked/stack 476 0 12
+REV_C_TIMING old FA9D max_cycles/masked/stack 121 0 3
+REV_C_TIMING revC3 48E7 max_cycles/masked/stack 176 0 8
+REV_C_TIMING revC3 4C66 max_cycles/masked/stack 135 127 8
+REV_C_TIMING revC3 4CA9 max_cycles/masked/stack 137 0 8
+REV_C_TIMING revC3 4D2D max_cycles/masked/stack 133 127 6
+REV_C_TIMING revC3 705E max_cycles/masked/stack 172 146 2
+REV_C_TIMING revC3 7402 max_cycles/masked/stack 706 0 14
+REV_C_TIMING revC3 77C4 max_cycles/masked/stack 117 0 6
+REV_C_TIMING revC3 7825 max_cycles/masked/stack 502 0 9
+REV_C_TIMING revC3 84F1 max_cycles/masked/stack 371 0 14
+REV_C_TIMING revC3 84F9 max_cycles/masked/stack 316 0 17
+REV_C_TIMING revC3 B437 max_cycles/masked/stack 355 0 12
+REV_C_TIMING revC3 DB03 max_cycles/masked/stack 566 0 14
+REV_C_TIMING revC3 DF00 max_cycles/masked/stack 102 102 6
+REV_C_TIMING revC3 FA9D max_cycles/masked/stack 121 0 3
+REV_C_TIMING revC3 FE80 max_cycles/masked/stack 120 0 5
+REV_C_TIMING revC3 FF00 max_cycles/masked/stack 67 0 3
+REV_C_TIMING revC3 FF20 max_cycles/masked/stack 64 0 3

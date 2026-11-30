@@ -1,0 +1,4 @@
+Stable vacuum numerical equivalence 720
+Vacuum IRQ sweep {"placements": 5292, "mixed": 0, "blocked_commands": 0, "final_sample": {"202": 4, "220": 5280, "228": 4, "240": 4}, "c2_reference_blocked": 6}
+BARO excursion/recovery {"placements": 840, "dirty_after_pass": 838, "positive_gauge_commands": 0}
+C3 integration selected cases 6906 max selected/synthetic stack 40

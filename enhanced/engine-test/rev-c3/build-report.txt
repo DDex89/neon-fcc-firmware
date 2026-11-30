@@ -1,0 +1,6 @@
+start 31 of 32 bytes
+dirty 31 of 41 bytes
+stage 35 of 38 bytes
+read_snapshot 27 of 34 bytes
+lookup_stubs 21 of 22 bytes
+C3 SHA256 3afc652c94525275edd3d57b830b70195ebd43a9143b03d0bd894a93c889409b changed bytes vs C2 158

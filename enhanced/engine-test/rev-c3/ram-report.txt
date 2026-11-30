@@ -1,0 +1,3 @@
+RAM $046A C2 {"decoded": 20766, "direct": [], "indexed": [], "unresolved": 1096}
+RAM $046A C3 {"decoded": 20798, "direct": [["0xdfeb", "staa", "0x46a"], ["0xff3e", "ldab", "0x46a"], ["0xff45", "suba", "0x46a"], ["0xffc0", "ldaa", "0x46a"], ["0xffc7", "ldaa", "0x46a"], ["0xffce", "ldaa", "0x46a"]], "indexed": [], "unresolved": 1097}
+No pre-existing direct/local-index alias resolved; unresolved indexed accesses remain.
