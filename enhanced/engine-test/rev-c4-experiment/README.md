@@ -4,6 +4,8 @@
 
 **2026-12-01 update:** a critical inherited defect in C2/C3 erased live RTS targets at $8058/$8D03. The corrected C4 builder restores both; see [extended control-flow audit](control-flow-audit.md) for 8,064 executed suffix cases, exact corrected SHA, static stack and masked timing results. The historical C2/C3 images must not be executed in normal connected bench operation. The original stack-only experiment is superseded.
 
+**Latest 2026-12-01 correction:** CheckRegime inherited a multi-bit BRSET bug from C3. Either fault now invalidates the publication; 90,112 selected state cases and 15,360 BARO reset cases are documented in [fault/BARO audit](fault-baro-audit.md). Current source-only SHA-256 is `d60a63c301c489f19cfb78ab09c0bba8d978b885b3c0bd4a61091d1adb1b0612` (147 bytes changed versus C3). The earlier stack-only and stack+RTS SHA results are historical, not a full regression of this revision.
+
 ## Why replace the C3 global snapshot
 
 C3 uses provisional $046A for its MAP sample. $046B is already
@@ -132,6 +134,8 @@ paths, nested interrupts and timing remain release blockers.
 
 ```sh
 python3 enhanced/engine-test/rev-c4-experiment/verify_stack.py
+python3 enhanced/engine-test/rev-c4-experiment/verify_faults.py
+python3 enhanced/engine-test/rev-c4-experiment/verify_baro.py
 python3 enhanced/engine-test/rev-c4-experiment/build_stack.py --bench-only --out build/c4-stack-experiment
 ```
 
