@@ -13,6 +13,8 @@ Reference SHA-256: `248750deaa471a466f95bb2b6dc68ac8573b293ca7693311614812809f90
 
 See [Technical overview and MAP sensor options](TECHNICAL_OVERVIEW.md) for a consolidated English specification.
 
+**2026-11-30 audit update:** [Six-point Alpha audit](../../docs/alpha_six_point_audit.md) reproduced three release blockers (boost closed-loop decision, WOT spark seam, knock threshold saturation). The BIN is unchanged and remains bench-only. A separately expanded [145-entry Rev B XDF](FCC-Enhanced-5007033-Alpha-RevB.xdf) and [matching Rev B manifest](calibration-manifest-RevB.json) target the same exact reference BIN. The original 122-entry pair is retained. Rev B additional fields are address/byte-checked, not tested in the TunerPro GUI; use its corresponding manifest with the finalizer.
+
 ## Initial assumptions (not measurements)
 
 - Reference sensor: Bosch 0 281 002 593, 20–250 kPa absolute, nominal 0.40–4.65 V at 5 V, from [Bosch datasheet](https://finjector.com/documents/4df06426d66fd/0281002593.pdf). Assumes ratiometric ADC, sensor and ADC reference equal, 256 ADC counts full scale. Q8 slope 660, offset -1028, cap 621 internal counts (254.707 kPa nominal). Sensor accuracy is specified only over 20–250 kPa; overrun vacuum may be below that range. Confirm exact sensor and actual readings; do not assume interchangeability of GM/VAG part numbers. ADC limits 15..245 inclusive are preliminary electrical bounds, not proof of a valid physical pressure.
