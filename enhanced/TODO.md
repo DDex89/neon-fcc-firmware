@@ -40,6 +40,15 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 - [ ] Validate actual knock detection, background and sensor calibration; saturation guard is only a protective lockout.
 - [ ] Optimize added lookup costs; prove whole-ECU ISR deadlines and stack bound. Resolve remaining legacy MAP deltas and PTE transitions. No live-engine approval.
 
+## Current Alpha — Rev C1 (2026-11-30)
+
+- [x] Promote the independently regression-tested [Rev C1 package](engine-test/rev-c1/README.md) as the current 5007033 isolated-bench Alpha. Keep original Alpha and Rev C hashes as superseded references, not distribution candidates.
+- [x] Optimize transition row interpolation; verify original rounding including extreme edited cells. Add pressure-aware feedback latch, non-WOT PTE floor and full-width signed crank MAP delta. No new RAM addresses allocated.
+- [x] 56,303 selected actual-opcode reference/candidate cases passed; finalizer validates C1 seam invariants and matched BIN/manifest; [CI](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46367202391).
+- [ ] Resolve stale published slow fuel-modifier state between main-loop and crank; audit indirect RAM aliases and remaining derived clipped MAP consumers.
+- [ ] Complete full-controller ISR timing/nested stack analysis (C1 adds work to crank path despite faster main-loop interpolation); physical bench and TunerPro GUI verification outstanding.
+- [ ] Characterize knock sensor/background and verify detection on hardware. Saturation lockout remains active; no assumed knock calibration. No engine approval.
+
 ## Deferred: 3-bar absolute and beyond
 
 Standalone archived ASM: [Future Experiment — OBD16 extended](experiments/obd16_extended_future.asm). It is deliberately excluded from the main builder and CI; it is an alternative to code/obd16.asm, not a second include.
