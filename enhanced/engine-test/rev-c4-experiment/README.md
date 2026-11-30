@@ -2,6 +2,8 @@
 
 **Bench research, not a released firmware. No engine approval. No positive-gauge injection commands. C3 BIN and XDF remain unchanged.**
 
+**2026-12-01 update:** a critical inherited defect in C2/C3 erased live RTS targets at $8058/$8D03. The corrected C4 builder restores both; see [extended control-flow audit](control-flow-audit.md) for 8,064 executed suffix cases, exact corrected SHA, static stack and masked timing results. The historical C2/C3 images must not be executed in normal connected bench operation. The original stack-only experiment is superseded.
+
 ## Why replace the C3 global snapshot
 
 C3 uses provisional $046A for its MAP sample. $046B is already
@@ -73,17 +75,19 @@ calls. This is not a complete indirect-call proof.
 The overlay uses 46 bytes of the exact $FE0A-$FE3F FF padding
 between existing OBD and spark helpers, plus existing C3 stubs
 and verified hook sites. Source builder checks C3 SHA-256 and
-each old byte; 123 bytes differ including checksum; all 145
+each old byte; the original stack-only experiment differed by 123 bytes, and the corrected experiment by 125 bytes including checksum; all 145
 manifest calibration entries are unchanged. Original image
 length 60,928 bytes and checksum $33 retained.
 
-## Executed selected-opcode checks
+## Executed selected-opcode checks (original stack-only image)
 
 Executed the patched image derived from the committed builder
 against exact C3 using a separate JavaScript instruction model
 of the same selected HC11 opcode subset. The repository Python
 regression is provided for independent reproduction but has not
-itself been executed in this follow-up.
+itself been executed in this follow-up. The following historical
+counts precede the two RTS restorations; see the extended audit
+for tests of the corrected image.
 
 | Check | Result |
 |---|---:|
