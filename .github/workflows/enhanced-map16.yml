@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     if: >-
-      github.event.head_commit.message == 'CI FCC C2 compact transaction retry'
+      github.event.head_commit.message == 'CI FCC C2 exact padding retry'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
