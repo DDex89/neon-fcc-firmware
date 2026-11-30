@@ -1,57 +1,47 @@
-name: FCC C3 vacuum snapshot (one-time)
+name: FCC C3 publish verified isolated-bench artifact (one-time)
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/enhanced-map16.yml'
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  verify:
+  publish:
     if: >-
-      github.event.head_commit.message == 'CI FCC C3 coherent vacuum sample'
+      github.event.head_commit.message == 'CI FCC C3 publish exact verified bench artifact'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Build pinned VASM
-        run: |
-          git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
-          cd vasm
-          git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
-          make CPU=6800 SYNTAX=mot -j2
-          echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
-      - name: Assemble C3 from exact C2
-        run: |
-          set -eo pipefail
-          python3 enhanced/engine-test/rev-c3/build.py --vasm "$VASM" --out candidate --bench-only | tee /tmp/build.txt
-          cp /tmp/build.txt candidate/build-report.txt
-      - name: Stateful vacuum IRQ and BARO excursion regression
-        run: |
-          set -eo pipefail
-          python3 -u enhanced/engine-test/rev-c3/verify_state.py candidate | tee candidate/state-report.txt
-      - name: Inherited numerical regression
-        if: always()
-        run: |
-          set -eo pipefail
-          test -d candidate
-          python3 -u enhanced/engine-test/rev-c3/verify_numeric.py candidate | tee candidate/numeric-report.txt
-      - name: New RAM reference audit
-        if: always()
-        run: |
-          set -eo pipefail
-          test -d candidate
-          python3 -m pip install capstone==5.0.6
-          python3 -u enhanced/engine-test/rev-c3/audit_ram.py candidate/5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin | tee candidate/ram-report.txt
-      - name: Matched XDF finalizer
-        if: success()
-        run: |
-          p=candidate/5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin
-          python3 enhanced/tools/finalize_xdf_bin.py "$p" "$p" candidate/calibration-manifest-RevC3.json /tmp/roundtrip.bin
-          cmp "$p" /tmp/roundtrip.bin
-      - uses: actions/upload-artifact@v4
-        if: always()
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
         with:
           name: FCC-C3-vacuum-snapshot
-          path: candidate/
-          retention-days: 14
+          run-id: 46448816255
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: candidate
+      - name: Verify exact tested sources and artifact
+        run: |
+          set -eu
+          git diff --exit-code ea8f8b99c6656ac41e9a2e3c0a16e81164b9737c HEAD -- enhanced src
+          p=candidate/5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin
+          echo "3afc652c94525275edd3d57b830b70195ebd43a9143b03d0bd894a93c889409b  $p" | sha256sum -c
+          test "$(wc -c < "$p")" -eq 60928
+          grep -q 'C3 integration selected cases 6906' candidate/state-report.txt
+          grep -q 'selected actual-opcode cases 56303' candidate/numeric-report.txt
+          grep -q 'No pre-existing direct/local-index alias resolved' candidate/ram-report.txt
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          d=enhanced/engine-test/rev-c3
+          for f in 5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin FCC-Enhanced-5007033-Alpha-RevC3.xdf calibration-manifest-RevC3.json symbols.json build-report.txt state-report.txt numeric-report.txt ram-report.txt; do
+            test ! -e "$d/$f"
+            cp "candidate/$f" "$d/$f"
+            git add -f "$d/$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "[skip ci] Publish verified C3 coherent vacuum bench experiment"
+          git push origin HEAD:main
