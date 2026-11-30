@@ -150,3 +150,10 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [ ] Rerun entire regression against latest SHA, including updated timing and static stack, full actual ISR scheduling, all command paths, and physical hardware. Prior stack/RTS/timing results refer to earlier experimental SHA. No CI, new published BIN/XDF, or positive-gauge command authorization.
 - See [fault/BARO audit](engine-test/rev-c4-experiment/fault-baro-audit.md).
 
+
+### C4 knock recovery and $0466 state audit — 2026-12-01
+
+- [x] Reproduce inherited $C9 lost update in main recovery at $AD20-$AD26 versus TIC1 store at $897C; example 10+5-1 must be 14 but old code yields 9. Patch C4 experiment only, $B516 helper masks IRQ around original recovery. 2,760 stable comparisons; old 8,208 nonserial results in 10,992 positions, new 0 in 19,320. Python verify_knock_recovery.py added, independent execution pending.
+- [x] Verify source-only SHA cf20d0a7264a5eba99de209e10a249dbf21c9cfb76bed75efd0dc93b51e9eb0f, 164 bytes changed, no calibration/vector/guard changes, checksum $33. Added two transient stack bytes; estimated 10/15 masked cycles. No distributed BIN/XDF or CI.
+- [x] Inventory 16 raw $0466 direct/base references. Limited fixed-point state model finds no nonzero-invalid state; TST vs bit-0 disagrees in 127 arbitrary byte values, zero modeled states. No speculative patch. Indirect writes and actual runtime reachability still open.
+- [ ] Audit separate $CA/$CB publication and $8E TOC4 sample generation, ADC ownership and background filter; real knock calibration, full corrected-SHA Python regression and complete IRQ/timing validation still required. See [knock/state audit](engine-test/rev-c4-experiment/knock-state-audit.md).
