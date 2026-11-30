@@ -105,3 +105,14 @@ Manual invocation:
 ```sh
 python3 enhanced/engine-test/rev-c3/verify_rpm_cadence.py enhanced/engine-test/rev-c3/5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin
 ```
+
+
+#### C3 follow-up results
+
+- [x] Executed equivalent selected-opcode cadence checks in a separate JavaScript interpreter against the published C3 ROM: 96 modifier passes, 144 synthetic IRQs, 208 permitted/80 blocked fresh command writes, 48 successful recoveries. Selected stack observed 31 bytes (not a worst-case bound).
+- [x] Artificial nonconstant BARRPM/PEFTBL fixture exposes numerical RPM-generation defect: 76/96 third tuples, including a slow factor 235 vs coherent 246/271. Extended repository Python regression; its own execution remains pending.
+- [x] Reject $046B for snapshot storage: actual OBD cache reads/writes at $FDDA/$FDFB. OEM FASTDAX table also exposes $046A indirectly to DRB reads; investigate original semantics rather than declaring free RAM.
+- [ ] Full indirect writer and nested IRQ analysis; select snapshot ABI only after this. Main-loop temperature producers are distinct from crank-synchronous MAP/RPM; do not assume they require independent new RAM.
+- [ ] Full vector/peripheral/time model, BARO validity, knock calibration, and boost fuel path remain release blockers. No C4 BIN/XDF, no CI invocation.
+
+See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
