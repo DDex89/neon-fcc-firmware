@@ -64,6 +64,7 @@ def main():
         assert not changed.intersection(range(p,p+n))
         assert out[p:p+n].hex()==e["original"]
     m["reference_sha256"]=sha(out)
+    m["revision"]="C1"
     x=(BASE/"FCC-Enhanced-5007033-Alpha-RevB.xdf").read_text().replace("provisional Alpha XDF Rev B","Rev C1 BENCH candidate XDF")
     a.out.mkdir(parents=True,exist_ok=False)
     (a.out/"5007033-FCC-Enhanced-Alpha-RevC1-BENCH.bin").write_bytes(out)
