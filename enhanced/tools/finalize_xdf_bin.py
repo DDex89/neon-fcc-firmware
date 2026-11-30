@@ -58,6 +58,35 @@ def finish(reference, edited, manifest):
     if vals!=sorted(vals) or vals[-1]>254:raise ValueError("invalid extended MAPFAC")
     ceiling=int.from_bytes(data[s["EnhancedBoostAdvanceCeiling"]:s["EnhancedBoostAdvanceCeiling"]+1],"big",signed=True)
     if not -40<=ceiling<=108:raise ValueError("spark ceiling outside scheduler clamp")
+    if m.get("revision")=="C1":
+        # The C1 seam uses the zero load row at the first extended count.
+        # Keep this invariant true after edits. Do not apply new restrictions
+        # to older images/manifests.
+        if cap<512:
+            raise ValueError("C1 requires cap >=512 counts for exact seam row")
+        def byte(addr):return data[addr-START]
+        def signed8(v):return v-256 if v>=128 else v
+        def endpoint(addr):
+            return byte(addr+2+4*(byte(addr)-1))
+        def grid(addr,row,col):
+            nr,nc,flag=(byte(addr+i) for i in range(3))
+            ri,rf=divmod(row*(nr-1),256)
+            ci,cf=divmod(col*(nc-1),256)
+            def cell(r,c):
+                v=byte(addr+3+r*nc+c)
+                return signed8(v) if flag else v
+            def blend(a,b,f):
+                delta=b-a
+                step=(abs(delta)*f+128)//256
+                return a+(step if delta>=0 else -step)
+            return blend(blend(cell(ri,ci),cell(ri,ci+1),cf),
+                         blend(cell(ri+1,ci),cell(ri+1,ci+1),cf),rf)
+        for col in range(256):
+            if grid(0xdb37,0,col)>min(grid(0xb829,endpoint(0xceeb),col),
+                                     grid(0xbae6,endpoint(0xcefe),col)):
+                raise ValueError("C1 spark seam: boost row 0 must not exceed either OEM seam lookup")
+            if grid(0xdccf,0,col)<grid(0xc0ca,endpoint(0xcefe),col):
+                raise ValueError("C1 WOT seam: boost row 0 must not undercut OEM seam lookup")
     def checksum(b):return (sum(b[:0xB600-START])+sum(b[0xB800-START:]))&255
     data[CHECK]=(data[CHECK]+data[REF]-checksum(data))&255
     assert checksum(data)==data[REF]
