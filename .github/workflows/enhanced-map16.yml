@@ -1,50 +1,46 @@
-name: FCC C2 transactional bench verification (one-time)
+name: FCC C2 publish verified isolated-bench artifact (one-time)
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/enhanced-map16.yml'
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  verify:
+  publish:
     if: >-
-      github.event.head_commit.message == 'CI FCC C2 exact padding retry'
+      github.event.head_commit.message == 'CI FCC C2 publish verified bench artifact'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Build pinned VASM
-        run: |
-          git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
-          cd vasm
-          git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
-          make CPU=6800 SYNTAX=mot -j2
-          echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
-      - name: Assemble C2 from exact C1
-        run: |
-          set -eo pipefail
-          python3 enhanced/engine-test/rev-c2/build.py --vasm "$VASM" --out candidate --bench-only | tee /tmp/build.txt
-          cp /tmp/build.txt candidate/build-report.txt
-      - name: Stateful transactional integration
-        run: |
-          set -eo pipefail
-          python3 -u enhanced/engine-test/rev-c2/verify_state.py candidate | tee candidate/state-report.txt
-      - name: Inherited numerical regression
-        if: always()
-        run: |
-          set -eo pipefail
-          test -d candidate
-          python3 -u enhanced/engine-test/rev-c2/verify_numeric.py candidate | tee candidate/numeric-report.txt
-      - name: Matched XDF and finalizer roundtrip
-        if: success()
-        run: |
-          p=candidate/5007033-FCC-Enhanced-Alpha-RevC2-BENCH.bin
-          python3 enhanced/tools/finalize_xdf_bin.py "$p" "$p" candidate/calibration-manifest-RevC2.json /tmp/roundtrip.bin
-          cmp "$p" /tmp/roundtrip.bin
-      - uses: actions/upload-artifact@v4
-        if: always()
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
         with:
           name: FCC-C2-bench-transaction
-          path: candidate/
-          retention-days: 14
+          run-id: 46410573225
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: candidate
+      - name: Verify exact tested sources and artifact
+        run: |
+          set -eu
+          git diff --exit-code 6e3a80828e93bd5d224f567963543abd6e427f4e HEAD -- enhanced src
+          p=candidate/5007033-FCC-Enhanced-Alpha-RevC2-BENCH.bin
+          echo "0cc2ebec1765cc4853b27691b418f35dd059990ba2c7a351f172a06f242c341b  $p" | sha256sum -c
+          test "$(wc -c < "$p")" -eq 60928
+          grep -q 'C2 integration cases 9983' candidate/state-report.txt
+          grep -q 'selected actual-opcode cases 56303' candidate/numeric-report.txt
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          d=enhanced/engine-test/rev-c2
+          for f in 5007033-FCC-Enhanced-Alpha-RevC2-BENCH.bin FCC-Enhanced-5007033-Alpha-RevC2.xdf calibration-manifest-RevC2.json symbols.json build-report.txt state-report.txt numeric-report.txt; do
+            test ! -e "$d/$f"
+            cp "candidate/$f" "$d/$f"
+            git add -f "$d/$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "[skip ci] Publish tested C2 transactional isolated-bench candidate"
+          git push origin HEAD:main
