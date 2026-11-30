@@ -2,6 +2,10 @@
 
 Initial target proposed: B4CC 5007033 Mopar Performance SOHC manual. Confirm the physical FCC hardware, existing original calibration and drivetrain before using this target; SBEC3 and automatic-transmission ECUs are not covered. The published 255-kPa images remain isolated-bench-only, unchanged. No hardware tests have been performed.
 
+## Current Alpha: Rev C1
+
+For new isolated-bench work use the **[current Rev C1 package](rev-c1/README.md)**: [BIN](rev-c1/5007033-FCC-Enhanced-Alpha-RevC1-BENCH.bin), [matched XDF](rev-c1/FCC-Enhanced-5007033-Alpha-RevC1.xdf), [manifest](rev-c1/calibration-manifest-RevC1.json). The first Alpha and Rev C are superseded, retained for reproducibility only. The software audit and regression do not establish engine readiness.
+
 ## Phase A — stock-scale ABI baseline
 
 A separate build option keeps the original MAP conversion arithmetic and its A/B/CCR return contract, and mirrors the result into the candidate MAP16 word only on the live path. Original BARO calculation, fuel, spark, WOT, transient, protection and diagnostic algorithms remain stock. This is a stock-scale instrumentation baseline, not a turbo image.
