@@ -62,3 +62,8 @@ No engine approval. Manual CI restored after successful one-time publication.
 ## Integration audit update (2026-11-30)
 
 [Stateful integration and concurrency audit](../../docs/alpha_c1_integration_audit.md): full selected fuel arithmetic, register handoff, spark scheduling, reset helpers, TOC4 IRQ/RTI and bounded stack analysis executed on this exact image. **New release blockers:** stale/mixed fuel modifiers, initial knock-threshold ordering and warm-reset BARO ambiguity. C1 is unchanged and remains isolated-bench-only. A passing CI job means these experiments ran, including deliberate defect reproduction; it does not establish engine readiness.
+
+
+## Separate C2 transaction experiment
+
+[Rev C2](../rev-c2/README.md) verifies atomic fuel-factor publication, dirty-generation discard, initialization and fault-helper I-mask changes. C2 intentionally locks the normal injector command sites during stale load state and positive gauge, so it is a separate isolated-bench experiment, not a replacement for C1 or an engine release.
