@@ -116,3 +116,13 @@ python3 enhanced/engine-test/rev-c3/verify_rpm_cadence.py enhanced/engine-test/r
 - [ ] Full vector/peripheral/time model, BARO validity, knock calibration, and boost fuel path remain release blockers. No C4 BIN/XDF, no CI invocation.
 
 See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
+
+
+### C4 source-only stack snapshot experiment — 2026-11-30
+
+- [x] Resolve concrete OEM indirect diagnostic write at $5303 via DRB_UseRAM2ForSpecialProgramRoutine: X=$0438 + unsigned byte, reaches $046A/$046B and nominal stack. Main-loop service path, not evidence of an ordinary asynchronous writer.
+- [x] Prototype stack-owned clipped MAP and RPM high byte, sampled under IRQ mask. Remove all six direct references to provisional $046A and retain OBD $046B. Explicit frame cleanup on commit/discard. Exact C3 overlay source in [rev-c4-experiment](engine-test/rev-c4-experiment/README.md); 123 changed bytes including checksum, no calibration edits.
+- [x] Execute selected actual opcode checks in independent JS interpreter: 1,280 stable C3 comparisons, 96/96 edited RPM transition coherence, 5,544 unmasked IRQ placements (3,698 commits, 1,846 discards, two post-commit invalidations), 144 retained-RAM events, 48 recoveries, SP restored and $046A sentinel preserved. Largest selected stack 42 bytes.
+- [ ] Execute new repository Python regression independently; complete full vector dispatch, dynamic calls, nested stack and timing proof. C2 FaultMask preserves incoming I; prior C1 CLI finding alone does not establish actual nested IRQ in C4. The 59-byte nominal stack region is not a proven bound.
+- [ ] Full 16-bit pressure / full RPM word / $97 generation and other asynchronous inputs, BARO trust, physical knock calibration, all output paths, and real hardware remain open. Positive-gauge command lockout unchanged. No new distributed BIN/XDF; manual-only CI unchanged and not invoked. Do not promote to released C4.
+
