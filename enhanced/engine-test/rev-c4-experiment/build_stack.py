@@ -45,6 +45,10 @@ PATCHES = (
     # Restore alternate returns without modifying the guard or its entry.
     (0x8058, "01", "39"),
     (0x8D03, "01", "39"),
+    # HC11 BRSET with a multi-bit mask tests ALL bits, not ANY.
+    # Invalidate on either MAP or TPS fault; preserve both entry addresses.
+    (0xDEDA, "ce 04 66 1f 00 01 14 12 58 a0 0a fc 04 64 4d 26 04 d1 33 23 06 1c 00 20 1d 00 40 39 ff ff",
+     "ce 04 66 1f 00 01 16 13 58 a0 02 20 0a fc 04 64 4d 26 04 d1 33 23 06 1c 00 20 1d 00 40 39"),
 )
 
 
