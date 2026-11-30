@@ -38,12 +38,11 @@ GuardCommand:
         brclr   <$58,#$A0,CommandPressure
         bra     CommandBlocked
 CommandPressure:
-        ldd     >$0464
-        subb    <$33
-        sbca    #$00
-        bcs     CommandAllowed
-        cpd     #$0000
+        ldaa    >$0464
         bne     CommandBlocked
+        ldab    >$0465
+        cmpb    <$33
+        bhi     CommandBlocked
 CommandAllowed:
         pulb
         pula
