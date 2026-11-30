@@ -32,7 +32,7 @@ GuardCommand:
         psha
         pshb
         ldaa    >$0466
-        anda    #$41
+        anda    #$61
         cmpa    #$41
         bne     CommandBlocked
         brclr   <$58,#$A0,CommandPressure
