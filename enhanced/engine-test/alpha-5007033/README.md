@@ -1,5 +1,7 @@
 # FCC Enhanced 5007033 — provisional Alpha calibration and TunerPro XDF
 
+**SUPERSEDED — historical reference only. For current isolated-bench experiments use [Alpha Rev C1](../rev-c1/README.md) with its own BIN/XDF/manifest. This exact original BIN must remain unchanged as a reproducible build input. Do not select it for new tests.**
+
 **Full Enhanced firmware, not the stock ABI baseline. Provisional theoretical calibration; not validated on an engine. Use an isolated bench until the physical sensor, fuel/ignition outputs, fault handling and timing are verified. Not for road use.**
 
 This package is specific to the 60,928-byte B4CC 5007033 Mopar Performance SOHC manual ROM window $1200–$FFFF. Do not use the XDF on stock 5007033, 5269718, SBEC3, an automatic transmission calibration, or a different build.
