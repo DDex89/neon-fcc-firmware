@@ -195,3 +195,12 @@ valid BARO and physical knock calibration, and hardware validation.
 - Current C4 unchanged (193 bytes; SHA 2268cea35853e8540f09b25285c999812d961e23918b48124ab2215a1cd15cda). No CI or BIN/XDF publication.
 
 [AIS audit](ais-start-delay-audit.md) · [Private candidate regression](verify_ais_start_delay.mjs)
+
+### AIS qualification follow-up — 2026-12-01
+
+- [x] Selected actual main prefix and complete start-transition decision suffix $83AF–$83E1: 64,512 stable ABI comparisons including 46,080 all-incoming-CCR fixtures; 3,888 gate fixtures (648 eligible for reload). Old 1,736 nonserial / 33,456 placements, candidate 0 / 53,328. BSET/BCLR NZV modeled per HC11 datasheet, all other CCR bits preserved by these instructions. Abstract frame restoration, not full vector execution. Reset clears $B0 and initializes $71=$92; real gate requires overflow=0, period HB<$60, $71.7 set. No full hardware occurrence claim.
+- [x] Reconstruct exact current C4 and verify unchanged test spans; scan patched ranges for absolute/relative branches, raw words and 128 aligned CCD pointers. All raw hits classified as intended caller/internal branches or operand/calibration/misaligned table artifacts. No annotated entry into helper gap. Full indirect flow still open.
+- [x] Add separate opt-in source-only C4+AIS builder (default build_stack.py unchanged). Candidate SHA d0e74e01c9580d6d383cc0f85a95d0727ba7bdbc7f1df9d18522618806bca722, 36 differing bytes vs current C4 (includes checksum correction), 228 vs C3, checksum $33, all 145 calibration ranges, vectors and injector guard unchanged. Exact reconstruction executed in independent JS; Python builder/Node CLI not independently run. No BIN/XDF committed, no CI.
+- [ ] Before merging overlay into default C4: full latest-image regressions, indexed-control-flow and peripheral timing/stack qualification. Selected prefix max mask 65 E cycles, additional execution <=16 E cycles; no new RAM or stack. Not a measured WCET.
+
+[Opt-in builder](build_ais_experiment.py) · [Qualified selected regression](verify_ais_start_qualified.mjs) · [Audit](ais-start-delay-audit.md)
