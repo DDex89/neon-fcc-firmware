@@ -253,3 +253,12 @@ valid BARO and physical knock calibration, and hardware validation.
 - C4 and C4+AIS unchanged. No CI or BIN/XDF publication. Node wrappers not independently launched.
 
 [TIC1 phase audit](tic1-phase-audit.md) · [CFG](verify_tic1_cfg.mjs) · [Mask loops](verify_tic1_mask_loops.mjs) · [FaultMask I](verify_faultmask_i.mjs)
+
+### Bounded TIC1 timing and relative stack — 2026-12-01
+
+- [x] Finish common dispatcher decoder: 66–318 E cycles no phase including RTI; 141–333 before indexed JSR, plus call 7 / RTI 12. Resolve nine contextual lookup sources (counts 1–5), fixed scan counts and conditional mask-loop bounds; 3,840 outer fixtures confirm <=3 outer backedges and <=6 combined scan backedges (timing model conservatively allows 12).
+- [x] Conditional bounded CFG longest paths P0/P1/P2/P3 = 2813/1479/1484/8080 cycles, vector body through RTI, excluding hardware entry and arbitration. Relative stack incl 9-byte frame = 16/16/16/28; no conflicting depths or outstanding stack at modeled RTI. C4 and C4+AIS identical. All conditional branches otherwise included, explicit manual loop/entry premises; not measured or actual-path WCET. Envelopes exceed nominal 6600 RPM inter-edge intervals; does not establish deadline failure or safe RPM.
+- [ ] Refine path feasibility using actual state/calibration and concrete traces; qualify capture/compare deadlines, TOC1/PAI/IC3 and other IRQs, complete main service gaps and stack high water. Full latest-image regression and separate AIS overlay qualification remain open.
+- No ROM modifications, no CI or BIN/XDF publication. JS core executed; Node wrappers not independently launched.
+
+[TIC1 bounded timing audit](tic1-bounded-timing-audit.md) · [Dispatcher](verify_tic1_preamble.mjs) · [Bounded timing](verify_tic1_bounded_timing.mjs)
