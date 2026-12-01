@@ -185,3 +185,13 @@ valid BARO and physical knock calibration, and hardware validation.
 - Current C4 SHA 2268cea35853e8540f09b25285c999812d961e23918b48124ab2215a1cd15cda; 193 changed bytes, checksum $33, all calibration ranges, vectors and injector guard unchanged. Original src/, BIN/XDF immutable; no new BIN or CI.
 
 [Detailed RPM/activity audit](rpm-activity-audit.md) · [Activity test](verify_crank_activity.mjs) · [RPM test](verify_rpm_coordinate.mjs)
+
+### AIS start delay / flag publication audit — 2026-12-01
+
+- [x] Reproduce conditional OEM B0/71.5 lost update at $B14A–$B172 versus start-to-run refresh $83BE–$83C9 (reload $44). Zero-timer path can set $71.5 after IRQ reload. Private masked-prefix experiment: 18,432 stable cases; old 58,546 nonserial / 171,066 placements; candidate 0 / 263,298. No integrated ROM change.
+- [ ] Qualify candidate before adding to C4 builder: verify reachable start transitions, full CCR, indexed/relative entries and ownership of freed $6E3D–$6E58 region, IRQ timing/stack and latest full regressions. No new RAM/stack; estimated max masked 65 E cycles, max additional 16 E cycles; not measured WCET.
+- [x] Identify $B1 and $B2 as separate time and main-loop counters, deliberately reset together by STD; static torn-word label alone is not proof of defect. Investigate cross-generation consumers separately.
+- [ ] Trace indexed timer writers $94/$A6 and related state; verify PTE/latency/RPM generation relationships.
+- Current C4 unchanged (193 bytes; SHA 2268cea35853e8540f09b25285c999812d961e23918b48124ab2215a1cd15cda). No CI or BIN/XDF publication.
+
+[AIS audit](ais-start-delay-audit.md) · [Private candidate regression](verify_ais_start_delay.mjs)
