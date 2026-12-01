@@ -204,3 +204,14 @@ valid BARO and physical knock calibration, and hardware validation.
 - [ ] Before merging overlay into default C4: full latest-image regressions, indexed-control-flow and peripheral timing/stack qualification. Selected prefix max mask 65 E cycles, additional execution <=16 E cycles; no new RAM or stack. Not a measured WCET.
 
 [Opt-in builder](build_ais_experiment.py) · [Qualified selected regression](verify_ais_start_qualified.mjs) · [Audit](ais-start-delay-audit.md)
+
+### Enrichment ownership and adaptive counter wrap — 2026-12-01
+
+- [x] Establish $94 as service enrichment coefficient, not a periodic countdown. 16,384 mode/old-state cases and 262,144 fixed-point cases (0/32/64/255, last synthetic) passed. Stock values 32/64 imply +12.5%/+25% before rounding/saturation; $A7 is separate O2 inhibit counter. $A6 is PTE fraction/state, $AC is event counter. Propose Enhanced-only semantic alias review, do not rename OEM source.
+- [x] Identify diagnostic indirect write to direct-page RAM through $52DF/$530B; $94/$A6/$95/$97/$9E addressable in this service path. Not an ordinary ISR writer. Full indirect resolution and service isolation audit still open.
+- [x] Document distinct PTE/latency/RPM and slow-factor publication domains. C4 READY is not whole-engine generation validity. No evidence yet justifying blanket IRQ mask or changing OEM slow/fast schedule.
+- [x] Audit $B8 clamp $4D83 vs INC $88B8, actual caps 8/9. 2,031 selected IRQ positions; six nonserial only at FF rollover. No patch; prove reachable FF under ordinary adaptive paths before classifying as operational defect.
+- [ ] Complete indirect writer and B8 reachability audit; qualify cross-domain publication contract and latest-image regression. Preserve open independent RPM rounding recheck and separate AIS overlay.
+- No ROM changes; 12 relevant instruction/calibration spans (263 bytes) confirmed unchanged under both C4 and C4+AIS patch lists. No CI or BIN/XDF publication.
+
+[Enrichment ownership audit](enrich-ownership-audit.md) · [Selected regression](verify_enrich_ownership.mjs)
