@@ -26,7 +26,7 @@ $A6 Timer_OffThrottleFuelEnrich is the PTE fraction/state. $7400
 publishes B after the PTE ramp/threshold logic; $7336-$7346
 atomically subtracts the calibration interval from engine-event
 counter $AC. $A6 is read in modifier composition and by crank
-at $8AF9 (TST $00A6). It is not an independently decremented
+at $8AFE (TST $00A6). It is not an independently decremented
 periodic time counter in the traced normal path. Propose semantic
 aliases for Enhanced documentation only, not renaming OEM src/.
 No automatic rename or numerical change.
@@ -36,7 +36,7 @@ Raw writer scan found $7871 for $94 and $7400 for $A6, plus a false
 operand hit at $4D60. No immediate exact base pointers to these
 two bytes found in the selected code ranges. This does NOT exclude
 indirect writes. Confirmed service exception: OEM DRB_UseRAMForSpecialProgramRoutine
-$52DF loads X=0000 and joins $5303; indexed store at $530C
+$52DF loads X=0000 and joins $5303; indexed store at $530B
 writes into direct-page RAM with offset from DRBPointer2.
 Consequently both $94 and $A6 (also $95/$97/$9E) are addressable
 by this service path. $52E4 separately targets RAM2 $0438 base.
@@ -47,8 +47,8 @@ Reset clears working RAM. No full arbitrary-address proof claimed.
 
 ## Publication boundaries
 Main publishes PTE at $743F and injector latency at $7452; $97 is
-rescaled earlier at $B4CA. Crank reads PTE at $8AD5/$8AE6,
-base $9C at $8AE0, slow sum $98 at $8AED, and latency in its own
+rescaled earlier at $B4CA. Crank reads PTE at $8AD5/$8AE7,
+base $9C at $8AE1, slow sum $98 at $8AEE, and latency in its own
 latency path. $A6 is read separately for the knock enrichment gate.
 C4 protects base/slow/MAPFAC/mode publication, not every main
 output. Its vacuum-ready state intentionally survives normal MAP
