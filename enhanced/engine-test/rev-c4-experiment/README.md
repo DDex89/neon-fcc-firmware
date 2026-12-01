@@ -270,3 +270,12 @@ valid BARO and physical knock calibration, and hardware validation.
 - [ ] Qualify actual cutout/service/CCD and start/run state transitions and concrete opcode traces, then full interrupt deadlines and main maintenance gaps. No firmware patch, no CI/BIN/XDF, separate AIS overlay and RPM rounding TODO unchanged. Node CLI not independently launched.
 
 [Calibrated timing audit](tic1-mode-timing-audit.md) · [Verifier](verify_tic1_mode_timing.mjs)
+
+### Independent CI and cutout timing refinement — 2026-12-01
+
+- [x] Run isolated branch GitHub Actions [46711437517](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46711437517): both actual Python builders succeed, 30 selected regression invocations, zero failures. Read full job log. Exact C4/C4+AIS identities and 145 calibration areas preserved. Four Python regressions use default C4, Node tests use selected explicit images; not full combined ECU execution. Older CLI-not-run notes superseded for tests in this CI snapshot.
+- [x] Trace $69.2/.3 state producers and CCD default path. $71BF clears .2 only; operation-level closure admits 00/04/08/0C. Do not infer cutout state from RPM alone. CCD clear and constant selected cut bits at each read are explicit premises, not global invariants.
+- [x] Execute conditional timing refinement on both images, 26 profiles x 4 phases each. High-RPM snapshot, CCD clear, $69&0C=00: P0/P1/P2/P3 = 2522/1206/1211/6211 cycles. Other cut combinations retained separately. No actual deadline proof. New verifier added after CI snapshot, JS core executed separately; not part of 30-run CI.
+- [ ] Concrete state/phase opcode traces; remaining interrupt deadlines, main maintenance gap, full stack/ADC qualification and optional AIS integration. Include new verifier in subsequent CI. RPM rounding TODO remains open. No firmware or OEM source changes; no published BIN/XDF.
+
+[CI and cutout timing report](ci-cutout-timing-audit.md) · [New verifier](verify_tic1_cutout_timing.mjs)
