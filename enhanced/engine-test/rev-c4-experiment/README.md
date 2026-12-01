@@ -225,3 +225,12 @@ valid BARO and physical knock calibration, and hardware validation.
 - Default C4 and optional C4+AIS unchanged; no CI or published BIN/XDF. Selected model core executed; CLI wrapper not independently run.
 
 [Counter reachability audit](event-counter-bounds-audit.md) · [Executable model](verify_event_counter_bounds.mjs)
+
+### OBD special ramp availability — 2026-12-01
+
+- [x] Verify monitor descriptor table and scheduler references on exact C3 and reconstructed C4/C4+AIS. Five raw E9C5 words are operands/table bounds; ten monitor entry words occur only in the descriptor table. Consistent with dormant B4CC scheduler; arbitrary computed/interior entries remain unproved.
+- [x] Correct monitor identity: $010E O2 response, $0111 catalyst, $0112 secondary air, $0115 EGR flow. Secondary air descriptor disabled and CONFIG2=$80 causes immediate return. Other descriptor enables do not establish a live caller.
+- [x] Verify initialization clears all test-active bits (2,560 abstract cases per image); disabled descriptors do not explicitly clear retained bit7. With active bits clear, 65,536 flag combinations/image yield 16,384 normal SECRMP and 49,152 reset decisions. Exact byte signatures; Boolean abstraction, not full instruction simulation.
+- [ ] Qualify actual main service gap (BC <=5 events, B8 <=8), indirect control flow and RAM/service isolation. Special BC rollover is not demonstrated on normal B4CC path. No patch, no CI, no published BIN/XDF; RPM rounding TODO and separate AIS overlay remain open.
+
+[OBD gate audit](obd-monitor-gates-audit.md) · [Reproducer](verify_obd_monitor_gates.mjs)
