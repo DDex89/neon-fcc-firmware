@@ -164,3 +164,12 @@ valid BARO and physical knock calibration, and hardware validation.
 - [ ] Complete independent full current-SHA regression. C4 SHA remains 40a27288db75d5db562d090ec3af5a45d9e05b4cc071210845aa1b1b453b547e; 183 changed bytes; no new BIN or CI.
 
 [Detailed TOC4 audit](toc4-timing-audit.md) · [Reproducer](verify_toc4_schedule.mjs)
+
+### Continuous IRQ cadence and stock knock calibration audit — 2026-12-01
+
+- [x] Run 1,512 continuous sensitivity fixtures, 12 groups each, 100–6600 rpm, varied cam offset/speed/counter phase. Three synthetic service-duration profiles, not measured WCET. Short/long each 5,544 conditional previous-generation consumers; overload 110 older and 916 missing samples, 660 old pending compare clears, 514 IC1 overwrites. No new compare lost in the six-cycle window in these fixtures. Repeat OC4 samples at low speed tracked separately (952/profile; 798 conditional consumers/profile); default KNKRPM excludes these low speeds.
+- [x] Verify OEM calibration gate: KNARPM=$FD, KNARPX=$FE gives zero eligible uint8 RPM codes for background acquisition. Single-point DLTKNK=$FE saturates threshold with any nonzero background. KNKMAP=$FE excludes all 23,870 tested default vacuum MAP/BARO count pairs. Distinguish inherited calibration restrictions from implementation defects; do not guess physical settings.
+- [ ] Measure actual ISR durations, model actual phase dispatch/resync and IC3/TOF/coil interrupts, ADC and external knock front-end. Qualify sensor/background and scheduling before changing TOC4/calibration. Full current-SHA regression open.
+- No ROM change: C4 SHA 40a27288db75d5db562d090ec3af5a45d9e05b4cc071210845aa1b1b453b547e; 183 changed bytes. Original src/, BIN/XDF unchanged, no CI.
+
+[Cadence and calibration audit](cadence-knock-cal-audit.md) · [Cadence model](model_irq_cadence.mjs) · [Calibration gate test](verify_knock_cal_gates.mjs)
