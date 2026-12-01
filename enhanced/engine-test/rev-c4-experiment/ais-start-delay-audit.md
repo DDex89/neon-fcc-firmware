@@ -1,8 +1,7 @@
 # AIS start delay race — selected instruction experiment (2026-12-01)
 
 ## Status
-Private candidate executed in the regression's memory, not integrated into
-build_stack.py. Current C4 remains 2268cea35853e8540f09b25285c999812d961e23918b48124ab2215a1cd15cda,
+Private candidate was first executed in the regression's memory. See the qualification follow-up below: an opt-in builder now exists; default build_stack.py remains unchanged. Current C4 remains 2268cea35853e8540f09b25285c999812d961e23918b48124ab2215a1cd15cda,
 193 bytes changed relative to C3. No OEM source, calibration, historical
 BIN/XDF, or CI change. This is a conditional instruction-level reproduction,
 not demonstrated occurrence on a running ECU.
@@ -67,3 +66,37 @@ No engine-ready or road-test approval.
 Trace indexed timer writers ($94/$A6 and related flags) and
 separate generations of PTE/latency/RPM coordinates. Independent
 RPM rounding recheck is explicitly open in enhanced/TODO.md.
+
+### AIS qualification follow-up — 2026-12-01
+
+- [x] Selected actual main prefix and complete start-transition decision suffix $83AF–$83E1: 64,512 stable ABI comparisons including 46,080 all-incoming-CCR fixtures; 3,888 gate fixtures (648 eligible for reload). Old 1,736 nonserial / 33,456 placements, candidate 0 / 53,328. BSET/BCLR NZV modeled per HC11 datasheet, all other CCR bits preserved by these instructions. Abstract frame restoration, not full vector execution. Reset clears $B0 and initializes $71=$92; real gate requires overflow=0, period HB<$60, $71.7 set. No full hardware occurrence claim.
+- [x] Reconstruct exact current C4 and verify unchanged test spans; scan patched ranges for absolute/relative branches, raw words and 128 aligned CCD pointers. All raw hits classified as intended caller/internal branches or operand/calibration/misaligned table artifacts. No annotated entry into helper gap. Full indirect flow still open.
+- [x] Add separate opt-in source-only C4+AIS builder (default build_stack.py unchanged). Candidate SHA d0e74e01c9580d6d383cc0f85a95d0727ba7bdbc7f1df9d18522618806bca722, 36 differing bytes vs current C4 (includes checksum correction), 228 vs C3, checksum $33, all 145 calibration ranges, vectors and injector guard unchanged. Exact reconstruction executed in independent JS; Python builder/Node CLI not independently run. No BIN/XDF committed, no CI.
+- [ ] Before merging overlay into default C4: full latest-image regressions, indexed-control-flow and peripheral timing/stack qualification. Selected prefix max mask 65 E cycles, additional execution <=16 E cycles; no new RAM or stack. Not a measured WCET.
+
+Static details (current C4): sole absolute target $9321 -> $B14A.
+True internal branches $B14C -> $B170 (replaced) and $B167 -> $B16C
+(retained, now enters guarded write). False relative starts $6E35,
+$6EB2, $B11F, $B121, $B192 are operand bytes. The 37 raw word hits
+consist of 32 unaligned CCD table words at even offsets $44C0..$45B8
+(table starts $44BF), caller operand $9322, three bit operands
+$9BB8/$9C08/$9C0D, and calibration data $BDC5. All 128 aligned CCD
+pointers checked, zero targets in altered ranges. $6E3B branch to
+$6E59 unchanged. This is not a proof of every computed target.
+
+The reference instruction set is NXP M68HC11E rev 5.1, Table 4-2,
+printed pp.72–78: https://www.nxp.com/docs/en/data-sheet/M68HC11E.pdf
+The original selected test omitted BSET/BCLR flag effects; the new test
+includes them. Fixture counts differ because the second model uses the
+actual transition gate and sweeps incoming CCR separately.
+
+Build separately (no CI):
+
+```sh
+python3 enhanced/engine-test/rev-c4-experiment/build_ais_experiment.py --bench-only --out build/c4-ais-experiment
+```
+
+Reproducer: verify_ais_start_qualified.mjs takes C3.bin and optionally
+an actual candidate image; otherwise applies just AIS bytes in private
+memory. The combined C4+AIS selected spans match the executed fixtures;
+full combined-image execution is still unqualified.
