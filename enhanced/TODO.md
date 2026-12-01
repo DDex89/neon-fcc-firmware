@@ -277,3 +277,11 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - No ROM modifications, no CI or BIN/XDF publication. JS core executed; Node wrappers not independently launched.
 
 [TIC1 bounded timing audit](engine-test/rev-c4-experiment/tic1-bounded-timing-audit.md)
+
+### TIC1 calibrated path refinement — 2026-12-01
+
+- [x] Reproduce prior conditional baseline and prune six branches from immutable actual calibration (CCDCFG4, CONFIG, TPSFL1/2, RPMFC1/2). Fixed-cal P3 envelope 7926 cycles versus 8080. Further conditional RPM/MAP snapshots (not physical engine-state execution) give P3 7424/7424/7395/7290 for cranking/idle/running/high RPM. P0 2684/2684/2684/2795; P1/P2 unchanged 1479/1484. All prior loop premises retained; RPM band assumed at each selected read, MAP<=254 at knock gate. No proven deadline miss or measured WCET.
+- [x] Confirm cutout state $69.2 and CCDFlags5.5 cannot be inferred from RPM alone; ordinary cutout/CCD producer logic must be considered. Preserve both branches for now.
+- [ ] Qualify actual cutout/service/CCD and start/run state transitions and concrete opcode traces, then full interrupt deadlines and main maintenance gaps. No firmware patch, no CI/BIN/XDF, separate AIS overlay and RPM rounding TODO unchanged. Node CLI not independently launched.
+
+[Calibrated timing audit](engine-test/rev-c4-experiment/tic1-mode-timing-audit.md)
