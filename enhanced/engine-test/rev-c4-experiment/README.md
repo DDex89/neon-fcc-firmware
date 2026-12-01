@@ -4,11 +4,13 @@
 
 **2026-12-01 update:** a critical inherited defect in C2/C3 erased live RTS targets at $8058/$8D03. The corrected C4 builder restores both; see [extended control-flow audit](control-flow-audit.md) for 8,064 executed suffix cases, exact corrected SHA, static stack and masked timing results. The historical C2/C3 images must not be executed in normal connected bench operation. The original stack-only experiment is superseded.
 
-**Latest 2026-12-01 correction:** CheckRegime inherited a multi-bit BRSET bug from C3. Either fault now invalidates the publication; 90,112 selected state cases and 15,360 BARO reset cases are documented in [fault/BARO audit](fault-baro-audit.md). Current source-only SHA-256 is `d60a63c301c489f19cfb78ab09c0bba8d978b885b3c0bd4a61091d1adb1b0612` (147 bytes changed versus C3). The earlier stack-only and stack+RTS SHA results are historical, not a full regression of this revision.
+**Latest 2026-12-01 correction:** CheckRegime inherited a multi-bit BRSET bug from C3. Either fault now invalidates the publication; 90,112 selected state cases and 15,360 BARO reset cases are documented in [fault/BARO audit](fault-baro-audit.md). Then-current source-only SHA-256 was `d60a63c301c489f19cfb78ab09c0bba8d978b885b3c0bd4a61091d1adb1b0612` (147 bytes changed versus C3). The earlier stack-only and stack+RTS SHA results are historical, not a full regression of this revision.
 
-**Latest knock recovery audit:** the OEM main-loop decrement of $C9 could overwrite an intervening crank increment. Corrected with a short IRQ-masked helper; 19,320 selected IRQ placements, zero nonserial results. Current reconstructed SHA-256 `cf20d0a7264a5eba99de209e10a249dbf21c9cfb76bed75efd0dc93b51e9eb0f`, 164 changed bytes versus C3. See [knock/state audit](knock-state-audit.md). Earlier SHA values and test suites are historical.
+**Latest knock recovery audit:** the OEM main-loop decrement of $C9 could overwrite an intervening crank increment. Corrected with a short IRQ-masked helper; 19,320 selected IRQ placements, zero nonserial results. Then-current reconstructed SHA-256 `cf20d0a7264a5eba99de209e10a249dbf21c9cfb76bed75efd0dc93b51e9eb0f`, 164 changed bytes versus C3. See [knock/state audit](knock-state-audit.md). Earlier SHA values and test suites are historical.
 
-**Current 2026-12-01 ADC audit:** OEM MAP diagnostic ADR1 can be overwritten by TOC4 knock sampling. A fresh IRQ-masked AN0 acquisition is added at the actual diagnostic read. Selected model: 11,850 wrong classifications before, zero after. Current SHA-256 `40a27288db75d5db562d090ec3af5a45d9e05b4cc071210845aa1b1b453b547e` (183 changed bytes). [ADC/knock audit](adc-knock-audit.md). Keep OEM `src/` immutable; fixes are Enhanced-only overlays. All earlier SHA values are historical.
+**Previous 2026-12-01 ADC audit:** OEM MAP diagnostic ADR1 can be overwritten by TOC4 knock sampling. A fresh IRQ-masked AN0 acquisition is added at the actual diagnostic read. Selected model: 11,850 wrong classifications before, zero after. Then-current SHA-256 `40a27288db75d5db562d090ec3af5a45d9e05b4cc071210845aa1b1b453b547e` (183 changed bytes). [ADC/knock audit](adc-knock-audit.md). Keep OEM `src/` immutable; fixes are Enhanced-only overlays. All earlier SHA values are historical.
+
+**Current source-only C4 identity:** `2268cea35853e8540f09b25285c999812d961e23918b48124ab2215a1cd15cda` (193 changed bytes versus C3). Includes OEM crank activity lost-update fix; all previous SHA references below are historical. See [RPM/activity audit](rpm-activity-audit.md).
 
 ## Why replace the C3 global snapshot
 
@@ -173,3 +175,13 @@ valid BARO and physical knock calibration, and hardware validation.
 - No ROM change: C4 SHA 40a27288db75d5db562d090ec3af5a45d9e05b4cc071210845aa1b1b453b547e; 183 changed bytes. Original src/, BIN/XDF unchanged, no CI.
 
 [Cadence and calibration audit](cadence-knock-cal-audit.md) · [Cadence model](model_irq_cadence.mjs) · [Calibration gate test](verify_knock_cal_gates.mjs)
+
+### OEM activity timer race and RPM coordinate — 2026-12-01
+
+- [x] Reproduce $014E lost refresh (main $F88C, PAI $7930, TIC1 $7A87). Move existing SEI before countdown in C4 only. 256 stable comparisons, 2,556 selected refresh placements/image, 1,524 old nonserial results, zero new. Additional masked time 7/13 E cycles; no total-cycle, ROM-space or stack increase.
+- [x] Execute $B4BB RPM scale and $FA9D lookup for every 16-bit RPM with both carry states (131,072 cases). CLRB clears carry: actual input truncates, never takes overflow branch; counterfactual rounding changes 23,808 output coordinates by up to six. Keep original calibration semantics.
+- [x] Identify direct normal temperature and fuel factor producers; no ordinary temperature ISR writer established. $97, $95, $9E are separately published; full indirect timer and generation audit remains open.
+- [ ] Re-run all independent current-SHA regressions, actual whole-ECU timing and stack bounds. ADC test expected SHA updated, prior selected ADC results not a full latest-image rerun.
+- Current C4 SHA 2268cea35853e8540f09b25285c999812d961e23918b48124ab2215a1cd15cda; 193 changed bytes, checksum $33, all calibration ranges, vectors and injector guard unchanged. Original src/, BIN/XDF immutable; no new BIN or CI.
+
+[Detailed RPM/activity audit](rpm-activity-audit.md) · [Activity test](verify_crank_activity.mjs) · [RPM test](verify_rpm_coordinate.mjs)
