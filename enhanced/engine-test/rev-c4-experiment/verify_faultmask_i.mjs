@@ -1,0 +1,4 @@
+// Selected saved-I branch proof, exact helper bytes.
+import {readFileSync} from 'node:fs';
+function verify(m){let expected="7f 00 5c 17 53 36 07 36 0f d4 58 d7 58 32 85 10 26 07 32 81 80 27 01 0e 39 32 81 80 39".split(" ").map(x=>parseInt(x,16));if(!expected.every((v,i)=>v===m[0xfed8+i]))throw Error("FaultMask signature");let fixtures=0,masked=0,cli=0,retained=0;for(let cc=0;cc<256;cc++)for(let b=0;b<256;b++){let a=b,stack=[a,cc],i=true,pc=0xfee4;a=stack.pop();if(a&16){pc=0xfef1;a=stack.pop()}else{a=stack.pop();if(a!==128){pc=0xfeef;i=false;cli++}else retained++}if(stack.length||a!==b||((cc&16)&&(!i||pc===0xfeef)))throw Error("semantics");if(cc&16)masked++;fixtures++}return {fixtures,masked,cli,retained,scope:"Saved CCR / I-bit branch semantics abstraction, not full opcode execution"}}
+const b=readFileSync(process.argv[2]);if(b.length!==60928)throw Error('ROM size');let m=new Uint8Array(65536);m.set(b,0x1200);console.log(JSON.stringify(verify(m),null,2));
