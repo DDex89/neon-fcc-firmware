@@ -1,0 +1,68 @@
+name: FCC C4 isolated regression audit
+
+on:
+  push:
+    branches: ['audit/c4-regression-20261201']
+    paths: ['.github/workflows/c4-isolated-regression.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build exact experimental images locally (never publish)
+        shell: bash
+        run: |
+          set -euo pipefail
+          R=enhanced/engine-test/rev-c4-experiment
+          python3 "$R/build_stack.py" --bench-only --out "$RUNNER_TEMP/c4"
+          python3 "$R/build_ais_experiment.py" --bench-only --out "$RUNNER_TEMP/c4-ais"
+          sha256sum "$RUNNER_TEMP"/c4/*.bin "$RUNNER_TEMP"/c4-ais/*.bin
+      - name: Execute all saved selected regressions
+        shell: bash
+        run: |
+          set -uo pipefail
+          R=enhanced/engine-test/rev-c4-experiment
+          C3=enhanced/engine-test/rev-c3/5007033-FCC-Enhanced-Alpha-RevC3-BENCH.bin
+          C4="$RUNNER_TEMP/c4/5007033-FCC-Enhanced-C4-STACK-EXPERIMENT-NOT-ENGINE-READY.bin"
+          AIS="$RUNNER_TEMP/c4-ais/5007033-FCC-Enhanced-C4-AIS-EXPERIMENT-NOT-ENGINE-READY.bin"
+          fail=0
+          count=0
+          run_test() {
+            count=$((count+1))
+            echo "::group::$*"
+            if "$@"; then
+              echo "PASS: $*" | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "FAIL: $*" | tee -a "$GITHUB_STEP_SUMMARY"
+              fail=$((fail+1))
+            fi
+            echo "::endgroup::"
+          }
+          for f in verify_stack.py verify_baro.py verify_faults.py verify_knock_recovery.py; do
+            run_test python3 "$R/$f"
+          done
+          run_test node "$R/verify_adc_ownership.mjs" "$C3" "$C4"
+          run_test node "$R/verify_crank_activity.mjs" "$C3" "$C4"
+          run_test node "$R/verify_ais_start_delay.mjs" "$C3"
+          run_test node "$R/verify_ais_start_qualified.mjs" "$C3" "$AIS"
+          run_test node "$R/verify_selected_timing.mjs" "$C3" "$C4" "$AIS"
+          run_test node "$R/verify_obd_monitor_gates.mjs" "$C3" "$C4" "$AIS"
+          for f in verify_tic1_cfg.mjs verify_tic1_bounded_timing.mjs verify_tic1_mode_timing.mjs; do
+            run_test node "$R/$f" "$C4" "$AIS"
+          done
+          for f in verify_enrich_ownership.mjs verify_event_counter_bounds.mjs verify_faultmask_i.mjs verify_knock_cal_gates.mjs verify_rpm_coordinate.mjs verify_tic1_mask_loops.mjs verify_tic1_preamble.mjs verify_toc4_schedule.mjs; do
+            for image in "$C4" "$AIS"; do
+              run_test node "$R/$f" "$image"
+            done
+          done
+          run_test node "$R/model_irq_cadence.mjs"
+          echo "$count invocations; $fail failures. Selected regressions only; not whole-ECU execution or engine approval." | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$fail" -eq 0
