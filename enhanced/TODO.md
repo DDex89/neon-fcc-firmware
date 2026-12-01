@@ -170,3 +170,13 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 
 - [x] `tools/isr_races.py` on the original 5007033 code: 58 static candidates (53 RAM, 5 I/O registers), validated by rediscovering the $C9 lost update ($AD20/$AD25 vs TIC1 $897C). Same LDAA/DECA/STAA pattern found for CrankActivityTimer ($F88C/$F892 vs reloads $7930 PAI, $7A87 TIC1) and Timer_CountdownFromStartRunForAisFeedback ($B14A/$B16C vs $83C8); also Var_0039 ($9225/$9229 vs $7DCD, $8CA9). See [docs/en/isr_races.md](../docs/en/isr_races.md). Static only: no executed test, I/O ownership (ADCTL) not modelled.
 - [ ] Review the remaining candidates (fault list and OBD status RMW in routines shared by main and TOC1, VehicleSpeed ownership, KeyOnOrEngineRunningTime pair) and decide which become OEM Bugfix items for enhanced/ (not for src/).
+
+### TOC4 scheduling audit — 2026-12-01
+
+- [x] Execute all 65,536 timer-period inputs through selected actual schedule/ScaleYbyA instructions; zero modulo arithmetic mismatches. Verify normal reset /4 prescaler, PAI promotion, IC1 > OC1 > OC4; distinguish service mode.
+- [x] Conditional W1C model at $844E-$8453: 140 boundary cases, 25 strict matches erased, 50 later, 40 already past, 25 ambiguous. Actual runtime reachability not established. No speculative scheduling patch.
+- [x] Confirm $8944 consumes an earlier $8E sample on masked phase-3 route; all 65,536 raw sample/threshold combinations checked. Actual age/association and external analog window unknown.
+- [ ] Model full capture/compare and IRQ scheduling including PAI, TOC1, TIC1, TOC4, prescaler phase, counter wrap, pending flags, cranking/reset and ADC ownership. Decide correction only after establishing event-generation contract and reachability.
+- [ ] Complete independent full current-SHA regression. C4 SHA remains 40a27288db75d5db562d090ec3af5a45d9e05b4cc071210845aa1b1b453b547e; 183 changed bytes; no new BIN or CI.
+
+[Detailed TOC4 audit](engine-test/rev-c4-experiment/toc4-timing-audit.md)
