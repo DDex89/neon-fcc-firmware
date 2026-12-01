@@ -234,3 +234,12 @@ valid BARO and physical knock calibration, and hardware validation.
 - [ ] Qualify actual main service gap (BC <=5 events, B8 <=8), indirect control flow and RAM/service isolation. Special BC rollover is not demonstrated on normal B4CC path. No patch, no CI, no published BIN/XDF; RPM rounding TODO and separate AIS overlay remain open.
 
 [OBD gate audit](obd-monitor-gates-audit.md) · [Reproducer](verify_obd_monitor_gates.mjs)
+
+### Selected timing envelopes — 2026-12-01
+
+- [x] Walk selected actual C3/C4/C4+AIS machine-code paths using HC11 timing table, both forward branch outcomes, bounded seven-iteration ADC loops. C4 max masked capture 112 E cycles, complete activity block 87, commit suffix 65, ADC 51, knock 15. TOC4 ISR 42/84 body cycles, guard suffix 65 unchanged. Optional AIS conservative envelope 68 cycles versus earlier concrete fixture 65 (may include infeasible path). No whole-ECU WCET claim.
+- [x] Note existing timing_verify.py missing BSR and prefixed CPY coverage; leave shared tool untouched. Separate selected verifier saved, JS core executed; Node exact-image CLI not independently run.
+- [ ] Complete actual TIC1/TOC1 and main call/loop/indirect flow bounds, interrupt arbitration, ADC/peripheral waits, E-clock and maintenance gap qualification. BC<=5 and B8<=8 event premises remain conditional. Full latest-image regression and AIS integration remain open.
+- No ROM or calibration change; C4 193 and C4+AIS 228 differing bytes vs C3; no CI or BIN/XDF publication.
+
+[Selected timing report](selected-timing-audit.md) · [Verifier](verify_selected_timing.mjs)
