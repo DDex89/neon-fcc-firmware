@@ -154,3 +154,13 @@ positive-gauge command lockout. Still required: whole interrupt
 and main-loop scheduling, full indirect-writer and stack analysis,
 actual timing, full RPM/MAP16 and other asynchronous inputs,
 valid BARO and physical knock calibration, and hardware validation.
+
+### TOC4 scheduling audit — 2026-12-01
+
+- [x] Execute all 65,536 timer-period inputs through selected actual schedule/ScaleYbyA instructions; zero modulo arithmetic mismatches. Verify normal reset /4 prescaler, PAI promotion, IC1 > OC1 > OC4; distinguish service mode.
+- [x] Conditional W1C model at $844E-$8453: 140 boundary cases, 25 strict matches erased, 50 later, 40 already past, 25 ambiguous. Actual runtime reachability not established. No speculative scheduling patch.
+- [x] Confirm $8944 consumes an earlier $8E sample on masked phase-3 route; all 65,536 raw sample/threshold combinations checked. Actual age/association and external analog window unknown.
+- [ ] Model full capture/compare and IRQ scheduling including PAI, TOC1, TIC1, TOC4, prescaler phase, counter wrap, pending flags, cranking/reset and ADC ownership. Decide correction only after establishing event-generation contract and reachability.
+- [ ] Complete independent full current-SHA regression. C4 SHA remains 40a27288db75d5db562d090ec3af5a45d9e05b4cc071210845aa1b1b453b547e; 183 changed bytes; no new BIN or CI.
+
+[Detailed TOC4 audit](toc4-timing-audit.md) · [Reproducer](verify_toc4_schedule.mjs)
