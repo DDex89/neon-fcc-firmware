@@ -10,7 +10,7 @@ Node CLI wrappers not independently launched.
 
 ## Cadence model
 The documented four IC1 slots per 180 crank degrees are 69,49,29,9 BTDC.
-Source confirms phase 0 writes the reference $61 at $7B5F; phase 3 uses
+Source confirms phase 0 writes the reference $61 at $7B5C; phase 3 uses
 $FB-$61 to calculate TOC4. For a synchronized constant-speed engine,
 the period p therefore represents approximately 60 degrees, not 20.
 Nominal compare delay is 60*2*170/256 = 79.6875 crank degrees after
