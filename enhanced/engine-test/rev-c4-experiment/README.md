@@ -215,3 +215,13 @@ valid BARO and physical knock calibration, and hardware validation.
 - No ROM changes; 12 relevant instruction/calibration spans (263 bytes) confirmed unchanged under both C4 and C4+AIS patch lists. No CI or BIN/XDF publication.
 
 [Enrichment ownership audit](enrich-ownership-audit.md) · [Selected regression](verify_enrich_ownership.mjs)
+
+### B8/BC event-counter reachability — 2026-12-01
+
+- [x] Trace B8 maintenance (conditional subtraction 8/9, clamp 8/9, reset), including Enhanced feedback clears; classify seven apparent overlapping B7 word writes as operand artifacts, not actual writes. Arbitrary indirect/service writes excluded from normal model.
+- [x] Execute exhaustive reachable-state closure: B8 with <=8 events between maintenance decisions has maximum 17 and cannot reach FF; with <=3, maximum 12. Nine or more events permit model rollover. The previous six conditional clamp races are excluded only under the bounded-service assumption, not disproved on hardware.
+- [x] Trace BC increment $88BB, masked subtraction $4C09 and resets. Normal SECRMP event intervals 5/6/7/8: <=5 events per epoch implies no wrap, <=3 gives max 10. Special monitor intervals 1/2/6/8 permit model wrap at two events per epoch (252 epochs). Monitor eligibility/duration not established.
+- [ ] Verify actual maximum maintenance gap including main overrun, IRQ backlog and resync; verify secondary-air/EGR/catalyst/O2 monitor dispatch and duration before deciding on BC/B8 rollover policy. No speculative patch or whole-ECU timing claim.
+- Default C4 and optional C4+AIS unchanged; no CI or published BIN/XDF. Selected model core executed; CLI wrapper not independently run.
+
+[Counter reachability audit](event-counter-bounds-audit.md) · [Executable model](verify_event_counter_bounds.mjs)
