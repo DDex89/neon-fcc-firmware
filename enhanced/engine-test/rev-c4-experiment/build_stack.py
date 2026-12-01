@@ -19,6 +19,10 @@ START = 0x1200
 # 68HC11 opcodes. Companion stack ABI and instruction listing in README.
 # Tuple: address, exact C3 bytes, equal-length replacement bytes.
 PATCHES = (
+    # OEM main decrement can overwrite a PAI/TIC1 activity refresh.
+    # Move existing SEI ahead of the read; same size and total cycles.
+    (0xF88C, "b6 01 4e 27 04 4a b7 01 4e 0f",
+     "0f b6 01 4e 27 04 4a b7 01 4e"),
     # OEM MAP diagnostic read can observe TOC4 knock ADC instead of MAP.
     # Preserve the early scan; reacquire AN0 under IRQ mask at the actual read.
     (0x5F99, "b6 10 31", "bd b5 20"),
