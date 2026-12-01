@@ -243,3 +243,13 @@ valid BARO and physical knock calibration, and hardware validation.
 - No ROM or calibration change; C4 193 and C4+AIS 228 differing bytes vs C3; no CI or BIN/XDF publication.
 
 [Selected timing report](selected-timing-audit.md) · [Verifier](verify_selected_timing.mjs)
+
+### TIC1 phase graph and loop qualification — 2026-12-01
+
+- [x] Trace four exact C4/C4+AIS phase graphs from $798E with explicit dispatcher and interpolation targets, known nonlocal $8D7B PULX unwind. Vector contextual states 894/493/500/2310, unique PCs 865/493/500/1637, cyclic components 8/4/4/19. No unresolved targets within selected structural model; not execution, timing or full stack proof.
+- [x] Phase 3 selected mask invariant: 4,096 builder cases, 15 masks, 3,840 mask/skip-count fixtures. Both scans <=4 and model outer loop <=4 with nonzero 4-bit mask. Zero-input scan would not terminate; normal reachability not shown. Confirm all indirect FD writers before stronger claim. No firmware patch.
+- [x] FaultMask saved-I semantics: 65,536 CCR/B combinations, 32,768 incoming-masked preserve I; syntactic CLI FEEF not feasible with saved I=1. Selected semantics abstraction only.
+- [ ] Complete timing decoder and dispatcher cycle bound (dedicated trials stopped on missing ASLB/RORA timing coverage); bound all contextual table/error-bit loops, stack pushes and peripheral/IRQ delivery. Then whole-phase WCET and main maintenance gap; exact-image full executable regression pending.
+- C4 and C4+AIS unchanged. No CI or BIN/XDF publication. Node wrappers not independently launched.
+
+[TIC1 phase audit](tic1-phase-audit.md) · [CFG](verify_tic1_cfg.mjs) · [Mask loops](verify_tic1_mask_loops.mjs) · [FaultMask I](verify_faultmask_i.mjs)
