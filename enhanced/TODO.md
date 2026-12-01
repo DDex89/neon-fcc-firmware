@@ -189,3 +189,13 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - No ROM change: C4 SHA 40a27288db75d5db562d090ec3af5a45d9e05b4cc071210845aa1b1b453b547e; 183 changed bytes. Original src/, BIN/XDF unchanged, no CI.
 
 [Cadence and calibration audit](engine-test/rev-c4-experiment/cadence-knock-cal-audit.md)
+
+### OEM activity timer race and RPM coordinate — 2026-12-01
+
+- [x] Reproduce $014E lost refresh (main $F88C, PAI $7930, TIC1 $7A87). Move existing SEI before countdown in C4 only. 256 stable comparisons, 2,556 selected refresh placements/image, 1,524 old nonserial results, zero new. Additional masked time 7/13 E cycles; no total-cycle, ROM-space or stack increase.
+- [x] Execute $B4BB RPM scale and $FA9D lookup for every 16-bit RPM with both carry states (131,072 cases). CLRB clears carry: actual input truncates, never takes overflow branch; counterfactual rounding changes 23,808 output coordinates by up to six. Keep original calibration semantics.
+- [x] Identify direct normal temperature and fuel factor producers; no ordinary temperature ISR writer established. $97, $95, $9E are separately published; full indirect timer and generation audit remains open.
+- [ ] Re-run all independent current-SHA regressions, actual whole-ECU timing and stack bounds. ADC test expected SHA updated, prior selected ADC results not a full latest-image rerun.
+- Current C4 SHA 2268cea35853e8540f09b25285c999812d961e23918b48124ab2215a1cd15cda; 193 changed bytes, checksum $33, all calibration ranges, vectors and injector guard unchanged. Original src/, BIN/XDF immutable; no new BIN or CI.
+
+[Detailed RPM/activity audit](engine-test/rev-c4-experiment/rpm-activity-audit.md)
