@@ -320,3 +320,13 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - No new CI; minimize CI use, reserve for material changes or consolidated regression. No ROM/OEM/calibration changes or published BIN/XDF. JS core executed, new Node wrapper not separately launched.
 
 [Capture queue audit](engine-test/rev-c4-experiment/tic1-capture-queue-audit.md)
+
+### PAI and TOC1 rearm refinement — 2026-12-02
+
+- [x] Standing local-first CI policy: [CI_POLICY.md](CI_POLICY.md). Accumulate changes, local tests first, consolidated CI only when needed; no automatic minor-change CI.
+- [x] Execute 131,072 selected actual PAI opcode fixtures on C3, 20 paths, 66–150 E cycles incl ideal entry/RTI. PA7 sampled at +31, PA2 at +48 on matched high; PAI itself does not change PACTL. Full hardware state/entry latency not modeled.
+- [x] Verify TOC1 prefix and 262,144 rearm arithmetic fixtures: next match 3839–3842 E cycles after ISR entry at /4 prescale. Full ISR cost and mask re-enable not yet qualified.
+- [x] Rerun 4032 capture-queue scenarios with PAI 150 cycles and TCNT-based OC1 rearm. At 6600 moderate normal: wrong-pair scenarios 97/336 vs prior 138/336; zero IC1 losses. OC1 cost and falling-edge width remain synthetic. No real-engine failure probability or firmware improvement claimed.
+- [ ] Bound TOC1 tail, dynamic IC3/TOF and PAI effects; measure actual HC11 pin polarity/width and qualify full scheduling. No new CI, firmware/calibration changes or published BIN/XDF. JS cores executed; saved Node wrappers not independently launched.
+
+[PAI/TOC1 audit](engine-test/rev-c4-experiment/pai-toc1-rearm-audit.md)
