@@ -295,3 +295,13 @@ valid BARO and physical knock calibration, and hardware validation.
 - [ ] Qualify actual capture-read/flag-clear timing and pending IRQ schedule across four phases, PAI/TOC1 and other sources, compare deadlines and state reachability. Flat peripheral model and assumed E-clock remain limitations. Full main gap and stack high water, AIS integration and RPM rounding review still open. No OEM/calibration change, BIN/XDF publication or main workflow changes.
 
 [P0/P3 trace report](tic1-p03-trace-audit.md) · [Verifier](trace_tic1_vector_p03.py)
+
+### TIC1 capture backlog and paired-edge sensitivity — 2026-12-02
+
+- [x] Verify unchanged entry prefix on C3/C4/C4+AIS: read TIC1, read TIC3, W1C IC1F/IC3F at selected instruction-end offsets 20/30/40 E cycles including nominal IRQ entry. Separate unread overwrite, W1C loss, wrong falling/rising pair, and harmless completion beyond next edge.
+- [x] Execute 4,032 synthetic queue scenarios at 5500/6600 rpm, 387,072 IC1 events. At 6600, IC1-only all-cut maxima: 96/96 reads, 72 completions after next edge, no loss/pair mismatch. With moderate synthetic other IRQ costs, no IC1 loss but wrong TIC3 pair in 138/146 of 336 cut=00/all-cut-max scenarios. Heavy synthetic profile produces both loss mechanisms; not physical probabilities or proven operational defects.
+- [x] Verify 524,288 modular subtraction cases for later falling edge: a mismatched pair can yield near-FFFF interval. Real falling-edge geometry, IC3 enable, read-phase collisions, PAI phase effects and subsequent branch reachability remain open.
+- [ ] Establish actual IC3/PAI/TOC1 costs, dynamic timer and compare deadlines, full stateful phase sequence and main maintenance gaps. Do not patch based solely on synthetic stress. Preserve separate AIS experiment and RPM rounding review.
+- No new CI; minimize CI use, reserve for material changes or consolidated regression. No ROM/OEM/calibration changes or published BIN/XDF. JS core executed, new Node wrapper not separately launched.
+
+[Capture queue audit](tic1-capture-queue-audit.md) · [Queue model](model_tic1_capture_queue.mjs)
