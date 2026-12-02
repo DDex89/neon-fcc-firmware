@@ -302,3 +302,11 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [ ] Trace P0/P3, prove start/cut/sync fixture reachability, add ADC/timer/W1C/pending IRQ semantics, qualify actual capture/compare deadlines and main maintenance gap. Keep C4+AIS opt-in; RPM rounding review remains open. New cutout JS verifier not in these CI runs. No ROM/OEM/calibration change or published BIN/XDF.
 
 [P1/P2 trace report](engine-test/rev-c4-experiment/tic1-p12-trace-audit.md)
+
+### Concrete TIC1 P0/P3 traces — 2026-12-02
+
+- [x] Final isolated CI [46823337858](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46823337858): 5120 P0/P3 vector fixtures on exact C4/C4+AIS, zero failures, frame/ROM intact; P1/P2 suites rerun successfully. First CI failed due to test oracle rejecting OEM command 02; corrected phase-specific assertion and expanded cylinder fixtures. No firmware changes.
+- [x] At 6600 rpm, P0 max 1174 cycles, P3 max 4307, cut=00 P3 3817. Relative stack 16/28 bytes including IRQ frame. All sampled P0/6600 exceed nominal 20-degree interval; no P3 sampled overrun. Not actual capture loss or hardware deadline proof. P3 960 guard entries across both images, 480 final 04, zero positive-gauge final 04; P0 guard not reached by these fixtures.
+- [ ] Qualify actual capture-read/flag-clear timing and pending IRQ schedule across four phases, PAI/TOC1 and other sources, compare deadlines and state reachability. Flat peripheral model and assumed E-clock remain limitations. Full main gap and stack high water, AIS integration and RPM rounding review still open. No OEM/calibration change, BIN/XDF publication or main workflow changes.
+
+[P0/P3 trace report](engine-test/rev-c4-experiment/tic1-p03-trace-audit.md)
