@@ -315,3 +315,12 @@ valid BARO and physical knock calibration, and hardware validation.
 - [ ] Bound TOC1 tail, dynamic IC3/TOF and PAI effects; measure actual HC11 pin polarity/width and qualify full scheduling. No new CI, firmware/calibration changes or published BIN/XDF. JS cores executed; saved Node wrappers not independently launched.
 
 [PAI/TOC1 audit](pai-toc1-rearm-audit.md) · [Verifier](verify_pai_toc1_prefix.mjs) · [Refined queue](model_tic1_capture_queue_rearm.mjs)
+
+### TOC1 normal/service timing — 2026-12-02
+
+- [x] Conditional normal TOC1 CFG from vector to RTI: ISO offset 0, DRB disabled, heater active bits clear. Fixed 18/4-iteration delays; link waits share A countdown after second byte. C3/reconstructed C4/C4+AIS identical, max with MAP test: no frame 1444, short 1795, C 2050, CCD 2124, register 2098 E cycles including nominal entry. Normal envelope below next own compare 3839–3842 cycles; not actual execution or deadline proof.
+- [x] Verify ready-immediate case (short 1678, CCD 1890 max) and selected ISO offsets 0–15 with DRB/heater alternatives on C3; max 2306. Full ISO 16/17 request/response, PID pointers, DTC/buffer loops remain open. Frame C precedes the IC1F check, unlike CCD/register selection.
+- [x] Stress previous queue using 1678/2124 conditional TOC1 upper envelopes at every service (4032 scenarios). Artificial losses arise even at 5500; not proof of physical failure or observed service costs. Need realistic concrete TOC1 traces and stateful IRQ/peripheral simulation.
+- [ ] ISO offsets 16/17, actual opcode traces and companion-ready timing, IC3/TOF and main gap qualification, stack/hardware checks; preserve AIS opt-in and guard. Zero CI; no ROM, OEM, calibration, workflow or BIN/XDF changes. Follow local-first batched CI policy.
+
+[TOC1 audit](toc1-normal-service-timing-audit.md) · [Shared wait verifier](verify_toc1_shared_wait.mjs) · [Service verifier](verify_toc1_service_prefix_timing.mjs) · [Envelope stress](model_tic1_toc1_envelope_stress.mjs)
