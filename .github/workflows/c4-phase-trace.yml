@@ -1,0 +1,18 @@
+name: FCC C4 concrete phase trace audit
+on:
+  push:
+    branches: ['audit/c4-regression-20261201']
+    paths: ['.github/workflows/c4-phase-trace.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Run exact-image P1/P2 synthetic-entry traces
+        run: python3 enhanced/engine-test/rev-c4-experiment/trace_tic1_p12.py
