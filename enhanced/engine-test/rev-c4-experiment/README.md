@@ -324,3 +324,13 @@ valid BARO and physical knock calibration, and hardware validation.
 - [ ] ISO offsets 16/17, actual opcode traces and companion-ready timing, IC3/TOF and main gap qualification, stack/hardware checks; preserve AIS opt-in and guard. Zero CI; no ROM, OEM, calibration, workflow or BIN/XDF changes. Follow local-first batched CI policy.
 
 [TOC1 audit](toc1-normal-service-timing-audit.md) · [Shared wait verifier](verify_toc1_shared_wait.mjs) · [Service verifier](verify_toc1_service_prefix_timing.mjs) · [Envelope stress](model_tic1_toc1_envelope_stress.mjs)
+
+### ISO validation and DTC pagination — 2026-12-02
+
+- [x] Execute 1,835,008 selected ISO validator fixtures on C3, 6,440 accepted, zero oracle mismatches. RX checksum <=6 iterations with valid pointer; PID1 16/PID2 10 allowed with CONFIG2=80; actual PID2 includes 0D. No arbitrary pointer/indirect writer proof.
+- [x] Execute 18,310 stable DTC bitmap fixtures / 32,676 pages, correct codes and pagination; observed body max 1582 cycles before checksum, local data stack 4 bytes. 46 mask positions versus 45 enabled emission descriptors. Not exhaustive WCET.
+- [x] Reproduce conditional stale cursor: 39 fixtures (7..45 initial codes), inject erase between pages; third page reads beyond DTC bitmap. EraseErrorCodes does not clear 0499/049A. Actual concurrent erase/ISO reachability not established. No firmware patch; qualify producers before enhanced-only guard decision.
+- [x] Conditional TOC1 ISO16 without DTC response / ISO17 without continuation: max 3423/2284 cycles, actual PID targets and valid buffer bounds. Full DTC/continuation and concrete TOC1 traces still open.
+- [ ] Prove erase/aging/DRB interleaving and full DTC bounds, actual TOC1 traces, IC3/TOF, full scheduling and main gap. Preserve guard, separate AIS and RPM rounding TODO. No CI, ROM/calibration/OEM changes or published BIN/XDF. JS cores executed on C3, Node wrappers not independently launched.
+
+[ISO/DTC audit](iso-dtc-pagination-audit.md) · [Validator](verify_iso_request_domain.mjs) · [Pagination](verify_iso_dtc_pagination.mjs) · [Stale cursor](verify_iso_dtc_stale_cursor.mjs) · [ISO timing](verify_toc1_iso_request_timing.mjs)
