@@ -279,3 +279,11 @@ valid BARO and physical knock calibration, and hardware validation.
 - [ ] Concrete state/phase opcode traces; remaining interrupt deadlines, main maintenance gap, full stack/ADC qualification and optional AIS integration. Include new verifier in subsequent CI. RPM rounding TODO remains open. No firmware or OEM source changes; no published BIN/XDF.
 
 [CI and cutout timing report](ci-cutout-timing-audit.md) · [New verifier](verify_tic1_cutout_timing.mjs)
+
+### Concrete TIC1 P1/P2 traces — 2026-12-02
+
+- [x] Execute independent actual-opcode direct and vector suites on exact C4/C4+AIS in isolated CI [46822376010](https://github.com/DDex89/neon-fcc-firmware/actions/runs/46822376010): 1280 direct + 1280 vector fixtures, zero exceptions, all vector IRQ frames restored and ROM unchanged. Both images match. Local selected CPU extensions only; no full peripheral model or synchronized engine trajectory.
+- [x] At 6600 rpm, ideal-entry-inclusive vector max P1/P2 1008/1047 cycles, cut=00 707/847, relative stack 16 bytes incl IRQ frame. One synthetic P2/6600 fixture per image exceeds nominal 20-degree interval (cut=0C/start=true); physical reachability and actual missed capture not established. No safe RPM claim.
+- [ ] Trace P0/P3, prove start/cut/sync fixture reachability, add ADC/timer/W1C/pending IRQ semantics, qualify actual capture/compare deadlines and main maintenance gap. Keep C4+AIS opt-in; RPM rounding review remains open. New cutout JS verifier not in these CI runs. No ROM/OEM/calibration change or published BIN/XDF.
+
+[P1/P2 trace report](tic1-p12-trace-audit.md) · [Direct](trace_tic1_p12.py) · [Vector](trace_tic1_vector_p12.py)
