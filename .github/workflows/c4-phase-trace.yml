@@ -16,3 +16,5 @@ jobs:
           persist-credentials: false
       - name: Run exact-image P1/P2 synthetic-entry traces
         run: python3 enhanced/engine-test/rev-c4-experiment/trace_tic1_p12.py
+      - name: Run full TIC1 vector P1/P2 synthetic traces
+        run: python3 enhanced/engine-test/rev-c4-experiment/trace_tic1_vector_p12.py
