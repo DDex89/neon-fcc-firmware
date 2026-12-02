@@ -51,7 +51,7 @@ class PhaseCPU(TraceCPU):
             super().step();return
         self.clock+=timing(self.m,p);self.trace_pc.append(p);self.steps+=1
 
-def setup(rom,phase,rpm,cut,bank,start,adc,history):
+def setup(rom,phase,rpm,cut,bank,start,adc,history,cylinder):
     c=fixture(rom,phase,rpm,cut,bank,start,0,True)
     c.__class__=PhaseCPU
     # P0 preceded by 120 degrees; P3 occurs 60 degrees after P0.
@@ -70,7 +70,7 @@ def setup(rom,phase,rpm,cut,bank,start,adc,history):
     p=max(0,min(621,(adc*660-1028)//256))
     c.sw(0x464,p);c.m[0x8b]=min(255,p)
     c.m[0xc8]=24;c.m[0x8e]=0;c.m[0xcb]=255
-    c.m[0x447]=0x22;c.m[0x449]=(4 if phase==0 else 7)-1
+    c.m[0x447]=cylinder;c.m[0x449]=(4 if phase==0 else 7)-1
     c.m[0x5a]|=8
     c.m[0x75]=0x60|((phase-1)&3)
     # For phase 0 the prior low bits are 3: dispatcher clears to 0.
@@ -85,9 +85,9 @@ def run(rom,tag):
     out={}
     for phase in (0,3):
         for rpm in (200,800,3000,5500,6600):
-            g=dict(cases=0,errors={},min_cycles=10**9,max_cycles=0,max_stack=0,paths=set(),normal_max=0,over_interval=0,normal_over=0,guard_positive_commands=0)
-            for cut,bank,start,adc,history in itertools.product((0,4,8,12),(0,1),(False,True),(40,75,100,120),(False,True)):
-                case=[phase,rpm,cut,bank,start,adc,history]
+            g=dict(cases=0,errors={},min_cycles=10**9,max_cycles=0,max_stack=0,paths=set(),normal_max=0,over_interval=0,normal_over=0,guard_positive_commands=0,guard_entries=0,command_values={},fresh_commands=0)
+            for cut,bank,start,adc,history,cylinder in itertools.product((0,4,8,12),(0,1),(False,True),(40,75,100,120),(False,True),(0x18,0x22)):
+                case=[phase,rpm,cut,bank,start,adc,history,cylinder]
                 c,saved=setup(rom,*case)
                 try:
                     c.execute(0x798e,call=False,limit=6000)
@@ -95,7 +95,8 @@ def run(rom,tag):
                     assert c.trace_pc.count(entry)==1 and c.trace_pc[-1]==0x7ac7,"unexpected dispatch"
                     assert (c.a,c.b,c.x,c.y,c.cc,c.sp)==saved,"IRQ frame restoration"
                     assert c.m[0x1200:]==rom,"ROM modified"
-                    assert c.m[0x410] in (0,4),"unexpected command"
+                    assert c.m[0x410] in ((0,4) if phase==0 else (0,2,4)), "unexpected command %02X"%c.m[0x410]
+                    if c.m[0x410]==4:assert 0xff76 in c.trace_pc,"fresh command without guard"
                 except Exception as exc:
                     msg=f"{type(exc).__name__}: {exc}"
                     rec=g["errors"].setdefault(msg,{"count":0,"first":case,"tail":[f"{p:04X}" for p in c.trace_pc[-8:]]})
@@ -107,6 +108,9 @@ def run(rom,tag):
                 g["min_cycles"]=min(g["min_cycles"],total)
                 g["max_stack"]=max(g["max_stack"],0x4ff-c.low_sp)
                 g["over_interval"]+=int(total>threshold)
+                g["guard_entries"]+=int(0xff76 in c.trace_pc)
+                cmd=str(c.m[0x410]);g["command_values"][cmd]=g["command_values"].get(cmd,0)+1
+                g["fresh_commands"]+=int(c.m[0x410]==4)
                 g["guard_positive_commands"]+=int(c.w(0x464)>c.m[0x33] and c.m[0x410]==4)
                 if cut==0:
                     g["normal_max"]=max(g["normal_max"],total)
@@ -126,5 +130,5 @@ def main():
     results=[run(c4,"C4"),run(ais,"C4+AIS")]
     print(json.dumps({"completed":[sum(g["cases"] for g in r.values()) for r in results],
                       "errors":[sum(sum(e["count"] for e in g["errors"].values()) for g in r.values()) for r in results]}))
-    assert all(g["cases"]==128 and not g["errors"] and not g["guard_positive_commands"] for r in results for g in r.values()),"incomplete or failing vector coverage"
+    assert all(g["cases"]==256 and not g["errors"] and not g["guard_positive_commands"] for r in results for g in r.values()),"incomplete or failing vector coverage"
 if __name__=="__main__":main()
