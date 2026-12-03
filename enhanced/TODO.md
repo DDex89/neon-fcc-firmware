@@ -349,3 +349,12 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [ ] Prove erase/aging/DRB interleaving and full DTC bounds, actual TOC1 traces, IC3/TOF, full scheduling and main gap. Preserve guard, separate AIS and RPM rounding TODO. No CI, ROM/calibration/OEM changes or published BIN/XDF. JS cores executed on C3, Node wrappers not independently launched.
 
 [ISO/DTC audit](engine-test/rev-c4-experiment/iso-dtc-pagination-audit.md)
+
+### ISO/DRB DTC publication and reachability — 2026-12-03
+
+- [x] Qualify external erase witness: ordinary DRB reception checks ISO flag 049E.0; DRB dispatch of already-latched commands does not. EDD0 automatic aging clears bitmap but belongs to dormant OBD scheduler in selected ROM; no normal concurrent erase trajectory established. Prior stale cursor witnesses remain conditional.
+- [x] Identify unmasked main injector fault caller 5EBF CLI / 5ED2 JSR 5B0A, and DTC count store 5BA4 before bitmap store 5BA9 (8 E cycles between completions). Selected TOC1 service03 snapshot in gap can omit newly inserted code behind cursor. Actual DTC page instructions, 52976 selected cases, 51402 omission/1574 all codes, zero oracle mismatches. Not observed failure probability or full engine reachability. Nine relevant spans unchanged C3/C4/C4+AIS (3237 bytes).
+- [ ] Prove full producer/ISO trajectory and evaluate enhanced-only coherent count/bitmap publication and independent continuation bounds; preserve incoming I and existing guard. No patch yet. Full DTC timing and actual complete TOC1 traces remain open. Local-first CI, zero new runs. No OEM/calibration/ROM changes or published BIN/XDF.
+- Separate incoming bench observation: 05293190AC AttributeError reportedly predates renames; traceback absent, FCC relevance not established. Do not mix with FCC audit.
+
+[DTC publication audit](engine-test/rev-c4-experiment/iso-dtc-publication-audit.md)
