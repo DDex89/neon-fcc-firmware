@@ -442,3 +442,9 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] Selected key-on / no-active-DRB pass: 55/55 direct-call structural closure; 6514..30161742 E cycle envelope (generic FA9D maxima, NOT normal WCET). 4FDB 75..112, 552D 11, 5061 21 cycles; active diagnostic/shutdown modes remain open. [Verifier](engine-test/rev-c4-experiment/audit_main_idle_drb_cfg.mjs).
 - [x] Mandatory F numerical refinement: E3D5/E422/E487/E4E4 X provenance E1FF (7) or E21A (4), nonzero counts; F 994..13196 cycles (0.497..6.598ms), conditional. No firmware speedup claim.
 - [ ] Complete F qualification: BYTE00 sentinel and sensor/trap state reachability, masks/COP and remaining pointer assumptions. Main refine nine dominant table-dependent roots, active DRB and shutdown, real I-state and COP gaps, integrated scheduler, DTC atomic/packet and full latest-image regression. No firmware/OEM/calibration changes, CI or BIN/XDF; C4 guard retained; AIS/RPM separate.
+
+### Main table provenance / COP CPU intervals — 2026-12-04
+
+- [x] Refine 27 FA9D calls + DDA7 tail, 10752 selected input/table index fixtures, all nonzero sizes and ordered axes; no generic FA9D fallback reported in selected idle-DRB CFG. Main 55/55, 6514..93895 E cycles (3.257..46.9475ms), conditional structural envelope, not WCET. [Audit](engine-test/rev-c4-experiment/main-table-provenance-cop-budget-audit.md).
+- [x] COP CPU intervals: first AA to second 2956..46165 cycles, second to main RTS 3414..47586, second to H AA max 47890 (incl dispatcher). No interrupt latency/pacing or real reset prediction. [Verifier](engine-test/rev-c4-experiment/audit_main_cop_cpu_budget.mjs).
+- [ ] Refine B3EA/3D table dimensions, correlated paths and error-scan limits, full F BYTE00/trap/mask qualification (mandatory); then dynamic IRQ/main/COP/pacing, active DRB/shutdown, DTC atomic/packet and latest regression. No firmware/OEM/calibration changes or CI/BIN/XDF; guard retained, AIS/RPM separate.
