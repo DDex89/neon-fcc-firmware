@@ -46,7 +46,7 @@ function analyze(m,d,mode){
    if(pcMemo.size+visiting.size>5000){issues.add("limit:"+hex(p));return null;}
    if(p===0xe29c){let z=pc(0xe2b7);masked.add(0xe29c);cli.add(0xe2b6);let r=z?[104+z[0],104+z[1]]:null;pcMemo.set(p,r);return r;}
    if(p===0x6508||p===0x6530){let z=pc(p+3);let r=z?[90+z[0],90+z[1]]:null;pcMemo.set(p,r);return r;}
-   if(p===0x5fd7){let z=bounded.get(p);return [z.min,z.max];}
+   if(p===0x5fd7){let z=bounded.get(p);for(let x of z.masked)masked.add(x);for(let x of z.cli)cli.add(x);return [z.min,z.max];}
    let a;try{a=d(p)}catch(e){issues.add("decode:"+hex(p));return null;}
    visiting.add(p);let r=null;
    if(a.o===0x0f&&!a.pg)masked.add(p);if(a.o===0x0e&&!a.pg)cli.add(p);
