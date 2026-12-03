@@ -358,3 +358,10 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - Separate incoming bench observation: 05293190AC AttributeError reportedly predates renames; traceback absent, FCC relevance not established. Do not mix with FCC audit.
 
 [DTC publication audit](engine-test/rev-c4-experiment/iso-dtc-publication-audit.md)
+
+### Enhanced-only DTC guard design — 2026-12-03
+
+- [x] Source-level atomic publication candidate and 4,194,304 abstract fixtures: [audit](engine-test/rev-c4-experiment/iso-dtc-atomic-candidate-audit.md). No binary patch, full CCR/timing/stack verification open.
+- [x] Source-level continuation entry / bitmap exhaustion / zero-count guard: 195,840 cursor fixtures, 20,358 stable sets / 49,053 pages, 40 injected erase scenarios; zero model index-oracle or guard violations. No physical reachability claim or ROM execution. [Audit](engine-test/rev-c4-experiment/iso-dtc-cursor-guard-audit.md) · [Model](engine-test/rev-c4-experiment/model_iso_dtc_cursor_guard.mjs).
+- [x] Conditional structural source bound: <=10 groups, <=32 scanned bits, <=3 codes/page; <=16 pages under stated cursor invariants. Loose nominal source body estimate <=2150 E cycles, excluding guard hook/checksum/rest of TOC1; not WCET.
+- [ ] Verify machine-level guard integration, full payload layout (exhaustion bypasses compaction), complete DTC-specific TOC1 CFG/deadlines, IRQ/stack, then IC3/TOF and main gap. No firmware/calibration/OEM/CI changes or published BIN/XDF. Preserve positive-gauge guard; AIS and RPM rounding separate.
