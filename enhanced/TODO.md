@@ -409,3 +409,9 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] 65536 main pacing arithmetic cases, 32512 late aliases for 129..255 high-byte increments; up to 128 increments extra wait, not full trajectory. COP helper byte anchors and selected timing. [Verifier](engine-test/rev-c4-experiment/verify_main_pacing_cop.mjs).
 - [x] 288 integrated stress cases / 55296 rises, corrected two priority profiles and synthetic aux workload; model P0 kicks can continue in main starvation. No actual COP reset/margin or real CPU budget established. [Model](engine-test/rev-c4-experiment/model_irq_budget_cop.mjs).
 - [ ] Concrete main/subloop checkpoint paths, mask and HPRIO I-state, real P0 kick offsets/reentrancy and compare/aux scheduling, external watchdog hardware, full current regression. No firmware/OEM/calibration changes, CI requested or BIN/XDF; guard retained, AIS/RPM separate.
+
+### Main / subloop CFG and checkpoints — 2026-12-03
+
+- [x] Direct-call CFG inventory on reconstructed C4+DTC: main 14/55 closed; A 3/5, B 3/5, C 3/9, D 4/4, E 2/2, F 3/16, G 4/5, H 5/5. Closed root D/E/H 186..230 /133..170 /213..257 E cycles. No whole-main bound. [Audit](engine-test/rev-c4-experiment/main-subloop-checkpoint-audit.md).
+- [x] 256 scheduler masks and 4096 pass sequence, correct LSB selection and request cadence, no coalescence in seeded normal sequence. Main COP AA +144 cycles from 92D9, HPRIO +51; selected local SEI/CLI windows extracted (max 127 E cycles among these, not global). [Verifier](engine-test/rev-c4-experiment/verify_main_checkpoint_masks.mjs).
+- [ ] Qualify common loops 5BE0/5BFA/FAB0, ADC waits, B47A interpolation and AIS/CCD/DRB targets; rerun roots, actual I-state, complete mask and COP gaps, hardware and latest full regression. No firmware/OEM/calibration changes, CI requested or BIN/XDF; guard retained, AIS/RPM separate.
