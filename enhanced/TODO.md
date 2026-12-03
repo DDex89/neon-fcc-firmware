@@ -402,3 +402,10 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] IC2 CONFIG2=80 CFG, 14581 abstract paths, max 512 E cycles incl entry/RTI, W1C up to +500; no concrete full-handler or hardware timing proof.
 - [x] Local P1/P3/P0/preamble mask and W1C offsets extracted; relative to local segment only, not full vector timing.
 - [ ] Integrate hardware compare/masks, IC2/PAOV event rates, actual vector mask offsets and phase state; derive main/COP budget and full timing qualification. DTC producer/packet and current regression open. No firmware/OEM/calibration changes, no CI requested, no BIN/XDF; guard retained, AIS/RPM separate.
+
+### Integrated IRQ budget / COP / main pacing — 2026-12-03
+
+- [x] Correct HPRIO interpretation: 22 reset promotes PAI; InitPeripheralRegisters (every MainSubLoop, not service-only) writes 2B promoting OC1, PSEL write requires I=1. IC3 default above OC1/OC4; prior dynamic ordering inaccurate. Actual write-state still open. COP CR=01 minimum 131072 E cycles, P0 conditional watchdog service HB>AC. [Audit](engine-test/rev-c4-experiment/irq-budget-cop-main-audit.md).
+- [x] 65536 main pacing arithmetic cases, 32512 late aliases for 129..255 high-byte increments; up to 128 increments extra wait, not full trajectory. COP helper byte anchors and selected timing. [Verifier](engine-test/rev-c4-experiment/verify_main_pacing_cop.mjs).
+- [x] 288 integrated stress cases / 55296 rises, corrected two priority profiles and synthetic aux workload; model P0 kicks can continue in main starvation. No actual COP reset/margin or real CPU budget established. [Model](engine-test/rev-c4-experiment/model_irq_budget_cop.mjs).
+- [ ] Concrete main/subloop checkpoint paths, mask and HPRIO I-state, real P0 kick offsets/reentrancy and compare/aux scheduling, external watchdog hardware, full current regression. No firmware/OEM/calibration changes, CI requested or BIN/XDF; guard retained, AIS/RPM separate.
