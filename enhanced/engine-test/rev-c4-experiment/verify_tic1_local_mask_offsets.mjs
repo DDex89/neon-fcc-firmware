@@ -22,7 +22,7 @@ if(!t)throw Error("opcode "+hex(pc)+" "+hex(pg)+":"+hex(o));let next=p+len,dest=
 
 return decode;}
 function local(m,d){
- const segments=[[0x7dd3,0x7df8],[0x83e4,0x840e],[0x7b21,0x7b49],[0x79bc,0x7a19]];
+ const segments=[[0x7dd3,0x7dfa],[0x83e4,0x840e],[0x7b21,0x7b49],[0x79bc,0x7a19]];
  const out=[];
  for(let [start,end] of segments){let paths=0,events={};function visit(p,t,seq){if(p===end||p<start||p>end){paths++;for(let e of seq){let a=events[e.p]??={address:e.address,op:e.op,min:Infinity,max:0,paths:0};a.min=Math.min(a.min,e.t);a.max=Math.max(a.max,e.t);a.paths++;}return;}if(seq.length>100)throw Error("loop");let a=d(p),o=m[p],at=t+a.t;let e=seq;if([0x1c,0x1d,0xa7,0xe7].includes(o)&&[0x22,0x23,0x24,0x25].includes(m[p+1]))e=[...seq,{p:p.toString(16),address:(0x1000+m[p+1]).toString(16),op:[...m.slice(p,a.next)].map(x=>x.toString(16)).join(" "),t:at}];if(a.type==="cond"){visit(a.next,at,e);visit(a.dest,at,e)}else if(a.type==="bra"||a.type==="jmp")visit(a.dest,at,e);else if(a.type==="next")visit(a.next,at,e);else throw Error("unexpected "+p.toString(16));}visit(start,0,[]);out.push({start:start.toString(16),end:end.toString(16),paths,events});}return out;
 }
