@@ -435,3 +435,10 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [ ] Priority: remaining 10 calls 931E/9330/9333/9351/935D/9385/938E/9391/9394/939A. Separate healthy SCI/ADC, normal run, shutdown, diagnostics and flash service conditions; prove alternate FAB0 entry and fault-scan scratch preservation.
 - [ ] **Mandatory user-requested follow-up after priority main work: SubLoop F** — resolve E3C3/E477 table pointer/count provenance and other FA9D calls; verify 2480 RAM[0000] sentinel/sensor reachability, recalculate normal and conditional worst-case F timing and IRQ mask/COP gaps. Do not accept 2241080 E cycle generic envelope as operating time or mark F qualified. Then full Main/COP/dynamic timing and latest static regression.
 - No firmware/OEM/calibration changes, CI or BIN/XDF; guard retained, AIS/RPM separate.
+
+### Main mode separation / F refinement — 2026-12-04
+
+- [x] Resolve FA9D tail paths; separate key-on FB10 return and healthy SCI TDRE bound; conditional main 47/55, key-on 49/55. Cruise, fault-bit scan and link tables resolved under scratch/pointer assumptions; key-on 52/55. [Audit](engine-test/rev-c4-experiment/main-mode-f-closure-audit.md).
+- [x] Selected key-on / no-active-DRB pass: 55/55 direct-call structural closure; 6514..30161742 E cycle envelope (generic FA9D maxima, NOT normal WCET). 4FDB 75..112, 552D 11, 5061 21 cycles; active diagnostic/shutdown modes remain open. [Verifier](engine-test/rev-c4-experiment/audit_main_idle_drb_cfg.mjs).
+- [x] Mandatory F numerical refinement: E3D5/E422/E487/E4E4 X provenance E1FF (7) or E21A (4), nonzero counts; F 994..13196 cycles (0.497..6.598ms), conditional. No firmware speedup claim.
+- [ ] Complete F qualification: BYTE00 sentinel and sensor/trap state reachability, masks/COP and remaining pointer assumptions. Main refine nine dominant table-dependent roots, active DRB and shutdown, real I-state and COP gaps, integrated scheduler, DTC atomic/packet and full latest-image regression. No firmware/OEM/calibration changes, CI or BIN/XDF; C4 guard retained; AIS/RPM separate.
