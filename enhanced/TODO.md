@@ -421,3 +421,10 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] 5BDD fault-history loops each <=8, 99 structural paths 101..483 E cycles; FA9D count-dependent timing (zero count underflow envelope), 160 raw immediate ROM pointer patterns count 1..10; RAM 0101 pattern unqualified. B437 three indirect interpolation calls resolved, 333..363 E cycles. Fixed ADC delays and conditional healthy CCF bound E258 <=198 body /191 mask cycles. [Audit](engine-test/rev-c4-experiment/main-shared-helper-audit.md).
 - [x] Conditional C4+DTC CFG rerun: main 32/55 closed, A4/5 B5/5 C7/9 D4/4 E2/2 F13/16 G5/5 H5/5. ROM-local sensitivity B325..4506, G227..1201 cycles; not WCET or full execution. [Verifier](engine-test/rev-c4-experiment/audit_main_subloop_bounded_cfg.mjs).
 - [ ] Prove table pointer/count provenance incl RAM and alternate entry, ADC readiness; resolve A 45F9 CCD, C 5FD9, F 248D/24F7/6508/6530, remaining main 23 calls, whole main mask/COP timing. No firmware/OEM/calibration changes, no CI requested, no BIN/XDF; guard retained; AIS/RPM separate.
+
+### Remaining subloop dispatch / bounds — 2026-12-04
+
+- [x] CCD 128 TX/16 RX slots, 65536 TX arithmetic fixtures; resolve 45F9/4615. 5FD7 error reset loop up to 256 iterations (A=0 conditional), C4 tail included. 6508/6530 fixed 18 iterations; selected diagnostic mask 266..278 E cycles from SEI end to CLI end. [Audit](engine-test/rev-c4-experiment/main-subloop-dispatch-bounds-audit.md).
+- [x] 2480 threshold scan: four iterations only with valid sentinel condition, RAM[0000] is trap cause byte, 262144 selected inputs, 130505 cross group if sentinel comparison fails; actual reachability open. 24E4 disabled under CONFIG2=80.
+- [x] Conditional CFG: all eight subloop roots bounded under assumptions, Main 34/55; F envelope dominated by unresolved FA9D zero count. [Verifier](engine-test/rev-c4-experiment/audit_main_subloop_dispatch_cfg.mjs).
+- [ ] Resolve remaining 21 main calls, table provenance, BYTE00 sentinel and error timer producer reachability, full mask/COP timing and current regression. No firmware/OEM/calibration changes, CI or BIN/XDF; AIS/RPM separate.
