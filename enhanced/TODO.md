@@ -395,3 +395,10 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] 1440 integrated event-model scenarios / 69120 rises with dynamic IC3 repeat/TOF flags, TCNT wrap, PAI/IC1/OC1/OC4 priority subset and main-available cycles. Control no IC1 loss; stress losses conditional; no TOF dispatch in high-RPM grid. [Audit](engine-test/rev-c4-experiment/dynamic-ic3-tof-schedule-audit.md) · [Model](engine-test/rev-c4-experiment/model_dynamic_ic3_tof_schedule.mjs).
 - [x] Isolated paired-wrap timing sweep 648 cases, 466 correct, 97 FF underflow, 85 other wrong count; all 108 unblocked correct. Opaque blocking and initial state synthetic; actual long-period path reachability unproved. [Model](engine-test/rev-c4-experiment/model_ic3_wrap_pair.mjs).
 - [ ] Derive actual phase/mask/consumer offsets, resync and long-period gating, OC3/OC5/IC2/PAOV, concrete TOC1, actual main/COP budget. DTC atomic producer, packet, latest full regressions and hardware validation open. No firmware/OEM/calibration change, CI requested or BIN/XDF; guard retained, AIS/RPM separate.
+
+### OC3/OC5, IC2, PAOV and local TIC1 mask timing — 2026-12-03
+
+- [x] 589824 selected OC3/OC5/PAOV machine fixtures, zero oracle mismatches; coil 46..151 cycles, PAOV 40..46, compare write +104..132. 25600 compare deadline arithmetic cases pass; late-write effect conditional on no later reschedule. [Audit](engine-test/rev-c4-experiment/coil-ic2-paov-mask-timing-audit.md).
+- [x] IC2 CONFIG2=80 CFG, 14581 abstract paths, max 512 E cycles incl entry/RTI, W1C up to +500; no concrete full-handler or hardware timing proof.
+- [x] Local P1/P3/P0/preamble mask and W1C offsets extracted; relative to local segment only, not full vector timing.
+- [ ] Integrate hardware compare/masks, IC2/PAOV event rates, actual vector mask offsets and phase state; derive main/COP budget and full timing qualification. DTC producer/packet and current regression open. No firmware/OEM/calibration changes, no CI requested, no BIN/XDF; guard retained, AIS/RPM separate.
