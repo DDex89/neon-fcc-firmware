@@ -428,3 +428,10 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] 2480 threshold scan: four iterations only with valid sentinel condition, RAM[0000] is trap cause byte, 262144 selected inputs, 130505 cross group if sentinel comparison fails; actual reachability open. 24E4 disabled under CONFIG2=80.
 - [x] Conditional CFG: all eight subloop roots bounded under assumptions, Main 34/55; F envelope dominated by unresolved FA9D zero count. [Verifier](engine-test/rev-c4-experiment/audit_main_subloop_dispatch_cfg.mjs).
 - [ ] Resolve remaining 21 main calls, table provenance, BYTE00 sentinel and error timer producer reachability, full mask/COP timing and current regression. No firmware/OEM/calibration changes, CI or BIN/XDF; AIS/RPM separate.
+
+### Main priority loops / nested dispatch — 2026-12-04
+
+- [x] Bound 3306/4C78/4C8B/4DBE/5EB5/752E/B3EA/B528, resolve top-level AC/fan/AIS tables; conditional main 42/55. Resolve nested AC/fan/AIS dispatches, main 45/55 (81.8%). [Audit](engine-test/rev-c4-experiment/main-priority-nested-dispatch-audit.md).
+- [ ] Priority: remaining 10 calls 931E/9330/9333/9351/935D/9385/938E/9391/9394/939A. Separate healthy SCI/ADC, normal run, shutdown, diagnostics and flash service conditions; prove alternate FAB0 entry and fault-scan scratch preservation.
+- [ ] **Mandatory user-requested follow-up after priority main work: SubLoop F** — resolve E3C3/E477 table pointer/count provenance and other FA9D calls; verify 2480 RAM[0000] sentinel/sensor reachability, recalculate normal and conditional worst-case F timing and IRQ mask/COP gaps. Do not accept 2241080 E cycle generic envelope as operating time or mark F qualified. Then full Main/COP/dynamic timing and latest static regression.
+- No firmware/OEM/calibration changes, CI or BIN/XDF; guard retained, AIS/RPM separate.
