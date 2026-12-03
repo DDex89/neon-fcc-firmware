@@ -5,7 +5,7 @@ function runModel(){
  function sim(rpm,profile,arm,fallAngle,ocOffset,camOffset,origin){
   let deg=E*60/(rpm*360),start=origin+Math.ceil(20*deg)+100,end=Math.round(start+groups*180*deg),q=[],seq=0,t=origin,busy=null,idleSince=origin,last=origin;
   let f={ic1:false,ic3:false,tof:false,oc1:false,pai:false,oc4:false},mask={ic3:false,tof:false},cap1=null,cap3=null,count=0,baseCount=0,marks=new Map(),current=null,ic3read=0,tofread=0;
-  let s={edges:0,reads:0,overwrite:0,clearUnread:0,badPair:0,ic3:0,ic3Repeat:0,tof:0,tofWrap:0,underflow:0,consumers:0,staleConsumer:0,pai:0,oc1:0,oc4:0,dtc:0,shortGate:0,oc1Over:0,mainCycles:0,maxMainGap:0,maxReadLag:0,ic3Cycles:0,irqCycles:0},examples=[];
+  let s={edges:0,reads:0,overwrite:0,clearUnread:0,badPair:0,ic3:0,ic3Repeat:0,tof:0,tofWrap:0,underflow:0,consumers:0,staleConsumer:0,pairedUnderflow:0,wrongConsumerPair:0,pai:0,oc1:0,oc4:0,dtc:0,shortGate:0,oc1Over:0,mainCycles:0,maxMainGap:0,maxReadLag:0,ic3Cycles:0,irqCycles:0},examples=[];
   const add=(time,kind,v={})=>{if(time<=end)q.push({time,kind,seq:seq++,...v})};
   const note=(kind,v)=>{if(examples.length<8)examples.push({kind,t:t-origin,...v})};
   const tc=()=>Math.floor(t/4)&65535;
@@ -24,7 +24,7 @@ function runModel(){
    if(k==="ic1"){current={start:t};add(t+20,"r1");add(t+30,"r3");add(t+40,"clear1");}
    else if(k==="ic3"){s.ic3++;if(lastIC3===cap3?.id)s.ic3Repeat++;lastIC3=cap3?.id;add(t+21,"zero");add(t+27,"clearTOF");add(t+34,"enableTOF");add(t+39,"readTC3");add(t+46,"compare3");}
    else if(k==="tof"){s.tof++;add(t+21,"clearTOF");add(t+25,"readTOF");}
-   else if(k==="oc1"){s.oc1++;ocStart=t;ocSpecial=profile!=="normal"&&s.oc1===3;if(ocSpecial)s.dtc++;add(t+25,"clearOC");add(t+30,"rearm");if(ocSpecial&&profile==="dtc-ccd")add(t+3264,"gate");else add(t+(ocSpecial?3926:2124),"done");}
+   else if(k==="oc1"){s.oc1++;ocStart=t;ocSpecial=profile.startsWith("dtc-")&&s.oc1===3;if(ocSpecial)s.dtc++;add(t+25,"clearOC");add(t+30,"rearm");if(ocSpecial&&profile==="dtc-ccd")add(t+3264,"gate");else add(t+(ocSpecial?3926:profile==="light"?480:profile==="no-frame"?1444:2124),"done");}
    else{ s[k]++;f[k]=false;add(t+(k==="pai"?150:160),"done");}
   }
   let busyFrom=origin,chainFrom=origin;
@@ -42,7 +42,7 @@ function runModel(){
     case "r3":if(cap3?.id!==current.ev.id){s.badPair++;note("badPair",{rise:current.ev.id,fall:cap3?.id})}break;
     case "clear1":if(cap1&&marks.get(cap1.id)==="unread"){marks.set(cap1.id,"clearUnread");s.clearUnread++;note("clearUnread",{id:cap1.id})}f.ic1=false;f.ic3=false;break;
     case "arm3":f.ic3=false;mask.ic3=true;break;
-    case "consume":if(mask.ic3){s.consumers++;let borrow=Number(cap1.tc<cap3.tc);if(borrow&&count===0){s.underflow++;note("underflow",{rise:cap1.id,fall:cap3.id})}let expected=Math.floor(cap1.rise/period)-Math.floor(cap3.time/period);if(count!==expected)s.staleConsumer++;count=(count-borrow)&255;count>>=2;}mask.tof=false;f.ic3=false;break;
+    case "consume":if(mask.ic3){s.consumers++;let borrow=Number(cap1.tc<cap3.tc);if(cap1.id!==cap3.id)s.wrongConsumerPair++;if(borrow&&count===0){s.underflow++;if(cap1.id===cap3.id)s.pairedUnderflow++;note("underflow",{rise:cap1.id,fall:cap3.id})}let expected=Math.floor(cap1.rise/period)-Math.floor(cap3.time/period);if(count!==expected)s.staleConsumer++;count=(count-borrow)&255;count>>=2;}mask.tof=false;f.ic3=false;break;
     case "disable":mask.ic3=false;mask.tof=false;f.ic3=false;break;
     case "zero":count=0;break;
     case "clearTOF":f.tof=false;break;
@@ -65,11 +65,11 @@ function runModel(){
   return {...s,unread,horizon:end-origin,examples};
  }
  let summary=[],witnesses=[];
- for(let rpm of [5500,6600])for(let profile of ["normal","dtc-ccd","dtc-C"])for(let arm of [0,100,500]){
-  let a={rpm,profile,arm,scenarios:0,lossScenarios:0,pairScenarios:0,underflow:0,staleConsumer:0,consumers:0,ic3:0,ic3Repeat:0,ic3Cycles:0,mainCycles:0,horizon:0,overwrite:0,clearUnread:0,unread:0,dtc:0,oc1Over:0,shortGate:0,maxMainGap:0,maxReadLag:0,tof:0,tofWrap:0};
-  for(let fall of [5,10])for(let oc of [0,600,1800,3000])for(let cam of [0,30,90])for(let origin of [0,262130]){
+ for(let rpm of [5500,6600])for(let profile of ["light","no-frame","normal","dtc-ccd","dtc-C"])for(let arm of [0,100,500]){
+  let a={rpm,profile,arm,scenarios:0,lossScenarios:0,pairScenarios:0,underflow:0,staleConsumer:0,pairedUnderflow:0,wrongConsumerPair:0,consumers:0,ic3:0,ic3Repeat:0,ic3Cycles:0,mainCycles:0,horizon:0,overwrite:0,clearUnread:0,unread:0,dtc:0,oc1Over:0,shortGate:0,maxMainGap:0,maxReadLag:0,tof:0,tofWrap:0};
+  for(let fall of [5,10])for(let oc of [0,600,1800,3000])for(let cam of [0,30,90])for(let origin of [0,262144-Math.ceil(20*E*60/(rpm*360))-100+Math.round(3*E*60/(rpm*360))]){
    let z=sim(rpm,profile,arm,fall,oc,cam,origin);a.scenarios++;a.lossScenarios+=+(z.overwrite+z.clearUnread>0);a.pairScenarios+=+(z.badPair>0);
-   for(let k of ["underflow","staleConsumer","consumers","ic3","ic3Repeat","ic3Cycles","mainCycles","horizon","overwrite","clearUnread","unread","dtc","oc1Over","shortGate","tof","tofWrap"])a[k]+=z[k];
+   for(let k of ["underflow","pairedUnderflow","wrongConsumerPair","staleConsumer","consumers","ic3","ic3Repeat","ic3Cycles","mainCycles","horizon","overwrite","clearUnread","unread","dtc","oc1Over","shortGate","tof","tofWrap"])a[k]+=z[k];
    for(let k of ["maxMainGap","maxReadLag"])a[k]=Math.max(a[k],z[k]);
    if(z.underflow&&witnesses.length<8)witnesses.push({rpm,profile,arm,fall,oc,cam,origin,z});
   }summary.push(a);
