@@ -546,3 +546,8 @@ One active functional node until scoped software/SIL closure; only critical bloc
 
 - [x] O2 heater state progression 10 selected cases; admission/baseline/heating/cooling129044 suffix cases, no mismatch; OBD init512. Both descriptors enabled, source scheduler dormant. [Canonical report](https://github.com/DDex89/ECU-Test-Bench/blob/ee6db2523743b934a18a4260b64c1853defc6465/profiles/FCC_C4_HEATER_STATES.md), FCC-C4/5007033/O2-HEATER-STATES-01.
 - [ ] O2 remaining: full retained heater status save/warm init and DTC visibility, normal producers, response/downstream/feedback inventory; accepted OC1 scratch/ADC/Link/TOC2, rekey during waits, stuck ADC/COP, natural full duration and overall timeout; reconcile independent O2 audit. Close O2 before EEPROM except critical dependency. No firmware/CI/hardware.
+
+### O2 retained result and ISO publication — 2026-12-04
+
+- [x] 24 selected heater save/reset/init scenarios all reach Main; active result C0/D0, C8/D9 or80/90 retained, inactive reenabled80; fault bytes0135..0148 zero through first Main. 1920 PID01 and131072 PID14/15 direct response cases match data/checksum; shared AF trim. [Canonical report](https://github.com/DDex89/ECU-Test-Bench/blob/d768de6628d361e7ff884e77c225d9038a47930d/profiles/FCC_C4_O2_RETENTION_ISO.md), FCC-C4/5007033/O2-RETENTION-ISO-01.
+- [ ] Active O2: accepted OC1 ADC/scratch/Link/TOC2, rekey during waits/stuck ADC/COP, natural timing; live O2 feedback/adaptive/fault producers and dormant monitor distinction, active diagnostic transport/read/clear. EEPROM deferred until O2 closure. No firmware/CI/hardware.
