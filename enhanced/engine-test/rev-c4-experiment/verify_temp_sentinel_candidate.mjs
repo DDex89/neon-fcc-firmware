@@ -10,7 +10,7 @@ function verify(old,candidate){
  // carry/zero/negative/overflow outputs recomputed. LDY NZV are overwritten by CMPA.
  // X,Y entry values overwritten on enabled paths. No CPU IRQ/peripheral model.
  function exec(m,which,temp,status,cause,enabled=true){
-  let b=status&(which?0x30:0xc0),x=(which?0x24a0:0x243c)+(which?b:b>>>2),a=temp,y=0,steps=0,t=which?25:21,reads0=0,c=0;
+  let b=status&(which?0x30:0xc0),x=(which?0x24a0:0x243c)+(which?b:b>>>2),a=temp,y=0,steps=0,t=which?25:19,reads0=0,c=0;
   if(which&&!enabled)return {disabled:true,cycles:14,status};
   for(;;){x+=4;y=word(m,x);steps++;t+=26;if(y===0)reads0++;let v=y===0?cause:m[y];c=Number(a<v);if(!c)break;if(steps>=4)throw Error("cross group");}
   a=(status&(which?0xcf:0x3f))|m[x+3];t+=19;
