@@ -20,3 +20,9 @@ Prefer layout-only, do not double-count existing 18-byte gap as new savings. Tot
 - [Combined evidence](https://github.com/DDex89/ECU-Test-Bench/blob/760c7635f1d7b2c47b7961780c6b74c8f6b823c0/profiles/FCC_C4_SPARK_COMPACTION_COMBINED.md): all four preferred variants tested together in memory, 93 changed bytes, no non-checksum overlap or calibration changes, checksum33. 2016 full selected Fuel/Spark pairs,10080 checks zero mismatch, 224 cold off-idle cases complete with reused 18:E0 model fix. Fuel -7 E commit/-10 E discard, Spark0. Four disjoint candidate runs total45 bytes,18 newly recovered. [Runner](https://github.com/DDex89/ECU-Test-Bench/blob/8db20a88f7639d8c2f197baf386e61136cff2815/tools/probe_fcc_c4_compaction_combined.mjs).
 
 Combined selected foreground regression complete, not whole Main/IRQ or placement qualification. Next pending TIC1/OC1 and compare-deadline checks. No firmware image emitted, no default builder changes or allocation.
+
+## Combined interrupt regression
+
+- [IRQ evidence](https://github.com/DDex89/ECU-Test-Bench/blob/0b6b2218503a0670165f07543422b1d9a0915fcd/profiles/FCC_C4_SPARK_COMPACTION_IRQ.md): 212 boundary-event pairs,152 local timer-event pairs,616 accepted/restored IRQs,670 grouped checks. Jointly admitted local Commit +3 E, Discard0; four endpoint admission differences require caller continuation, not proven event loss. [Runner](https://github.com/DDex89/ECU-Test-Bench/blob/d88ca90004f76fe8e204b19c97ef9a46f7bfa082/tools/probe_fcc_c4_compaction_irq.mjs).
+
+Next compare uninterrupted caller continuation and compare deadlines. Prefer three timing-neutral-or-faster changes as qualification control (16 newly recovered bytes); keep Snapshot +3 E optional until proven. No allocation, firmware or hardware changes.
