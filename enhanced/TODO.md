@@ -514,3 +514,8 @@ This section takes precedence over historical next-step entries above; completed
 ### C/HPRIO reconciliation — 2026-12-04
 
 - [x] Selected false C masked return eliminated by actual 5FC3 timer arguments; 1475 graph states per input I, 11-byte peak unchanged. Existing Test-Bench irqDevice already gates PSEL writes on I; reuse for dynamic validation. PAI-first primary normal profile, OC1-first sensitivity. No new firmware or CI. Next P0 reset/shutdown exact C4 delta, then shared SIL/COP.
+
+### Reset delta integration — 2026-12-04
+
+- [x] Reuse existing source reset/retention audit, previous Enhanced-255 SIL and C4 BARO helper suite; new C4+DTC vs sentinel+ISO-Y actual selected boot replay in ECU-Test-Bench: 132 cases/image, 11 vectors, all boot, 44 warm/4 trusted BARO, no oracle mismatch. All 12 IRQ Trap fixtures 01FD=C4->00. [Primary report](https://github.com/DDex89/ECU-Test-Bench/blob/5e7a3514b10fb711a74630028a6153cd349bf67d/profiles/FCC_C4_RESET_DELTA.md).
+- [ ] P0 remaining: exact C4 key-off/rekey retained RAM round trip, qualified O2 shutdown/ADC/link path, EEPROM writer domain, physical reset/atmosphere, full strict dynamic IRQ/COP replay. No firmware or OEM changes, CI, binary publication or hardware.
