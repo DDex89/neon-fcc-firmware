@@ -1,6 +1,6 @@
 # FCC RESET, trap, retained RAM, EEPROM and key-off audit
 
-2026-12-04. Source-only follow-up to the [central research register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md). Addresses are B4CC (stock 5007033 / 5269718), not CPU16. The source snippets for RESET decision and MainSubLoop marker store were also checked in B559/B4F3/B4C2; no claim of full code-base or Enhanced C4 equivalence. Existing Enhanced-255 SIL reports are linked, not rerun. No algorithm changes or new CI/hardware tests.
+2026-12-04. Initial source-only follow-up (later stock execution deltas indexed below) to the [central research register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md). Addresses are B4CC (stock 5007033 / 5269718), not CPU16. The source snippets for RESET decision and MainSubLoop marker store were also checked in B559/B4F3/B4C2; no claim of full code-base or Enhanced C4 equivalence. Existing Enhanced-255 SIL reports are linked, not rerun. No algorithm changes or new CI/hardware tests.
 
 ## Reset and trap are different paths
 
@@ -125,3 +125,7 @@ Exact $947B..987F body invariant in named Enhanced images. $94CA sets $0113/$011
 ### FCC-stock/S01/HEATER-TIMEOUT-09 — 2026-12-04
 
 [Primary stock evidence and S01 reconciliation](https://github.com/DDex89/ECU-Test-Bench/blob/836e2a8f4603c8ae8e67c7df8a3de5ad75bb47a1/profiles/FCC_STOCK_S01_HEATER_TIMEOUT_RECONCILIATION.md): Full 160M-step attempt timed out in execution environment; two completed 10M-step prefixes, each31118665 E,152 OC2,8036 accepted OC1,28 ADC,2902 COP pairs, zero observed protected-state mismatch/early/abort, state3,PC977D. No final exit. Prior compressed count2208 branch retained as earlier evidence. S01 FCC evidence map consolidated; active global stage unchanged. [Hash-gated prefix/full runner](https://github.com/DDex89/ECU-Test-Bench/blob/b12b54372e32e24e3e33f65f54f4002616ba07f5/tools/probe_fcc_stock_s01_heater_timeout.mjs) saved; prefix core executed in-session, full and standalone CLI not qualified. FCC S01 OPEN; no global stage advance, Enhanced deferred. No firmware/calibration/CI/hardware changes.
+
+## Current S01 closure gates
+
+The [live cross-project worklist](https://github.com/DDex89/ECU-Test-Bench/blob/main/STOCK_S01_WORKLIST.md#fcc--hc11) now owns the remaining FCC tasks F01–F04. Selected B4CC ordinary and qualified shutdown, retained heater statuses, EEPROM byte/failure/cut, DTC aging, EMR damage and conditional COP/Link tests are documented above. See the [consolidated evidence table](https://github.com/DDex89/ECU-Test-Bench/blob/836e2a8f4603c8ae8e67c7df8a3de5ad75bb47a1/profiles/FCC_STOCK_S01_HEATER_TIMEOUT_RECONCILIATION.md). EMR TIC2 address correction FFEC->AFFA [26395c5](https://github.com/DDex89/ECU-Test-Bench/commit/26395c55b37cc699b734933e88f2d6c5ba93927b). Native scheduled-family execution and full uncompressed negative heater tests not completed, natural producer interleavings and actual reset cause require verification. Physical power/EEPROM/ADC/Link/COP gates remain separate; no firmware modifications or CI. Historical source-only gaps above must not override later scoped results.
