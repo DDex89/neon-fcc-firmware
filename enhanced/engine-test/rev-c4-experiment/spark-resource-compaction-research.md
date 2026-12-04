@@ -31,3 +31,9 @@ Next compare uninterrupted caller continuation and compare deadlines. Prefer thr
 
 - [Optional Snapshot TODO](https://github.com/DDex89/neon-fcc-firmware/commit/48b6aaf539c193c697e66fc95580d157457f7ece): ? necessary at all; two bytes only, deferred unless needed for actual placement. Retain original cleanup in main candidate.
 - [Caller evidence](https://github.com/DDex89/ECU-Test-Bench/blob/754eecb60c23e1336198294bce5f22fd54658bfb/profiles/FCC_C4_SPARK_COMPACTION_CALLER.md): three-change candidate, actual 935A through next FB10 call to9360. 144 pairs,432 bounded completion checks,212/180 IRQs accepted/restored; 24 IRQ order/count differences and12 endpoint field differences, including events beyond earlier candidate cutoff. Minimum selected forward Compare distances679/667 ticks, not physical deadline qualification. Next common absolute horizon; no allocation or firmware change.
+
+## Common absolute horizon
+
+- [HORIZON-21](https://github.com/DDex89/ECU-Test-Bench/blob/74a89365ade62250ca8b6420e33ec7cf63f1e31d/profiles/FCC_C4_SPARK_COMPACTION_HORIZON.md): seeded actual parent return9282, continuous native MainSubLoop and scheduler, 12000 E common nominal horizon. 144 pairs,1152 checks,96/96 IC1 captured/accepted per image, zero capture loss, all selected fields/phase equal. Four residual IRQ order/count differences in invalid BARO adjacent IC1/OC1 events; min selected forward Compare margin679/667 ticks. Not full timing equivalence. [Runner](https://github.com/DDex89/ECU-Test-Bench/blob/b1b58d1619bb389b23ee9d3ec1e77c71a92f33de/tools/probe_fcc_c4_compaction_horizon.mjs).
+
+Next residual event sequence and compare/pin timing with longer horizon and next phase0 event. Snapshot remains optional TODO. No allocation or working firmware changes.
