@@ -525,3 +525,8 @@ This section takes precedence over historical next-step entries above; completed
 - [x] Selected shutdown round trip: 8 scopedRAM +24 FDIV sensitivity conditional runs complete, 4458 retained checksum; 16 strict/ADC-only attempts stop at6175, no strict qualification. Composite exact SHA 81166be772a3835f734412d059c1578199bce5b3bbf25b17e0ec660ce7cbbe13 independently matched. [Canonical Test-Bench report](https://github.com/DDex89/ECU-Test-Bench/blob/89b949f891f377222af9b2cb4536bb4ab61cd37a/profiles/FCC_C4_SHUTDOWN_DELTA.md), existing research ID FCC-C4/5007033/SHUTDOWN-EEPROM-02.
 - [x] Selected composite EEPROM writer:106496 cases/607488 checks, no mismatch, all B600..B6FF offsets; synthetic commit on enable. Countdown3->1, continuation holds3, odd pass skip. Retain separate DRB producer cases; do not add overlapping coverage counts.
 - [ ] P0 next: qualified O2 heater/rekey (ADC/Link/TOC2), EEPROM failure/partial-write/power-loss, actual MAP producer and strict IRQ/COP integration. No new ROM, CI or hardware.
+
+### Qualified O2 rekey — 2026-12-04
+
+- [x] Selected heater rekey: 4/4 actual instruction paths reach Main, retained checksum matches, ADC/TOC2 model no early reads/aborts; confirms97D2->FB8B->RESET. Seeded qualified entry/counter, explicit ACK input, no accepted IRQ or COP expiry. [Canonical bench report](https://github.com/DDex89/ECU-Test-Bench/blob/450e76baf9829a6e75ca5de486bad64e7a9c6e01/profiles/FCC_C4_HEATER_REKEY.md), FCC-C4/5007033/O2-REKEY-01.
+- [ ] Remaining O2 state3/4/5 natural progression, rekey during waits, ADC stall/COP; next EEPROM failure/partial-write and strict integrated MAP/IRQ/COP. No firmware, CI, hardware.
