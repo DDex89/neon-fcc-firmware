@@ -6,7 +6,7 @@
 
 - RESET $8DEB: SEI, SP=$04FF; OPTION=$B9, TMSK2=$11, BPROT=0, PACTL conditional on PA7, HPRIO=$22, OC1M=0, TCTL1/TCTL2=$2A/$1A, CFORC=$38. Temp0..2 cleared; $5FEF computes unsigned byte sum of $0005..0036 (50 bytes) and $0100..014D (78 bytes). Max $7F80, no CRC. D compared with $0003..0004 (BYTE03). X=$AAA5 on match, 0 on mismatch, saved Temp3. At $8E47 common path initializes external I/O then copies Temp3 to BYTE03 and selects warm if marker equals $AAA5. Zero RAM and zero stored sum pass. Compensating changes can collide. The existing annotation claiming an additional pre-existing signature is misleading for RESET.
 - MainSubLoop writes $AAA5 to BYTE03 under SEI/CLI after shutdown check and thermostat check, not the computed sum. This value is impossible as a valid checksum. A true RESET with that marker still present must take cold branch. Not a blanket claim about all watchdog sources or all resets before main.
-- Trap_IRQ $8D9B (common entry $8D9D): records cause OR BYTE00, copies word at 8,X after TSX to Temp1/BYTE01 (exact frame semantics open), sets SP=$04FF and reinitializes hardware, sets BitFlags_AIS=02, copies existing BYTE03 to Temp3, tests marker and branches to $8E47 without checksum. Trap with $AAA5 reaches warm path; with other values reaches cold defaults. Non-maskable and watchdog vector routes need separate exact mapping; do not conflate with physical RESET.
+- Trap_IRQ $8D9B (common entry $8D9D): records cause OR BYTE00, copies word at 8,X after TSX to Temp1/BYTE01 (see follow-up: not the saved PC for a standard interrupt frame), sets SP=$04FF and reinitializes hardware, sets BitFlags_AIS=02, copies existing BYTE03 to Temp3, tests marker and branches to $8E47 without checksum. Trap with $AAA5 reaches warm path; with other values reaches cold defaults. Non-maskable and watchdog vector routes need separate exact mapping; do not conflate with physical RESET.
 - Warm clearing loops: $0037..00FF, $014E..02FF. Cold: $000B..00FF and $0102..02FF, after explicit MINTHR, knock default, AIS DF, timer 80, error erase and $0101=FF. Both clear stack-region via TSX/decrement through $0438; effective upper bound depends on SP semantics. Retained ranges are checksum coverage, not a promise of byte-for-byte preservation: BitFlags_AIS and other retained fields are explicitly modified during startup.
 - Common initialization: external $0400 register offset/value table at $8E2F; SPI and SCI, watchdog, ADC (MAP/BARO, O2, VBAT, coolant, charge, ambient/battery, ASD, TPS), RPM scale bounds, OBD monitor init, conditional prime PW writes to $0424/$0428/$042C/$0430, timer flags/masks and TOC1=TCNT+10, jump SetupMainLoopCounter. No physical injector delivery or timing inferred.
 
@@ -36,3 +36,24 @@ Exact C1/C2/C3/C4/C4+AIS binary identity and diff for these regions; complete tr
 - [src/code/14_rom_checksum.asm](../../src/code/14_rom_checksum.asm) — blob 89cfcd6d3d46053d2fa4f57c575bc1351df742bd
 - [src/code/13_drb_sci_diag.asm](../../src/code/13_drb_sci_diag.asm) — blob 2bafdc8d9a445a83891a9b747969a6659c893c5b
 - [src/code/11_ccd_data.asm](../../src/code/11_ccd_data.asm) — blob 17db50d4dbe7e57068e83b95f80b88e6d7974e2d
+
+
+## Follow-up — reset vectors and trap diagnostic frame (2026-12-04)
+
+Source-only evidence, no new emulator or hardware run. Compared instructions and labels (comments/whitespace removed) of 21_isr_misc.asm and 37_vectors.asm across B4CC, B559, B4F3 and B4C2. B559 and B4F3 match B4CC in both modules; B4C2 trap body differs only in ORG (-$31), vector labels same with relocated literal clock/reset vectors. No C-series binary equivalence claim.
+
+| Vector | B4CC/B559/B4F3 | B4C2 | Cause |
+|---|---|---|---|
+| FFD6/FFD8/FFF0 | 8D7F | 8D4E | 01 SCI/SPI/RTI |
+| FFE6 | 8D97 | 8D66 | 40 OC2 |
+| FFF2 | 8D9B | 8D6A | 80 IRQ |
+| FFF4 | 8D83 | 8D52 | 02 XIRQ |
+| FFF6 | 8D93 | 8D62 | 20 SWI |
+| FFF8 | 8D8F | 8D5E | 10 illegal opcode |
+| FFFA | 8D87 | 8D56 | 04 COP reset |
+| FFFC | 8D8B | 8D5A | 08 clock monitor reset |
+| FFFE | 8DEB | 8DBA | normal RESET |
+
+Common Trap entry ORs cause into BYTE00, reads TSX / LDD 08,X into BYTE01/02, resets SP, enters common init. Motorola M68HC11RM Rev6.1 (https://www.nxp.com/docs/en/reference-manual/M68HC11RM.pdf), printed pp.168,572,594: TSX = SP+1, nine-byte interrupt frame gives PCH at X+7 and PCL at X+8. Therefore LDD 08,X reads PCL followed by a byte outside the frame for a standard interrupt entry, not the saved PC. Example with saved PC 1234 and adjacent byte 56: recorded 3456. COP and clock monitor are reset sources, not ordinary frame-producing interrupt entries: do not interpret their recorded word as PC. External reset circuit can affect source-vector selection; physical verification open. Both COP/clock vectors still select the software marker path, with retention conditional on BYTE03=AAA5 and actual RAM contents. Do not confuse with the normal FFFE checksum path.
+
+This is a diagnostic correctness candidate, not a demonstrated operational failure; no firmware correction authorized. A trap test should check cause accumulation, ordinary IRQ frame offset, reset-type entry without fabricated IRQ frame, marker valid/invalid and stack reset, then use existing ECU-Test-Bench CPU infrastructure. No duplicate emulator. Exact silicon and board reset behavior, Enhanced binary equivalence, retained BARO and qualified O2 shutdown timing remain open.
