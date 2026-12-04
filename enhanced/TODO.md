@@ -467,3 +467,9 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] Fault outer-loop 65536 mask/carry, 256 countdown, 4080 arrival fixtures, zero mismatch; 278528 local mask windows 8 E; handler durations stubbed, Temp3/4 preservation open. [Verifier](engine-test/rev-c4-experiment/verify_main_fault_scan_correlated.mjs).
 - [x] Re-run selected main CFG on C4+DTC and C4+DTC+sentinel, identical timing rows; 55/55 main 6514..68013 E, first AA to second 2956..36788, second to RTS3414..31081. F 994..13196 E, sentinel fallthrough 130505->0 on candidate. No IRQ-inclusive WCET or full regression.
 - [ ] Actual I-state and scratch lifetime, including 5C2F Temp3/4, nested IRQ/P0 COP interleavings, elapsed Main/F pacing/COP; active DRB/shutdown, DTC atomic and latest full regression. Keep guard, separate AIS/RPM, no working ROM/OEM/calibration changes or CI/BIN/XDF.
+
+### IRQ scratch / reset I-state — 2026-12-04
+
+- [x] Inventory 10 normal vectors and 4 TIC1 phases on sentinel candidate; no direct F4..F8 writes in explored graph, Var_005B direct writers 7DAC/8921/8926 mask89. Indexed writes and 1AC4/B47A/B490/B4A1 remain open. [Audit](engine-test/rev-c4-experiment/irq-scratch-reset-i-audit.md).
+- [x] Reset call/return I-state 1909 states: E2B6 CLI before 92BD; first main entry I=0 in selected normal path. Reset HPRIO22, main HPRIO2B write at6745 with I=0 cannot update PSEL under HC11E documented rules; PAI priority remains conditional on MCU variant/no intervening writer. Actual readback/subsequent pass proof open. P0 tail FEE0/FEEF I-aware; no nesting claim.
+- [ ] Resolve indexed write aliases and remaining IRQ dispatch, prove Temp3/4 preservation, subsequent Main I-state and HPRIO, COP/heartbeat interleaving incl P0 and dynamic elapsed scheduler. Active DRB/shutdown, DTC atomic, full regression and bench remain open. No working ROM/OEM/calibration changes or CI/BIN/XDF; AIS/RPM separate.
