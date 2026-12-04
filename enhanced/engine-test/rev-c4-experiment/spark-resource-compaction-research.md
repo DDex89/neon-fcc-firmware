@@ -26,3 +26,8 @@ Combined selected foreground regression complete, not whole Main/IRQ or placemen
 - [IRQ evidence](https://github.com/DDex89/ECU-Test-Bench/blob/0b6b2218503a0670165f07543422b1d9a0915fcd/profiles/FCC_C4_SPARK_COMPACTION_IRQ.md): 212 boundary-event pairs,152 local timer-event pairs,616 accepted/restored IRQs,670 grouped checks. Jointly admitted local Commit +3 E, Discard0; four endpoint admission differences require caller continuation, not proven event loss. [Runner](https://github.com/DDex89/ECU-Test-Bench/blob/d88ca90004f76fe8e204b19c97ef9a46f7bfa082/tools/probe_fcc_c4_compaction_irq.mjs).
 
 Next compare uninterrupted caller continuation and compare deadlines. Prefer three timing-neutral-or-faster changes as qualification control (16 newly recovered bytes); keep Snapshot +3 E optional until proven. No allocation, firmware or hardware changes.
+
+## Owner decision and native caller continuation
+
+- [Optional Snapshot TODO](https://github.com/DDex89/neon-fcc-firmware/commit/48b6aaf539c193c697e66fc95580d157457f7ece): ? necessary at all; two bytes only, deferred unless needed for actual placement. Retain original cleanup in main candidate.
+- [Caller evidence](https://github.com/DDex89/ECU-Test-Bench/blob/754eecb60c23e1336198294bce5f22fd54658bfb/profiles/FCC_C4_SPARK_COMPACTION_CALLER.md): three-change candidate, actual 935A through next FB10 call to9360. 144 pairs,432 bounded completion checks,212/180 IRQs accepted/restored; 24 IRQ order/count differences and12 endpoint field differences, including events beyond earlier candidate cutoff. Minimum selected forward Compare distances679/667 ticks, not physical deadline qualification. Next common absolute horizon; no allocation or firmware change.
