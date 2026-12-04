@@ -14,3 +14,9 @@ Combined potential 18 additional bytes, not a combined image or qualified alloca
 - [Row0 comparison](https://github.com/DDex89/ECU-Test-Bench/blob/0078298ca36617641cb491fad96960166fc832e6/profiles/FCC_C4_SPARK_ROW0_COMPACT.md): existing 18-byte zero gap relocated to FF1C..FF2D, no code-size reduction, no selected timing or stack delta. Shared helper optional: six additional bytes, 11 E and two stack bytes extra. 16384 conditions,98304 grouped checks zero mismatch. [Runner](https://github.com/DDex89/ECU-Test-Bench/blob/9cb0b94e126eedd27b2b12ae466099ed52733fcf/tools/probe_fcc_c4_row0_compact.mjs).
 
 Prefer layout-only, do not double-count existing 18-byte gap as new savings. Total new code bytes remain 18, or 24 with optional shared helper; no combined or IRQ qualification yet. Next combined regression and actual interrupt/reference qualification.
+
+## Combined regression
+
+- [Combined evidence](https://github.com/DDex89/ECU-Test-Bench/blob/760c7635f1d7b2c47b7961780c6b74c8f6b823c0/profiles/FCC_C4_SPARK_COMPACTION_COMBINED.md): all four preferred variants tested together in memory, 93 changed bytes, no non-checksum overlap or calibration changes, checksum33. 2016 full selected Fuel/Spark pairs,10080 checks zero mismatch, 224 cold off-idle cases complete with reused 18:E0 model fix. Fuel -7 E commit/-10 E discard, Spark0. Four disjoint candidate runs total45 bytes,18 newly recovered. [Runner](https://github.com/DDex89/ECU-Test-Bench/blob/8db20a88f7639d8c2f197baf386e61136cff2815/tools/probe_fcc_c4_compaction_combined.mjs).
+
+Combined selected foreground regression complete, not whole Main/IRQ or placement qualification. Next pending TIC1/OC1 and compare-deadline checks. No firmware image emitted, no default builder changes or allocation.
