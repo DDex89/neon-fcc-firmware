@@ -519,3 +519,9 @@ This section takes precedence over historical next-step entries above; completed
 
 - [x] Reuse existing source reset/retention audit, previous Enhanced-255 SIL and C4 BARO helper suite; new C4+DTC vs sentinel+ISO-Y actual selected boot replay in ECU-Test-Bench: 132 cases/image, 11 vectors, all boot, 44 warm/4 trusted BARO, no oracle mismatch. All 12 IRQ Trap fixtures 01FD=C4->00. [Primary report](https://github.com/DDex89/ECU-Test-Bench/blob/5e7a3514b10fb711a74630028a6153cd349bf67d/profiles/FCC_C4_RESET_DELTA.md).
 - [ ] P0 remaining: exact C4 key-off/rekey retained RAM round trip, qualified O2 shutdown/ADC/link path, EEPROM writer domain, physical reset/atmosphere, full strict dynamic IRQ/COP replay. No firmware or OEM changes, CI, binary publication or hardware.
+
+### Shutdown/EEPROM common evidence — 2026-12-04
+
+- [x] Selected shutdown round trip: 8 scopedRAM +24 FDIV sensitivity conditional runs complete, 4458 retained checksum; 16 strict/ADC-only attempts stop at6175, no strict qualification. Composite exact SHA 81166be772a3835f734412d059c1578199bce5b3bbf25b17e0ec660ce7cbbe13 independently matched. [Canonical Test-Bench report](https://github.com/DDex89/ECU-Test-Bench/blob/89b949f891f377222af9b2cb4536bb4ab61cd37a/profiles/FCC_C4_SHUTDOWN_DELTA.md), existing research ID FCC-C4/5007033/SHUTDOWN-EEPROM-02.
+- [x] Selected composite EEPROM writer:106496 cases/607488 checks, no mismatch, all B600..B6FF offsets; synthetic commit on enable. Countdown3->1, continuation holds3, odd pass skip. Retain separate DRB producer cases; do not add overlapping coverage counts.
+- [ ] P0 next: qualified O2 heater/rekey (ADC/Link/TOC2), EEPROM failure/partial-write/power-loss, actual MAP producer and strict IRQ/COP integration. No new ROM, CI or hardware.
