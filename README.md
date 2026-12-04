@@ -143,3 +143,5 @@ at your own risk.
 ## Shared research references
 
 See [RESEARCH_REFERENCES.md](RESEARCH_REFERENCES.md) for architecture-scoped research evidence and the cross-project register.
+
+[Current Stock-first S01 worklist](https://github.com/DDex89/ECU-Test-Bench/blob/main/STOCK_S01_WORKLIST.md#fcc--hc11): selected stock evidence, remaining exact-ROM execution and deferred physical gates.
