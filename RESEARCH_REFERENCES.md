@@ -122,3 +122,7 @@ Next: SubLoop C I-state witness/HPRIO acceptance; reset/retained/shutdown delta;
 ### FCC-stock/S01/CRANK-SOURCE-12 — 2026-12-04
 
 [Primary source evidence](https://github.com/DDex89/ECU-Test-Bench/blob/3c1beaae5bb73fbd2dbb4929c36680cdd3ab4ac1/profiles/FCC_STOCK_S01_CRANK_SOURCE.md): four stock families, 181 identical normalized lines each (724 total), CODE8059_MM through selected L8182 publication span; local SEI/check/publication/CLI distinction from selected CCD/DRB windows. Static only, no new execution or defect count. Calibration and continuous caller/IRQ reachability remain open. F04 only; F01–F03 unchanged. Reuse existing 630 fixtures. No firmware/calibration/XDF/CI/hardware changes.
+
+### FCC-stock/S01/CRANK-PUBLISH-13 — 2026-12-04
+
+[Primary execution evidence](https://github.com/DDex89/ECU-Test-Bench/blob/25afcf78d415651f60c119cd48c811819d8aa878/profiles/FCC_STOCK_S01_CRANK_PUBLISH.md): 4800 selected 813A suffix cases, 28848 grouped checks, zero mismatch; 48 publications all I-masked,72 increment-only,4680 other,1920 diagnostic entries (subset),135 E maximum per ROM. Both reconstructed B4CC ROMs match; fetched blob IDs checked, fresh SHA256 not performed in session. [Saved hash-gated CLI](https://github.com/DDex89/ECU-Test-Bench/blob/35579d2b235c6169a91c67e359fbfbeb831e9948/tools/probe_fcc_stock_s01_crank_publish.mjs) not independently launched. Reuse CRANK-SOURCE-12 and prior 630 fixtures. Upstream continuous crank/IRQ, CCD/DRB, Link and natural shutdown remain open. No new defect, firmware, calibration, XDF, CI or hardware changes.
