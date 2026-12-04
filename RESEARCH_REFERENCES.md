@@ -34,3 +34,7 @@ The [canonical register](https://github.com/DDex89/ECU-Test-Bench/blob/b2d5715d2
 - CPU16 stock and ReCore own their exact-ROM results, including 05269854 PIT/counters and the separate ReCore development branch. Reuse test methods, producer/consumer and stack ownership contracts; never transplant addresses, flag encodings, option layouts, cycle counts or calibration between architectures.
 
 Next: SubLoop C I-state witness/HPRIO acceptance; reset/retained/shutdown delta; integrated replay including actual COP sequence/expiry, stack high-water and IRQ deadlines; active diagnostics, shared state and DTC atomicity. New optimization or application of isolated candidates deferred until complete functional map and review. No CI, hardware or firmware changes in reconciliation.
+
+## FCC trap vector/frame follow-up — 2026-12-04
+
+[FCC-HC11/5007033/RESET-TRAP-FRAME-01](https://github.com/DDex89/neon-fcc-firmware/blob/f4a3976f4b8af1babd5b2150606e732004eec4a3/docs/en/reset-retention-audit.md): Normal FFFE checksum vs COP FFFA / clock FFFC marker path; TSX LDD 08,X records PCL plus adjacent byte for ordinary IRQ. C-series equivalence and physical reset pending. Source docs EN/RU, routine annotations, Wiki DokuWiki source and targeted static HTML corrected. Full exporter and generated ASM comments not regenerated. No CI or firmware changes. Existing bench owns dynamic trap/reset tests; reuse its CPU, do not create another emulator.
