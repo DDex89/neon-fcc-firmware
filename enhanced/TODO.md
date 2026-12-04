@@ -505,8 +505,12 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 This section takes precedence over historical next-step entries above; completed historical evidence is retained. Consult [canonical register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md) and [FCC references](../RESEARCH_REFERENCES.md) before starting a subsystem. Pin exact ROM/revision and only run new work for an uncovered condition or changed bytes.
 
 - [x] Reconcile six repos and register current FCC candidate 219/219 selected indexed writes, stack/I-state and independent Enhanced-255 DRB evidence. No new execution or firmware changes in this sync.
-- [ ] P0 static: prove SubLoop C I=1 exit witness/feasibility and HPRIO writer/acceptance sequence. Close state predicates, not repeated generic CFG.
+- [x] P0 static (selected normal C4 paths): C timer codes1/2 exclude mask80; 8192 total/1024 C input cases, C exit I=0 for both inputs, A-H preserve I=0. Normal Reset/Trap HPRIO22 and Main2B with I=0; PAI remains promoted under HC11E rule. Global diagnostic/indirect writer and hardware readback remain open. [Audit](engine-test/rev-c4-experiment/subloop-c-hprio-state-audit.md).
 - [ ] P0 reset/shutdown: import existing bench cold/warm/save/rekey/corruption results; compare exact C4 deltas and remaining retained RAM/EEPROM, reset/trap and mask transitions.
 - [ ] P0 integration: reuse ECU-Test-Bench binary CPU, engineProbe and irqDevice. Pin exact C4 and separate overlay hashes, disable unintended Enhanced-255 overlays and FDIV override; qualify device semantics and log actual stack, PC, masks, COP/heartbeat and compare/capture deadlines. One dynamic evidence owner, no parallel simulator.
 - [ ] P1 open coverage: active DRB/ISO (generic RAM access, shared scratch, DTC atomicity), counter/phase lifetime and actual 8041 selection, cave/ABI and full cross-overlay regression; distinguish selected static coverage from hardware/whole-ROM acceptance.
 - [ ] P2 optimization only after dependency map reviewed, one candidate at a time. No firmware changes, CI, BIN/XDF publication or hardware until separately authorized; positive-gauge guard remains, AIS/RPM separate, 8000 RPM active fuel unqualified.
+
+### C/HPRIO reconciliation — 2026-12-04
+
+- [x] Selected false C masked return eliminated by actual 5FC3 timer arguments; 1475 graph states per input I, 11-byte peak unchanged. Existing Test-Bench irqDevice already gates PSEL writes on I; reuse for dynamic validation. PAI-first primary normal profile, OC1-first sensitivity. No new firmware or CI. Next P0 reset/shutdown exact C4 delta, then shared SIL/COP.
