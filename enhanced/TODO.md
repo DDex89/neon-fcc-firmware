@@ -530,3 +530,8 @@ This section takes precedence over historical next-step entries above; completed
 
 - [x] Selected heater rekey: 4/4 actual instruction paths reach Main, retained checksum matches, ADC/TOC2 model no early reads/aborts; confirms97D2->FB8B->RESET. Seeded qualified entry/counter, explicit ACK input, no accepted IRQ or COP expiry. [Canonical bench report](https://github.com/DDex89/ECU-Test-Bench/blob/450e76baf9829a6e75ca5de486bad64e7a9c6e01/profiles/FCC_C4_HEATER_REKEY.md), FCC-C4/5007033/O2-REKEY-01.
 - [ ] Remaining O2 state3/4/5 natural progression, rekey during waits, ADC stall/COP; next EEPROM failure/partial-write and strict integrated MAP/IRQ/COP. No firmware, CI, hardware.
+
+### EEPROM failure / reset queue follow-up — 2026-12-04
+
+- [x] [Bench failure audit](https://github.com/DDex89/ECU-Test-Bench/blob/a2d5061810e4131785a7ae8cf9ba66e5bb21b01d/profiles/FCC_EEPROM_FAILURE_AUDIT.md): 48 selected C3 writer/fault fixtures, 72 interrupted-writer/reset fixtures. Shared DTC slot/59.2 dependency, 66 pending requests cleared by reset. No physical EEPROM timing or whole-composite proof.
+- [ ] Remaining EEPROM: slot reclamation, multi-byte producers, composite fault-helper and active diagnostics, physical brownout. O2 heater state3/4/5 and rekey remain with existing agent; do not duplicate. Coordinate strict MAP/IRQ/COP integration. No firmware, CI or hardware.
