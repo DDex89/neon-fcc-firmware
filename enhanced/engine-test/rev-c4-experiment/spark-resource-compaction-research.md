@@ -1,0 +1,10 @@
+# C4 Spark resource compaction — research index (2026-12-04)
+
+Not a release, not a reservation of RAM or ROM. The evidence owner is ECU-Test-Bench; do not duplicate or rerun unchanged matrices. Default C4 builder, firmware, calibration and XDF are unchanged.
+
+- [Resource ownership survey](https://github.com/DDex89/ECU-Test-Bench/blob/50a32eff56bc5d6e1766f282a34d4a98e3dd9e2a/profiles/FCC_C4_SPARK_RESOURCES.md): reject FASTDAX and LD045 padding; 046A remains conditional because of DRB aliases.
+- [StartFuel](https://github.com/DDex89/ECU-Test-Bench/blob/fecad877d6e2d78a2f0b248bf4ed02cb960b3e07/profiles/FCC_C4_SPARK_RECLAIM.md): five extra bytes, selected -10 E; dead stack return residue differs.
+- [Snapshot cleanup](https://github.com/DDex89/ECU-Test-Bench/blob/5ceaad97624074958a6c7fe7dd473679c8aaa1ac/profiles/FCC_C4_SPARK_SNAPSHOT_COMPACT.md): two extra bytes, +3 E before CLI on commit; lower priority pending timing.
+- [FeedbackGuard](https://github.com/DDex89/ECU-Test-Bench/blob/a5bfba2fa57dff48742eab4eae26d27e354a6d33/profiles/FCC_C4_SPARK_FEEDBACK_COMPACT.md): eleven extra contiguous bytes at DF3D..DF47, zero selected timing delta, 20224 paired conditions and 101120 checks. No change to flag-write sequence. [Runner](https://github.com/DDex89/ECU-Test-Bench/blob/326a95991f5375c7b0adffdd6da7a3f307b4c7ac/tools/probe_fcc_c4_feedback_compact.mjs).
+
+Combined potential 18 additional bytes, not a combined image or qualified allocation. Preserve existing Stock-first worklist and research register at [ECU-Test-Bench](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md). Next Row0Signed/Unsigned size screen, combined native IRQ timing/indirect references, independent Spark validity ownership. No engine or flash approval.
