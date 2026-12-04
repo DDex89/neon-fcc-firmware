@@ -555,3 +555,8 @@ One active functional node until scoped software/SIL closure; only critical bloc
 ### FCC-HC11/5007033/O2-FEEDBACK-01 — 2026-12-04
 
 [Primary bench evidence](https://github.com/DDex89/ECU-Test-Bench/blob/406bd3e8d049aa4e2f9e14622edbb56c8c92d486/profiles/FCC_O2_FEEDBACK_AUDIT.md): 262144 signed O2 update cases across normal/negative inhibit/diagnostic override/invalid BARO; zero mismatch. Actual C3 write guard included. Normal ADC, closed loop, adaptive fuel and idle spark dependency map; B559 two table pointers differ; other factory families call OBD scheduler absent B4CC. EE.0 shared with active legacy O2 diagnostic. Independent feedback slice within active O2 node. Heater dynamics, retained status and ISO PID publication remain with existing agent, no overlap with their commits ea66e54/1032bb73. EEPROM/EMR deferred under current sequential closure rule. No firmware/CI/hardware. Next coordinate normal feedback/adaptive proof and remaining O2 node closure.
+
+### O2 accepted OC1 and stalled ADC — 2026-12-04
+
+- [x] Selected direct O2 sample interleaving:56/56 incl8 controls,1248 accepted OC1, zero protected scratch/register/ADC mismatch. CCF stall:8 cases over4 poll sites, no COP service after stall for >163840 E; actual expiry not modeled. [Canonical report](https://github.com/DDex89/ECU-Test-Bench/blob/a810d047642240884db4e6063ad2586c888852ba/profiles/FCC_C4_O2_OC1_ADC.md), FCC-C4/5007033/O2-OC1-ADC-01.
+- [ ] Active O2: full qualified lifecycle accepted OC1, Link stuck-high/rekey during waits, actual COP expiry/reset and natural duration; reuse C3 O2-FEEDBACK-01 and check composite delta/adaptive pressure/timer ownership, active/dormant diagnostics. EEPROM deferred; no firmware/CI/hardware.
