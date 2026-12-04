@@ -8,3 +8,9 @@ Not a release, not a reservation of RAM or ROM. The evidence owner is ECU-Test-B
 - [FeedbackGuard](https://github.com/DDex89/ECU-Test-Bench/blob/a5bfba2fa57dff48742eab4eae26d27e354a6d33/profiles/FCC_C4_SPARK_FEEDBACK_COMPACT.md): eleven extra contiguous bytes at DF3D..DF47, zero selected timing delta, 20224 paired conditions and 101120 checks. No change to flag-write sequence. [Runner](https://github.com/DDex89/ECU-Test-Bench/blob/326a95991f5375c7b0adffdd6da7a3f307b4c7ac/tools/probe_fcc_c4_feedback_compact.mjs).
 
 Combined potential 18 additional bytes, not a combined image or qualified allocation. Preserve existing Stock-first worklist and research register at [ECU-Test-Bench](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md). Next Row0Signed/Unsigned size screen, combined native IRQ timing/indirect references, independent Spark validity ownership. No engine or flash approval.
+
+## Row0 layout follow-up
+
+- [Row0 comparison](https://github.com/DDex89/ECU-Test-Bench/blob/0078298ca36617641cb491fad96960166fc832e6/profiles/FCC_C4_SPARK_ROW0_COMPACT.md): existing 18-byte zero gap relocated to FF1C..FF2D, no code-size reduction, no selected timing or stack delta. Shared helper optional: six additional bytes, 11 E and two stack bytes extra. 16384 conditions,98304 grouped checks zero mismatch. [Runner](https://github.com/DDex89/ECU-Test-Bench/blob/9cb0b94e126eedd27b2b12ae466099ed52733fcf/tools/probe_fcc_c4_row0_compact.mjs).
+
+Prefer layout-only, do not double-count existing 18-byte gap as new savings. Total new code bytes remain 18, or 24 with optional shared helper; no combined or IRQ qualification yet. Next combined regression and actual interrupt/reference qualification.
