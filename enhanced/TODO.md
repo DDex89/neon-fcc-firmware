@@ -480,3 +480,9 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] Include service1/2 PID table targets and B47A/B490/B4A1 signed/unsigned targets; all ten normal IRQ graphs no open transfer with conditional target sets. OC1 1862 nodes/81 indexed sites, TIC1 2584/124. Validation-to-use and stack provenance still open.
 - [x] Eight small IRQs: 14/14 indexed writes resolve to peripheral addresses, no overlap F4..F8/005B/0486. [Verifier](engine-test/rev-c4-experiment/audit_small_irq_index_alias.mjs).
 - [ ] Large IRQ index/stack alias (205 graph sites), full scratch/ISO state lifetime, subsequent I/HPRIO, P0 COP/heartbeat and elapsed dynamic IRQ/Main/F pacing. Active DRB/shutdown, DTC atomic, full regression and bench open. No working ROM/OEM/calibration/CI/BIN/XDF changes; AIS/RPM separate.
+
+### Large IRQ index provenance / ISO DTC Y lifetime — 2026-12-04
+
+- [x] Conservative index interval + callee may-write summaries: 161/205 selected large IRQ indexed sites qualified; bounded erase loops 5465/5470 add2 =>163/205 (OC1 47/81, TIC1 116/124), no protected overlap among qualified sites. [Audit](engine-test/rev-c4-experiment/large-irq-index-iso-y-audit.md).
+- [x] New conditional ISO service03 Y lifetime witness: DTC response leaves Y=ToggleBits ROM, returns through1448 to AIS using Y as0400; 46 selected single-bit DTC fixtures (26 ROM-bit-set /20 clear), examples 0136 mask02 code0340 -> YD9E3, 0138 mask02 code0403 -> YD9E5. [Verifier](engine-test/rev-c4-experiment/verify_iso_dtc_y_lifetime.mjs). Not full CPU/physical reachability, no ROM corruption claim or patch.
+- [ ] Priority: full diagnostic Y/ABI trace, evaluate isolated preserve/reload candidate, remaining 42 large index sites incl 8 TIC1 stack/pointer writes and ISO buffer bounds; prove Temp3/4 and subsequent I/HPRIO, COP/heartbeat and elapsed scheduler. Active DRB/shutdown, DTC atomic/full regression/bench open; no production ROM/OEM/calibration, CI/BIN/XDF or AIS/RPM changes.
