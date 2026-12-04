@@ -21,10 +21,7 @@ Disables interrupts, puts the stack at $04FF and programs the 68HC11 system regi
 BPROT (EEPROM unprotected), PACTL, HPRIO, OC1M, TCTL1/TCTL2 (output-compare pin actions and input
 capture edges) and CFORC.
 
-It then decides between a cold and a warm start. CountRamValuesFrom05to38 sums the RAM that holds
-adaptive memory, fault codes and learned values; if that sum matches the stored copy and the
-signature $AAA5 is present, the RAM is kept (warm start after a trap). Otherwise RAM is cleared and
-defaults are loaded (MINTHR from MTHRMX, default knock average, AIS position, fault codes erased).
+RESET sums retained RAM with CountRamValuesFrom05to38 and compares BYTE03/04. A match generates marker $AAA5 and selects warm retention; otherwise cold defaults are loaded. $AAA5 is not a valid sum (maximum $7F80). Trap recovery tests the existing marker separately.
 
 Next it initialises the external I/O device at $0400 from the (offset, value) table that follows
 the code, sets up the SCI/SPI pins on port D, kicks the COP watchdog, starts the first A/D
@@ -57,11 +54,7 @@ Output compare 2 interrupt trap (cause code $40). OC2 is used as an output, not 
 ## 8D9B Trap_IRQ
 Common trap handler; the IRQ pin itself enters here with cause code $80. [reviewed]
 
-ORs the cause bit into BYTE00 and copies a word from the interrupt stack frame (intended as the
-interrupted program counter) to BYTE01/BYTE02, so the fault can be read out later. It then resets the stack and repeats the
-hardware initialisation of ResetInterrupt; because RAM is not cleared on this path, the warm-start
-check keeps adaptive memory and fault codes. (The original disassembly called this routine
-"Interrupt_CrankSensor_Signal"; the crank sensor is handled by Isr_TIC1_CrankEvent.)
+ORs the cause into BYTE00. TSX sets X=SP+1; LDD 08,X reads the saved PCL and adjacent byte, not full PC, for a standard 9-byte interrupt frame. COP/clock reset entries have no ordinary interrupt frame. Resets SP and enters common init; warm retention requires existing BYTE03=$AAA5, without computing the checksum. The crank sensor is handled by Isr_TIC1_CrankEvent.
 
 ## 1219 Isr_TOC1_Periodic
 Output compare 1 interrupt: periodic tick every $03B9 timer counts (about 1.9 ms). [reviewed]
