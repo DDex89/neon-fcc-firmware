@@ -595,3 +595,9 @@ One active functional node until scoped software/SIL closure; only critical bloc
 - [ ] Maintain documented distinction between metadata consistency, source evidence, functional qualification and physical validation.
 
 Active research remains prioritized: close outstanding functional and evidence gaps; RAM-OWNERSHIP-49 remains 30/42 with 12 outstanding rows and no qualified additional ROM. Emulator qualification proceeds separately. No new allocation, production firmware, ASM, FLASH, XDF, calibration, CI or hardware changes authorized by this documentation item.
+
+## Deferred B4C2 physical part-number provenance — owner decision, 2026-12-05
+
+- [ ] When an actual ECU labeled 5269646 becomes available, independently document its physical part number and read-only image identity; compare against the owner-supplied archive labeled 5289646 and the existing 5269646 manifest. If an ECU labeled 5289646 becomes available, perform the same provenance comparison. Determine whether these are distinct part numbers or whether the third-party archive/manifest labeling is mistaken. Preserve archive/member names as supplied (5289646), and keep the manifest association with 5269646 explicitly separate from verified physical hardware identity. Existing size/SHA-256 match remains valid; neither labeling hypothesis is established by that match alone. Low priority, opportunistic hardware audit; does not invalidate F01 reference-content acceptance or block ongoing research. No firmware or calibration modifications.
+
+Evidence: [F01 reference intake](https://github.com/DDex89/ECU-Test-Bench/blob/8f80581cd5a9615937a7889e131fc8a0526358cb/profiles/FCC_STOCK_F01_REFERENCE_INTAKE.md).
