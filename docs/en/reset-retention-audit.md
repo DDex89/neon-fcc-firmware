@@ -316,3 +316,12 @@ The [live cross-project worklist](https://github.com/DDex89/ECU-Test-Bench/blob/
 ### FCC-stock/S01/RESET-CONTRACT-55 — 2026-12-05
 
 [Evidence](https://github.com/DDex89/ECU-Test-Bench/blob/e67f351e2bfd0d008c02c2fcfb4283e7ccd4e797/profiles/FCC_STOCK_S01_RESET_CONTRACT.md): separate opt-in synthetic initialization contract, explicit CCR known mask/seed, INIT and SPCR backing bytes, two BAUD alternatives, no change to existing CPU/core/peripheral defaults. [Test](https://github.com/DDex89/ECU-Test-Bench/commit/95d0165a37329f816de6feab746d02dbe99d5843), 2048 synthetic cases,57348 new native assertions PASS; eight pinned source identities verified. Prior extended311257 + word221408 + scope1194 assertions reproduced unchanged (533859 repeated); total591207 across four native invocations. Selected initialization differences closed only in opt-in fixture; BAUD hardware ambiguity, actual MCU reset, physical retention and ordinary firmware operation remain open. No stock ASM/ROM/FLASH/BIN/calibration/XDF/CI/hardware changes. S01/F04 OPEN.
+
+### FCC-stock/S01/RESET-INTEGRATION-56 — 2026-12-05
+
+[Evidence](https://github.com/DDex89/ECU-Test-Bench/blob/7b8684bba750b558f5877cc56e85db84f6ba99e8/profiles/FCC_STOCK_S01_RESET_INTEGRATION.md): reusable opt-in bounded synthetic NOP fixture, [module](https://github.com/DDex89/ECU-Test-Bench/commit/64b7764770309f1c42cd7feb5885d5870008391a), [test](https://github.com/DDex89/ECU-Test-Bench/commit/5b76435cc164bb9d2592ee5508b5f5a0712720df). Native Node v22.16.0:65536 contract parameter cases,96 paired fresh-instance cases,67176 new assertions PASS; local/published blobs match. Prior591207 assertions reproduced unchanged,658383 total across five invocations. Existing core/models/callers unchanged; not actual MCU RESET. S01/F04 OPEN.
+
+
+### FCC-stock/S01/RESET-EVIDENCE-57 — 2026-12-05
+
+[Inventory](https://github.com/DDex89/ECU-Test-Bench/blob/7b8684bba750b558f5877cc56e85db84f6ba99e8/profiles/FCC_STOCK_S01_RESET_INTEGRATION.md): separated qualified synthetic initialization/timebase/local SCI reset from physical reset causes, BAUD ambiguity, register relocation/SPI, storage retention, ordinary firmware operation and physical qualification. No new hardware or stock ROM evidence. Avoid repeated nominal matrices unless model changes; optional modes remain deferred. S01/F04 OPEN; no production ASM/ROM/FLASH/BIN/calibration/XDF/CI/hardware changes.
