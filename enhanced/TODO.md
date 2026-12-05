@@ -582,3 +582,16 @@ One active functional node until scoped software/SIL closure; only critical bloc
 
 - [ ] **? StartFuel five-byte compaction — necessary?** Deferred pending actual placement necessity and timing qualification. Selected adjacent TIC1/OC1 cases show up to1132 E modeled force-output shift despite the local -10 E speedup. Do not include in preferred candidate. [PHASE0-22](https://github.com/DDex89/ECU-Test-Bench/blob/e108f6f50cae4d6e88261405d2144190b4759d8d/profiles/FCC_C4_SPARK_COMPACTION_PHASE0.md).
 - [ ] Prefer FeedbackGuard and layout-only Row0. Retain original StartFuel and Snapshot. This supersedes the preceding three-change preference; only 11 newly recovered bytes, 37 across three candidate runs (plus original single DFFF byte); no allocation yet. Qualify resource ownership, wider integrated timing, then independent Spark validity and publication. Snapshot question-mark TODO remains deferred. Stock-first separate.
+
+## Deferred calibration reference documentation — owner decision, 2026-12-05
+
+**Priority: deferred documentation backlog, not a gate for ongoing functional research.** Complete the active O2/Spark investigation and unresolved evidence gaps first; preserve the existing stock-first sequence. Do not repeat completed document searches without new sources.
+
+- [x] Baseline completeness audit: [460-row EN/RU reference audit](https://github.com/DDex89/ECU-Test-Bench/blob/d2e033dfc2f4c89780936452ba93e671b67301dc/profiles/FCC_CALIBRATION_REFERENCE_COMPLETENESS_49.md): 252 absent descriptions, 208 present descriptions copied between EN/RU, untranslated long names and descriptions, no explicit per-description source markers under the selected heuristic.
+- [x] Baseline XDF/documentation inventory: [81-position review](https://github.com/DDex89/ECU-Test-Bench/blob/d1713005936a252bea20e63c10643dcebc47969c/profiles/FCC_C3_DOCUMENTATION_REVIEW_49.json), [revision history](https://github.com/DDex89/ECU-Test-Bench/blob/6a827dbe01747e85e6dd81320852ffeecd0f0e17/profiles/FCC_C3_DOCUMENTATION_HISTORY_49.md). 34 XDF blank descriptions; 57 raw labels; 10 overlap. 20 exact reference pairs with descriptions, 2 incomplete, 59 no exact hit.
+- [ ] Complete full reference audit by functional block; establish provenance for existing 208 descriptions, fill 252 missing descriptions only from substantiated evidence, explicitly mark unresolved entries.
+- [ ] Complete documentation of the 81 XDF review candidates, including units, meanings, data types and consistency of descriptions, without guessing or changing calibration values.
+- [ ] Translate verified long names and descriptions in RU reference, retain exact symbols and preserve traceability; verify EN/RU consistency and review the final documentation.
+- [ ] Maintain documented distinction between metadata consistency, source evidence, functional qualification and physical validation.
+
+Active research remains prioritized: close outstanding functional and evidence gaps; RAM-OWNERSHIP-49 remains 30/42 with 12 outstanding rows and no qualified additional ROM. Emulator qualification proceeds separately. No new allocation, production firmware, ASM, FLASH, XDF, calibration, CI or hardware changes authorized by this documentation item.
