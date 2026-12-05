@@ -142,3 +142,7 @@ Next residual event sequence and compare/pin timing with longer horizon and next
 ## Selected adaptive owner trace
 
 - [Primary evidence](https://github.com/DDex89/ECU-Test-Bench/blob/5af8b7f32b864ba93391b7555447fdd591845599/profiles/FCC_C4_SPARK_ADAPTIVE_OWNER_TRACE.md): selected ordinary modified-flow address trace,448/448 complete including48 redirect conditions,736 observed target-site reads and448 final stack checks,1184 checks zero mismatch. Four prior open rows conditionally non-overlap; cumulative30/42 classified (15 conditional non-overlaps,15 existing owners),12 remain. Prior adaptive IRQ evidence reused, not recounted. No global alias closure, fresh hash, standalone CLI, new runner or firmware/ASM/FLASH/calibration/XDF/EEPROM/CI/hardware changes. Next residual ordinary ownership and resource gate. Stock-first separate.
+
+## Residual owner accounting and evidence gate
+
+- [Primary evidence](https://github.com/DDex89/ECU-Test-Bench/blob/3a2c19ac3d79cc1d7ed0219bafa9c1f8c45884f1/profiles/FCC_C4_SPARK_OWNER_ACCOUNTING_49.md): report-only reconciliation, 30/42 conditionally classified unchanged; residual 12 contain 7..12 finite and 0..5 partial envelopes. Exact row identities not recovered. Three RESET sites separate; 843 incomplete generic indexed sites unchanged. No new allocation, defect, ROM reconstruction/hash, native or CLI execution. Preferred 37 potential ROM bytes remain unqualified. No firmware/ASM/FLASH/calibration/XDF/EEPROM/CI/hardware changes. Stock-first separate.
