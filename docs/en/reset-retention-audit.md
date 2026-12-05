@@ -325,3 +325,12 @@ The [live cross-project worklist](https://github.com/DDex89/ECU-Test-Bench/blob/
 ### FCC-stock/S01/RESET-EVIDENCE-57 — 2026-12-05
 
 [Inventory](https://github.com/DDex89/ECU-Test-Bench/blob/7b8684bba750b558f5877cc56e85db84f6ba99e8/profiles/FCC_STOCK_S01_RESET_INTEGRATION.md): separated qualified synthetic initialization/timebase/local SCI reset from physical reset causes, BAUD ambiguity, register relocation/SPI, storage retention, ordinary firmware operation and physical qualification. No new hardware or stock ROM evidence. Avoid repeated nominal matrices unless model changes; optional modes remain deferred. S01/F04 OPEN; no production ASM/ROM/FLASH/BIN/calibration/XDF/CI/hardware changes.
+
+### FCC-stock/S01/STORAGE-EVIDENCE-58 — 2026-12-05
+
+[Evidence reconciliation](https://github.com/DDex89/ECU-Test-Bench/blob/61b5c091ada1963fdb94e9dda0fd469d2f52ff6c/profiles/FCC_STOCK_S01_STORAGE_EVIDENCE.md): reviewed existing EEPROM-02, HEATER-RETENTION-07, RESET-ADMISSION-10, EEPROM-COMPETITION-11 and RESET-EVIDENCE-57 at fc05eb6929ca69d1f978a68f9ed2cd134ded533c. Storage retention PARTIAL across the overall project, not wholly uninvestigated; previous selected execution evidence remains distinct from physical durability and full-system reset. No new firmware execution or physical qualification. S01/F04 OPEN.
+
+
+### FCC-stock/S01/HOST-SNAPSHOT-59 — 2026-12-05
+
+[Evidence](https://github.com/DDex89/ECU-Test-Bench/blob/61b5c091ada1963fdb94e9dda0fd469d2f52ff6c/profiles/FCC_STOCK_S01_STORAGE_EVIDENCE.md): isolated generic host snapshot fixture and standalone native Node v22.16.0 test,50 cases,552/552 new assertions; input/output/replacement copy isolation, explicit scratch/session/durable test-region policies, independent snapshots and rejected invalid operations without mutation. [Module](https://github.com/DDex89/ECU-Test-Bench/commit/ef2f7bbdc22616b3760be1add3f406497fcc4153), [test](https://github.com/DDex89/ECU-Test-Bench/commit/cdbf4e6dad9df5bfe0ce29081d9b767a8c78ca99); exact local and published blobs match. In-memory host test regions only, not EEPROM, physical persistence or integration with CPU/reset model. Prior658383 assertions not rerun. No original ASM/ROM/FLASH/BIN/calibration/XDF/CI/hardware changes. S01/F04 OPEN.
