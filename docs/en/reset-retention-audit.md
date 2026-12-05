@@ -291,3 +291,12 @@ The [live cross-project worklist](https://github.com/DDex89/ECU-Test-Bench/blob/
 ### FCC-stock/S01/SCI-LONG-CLOCK-49 — 2026-12-05
 
 [Evidence](https://github.com/DDex89/ECU-Test-Bench/blob/20cd2c3c39d2a08ffe8bebef095a234c1db1b97f/profiles/FCC_STOCK_S01_SCI_NATIVE_FULL.md): [standalone test](https://github.com/DDex89/ECU-Test-Bench/commit/cdfe3576d608f9b88f438f1edc1f3ada80ebbf1d), exact local/published blob 01af2a0e5c0bf9b85ad571309266ddec7685eed3. Native Node 96 clean synthetic cases (32 BAUD x3 absolute clock boundaries),8832/8832 new assertions,1632 data bytes in each direction; exact clocks/logs and local reset. Boundary-value test, not long-duration endurance or hardware/CPU timer rollover. 171865 selected native assertions including full 12-module prior suite, new standalone test not added to unchanged pinned runner. Next generic remaining documented peripheral conformance and full ECU RESET evidence scope; physical and actual firmware gates separate. No production ASM/ROM/FLASH/BIN/calibration/XDF/CI/hardware changes. S01/F04 OPEN.
+
+### FCC-stock/S01/SCI-CONFORMANCE-50 — 2026-12-05
+
+[Evidence](https://github.com/DDex89/ECU-Test-Bench/blob/fdfc3e97fef2c6e4a333e0d255b67b96a12466ba/profiles/FCC_STOCK_S01_SCI_IDEAL_EXTENDED.md): M68HC11E Rev.5.1 ideal clean digital frame reference,32 BAUD x256 8-bit words and x512 9-bit words,8192/16384 ideal frames;32 clean composed 8N1 streams,8192 bytes per direction. Native139392/139392 new assertions; [test](https://github.com/DDex89/ECU-Test-Bench/commit/9912a22a26064e6bae36fc2f751d94fe7dc13444). Ideal midpoint reference not hardware oversampling or integrated SCCR1 ninth-bit mode. No actual ROM/diagnostic traffic. S01/F04 OPEN.
+
+
+### FCC-stock/S01/SCI-NATIVE-51 — 2026-12-05
+
+[Evidence](https://github.com/DDex89/ECU-Test-Bench/blob/fdfc3e97fef2c6e4a333e0d255b67b96a12466ba/profiles/FCC_STOCK_S01_SCI_IDEAL_EXTENDED.md): [extended runner](https://github.com/DDex89/ECU-Test-Bench/commit/682ad94988d76634b5fd3b7685618fade2958858), Node v22.16.0 native execution:14/14 test modules,25 hash-verified inputs,311257 assertions (171865 repeated prior,139392 new). Original pinned runner and existing models unchanged. Remaining ninth-bit register semantics, actual electrical sampling, full ECU RESET and physical qualification separate; no production ASM/ROM/FLASH/BIN/calibration/XDF/CI/hardware changes. S01/F04 OPEN.
