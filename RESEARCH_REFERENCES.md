@@ -339,3 +339,8 @@ Current scope: [central documentary reconciliation](https://github.com/DDex89/EC
 [Offline nominal ADC calibration regression](https://github.com/DDex89/ECU-Test-Bench/tree/a0102e674fdf681b0662fbc7aec584b0ba02263e/validation/nominal_2026-12-06/fcc_adc_reference_suite) is maintained in ECU-Test-Bench. Two pinned B4CC calibration fixtures, 17-map AIS inventory, integer/ideal arithmetic and compensation composition. In-session JavaScript mathematical replay PASS; independent Node CLI execution pending. Replays do not increase unique native coverage. Use the central register for subsequent evidence and retain CPU16 architecture boundaries. No stock firmware, calibration or hardware change; S01 OPEN.
 
 Evidence integrity supplement: [offline verifier](https://github.com/DDex89/ECU-Test-Bench/blob/69e2a0555c77af91349e7c114b89d8a9e92f67b1/validation/nominal_2026-12-06/fcc_adc_reference_suite/verify_evidence.cjs); 15/15 metadata and central register checks passed, 5/5 synthetic metadata negative cases rejected. No new mathematical or native coverage; standalone Node CLI pending.
+
+
+## TCC-21 — nominal relative TPS representation (2026-12-06)
+
+[Canonical report](https://github.com/DDex89/neon-fcc-firmware/blob/22c44f73f6ca3eab9d73ba35517b7a27182d584d/docs/en/tcc-stock-reconciliation-21.md): four FCC families agree on the selected ordinary relative TPS representation and publication ordering. Static evidence only; complete learning lifecycle, retention, first use and SBEC3 correspondence OPEN. TCC-21 PARTIAL; no new execution.
