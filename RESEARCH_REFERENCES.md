@@ -344,3 +344,6 @@ Evidence integrity supplement: [offline verifier](https://github.com/DDex89/ECU-
 ## TCC-21 — nominal relative TPS representation (2026-12-06)
 
 [Canonical report](https://github.com/DDex89/neon-fcc-firmware/blob/22c44f73f6ca3eab9d73ba35517b7a27182d584d/docs/en/tcc-stock-reconciliation-21.md): four FCC families agree on the selected ordinary relative TPS representation and publication ordering. Static evidence only; complete learning lifecycle, retention, first use and SBEC3 correspondence OPEN. TCC-21 PARTIAL; no new execution.
+
+
+- [SBEC3 TCC-23](https://github.com/DDex89/neon-sbec3-firmware/blob/0e6e87e3f16a6757c422fda222c26137806f4bfb/docs/en/tcc-stock-reconciliation-23.md) — reference only: selected relative TPS mathematical form matches FCC TCC-21 across seven SBEC3 representatives. Complete acquisition, learning and timing equivalence OPEN; no new execution.
