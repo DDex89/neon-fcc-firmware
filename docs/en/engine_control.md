@@ -170,8 +170,8 @@ start_pw = [STRTFL^2 x (1 - STFBAR - STFTMP) x EPPMUL + BATOFF x 4] x 4 us
 the engine warms (`STFTMP`, `STFTM2`). `EPPMUL` tapers the fuel with the number of engine position
 pulses since cranking began, and `STFLID` / `STFLOI` scale it with RPM for closed / open throttle.
 Opening the throttle more than `UNLOAD` above the learned minimum cuts cranking fuel ("clear flood").
-After start, `HandleTransitionFromStartToRun` keeps the larger of the running pulse and the start
-pulse decaying at the `SFDCAY` rate, then switches to running fuel only.
+After start, `HandleTransitionFromStartToRun` blends the decaying starting reference with the running
+reference. The [qualified nominal selection model](https://github.com/DDex89/ECU-Test-Bench/blob/c6c72473a5b01928a7b0938ca6e8010ded3a78db/validation/nominal_2026-12-06/fcc_adc_reference_suite/results-start-run-selection.json) shows that the comparison is based on the high bytes rather than a full-word maximum; at equal compared values the running reference is selected. This is a single-step arithmetic result, not proof of the full system lifecycle, measured transition time or final delivered fuel.
 
 ### Transient fuel (`CalculatePartThrottleTransientFuel`)
 
