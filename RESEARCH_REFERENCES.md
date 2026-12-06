@@ -334,6 +334,8 @@ Next: SubLoop C I-state witness/HPRIO acceptance; reset/retained/shutdown delta;
 
 ## FCC-stock/S01/ADC-CONSUMER-REFERENCE-SUITE-20261206 — 2026-12-06
 
+Current scope: [central documentary reconciliation](https://github.com/DDex89/ECU-Test-Bench/blob/a96247ef3438a1f41021acea8047811c8827d3e1/RESEARCH_REGISTER.md#fcc-stocks01adc-consumer-reference-report-consistency-20261206) (`ADC-CONSUMER-REFERENCE-REPORT-CONSISTENCY-20261206`). Owner CLI replay confirmed six modules including selection; fixed-input and varying-input convergence module CLI replay and full system composition remain OPEN. Historical pending statements below describe publication-time status. No new model/native/physical coverage from this pointer.
+
 [Offline nominal ADC calibration regression](https://github.com/DDex89/ECU-Test-Bench/tree/a0102e674fdf681b0662fbc7aec584b0ba02263e/validation/nominal_2026-12-06/fcc_adc_reference_suite) is maintained in ECU-Test-Bench. Two pinned B4CC calibration fixtures, 17-map AIS inventory, integer/ideal arithmetic and compensation composition. In-session JavaScript mathematical replay PASS; independent Node CLI execution pending. Replays do not increase unique native coverage. Use the central register for subsequent evidence and retain CPU16 architecture boundaries. No stock firmware, calibration or hardware change; S01 OPEN.
 
 Evidence integrity supplement: [offline verifier](https://github.com/DDex89/ECU-Test-Bench/blob/69e2a0555c77af91349e7c114b89d8a9e92f67b1/validation/nominal_2026-12-06/fcc_adc_reference_suite/verify_evidence.cjs); 15/15 metadata and central register checks passed, 5/5 synthetic metadata negative cases rejected. No new mathematical or native coverage; standalone Node CLI pending.
