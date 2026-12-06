@@ -139,7 +139,7 @@ T        = max(MAP - MAPMIN, 0) x DFPART
 base_pw  = min(65535, floor(T/2) + round(T x PRTTBL(rpm, map) / 256))
 pw       = base_pw x throttle_enrichment x SumOfFuelModifiers  (+ knock enrichment)
          + pump-shot pulse
-pw       = max(pw, decaying start pulse)        while the start flag is set
+pw       = start-to-run selection (see Cranking below)
 pw_total = pw x fuel-pressure factor + InjectorLatencyPW x 4      (microseconds)
 ```
 
