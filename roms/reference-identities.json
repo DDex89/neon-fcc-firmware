@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "architecture": "HC11",
+  "sourceCommit": "0b7958ef4356380294ff70af3cd4e54b306e02f4",
+  "sourceManifests": [
+    {
+      "family": "B4CC",
+      "path": "annotations/variants.json",
+      "blob": "f4580e2fe0274285264bb957f93bceff4f478bd0"
+    },
+    {
+      "family": "B559",
+      "path": "annotations/bases/B559/base.json",
+      "blob": "10a99b75d1c7a28c0950fb6d02b756b1bbf634ea"
+    },
+    {
+      "family": "B4F3",
+      "path": "annotations/bases/B4F3/base.json",
+      "blob": "c1f8025013cd590c76d66703e18e1c3a190d2331"
+    },
+    {
+      "family": "B4C2",
+      "path": "annotations/bases/B4C2/base.json",
+      "blob": "6cdafb92c1ea63ff2352cacaa4c29b33aa722159"
+    }
+  ],
+  "identityCount": 17,
+  "totalBytes": 1035776,
+  "rows": [
+    {
+      "partNumber": "5007033",
+      "filename": "5007033.bin",
+      "family": "B4CC",
+      "sourceDirectory": "src",
+      "bytes": 60928,
+      "sha256": "12182bc24d611152e1d17195b11808677e1e73f528f8f4b8c4f97b3018c3bdc6",
+      "description": "Mopar Performance 1995 Neon SOHC manual-transmission calibration"
+    },
+    {
+      "partNumber": "5269718",
+      "filename": "5269718.bin",
+      "family": "B4CC",
+      "sourceDirectory": "src",
+      "bytes": 60928,
+      "sha256": "db0b88190e14bdb86be18f655cd4b49d87675876aeb89dabfd47410c5669bab7",
+      "description": "Chrysler factory 1995 Neon 2.0 DOHC manual 'Racing' calibration (rev B of 4874164)"
+    },
+    {
+      "partNumber": "4874154",
+      "filename": "4874154.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "8dfb0f1f657c988a196d759ba21fe57384488498e60975c8a3534f99768bcdab",
+      "description": "Chrysler factory 1995 Neon SOHC Fed low altitude, manual"
+    },
+    {
+      "partNumber": "4874155",
+      "filename": "4874155.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "cef4dcdbfe13a2c0d8060377b49336aa6e563f3a56321eb0f5f584ba2f96264f",
+      "description": "Chrysler factory 1995 Neon SOHC Fed high altitude & California, manual"
+    },
+    {
+      "partNumber": "4874156",
+      "filename": "4874156.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "4b0d70d3287f767d330cc3f4e378c79c613b9d2aca2f0d714c78f22911890c6f",
+      "description": "Chrysler factory 1995 Neon SOHC Fed low altitude & Taiwan, automatic"
+    },
+    {
+      "partNumber": "4874157",
+      "filename": "4874157.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "661456a354c7869238b3fe75ae29b398fcc12363023eafa5cd13ec14dcc2c069",
+      "description": "Chrysler factory 1995 Neon SOHC Fed & California, manual, racing"
+    },
+    {
+      "partNumber": "4874158",
+      "filename": "4874158.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "a8a35de5e3d962f0adc814ff715e97de83d2e352b65c741b924a6334610c4270",
+      "description": "Chrysler factory 1995 Neon SOHC Fed high altitude, automatic"
+    },
+    {
+      "partNumber": "4874159",
+      "filename": "4874159.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "863fa2d19f203fcdd1a3f33f8d659c35a5444053e7cdbf388b22fda28b5218f9",
+      "description": "Chrysler factory 1995 Neon SOHC California, automatic"
+    },
+    {
+      "partNumber": "4874160",
+      "filename": "4874160.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "29e8ac65d19c7f3782a0daf0ccecef572a2d1c0d6a16aeb11d6fa97e852de94c",
+      "description": "Chrysler factory 1995 Neon Export & Mexico, manual, Sport"
+    },
+    {
+      "partNumber": "4874161",
+      "filename": "4874161.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "81cd0016d3367baf028eae411415d488e59c11e8290e1886e60fb7723a7ed700",
+      "description": "Chrysler factory 1995 Neon Export, manual"
+    },
+    {
+      "partNumber": "4874162",
+      "filename": "4874162.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "a1c6342ae8b192dcd6baccd3e0483cce5c4ca1043da4d05e5f117b4ec89a32c7",
+      "description": "Chrysler factory 1995 Neon DOHC Fed low altitude, manual"
+    },
+    {
+      "partNumber": "4874165",
+      "filename": "4874165.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "57c95594e3ae40526ccfe7c736cafa1fc4a30f5ed84ce02a1cc52946b02b9adf",
+      "description": "Chrysler factory 1995 Neon DOHC Fed low altitude, automatic"
+    },
+    {
+      "partNumber": "5013113",
+      "filename": "5013113.bin",
+      "family": "B559",
+      "sourceDirectory": "src_b559",
+      "bytes": 60928,
+      "sha256": "1fa8a490568ae18c3e1954cd97a9472cb4651ba6dd0520470ca782eebc0740d8",
+      "description": "Chrysler factory 1995 Neon FJ 2.0 Fed/Canada, manual, flex head"
+    },
+    {
+      "partNumber": "5269709",
+      "filename": "5269709.bin",
+      "family": "B4F3",
+      "sourceDirectory": "src_b4f3",
+      "bytes": 60928,
+      "sha256": "d4e9992a6d9a7e9bff33f8cf7bb882ea22d677deee0ebe80cb993d76838e9d98",
+      "description": "Chrysler factory 1995 Neon SOHC Fed low altitude, manual (4874154 rev D)"
+    },
+    {
+      "partNumber": "5269712",
+      "filename": "5269712.bin",
+      "family": "B4F3",
+      "sourceDirectory": "src_b4f3",
+      "bytes": 60928,
+      "sha256": "5ea1602386c76b72e08919bd88f0f974332596646c439a50b0ad6f1aacc94534",
+      "description": "Chrysler factory 1995 Neon SOHC Fed & Taiwan, automatic (4874156 rev D)"
+    },
+    {
+      "partNumber": "5269738",
+      "filename": "5269738.bin",
+      "family": "B4F3",
+      "sourceDirectory": "src_b4f3",
+      "bytes": 60928,
+      "sha256": "28fbed58737c0d8caaa32f085b6601d6ff0df2ffb0fb61a2008f0accda3f987d",
+      "description": "Chrysler factory 1995 Neon SOHC export, automatic"
+    },
+    {
+      "partNumber": "5269646",
+      "filename": "5269646.bin",
+      "family": "B4C2",
+      "sourceDirectory": "src_b4c2",
+      "bytes": 60928,
+      "sha256": "c532ea723317afe6402a45cd7a392f1d760461361c26de6714fe5bfc15ee0caa",
+      "description": "Chrysler factory 1995 Neon SOHC Fed low altitude, manual (4874154 rev C)"
+    }
+  ],
+  "scope": "PUBLIC_METADATA_ONLY",
+  "rawImagesIncluded": false,
+  "newNativeExecutions": 0
+}

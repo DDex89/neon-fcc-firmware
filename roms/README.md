@@ -21,3 +21,7 @@ Source / Где взять: the "1995 Neon FCC" folder of the Turbonator release
 Папка «1995 Neon FCC» в релизах Turbonator (BoostButton): `5269718` — это `jeffball718.bin` из
 архива `jeffball718-*.zip`, `5007033` — `5007033.bin` из `5007033.zip`. Подойдёт и дамп, считанный
 с собственного блока, если хеш совпадает.
+
+## Full reference catalogue / Полный каталог
+
+[All 17 exact reference identities](REFERENCE_CATALOGUE.md) / [JSON](reference-identities.json). The two historical entries above are not the entire catalogue. Images remain excluded.
