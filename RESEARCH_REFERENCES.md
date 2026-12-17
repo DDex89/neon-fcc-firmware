@@ -347,3 +347,7 @@ Evidence integrity supplement: [offline verifier](https://github.com/DDex89/ECU-
 
 
 - [SBEC3 TCC-23](https://github.com/DDex89/neon-sbec3-firmware/blob/0e6e87e3f16a6757c422fda222c26137806f4bfb/docs/en/tcc-stock-reconciliation-23.md) — reference only: selected relative TPS mathematical form matches FCC TCC-21 across seven SBEC3 representatives. Complete acquisition, learning and timing equivalence OPEN; no new execution.
+
+## Research intake supplement — 2026-12-17
+
+[Repository-specific reference supplement](docs/en/research-intake-2026-12-17.md) — additive documentary references and applicability limits; no new firmware or hardware qualification.
