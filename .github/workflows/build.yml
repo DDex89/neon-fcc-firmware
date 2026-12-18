@@ -31,9 +31,11 @@ jobs:
 
       - name: Build vasm (6800 / Motorola syntax)
         run: |
-          git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
-          cd vasm
-          git checkout a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
+          archive=tools/third-party/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd.zip
+          echo "09c599eee75c3dd78314399a45b1b7a90acad50ad376730f45b26a930599468e  $archive" | sha256sum --check --strict
+          unzip -q "$archive" -d "$RUNNER_TEMP/vasm-source"
+          cd "$RUNNER_TEMP/vasm-source/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd"
+          test -f Makefile && test -f LICENSE
           make CPU=6800 SYNTAX=mot -j2
           echo "VASM=$PWD/vasm6800_mot" >> "$GITHUB_ENV"
 
