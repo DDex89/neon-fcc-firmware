@@ -1,0 +1,70 @@
+{
+  "status": "SCOPED_PULSE_AND_RETAINED_PREFIX_PASS",
+  "roms": 4,
+  "unique_rom_policy_reply_cases": 48,
+  "cpu_runs_ab": 96,
+  "node_processes": 8,
+  "previous_strict_and_no_peer_cases_match": true,
+  "rows": [
+    {
+      "part": "4874154",
+      "rom_sha256": "8dfb0f1f657c988a196d759ba21fe57384488498e60975c8a3534f99768bcdab",
+      "strict_pulse_stop": 54691,
+      "latch_owned_stop": 55144,
+      "latch_retained_stop": 56024,
+      "advance_pulse_e": 453,
+      "advance_retained_e": 880,
+      "new_guard_pc": "0x6A1E",
+      "new_guard": "PPROG 0x103B write 0x00 rejected",
+      "ready_timeout_polls": 10,
+      "driver_replies": 1,
+      "link_replies": 0,
+      "output_sha256": "56bafcb293ec27f8e75136ea89ab3a94e46df2a9dd66b30fd8daa851f97b1221"
+    },
+    {
+      "part": "5007033",
+      "rom_sha256": "12182bc24d611152e1d17195b11808677e1e73f528f8f4b8c4f97b3018c3bdc6",
+      "strict_pulse_stop": 54665,
+      "latch_owned_stop": 55118,
+      "latch_retained_stop": 55963,
+      "advance_pulse_e": 453,
+      "advance_retained_e": 845,
+      "new_guard_pc": "0x6A1E",
+      "new_guard": "PPROG 0x103B write 0x00 rejected",
+      "ready_timeout_polls": 10,
+      "driver_replies": 1,
+      "link_replies": 0,
+      "output_sha256": "46ed2a71f4d0645e585605aa304d613a99286e3a489fd009a2dd253e27f9f1cc"
+    },
+    {
+      "part": "5269646",
+      "rom_sha256": "c532ea723317afe6402a45cd7a392f1d760461361c26de6714fe5bfc15ee0caa",
+      "strict_pulse_stop": 54678,
+      "latch_owned_stop": 55131,
+      "latch_retained_stop": 56023,
+      "advance_pulse_e": 453,
+      "advance_retained_e": 892,
+      "new_guard_pc": "0x69ED",
+      "new_guard": "PPROG 0x103B write 0x00 rejected",
+      "ready_timeout_polls": 10,
+      "driver_replies": 1,
+      "link_replies": 0,
+      "output_sha256": "a0338d567d042c7df0e14921ab030894a7e788a725c444a2385834c36fbeb8ec"
+    },
+    {
+      "part": "5269709",
+      "rom_sha256": "d4e9992a6d9a7e9bff33f8cf7bb882ea22d677deee0ebe80cb993d76838e9d98",
+      "strict_pulse_stop": 54665,
+      "latch_owned_stop": 55118,
+      "latch_retained_stop": 56026,
+      "advance_pulse_e": 453,
+      "advance_retained_e": 908,
+      "new_guard_pc": "0x6A1E",
+      "new_guard": "PPROG 0x103B write 0x00 rejected",
+      "ready_timeout_polls": 10,
+      "driver_replies": 1,
+      "link_replies": 0,
+      "output_sha256": "1a320a1f2ead3a7b4dbe15669c7086fe26a4e950af6bb9d7c3d593b46fe93b33"
+    }
+  ]
+}

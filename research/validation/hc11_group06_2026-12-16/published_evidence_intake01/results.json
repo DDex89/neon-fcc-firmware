@@ -1,0 +1,69 @@
+{
+  "positive": [
+    {
+      "archive": "06_HC11_NATIVE_ADC_SLOT_20261215_064530_078386.zip",
+      "members": 10,
+      "digest": "6b58623099b35fa9a5165e05b84bb5ed46a63cf59a0bb28e591449fa26c68a32",
+      "status": "PINNED_MEMBER_CONSISTENCY_PASS"
+    },
+    {
+      "archive": "06_HC11_NATIVE_ADC_OPTIONAL_SLOT_20261215_070525_653646.zip",
+      "members": 17,
+      "digest": "27d10adc8532c294120229627cafbfb085242cfdc0523dd581ea1c4b294d0a73",
+      "status": "PINNED_MEMBER_CONSISTENCY_PASS"
+    },
+    {
+      "archive": "06_HC11_NATIVE_ADC_REGRESSION_20261215_074657_049386.zip",
+      "members": 60,
+      "digest": "6389c5a92353948f2818291f36c8c93c8a7ee2195262ff3ddfa37966bcb4227d",
+      "status": "PINNED_MEMBER_CONSISTENCY_PASS"
+    }
+  ],
+  "negative": [
+    {
+      "name": "wrong_pin",
+      "rejected": true,
+      "reason": "external member digest mismatch"
+    },
+    {
+      "name": "invalid_pin",
+      "rejected": true,
+      "reason": "invalid external member digest"
+    },
+    {
+      "name": "changed_member",
+      "rejected": true,
+      "reason": "external member digest mismatch"
+    },
+    {
+      "name": "missing_member",
+      "rejected": true,
+      "reason": "external member digest mismatch"
+    },
+    {
+      "name": "extra_member",
+      "rejected": true,
+      "reason": "external member digest mismatch"
+    },
+    {
+      "name": "directory_symlink",
+      "rejected": true,
+      "reason": "symlink/reparse point rejected: linked"
+    },
+    {
+      "name": "file_symlink",
+      "rejected": true,
+      "reason": "symlink/reparse point rejected: linked"
+    },
+    {
+      "name": "new_pin_but_inconsistent_payload",
+      "rejected": true,
+      "reason": "member checksum mismatch: cpu/a.stdout.json"
+    }
+  ],
+  "summary": {
+    "positive_pass": 3,
+    "negative_rejected": 8,
+    "members": 87
+  }
+}

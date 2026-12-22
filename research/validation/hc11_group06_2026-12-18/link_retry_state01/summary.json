@@ -1,0 +1,65 @@
+{
+  "status": "RETRY_STATE_DIAGNOSTIC_PASS",
+  "roms": 4,
+  "unique_cases": 8,
+  "cpu_runs_ab": 16,
+  "exact_parent_projection": true,
+  "rows": [
+    {
+      "part": "4874154",
+      "ready_high_polls": 10,
+      "spsr_e": 55140,
+      "retained_spdr_e": 55144,
+      "release_e": 55171,
+      "spcr_rewrite_e": 55284,
+      "pprog_zero_e": 56024,
+      "second_strobe_e": 58480,
+      "stale_status_after_read": true,
+      "status_clear_on_spcr": true,
+      "second_guard_status_at": null,
+      "raw_ab_sha256": "fce90a223c9584cab52075e90981526d6a2a209608016532786d9116922ce597"
+    },
+    {
+      "part": "5007033",
+      "ready_high_polls": 10,
+      "spsr_e": 55114,
+      "retained_spdr_e": 55118,
+      "release_e": 55145,
+      "spcr_rewrite_e": 55286,
+      "pprog_zero_e": 55963,
+      "second_strobe_e": 58457,
+      "stale_status_after_read": true,
+      "status_clear_on_spcr": true,
+      "second_guard_status_at": null,
+      "raw_ab_sha256": "a11139169f2ef98343b02fc64b3546a9a34086623e8673efd91e0ef88bf6a03c"
+    },
+    {
+      "part": "5269646",
+      "ready_high_polls": 10,
+      "spsr_e": 55127,
+      "retained_spdr_e": 55131,
+      "release_e": 55158,
+      "spcr_rewrite_e": 55285,
+      "pprog_zero_e": 56023,
+      "second_strobe_e": 58471,
+      "stale_status_after_read": true,
+      "status_clear_on_spcr": true,
+      "second_guard_status_at": null,
+      "raw_ab_sha256": "2cd9a7bc8031daecf7ab0469c20dc4b403c65a12f2040e4d5681865886bb8344"
+    },
+    {
+      "part": "5269709",
+      "ready_high_polls": 10,
+      "spsr_e": 55114,
+      "retained_spdr_e": 55118,
+      "release_e": 55145,
+      "spcr_rewrite_e": 55286,
+      "pprog_zero_e": 56026,
+      "second_strobe_e": 58457,
+      "stale_status_after_read": true,
+      "status_clear_on_spcr": true,
+      "second_guard_status_at": null,
+      "raw_ab_sha256": "c32046ff03f7b726232afe1b751ceafeab0395c49afb18939c64af2f0f27cae4"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "status": "SCOPED_GUARD_PHASE_OBSERVATION_PASS",
+  "cases": 12,
+  "checks": 122,
+  "sci": [
+    {
+      "baud": 0,
+      "age": 0,
+      "frame": 160,
+      "active": true,
+      "tc": false,
+      "clock": 20028,
+      "preambleEnd": 20188,
+      "guard": "rejected"
+    },
+    {
+      "baud": 0,
+      "age": 4,
+      "frame": 160,
+      "active": true,
+      "tc": false,
+      "clock": 20032,
+      "preambleEnd": 20188,
+      "guard": "rejected"
+    },
+    {
+      "baud": 0,
+      "age": 159,
+      "frame": 160,
+      "active": true,
+      "tc": false,
+      "clock": 20187,
+      "preambleEnd": 20188,
+      "guard": "rejected"
+    },
+    {
+      "baud": 0,
+      "age": 160,
+      "frame": 160,
+      "active": false,
+      "tc": true,
+      "clock": 20188,
+      "preambleEnd": 20188,
+      "guard": "rejected"
+    },
+    {
+      "baud": 0,
+      "age": 161,
+      "frame": 160,
+      "active": false,
+      "tc": true,
+      "clock": 20189,
+      "preambleEnd": 20188,
+      "guard": "rejected"
+    },
+    {
+      "baud": 4,
+      "age": 0,
+      "frame": 2560,
+      "active": true,
+      "tc": false,
+      "clock": 20028,
+      "preambleEnd": 22588,
+      "guard": "rejected"
+    },
+    {
+      "baud": 4,
+      "age": 4,
+      "frame": 2560,
+      "active": true,
+      "tc": false,
+      "clock": 20032,
+      "preambleEnd": 22588,
+      "guard": "rejected"
+    },
+    {
+      "baud": 4,
+      "age": 2559,
+      "frame": 2560,
+      "active": true,
+      "tc": false,
+      "clock": 22587,
+      "preambleEnd": 22588,
+      "guard": "rejected"
+    },
+    {
+      "baud": 4,
+      "age": 2560,
+      "frame": 2560,
+      "active": false,
+      "tc": true,
+      "clock": 22588,
+      "preambleEnd": 22588,
+      "guard": "rejected"
+    },
+    {
+      "baud": 4,
+      "age": 2561,
+      "frame": 2560,
+      "active": false,
+      "tc": true,
+      "clock": 22589,
+      "preambleEnd": 22588,
+      "guard": "rejected"
+    }
+  ],
+  "cop": [
+    {
+      "configSeed": 11,
+      "guard": "admitted",
+      "watchdog": {
+        "now": 2860,
+        "deadline": 35628,
+        "armed": false,
+        "event": null,
+        "services": [
+          2860
+        ],
+        "queued": null
+      },
+      "clock": 2860
+    },
+    {
+      "configSeed": 15,
+      "guard": "rejected",
+      "watchdog": null,
+      "clock": 100000
+    }
+  ],
+  "scope": "direct SCI and OPTION/COP fixture behavior; no CPU, real MCU or new policy"
+}
