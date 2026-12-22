@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "passed": 12,
+  "checks": [
+    "complete historical accounting",
+    "ADC partition counts",
+    "short interval retained",
+    "scope not promoted",
+    "half-open boundary ties",
+    "reordered sensor clock",
+    "missing RPM snapshot",
+    "changed loop duration",
+    "missing ADC completion",
+    "changed phase label",
+    "altered archive rejected",
+    "original result reproduced"
+  ],
+  "newNativeExecutions": 0,
+  "additiveGlobalCoverage": 0
+}

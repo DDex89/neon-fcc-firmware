@@ -1,0 +1,135 @@
+{
+  "status": "RETROSPECTIVE_PARTITION_PASS",
+  "archiveSHA256": "85bfa9672d7435d1be1307926cf2fbe201a043d3498f5fb39704f0af14b4cedd",
+  "resultsSHA256": "802529f2e3c368717c0e85cdf7e77ea364bcd69a55a0091d1b27fc5efa5dddc8",
+  "revision": "677cfc6fd3cdcd6f2d5881db71835e096e718ab1",
+  "ownerStatus": "observation_complete",
+  "lifecycleQualified": false,
+  "physicalQualified": false,
+  "rows": [
+    {
+      "part": 5007033,
+      "mainSnapshots": 312,
+      "rpmSuffixMatches": 309,
+      "sensorOnlyPrefix": 3,
+      "loopIntervalsMatch": 308,
+      "mainIntervals": 311,
+      "partitions": {
+        "adcCompletions": {
+          "beforeFirst": 8,
+          "atOrAfterLast": 12,
+          "inside": 3860,
+          "histogram": {
+            "1": 1,
+            "9": 15,
+            "10": 2,
+            "11": 34,
+            "12": 87,
+            "13": 126,
+            "14": 42,
+            "15": 4
+          },
+          "boundaryTies": 0
+        },
+        "adcAborts": {
+          "beforeFirst": 0,
+          "atOrAfterLast": 0,
+          "inside": 7,
+          "histogram": {
+            "0": 304,
+            "1": 7
+          },
+          "boundaryTies": 0
+        },
+        "phaseEvents": {
+          "beforeFirst": 0,
+          "atOrAfterLast": 1,
+          "inside": 380,
+          "histogram": {
+            "0": 118,
+            "1": 61,
+            "2": 77,
+            "3": 55
+          },
+          "boundaryTies": 0
+        }
+      },
+      "shortestObservedInterval": {
+        "ordinal1Based": 264,
+        "from": 5824468,
+        "to": 5825178,
+        "cycles": 710,
+        "adcCompletions": 1,
+        "adcAborts": 0,
+        "phaseEvents": 0
+      },
+      "lowAdcOccupancyIntervals": [
+        {
+          "ordinal1Based": 264,
+          "cycles": 710,
+          "adcCompletions": 1
+        }
+      ]
+    },
+    {
+      "part": 5269718,
+      "mainSnapshots": 312,
+      "rpmSuffixMatches": 309,
+      "sensorOnlyPrefix": 3,
+      "loopIntervalsMatch": 308,
+      "mainIntervals": 311,
+      "partitions": {
+        "adcCompletions": {
+          "beforeFirst": 8,
+          "atOrAfterLast": 5,
+          "inside": 3865,
+          "histogram": {
+            "9": 8,
+            "10": 3,
+            "11": 48,
+            "12": 89,
+            "13": 117,
+            "14": 44,
+            "15": 2
+          },
+          "boundaryTies": 0
+        },
+        "adcAborts": {
+          "beforeFirst": 0,
+          "atOrAfterLast": 0,
+          "inside": 11,
+          "histogram": {
+            "0": 300,
+            "1": 11
+          },
+          "boundaryTies": 0
+        },
+        "phaseEvents": {
+          "beforeFirst": 0,
+          "atOrAfterLast": 0,
+          "inside": 381,
+          "histogram": {
+            "0": 115,
+            "1": 67,
+            "2": 73,
+            "3": 56
+          },
+          "boundaryTies": 0
+        }
+      },
+      "shortestObservedInterval": {
+        "ordinal1Based": 137,
+        "from": 3018448,
+        "to": 3036117,
+        "cycles": 17669,
+        "adcCompletions": 9,
+        "adcAborts": 0,
+        "phaseEvents": 0
+      },
+      "lowAdcOccupancyIntervals": []
+    }
+  ],
+  "newNativeExecutions": 0,
+  "additiveGlobalCoverage": 0,
+  "scope": "Clock-based occupancy of half-open MAIN snapshot intervals [left,right); not causality, conversion identity, completed foreground iterations, hardware time or scheduler guarantees. Low occupancy <9 is descriptive, not a fault threshold."
+}

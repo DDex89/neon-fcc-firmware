@@ -1,0 +1,70 @@
+{
+ "schema": 1,
+ "date": "2026-12-22",
+ "source": {
+  "repository": "DDex89/ECU-Test-Bench",
+  "branch": "ecu/07-main-datchiki",
+  "commit": "adaf8afdb3ca5136d57da4a40b85583ab8519c2e",
+  "merge_base": "a4c99e614dd7d69fbaa5a2050acb9d56919884c7"
+ },
+ "method": "files changed on the branch since its merge base, copied (or three-way merged with main) into the new layout; bench-only files stay on the bench branch",
+ "left_in_bench": [],
+ "files": [
+  {
+   "source_path": "profiles/GROUP07_FCC_ADC_V9_V10_SENSOR_CROSSWALK_2026-12-13.md",
+   "source_blob": "e83961ac7b08f7117716f0546c4a3eec829f3f0f",
+   "destination": "research/profiles/GROUP07_FCC_ADC_V9_V10_SENSOR_CROSSWALK_2026-12-13.md",
+   "action": "taken from branch",
+   "sha256": "9987e56a5969c837be6b7bf528112183c9462c7b6ba8bacf742f5452448ea5f7"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-06/fcc_adc_reference_suite/FCC_V9_INTERVAL_AUDIT.md",
+   "source_blob": "5e35009e102c5f238efc1df848cf9d200723f630",
+   "destination": "research/validation/nominal_2026-12-06/fcc_adc_reference_suite/FCC_V9_INTERVAL_AUDIT.md",
+   "action": "taken from branch",
+   "sha256": "1f7a7527b9c3bd526721ddb1a14d81bd9e88eac21b9387e9ff615001029bc8e9"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-06/fcc_adc_reference_suite/FCC_V9_SHORT_INTERVAL_REVIEW_02.md",
+   "source_blob": "a4e26fa92ab8f9a0d670d16c4558a732065f1afc",
+   "destination": "research/validation/nominal_2026-12-06/fcc_adc_reference_suite/FCC_V9_SHORT_INTERVAL_REVIEW_02.md",
+   "action": "taken from branch",
+   "sha256": "6c5d5457f4e2982e872cb6d459a53627ba0ad9c168148ad928ae9d78e8e5e605"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-06/fcc_adc_reference_suite/audit_fcc_v9.py",
+   "source_blob": "3de7a13fc772ce1379b3f30deb7ec402b8c5f336",
+   "destination": "research/validation/nominal_2026-12-06/fcc_adc_reference_suite/audit_fcc_v9.py",
+   "action": "taken from branch",
+   "sha256": "55a80839857d26a774faa1450a0f726fd8ed745301d27707bb7b41298643fb63"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-06/fcc_adc_reference_suite/fcc_v9_interval_result.json",
+   "source_blob": "a08f0cb3e74890dd056f4bf293def14f319e6a3a",
+   "destination": "research/validation/nominal_2026-12-06/fcc_adc_reference_suite/fcc_v9_interval_result.json",
+   "action": "taken from branch",
+   "sha256": "413107063173491a8378d40210894fd8a4b3f0c8512eeb11abab1af45eda98b4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-06/fcc_adc_reference_suite/fcc_v9_interval_tests.json",
+   "source_blob": "47c8ed8c4ec8b43800a7cf5125a28bd38669dbbd",
+   "destination": "research/validation/nominal_2026-12-06/fcc_adc_reference_suite/fcc_v9_interval_tests.json",
+   "action": "taken from branch",
+   "sha256": "5521247eff1becebd9ec27beb8f2aa5f1a89c842ef0a4deede1255df45d8d42f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-06/fcc_adc_reference_suite/originals/fcc_s01_native_v9_20261207_113215.zip",
+   "source_blob": "3fa2eaff364a07a6967e9960267f7465a2dcf612",
+   "destination": "research/validation/nominal_2026-12-06/fcc_adc_reference_suite/originals/fcc_s01_native_v9_20261207_113215.zip",
+   "action": "taken from branch",
+   "sha256": "85bfa9672d7435d1be1307926cf2fbe201a043d3498f5fb39704f0af14b4cedd"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-06/fcc_adc_reference_suite/test_fcc_v9.py",
+   "source_blob": "7c90a4201085feb137f050ad404c8b8d719c6114",
+   "destination": "research/validation/nominal_2026-12-06/fcc_adc_reference_suite/test_fcc_v9.py",
+   "action": "taken from branch",
+   "sha256": "a799665fbad371be327c4ae725ab119e94fe2d24a3529372484bcb34d09f585d"
+  }
+ ]
+}
