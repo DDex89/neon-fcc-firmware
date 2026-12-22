@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "runs": {
+    "a": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "71e434494ceaa6492e43ffd9d963232232c1ab700f800b2794f4a0e63e1c773f",
+      "exact_host_match": true
+    },
+    "b": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "71e434494ceaa6492e43ffd9d963232232c1ab700f800b2794f4a0e63e1c773f",
+      "exact_host_match": true
+    }
+  },
+  "ab_identical": true,
+  "cases": 6,
+  "resets": 6,
+  "instructions": 1835022,
+  "elapsed": 5505084,
+  "total": 5507551
+}

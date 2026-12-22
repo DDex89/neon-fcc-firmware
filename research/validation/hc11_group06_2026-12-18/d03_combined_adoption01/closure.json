@@ -1,0 +1,207 @@
+{
+  "status": "D03_G06_SOURCE_ADOPTED",
+  "date": "2026-12-18",
+  "g00_decision_commit": "86a292bc3dadb2e41e2083879498bd35829ce83b",
+  "g06_before": "423a3511f952b7586c2f933dda6d3a6c13043917",
+  "g06_source_adoption": "6927f0ae3cea2e74c3cb1f56804c6de3674ec197",
+  "g02_before": "4a2b5a706e400016c281da4c0e7199ddc866e53f",
+  "g02_adoption_status": "NEXT_OWNER_ACTION",
+  "candidate_source": "fec23e961f5fe10aa465513b5a4a8b4ee119a27f",
+  "candidate_evidence": "8f044a36bd2552fe4f349d5eb19522993ddcfb57",
+  "original_archive_commit": "f93972b2f407264f236a26143e18b946ccc7a745",
+  "original_archive_sha256": "fdff373de95cc5bf6df4c97664eb4c548ab4a1c066a8b2eae8a3e158b0ef940b",
+  "original_archive_readback": "EXACT",
+  "closure_count": 21,
+  "closure": [
+    {
+      "path": "tools/fcc_sci_composed_model.mjs",
+      "stable": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "g02": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "candidate": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "evidence": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "expected_post": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "g06_adopted": "9d215e1e6b6c121282e8c79755379eb9d880a97f"
+    },
+    {
+      "path": "tools/fcc_sci_control_bridge.mjs",
+      "stable": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "g02": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "candidate": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "evidence": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "expected_post": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "g06_adopted": "80af4f88336555e1179d964e2de3b5c0e5e20f6f"
+    },
+    {
+      "path": "tools/fcc_sci_rx_control.mjs",
+      "stable": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "g02": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "candidate": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "evidence": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "expected_post": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "g06_adopted": "956ea1b8f6529479dcd665aada957b04b35f6449"
+    },
+    {
+      "path": "tools/fcc_sci_timed_model.mjs",
+      "stable": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "g02": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "candidate": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "evidence": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "expected_post": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "g06_adopted": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c"
+    },
+    {
+      "path": "tools/fcc_sci_tx_control.mjs",
+      "stable": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "g02": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "candidate": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "evidence": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "expected_post": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "g06_adopted": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e"
+    },
+    {
+      "path": "tools/generic_spi_clock_bridge.mjs",
+      "stable": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "g02": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "candidate": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "evidence": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "expected_post": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "g06_adopted": "68c50af2d75ce75e8102614b0fde180dd163bee1"
+    },
+    {
+      "path": "tools/generic_spi_controller.mjs",
+      "stable": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "g02": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "candidate": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "evidence": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "expected_post": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "g06_adopted": "b040e9329e52f7a011d71ecfdec49902e57c0493"
+    },
+    {
+      "path": "tools/hc11_eeprom_event_fixture_requal_20261212.mjs",
+      "stable": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "g02": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "candidate": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "evidence": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "expected_post": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "g06_adopted": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f"
+    },
+    {
+      "path": "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs",
+      "stable": "2cb61755b8824efaf733289468de9a916b272739",
+      "g02": "2cb61755b8824efaf733289468de9a916b272739",
+      "candidate": "2cb61755b8824efaf733289468de9a916b272739",
+      "evidence": "2cb61755b8824efaf733289468de9a916b272739",
+      "expected_post": "2cb61755b8824efaf733289468de9a916b272739",
+      "g06_adopted": "2cb61755b8824efaf733289468de9a916b272739"
+    },
+    {
+      "path": "tools/hc11e_cop_service_fixture.mjs",
+      "stable": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "g02": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "candidate": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "evidence": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "expected_post": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "g06_adopted": "9ea4db0831f20651c9cbd6f9e00541979c271623"
+    },
+    {
+      "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+      "stable": "fe0795ccae93ee27d77760ef039054bea2ca9c83",
+      "g02": "fe0795ccae93ee27d77760ef039054bea2ca9c83",
+      "candidate": "fe0795ccae93ee27d77760ef039054bea2ca9c83",
+      "evidence": "fe0795ccae93ee27d77760ef039054bea2ca9c83",
+      "expected_post": "fe0795ccae93ee27d77760ef039054bea2ca9c83",
+      "g06_adopted": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+    },
+    {
+      "path": "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+      "stable": "90cfc92ec54667846c1652ceb2d696d687833e59",
+      "g02": "90cfc92ec54667846c1652ceb2d696d687833e59",
+      "candidate": "114ea3afa9c6f91e042d3a74d8a3ef907fc5e563",
+      "evidence": "114ea3afa9c6f91e042d3a74d8a3ef907fc5e563",
+      "expected_post": "114ea3afa9c6f91e042d3a74d8a3ef907fc5e563",
+      "g06_adopted": "114ea3afa9c6f91e042d3a74d8a3ef907fc5e563"
+    },
+    {
+      "path": "tools/hc11e_fcc_unified_dynamic_20261213.mjs",
+      "stable": "878910c855a0f06c8017439702b1c98d2e1a967c",
+      "g02": "878910c855a0f06c8017439702b1c98d2e1a967c",
+      "candidate": "4d2fdd4dda5f619f5b56a5c3217a426b7b87fe08",
+      "evidence": "4d2fdd4dda5f619f5b56a5c3217a426b7b87fe08",
+      "expected_post": "4d2fdd4dda5f619f5b56a5c3217a426b7b87fe08",
+      "g06_adopted": "4d2fdd4dda5f619f5b56a5c3217a426b7b87fe08"
+    },
+    {
+      "path": "tools/hc11e_option_config_fixture.mjs",
+      "stable": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "g02": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "candidate": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "evidence": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "expected_post": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "g06_adopted": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573"
+    },
+    {
+      "path": "tools/hc11e_reset_peripheral_dynamic_20261213.mjs",
+      "stable": "78c395fa9ded27a00fc8c50e0d1301abd465e763",
+      "g02": "78c395fa9ded27a00fc8c50e0d1301abd465e763",
+      "candidate": "73647202d18e2883a2b3985eed885684d86dbaa6",
+      "evidence": "73647202d18e2883a2b3985eed885684d86dbaa6",
+      "expected_post": "73647202d18e2883a2b3985eed885684d86dbaa6",
+      "g06_adopted": "73647202d18e2883a2b3985eed885684d86dbaa6"
+    },
+    {
+      "path": "tools/hc11e_spi_address_bus.mjs",
+      "stable": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "g02": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "candidate": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "evidence": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "expected_post": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "g06_adopted": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c"
+    },
+    {
+      "path": "tools/hc11e_spi_nominal_adapter.mjs",
+      "stable": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "g02": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "candidate": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "evidence": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "expected_post": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "g06_adopted": "d8a19ea31e74f3cbf774c8760e7926b623e3c256"
+    },
+    {
+      "path": "tools/hc11e_spi_nominal_reference.mjs",
+      "stable": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "g02": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "candidate": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "evidence": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "expected_post": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "g06_adopted": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b"
+    },
+    {
+      "path": "tools/hc11e_spi_register_fixture.mjs",
+      "stable": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "g02": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "candidate": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "evidence": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "expected_post": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "g06_adopted": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3"
+    },
+    {
+      "path": "tools/probe_fcc_audited_timing.mjs",
+      "stable": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "g02": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "candidate": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "evidence": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "expected_post": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "g06_adopted": "a30cabead19ac4fc55d1756657acc53db28f42d8"
+    },
+    {
+      "path": "tools/verify_fcc_binary_isr.mjs",
+      "stable": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "g02": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "candidate": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "evidence": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "expected_post": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "g06_adopted": "ab66b128d0b6ef3e836623676fa70b05c731e812"
+    }
+  ],
+  "review_scope": "source-only exact 3 path adoption; no duplicate native tests; COP/SCI strict unchanged"
+}

@@ -1,0 +1,5 @@
+# Publication log intake — complete
+
+2026-12-13. Both owner logs supplied after PUBLICATION.md. The first attempt exited 128 before commit because Git author identity was unset. Its original SHA-256 is 329ef7e95e836fb7b325ba774d6442acadbffa7d85bba3c994759d22edac4433 (758 bytes); raw failed log retained by owner because it contains a local host identifier. No remote publication from that attempt.
+
+Successful retry: 06_HC11_ADC_INPUT01_PUBLICATION_20261213_234542_179549900.log, 2252 bytes, SHA-256 e22661fcd7486b546c5e15c789667a3242bd0f4127bbae7dbdf4900be6c32880, Git blob f6bb096d548bab7ee8d3992cf1ce17aacb647fbb. Exact log attached. Exit 0, 17/17 remote blob check, four original containers, 13 primary members; 11 new paths, owner publication commit 112110885832c5cda6d200b95c016a2bf6e4b189. Independent remote tree recheck at parent 081047c76cbf1003d5fdbeac0ffecc3332909d5a confirmed all 17 expected paths, and all four archive identities and sizes. The earlier screenshot-only limitation is superseded by the complete successful log. No new native execution or unique coverage. No changes outside group06 evidence directory.

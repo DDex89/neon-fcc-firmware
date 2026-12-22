@@ -1,0 +1,11 @@
+{
+  "status": "DOCUMENTARY PASS",
+  "checks": 4042,
+  "directCases": 384,
+  "cpuCases": 48,
+  "instructions": 18784,
+  "cycles": 40256,
+  "guardRejections": 4992,
+  "captures": 864,
+  "sourceBlob": "c9ac30b91ef60c581cf849d2b53362f88c4eec20"
+}

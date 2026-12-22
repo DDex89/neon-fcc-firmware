@@ -1,0 +1,22 @@
+# Group06 — D03 adoption and subsequent isolated candidate handoff
+
+2026-12-18. This is a documentary handoff only: no model promotion, no G02/G00/main modification.
+
+## Stable D03 adoption
+
+G00 order pinned at 86a292bc3dadb2e41e2083879498bd35829ce83b, [approval](https://github.com/DDex89/ECU-Test-Bench/blob/86a292bc3dadb2e41e2083879498bd35829ce83b/profiles/GROUP00_FINAL_HANDOFF_ACCEPTANCE_AND_INTEGRATION_ORDER_20261217.md). G06 adopted exactly three authorized ADC/SPI model blobs in source-only commit 6927f0ae3cea2e74c3cb1f56804c6de3674ec197. Actual imports 21/21 match candidate, strict COP/SCI remain pinned. [Closure](../d03_combined_adoption01/REPORT.md). No new qualification credited for this adoption.
+
+Original combined native ZIP was restored unchanged at candidate branch commit f93972b2f407264f236a26143e18b946ccc7a745, [original archive](https://github.com/DDex89/ECU-Test-Bench/blob/f93972b2f407264f236a26143e18b946ccc7a745/validation/hc11_group06_2026-12-17/adc_spi_combined_native01/original_archive/06_HC11_NATIVE_ADC_SPI_COMBINED_20261217_062705_744531.zip). 55,704 bytes, SHA-256 fdff373de95cc5bf6df4c97664eb4c548ab4a1c066a8b2eae8a3e158b0ef940b; remote bytes identical; 84 ZIP members matched already-published extracted evidence. No rerun credited.
+
+## Isolated candidates: startup SPI and pre-frame latch
+
+- [SPI sensitivity report](https://github.com/DDex89/ECU-Test-Bench/blob/9fd627a793e3ebe7fd9037edd352e501e2255cab/validation/hc11_group06_2026-12-18/spi_reply_sensitivity01/REPORT.md), [ZIP](https://github.com/DDex89/ECU-Test-Bench/blob/9fd627a793e3ebe7fd9037edd352e501e2255cab/validation/hc11_group06_2026-12-18/spi_reply_sensitivity01/06_HC11_SPI_REPLY_SENSITIVITY_20261218.zip). 4 original ROMs × 256 possible hypothetical initial driver replies = 1024 distinct; 2048 repeated runs plus 8 no-peer controls. Normalized full I/O, CPU path and memory equal per ROM for all 256 replies; first read actually consumes given byte. No physical reply assumed; no Link peer supplied. First 0x0402 request-command barrier at E54665–54691. No model delta in this branch relative to its SCI candidate.
+- [First latch pulse candidate report](https://github.com/DDex89/ECU-Test-Bench/blob/af9214b44df6455fcdc5dcde084011f265194a95/validation/hc11_group06_2026-12-18/link_request_pulse01/REPORT.md), [ZIP](https://github.com/DDex89/ECU-Test-Bench/blob/af9214b44df6455fcdc5dcde084011f265194a95/validation/hc11_group06_2026-12-18/link_request_pulse01/06_HC11_LINK_REQUEST_PULSE_EVIDENCE_20261218.zip). One changed Unified module, strict default unchanged. 49/49 execution source Git blobs verified against published tree; 16 prior suites exact, 16 new scenarios/169 checks (twice); 48 distinct scoped ROM/policy/input combinations, 96 repeated executions. One isolated latch-only pre-frame pulse (+453 E) allows progression to READY timeout/LinkError; with existing explicit retained SPI policy, first legitimate retained cleanup read advances to PPROG 0x103B=0x00 guard at E55963–56026. No Link frame exchanged, no synthesized READY, no EEPROM mutation, no COP expiry. ZIP 617682 bytes, SHA-256 08f6d87e184caf653bb7ab829dd86c2fee63b870dfc51ea228426ec7cd47eb92, exact published Git blob c7f6fab3acc39425af51d96af4180b979a4fdf0a. Both branches are separate from stable, inherit isolated SCI/COP test dependencies, and are not promotion approvals.
+
+## Other-group observation
+
+G02 HEAD observed 6228aa727acc173ffa86f1124f079db15a858ae0. [Independent all-ROM SCI/SPI boundary evidence](https://github.com/DDex89/ECU-Test-Bench/blob/6228aa727acc173ffa86f1124f079db15a858ae0/profiles/FCC_STOCK_F04_ALL_ROM_SCI_SPI_BOUNDARY_20261218.md): 17 ROMs, 136 policy combinations/272 repeat runs, 51 advanced cases reach first missing driver reply; no modeled response or G02 stable adoption in latest commit, and no credit here for independent G02 execution. G02 remains owner of D03 adoption and independent all-ROM applicability. Offer sensitivity probe and latch candidate pins above as separate diagnostic inputs, not implicit approval.
+
+## Next
+
+Analyze exact original ROM write of idle zero to PPROG separately from programming or EEPROM mutation; preserve strict default and all protection, programming and timing guards. Require scoped candidate, unit and A/B ROM regressions, and G02 all-ROM check. Actual physical CONFIG/SCI timing/Link READY/driver reply remain unqualified. S01 OPEN. G00 controls integration decisions. Main unchanged.
