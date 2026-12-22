@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "ab_identical": true,
+  "runs": {
+    "a": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "0666d67ee0cc52e429d33b341d553de49cd48362efffa2106f84ac4c578a9120",
+      "exact_host_match": true
+    },
+    "b": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "0666d67ee0cc52e429d33b341d553de49cd48362efffa2106f84ac4c578a9120",
+      "exact_host_match": true
+    }
+  },
+  "expected_blob": "bbfed0f6aad7bfa3edf52f435854f05a5b538752"
+}

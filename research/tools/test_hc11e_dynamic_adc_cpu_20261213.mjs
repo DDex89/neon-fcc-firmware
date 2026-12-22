@@ -1,0 +1,52 @@
+// Scoped synthetic CPU + finite ADC integration, no stock ROM or device I/O.
+import {machine} from './verify_fcc_binary_isr.mjs';
+import {irqDevice} from './probe_fcc_audited_timing.mjs';
+import {attachDynamicAdc} from './hc11e_dynamic_adc_fixture_20261213.mjs';
+const counts={clock:0,state:0,provenance:0},rows=[];
+const eq=(k,a,b,l)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(l+' '+JSON.stringify(a)+' != '+JSON.stringify(b));counts[k]++;};
+const c=(...a)=>eq('state',...a),p=(...a)=>eq('provenance',...a),clk=(...a)=>eq('clock',...a);
+const controls=[...Array.from({length:8},(_,i)=>i),...Array.from({length:8},(_,i)=>16+i)];
+const values=(v,r)=>v&16?r.slice(v&4,(v&4)+4):Array(4).fill(r[v&7]);
+const byteRow=(mux,seed)=>Array.from({length:8},(_,i)=>(seed+mux*31+i*23)&255);
+let instructions=0,cycles=0,aborted=0,completedFirst=0;
+for(const mux of [0,1,2,3])for(const control of controls)for(const delay of [0,6,22,38,54,55,64]){
+ const next=control^5,newMux=(mux+1)&3;
+ let row=byteRow(mux,13),first=[...row],second=byteRow(newMux,137),calls=[];
+ const dev=attachDynamicAdc(irqDevice([],{timerOrder:'clearWins'}),q=>{calls.push({...q});return row;});
+ const bytes=[];let steps=0,expectedCycles=0;
+ const emit=(cost,...b)=>{bytes.push(...b);steps++;expectedCycles+=cost;};
+ const set=(addr,v)=>{emit(2,0x86,v);emit(4,0xb7,addr>>8,addr&255);};
+ const copy=(addr,dest)=>{emit(4,0xb6,addr>>8,addr&255);emit(4,0xb7,dest>>8,dest&255);};
+ const nops=n=>{for(let i=0;i<n;i++)emit(2,1);};
+ set(0x0400,mux);set(0x1030,control);const startSteps=steps;
+ nops(delay);copy(0x1031,0x0200);const readSteps=steps;
+ set(0x0400,newMux);set(0x1030,next);const restartSteps=steps;
+ nops(64);const preCompleteSteps=steps;nops(1);const completeSteps=steps;
+ copy(0x1030,0x0201);for(let i=0;i<4;i++)copy(0x1031+i,0x0202+i);
+ const cpu=machine({cpuOnly:true,chunks:[{start:0x2000,bytes}]},dev);
+ dev.init(cpu.m);cpu.m.fill(204,0x1031,0x1035);cpu.start(0x2000,{cc:16,sp:0x4ff});
+ let done=0;const run=until=>{while(done<until){cpu.tick();done++;instructions++;clk(cpu.clock(),dev.stats().clock,'shared clock');}};
+ run(startSteps);clk(cpu.clock(),12,'first commit');p(calls,[{generation:1,control,mux,at:8}],'first capture');
+ row.fill(0);run(readSteps);
+ const readAt=12+2*delay,expectedRead=readAt>=45?values(control,first)[0]:204;
+ c(cpu.m[0x0200],expectedRead,'actual CPU read of partial ADR1');
+ row=second.slice();run(restartSteps);
+ const cut=32+2*delay;clk(cpu.clock(),cut,'restart commit');
+ p(calls[1],{generation:2,control:next,mux:newMux,at:cut-4},'next capture');
+ const priorDone=Math.min(4,Math.max(0,Math.floor((cut-13)/32)));
+ const oldExpected=values(control,first).map((v,i)=>i<priorDone?v:204);
+ c(Array.from(cpu.m.slice(0x1031,0x1035)),oldExpected,'old ADR bytes through restart');
+ c(cpu.m[0x1030],next,'CCF cleared');c(dev.aborts.length,priorDone<4?1:0,'abort count');
+ if(priorDone<4){c(dev.aborts[0],{clock:cut,control,done:priorDone},'abort identity');aborted++;}else{c(dev.conversions[0].finish,141,'first finish');completedFirst++;}
+ row.fill(255);run(preCompleteSteps);clk(cpu.clock(),cut+128,'before complete');
+ c(cpu.m[0x1030],next,'CCF not yet set');
+ c(Array.from(cpu.m.slice(0x1031,0x1035)),[...values(next,second).slice(0,3),oldExpected[3]],'three settled bytes');
+ run(completeSteps);c(cpu.m[0x1030],next|128,'CCF set');c(dev.conversions.at(-1),{control:next,mux:newMux,start:cut+1,finish:cut+129,observed:cut+130},'final conversion');
+ run(steps);clk(cpu.clock(),expectedCycles,'total cycles');
+ c(Array.from(cpu.m.slice(0x0201,0x0206)),[next|128,...values(next,second)],'CPU copied final bytes');
+ p(dev.adcSnapshot().captures.map(x=>x.channels),[first,second],'provider snapshot immutable');
+ c(dev.conversions.length,priorDone===4?2:1,'conversion count');
+ c(cpu.state().sp,0x4ff,'stack unchanged');c(cpu.state().pc,0x2000+bytes.length,'PC');
+ cycles+=cpu.clock();rows.push({mux,control,next,delay,cut,priorDone,expectedRead,final:Array.from(cpu.m.slice(0x0201,0x0206)),instructions:steps,cycles:cpu.clock()});
+}
+console.log(JSON.stringify({status:'PASS',cases:rows.length,instructions,cycles,aborted,completedFirst,counts,total:Object.values(counts).reduce((a,b)=>a+b,0),rows}));

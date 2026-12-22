@@ -1,0 +1,137 @@
+{
+  "positive": [
+    {
+      "status": "INTERNAL_CONSISTENCY_PASS",
+      "archive": "06_HC11_NATIVE_ADC_SLOT_20261215_064530_078386.zip",
+      "archive_sha256": "5270f9224e37512794e570bb992e5bb95a499e544cc9f9e3754227a4fef201ea",
+      "external_digest_checked": true,
+      "revision": "69f9149e514ea94f1440fef9fd57dc7349b0ab8e",
+      "members": 10,
+      "member_hashes": 9,
+      "declared_sources": 22,
+      "recorded_processes": 2,
+      "reference_blobs": {
+        "baseline": "80683a276216284450611da52fdd3535438eccf4"
+      },
+      "scope": "archive consistency only; not source rehash, independent execution or hardware qualification"
+    },
+    {
+      "status": "INTERNAL_CONSISTENCY_PASS",
+      "archive": "06_HC11_NATIVE_ADC_OPTIONAL_SLOT_20261215_070525_653646.zip",
+      "archive_sha256": "cb47334ad68dc60da2c97dab59e5b4c0b0dc1916c82f4e84910213b7af54cb87",
+      "external_digest_checked": true,
+      "revision": "cf6151fed0043b82241155c11f9396d98fbcb4bc",
+      "members": 17,
+      "member_hashes": 16,
+      "declared_sources": 23,
+      "recorded_processes": 4,
+      "reference_blobs": {
+        "default": "80683a276216284450611da52fdd3535438eccf4",
+        "optional": "be9c313e27fba7b70c0d9a4ada8701a823382d40"
+      },
+      "scope": "archive consistency only; not source rehash, independent execution or hardware qualification"
+    },
+    {
+      "status": "INTERNAL_CONSISTENCY_PASS",
+      "archive": "06_HC11_NATIVE_ADC_REGRESSION_20261215_074657_049386.zip",
+      "archive_sha256": "dbc1fe68c0066662f515ee48760be8629305f510e377409bbf3d2490a1752e21",
+      "external_digest_checked": true,
+      "revision": "487c6bf1aeed79cc43b95ad738164d92866ef5d8",
+      "members": 60,
+      "member_hashes": 59,
+      "declared_sources": 37,
+      "recorded_processes": 18,
+      "reference_blobs": {
+        "cpu": "51024260d01436165742eb76a337b0f5090ae970",
+        "epoch": "1df0c2fadb79f1a3156ba69d6996fd7d235e1ac6",
+        "input": "bbfed0f6aad7bfa3edf52f435854f05a5b538752",
+        "option": "c9ac30b91ef60c581cf849d2b53362f88c4eec20",
+        "unified": "67d4109dfcc76ca5c35bb45eba83a769b70c6852",
+        "running": "f03e9943592ea2dc1108b6d313d2516b9aede5f6",
+        "absent": "0bc807c7a1357883e8fa58655a208b31448522f1",
+        "tie0": "048be99e6ee35f9306773df32cd1a41ab1dc16c1",
+        "tie123": "a3871198cbca3656dd562d02659fcffb5ffd361e"
+      },
+      "scope": "archive consistency only; not source rehash, independent execution or hardware qualification"
+    }
+  ],
+  "negative": [
+    {
+      "name": "member_tamper",
+      "rejected": true,
+      "reason": "member checksum mismatch: cpu/a.stdout.json"
+    },
+    {
+      "name": "forged_ab",
+      "rejected": true,
+      "reason": "stdout/reference mismatch: cpu/a.stdout.json"
+    },
+    {
+      "name": "forged_reference",
+      "rejected": true,
+      "reason": "reference blob mismatch: cpu"
+    },
+    {
+      "name": "stderr_nonempty",
+      "rejected": true,
+      "reason": "process failure: cpu/a.stdout.json"
+    },
+    {
+      "name": "nonzero_exit",
+      "rejected": true,
+      "reason": "process failure: cpu/a.stdout.json"
+    },
+    {
+      "name": "suite_record_mismatch",
+      "rejected": true,
+      "reason": "suite result disagrees: cpu"
+    },
+    {
+      "name": "source_inventory_missing",
+      "rejected": true,
+      "reason": "source inventory mismatch"
+    },
+    {
+      "name": "plan_source_mismatch",
+      "rejected": true,
+      "reason": "plan/source pin mismatch"
+    },
+    {
+      "name": "unrecognized_member",
+      "rejected": true,
+      "reason": "unexpected evidence members"
+    },
+    {
+      "name": "traversal_name",
+      "rejected": true,
+      "reason": "unsafe member name: ../outside.txt"
+    },
+    {
+      "name": "uncovered_member",
+      "rejected": true,
+      "reason": "checksum coverage mismatch"
+    },
+    {
+      "name": "missing_member",
+      "rejected": true,
+      "reason": "'cpu/a.stderr.log'"
+    },
+    {
+      "name": "duplicate_member",
+      "rejected": true,
+      "reason": "invalid member count or duplicate name"
+    },
+    {
+      "name": "wrong_external_digest",
+      "rejected": true,
+      "reason": "external archive digest mismatch"
+    }
+  ],
+  "summary": {
+    "positive_pass": 3,
+    "negative_rejected": 14,
+    "recorded_processes": 24,
+    "archive_members": 87,
+    "member_hashes": 84
+  }
+}

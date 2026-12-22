@@ -1,0 +1,5 @@
+ab66b128d0b6ef3e836623676fa70b05c731e812  tools/verify_fcc_binary_isr.mjs
+a30cabead19ac4fc55d1756657acc53db28f42d8  tools/probe_fcc_audited_timing.mjs
+0976556dd7b69f65e592e94c47fc45649957e7c4  tools/hc11e_dynamic_adc_fixture_20261213.mjs
+a83dc769b2fb2af87747a2d6d00e985733b67042  tools/test_hc11e_dynamic_adc_cpu_20261213.mjs
+51024260d01436165742eb76a337b0f5090ae970  validation/hc11_group06_2026-12-13/dynamic_adc_cpu01/host.stdout.json

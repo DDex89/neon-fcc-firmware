@@ -1,0 +1,220 @@
+{
+  "revision": "487c6bf1aeed79cc43b95ad738164d92866ef5d8",
+  "suites": [
+    {
+      "name": "cpu",
+      "entry": "tools/test_hc11e_dynamic_adc_cpu_20261213.mjs",
+      "expected": "51024260d01436165742eb76a337b0f5090ae970",
+      "historicalManifest": "139f5ad0b4435a64eaa2c80aa4fec2b7063e91d8",
+      "dependencies": 4,
+      "delta": [
+        {
+          "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+          "old": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+          "current": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+        }
+      ]
+    },
+    {
+      "name": "epoch",
+      "entry": "tools/test_hc11e_dynamic_adc_epoch_20261213.mjs",
+      "expected": "1df0c2fadb79f1a3156ba69d6996fd7d235e1ac6",
+      "historicalManifest": "cf51e473008855c1a840b0b214d5cdea0ea7327e",
+      "dependencies": 8,
+      "delta": [
+        {
+          "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+          "old": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+          "current": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "entry": "tools/test_hc11e_dynamic_adc_input_20261213.mjs",
+      "expected": "bbfed0f6aad7bfa3edf52f435854f05a5b538752",
+      "historicalManifest": "a7710bd217389a2903568169c0c6e8621bd97d54",
+      "dependencies": 4,
+      "delta": [
+        {
+          "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+          "old": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+          "current": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+        }
+      ]
+    },
+    {
+      "name": "option",
+      "entry": "tools/test_hc11e_dynamic_adc_option_20261213.mjs",
+      "expected": "c9ac30b91ef60c581cf849d2b53362f88c4eec20",
+      "historicalManifest": "3330525e38eaa0d024308e796cdecf08a0bbafae",
+      "dependencies": 7,
+      "delta": [
+        {
+          "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+          "old": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+          "current": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+        }
+      ]
+    },
+    {
+      "name": "unified",
+      "entry": "tools/test_hc11e_dynamic_adc_unified_20261213.mjs",
+      "expected": "67d4109dfcc76ca5c35bb45eba83a769b70c6852",
+      "historicalManifest": "836e579af8254e53c10993a7bd5664dcfdf394cb",
+      "dependencies": 25,
+      "delta": [
+        {
+          "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+          "old": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+          "current": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+        },
+        {
+          "path": "tools/hc11e_reset_peripheral_dynamic_20261213.mjs",
+          "old": "20a9947b8662429d250650b808072b49d04194f0",
+          "current": "78c395fa9ded27a00fc8c50e0d1301abd465e763"
+        },
+        {
+          "path": "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+          "old": "ac5528a67f0883b206cb8eed9dffca1401073a2b",
+          "current": "90cfc92ec54667846c1652ceb2d696d687833e59"
+        }
+      ]
+    },
+    {
+      "name": "running",
+      "entry": "tools/test_hc11e_unified_cop_running_rates_20261214.mjs",
+      "expected": "f03e9943592ea2dc1108b6d313d2516b9aede5f6",
+      "historicalManifest": "6941cbed1b036588c17d02e1445cfe05bd2e0f51",
+      "dependencies": 24,
+      "delta": [
+        {
+          "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+          "old": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+          "current": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+        },
+        {
+          "path": "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+          "old": "ac5528a67f0883b206cb8eed9dffca1401073a2b",
+          "current": "90cfc92ec54667846c1652ceb2d696d687833e59"
+        },
+        {
+          "path": "tools/hc11e_reset_peripheral_dynamic_20261213.mjs",
+          "old": "20a9947b8662429d250650b808072b49d04194f0",
+          "current": "78c395fa9ded27a00fc8c50e0d1301abd465e763"
+        }
+      ]
+    },
+    {
+      "name": "absent",
+      "entry": "tools/test_hc11e_unified_cop_absent_integration_20261215.mjs",
+      "expected": "0bc807c7a1357883e8fa58655a208b31448522f1",
+      "historicalManifest": "19e82c64f399b24cc7ba7d062860a753a8afbb23",
+      "dependencies": 24,
+      "delta": [
+        {
+          "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+          "old": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+          "current": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+        },
+        {
+          "path": "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+          "old": "ac5528a67f0883b206cb8eed9dffca1401073a2b",
+          "current": "90cfc92ec54667846c1652ceb2d696d687833e59"
+        },
+        {
+          "path": "tools/hc11e_reset_peripheral_dynamic_20261213.mjs",
+          "old": "20a9947b8662429d250650b808072b49d04194f0",
+          "current": "78c395fa9ded27a00fc8c50e0d1301abd465e763"
+        }
+      ]
+    },
+    {
+      "name": "tie0",
+      "entry": "tools/test_hc11e_unified_cop_service_tie_integration_20261215.mjs",
+      "expected": "048be99e6ee35f9306773df32cd1a41ab1dc16c1",
+      "historicalManifest": "8743c3f71494d9f2b585be0812c4c1cc7b5600ab",
+      "dependencies": 24,
+      "delta": [
+        {
+          "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+          "old": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+          "current": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+        },
+        {
+          "path": "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+          "old": "ac5528a67f0883b206cb8eed9dffca1401073a2b",
+          "current": "90cfc92ec54667846c1652ceb2d696d687833e59"
+        },
+        {
+          "path": "tools/hc11e_reset_peripheral_dynamic_20261213.mjs",
+          "old": "20a9947b8662429d250650b808072b49d04194f0",
+          "current": "78c395fa9ded27a00fc8c50e0d1301abd465e763"
+        }
+      ]
+    },
+    {
+      "name": "tie123",
+      "entry": "tools/test_hc11e_unified_cop_service_tie_rates_20261215.mjs",
+      "expected": "a3871198cbca3656dd562d02659fcffb5ffd361e",
+      "historicalManifest": "7f15d6b59eda0a74871b8dad5154e1c06a4fc3c0",
+      "dependencies": 24,
+      "delta": [
+        {
+          "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+          "old": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+          "current": "fe0795ccae93ee27d77760ef039054bea2ca9c83"
+        },
+        {
+          "path": "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+          "old": "ac5528a67f0883b206cb8eed9dffca1401073a2b",
+          "current": "90cfc92ec54667846c1652ceb2d696d687833e59"
+        },
+        {
+          "path": "tools/hc11e_reset_peripheral_dynamic_20261213.mjs",
+          "old": "20a9947b8662429d250650b808072b49d04194f0",
+          "current": "78c395fa9ded27a00fc8c50e0d1301abd465e763"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "tools/fcc_sci_composed_model.mjs": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+    "tools/fcc_sci_control_bridge.mjs": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+    "tools/fcc_sci_rx_control.mjs": "956ea1b8f6529479dcd665aada957b04b35f6449",
+    "tools/fcc_sci_timed_model.mjs": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+    "tools/fcc_sci_tx_control.mjs": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+    "tools/generic_spi_clock_bridge.mjs": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+    "tools/generic_spi_controller.mjs": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+    "tools/hc11_eeprom_event_fixture_requal_20261212.mjs": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+    "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs": "2cb61755b8824efaf733289468de9a916b272739",
+    "tools/hc11e_cop_service_fixture.mjs": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+    "tools/hc11e_dynamic_adc_epoch_20261213.mjs": "bc4d522cb5ced9bc00c23388e5686305073f6258",
+    "tools/hc11e_dynamic_adc_fixture_20261213.mjs": "fe0795ccae93ee27d77760ef039054bea2ca9c83",
+    "tools/hc11e_dynamic_adc_option_20261213.mjs": "de00bfea409561b322c632746abbe2995236fde2",
+    "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs": "90cfc92ec54667846c1652ceb2d696d687833e59",
+    "tools/hc11e_fcc_spi_route_fixture_requal_20261212.mjs": "33cca338245c837cee6efde9b8abd775073c093a",
+    "tools/hc11e_fcc_unified_dynamic_20261213.mjs": "878910c855a0f06c8017439702b1c98d2e1a967c",
+    "tools/hc11e_fcc_unified_epoch_requal_20261212.mjs": "d74af2ef7517e75d2a8595ce51c25f2c6ec1a8f4",
+    "tools/hc11e_option_config_fixture.mjs": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+    "tools/hc11e_reset_peripheral_dynamic_20261213.mjs": "78c395fa9ded27a00fc8c50e0d1301abd465e763",
+    "tools/hc11e_reset_peripheral_epoch.mjs": "071fe842ba8c82530c8e3682abc3a0e0dc13141c",
+    "tools/hc11e_spi_address_bus.mjs": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+    "tools/hc11e_spi_nominal_adapter.mjs": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+    "tools/hc11e_spi_nominal_reference.mjs": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+    "tools/hc11e_spi_register_fixture.mjs": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+    "tools/hc11e_unified_cop_scheduler_20261212.mjs": "5ca9cf50026094bf6fe91eaffb05c4c1ef8e59e0",
+    "tools/hc11e_unified_oc1_admission_20261212.mjs": "8bba9f7a679e8de3a5fe984c293b8091850715e9",
+    "tools/probe_fcc_audited_timing.mjs": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+    "tools/test_hc11e_dynamic_adc_cpu_20261213.mjs": "a83dc769b2fb2af87747a2d6d00e985733b67042",
+    "tools/test_hc11e_dynamic_adc_epoch_20261213.mjs": "7d493859a7e074af0cdf90904588bb34549e03f9",
+    "tools/test_hc11e_dynamic_adc_input_20261213.mjs": "505e566d13f9f29d45ed7a23445caf64aad7e322",
+    "tools/test_hc11e_dynamic_adc_option_20261213.mjs": "291a72f4f854ce6e451e287dd83ca9921d06eb4d",
+    "tools/test_hc11e_dynamic_adc_unified_20261213.mjs": "3bb71171742991a3fd10870632f878d1fec47bbd",
+    "tools/test_hc11e_unified_cop_absent_integration_20261215.mjs": "e187f75446635069f3959495a12b8abc51576860",
+    "tools/test_hc11e_unified_cop_running_rates_20261214.mjs": "5516c8e55c9cb4c90cea47dbecd5d021b6a310c6",
+    "tools/test_hc11e_unified_cop_service_tie_integration_20261215.mjs": "6b7b14034ceeb97be72fe52e14395990b0359254",
+    "tools/test_hc11e_unified_cop_service_tie_rates_20261215.mjs": "883a1a6a3653a9d884a63ecd8d146420ab30ad0a",
+    "tools/verify_fcc_binary_isr.mjs": "ab66b128d0b6ef3e836623676fa70b05c731e812"
+  }
+}
