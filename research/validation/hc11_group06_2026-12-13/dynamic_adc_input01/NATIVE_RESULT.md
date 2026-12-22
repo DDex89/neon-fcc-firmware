@@ -1,0 +1,12 @@
+# HC11-G06-DYNAMIC-ADC-INPUT01 — scoped NATIVE reproduction PASS
+
+Owner artifact 06_HC11_DYNAMIC_ADC_INPUT01_20261213_091442_587351712.zip, 19602 bytes, SHA-256 31ca67a0951eed04fea988cfa7f246de6728fa1b9b9cbadce81da8f108e89faf, Git blob ff021d0bf52f04541d52e119610d6f7e9475270c. Local direct inspection: CRC PASS, exact member set, 15/15 manifest hashes PASS. Both 153-byte stdout files identical to the historical host JSON, SHA-256 0666d67ee0cc52e429d33b341d553de49cd48362efffa2106f84ac4c578a9120; empty stderr, exit 0, summary equality. Owner Node v22.22.1, WSL2 x86_64, Git 2.53.0, Python 3.14.4. Execution revision f828b92a84f74ba0152bd1baa00d6388be1bbd6d. All five Git source/expected-output identities independently matched pinned tree; 4 module syntax checks and source SHA-256 manifest owner-reported. No local CPU replay.
+
+Per run 192 parity cases, 448 dynamic cases, 384 abort cases (subset), 8 guard cases, 7872+3968+24=11864 counted checks. A/B 23728 repeated check executions, zero additional distinct functional coverage. Closes standalone native reproduction OPEN in REPLAY_GATE and ADC/COP coverage audit only.
+
+Recovered three exact historical ZIPs from the owner container:
+- CPU01 10074 bytes, SHA-256 fc86f08778fc552b9da78389fb5670f363f100576527128225a3d0ab46af3e06, blob a2ec7e0291977acd8bfee01df13863e3e2a72996.
+- OPTION01 9069 bytes, SHA-256 f36e076b856a34dae786f9bcb77f47155521d72efe0855053951e87d612406e8, blob 629092df5ca3955880868f7ab1fc75e6a595bd89.
+- EPOCH01 7538 bytes, SHA-256 95988cc119cba73e18c1443d8190836d149372f57f3731f1b9340e1f1ebcef40, blob a8792b343f397eb6228a93c7c98a996f3adb6b44.
+
+Each nested archive CRC and exact manifest PASS, 8/8 member SHA-256 each; all 27 nested primary Git blob identities match already published member paths (9 per original, including manifest). Original recovery COMPLETE 3/3, binary publication still OPEN until exact four ZIP paths appear on branch. Local GitHub DNS resolution failed; no claim of binary publication in this report. Existing historical reports kept unchanged. A/B stdout and empty stderr published as existing exact blob references; remaining raw members and ZIP containers to be attached by separate publication step. No stock ROM, physical validation, new model, firmware, CI, main, central registry or other group changes. G6/G7 PARTIAL, G8 OPEN, G9 DEFERRED. Group01 may record scoped native reproduction and original recovery, not binary publication until verified.

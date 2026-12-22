@@ -1,0 +1,5 @@
+# Native replay — exact archive publication COMPLETE
+
+Owner archive 06_HC11_NATIVE_COP_REPLAY_API_20261214_235909_505922.zip, 17953 bytes, SHA-256 6a9e956ffaac3be7cf64891438285a48b95032fd205dfecd083a248ec98a7e7f, Git blob 6399536b53031ea2df71b270eee9d4895d02b9ed. Original bytes preserved, not a repack. Uploaded original was independently inspected locally: ZIP CRC PASS, exact 36-member inventory and 35/35 member SHA-256 checks. All 36 primary files were published under owner_native_235909/ at 943b158a8750f7c864ba6257ef10e132267b3566, with each remote tree blob identity matched against the actual archive member. The binary transfer used four temporary unreferenced Git text blobs; reconstructed ZIP matched the independently computed original Git blob exactly. Original is now tracked under original_archive/. No need for owner-side publication or repeated native execution.
+
+This supersedes only the pending binary publication in NATIVE_RESULT.md. All four scoped Node native reproductions remain PASS. No additional functional or physical coverage. Group06 only; main, shared core/models, firmware, CI and other groups unchanged.
