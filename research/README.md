@@ -9,3 +9,5 @@ hashes and owner groups: [docs/migration](../docs/migration/README.md).
 `tools/verify_fcc_binary_isr.mjs`, а также зонды, проверки и контракты FCC), `profiles/` (заметки по
 FCC и HC11), `validation/` (прогоны и архивные отчёты). Инструменты запускать из этой папки. Источник,
 хэши и группы-владельцы: [docs/migration](../docs/migration/README.md).
+
+HC11 emulator module map / карта модулей эмулятора HC11: [HC11_EMULATOR_MODULES.md](HC11_EMULATOR_MODULES.md).
