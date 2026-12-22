@@ -1,0 +1,2 @@
+5ca9cf50026094bf6fe91eaffb05c4c1ef8e59e0  tools/hc11e_unified_cop_scheduler_20261212.mjs
+652f1c7c0edd3193f5ee3e14bddea4a780567077  tools/test_hc11e_unified_cop_absent_contract_20261214.mjs

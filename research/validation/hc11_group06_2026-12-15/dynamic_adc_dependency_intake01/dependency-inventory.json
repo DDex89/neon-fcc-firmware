@@ -1,0 +1,223 @@
+{
+  "id": "HC11-G06-DYNAMIC-ADC-DEPENDENCY-INTAKE01",
+  "baseline_group06": "0745e7627dac370c1feb4e0d3ce2d2e6807578bd",
+  "baseline_group02": "71b4d8b481dafb768bba17add1cec5280596e052",
+  "method": "Static named import-from closure of four opt-in sibling modules; not a runtime or complete application dependency analysis.",
+  "roots": [
+    "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+    "tools/hc11e_reset_peripheral_dynamic_20261213.mjs",
+    "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+    "tools/hc11e_fcc_unified_dynamic_20261213.mjs"
+  ],
+  "counts": {
+    "files": 21,
+    "import_edges": 23,
+    "identical": 17,
+    "missing": 4,
+    "different": 0
+  },
+  "node_builtin_imports": [
+    "node:crypto",
+    "node:fs",
+    "node:url"
+  ],
+  "inventory": [
+    {
+      "path": "tools/fcc_sci_composed_model.mjs",
+      "git": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "sha256": "3bdcb336077d76c1b144fdb2eda5883627fed9278ac3382c8e77fa6e73acb01e",
+      "group02": "identical",
+      "imports": [
+        "tools/fcc_sci_rx_control.mjs",
+        "tools/fcc_sci_timed_model.mjs",
+        "tools/fcc_sci_tx_control.mjs"
+      ]
+    },
+    {
+      "path": "tools/fcc_sci_control_bridge.mjs",
+      "git": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "sha256": "54163e36188dacbd3a073e4e46394b68e756885e6c114ece387eb0fb9c870033",
+      "group02": "identical",
+      "imports": []
+    },
+    {
+      "path": "tools/fcc_sci_rx_control.mjs",
+      "git": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "sha256": "8a50c57889169f472a2eee9214f5b2648ac7915c2859b8049d0fbb8189397799",
+      "group02": "identical",
+      "imports": [
+        "tools/fcc_sci_timed_model.mjs"
+      ]
+    },
+    {
+      "path": "tools/fcc_sci_timed_model.mjs",
+      "git": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "sha256": "a56c2eebe41005b56f07e6bf4056dd9f59cd63d216a980191779cb1dc9f30b5f",
+      "group02": "identical",
+      "imports": []
+    },
+    {
+      "path": "tools/fcc_sci_tx_control.mjs",
+      "git": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "sha256": "730b23285ec52510265fd44a4abff1c730d08b8a92dacad08f2a6633e68b6c9f",
+      "group02": "identical",
+      "imports": [
+        "tools/fcc_sci_timed_model.mjs"
+      ]
+    },
+    {
+      "path": "tools/generic_spi_clock_bridge.mjs",
+      "git": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "sha256": "b141f089b75ca036cf08da706ab8824d5e192e32a0326ca74dd474145ab6ef29",
+      "group02": "identical",
+      "imports": []
+    },
+    {
+      "path": "tools/generic_spi_controller.mjs",
+      "git": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "sha256": "8a52908e679b5b249b65319c656955f146b131f99d956f819dbecf4d31c00b53",
+      "group02": "identical",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11_eeprom_event_fixture_requal_20261212.mjs",
+      "git": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "sha256": "9aed1dbc130e8029b5d4b44d74c854071105d31ca7ee6e42cf7c94a973a65198",
+      "group02": "identical",
+      "imports": [
+        "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs",
+      "git": "2cb61755b8824efaf733289468de9a916b272739",
+      "sha256": "f3ebd150fc598d5369531dd351042746e4c229200434a86ace14b59a861ed4ec",
+      "group02": "identical",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_cop_service_fixture.mjs",
+      "git": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "sha256": "0c521c32dea30a573dab609053f9664f7bb70c547b729f314a313a9fd637cadf",
+      "group02": "identical",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+      "git": "0976556dd7b69f65e592e94c47fc45649957e7c4",
+      "sha256": "76d0d86b0dd016d047ca1b619fbdd14230527d4056dfa0dcd23f18229173a796",
+      "group02": "missing",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+      "git": "ac5528a67f0883b206cb8eed9dffca1401073a2b",
+      "sha256": "91a2f04b7a7138028922572e4927264d5e2235cd8e927be8d2b4231629090c16",
+      "group02": "missing",
+      "imports": [
+        "tools/hc11e_reset_peripheral_dynamic_20261213.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_fcc_unified_dynamic_20261213.mjs",
+      "git": "878910c855a0f06c8017439702b1c98d2e1a967c",
+      "sha256": "f26af367d7fe932f3fddca1caac67a6ca31f21a768536043d363488089667f73",
+      "group02": "missing",
+      "imports": [
+        "tools/hc11_eeprom_event_fixture_requal_20261212.mjs",
+        "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+        "tools/hc11e_option_config_fixture.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_option_config_fixture.mjs",
+      "git": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "sha256": "401c19e697f3ec21d71e0964598219d2cfbbabd183168680ac92ec5c3f9d474b",
+      "group02": "identical",
+      "imports": [
+        "tools/hc11e_cop_service_fixture.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_reset_peripheral_dynamic_20261213.mjs",
+      "git": "20a9947b8662429d250650b808072b49d04194f0",
+      "sha256": "da9e37804c0996412ec9715b23b1b84cc3eca86fc20903633e135b7ca9ad3a57",
+      "group02": "missing",
+      "imports": [
+        "tools/fcc_sci_composed_model.mjs",
+        "tools/fcc_sci_control_bridge.mjs",
+        "tools/fcc_sci_timed_model.mjs",
+        "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+        "tools/hc11e_spi_address_bus.mjs",
+        "tools/hc11e_spi_register_fixture.mjs",
+        "tools/probe_fcc_audited_timing.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_spi_address_bus.mjs",
+      "git": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "sha256": "b5c8e547b8856f4b3f56236c1a064dc80487fa79f84a8e97830631e882b2ddbf",
+      "group02": "identical",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_spi_nominal_adapter.mjs",
+      "git": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "sha256": "954a626dca2635c55b84f2bc80acee35c8732ec137dd991e22d47d06eaae3fc0",
+      "group02": "identical",
+      "imports": [
+        "tools/generic_spi_clock_bridge.mjs",
+        "tools/generic_spi_controller.mjs",
+        "tools/hc11e_spi_nominal_reference.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_spi_nominal_reference.mjs",
+      "git": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "sha256": "e0d5e783e29bde719ce4c0fac3cdc7362a7fda21f61324fe144d1ad7be72fcf7",
+      "group02": "identical",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_spi_register_fixture.mjs",
+      "git": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "sha256": "6f3729f47d931c1ef7e84241160e8535a5ac0f983518ae816aab63f67ade4145",
+      "group02": "identical",
+      "imports": [
+        "tools/hc11e_spi_nominal_adapter.mjs"
+      ]
+    },
+    {
+      "path": "tools/probe_fcc_audited_timing.mjs",
+      "git": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1",
+      "group02": "identical",
+      "imports": [
+        "tools/verify_fcc_binary_isr.mjs"
+      ]
+    },
+    {
+      "path": "tools/verify_fcc_binary_isr.mjs",
+      "git": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8",
+      "group02": "identical",
+      "imports": []
+    }
+  ],
+  "additional_prior_replay_dependencies_not_in_root_closure": [
+    {
+      "path": "tools/hc11e_unified_cop_scheduler_20261212.mjs",
+      "git": "5ca9cf50026094bf6fe91eaffb05c4c1ef8e59e0",
+      "sha256": "6cdff79d3709585855428a5f1483cd684f2ef06d433933dbe3ee16b62c9ad3d8",
+      "group02": "identical"
+    },
+    {
+      "path": "tools/hc11e_unified_oc1_admission_20261212.mjs",
+      "git": "8bba9f7a679e8de3a5fe984c293b8091850715e9",
+      "sha256": "73d05ce97e345e8b46f6cd1f4c8d51b27c53f7d248d49001583e6de0631419e7",
+      "group02": "identical"
+    }
+  ],
+  "transfer_status": "NOT_PERFORMED",
+  "runtime_status": "NO_NEW_EXECUTION"
+}

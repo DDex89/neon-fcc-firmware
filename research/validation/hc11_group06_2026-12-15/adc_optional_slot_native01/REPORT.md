@@ -1,0 +1,20 @@
+# HC11-G06-ADC-OPTIONAL-SLOT-NATIVE01 — SCOPED OWNER NATIVE PASS
+
+2026-12-15. Group06 baseline 5cad883c431456922632a301120da3278a0de4b0; executed source pin cf6151fed0043b82241155c11f9396d98fbcb4bc. Intake of owner-supplied original 06_HC11_NATIVE_ADC_OPTIONAL_SLOT_20261215_070525_653646.zip. Closes native replay gate for the optional finite synthetic ADC policy and the selected default regression; not stock or physical qualification.
+
+## Independent archive and source identity checks
+Original archive: 7176 bytes; Git blob 79ab4ed2793e0f75282cd8e62358da155081083f; SHA-256 cb47334ad68dc60da2c97dab59e5b4c0b0dc1916c82f4e84910213b7af54cb87. Local Python ZIP CRC verification PASS 17 members; independently recomputed all 16 listed member SHA-256 values, exact manifest coverage except the checksum file itself. Original binary uploaded by Git blob API; returned identity equals the local Git blob digest. Archive source manifest blob 7699fceaa7b15869d7893aceae15cd944d860589 exactly matches pinned host manifest. All 23 distinct path/blob identities match the nontruncated recursive Git tree at the executed pin. Source SHA-256 inventory: 17 entries match prior independently verified source inventory, remaining six entries independently rehashed from the pinned source text in this cycle (including all three modified modules, both test entries and SCI timing module); 23/23 consistent. Source bytes are not embedded in the owner ZIP; this verifies declared identity against the repository rather than independently observing the owner's local processes.
+
+## Owner native evidence
+Windows AMD64, Node v24.22.1, Python 3.14.3. Four recorded Node processes, all exit 0, four empty stderr streams. Independently compared raw output A/B/expected within each suite and computed their Git blob identities: default 80683a276216284450611da52fdd3535438eccf4, optional be9c313e27fba7b70c0d9a4ada8701a823382d40. Both exactly match the previous host reference blobs. Default stdout 3193 bytes, SHA-256 26e5450e3bb94c64bcff475dcc2ba804e1608eea657a2636382d3a4e829e591b. Optional stdout 147 bytes, SHA-256 13c400b7714118fb3baf714507e5b1171d1549b2af6c034fbeeee78251820d03.
+
+| Suite | Cases per run | Predicates per run | A/B |
+|---|---:|---:|---|
+| Existing default packet regression | 4 | 265 | exact |
+| Optional slot integration | 40 | 5778 | exact |
+| Total per pass | 44 | 6043 | exact |
+
+Total reported predicate executions across A/B: 12086. Optional per pass: 1920 read observations (920 accepts, 1000 rejections), 800 additional denied-read checks and 80 reset/retirement observations. These counts overlap the predicates; do not sum them as new independent tests. The default regression retains 48 published-but-rejected, 64 unavailable-and-rejected, 16 accepts. No new unique histories beyond the prior HOST evidence. No local emulator execution by the assistant in this cycle.
+
+## Coordination handoff
+Group02 pin 8244fb74b3f3ad7cfb5ed3887b6bd515fd657718, report blob f60d9cdf8e30d0d620aa1039ade7dca9155a717d: owner original inventory reports 17/17 located, independent working-copy byte identity remains 3/17 at that pin; stock ADC still blocked there pending Group06 qualification and owner collection. This report supersedes only the earlier Group06 synthetic optional-native gate. Group02 may review the pinned four dynamic fixture dependencies and explicit finite provider / slot policy for bounded unchanged-input acceptance using its existing verified reference. Do not claim the four dependencies are already transferred, the exact original ROM is verified, or that stock acceptance has passed. Preserve default behavior, diagnostics, independent identity and reference requirements. Broader previous regression suites against changed source blobs remain OPEN; scope remains finite synthetic E-clock model. Group01 may record scoped native corroboration once. G6/G7 PARTIAL, G8 OPEN, G9 DEFERRED; F04/S01 OPEN. No firmware, existing model, shared core, main, CI, registry or other-group changes in this intake.
