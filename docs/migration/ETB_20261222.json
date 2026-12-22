@@ -3270,7 +3270,11 @@
    "git_blob": "e9f94dafbe5eeac36e5fc2b22072afec10e258cc",
    "sha256": "d696e8bee95fc29ab3d4dbd4d6e93ce989f79644e7c941a4d963565864a1f376",
    "size": 4348,
-   "owner_group": "06"
+   "owner_group": "06",
+   "modified": true,
+   "modification": "relative links to ECU-Test-Bench files that were not copied now point to the private bench repository at the source commit (2026-12-22, owner decision)",
+   "sha256_after": "749b1ca8b9adf7699f19fcb0529efd27d53045122ac6e83097e3af1b50ecc1b4",
+   "size_after": 4459
   },
   {
    "destination": "research/profiles/HC11_PERIPHERAL_REQUIREMENTS_122.md",
@@ -8340,7 +8344,11 @@
    "git_blob": "ff9d39967f12c1b98756f36b6060fc6b7f0c4706",
    "sha256": "b4dc57352c4629b7230b49744ac95c50f0c5c62b80418dea1fd17e2b6d71a106",
    "size": 2121,
-   "owner_group": "02"
+   "owner_group": "02",
+   "modified": true,
+   "modification": "relative links to ECU-Test-Bench files that were not copied now point to the private bench repository at the source commit (2026-12-22, owner decision)",
+   "sha256_after": "90a77569e0daecbfe418d063e99d217d5148b3be26de2328d564d9dca6b892bb",
+   "size_after": 2963
   },
   {
    "destination": "research/validation/nominal_2026-12-05/adc_consumer_bilinear_integer/README.md",
@@ -8380,7 +8388,11 @@
    "git_blob": "0d704c6de5272ce005ea17a4da6c4b8ae2ae9a83",
    "sha256": "508c524aed3a2e9f4f8a0c1d2e78365e9be0291e3d2a11f0457ba8ed4b11acac",
    "size": 3262,
-   "owner_group": "02"
+   "owner_group": "02",
+   "modified": true,
+   "modification": "relative links to ECU-Test-Bench files that were not copied now point to the private bench repository at the source commit (2026-12-22, owner decision)",
+   "sha256_after": "39402dd0ff47e4ee8651ac7c732710e99690bde7dcf60816ebef0c51123cee67",
+   "size_after": 3403
   },
   {
    "destination": "research/validation/nominal_2026-12-05/adc_consumer_coldload_coordinates/README.md",
@@ -8600,7 +8612,11 @@
    "git_blob": "52c2f9cf46493bb59d4b9c8eb248e560dc42dbe3",
    "sha256": "46a4f485c136cc03f3ea2b8bf2aa032b5f7c2549541473a22b6cc5a5e647cf81",
    "size": 53001,
-   "owner_group": "02"
+   "owner_group": "02",
+   "modified": true,
+   "modification": "relative links to ECU-Test-Bench files that were not copied now point to the private bench repository at the source commit (2026-12-22, owner decision)",
+   "sha256_after": "d4db5b26e820a274f0bd7526a51ad274ab13501c3d866cdf08570aa288462752",
+   "size_after": 53529
   },
   {
    "destination": "research/validation/nominal_2026-12-06/fcc_adc_reference_suite/curve_metrics.cjs",

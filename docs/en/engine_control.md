@@ -171,7 +171,7 @@ the engine warms (`STFTMP`, `STFTM2`). `EPPMUL` tapers the fuel with the number 
 pulses since cranking began, and `STFLID` / `STFLOI` scale it with RPM for closed / open throttle.
 Opening the throttle more than `UNLOAD` above the learned minimum cuts cranking fuel ("clear flood").
 After start, `HandleTransitionFromStartToRun` blends the decaying starting reference with the running
-reference. The [qualified nominal selection model](https://github.com/DDex89/ECU-Test-Bench/blob/c6c72473a5b01928a7b0938ca6e8010ded3a78db/validation/nominal_2026-12-06/fcc_adc_reference_suite/results-start-run-selection.json) shows that the comparison is based on the high bytes rather than a full-word maximum; at equal compared values the running reference is selected. This is a single-step arithmetic result, not proof of the full system lifecycle, measured transition time or final delivered fuel.
+reference. The [qualified nominal selection model](https://github.com/DDex89/ECU-Test-Bench/blob/c6c72473a5b01928a7b0938ca6e8010ded3a78db/validation/nominal_2026-12-06/fcc_adc_reference_suite/results-start-run-selection.json) (private bench repository) shows that the comparison is based on the high bytes rather than a full-word maximum; at equal compared values the running reference is selected. This is a single-step arithmetic result, not proof of the full system lifecycle, measured transition time or final delivered fuel.
 
 ### Transient fuel (`CalculatePartThrottleTransientFuel`)
 

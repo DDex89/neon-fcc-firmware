@@ -6,6 +6,8 @@ Motorola 68HC11).
 
 [Русская версия](README.ru.md)
 
+Links marked "private … repository" lead to DDex89 repositories that are not public (ECU-Test-Bench, recore-sbec3, dinofuel); only the owner and the research groups can open them.
+
 The source assembles back into the original ROM images **byte for byte**. That is the foundation for
 everything else: you can read it, rename things, comment it, and later modify it, always knowing
 exactly which change produces which byte.
@@ -146,4 +148,4 @@ at your own risk.
 
 See [RESEARCH_REFERENCES.md](RESEARCH_REFERENCES.md) for architecture-scoped research evidence and the cross-project register.
 
-[Current Stock-first S01 worklist](https://github.com/DDex89/ECU-Test-Bench/blob/main/STOCK_S01_WORKLIST.md#fcc--hc11): selected stock evidence, remaining exact-ROM execution and deferred physical gates.
+[Current Stock-first S01 worklist](https://github.com/DDex89/ECU-Test-Bench/blob/main/STOCK_S01_WORKLIST.md#fcc--hc11) (private bench repository): selected stock evidence, remaining exact-ROM execution and deferred physical gates.

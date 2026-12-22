@@ -16,7 +16,7 @@ The published engine-control documentation identifies BATOFF as the battery-volt
 
 ## Reuse
 - [Stock ADC observation](../stock_adc_observe/README.md): 12 historical runs, 12608 completed conversions; 20 interrupted conversions remain unresolved. No new runs counted.
-- [Bench ADC numerical qualification](../FCC_bench_adc_nominal_qualification.md): 4872 historical checks for scaling/calibration arithmetic, not stock consumer correctness.
+- [Bench ADC numerical qualification](https://github.com/DDex89/ECU-Test-Bench/blob/de384a0f42a68e70b8b201516dc3386949d81500/validation/nominal_2026-12-05/FCC_bench_adc_nominal_qualification.md) (private bench repository): 4872 historical checks for scaling/calibration arithmetic, not stock consumer correctness.
 - [Sensor electrical study](../sensor_electrical/README.md): physical sensor transfer remains open.
 
 ## Remaining evidence
