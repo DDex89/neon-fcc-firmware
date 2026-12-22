@@ -1,0 +1,99 @@
+{
+  "id": "HC11-G06-ADC-SLOT-REFERENCE-REVIEW01",
+  "baseline_group06": "0d88dcdfbe04079f0e3bf02045aa235b0b4c8846",
+  "baseline_group02": "c353f844fad0bfe38a4f3079d7635ee459458630",
+  "group02_report_blob": "4c7a9b37826f7a38e60d5c3529c672dd67262081",
+  "archive": {
+    "path": "profiles/evidence_recovery/20261213/group02/FCC_GROUP02_INTAKE_20261211.zip",
+    "git_blob": "64bd9c51d94fcb8f65f610afef7f6b97661c56ba",
+    "bytes": 5442182,
+    "sha256": "2a6468c211d093d3172750337cd22e7716500237a3fc6735b35ac70b8e3690b5",
+    "entries": 158
+  },
+  "nested": {
+    "name": "FCC_F04_ASD_O2_ACQUISITION_CADENCE_20261211_EVIDENCE.zip",
+    "bytes": 487681,
+    "sha256": "9c1d0aa019bd9956a12bfbac416128a6f744d68ad1b7274ba663331f105d1202",
+    "entries": 24
+  },
+  "reference": {
+    "name": "B4F3.json",
+    "bytes": 1948438,
+    "sha256": "bc2e8aafe64853da2b5986cfa0f020b8d715ffd2a44166fc78ab3f5408fb6be9",
+    "historical_sha256_match": true
+  },
+  "first": {
+    "name": "first/B4F3.json",
+    "bytes": 1158086,
+    "sha256": "e483fe4cf1f9f86b1642f41b322f93d8707060dba41a257e416ab88951766f38",
+    "historical_sha256_match": true
+  },
+  "saved_audit": {
+    "name": "audit.json",
+    "bytes": 318901,
+    "sha256": "1eb08dbf8c9a81e53712a9734250bb7a189d8d11e50889c302ac5afb0b310522",
+    "historical_checks": 4727,
+    "historical_passed": 4727,
+    "independently_reexecuted": false
+  },
+  "reference_observation": {
+    "family": "B4F3",
+    "requests": 1900,
+    "unique_request_ids": 1900,
+    "reads": 878,
+    "linked": 878,
+    "missing": 0,
+    "link_mismatches": 0,
+    "early": 0,
+    "partial": 322,
+    "complete": 556,
+    "min_age": 71,
+    "max_age": 149,
+    "by_slot": [
+      {
+        "slot": 1,
+        "partial": 22,
+        "complete": 139,
+        "early": 0
+      },
+      {
+        "slot": 2,
+        "partial": 161,
+        "complete": 139,
+        "early": 0
+      },
+      {
+        "slot": 3,
+        "partial": 139,
+        "complete": 139,
+        "early": 0
+      },
+      {
+        "slot": 4,
+        "partial": 0,
+        "complete": 139,
+        "early": 0
+      }
+    ],
+    "by_control": {
+      "16": {
+        "partial": 278,
+        "complete": 0,
+        "early": 0
+      },
+      "20": {
+        "partial": 44,
+        "complete": 556,
+        "early": 0
+      }
+    },
+    "sub_entries": 139,
+    "acquisition_rows": 572,
+    "historical_selected_publications": 560,
+    "irq_returns": 1163,
+    "saved_exit": 0
+  },
+  "method": "Authorized API archive bytes, selected ZIP member length and CRC verification, independent SHA-256, saved final JSON request identity and modeled per-slot age arithmetic. No archived code execution.",
+  "new_runtime_executions": 0,
+  "disposition": "REFERENCE_IDENTITY_AND_SCOPED_READ_CLASSIFICATION_PASS; GENERIC_INTERFACE_COMPATIBILITY_OPEN"
+}

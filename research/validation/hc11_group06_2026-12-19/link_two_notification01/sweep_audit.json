@@ -1,0 +1,46 @@
+{
+  "status": "FULL_FIRST_REPLY_DOMAIN_PASS",
+  "roms": 4,
+  "unique_cases": 1024,
+  "cpu_runs_ab": 2048,
+  "repeat_processes": 8,
+  "exact_full_memory_compare": true,
+  "rows": [
+    {
+      "part": "4874154",
+      "rom_sha256": "8dfb0f1f657c988a196d759ba21fe57384488498e60975c8a3534f99768bcdab",
+      "values": 256,
+      "third_guard_e": 62321,
+      "memory_sha256": "23335a35c21c86f99f4faebbd6323470ff8a033b30a9ff0118e50628d7fea04c",
+      "normalized_result_sha256": "24057f562e88dab2addc3f2801ae4c3b5dade3296c48295111021909c787cc95",
+      "raw_ab_sha256": "6f2b65dc5521f8fb8c05124de88b853a4c651aec07510a4f57f0812c6e8ac1cc"
+    },
+    {
+      "part": "5007033",
+      "rom_sha256": "12182bc24d611152e1d17195b11808677e1e73f528f8f4b8c4f97b3018c3bdc6",
+      "values": 256,
+      "third_guard_e": 62299,
+      "memory_sha256": "e8f411de85a681f716ecdcebfe83ca15d1d293407e6e4deadd7ed7a3fafd2f7d",
+      "normalized_result_sha256": "82e1919403927dfe657f574dbd5d280d834f5aa90994d051b28888a0ecbfe256",
+      "raw_ab_sha256": "a7aeceb1b6c121774d3e43888e9b39fc2bb70441397138a08583af24ff117e16"
+    },
+    {
+      "part": "5269646",
+      "rom_sha256": "c532ea723317afe6402a45cd7a392f1d760461361c26de6714fe5bfc15ee0caa",
+      "values": 256,
+      "third_guard_e": 62310,
+      "memory_sha256": "9bd3adc5587a009e01560243ba2a35d3e733d12dcb28e9cd812c83c5ba795ae1",
+      "normalized_result_sha256": "050b9b8c5b7bd40f8b09d0086f5f8c2b95a339d34fbd6642e8fcfef8af911e7a",
+      "raw_ab_sha256": "22601013d6da93a039e02c8fdb6951b24daa4849a3a794b92faede26fa6aa388"
+    },
+    {
+      "part": "5269709",
+      "rom_sha256": "d4e9992a6d9a7e9bff33f8cf7bb882ea22d677deee0ebe80cb993d76838e9d98",
+      "values": 256,
+      "third_guard_e": 62297,
+      "memory_sha256": "e9cf830d227cf2362bec40ce722d7a055d05605ed86b16c5fefd385592e4cb77",
+      "normalized_result_sha256": "933bfe0604801e32e3f006887a85709951178f8933c4e7d9069c3fa1aeb64462",
+      "raw_ab_sha256": "09e9e213ffd4ad93f132b75c8c4067d20b9bd35f0fb7c17250ee2e29a47e0f55"
+    }
+  ]
+}
