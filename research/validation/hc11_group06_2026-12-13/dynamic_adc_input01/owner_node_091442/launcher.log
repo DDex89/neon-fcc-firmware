@@ -1,0 +1,28 @@
+git version 2.53.0
+v22.22.1
+Python 3.14.4
+Linux LAPTOP-C3AEB9R0 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+=== SEARCH ORIGINAL ARCHIVES ===
+FOUND_EXACT 06_HC11_DYNAMIC_ADC_CPU01_20261213_033353_440422695.zip
+FOUND_EXACT 06_HC11_DYNAMIC_ADC_OPTION01_20261213_034810_342993104.zip
+FOUND_EXACT 06_HC11_DYNAMIC_ADC_EPOCH01_20261213_040910_702347975.zip
+=== FETCH PINNED SOURCES ===
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            f828b92a84f74ba0152bd1baa00d6388be1bbd6d -> FETCH_HEAD
+SOURCE IDENTITIES: 5/5 PASS; MODULE SYNTAX: 4/4 PASS
+=== NODE RUN a ===
+=== NODE RUN b ===
+{
+  "status": "PASS",
+  "parityCases": 192,
+  "dynamicCases": 448,
+  "abortCases": 384,
+  "guardCases": 8,
+  "counts": {
+    "parity": 7872,
+    "dynamic": 3968,
+    "guards": 24
+  },
+  "total": 11864
+}
+NATIVE A/B + EXPECTED HOST: PASS

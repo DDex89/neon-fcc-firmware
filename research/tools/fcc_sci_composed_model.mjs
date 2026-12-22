@@ -3,7 +3,8 @@
 import {sciBitCycles} from './fcc_sci_timed_model.mjs';
 import {sciTxControl} from './fcc_sci_tx_control.mjs';
 import {sciRxControl} from './fcc_sci_rx_control.mjs';
-export function sciComposed({baud=0,clock=0}={}){
+export function sciComposed({baud=0,clock=0,baudWritePolicy='reject'}={}){
+ if(!['reject','equal-rate-preamble'].includes(baudWritePolicy))throw Error('invalid SCI BAUD write policy');
  let now=clock,control=0,tx=sciTxControl({baud,clock}),rx=sciRxControl({baud,clock});
  const completed=[],discarded=[],resets=[];let txCopied=0,dropCopied=0;
  function collect(){while(txCopied<tx.completed.length)completed.push(tx.completed[txCopied++]);while(dropCopied<tx.discarded.length)discarded.push(tx.discarded[dropCopied++]);}
@@ -24,7 +25,17 @@ export function sciComposed({baud=0,clock=0}={}){
   if(!Number.isInteger(v)||v<0||v>255)throw Error('byte required');
   if(p===0x102b){
    sciBitCycles(v);if(v===baud)return true;
-   if(tx.state().active||!rxIdle()||(control&8))throw Error('BAUD change outside disabled idle subset');
+   // Diagnostic only: preserve character-level state for the first unobserved
+   // preamble when the modeled bit period is unchanged. Divider phase on
+   // silicon is unknown; no data, status-arm or scheduled RX is admitted.
+   const t=tx.state(),r=rx.state();
+   if(baudWritePolicy==='equal-rate-preamble'&&sciBitCycles(v)===sciBitCycles(baud)
+      &&(control&8)&&t.active?.kind==='preamble'&&t.holding===null&&!t.armed
+      &&!r.queued&&!r.flags&&!r.armed&&r.idleAt===null
+      &&!Object.values(rx.stats).some(Boolean)&&!completed.length&&!discarded.length){
+    baud=v;return true;
+   }
+   if(t.active||!rxIdle()||(control&8))throw Error('BAUD change outside disabled idle subset');
    collect();baud=v;replace();return true;
   }
   if(p===0x102c){if(v!==0)throw Error('unsupported SCCR1');return true;}

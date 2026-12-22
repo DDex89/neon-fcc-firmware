@@ -1,0 +1,7 @@
+# Independent native replay — PASS
+
+The full 15-suite owner regression at source revision `7e8823ccc5937fbcaaf705addcb0c7093bbce947` was independently executed on Linux x86_64 with Node v24.24.0 and Python 3.12.16 after verifying each of the 44 source files against both Git blob identity and owner SHA-256; all 44 passed syntax checks. Every suite executed twice from the immutable source bytes. All 30 processes exited zero, stderr empty, outputs byte-identical to the Windows owner reference (including observation-only tests); 8,199,425 declared checks per repeat, 16,398,850 including repeats. Counts overlap and are not independent hardware coverage.
+
+[Independent evidence archive](06_HC11_DISABLED_COP_INDEPENDENT_LINUX_20261217.zip) (SHA-256 `21dddab0b5d5880b21c43efdc37fc2938cd3839a7bb41e3400f62936745cc5fd`), [machine summary](independent_summary.json), [original owner receipt](OWNER_NATIVE_ADMISSION.md). Archive contains raw stdout/stderr, source identifiers/hashes, regression plan, full per-run results, replayed group 02 data audit and internal manifest.
+
+Disposition: candidate synthetic regression independently verified, strict policy unchanged, no silicon/physical CONFIG/complete stock claim. Stable source and main not changed; coordinated adoption remains with Group 00. Group 02 prefix evidence accepted only at its diagnostic scope; next issue SCI equal-rate BAUD register encoding transition.

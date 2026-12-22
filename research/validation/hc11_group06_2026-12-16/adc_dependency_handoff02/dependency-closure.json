@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "group06": "e7449309f460bab14989c8f3d2701194f21e3380",
+  "group02": "e0c409965c746760d21932ef75c93c16979b9499",
+  "root": "tools/hc11e_fcc_unified_dynamic_20261213.mjs",
+  "scope": "static relative imports of finite synthetic unified fixture; excludes additional scheduler, tests and stock consumers",
+  "node_builtins": [
+    "node:fs",
+    "node:crypto",
+    "node:url"
+  ],
+  "counts": {
+    "paths": 21,
+    "identical": 17,
+    "absent": 4,
+    "conflict": 0,
+    "unresolved_import_lines": 0
+  },
+  "sources": [
+    {
+      "path": "tools/fcc_sci_composed_model.mjs",
+      "group06_blob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "group02_blob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "status": "IDENTICAL",
+      "imports": [
+        "tools/fcc_sci_timed_model.mjs",
+        "tools/fcc_sci_tx_control.mjs",
+        "tools/fcc_sci_rx_control.mjs"
+      ]
+    },
+    {
+      "path": "tools/fcc_sci_control_bridge.mjs",
+      "group06_blob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "group02_blob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "status": "IDENTICAL",
+      "imports": []
+    },
+    {
+      "path": "tools/fcc_sci_rx_control.mjs",
+      "group06_blob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "group02_blob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "status": "IDENTICAL",
+      "imports": [
+        "tools/fcc_sci_timed_model.mjs"
+      ]
+    },
+    {
+      "path": "tools/fcc_sci_timed_model.mjs",
+      "group06_blob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "group02_blob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "status": "IDENTICAL",
+      "imports": []
+    },
+    {
+      "path": "tools/fcc_sci_tx_control.mjs",
+      "group06_blob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "group02_blob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "status": "IDENTICAL",
+      "imports": [
+        "tools/fcc_sci_timed_model.mjs"
+      ]
+    },
+    {
+      "path": "tools/generic_spi_clock_bridge.mjs",
+      "group06_blob": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "group02_blob": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "status": "IDENTICAL",
+      "imports": []
+    },
+    {
+      "path": "tools/generic_spi_controller.mjs",
+      "group06_blob": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "group02_blob": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "status": "IDENTICAL",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11_eeprom_event_fixture_requal_20261212.mjs",
+      "group06_blob": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "group02_blob": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "status": "IDENTICAL",
+      "imports": [
+        "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs",
+      "group06_blob": "2cb61755b8824efaf733289468de9a916b272739",
+      "group02_blob": "2cb61755b8824efaf733289468de9a916b272739",
+      "status": "IDENTICAL",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_cop_service_fixture.mjs",
+      "group06_blob": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "group02_blob": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "status": "IDENTICAL",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+      "group06_blob": "fe0795ccae93ee27d77760ef039054bea2ca9c83",
+      "group02_blob": null,
+      "status": "ABSENT",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+      "group06_blob": "90cfc92ec54667846c1652ceb2d696d687833e59",
+      "group02_blob": null,
+      "status": "ABSENT",
+      "imports": [
+        "tools/hc11e_reset_peripheral_dynamic_20261213.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_fcc_unified_dynamic_20261213.mjs",
+      "group06_blob": "878910c855a0f06c8017439702b1c98d2e1a967c",
+      "group02_blob": null,
+      "status": "ABSENT",
+      "imports": [
+        "tools/hc11e_fcc_spi_route_dynamic_20261213.mjs",
+        "tools/hc11e_option_config_fixture.mjs",
+        "tools/hc11_eeprom_event_fixture_requal_20261212.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_option_config_fixture.mjs",
+      "group06_blob": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "group02_blob": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "status": "IDENTICAL",
+      "imports": [
+        "tools/hc11e_cop_service_fixture.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_reset_peripheral_dynamic_20261213.mjs",
+      "group06_blob": "78c395fa9ded27a00fc8c50e0d1301abd465e763",
+      "group02_blob": null,
+      "status": "ABSENT",
+      "imports": [
+        "tools/probe_fcc_audited_timing.mjs",
+        "tools/hc11e_dynamic_adc_fixture_20261213.mjs",
+        "tools/fcc_sci_composed_model.mjs",
+        "tools/fcc_sci_control_bridge.mjs",
+        "tools/hc11e_spi_register_fixture.mjs",
+        "tools/hc11e_spi_address_bus.mjs",
+        "tools/fcc_sci_timed_model.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_spi_address_bus.mjs",
+      "group06_blob": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "group02_blob": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "status": "IDENTICAL",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_spi_nominal_adapter.mjs",
+      "group06_blob": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "group02_blob": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "status": "IDENTICAL",
+      "imports": [
+        "tools/generic_spi_controller.mjs",
+        "tools/generic_spi_clock_bridge.mjs",
+        "tools/hc11e_spi_nominal_reference.mjs"
+      ]
+    },
+    {
+      "path": "tools/hc11e_spi_nominal_reference.mjs",
+      "group06_blob": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "group02_blob": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "status": "IDENTICAL",
+      "imports": []
+    },
+    {
+      "path": "tools/hc11e_spi_register_fixture.mjs",
+      "group06_blob": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "group02_blob": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "status": "IDENTICAL",
+      "imports": [
+        "tools/hc11e_spi_nominal_adapter.mjs"
+      ]
+    },
+    {
+      "path": "tools/probe_fcc_audited_timing.mjs",
+      "group06_blob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "group02_blob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "status": "IDENTICAL",
+      "imports": [
+        "tools/verify_fcc_binary_isr.mjs"
+      ]
+    },
+    {
+      "path": "tools/verify_fcc_binary_isr.mjs",
+      "group06_blob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "group02_blob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "status": "IDENTICAL",
+      "imports": []
+    }
+  ]
+}

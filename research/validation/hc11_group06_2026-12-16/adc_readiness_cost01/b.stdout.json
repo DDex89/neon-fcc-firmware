@@ -1,0 +1,44 @@
+{
+  "status": "SCOPED_READINESS_COST_OBSERVATION_PASS",
+  "node": "v22.16.0",
+  "sourceSha": "668ee7aec187faa61071752f653fd96fd405c6b17cb1ec9954ae0883cea34004",
+  "histories": 44,
+  "comparisons": 444,
+  "iterations": 200,
+  "batches": 3,
+  "rows": [
+    {
+      "requests": 0,
+      "diagnosticRecords": 0,
+      "snapshotBytes": 99,
+      "availabilityBytes": 62,
+      "legacyMedianMs": 0.209,
+      "compactMedianMs": 0.032
+    },
+    {
+      "requests": 100,
+      "diagnosticRecords": 200,
+      "snapshotBytes": 18325,
+      "availabilityBytes": 63,
+      "legacyMedianMs": 25.539,
+      "compactMedianMs": 0.015
+    },
+    {
+      "requests": 1000,
+      "diagnosticRecords": 2000,
+      "snapshotBytes": 187430,
+      "availabilityBytes": 64,
+      "legacyMedianMs": 314.022,
+      "compactMedianMs": 0.015
+    },
+    {
+      "requests": 1900,
+      "diagnosticRecords": 3800,
+      "snapshotBytes": 360059,
+      "availabilityBytes": 64,
+      "legacyMedianMs": 588.148,
+      "compactMedianMs": 0.016
+    }
+  ],
+  "scope": "clock-only synthetic fixture; timing illustrative, not full CPU or stock benchmark"
+}
