@@ -40,12 +40,12 @@ The originals stay in ECU-Test-Bench as historical copies; new work goes here.
 
 ### Check of the copy (2026-12-22, local)
 
-Every script of `research/tools/` (299) was run from ECU-Test-Bench and from `research/` with
+Every script of `research/tools/` (298) was run from ECU-Test-Bench and from `research/` with
 Node.js 22 and the outputs compared after replacing the folder path: identical in all runs.
 
 | Run | Scripts | Exit 0 | Same output in both places |
 |---|---:|---:|---:|
-| without arguments | 299 | 187 | 299 |
+| without arguments | 298 | 187 | 298 |
 | scripts that need images, with the images whose SHA-256 or blob they pin (built `5007033`/`5269718` and the binaries under `enhanced/`) | 65 | 30 | 65 |
 
 The other scripts need image combinations or arguments that were not rebuilt for this check; they
@@ -92,12 +92,12 @@ ECU-Test-Bench, а не в этот репозиторий: документы �
 
 ### Проверка копии (22.12.2026, локально)
 
-Каждый скрипт из `research/tools/` (299) запущен из ECU-Test-Bench и из `research/` в Node.js 22; вывод
+Каждый скрипт из `research/tools/` (298) запущен из ECU-Test-Bench и из `research/` в Node.js 22; вывод
 сравнивался после замены пути к папке и совпал во всех прогонах.
 
 | Прогон | Скриптов | Код 0 | Тот же вывод в обоих местах |
 |---|---:|---:|---:|
-| без аргументов | 299 | 187 | 299 |
+| без аргументов | 298 | 187 | 298 |
 | скрипты, которым нужны образы, с образами, чей SHA-256 или blob в них закреплён (собранные `5007033`/`5269718` и бинарники из `enhanced/`) | 65 | 30 | 65 |
 
 Остальным скриптам нужны сочетания образов или аргументы, которые для этой проверки не собирались;
