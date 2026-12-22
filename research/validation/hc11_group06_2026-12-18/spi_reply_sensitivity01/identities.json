@@ -1,0 +1,38 @@
+{
+  "parent": "7b307823e6a92be6ed25ac84893d10c0836bbb90",
+  "node": "v24.24.0",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "candidate_pins": 46,
+  "probe_git_blob": "abb983188439301b02ce02a259816da996275067",
+  "probe_sha256": "59ae75c557506353f39dee897c7d5c6b80b69677889376ebb74fc6b015c1dc77",
+  "roms": {
+    "4874154": {
+      "sha256": "8dfb0f1f657c988a196d759ba21fe57384488498e60975c8a3534f99768bcdab",
+      "bytes": 60928,
+      "rom_12ae_12c4": "ce100013eaf010181d0301181c0008181c0208181d0208"
+    },
+    "5007033": {
+      "sha256": "12182bc24d611152e1d17195b11808677e1e73f528f8f4b8c4f97b3018c3bdc6",
+      "bytes": 60928,
+      "rom_12ae_12c4": "ce100013eaf010181d0301181c0008181c0208181d0208"
+    },
+    "5269646": {
+      "sha256": "c532ea723317afe6402a45cd7a392f1d760461361c26de6714fe5bfc15ee0caa",
+      "bytes": 60928,
+      "rom_12ae_12c4": "ce100013eaf010181d0301181c0008181c0208181d0208"
+    },
+    "5269709": {
+      "sha256": "d4e9992a6d9a7e9bff33f8cf7bb882ea22d677deee0ebe80cb993d76838e9d98",
+      "bytes": 60928,
+      "rom_12ae_12c4": "ce100013eaf010181d0301181c0008181c0208181d0208"
+    }
+  },
+  "fcc_docs_commit": "0b7958ef4356380294ff70af3cd4e54b306e02f4",
+  "fcc_static_refs": {
+    "src/code/22_reset_init.asm": "1d8db5d8cc3a86b568fa1f822b9fe1f57040e5ea",
+    "src/code/01_isr_toc1.asm": "af45e5ea34ed4b7306b4a6e5c7c2880ce0b32dfc",
+    "docs/en/io_map.md": "ba4d0eb26d1105c896b0bab8c92885a0f7f22eae",
+    "docs/en/ccd_and_link.md": "e06424a777deabea8fb43cb63ddcec83c5ce79d5"
+  }
+}

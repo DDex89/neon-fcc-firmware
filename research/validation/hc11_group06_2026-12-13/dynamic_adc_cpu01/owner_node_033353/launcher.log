@@ -1,0 +1,28 @@
+Pinned revision: ef0306101015a94a650b2c27d462a5d28b7dbf11
+v22.22.1
+git version 2.53.0
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+Fetch attempt 1/3
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            ef0306101015a94a650b2c27d462a5d28b7dbf11 -> FETCH_HEAD
+SOURCE PASS: tools/verify_fcc_binary_isr.mjs
+SOURCE PASS: tools/probe_fcc_audited_timing.mjs
+SOURCE PASS: tools/hc11e_dynamic_adc_fixture_20261213.mjs
+SOURCE PASS: tools/test_hc11e_dynamic_adc_cpu_20261213.mjs
+SOURCE PASS: validation/hc11_group06_2026-12-13/dynamic_adc_cpu01/host.stdout.json
+=== FULL NODE MODULE EXECUTION ===
+{
+  "status": "PASS",
+  "cases": 448,
+  "instructions": 53376,
+  "cycles": 121088,
+  "aborted": 320,
+  "completedFirst": 128,
+  "counts": {
+    "clock": 55168,
+    "state": 5824,
+    "provenance": 1344
+  },
+  "total": 62336
+}
+NODE OUTPUT BYTE IDENTITY: PASS

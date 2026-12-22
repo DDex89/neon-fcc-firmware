@@ -1,0 +1,28 @@
+=== VERIFY AND PUBLISH GROUP06 ORIGINALS ===
+Exact original archives: 4/4; primary members: 13/13
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            ecu/06-hc11-emulator -> FETCH_HEAD
+ * [new branch]      ecu/06-hc11-emulator -> origin/ecu/06-hc11-emulator
+HEAD is now at 10d4086 Prepare exact group06 archive publication launcher without reruns [skip ci]
+Exact staged paths: 17/17; new paths: 11
+[detached HEAD 1121108] Publish exact recovered group06 ADC originals and INPUT01 primary evidence [skip ci]
+ 11 files changed, 84 insertions(+)
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_cpu01/original_archive/06_HC11_DYNAMIC_ADC_CPU01_20261213_033353_440422695.zip
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_epoch01/original_archive/06_HC11_DYNAMIC_ADC_EPOCH01_20261213_040910_702347975.zip
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_input01/original_archive/06_HC11_DYNAMIC_ADC_INPUT01_20261213_091442_587351712.zip
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_input01/owner_node_091442/SHA256SUMS.txt
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_input01/owner_node_091442/launcher.log
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_input01/owner_node_091442/original-search.json
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_input01/owner_node_091442/revision.txt
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_input01/owner_node_091442/source-git-blobs.txt
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_input01/owner_node_091442/source-sha256.txt
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_input01/owner_node_091442/summary.json
+ create mode 100644 validation/hc11_group06_2026-12-13/dynamic_adc_option01/original_archive/06_HC11_DYNAMIC_ADC_OPTION01_20261213_034810_342993104.zip
+To https://github.com/DDex89/ECU-Test-Bench.git
+   10d4086..1121108  HEAD -> ecu/06-hc11-emulator
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            ecu/06-hc11-emulator -> FETCH_HEAD
+REMOTE HEAD: 112110885832c5cda6d200b95c016a2bf6e4b189
+REMOTE EXACT BLOB CHECK: 17/17 PASS
+BINARY PUBLICATION: COMPLETE 4/4
+EXIT: 0

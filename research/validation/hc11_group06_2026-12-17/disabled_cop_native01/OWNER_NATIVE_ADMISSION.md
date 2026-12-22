@@ -1,0 +1,13 @@
+# Group 06 — Disabled COP native candidate: owner evidence admission
+
+Date: 2026-12-17. Status: OWNER_NATIVE_PASS; independent Linux execution tracked separately.
+
+Candidate source revision `7e8823ccc5937fbcaaf705addcb0c7093bbce947`; plan Git blob `a00eee928d61f86d73d9814bf2770b291039e314`; baseline `8f044a36bd2552fe4f349d5eb19522993ddcfb57`.
+
+Original unmodified owner archive: [06_HC11_NATIVE_DISABLED_COP_CANDIDATE_20261217_065140_075751.zip](./original_archive/06_HC11_NATIVE_DISABLED_COP_CANDIDATE_20261217_065140_075751.zip), 59008 bytes. SHA-256 `063ee6454c1bd2861b771054fe91e6337be1470de208ae5764ec7860766e84a9`; Git blob `ff3955c10ff44c2f7a95284aeef6b9efb64f42dd`.
+
+Admission checked ZIP CRC, all 96 unique paths, complete manifest (95/95), 44 source Git blob pins and SHA-256 hashes against independently downloaded exact-revision source bytes, and all 15 suite pairs against pinned expected Git object identities. All 30 recorded exits zero, stderr empty, A/B and expected stdout byte-identical. Owner environment: Windows AMD64, Node v24.22.1, Python 3.14.3. Per repeat 8,199,425 declared checks (overlapping assertions, not unique coverage); delta +478 over the combined ADC/SPI baseline: 441 direct COP assertions and 37 unified assertions. Direct: 24 histories, 16 service pairs, 16 enabled timeouts; unified: four cases.
+
+Group 02 cross-reference: [FCC stock prefix report](https://github.com/DDex89/ECU-Test-Bench/blob/bfe28da04b8e0596d4c91e4102c3f1f13487c2f5/profiles/FCC_STOCK_F04_COP_CANDIDATE_PREFIX_20261217.md). Verified peer-recovered archive (Git blob e39b26531e486b8f9529cec3f85d71189c89e378; SHA-256 4d86df238ca984bf2f893ec4c1fa59ebb2d85ca60226b76d31a35a23afcf0360): CRC 39 members, manifest 38/38, four candidate module bytes match independently fetched source. Re-ran supplied data audit: exact audit JSON match. Four ROMs, 16 ROM/config/policy combinations, 32 recorded bounded CPU runs including repeats; eight recorded Node processes zero exit/empty stderr. Synthetic CONFIG 0x0F strict stops COP at E2852; explicit service-pairs reaches same SCI BAUD guard E20032 as enabled CONFIG 0x0B, with two service pairs in all ROMs. Enabled scheduling and strict prior prefix unchanged in tested cases. This is independent evidence audit, not an independent execution of the peer ROMs.
+
+Scope: strict default retained, opt-in disabled COP diagnostic only; no physical CONFIG determination, silicon equivalence, live hardware, or full stock execution claim. Do not merge into stable or main without coordinated adoption. Next blocker all four peer ROMs: SCCR2 0x0C at E20028, BAUD 0x22 at E20032; scope SCI preamble/receive timing and preserve strict behavior.
