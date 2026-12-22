@@ -1,0 +1,7754 @@
+{
+  "checks": 2928,
+  "tpsPoints": 909,
+  "resistancePoints": 101,
+  "maxResidual": 1.7763568394002505e-15,
+  "maxThevenin": 1530,
+  "errors": {
+    "4.75V/100000": 42.48614663101957,
+    "4.75V/1000000": 4.30048018187934,
+    "4.75V/Infinity": 0,
+    "5V/100000": 44.72225961159948,
+    "5V/1000000": 4.526821244083656,
+    "5V/Infinity": 0,
+    "5.25V/100000": 46.95837259217983,
+    "5.25V/1000000": 4.753162306287528,
+    "5.25V/Infinity": 0
+  },
+  "endpoints": [
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "min_v": 0.4324404467727588,
+      "max_v": 4.293515864386676
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "min_v": 0.43441950840173865,
+      "max_v": 4.313165119131548
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "min_v": 0.434640522875817,
+      "max_v": 4.315359477124183
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "min_v": 0.45520047028711447,
+      "max_v": 4.519490383564922
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "min_v": 0.4572836930544617,
+      "max_v": 4.540173809612155
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "min_v": 0.45751633986928103,
+      "max_v": 4.542483660130719
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "min_v": 0.4779604938014702,
+      "max_v": 4.745464902743168
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "min_v": 0.48014787770718487,
+      "max_v": 4.767182500092764
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "min_v": 0.4803921568627451,
+      "max_v": 4.769607843137255
+    }
+  ],
+  "records": [
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 0,
+      "voltage_v": 0.4324404467727588,
+      "ideal_v": 0.434640522875817,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 1,
+      "voltage_v": 0.4708617428043469,
+      "ideal_v": 0.47344771241830064,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 2,
+      "voltage_v": 0.5092562811523519,
+      "ideal_v": 0.5122549019607843,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 3,
+      "voltage_v": 0.5476250285990981,
+      "ideal_v": 0.551062091503268,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 4,
+      "voltage_v": 0.5859689491645154,
+      "ideal_v": 0.5898692810457516,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 5,
+      "voltage_v": 0.6242890041896728,
+      "ideal_v": 0.6286764705882353,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 6,
+      "voltage_v": 0.6625861524197938,
+      "ideal_v": 0.6674836601307189,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 7,
+      "voltage_v": 0.7008613500867708,
+      "ideal_v": 0.7062908496732027,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 8,
+      "voltage_v": 0.7391155509911929,
+      "ideal_v": 0.7450980392156863,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 9,
+      "voltage_v": 0.7773497065839049,
+      "ideal_v": 0.7839052287581699,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 10,
+      "voltage_v": 0.8155647660471075,
+      "ideal_v": 0.8227124183006536,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 11,
+      "voltage_v": 0.8537616763750179,
+      "ideal_v": 0.8615196078431373,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 12,
+      "voltage_v": 0.8919413824541047,
+      "ideal_v": 0.9003267973856209,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 13,
+      "voltage_v": 0.9301048271429107,
+      "ideal_v": 0.9391339869281046,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 14,
+      "voltage_v": 0.9682529513514773,
+      "ideal_v": 0.9779411764705882,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 15,
+      "voltage_v": 1.0063866941203887,
+      "ideal_v": 1.0167483660130718,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 16,
+      "voltage_v": 1.044506992699446,
+      "ideal_v": 1.0555555555555556,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 17,
+      "voltage_v": 1.0826147826259849,
+      "ideal_v": 1.0943627450980393,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 18,
+      "voltage_v": 1.120710997802857,
+      "ideal_v": 1.1331699346405228,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 19,
+      "voltage_v": 1.1587965705760832,
+      "ideal_v": 1.1719771241830066,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 20,
+      "voltage_v": 1.1968724318121906,
+      "ideal_v": 1.2107843137254901,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 21,
+      "voltage_v": 1.2349395109752574,
+      "ideal_v": 1.2495915032679739,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 22,
+      "voltage_v": 1.2729987362036643,
+      "ideal_v": 1.2883986928104576,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 23,
+      "voltage_v": 1.3110510343865807,
+      "ideal_v": 1.3272058823529411,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 24,
+      "voltage_v": 1.3490973312401884,
+      "ideal_v": 1.3660130718954249,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 25,
+      "voltage_v": 1.3871385513836614,
+      "ideal_v": 1.4048202614379084,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 26,
+      "voltage_v": 1.4251756184149142,
+      "ideal_v": 1.4436274509803921,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 27,
+      "voltage_v": 1.4632094549861294,
+      "ideal_v": 1.4824346405228759,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 28,
+      "voltage_v": 1.5012409828790803,
+      "ideal_v": 1.5212418300653594,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 29,
+      "voltage_v": 1.5392711230802643,
+      "ideal_v": 1.5600490196078431,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 30,
+      "voltage_v": 1.5773007958558496,
+      "ideal_v": 1.598856209150327,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 31,
+      "voltage_v": 1.6153309208264628,
+      "ideal_v": 1.6376633986928104,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 32,
+      "voltage_v": 1.6533624170418157,
+      "ideal_v": 1.6764705882352942,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 33,
+      "voltage_v": 1.6913962030551957,
+      "ideal_v": 1.7152777777777777,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 34,
+      "voltage_v": 1.7294331969978263,
+      "ideal_v": 1.7540849673202614,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 35,
+      "voltage_v": 1.7674743166531115,
+      "ideal_v": 1.7928921568627452,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 36,
+      "voltage_v": 1.805520479530777,
+      "ideal_v": 1.8316993464052287,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 37,
+      "voltage_v": 1.8435726029409232,
+      "ideal_v": 1.8705065359477124,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 38,
+      "voltage_v": 1.881631604067996,
+      "ideal_v": 1.9093137254901962,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 39,
+      "voltage_v": 1.9196984000446977,
+      "ideal_v": 1.9481209150326797,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 40,
+      "voltage_v": 1.9577739080258425,
+      "ideal_v": 1.9869281045751634,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 41,
+      "voltage_v": 1.9958590452621714,
+      "ideal_v": 2.025735294117647,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 42,
+      "voltage_v": 2.033954729174139,
+      "ideal_v": 2.064542483660131,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 43,
+      "voltage_v": 2.0720618774256887,
+      "ideal_v": 2.1033496732026142,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 44,
+      "voltage_v": 2.110181407998022,
+      "ideal_v": 2.142156862745098,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 45,
+      "voltage_v": 2.148314239263378,
+      "ideal_v": 2.1809640522875817,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 46,
+      "voltage_v": 2.1864612900588356,
+      "ideal_v": 2.2197712418300655,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 47,
+      "voltage_v": 2.2246234797601514,
+      "ideal_v": 2.258578431372549,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 48,
+      "voltage_v": 2.2628017283556416,
+      "ideal_v": 2.2973856209150325,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 49,
+      "voltage_v": 2.30099695652013,
+      "ideal_v": 2.3361928104575163,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 50,
+      "voltage_v": 2.3392100856889586,
+      "ideal_v": 2.375,
+      "rthevenin_ohm": 1530
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 51,
+      "voltage_v": 2.377442038132094,
+      "ideal_v": 2.4138071895424837,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 52,
+      "voltage_v": 2.4156937370283202,
+      "ideal_v": 2.4526143790849675,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 53,
+      "voltage_v": 2.453966106539548,
+      "ideal_v": 2.491421568627451,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 54,
+      "voltage_v": 2.492260071885246,
+      "ideal_v": 2.5302287581699345,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 55,
+      "voltage_v": 2.5305765594170038,
+      "ideal_v": 2.5690359477124183,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 56,
+      "voltage_v": 2.5689164966932445,
+      "ideal_v": 2.607843137254902,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 57,
+      "voltage_v": 2.607280812554096,
+      "ideal_v": 2.6466503267973858,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 58,
+      "voltage_v": 2.645670437196436,
+      "ideal_v": 2.685457516339869,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 59,
+      "voltage_v": 2.684086302249127,
+      "ideal_v": 2.724264705882353,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 60,
+      "voltage_v": 2.7225293408484372,
+      "ideal_v": 2.7630718954248366,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 61,
+      "voltage_v": 2.761000487713689,
+      "ideal_v": 2.8018790849673203,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 62,
+      "voltage_v": 2.7995006792231156,
+      "ideal_v": 2.840686274509804,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 63,
+      "voltage_v": 2.838030853489969,
+      "ideal_v": 2.879493464052288,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 64,
+      "voltage_v": 2.8765919504388653,
+      "ideal_v": 2.918300653594771,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 65,
+      "voltage_v": 2.9151849118824047,
+      "ideal_v": 2.957107843137255,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 66,
+      "voltage_v": 2.9538106815980574,
+      "ideal_v": 2.9959150326797386,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 67,
+      "voltage_v": 2.9924702054053465,
+      "ideal_v": 3.0347222222222223,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 68,
+      "voltage_v": 3.031164431243329,
+      "ideal_v": 3.073529411764706,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 69,
+      "voltage_v": 3.069894309248396,
+      "ideal_v": 3.1123366013071894,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 70,
+      "voltage_v": 3.1086607918324023,
+      "ideal_v": 3.151143790849673,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 71,
+      "voltage_v": 3.1474648337611373,
+      "ideal_v": 3.189950980392157,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 72,
+      "voltage_v": 3.18630739223315,
+      "ideal_v": 3.2287581699346406,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 73,
+      "voltage_v": 3.225189426958955,
+      "ideal_v": 3.2675653594771243,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 74,
+      "voltage_v": 3.2641119002406103,
+      "ideal_v": 3.3063725490196076,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 75,
+      "voltage_v": 3.3030757770517023,
+      "ideal_v": 3.3451797385620914,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 76,
+      "voltage_v": 3.3420820251177394,
+      "ideal_v": 3.383986928104575,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 77,
+      "voltage_v": 3.3811316149969715,
+      "ideal_v": 3.422794117647059,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 78,
+      "voltage_v": 3.4202255201616527,
+      "ideal_v": 3.4616013071895426,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 79,
+      "voltage_v": 3.459364717079759,
+      "ideal_v": 3.5004084967320264,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 80,
+      "voltage_v": 3.4985501852971725,
+      "ideal_v": 3.5392156862745097,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 81,
+      "voltage_v": 3.5377829075203597,
+      "ideal_v": 3.5780228758169934,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 82,
+      "voltage_v": 3.57706386969953,
+      "ideal_v": 3.616830065359477,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 83,
+      "voltage_v": 3.6163940611123317,
+      "ideal_v": 3.655637254901961,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 84,
+      "voltage_v": 3.6557744744480605,
+      "ideal_v": 3.6944444444444446,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 85,
+      "voltage_v": 3.69520610589242,
+      "ideal_v": 3.733251633986928,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 86,
+      "voltage_v": 3.7346899552128408,
+      "ideal_v": 3.7720588235294117,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 87,
+      "voltage_v": 3.7742270258443726,
+      "ideal_v": 3.8108660130718954,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 88,
+      "voltage_v": 3.8138183249761717,
+      "ideal_v": 3.849673202614379,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 89,
+      "voltage_v": 3.853464863638594,
+      "ideal_v": 3.888480392156863,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 90,
+      "voltage_v": 3.8931676567909093,
+      "ideal_v": 3.927287581699346,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 91,
+      "voltage_v": 3.9329277234096574,
+      "ideal_v": 3.96609477124183,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 92,
+      "voltage_v": 3.972746086577662,
+      "ideal_v": 4.004901960784314,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 93,
+      "voltage_v": 4.012623773573709,
+      "ideal_v": 4.043709150326797,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 94,
+      "voltage_v": 4.052561815962925,
+      "ideal_v": 4.082516339869281,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 95,
+      "voltage_v": 4.092561249687855,
+      "ideal_v": 4.1213235294117645,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 96,
+      "voltage_v": 4.132623115160267,
+      "ideal_v": 4.160130718954249,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 97,
+      "voltage_v": 4.172748457353691,
+      "ideal_v": 4.198937908496732,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 98,
+      "voltage_v": 4.2129383258967295,
+      "ideal_v": 4.237745098039215,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 99,
+      "voltage_v": 4.253193775167134,
+      "ideal_v": 4.2765522875816995,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 4.75,
+      "load": 100000,
+      "position_pct": 100,
+      "voltage_v": 4.293515864386676,
+      "ideal_v": 4.315359477124183,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 0,
+      "voltage_v": 0.43441950840173865,
+      "ideal_v": 0.434640522875817,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 1,
+      "voltage_v": 0.47318783796696223,
+      "ideal_v": 0.47344771241830064,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 2,
+      "voltage_v": 0.5119534517224466,
+      "ideal_v": 0.5122549019607843,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 3,
+      "voltage_v": 0.5507164449449872,
+      "ideal_v": 0.551062091503268,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 4,
+      "voltage_v": 0.5894769128836075,
+      "ideal_v": 0.5898692810457516,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 5,
+      "voltage_v": 0.6282349507603406,
+      "ideal_v": 0.6286764705882353,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 6,
+      "voltage_v": 0.6669906537710133,
+      "ideal_v": 0.6674836601307189,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 7,
+      "voltage_v": 0.7057441170860268,
+      "ideal_v": 0.7062908496732027,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 8,
+      "voltage_v": 0.7444954358511385,
+      "ideal_v": 0.7450980392156863,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 9,
+      "voltage_v": 0.783244705188244,
+      "ideal_v": 0.7839052287581699,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 10,
+      "voltage_v": 0.8219920201961561,
+      "ideal_v": 0.8227124183006536,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 11,
+      "voltage_v": 0.8607374759513867,
+      "ideal_v": 0.8615196078431373,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 12,
+      "voltage_v": 0.8994811675089249,
+      "ideal_v": 0.9003267973856209,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 13,
+      "voltage_v": 0.9382231899030176,
+      "ideal_v": 0.9391339869281046,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 14,
+      "voltage_v": 0.9769636381479472,
+      "ideal_v": 0.9779411764705882,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 15,
+      "voltage_v": 1.0157026072388118,
+      "ideal_v": 1.0167483660130718,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 16,
+      "voltage_v": 1.054440192152301,
+      "ideal_v": 1.0555555555555556,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 17,
+      "voltage_v": 1.0931764878474766,
+      "ideal_v": 1.0943627450980393,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 18,
+      "voltage_v": 1.1319115892665466,
+      "ideal_v": 1.1331699346405228,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 19,
+      "voltage_v": 1.1706455913356462,
+      "ideal_v": 1.1719771241830066,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 20,
+      "voltage_v": 1.2093785889656101,
+      "ideal_v": 1.2107843137254901,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 21,
+      "voltage_v": 1.2481106770527537,
+      "ideal_v": 1.2495915032679739,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 22,
+      "voltage_v": 1.2868419504796453,
+      "ideal_v": 1.2883986928104576,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 23,
+      "voltage_v": 1.3255725041158843,
+      "ideal_v": 1.3272058823529411,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 24,
+      "voltage_v": 1.364302432818876,
+      "ideal_v": 1.3660130718954249,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 25,
+      "voltage_v": 1.403031831434607,
+      "ideal_v": 1.4048202614379084,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 26,
+      "voltage_v": 1.4417607947984208,
+      "ideal_v": 1.4436274509803921,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 27,
+      "voltage_v": 1.480489417735792,
+      "ideal_v": 1.4824346405228759,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 28,
+      "voltage_v": 1.5192177950631,
+      "ideal_v": 1.5212418300653594,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 29,
+      "voltage_v": 1.557946021588408,
+      "ideal_v": 1.5600490196078431,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 30,
+      "voltage_v": 1.5966741921122305,
+      "ideal_v": 1.598856209150327,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 31,
+      "voltage_v": 1.6354024014283128,
+      "ideal_v": 1.6376633986928104,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 32,
+      "voltage_v": 1.6741307443244031,
+      "ideal_v": 1.6764705882352942,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 33,
+      "voltage_v": 1.7128593155830252,
+      "ideal_v": 1.7152777777777777,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 34,
+      "voltage_v": 1.7515882099822548,
+      "ideal_v": 1.7540849673202614,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 35,
+      "voltage_v": 1.7903175222964898,
+      "ideal_v": 1.7928921568627452,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 36,
+      "voltage_v": 1.8290473472972262,
+      "ideal_v": 1.8316993464052287,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 37,
+      "voltage_v": 1.8677777797538306,
+      "ideal_v": 1.8705065359477124,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 38,
+      "voltage_v": 1.906508914434314,
+      "ideal_v": 1.9093137254901962,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 39,
+      "voltage_v": 1.9452408461061024,
+      "ideal_v": 1.9481209150326797,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 40,
+      "voltage_v": 1.9839736695368155,
+      "ideal_v": 1.9869281045751634,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 41,
+      "voltage_v": 2.0227074794950326,
+      "ideal_v": 2.025735294117647,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 42,
+      "voltage_v": 2.0614423707510716,
+      "ideal_v": 2.064542483660131,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 43,
+      "voltage_v": 2.100178438077758,
+      "ideal_v": 2.1033496732026142,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 44,
+      "voltage_v": 2.138915776251202,
+      "ideal_v": 2.142156862745098,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 45,
+      "voltage_v": 2.177654480051568,
+      "ideal_v": 2.1809640522875817,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 46,
+      "voltage_v": 2.2163946442638465,
+      "ideal_v": 2.2197712418300655,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 47,
+      "voltage_v": 2.255136363678634,
+      "ideal_v": 2.258578431372549,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 48,
+      "voltage_v": 2.2938797330928993,
+      "ideal_v": 2.2973856209150325,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 49,
+      "voltage_v": 2.332624847310758,
+      "ideal_v": 2.3361928104575163,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 50,
+      "voltage_v": 2.371371801144249,
+      "ideal_v": 2.375,
+      "rthevenin_ohm": 1530
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 51,
+      "voltage_v": 2.4101206894141054,
+      "ideal_v": 2.4138071895424837,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 52,
+      "voltage_v": 2.4488716069505276,
+      "ideal_v": 2.4526143790849675,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 53,
+      "voltage_v": 2.487624648593957,
+      "ideal_v": 2.491421568627451,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 54,
+      "voltage_v": 2.5263799091958528,
+      "ideal_v": 2.5302287581699345,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 55,
+      "voltage_v": 2.5651374836194623,
+      "ideal_v": 2.5690359477124183,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 56,
+      "voltage_v": 2.603897466740594,
+      "ideal_v": 2.607843137254902,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 57,
+      "voltage_v": 2.642659953448397,
+      "ideal_v": 2.6466503267973858,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 58,
+      "voltage_v": 2.6814250386461302,
+      "ideal_v": 2.685457516339869,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 59,
+      "voltage_v": 2.72019281725194,
+      "ideal_v": 2.724264705882353,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 60,
+      "voltage_v": 2.758963384199634,
+      "ideal_v": 2.7630718954248366,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 61,
+      "voltage_v": 2.797736834439454,
+      "ideal_v": 2.8018790849673203,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 62,
+      "voltage_v": 2.8365132629388574,
+      "ideal_v": 2.840686274509804,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 63,
+      "voltage_v": 2.875292764683283,
+      "ideal_v": 2.879493464052288,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 64,
+      "voltage_v": 2.9140754346769366,
+      "ideal_v": 2.918300653594771,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 65,
+      "voltage_v": 2.952861367943561,
+      "ideal_v": 2.957107843137255,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 66,
+      "voltage_v": 2.991650659527214,
+      "ideal_v": 2.9959150326797386,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 67,
+      "voltage_v": 3.030443404493045,
+      "ideal_v": 3.0347222222222223,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 68,
+      "voltage_v": 3.0692396979280727,
+      "ideal_v": 3.073529411764706,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 69,
+      "voltage_v": 3.1080396349419597,
+      "ideal_v": 3.1123366013071894,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 70,
+      "voltage_v": 3.1468433106677938,
+      "ideal_v": 3.151143790849673,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 71,
+      "voltage_v": 3.185650820262864,
+      "ideal_v": 3.189950980392157,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 72,
+      "voltage_v": 3.224462258909437,
+      "ideal_v": 3.2287581699346406,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 73,
+      "voltage_v": 3.263277721815541,
+      "ideal_v": 3.2675653594771243,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 74,
+      "voltage_v": 3.3020973042157378,
+      "ideal_v": 3.3063725490196076,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 75,
+      "voltage_v": 3.34092110137191,
+      "ideal_v": 3.3451797385620914,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 76,
+      "voltage_v": 3.3797492085740335,
+      "ideal_v": 3.383986928104575,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 77,
+      "voltage_v": 3.4185817211409653,
+      "ideal_v": 3.422794117647059,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 78,
+      "voltage_v": 3.4574187344212155,
+      "ideal_v": 3.4616013071895426,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 79,
+      "voltage_v": 3.4962603437937387,
+      "ideal_v": 3.5004084967320264,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 80,
+      "voltage_v": 3.5351066446687067,
+      "ideal_v": 3.5392156862745097,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 81,
+      "voltage_v": 3.5739577324882967,
+      "ideal_v": 3.5780228758169934,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 82,
+      "voltage_v": 3.612813702727471,
+      "ideal_v": 3.616830065359477,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 83,
+      "voltage_v": 3.651674650894762,
+      "ideal_v": 3.655637254901961,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 84,
+      "voltage_v": 3.690540672533054,
+      "ideal_v": 3.6944444444444446,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 85,
+      "voltage_v": 3.7294118632203697,
+      "ideal_v": 3.733251633986928,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 86,
+      "voltage_v": 3.7682883185706535,
+      "ideal_v": 3.7720588235294117,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 87,
+      "voltage_v": 3.8071701342345587,
+      "ideal_v": 3.8108660130718954,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 88,
+      "voltage_v": 3.846057405900231,
+      "ideal_v": 3.849673202614379,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 89,
+      "voltage_v": 3.8849502292940965,
+      "ideal_v": 3.888480392156863,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 90,
+      "voltage_v": 3.923848700181651,
+      "ideal_v": 3.927287581699346,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 91,
+      "voltage_v": 3.962752914368244,
+      "ideal_v": 3.96609477124183,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 92,
+      "voltage_v": 4.001662967699869,
+      "ideal_v": 4.004901960784314,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 93,
+      "voltage_v": 4.040578956063955,
+      "ideal_v": 4.043709150326797,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 94,
+      "voltage_v": 4.079500975390152,
+      "ideal_v": 4.082516339869281,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 95,
+      "voltage_v": 4.118429121651122,
+      "ideal_v": 4.1213235294117645,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 96,
+      "voltage_v": 4.157363490863337,
+      "ideal_v": 4.160130718954249,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 97,
+      "voltage_v": 4.19630417908786,
+      "ideal_v": 4.198937908496732,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 98,
+      "voltage_v": 4.235251282431149,
+      "ideal_v": 4.237745098039215,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 99,
+      "voltage_v": 4.2742048970458395,
+      "ideal_v": 4.2765522875816995,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 4.75,
+      "load": 1000000,
+      "position_pct": 100,
+      "voltage_v": 4.313165119131548,
+      "ideal_v": 4.315359477124183,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 0,
+      "voltage_v": 0.434640522875817,
+      "ideal_v": 0.434640522875817,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 1,
+      "voltage_v": 0.47344771241830064,
+      "ideal_v": 0.47344771241830064,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 2,
+      "voltage_v": 0.5122549019607843,
+      "ideal_v": 0.5122549019607843,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 3,
+      "voltage_v": 0.551062091503268,
+      "ideal_v": 0.551062091503268,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 4,
+      "voltage_v": 0.5898692810457516,
+      "ideal_v": 0.5898692810457516,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 5,
+      "voltage_v": 0.6286764705882353,
+      "ideal_v": 0.6286764705882353,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 6,
+      "voltage_v": 0.6674836601307189,
+      "ideal_v": 0.6674836601307189,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 7,
+      "voltage_v": 0.7062908496732027,
+      "ideal_v": 0.7062908496732027,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 8,
+      "voltage_v": 0.7450980392156863,
+      "ideal_v": 0.7450980392156863,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 9,
+      "voltage_v": 0.7839052287581699,
+      "ideal_v": 0.7839052287581699,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 10,
+      "voltage_v": 0.8227124183006536,
+      "ideal_v": 0.8227124183006536,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 11,
+      "voltage_v": 0.8615196078431373,
+      "ideal_v": 0.8615196078431373,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 12,
+      "voltage_v": 0.9003267973856209,
+      "ideal_v": 0.9003267973856209,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 13,
+      "voltage_v": 0.9391339869281046,
+      "ideal_v": 0.9391339869281046,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 14,
+      "voltage_v": 0.9779411764705882,
+      "ideal_v": 0.9779411764705882,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 15,
+      "voltage_v": 1.0167483660130718,
+      "ideal_v": 1.0167483660130718,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 16,
+      "voltage_v": 1.0555555555555556,
+      "ideal_v": 1.0555555555555556,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 17,
+      "voltage_v": 1.0943627450980393,
+      "ideal_v": 1.0943627450980393,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 18,
+      "voltage_v": 1.1331699346405228,
+      "ideal_v": 1.1331699346405228,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 19,
+      "voltage_v": 1.1719771241830066,
+      "ideal_v": 1.1719771241830066,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 20,
+      "voltage_v": 1.2107843137254901,
+      "ideal_v": 1.2107843137254901,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 21,
+      "voltage_v": 1.2495915032679739,
+      "ideal_v": 1.2495915032679739,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 22,
+      "voltage_v": 1.2883986928104576,
+      "ideal_v": 1.2883986928104576,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 23,
+      "voltage_v": 1.3272058823529411,
+      "ideal_v": 1.3272058823529411,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 24,
+      "voltage_v": 1.3660130718954249,
+      "ideal_v": 1.3660130718954249,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 25,
+      "voltage_v": 1.4048202614379084,
+      "ideal_v": 1.4048202614379084,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 26,
+      "voltage_v": 1.4436274509803921,
+      "ideal_v": 1.4436274509803921,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 27,
+      "voltage_v": 1.4824346405228759,
+      "ideal_v": 1.4824346405228759,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 28,
+      "voltage_v": 1.5212418300653594,
+      "ideal_v": 1.5212418300653594,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 29,
+      "voltage_v": 1.5600490196078431,
+      "ideal_v": 1.5600490196078431,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 30,
+      "voltage_v": 1.598856209150327,
+      "ideal_v": 1.598856209150327,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 31,
+      "voltage_v": 1.6376633986928104,
+      "ideal_v": 1.6376633986928104,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 32,
+      "voltage_v": 1.6764705882352942,
+      "ideal_v": 1.6764705882352942,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 33,
+      "voltage_v": 1.7152777777777777,
+      "ideal_v": 1.7152777777777777,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 34,
+      "voltage_v": 1.7540849673202614,
+      "ideal_v": 1.7540849673202614,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 35,
+      "voltage_v": 1.7928921568627452,
+      "ideal_v": 1.7928921568627452,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 36,
+      "voltage_v": 1.8316993464052287,
+      "ideal_v": 1.8316993464052287,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 37,
+      "voltage_v": 1.8705065359477124,
+      "ideal_v": 1.8705065359477124,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 38,
+      "voltage_v": 1.9093137254901962,
+      "ideal_v": 1.9093137254901962,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 39,
+      "voltage_v": 1.9481209150326797,
+      "ideal_v": 1.9481209150326797,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 40,
+      "voltage_v": 1.9869281045751634,
+      "ideal_v": 1.9869281045751634,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 41,
+      "voltage_v": 2.025735294117647,
+      "ideal_v": 2.025735294117647,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 42,
+      "voltage_v": 2.064542483660131,
+      "ideal_v": 2.064542483660131,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 43,
+      "voltage_v": 2.1033496732026142,
+      "ideal_v": 2.1033496732026142,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 44,
+      "voltage_v": 2.142156862745098,
+      "ideal_v": 2.142156862745098,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 45,
+      "voltage_v": 2.1809640522875817,
+      "ideal_v": 2.1809640522875817,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 46,
+      "voltage_v": 2.2197712418300655,
+      "ideal_v": 2.2197712418300655,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 47,
+      "voltage_v": 2.258578431372549,
+      "ideal_v": 2.258578431372549,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 48,
+      "voltage_v": 2.2973856209150325,
+      "ideal_v": 2.2973856209150325,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 49,
+      "voltage_v": 2.3361928104575163,
+      "ideal_v": 2.3361928104575163,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 50,
+      "voltage_v": 2.375,
+      "ideal_v": 2.375,
+      "rthevenin_ohm": 1530
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 51,
+      "voltage_v": 2.4138071895424837,
+      "ideal_v": 2.4138071895424837,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 52,
+      "voltage_v": 2.4526143790849675,
+      "ideal_v": 2.4526143790849675,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 53,
+      "voltage_v": 2.491421568627451,
+      "ideal_v": 2.491421568627451,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 54,
+      "voltage_v": 2.5302287581699345,
+      "ideal_v": 2.5302287581699345,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 55,
+      "voltage_v": 2.5690359477124183,
+      "ideal_v": 2.5690359477124183,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 56,
+      "voltage_v": 2.607843137254902,
+      "ideal_v": 2.607843137254902,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 57,
+      "voltage_v": 2.6466503267973858,
+      "ideal_v": 2.6466503267973858,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 58,
+      "voltage_v": 2.685457516339869,
+      "ideal_v": 2.685457516339869,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 59,
+      "voltage_v": 2.724264705882353,
+      "ideal_v": 2.724264705882353,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 60,
+      "voltage_v": 2.7630718954248366,
+      "ideal_v": 2.7630718954248366,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 61,
+      "voltage_v": 2.8018790849673203,
+      "ideal_v": 2.8018790849673203,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 62,
+      "voltage_v": 2.840686274509804,
+      "ideal_v": 2.840686274509804,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 63,
+      "voltage_v": 2.879493464052288,
+      "ideal_v": 2.879493464052288,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 64,
+      "voltage_v": 2.918300653594771,
+      "ideal_v": 2.918300653594771,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 65,
+      "voltage_v": 2.957107843137255,
+      "ideal_v": 2.957107843137255,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 66,
+      "voltage_v": 2.9959150326797386,
+      "ideal_v": 2.9959150326797386,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 67,
+      "voltage_v": 3.0347222222222223,
+      "ideal_v": 3.0347222222222223,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 68,
+      "voltage_v": 3.073529411764706,
+      "ideal_v": 3.073529411764706,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 69,
+      "voltage_v": 3.1123366013071894,
+      "ideal_v": 3.1123366013071894,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 70,
+      "voltage_v": 3.151143790849673,
+      "ideal_v": 3.151143790849673,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 71,
+      "voltage_v": 3.189950980392157,
+      "ideal_v": 3.189950980392157,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 72,
+      "voltage_v": 3.2287581699346406,
+      "ideal_v": 3.2287581699346406,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 73,
+      "voltage_v": 3.2675653594771243,
+      "ideal_v": 3.2675653594771243,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 74,
+      "voltage_v": 3.3063725490196076,
+      "ideal_v": 3.3063725490196076,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 75,
+      "voltage_v": 3.3451797385620914,
+      "ideal_v": 3.3451797385620914,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 76,
+      "voltage_v": 3.383986928104575,
+      "ideal_v": 3.383986928104575,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 77,
+      "voltage_v": 3.422794117647059,
+      "ideal_v": 3.422794117647059,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 78,
+      "voltage_v": 3.4616013071895426,
+      "ideal_v": 3.4616013071895426,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 79,
+      "voltage_v": 3.5004084967320264,
+      "ideal_v": 3.5004084967320264,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 80,
+      "voltage_v": 3.5392156862745097,
+      "ideal_v": 3.5392156862745097,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 81,
+      "voltage_v": 3.5780228758169934,
+      "ideal_v": 3.5780228758169934,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 82,
+      "voltage_v": 3.616830065359477,
+      "ideal_v": 3.616830065359477,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 83,
+      "voltage_v": 3.655637254901961,
+      "ideal_v": 3.655637254901961,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 84,
+      "voltage_v": 3.6944444444444446,
+      "ideal_v": 3.6944444444444446,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 85,
+      "voltage_v": 3.733251633986928,
+      "ideal_v": 3.733251633986928,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 86,
+      "voltage_v": 3.7720588235294117,
+      "ideal_v": 3.7720588235294117,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 87,
+      "voltage_v": 3.8108660130718954,
+      "ideal_v": 3.8108660130718954,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 88,
+      "voltage_v": 3.849673202614379,
+      "ideal_v": 3.849673202614379,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 89,
+      "voltage_v": 3.888480392156863,
+      "ideal_v": 3.888480392156863,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 90,
+      "voltage_v": 3.927287581699346,
+      "ideal_v": 3.927287581699346,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 91,
+      "voltage_v": 3.96609477124183,
+      "ideal_v": 3.96609477124183,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 92,
+      "voltage_v": 4.004901960784314,
+      "ideal_v": 4.004901960784314,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 93,
+      "voltage_v": 4.043709150326797,
+      "ideal_v": 4.043709150326797,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 94,
+      "voltage_v": 4.082516339869281,
+      "ideal_v": 4.082516339869281,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 95,
+      "voltage_v": 4.1213235294117645,
+      "ideal_v": 4.1213235294117645,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 96,
+      "voltage_v": 4.160130718954249,
+      "ideal_v": 4.160130718954249,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 97,
+      "voltage_v": 4.198937908496732,
+      "ideal_v": 4.198937908496732,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 98,
+      "voltage_v": 4.237745098039215,
+      "ideal_v": 4.237745098039215,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 99,
+      "voltage_v": 4.2765522875816995,
+      "ideal_v": 4.2765522875816995,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 4.75,
+      "load": "unloaded",
+      "position_pct": 100,
+      "voltage_v": 4.315359477124183,
+      "ideal_v": 4.315359477124183,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 0,
+      "voltage_v": 0.45520047028711447,
+      "ideal_v": 0.45751633986928103,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 1,
+      "voltage_v": 0.4956439397940494,
+      "ideal_v": 0.49836601307189543,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 2,
+      "voltage_v": 0.5360592433182652,
+      "ideal_v": 0.5392156862745098,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 3,
+      "voltage_v": 0.5764473985253664,
+      "ideal_v": 0.5800653594771242,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 4,
+      "voltage_v": 0.6168094201731741,
+      "ideal_v": 0.6209150326797386,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 5,
+      "voltage_v": 0.6571463201996556,
+      "ideal_v": 0.6617647058823529,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 6,
+      "voltage_v": 0.6974591078103092,
+      "ideal_v": 0.7026143790849673,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 7,
+      "voltage_v": 0.7377487895650218,
+      "ideal_v": 0.7434640522875817,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 8,
+      "voltage_v": 0.7780163694644135,
+      "ideal_v": 0.7843137254901961,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 9,
+      "voltage_v": 0.8182628490356894,
+      "ideal_v": 0.8251633986928104,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 10,
+      "voltage_v": 0.8584892274180079,
+      "ideal_v": 0.8660130718954249,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 11,
+      "voltage_v": 0.8986965014473872,
+      "ideal_v": 0.9068627450980392,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 12,
+      "voltage_v": 0.9388856657411628,
+      "ideal_v": 0.9477124183006536,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 13,
+      "voltage_v": 0.9790577127820113,
+      "ideal_v": 0.988562091503268,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 14,
+      "voltage_v": 1.0192136330015549,
+      "ideal_v": 1.0294117647058822,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 15,
+      "voltage_v": 1.0593544148635672,
+      "ideal_v": 1.0702614379084967,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 16,
+      "voltage_v": 1.0994810449467851,
+      "ideal_v": 1.1111111111111112,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 17,
+      "voltage_v": 1.1395945080273522,
+      "ideal_v": 1.1519607843137254,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 18,
+      "voltage_v": 1.1796957871609022,
+      "ideal_v": 1.1928104575163399,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 19,
+      "voltage_v": 1.219785863764298,
+      "ideal_v": 1.2336601307189543,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 20,
+      "voltage_v": 1.2598657176970427,
+      "ideal_v": 1.2745098039215685,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 21,
+      "voltage_v": 1.2999363273423763,
+      "ideal_v": 1.315359477124183,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 22,
+      "voltage_v": 1.3399986696880677,
+      "ideal_v": 1.3562091503267975,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 23,
+      "voltage_v": 1.380053720406927,
+      "ideal_v": 1.3970588235294117,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 24,
+      "voltage_v": 1.4201024539370404,
+      "ideal_v": 1.4379084967320261,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 25,
+      "voltage_v": 1.4601458435617491,
+      "ideal_v": 1.4787581699346406,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 26,
+      "voltage_v": 1.5001848614893833,
+      "ideal_v": 1.5196078431372548,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 27,
+      "voltage_v": 1.5402204789327676,
+      "ideal_v": 1.5604575163398693,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 28,
+      "voltage_v": 1.5802536661885056,
+      "ideal_v": 1.6013071895424837,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 29,
+      "voltage_v": 1.6202853927160674,
+      "ideal_v": 1.642156862745098,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 30,
+      "voltage_v": 1.6603166272166838,
+      "ideal_v": 1.6830065359477124,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 31,
+      "voltage_v": 1.7003483377120663,
+      "ideal_v": 1.723856209150327,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 32,
+      "voltage_v": 1.7403814916229638,
+      "ideal_v": 1.7647058823529411,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 33,
+      "voltage_v": 1.7804170558475745,
+      "ideal_v": 1.8055555555555556,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 34,
+      "voltage_v": 1.8204559968398173,
+      "ideal_v": 1.84640522875817,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 35,
+      "voltage_v": 1.8604992806874858,
+      "ideal_v": 1.8872549019607843,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 36,
+      "voltage_v": 1.9005478731902918,
+      "ideal_v": 1.9281045751633987,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 37,
+      "voltage_v": 1.940602739937814,
+      "ideal_v": 1.9689542483660132,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 38,
+      "voltage_v": 1.980664846387364,
+      "ideal_v": 2.0098039215686274,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 39,
+      "voltage_v": 2.020735157941787,
+      "ideal_v": 2.0506535947712417,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 40,
+      "voltage_v": 2.0608146400272025,
+      "ideal_v": 2.0915032679738563,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 41,
+      "voltage_v": 2.1009042581707065,
+      "ideal_v": 2.1323529411764706,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 42,
+      "voltage_v": 2.1410049780780405,
+      "ideal_v": 2.173202614379085,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 43,
+      "voltage_v": 2.1811177657112517,
+      "ideal_v": 2.2140522875816995,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 44,
+      "voltage_v": 2.221243587366339,
+      "ideal_v": 2.2549019607843137,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 45,
+      "voltage_v": 2.2613834097509242,
+      "ideal_v": 2.295751633986928,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 46,
+      "voltage_v": 2.301538200061932,
+      "ideal_v": 2.3366013071895426,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 47,
+      "voltage_v": 2.3417089260633173,
+      "ideal_v": 2.377450980392157,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 48,
+      "voltage_v": 2.3818965561638334,
+      "ideal_v": 2.418300653594771,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 49,
+      "voltage_v": 2.4221020594948737,
+      "ideal_v": 2.4591503267973858,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 50,
+      "voltage_v": 2.4623264059883776,
+      "ideal_v": 2.5,
+      "rthevenin_ohm": 1530
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 51,
+      "voltage_v": 2.502570566454836,
+      "ideal_v": 2.5408496732026142,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 52,
+      "voltage_v": 2.54283551266139,
+      "ideal_v": 2.581699346405229,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 53,
+      "voltage_v": 2.5831222174100508,
+      "ideal_v": 2.622549019607843,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 54,
+      "voltage_v": 2.6234316546160485,
+      "ideal_v": 2.6633986928104574,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 55,
+      "voltage_v": 2.6637647993863203,
+      "ideal_v": 2.704248366013072,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 56,
+      "voltage_v": 2.704122628098152,
+      "ideal_v": 2.7450980392156863,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 57,
+      "voltage_v": 2.7445061184779953,
+      "ideal_v": 2.7859477124183005,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 58,
+      "voltage_v": 2.7849162496804594,
+      "ideal_v": 2.826797385620915,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 59,
+      "voltage_v": 2.825354002367502,
+      "ideal_v": 2.8676470588235294,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 60,
+      "voltage_v": 2.8658203587878286,
+      "ideal_v": 2.9084967320261437,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 61,
+      "voltage_v": 2.906316302856515,
+      "ideal_v": 2.9493464052287583,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 62,
+      "voltage_v": 2.946842820234859,
+      "ideal_v": 2.9901960784313726,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 63,
+      "voltage_v": 2.9874008984104936,
+      "ideal_v": 3.031045751633987,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 64,
+      "voltage_v": 3.0279915267777535,
+      "ideal_v": 3.0718954248366015,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 65,
+      "voltage_v": 3.0686156967183207,
+      "ideal_v": 3.1127450980392157,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 66,
+      "voltage_v": 3.109274401682166,
+      "ideal_v": 3.15359477124183,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 67,
+      "voltage_v": 3.149968637268786,
+      "ideal_v": 3.1944444444444446,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 68,
+      "voltage_v": 3.190699401308767,
+      "ideal_v": 3.235294117647059,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 69,
+      "voltage_v": 3.2314676939456803,
+      "ideal_v": 3.276143790849673,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 70,
+      "voltage_v": 3.272274517718319,
+      "ideal_v": 3.316993464052288,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 71,
+      "voltage_v": 3.3131208776433025,
+      "ideal_v": 3.357843137254902,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 72,
+      "voltage_v": 3.3540077812980527,
+      "ideal_v": 3.3986928104575163,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 73,
+      "voltage_v": 3.3949362389041635,
+      "ideal_v": 3.439542483660131,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 74,
+      "voltage_v": 3.4359072634111687,
+      "ideal_v": 3.480392156862745,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 75,
+      "voltage_v": 3.4769218705807394,
+      "ideal_v": 3.5212418300653594,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 76,
+      "voltage_v": 3.5179810790713044,
+      "ideal_v": 3.5620915032679736,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 77,
+      "voltage_v": 3.559085910523128,
+      "ideal_v": 3.6029411764705883,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 78,
+      "voltage_v": 3.6002373896438447,
+      "ideal_v": 3.6437908496732025,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 79,
+      "voltage_v": 3.6414365442944825,
+      "ideal_v": 3.684640522875817,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 80,
+      "voltage_v": 3.6826844055759715,
+      "ideal_v": 3.7254901960784315,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 81,
+      "voltage_v": 3.723982007916168,
+      "ideal_v": 3.7663398692810457,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 82,
+      "voltage_v": 3.7653303891573997,
+      "ideal_v": 3.80718954248366,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 83,
+      "voltage_v": 3.80673059064456,
+      "ideal_v": 3.8480392156862746,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 84,
+      "voltage_v": 3.848183657313748,
+      "ideal_v": 3.888888888888889,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 85,
+      "voltage_v": 3.8896906377814946,
+      "ideal_v": 3.929738562091503,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 86,
+      "voltage_v": 3.9312525844345694,
+      "ideal_v": 3.9705882352941178,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 87,
+      "voltage_v": 3.9728705535203925,
+      "ideal_v": 4.011437908496732,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 88,
+      "voltage_v": 4.014545605238076,
+      "ideal_v": 4.052287581699346,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 89,
+      "voltage_v": 4.056278803830098,
+      "ideal_v": 4.0931372549019605,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 90,
+      "voltage_v": 4.098071217674642,
+      "ideal_v": 4.133986928104576,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 91,
+      "voltage_v": 4.139923919378587,
+      "ideal_v": 4.17483660130719,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 92,
+      "voltage_v": 4.181837985871223,
+      "ideal_v": 4.215686274509804,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 93,
+      "voltage_v": 4.2238144984986405,
+      "ideal_v": 4.256535947712418,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 94,
+      "voltage_v": 4.265854543118868,
+      "ideal_v": 4.2973856209150325,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 95,
+      "voltage_v": 4.307959210197742,
+      "ideal_v": 4.338235294117647,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 96,
+      "voltage_v": 4.350129594905544,
+      "ideal_v": 4.379084967320262,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 97,
+      "voltage_v": 4.392366797214412,
+      "ideal_v": 4.419934640522876,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 98,
+      "voltage_v": 4.434671921996558,
+      "ideal_v": 4.46078431372549,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 99,
+      "voltage_v": 4.477046079123299,
+      "ideal_v": 4.501633986928105,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5,
+      "load": 100000,
+      "position_pct": 100,
+      "voltage_v": 4.519490383564922,
+      "ideal_v": 4.542483660130719,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 0,
+      "voltage_v": 0.4572836930544617,
+      "ideal_v": 0.45751633986928103,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 1,
+      "voltage_v": 0.49809246101785504,
+      "ideal_v": 0.49836601307189543,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 2,
+      "voltage_v": 0.5388983702341542,
+      "ideal_v": 0.5392156862745098,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 3,
+      "voltage_v": 0.5797015209947234,
+      "ideal_v": 0.5800653594771242,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 4,
+      "voltage_v": 0.6205020135616921,
+      "ideal_v": 0.6209150326797386,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 5,
+      "voltage_v": 0.6612999481687797,
+      "ideal_v": 0.6617647058823529,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 6,
+      "voltage_v": 0.7020954250221193,
+      "ideal_v": 0.7026143790849673,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 7,
+      "voltage_v": 0.7428885443010808,
+      "ideal_v": 0.7434640522875817,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 8,
+      "voltage_v": 0.7836794061590932,
+      "ideal_v": 0.7843137254901961,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 9,
+      "voltage_v": 0.8244681107244672,
+      "ideal_v": 0.8251633986928104,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 10,
+      "voltage_v": 0.865254758101217,
+      "ideal_v": 0.8660130718954249,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 11,
+      "voltage_v": 0.9060394483698807,
+      "ideal_v": 0.9068627450980392,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 12,
+      "voltage_v": 0.946822281588342,
+      "ideal_v": 0.9477124183006536,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 13,
+      "voltage_v": 0.9876033577926501,
+      "ideal_v": 0.988562091503268,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 14,
+      "voltage_v": 1.028382776997839,
+      "ideal_v": 1.0294117647058822,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 15,
+      "voltage_v": 1.0691606391987492,
+      "ideal_v": 1.0702614379084967,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 16,
+      "voltage_v": 1.1099370443708432,
+      "ideal_v": 1.1111111111111112,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 17,
+      "voltage_v": 1.1507120924710277,
+      "ideal_v": 1.1519607843137254,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 18,
+      "voltage_v": 1.19148588343847,
+      "ideal_v": 1.1928104575163399,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 19,
+      "voltage_v": 1.232258517195417,
+      "ideal_v": 1.2336601307189543,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 20,
+      "voltage_v": 1.2730300936480108,
+      "ideal_v": 1.2745098039215685,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 21,
+      "voltage_v": 1.3138007126871092,
+      "ideal_v": 1.315359477124183,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 22,
+      "voltage_v": 1.3545704741891003,
+      "ideal_v": 1.3562091503267975,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 23,
+      "voltage_v": 1.3953394780167203,
+      "ideal_v": 1.3970588235294117,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 24,
+      "voltage_v": 1.4361078240198693,
+      "ideal_v": 1.4379084967320261,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 25,
+      "voltage_v": 1.4768756120364288,
+      "ideal_v": 1.4787581699346406,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 26,
+      "voltage_v": 1.5176429418930746,
+      "ideal_v": 1.5196078431372548,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 27,
+      "voltage_v": 1.5584099134060967,
+      "ideal_v": 1.5604575163398693,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 28,
+      "voltage_v": 1.5991766263822107,
+      "ideal_v": 1.6013071895424837,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 29,
+      "voltage_v": 1.6399431806193767,
+      "ideal_v": 1.642156862745098,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 30,
+      "voltage_v": 1.680709675907611,
+      "ideal_v": 1.6830065359477124,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 31,
+      "voltage_v": 1.7214762120298033,
+      "ideal_v": 1.723856209150327,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 32,
+      "voltage_v": 1.7622428887625294,
+      "ideal_v": 1.7647058823529411,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 33,
+      "voltage_v": 1.8030098058768689,
+      "ideal_v": 1.8055555555555556,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 34,
+      "voltage_v": 1.8437770631392156,
+      "ideal_v": 1.84640522875817,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 35,
+      "voltage_v": 1.8845447603120944,
+      "ideal_v": 1.8872549019607843,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 36,
+      "voltage_v": 1.925312997154975,
+      "ideal_v": 1.9281045751633987,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 37,
+      "voltage_v": 1.966081873425085,
+      "ideal_v": 1.9689542483660132,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 38,
+      "voltage_v": 2.006851488878225,
+      "ideal_v": 2.0098039215686274,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 39,
+      "voltage_v": 2.0476219432695815,
+      "ideal_v": 2.0506535947712417,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 40,
+      "voltage_v": 2.088393336354543,
+      "ideal_v": 2.0915032679738563,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 41,
+      "voltage_v": 2.1291657678895075,
+      "ideal_v": 2.1323529411764706,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 42,
+      "voltage_v": 2.1699393376327065,
+      "ideal_v": 2.173202614379085,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 43,
+      "voltage_v": 2.2107141453450088,
+      "ideal_v": 2.2140522875816995,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 44,
+      "voltage_v": 2.251490290790739,
+      "ideal_v": 2.2549019607843137,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 45,
+      "voltage_v": 2.292267873738492,
+      "ideal_v": 2.295751633986928,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 46,
+      "voltage_v": 2.333046993961944,
+      "ideal_v": 2.3366013071895426,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 47,
+      "voltage_v": 2.3738277512406674,
+      "ideal_v": 2.377450980392157,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 48,
+      "voltage_v": 2.4146102453609464,
+      "ideal_v": 2.418300653594771,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 49,
+      "voltage_v": 2.4553945761165874,
+      "ideal_v": 2.4591503267973858,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 50,
+      "voltage_v": 2.496180843309736,
+      "ideal_v": 2.5,
+      "rthevenin_ohm": 1530
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 51,
+      "voltage_v": 2.5369691467516895,
+      "ideal_v": 2.5408496732026142,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 52,
+      "voltage_v": 2.5777595862637135,
+      "ideal_v": 2.581699346405229,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 53,
+      "voltage_v": 2.61855226167785,
+      "ideal_v": 2.622549019607843,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 54,
+      "voltage_v": 2.65934727283774,
+      "ideal_v": 2.6633986928104574,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 55,
+      "voltage_v": 2.700144719599434,
+      "ideal_v": 2.704248366013072,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 56,
+      "voltage_v": 2.740944701832204,
+      "ideal_v": 2.7450980392156863,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 57,
+      "voltage_v": 2.781747319419365,
+      "ideal_v": 2.7859477124183005,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 58,
+      "voltage_v": 2.822552672259085,
+      "ideal_v": 2.826797385620915,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 59,
+      "voltage_v": 2.8633608602652,
+      "ideal_v": 2.8676470588235294,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 60,
+      "voltage_v": 2.9041719833680357,
+      "ideal_v": 2.9084967320261437,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 61,
+      "voltage_v": 2.9449861415152148,
+      "ideal_v": 2.9493464052287583,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 62,
+      "voltage_v": 2.9858034346724813,
+      "ideal_v": 2.9901960784313726,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 63,
+      "voltage_v": 3.026623962824508,
+      "ideal_v": 3.031045751633987,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 64,
+      "voltage_v": 3.067447825975723,
+      "ideal_v": 3.0718954248366015,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 65,
+      "voltage_v": 3.108275124151117,
+      "ideal_v": 3.1127450980392157,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 66,
+      "voltage_v": 3.1491059573970674,
+      "ideal_v": 3.15359477124183,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 67,
+      "voltage_v": 3.1899404257821526,
+      "ideal_v": 3.1944444444444446,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 68,
+      "voltage_v": 3.230778629397971,
+      "ideal_v": 3.235294117647059,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 69,
+      "voltage_v": 3.2716206683599576,
+      "ideal_v": 3.276143790849673,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 70,
+      "voltage_v": 3.312466642808204,
+      "ideal_v": 3.316993464052288,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 71,
+      "voltage_v": 3.353316652908278,
+      "ideal_v": 3.357843137254902,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 72,
+      "voltage_v": 3.3941707988520387,
+      "ideal_v": 3.3986928104575163,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 73,
+      "voltage_v": 3.4350291808584643,
+      "ideal_v": 3.439542483660131,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 74,
+      "voltage_v": 3.475891899174461,
+      "ideal_v": 3.480392156862745,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 75,
+      "voltage_v": 3.5167590540756946,
+      "ideal_v": 3.5212418300653594,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 76,
+      "voltage_v": 3.5576307458674035,
+      "ideal_v": 3.5620915032679736,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 77,
+      "voltage_v": 3.5985070748852266,
+      "ideal_v": 3.6029411764705883,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 78,
+      "voltage_v": 3.639388141496016,
+      "ideal_v": 3.6437908496732025,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 79,
+      "voltage_v": 3.6802740460986723,
+      "ideal_v": 3.684640522875817,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 80,
+      "voltage_v": 3.721164889124955,
+      "ideal_v": 3.7254901960784315,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 81,
+      "voltage_v": 3.7620607710403124,
+      "ideal_v": 3.7663398692810457,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 82,
+      "voltage_v": 3.802961792344706,
+      "ideal_v": 3.80718954248366,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 83,
+      "voltage_v": 3.8438680535734338,
+      "ideal_v": 3.8480392156862746,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 84,
+      "voltage_v": 3.8847796552979514,
+      "ideal_v": 3.888888888888889,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 85,
+      "voltage_v": 3.925696698126705,
+      "ideal_v": 3.929738562091503,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 86,
+      "voltage_v": 3.966619282705951,
+      "ideal_v": 3.9705882352941178,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 87,
+      "voltage_v": 4.007547509720588,
+      "ideal_v": 4.011437908496732,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 88,
+      "voltage_v": 4.0484814798949795,
+      "ideal_v": 4.052287581699346,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 89,
+      "voltage_v": 4.0894212939937855,
+      "ideal_v": 4.0931372549019605,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 90,
+      "voltage_v": 4.130367052822791,
+      "ideal_v": 4.133986928104576,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 91,
+      "voltage_v": 4.171318857229731,
+      "ideal_v": 4.17483660130719,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 92,
+      "voltage_v": 4.212276808105126,
+      "ideal_v": 4.215686274509804,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 93,
+      "voltage_v": 4.253241006383111,
+      "ideal_v": 4.256535947712418,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 94,
+      "voltage_v": 4.294211553042265,
+      "ideal_v": 4.2973856209150325,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 95,
+      "voltage_v": 4.335188549106444,
+      "ideal_v": 4.338235294117647,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 96,
+      "voltage_v": 4.376172095645618,
+      "ideal_v": 4.379084967320262,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 97,
+      "voltage_v": 4.417162293776695,
+      "ideal_v": 4.419934640522876,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 98,
+      "voltage_v": 4.458159244664367,
+      "ideal_v": 4.46078431372549,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 99,
+      "voltage_v": 4.499163049521936,
+      "ideal_v": 4.501633986928105,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5,
+      "load": 1000000,
+      "position_pct": 100,
+      "voltage_v": 4.540173809612155,
+      "ideal_v": 4.542483660130719,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 0,
+      "voltage_v": 0.45751633986928103,
+      "ideal_v": 0.45751633986928103,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 1,
+      "voltage_v": 0.49836601307189543,
+      "ideal_v": 0.49836601307189543,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 2,
+      "voltage_v": 0.5392156862745098,
+      "ideal_v": 0.5392156862745098,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 3,
+      "voltage_v": 0.5800653594771242,
+      "ideal_v": 0.5800653594771242,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 4,
+      "voltage_v": 0.6209150326797386,
+      "ideal_v": 0.6209150326797386,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 5,
+      "voltage_v": 0.6617647058823529,
+      "ideal_v": 0.6617647058823529,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 6,
+      "voltage_v": 0.7026143790849673,
+      "ideal_v": 0.7026143790849673,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 7,
+      "voltage_v": 0.7434640522875817,
+      "ideal_v": 0.7434640522875817,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 8,
+      "voltage_v": 0.7843137254901961,
+      "ideal_v": 0.7843137254901961,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 9,
+      "voltage_v": 0.8251633986928104,
+      "ideal_v": 0.8251633986928104,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 10,
+      "voltage_v": 0.8660130718954249,
+      "ideal_v": 0.8660130718954249,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 11,
+      "voltage_v": 0.9068627450980392,
+      "ideal_v": 0.9068627450980392,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 12,
+      "voltage_v": 0.9477124183006536,
+      "ideal_v": 0.9477124183006536,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 13,
+      "voltage_v": 0.988562091503268,
+      "ideal_v": 0.988562091503268,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 14,
+      "voltage_v": 1.0294117647058822,
+      "ideal_v": 1.0294117647058822,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 15,
+      "voltage_v": 1.0702614379084967,
+      "ideal_v": 1.0702614379084967,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 16,
+      "voltage_v": 1.1111111111111112,
+      "ideal_v": 1.1111111111111112,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 17,
+      "voltage_v": 1.1519607843137254,
+      "ideal_v": 1.1519607843137254,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 18,
+      "voltage_v": 1.1928104575163399,
+      "ideal_v": 1.1928104575163399,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 19,
+      "voltage_v": 1.2336601307189543,
+      "ideal_v": 1.2336601307189543,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 20,
+      "voltage_v": 1.2745098039215685,
+      "ideal_v": 1.2745098039215685,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 21,
+      "voltage_v": 1.315359477124183,
+      "ideal_v": 1.315359477124183,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 22,
+      "voltage_v": 1.3562091503267975,
+      "ideal_v": 1.3562091503267975,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 23,
+      "voltage_v": 1.3970588235294117,
+      "ideal_v": 1.3970588235294117,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 24,
+      "voltage_v": 1.4379084967320261,
+      "ideal_v": 1.4379084967320261,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 25,
+      "voltage_v": 1.4787581699346406,
+      "ideal_v": 1.4787581699346406,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 26,
+      "voltage_v": 1.5196078431372548,
+      "ideal_v": 1.5196078431372548,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 27,
+      "voltage_v": 1.5604575163398693,
+      "ideal_v": 1.5604575163398693,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 28,
+      "voltage_v": 1.6013071895424837,
+      "ideal_v": 1.6013071895424837,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 29,
+      "voltage_v": 1.642156862745098,
+      "ideal_v": 1.642156862745098,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 30,
+      "voltage_v": 1.6830065359477124,
+      "ideal_v": 1.6830065359477124,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 31,
+      "voltage_v": 1.723856209150327,
+      "ideal_v": 1.723856209150327,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 32,
+      "voltage_v": 1.7647058823529411,
+      "ideal_v": 1.7647058823529411,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 33,
+      "voltage_v": 1.8055555555555556,
+      "ideal_v": 1.8055555555555556,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 34,
+      "voltage_v": 1.84640522875817,
+      "ideal_v": 1.84640522875817,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 35,
+      "voltage_v": 1.8872549019607843,
+      "ideal_v": 1.8872549019607843,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 36,
+      "voltage_v": 1.9281045751633987,
+      "ideal_v": 1.9281045751633987,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 37,
+      "voltage_v": 1.9689542483660132,
+      "ideal_v": 1.9689542483660132,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 38,
+      "voltage_v": 2.0098039215686274,
+      "ideal_v": 2.0098039215686274,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 39,
+      "voltage_v": 2.0506535947712417,
+      "ideal_v": 2.0506535947712417,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 40,
+      "voltage_v": 2.0915032679738563,
+      "ideal_v": 2.0915032679738563,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 41,
+      "voltage_v": 2.1323529411764706,
+      "ideal_v": 2.1323529411764706,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 42,
+      "voltage_v": 2.173202614379085,
+      "ideal_v": 2.173202614379085,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 43,
+      "voltage_v": 2.2140522875816995,
+      "ideal_v": 2.2140522875816995,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 44,
+      "voltage_v": 2.2549019607843137,
+      "ideal_v": 2.2549019607843137,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 45,
+      "voltage_v": 2.295751633986928,
+      "ideal_v": 2.295751633986928,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 46,
+      "voltage_v": 2.3366013071895426,
+      "ideal_v": 2.3366013071895426,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 47,
+      "voltage_v": 2.377450980392157,
+      "ideal_v": 2.377450980392157,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 48,
+      "voltage_v": 2.418300653594771,
+      "ideal_v": 2.418300653594771,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 49,
+      "voltage_v": 2.4591503267973858,
+      "ideal_v": 2.4591503267973858,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 50,
+      "voltage_v": 2.5,
+      "ideal_v": 2.5,
+      "rthevenin_ohm": 1530
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 51,
+      "voltage_v": 2.5408496732026142,
+      "ideal_v": 2.5408496732026142,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 52,
+      "voltage_v": 2.581699346405229,
+      "ideal_v": 2.581699346405229,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 53,
+      "voltage_v": 2.622549019607843,
+      "ideal_v": 2.622549019607843,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 54,
+      "voltage_v": 2.6633986928104574,
+      "ideal_v": 2.6633986928104574,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 55,
+      "voltage_v": 2.704248366013072,
+      "ideal_v": 2.704248366013072,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 56,
+      "voltage_v": 2.7450980392156863,
+      "ideal_v": 2.7450980392156863,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 57,
+      "voltage_v": 2.7859477124183005,
+      "ideal_v": 2.7859477124183005,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 58,
+      "voltage_v": 2.826797385620915,
+      "ideal_v": 2.826797385620915,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 59,
+      "voltage_v": 2.8676470588235294,
+      "ideal_v": 2.8676470588235294,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 60,
+      "voltage_v": 2.9084967320261437,
+      "ideal_v": 2.9084967320261437,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 61,
+      "voltage_v": 2.9493464052287583,
+      "ideal_v": 2.9493464052287583,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 62,
+      "voltage_v": 2.9901960784313726,
+      "ideal_v": 2.9901960784313726,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 63,
+      "voltage_v": 3.031045751633987,
+      "ideal_v": 3.031045751633987,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 64,
+      "voltage_v": 3.0718954248366015,
+      "ideal_v": 3.0718954248366015,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 65,
+      "voltage_v": 3.1127450980392157,
+      "ideal_v": 3.1127450980392157,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 66,
+      "voltage_v": 3.15359477124183,
+      "ideal_v": 3.15359477124183,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 67,
+      "voltage_v": 3.1944444444444446,
+      "ideal_v": 3.1944444444444446,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 68,
+      "voltage_v": 3.235294117647059,
+      "ideal_v": 3.235294117647059,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 69,
+      "voltage_v": 3.276143790849673,
+      "ideal_v": 3.276143790849673,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 70,
+      "voltage_v": 3.316993464052288,
+      "ideal_v": 3.316993464052288,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 71,
+      "voltage_v": 3.357843137254902,
+      "ideal_v": 3.357843137254902,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 72,
+      "voltage_v": 3.3986928104575163,
+      "ideal_v": 3.3986928104575163,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 73,
+      "voltage_v": 3.439542483660131,
+      "ideal_v": 3.439542483660131,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 74,
+      "voltage_v": 3.480392156862745,
+      "ideal_v": 3.480392156862745,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 75,
+      "voltage_v": 3.5212418300653594,
+      "ideal_v": 3.5212418300653594,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 76,
+      "voltage_v": 3.5620915032679736,
+      "ideal_v": 3.5620915032679736,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 77,
+      "voltage_v": 3.6029411764705883,
+      "ideal_v": 3.6029411764705883,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 78,
+      "voltage_v": 3.6437908496732025,
+      "ideal_v": 3.6437908496732025,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 79,
+      "voltage_v": 3.684640522875817,
+      "ideal_v": 3.684640522875817,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 80,
+      "voltage_v": 3.7254901960784315,
+      "ideal_v": 3.7254901960784315,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 81,
+      "voltage_v": 3.7663398692810457,
+      "ideal_v": 3.7663398692810457,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 82,
+      "voltage_v": 3.80718954248366,
+      "ideal_v": 3.80718954248366,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 83,
+      "voltage_v": 3.8480392156862746,
+      "ideal_v": 3.8480392156862746,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 84,
+      "voltage_v": 3.888888888888889,
+      "ideal_v": 3.888888888888889,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 85,
+      "voltage_v": 3.929738562091503,
+      "ideal_v": 3.929738562091503,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 86,
+      "voltage_v": 3.9705882352941178,
+      "ideal_v": 3.9705882352941178,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 87,
+      "voltage_v": 4.011437908496732,
+      "ideal_v": 4.011437908496732,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 88,
+      "voltage_v": 4.052287581699346,
+      "ideal_v": 4.052287581699346,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 89,
+      "voltage_v": 4.0931372549019605,
+      "ideal_v": 4.0931372549019605,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 90,
+      "voltage_v": 4.133986928104576,
+      "ideal_v": 4.133986928104576,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 91,
+      "voltage_v": 4.17483660130719,
+      "ideal_v": 4.17483660130719,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 92,
+      "voltage_v": 4.215686274509804,
+      "ideal_v": 4.215686274509804,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 93,
+      "voltage_v": 4.256535947712418,
+      "ideal_v": 4.256535947712418,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 94,
+      "voltage_v": 4.2973856209150325,
+      "ideal_v": 4.2973856209150325,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 95,
+      "voltage_v": 4.338235294117647,
+      "ideal_v": 4.338235294117647,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 96,
+      "voltage_v": 4.379084967320262,
+      "ideal_v": 4.379084967320262,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 97,
+      "voltage_v": 4.419934640522876,
+      "ideal_v": 4.419934640522876,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 98,
+      "voltage_v": 4.46078431372549,
+      "ideal_v": 4.46078431372549,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 99,
+      "voltage_v": 4.501633986928105,
+      "ideal_v": 4.501633986928105,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5,
+      "load": "unloaded",
+      "position_pct": 100,
+      "voltage_v": 4.542483660130719,
+      "ideal_v": 4.542483660130719,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 0,
+      "voltage_v": 0.4779604938014702,
+      "ideal_v": 0.4803921568627451,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 1,
+      "voltage_v": 0.5204261367837519,
+      "ideal_v": 0.5232843137254902,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 2,
+      "voltage_v": 0.5628622054841784,
+      "ideal_v": 0.5661764705882353,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 3,
+      "voltage_v": 0.6052697684516347,
+      "ideal_v": 0.6090686274509803,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 4,
+      "voltage_v": 0.6476498911818328,
+      "ideal_v": 0.6519607843137255,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 5,
+      "voltage_v": 0.6900036362096383,
+      "ideal_v": 0.6948529411764706,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 6,
+      "voltage_v": 0.7323320632008248,
+      "ideal_v": 0.7377450980392157,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 7,
+      "voltage_v": 0.7746362290432728,
+      "ideal_v": 0.7806372549019608,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 8,
+      "voltage_v": 0.8169171879376342,
+      "ideal_v": 0.8235294117647058,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 9,
+      "voltage_v": 0.8591759914874739,
+      "ideal_v": 0.866421568627451,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 10,
+      "voltage_v": 0.9014136887889083,
+      "ideal_v": 0.9093137254901961,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 11,
+      "voltage_v": 0.9436313265197565,
+      "ideal_v": 0.9522058823529411,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 12,
+      "voltage_v": 0.985829949028221,
+      "ideal_v": 0.9950980392156863,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 13,
+      "voltage_v": 1.0280105984211119,
+      "ideal_v": 1.0379901960784315,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 14,
+      "voltage_v": 1.0701743146516327,
+      "ideal_v": 1.0808823529411764,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 15,
+      "voltage_v": 1.1123221356067456,
+      "ideal_v": 1.1237745098039216,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 16,
+      "voltage_v": 1.1544550971941245,
+      "ideal_v": 1.1666666666666667,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 17,
+      "voltage_v": 1.19657423342872,
+      "ideal_v": 1.2095588235294117,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 18,
+      "voltage_v": 1.2386805765189473,
+      "ideal_v": 1.2524509803921569,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 19,
+      "voltage_v": 1.280775156952513,
+      "ideal_v": 1.295343137254902,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 20,
+      "voltage_v": 1.322859003581895,
+      "ideal_v": 1.338235294117647,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 21,
+      "voltage_v": 1.3649331437094951,
+      "ideal_v": 1.3811274509803921,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 22,
+      "voltage_v": 1.406998603172471,
+      "ideal_v": 1.4240196078431373,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 23,
+      "voltage_v": 1.4490564064272733,
+      "ideal_v": 1.4669117647058822,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 24,
+      "voltage_v": 1.4911075766338924,
+      "ideal_v": 1.5098039215686274,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 25,
+      "voltage_v": 1.5331531357398365,
+      "ideal_v": 1.5526960784313726,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 26,
+      "voltage_v": 1.575194104563853,
+      "ideal_v": 1.5955882352941178,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 27,
+      "voltage_v": 1.617231502879406,
+      "ideal_v": 1.6384803921568627,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 28,
+      "voltage_v": 1.659266349497931,
+      "ideal_v": 1.6813725490196079,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 29,
+      "voltage_v": 1.701299662351871,
+      "ideal_v": 1.724264705882353,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 30,
+      "voltage_v": 1.7433324585775178,
+      "ideal_v": 1.767156862745098,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 31,
+      "voltage_v": 1.7853657545976696,
+      "ideal_v": 1.8100490196078431,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 32,
+      "voltage_v": 1.8274005662041122,
+      "ideal_v": 1.8529411764705883,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 33,
+      "voltage_v": 1.8694379086399533,
+      "ideal_v": 1.8958333333333333,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 34,
+      "voltage_v": 1.911478796681808,
+      "ideal_v": 1.9387254901960784,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 35,
+      "voltage_v": 1.9535242447218601,
+      "ideal_v": 1.9816176470588236,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 36,
+      "voltage_v": 1.9955752668498064,
+      "ideal_v": 2.0245098039215685,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 37,
+      "voltage_v": 2.0376328769347047,
+      "ideal_v": 2.0674019607843137,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 38,
+      "voltage_v": 2.0796980887067322,
+      "ideal_v": 2.110294117647059,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 39,
+      "voltage_v": 2.1217719158388766,
+      "ideal_v": 2.153186274509804,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 40,
+      "voltage_v": 2.163855372028563,
+      "ideal_v": 2.196078431372549,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 41,
+      "voltage_v": 2.2059494710792418,
+      "ideal_v": 2.238970588235294,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 42,
+      "voltage_v": 2.248055226981943,
+      "ideal_v": 2.281862745098039,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 43,
+      "voltage_v": 2.290173653996814,
+      "ideal_v": 2.3247549019607843,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 44,
+      "voltage_v": 2.332305766734656,
+      "ideal_v": 2.3676470588235294,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 45,
+      "voltage_v": 2.3744525802384704,
+      "ideal_v": 2.4105392156862746,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 46,
+      "voltage_v": 2.4166151100650293,
+      "ideal_v": 2.4534313725490198,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 47,
+      "voltage_v": 2.4587943723664827,
+      "ideal_v": 2.4963235294117645,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 48,
+      "voltage_v": 2.500991383972025,
+      "ideal_v": 2.5392156862745097,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 49,
+      "voltage_v": 2.543207162469617,
+      "ideal_v": 2.582107843137255,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 50,
+      "voltage_v": 2.5854427262877966,
+      "ideal_v": 2.625,
+      "rthevenin_ohm": 1530
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 51,
+      "voltage_v": 2.627699094777578,
+      "ideal_v": 2.667892156862745,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 52,
+      "voltage_v": 2.6699772882944592,
+      "ideal_v": 2.7107843137254903,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 53,
+      "voltage_v": 2.712278328280554,
+      "ideal_v": 2.7536764705882355,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 54,
+      "voltage_v": 2.754603237346851,
+      "ideal_v": 2.7965686274509802,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 55,
+      "voltage_v": 2.796953039355636,
+      "ideal_v": 2.8394607843137254,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 56,
+      "voltage_v": 2.8393287595030596,
+      "ideal_v": 2.8823529411764706,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 57,
+      "voltage_v": 2.8817314244018952,
+      "ideal_v": 2.9252450980392157,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 58,
+      "voltage_v": 2.9241620621644824,
+      "ideal_v": 2.968137254901961,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 59,
+      "voltage_v": 2.966621702485877,
+      "ideal_v": 3.011029411764706,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 60,
+      "voltage_v": 3.00911137672722,
+      "ideal_v": 3.053921568627451,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 61,
+      "voltage_v": 3.05163211799934,
+      "ideal_v": 3.096813725490196,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 62,
+      "voltage_v": 3.0941849612466017,
+      "ideal_v": 3.139705882352941,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 63,
+      "voltage_v": 3.1367709433310185,
+      "ideal_v": 3.1825980392156863,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 64,
+      "voltage_v": 3.179391103116641,
+      "ideal_v": 3.2254901960784315,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 65,
+      "voltage_v": 3.222046481554237,
+      "ideal_v": 3.2683823529411766,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 66,
+      "voltage_v": 3.264738121766274,
+      "ideal_v": 3.3112745098039214,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 67,
+      "voltage_v": 3.3074670691322248,
+      "ideal_v": 3.3541666666666665,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 68,
+      "voltage_v": 3.350234371374205,
+      "ideal_v": 3.3970588235294117,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 69,
+      "voltage_v": 3.3930410786429643,
+      "ideal_v": 3.439950980392157,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 70,
+      "voltage_v": 3.4358882436042344,
+      "ideal_v": 3.482843137254902,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 71,
+      "voltage_v": 3.4787769215254674,
+      "ideal_v": 3.525735294117647,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 72,
+      "voltage_v": 3.5217081703629556,
+      "ideal_v": 3.5686274509803924,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 73,
+      "voltage_v": 3.5646830508493714,
+      "ideal_v": 3.611519607843137,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 74,
+      "voltage_v": 3.607702626581727,
+      "ideal_v": 3.6544117647058822,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 75,
+      "voltage_v": 3.650767964109776,
+      "ideal_v": 3.6973039215686274,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 76,
+      "voltage_v": 3.69388013302487,
+      "ideal_v": 3.7401960784313726,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 77,
+      "voltage_v": 3.737040206049284,
+      "ideal_v": 3.7830882352941178,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 78,
+      "voltage_v": 3.780249259126037,
+      "ideal_v": 3.825980392156863,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 79,
+      "voltage_v": 3.823508371509207,
+      "ideal_v": 3.8688725490196076,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 80,
+      "voltage_v": 3.86681862585477,
+      "ideal_v": 3.911764705882353,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 81,
+      "voltage_v": 3.9101811083119764,
+      "ideal_v": 3.954656862745098,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 82,
+      "voltage_v": 3.95359690861527,
+      "ideal_v": 3.997549019607843,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 83,
+      "voltage_v": 3.9970671201767876,
+      "ideal_v": 4.040441176470588,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 84,
+      "voltage_v": 4.040592840179435,
+      "ideal_v": 4.083333333333333,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 85,
+      "voltage_v": 4.084175169670569,
+      "ideal_v": 4.126225490196078,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 86,
+      "voltage_v": 4.127815213656298,
+      "ideal_v": 4.169117647058823,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 87,
+      "voltage_v": 4.171514081196412,
+      "ideal_v": 4.2120098039215685,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 88,
+      "voltage_v": 4.21527288549998,
+      "ideal_v": 4.254901960784314,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 89,
+      "voltage_v": 4.259092744021604,
+      "ideal_v": 4.297794117647059,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 90,
+      "voltage_v": 4.302974778558374,
+      "ideal_v": 4.340686274509804,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 91,
+      "voltage_v": 4.346920115347516,
+      "ideal_v": 4.383578431372549,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 92,
+      "voltage_v": 4.390929885164784,
+      "ideal_v": 4.426470588235294,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 93,
+      "voltage_v": 4.435005223423573,
+      "ideal_v": 4.4693627450980395,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 94,
+      "voltage_v": 4.4791472702748125,
+      "ideal_v": 4.512254901960785,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 95,
+      "voltage_v": 4.523357170707629,
+      "ideal_v": 4.555147058823529,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 96,
+      "voltage_v": 4.567636074650821,
+      "ideal_v": 4.598039215686274,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 97,
+      "voltage_v": 4.6119851370751315,
+      "ideal_v": 4.640931372549019,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 98,
+      "voltage_v": 4.656405518096385,
+      "ideal_v": 4.6838235294117645,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 99,
+      "voltage_v": 4.700898383079464,
+      "ideal_v": 4.72671568627451,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5.25,
+      "load": 100000,
+      "position_pct": 100,
+      "voltage_v": 4.745464902743168,
+      "ideal_v": 4.769607843137255,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 0,
+      "voltage_v": 0.48014787770718487,
+      "ideal_v": 0.4803921568627451,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 1,
+      "voltage_v": 0.5229970840687478,
+      "ideal_v": 0.5232843137254902,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 2,
+      "voltage_v": 0.565843288745862,
+      "ideal_v": 0.5661764705882353,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 3,
+      "voltage_v": 0.6086865970444595,
+      "ideal_v": 0.6090686274509803,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 4,
+      "voltage_v": 0.6515271142397766,
+      "ideal_v": 0.6519607843137255,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 5,
+      "voltage_v": 0.6943649455772186,
+      "ideal_v": 0.6948529411764706,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 6,
+      "voltage_v": 0.7372001962732253,
+      "ideal_v": 0.7377450980392157,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 7,
+      "voltage_v": 0.7800329715161348,
+      "ideal_v": 0.7806372549019608,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 8,
+      "voltage_v": 0.8228633764670478,
+      "ideal_v": 0.8235294117647058,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 9,
+      "voltage_v": 0.8656915162606907,
+      "ideal_v": 0.866421568627451,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 10,
+      "voltage_v": 0.9085174960062778,
+      "ideal_v": 0.9093137254901961,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 11,
+      "voltage_v": 0.9513414207883747,
+      "ideal_v": 0.9522058823529411,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 12,
+      "voltage_v": 0.9941633956677591,
+      "ideal_v": 0.9950980392156863,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 13,
+      "voltage_v": 1.0369835256822826,
+      "ideal_v": 1.0379901960784315,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 14,
+      "voltage_v": 1.079801915847731,
+      "ideal_v": 1.0808823529411764,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 15,
+      "voltage_v": 1.1226186711586867,
+      "ideal_v": 1.1237745098039216,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 16,
+      "voltage_v": 1.1654338965893856,
+      "ideal_v": 1.1666666666666667,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 17,
+      "voltage_v": 1.2082476970945792,
+      "ideal_v": 1.2095588235294117,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 18,
+      "voltage_v": 1.2510601776103936,
+      "ideal_v": 1.2524509803921569,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 19,
+      "voltage_v": 1.2938714430551879,
+      "ideal_v": 1.295343137254902,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 20,
+      "voltage_v": 1.3366815983304112,
+      "ideal_v": 1.338235294117647,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 21,
+      "voltage_v": 1.3794907483214647,
+      "ideal_v": 1.3811274509803921,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 22,
+      "voltage_v": 1.4222989978985554,
+      "ideal_v": 1.4240196078431373,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 23,
+      "voltage_v": 1.4651064519175563,
+      "ideal_v": 1.4669117647058822,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 24,
+      "voltage_v": 1.5079132152208627,
+      "ideal_v": 1.5098039215686274,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 25,
+      "voltage_v": 1.55071939263825,
+      "ideal_v": 1.5526960784313726,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 26,
+      "voltage_v": 1.5935250889877284,
+      "ideal_v": 1.5955882352941178,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 27,
+      "voltage_v": 1.6363304090764015,
+      "ideal_v": 1.6384803921568627,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 28,
+      "voltage_v": 1.679135457701321,
+      "ideal_v": 1.6813725490196079,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 29,
+      "voltage_v": 1.7219403396503457,
+      "ideal_v": 1.724264705882353,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 30,
+      "voltage_v": 1.7647451597029915,
+      "ideal_v": 1.767156862745098,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 31,
+      "voltage_v": 1.8075500226312933,
+      "ideal_v": 1.8100490196078431,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 32,
+      "voltage_v": 1.8503550332006562,
+      "ideal_v": 1.8529411764705883,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 33,
+      "voltage_v": 1.8931602961707121,
+      "ideal_v": 1.8958333333333333,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 34,
+      "voltage_v": 1.9359659162961764,
+      "ideal_v": 1.9387254901960784,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 35,
+      "voltage_v": 1.9787719983276992,
+      "ideal_v": 1.9816176470588236,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 36,
+      "voltage_v": 2.0215786470127237,
+      "ideal_v": 2.0245098039215685,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 37,
+      "voltage_v": 2.064385967096339,
+      "ideal_v": 2.0674019607843137,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 38,
+      "voltage_v": 2.107194063322136,
+      "ideal_v": 2.110294117647059,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 39,
+      "voltage_v": 2.150003040433061,
+      "ideal_v": 2.153186274509804,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 40,
+      "voltage_v": 2.1928130031722697,
+      "ideal_v": 2.196078431372549,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 41,
+      "voltage_v": 2.235624056283983,
+      "ideal_v": 2.238970588235294,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 42,
+      "voltage_v": 2.278436304514342,
+      "ideal_v": 2.281862745098039,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 43,
+      "voltage_v": 2.321249852612259,
+      "ideal_v": 2.3247549019607843,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 44,
+      "voltage_v": 2.364064805330276,
+      "ideal_v": 2.3676470588235294,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 45,
+      "voltage_v": 2.4068812674254167,
+      "ideal_v": 2.4105392156862746,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 46,
+      "voltage_v": 2.449699343660041,
+      "ideal_v": 2.4534313725490198,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 47,
+      "voltage_v": 2.4925191388027006,
+      "ideal_v": 2.4963235294117645,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 48,
+      "voltage_v": 2.535340757628994,
+      "ideal_v": 2.5392156862745097,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 49,
+      "voltage_v": 2.5781643049224168,
+      "ideal_v": 2.582107843137255,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 50,
+      "voltage_v": 2.6209898854752227,
+      "ideal_v": 2.625,
+      "rthevenin_ohm": 1530
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 51,
+      "voltage_v": 2.6638176040892745,
+      "ideal_v": 2.667892156862745,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 52,
+      "voltage_v": 2.706647565576899,
+      "ideal_v": 2.7107843137254903,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 53,
+      "voltage_v": 2.749479874761742,
+      "ideal_v": 2.7536764705882355,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 54,
+      "voltage_v": 2.792314636479627,
+      "ideal_v": 2.7965686274509802,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 55,
+      "voltage_v": 2.8351519555794056,
+      "ideal_v": 2.8394607843137254,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 56,
+      "voltage_v": 2.8779919369238143,
+      "ideal_v": 2.8823529411764706,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 57,
+      "voltage_v": 2.9208346853903335,
+      "ideal_v": 2.9252450980392157,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 58,
+      "voltage_v": 2.963680305872039,
+      "ideal_v": 2.968137254901961,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 59,
+      "voltage_v": 3.0065289032784603,
+      "ideal_v": 3.011029411764706,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 60,
+      "voltage_v": 3.0493805825364375,
+      "ideal_v": 3.053921568627451,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 61,
+      "voltage_v": 3.0922354485909755,
+      "ideal_v": 3.096813725490196,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 62,
+      "voltage_v": 3.1350936064061052,
+      "ideal_v": 3.139705882352941,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 63,
+      "voltage_v": 3.1779551609657335,
+      "ideal_v": 3.1825980392156863,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 64,
+      "voltage_v": 3.220820217274509,
+      "ideal_v": 3.2254901960784315,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 65,
+      "voltage_v": 3.2636888803586728,
+      "ideal_v": 3.2683823529411766,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 66,
+      "voltage_v": 3.3065612552669204,
+      "ideal_v": 3.3112745098039214,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 67,
+      "voltage_v": 3.34943744707126,
+      "ideal_v": 3.3541666666666665,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 68,
+      "voltage_v": 3.3923175608678693,
+      "ideal_v": 3.3970588235294117,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 69,
+      "voltage_v": 3.4352017017779555,
+      "ideal_v": 3.439950980392157,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 70,
+      "voltage_v": 3.4780899749486145,
+      "ideal_v": 3.482843137254902,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 71,
+      "voltage_v": 3.520982485553692,
+      "ideal_v": 3.525735294117647,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 72,
+      "voltage_v": 3.563879338794641,
+      "ideal_v": 3.5686274509803924,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 73,
+      "voltage_v": 3.606780639901387,
+      "ideal_v": 3.611519607843137,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 74,
+      "voltage_v": 3.649686494133184,
+      "ideal_v": 3.6544117647058822,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 75,
+      "voltage_v": 3.6925970067794793,
+      "ideal_v": 3.6973039215686274,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 76,
+      "voltage_v": 3.735512283160774,
+      "ideal_v": 3.7401960784313726,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 77,
+      "voltage_v": 3.778432428629488,
+      "ideal_v": 3.7830882352941178,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 78,
+      "voltage_v": 3.8213575485708176,
+      "ideal_v": 3.825980392156863,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 79,
+      "voltage_v": 3.864287748403606,
+      "ideal_v": 3.8688725490196076,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 80,
+      "voltage_v": 3.907223133581202,
+      "ideal_v": 3.911764705882353,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 81,
+      "voltage_v": 3.950163809592328,
+      "ideal_v": 3.954656862745098,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 82,
+      "voltage_v": 3.9931098819619413,
+      "ideal_v": 3.997549019607843,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 83,
+      "voltage_v": 4.036061456252105,
+      "ideal_v": 4.040441176470588,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 84,
+      "voltage_v": 4.079018638062848,
+      "ideal_v": 4.083333333333333,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 85,
+      "voltage_v": 4.121981533033041,
+      "ideal_v": 4.126225490196078,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 86,
+      "voltage_v": 4.164950246841249,
+      "ideal_v": 4.169117647058823,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 87,
+      "voltage_v": 4.207924885206618,
+      "ideal_v": 4.2120098039215685,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 88,
+      "voltage_v": 4.250905553889728,
+      "ideal_v": 4.254901960784314,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 89,
+      "voltage_v": 4.293892358693475,
+      "ideal_v": 4.297794117647059,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 90,
+      "voltage_v": 4.3368854054639305,
+      "ideal_v": 4.340686274509804,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 91,
+      "voltage_v": 4.379884800091217,
+      "ideal_v": 4.383578431372549,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 92,
+      "voltage_v": 4.422890648510382,
+      "ideal_v": 4.426470588235294,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 93,
+      "voltage_v": 4.465903056702267,
+      "ideal_v": 4.4693627450980395,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 94,
+      "voltage_v": 4.508922130694378,
+      "ideal_v": 4.512254901960785,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 95,
+      "voltage_v": 4.551947976561767,
+      "ideal_v": 4.555147058823529,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 96,
+      "voltage_v": 4.594980700427898,
+      "ideal_v": 4.598039215686274,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 97,
+      "voltage_v": 4.638020408465529,
+      "ideal_v": 4.640931372549019,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 98,
+      "voltage_v": 4.681067206897585,
+      "ideal_v": 4.6838235294117645,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 99,
+      "voltage_v": 4.724121201998033,
+      "ideal_v": 4.72671568627451,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5.25,
+      "load": 1000000,
+      "position_pct": 100,
+      "voltage_v": 4.767182500092764,
+      "ideal_v": 4.769607843137255,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 0,
+      "voltage_v": 0.4803921568627451,
+      "ideal_v": 0.4803921568627451,
+      "rthevenin_ohm": 508.75816993464053
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 1,
+      "voltage_v": 0.5232843137254902,
+      "ideal_v": 0.5232843137254902,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 2,
+      "voltage_v": 0.5661764705882353,
+      "ideal_v": 0.5661764705882353,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 3,
+      "voltage_v": 0.6090686274509803,
+      "ideal_v": 0.6090686274509803,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 4,
+      "voltage_v": 0.6519607843137255,
+      "ideal_v": 0.6519607843137255,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 5,
+      "voltage_v": 0.6948529411764706,
+      "ideal_v": 0.6948529411764706,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 6,
+      "voltage_v": 0.7377450980392157,
+      "ideal_v": 0.7377450980392157,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 7,
+      "voltage_v": 0.7806372549019608,
+      "ideal_v": 0.7806372549019608,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 8,
+      "voltage_v": 0.8235294117647058,
+      "ideal_v": 0.8235294117647058,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 9,
+      "voltage_v": 0.866421568627451,
+      "ideal_v": 0.866421568627451,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 10,
+      "voltage_v": 0.9093137254901961,
+      "ideal_v": 0.9093137254901961,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 11,
+      "voltage_v": 0.9522058823529411,
+      "ideal_v": 0.9522058823529411,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 12,
+      "voltage_v": 0.9950980392156863,
+      "ideal_v": 0.9950980392156863,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 13,
+      "voltage_v": 1.0379901960784315,
+      "ideal_v": 1.0379901960784315,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 14,
+      "voltage_v": 1.0808823529411764,
+      "ideal_v": 1.0808823529411764,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 15,
+      "voltage_v": 1.1237745098039216,
+      "ideal_v": 1.1237745098039216,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 16,
+      "voltage_v": 1.1666666666666667,
+      "ideal_v": 1.1666666666666667,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 17,
+      "voltage_v": 1.2095588235294117,
+      "ideal_v": 1.2095588235294117,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 18,
+      "voltage_v": 1.2524509803921569,
+      "ideal_v": 1.2524509803921569,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 19,
+      "voltage_v": 1.295343137254902,
+      "ideal_v": 1.295343137254902,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 20,
+      "voltage_v": 1.338235294117647,
+      "ideal_v": 1.338235294117647,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 21,
+      "voltage_v": 1.3811274509803921,
+      "ideal_v": 1.3811274509803921,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 22,
+      "voltage_v": 1.4240196078431373,
+      "ideal_v": 1.4240196078431373,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 23,
+      "voltage_v": 1.4669117647058822,
+      "ideal_v": 1.4669117647058822,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 24,
+      "voltage_v": 1.5098039215686274,
+      "ideal_v": 1.5098039215686274,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 25,
+      "voltage_v": 1.5526960784313726,
+      "ideal_v": 1.5526960784313726,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 26,
+      "voltage_v": 1.5955882352941178,
+      "ideal_v": 1.5955882352941178,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 27,
+      "voltage_v": 1.6384803921568627,
+      "ideal_v": 1.6384803921568627,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 28,
+      "voltage_v": 1.6813725490196079,
+      "ideal_v": 1.6813725490196079,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 29,
+      "voltage_v": 1.724264705882353,
+      "ideal_v": 1.724264705882353,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 30,
+      "voltage_v": 1.767156862745098,
+      "ideal_v": 1.767156862745098,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 31,
+      "voltage_v": 1.8100490196078431,
+      "ideal_v": 1.8100490196078431,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 32,
+      "voltage_v": 1.8529411764705883,
+      "ideal_v": 1.8529411764705883,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 33,
+      "voltage_v": 1.8958333333333333,
+      "ideal_v": 1.8958333333333333,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 34,
+      "voltage_v": 1.9387254901960784,
+      "ideal_v": 1.9387254901960784,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 35,
+      "voltage_v": 1.9816176470588236,
+      "ideal_v": 1.9816176470588236,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 36,
+      "voltage_v": 2.0245098039215685,
+      "ideal_v": 2.0245098039215685,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 37,
+      "voltage_v": 2.0674019607843137,
+      "ideal_v": 2.0674019607843137,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 38,
+      "voltage_v": 2.110294117647059,
+      "ideal_v": 2.110294117647059,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 39,
+      "voltage_v": 2.153186274509804,
+      "ideal_v": 2.153186274509804,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 40,
+      "voltage_v": 2.196078431372549,
+      "ideal_v": 2.196078431372549,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 41,
+      "voltage_v": 2.238970588235294,
+      "ideal_v": 2.238970588235294,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 42,
+      "voltage_v": 2.281862745098039,
+      "ideal_v": 2.281862745098039,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 43,
+      "voltage_v": 2.3247549019607843,
+      "ideal_v": 2.3247549019607843,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 44,
+      "voltage_v": 2.3676470588235294,
+      "ideal_v": 2.3676470588235294,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 45,
+      "voltage_v": 2.4105392156862746,
+      "ideal_v": 2.4105392156862746,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 46,
+      "voltage_v": 2.4534313725490198,
+      "ideal_v": 2.4534313725490198,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 47,
+      "voltage_v": 2.4963235294117645,
+      "ideal_v": 2.4963235294117645,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 48,
+      "voltage_v": 2.5392156862745097,
+      "ideal_v": 2.5392156862745097,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 49,
+      "voltage_v": 2.582107843137255,
+      "ideal_v": 2.582107843137255,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 50,
+      "voltage_v": 2.625,
+      "ideal_v": 2.625,
+      "rthevenin_ohm": 1530
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 51,
+      "voltage_v": 2.667892156862745,
+      "ideal_v": 2.667892156862745,
+      "rthevenin_ohm": 1529.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 52,
+      "voltage_v": 2.7107843137254903,
+      "ideal_v": 2.7107843137254903,
+      "rthevenin_ohm": 1528.3660130718954
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 53,
+      "voltage_v": 2.7536764705882355,
+      "ideal_v": 2.7536764705882355,
+      "rthevenin_ohm": 1526.3235294117646
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 54,
+      "voltage_v": 2.7965686274509802,
+      "ideal_v": 2.7965686274509802,
+      "rthevenin_ohm": 1523.4640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 55,
+      "voltage_v": 2.8394607843137254,
+      "ideal_v": 2.8394607843137254,
+      "rthevenin_ohm": 1519.7875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 56,
+      "voltage_v": 2.8823529411764706,
+      "ideal_v": 2.8823529411764706,
+      "rthevenin_ohm": 1515.2941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 57,
+      "voltage_v": 2.9252450980392157,
+      "ideal_v": 2.9252450980392157,
+      "rthevenin_ohm": 1509.983660130719
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 58,
+      "voltage_v": 2.968137254901961,
+      "ideal_v": 2.968137254901961,
+      "rthevenin_ohm": 1503.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 59,
+      "voltage_v": 3.011029411764706,
+      "ideal_v": 3.011029411764706,
+      "rthevenin_ohm": 1496.9117647058824
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 60,
+      "voltage_v": 3.053921568627451,
+      "ideal_v": 3.053921568627451,
+      "rthevenin_ohm": 1489.1503267973856
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 61,
+      "voltage_v": 3.096813725490196,
+      "ideal_v": 3.096813725490196,
+      "rthevenin_ohm": 1480.5718954248366
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 62,
+      "voltage_v": 3.139705882352941,
+      "ideal_v": 3.139705882352941,
+      "rthevenin_ohm": 1471.1764705882354
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 63,
+      "voltage_v": 3.1825980392156863,
+      "ideal_v": 3.1825980392156863,
+      "rthevenin_ohm": 1460.9640522875818
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 64,
+      "voltage_v": 3.2254901960784315,
+      "ideal_v": 3.2254901960784315,
+      "rthevenin_ohm": 1449.9346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 65,
+      "voltage_v": 3.2683823529411766,
+      "ideal_v": 3.2683823529411766,
+      "rthevenin_ohm": 1438.0882352941176
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 66,
+      "voltage_v": 3.3112745098039214,
+      "ideal_v": 3.3112745098039214,
+      "rthevenin_ohm": 1425.424836601307
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 67,
+      "voltage_v": 3.3541666666666665,
+      "ideal_v": 3.3541666666666665,
+      "rthevenin_ohm": 1411.9444444444443
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 68,
+      "voltage_v": 3.3970588235294117,
+      "ideal_v": 3.3970588235294117,
+      "rthevenin_ohm": 1397.6470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 69,
+      "voltage_v": 3.439950980392157,
+      "ideal_v": 3.439950980392157,
+      "rthevenin_ohm": 1382.5326797385621
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 70,
+      "voltage_v": 3.482843137254902,
+      "ideal_v": 3.482843137254902,
+      "rthevenin_ohm": 1366.6013071895425
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 71,
+      "voltage_v": 3.525735294117647,
+      "ideal_v": 3.525735294117647,
+      "rthevenin_ohm": 1349.8529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 72,
+      "voltage_v": 3.5686274509803924,
+      "ideal_v": 3.5686274509803924,
+      "rthevenin_ohm": 1332.2875816993464
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 73,
+      "voltage_v": 3.611519607843137,
+      "ideal_v": 3.611519607843137,
+      "rthevenin_ohm": 1313.9052287581699
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 74,
+      "voltage_v": 3.6544117647058822,
+      "ideal_v": 3.6544117647058822,
+      "rthevenin_ohm": 1294.7058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 75,
+      "voltage_v": 3.6973039215686274,
+      "ideal_v": 3.6973039215686274,
+      "rthevenin_ohm": 1274.68954248366
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 76,
+      "voltage_v": 3.7401960784313726,
+      "ideal_v": 3.7401960784313726,
+      "rthevenin_ohm": 1253.8562091503268
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 77,
+      "voltage_v": 3.7830882352941178,
+      "ideal_v": 3.7830882352941178,
+      "rthevenin_ohm": 1232.2058823529412
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 78,
+      "voltage_v": 3.825980392156863,
+      "ideal_v": 3.825980392156863,
+      "rthevenin_ohm": 1209.7385620915034
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 79,
+      "voltage_v": 3.8688725490196076,
+      "ideal_v": 3.8688725490196076,
+      "rthevenin_ohm": 1186.454248366013
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 80,
+      "voltage_v": 3.911764705882353,
+      "ideal_v": 3.911764705882353,
+      "rthevenin_ohm": 1162.3529411764705
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 81,
+      "voltage_v": 3.954656862745098,
+      "ideal_v": 3.954656862745098,
+      "rthevenin_ohm": 1137.4346405228757
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 82,
+      "voltage_v": 3.997549019607843,
+      "ideal_v": 3.997549019607843,
+      "rthevenin_ohm": 1111.6993464052287
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 83,
+      "voltage_v": 4.040441176470588,
+      "ideal_v": 4.040441176470588,
+      "rthevenin_ohm": 1085.1470588235295
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 84,
+      "voltage_v": 4.083333333333333,
+      "ideal_v": 4.083333333333333,
+      "rthevenin_ohm": 1057.7777777777778
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 85,
+      "voltage_v": 4.126225490196078,
+      "ideal_v": 4.126225490196078,
+      "rthevenin_ohm": 1029.5915032679738
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 86,
+      "voltage_v": 4.169117647058823,
+      "ideal_v": 4.169117647058823,
+      "rthevenin_ohm": 1000.5882352941177
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 87,
+      "voltage_v": 4.2120098039215685,
+      "ideal_v": 4.2120098039215685,
+      "rthevenin_ohm": 970.7679738562091
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 88,
+      "voltage_v": 4.254901960784314,
+      "ideal_v": 4.254901960784314,
+      "rthevenin_ohm": 940.1307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 89,
+      "voltage_v": 4.297794117647059,
+      "ideal_v": 4.297794117647059,
+      "rthevenin_ohm": 908.6764705882352
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 90,
+      "voltage_v": 4.340686274509804,
+      "ideal_v": 4.340686274509804,
+      "rthevenin_ohm": 876.40522875817
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 91,
+      "voltage_v": 4.383578431372549,
+      "ideal_v": 4.383578431372549,
+      "rthevenin_ohm": 843.3169934640523
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 92,
+      "voltage_v": 4.426470588235294,
+      "ideal_v": 4.426470588235294,
+      "rthevenin_ohm": 809.4117647058823
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 93,
+      "voltage_v": 4.4693627450980395,
+      "ideal_v": 4.4693627450980395,
+      "rthevenin_ohm": 774.6895424836601
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 94,
+      "voltage_v": 4.512254901960785,
+      "ideal_v": 4.512254901960785,
+      "rthevenin_ohm": 739.1503267973857
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 95,
+      "voltage_v": 4.555147058823529,
+      "ideal_v": 4.555147058823529,
+      "rthevenin_ohm": 702.7941176470588
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 96,
+      "voltage_v": 4.598039215686274,
+      "ideal_v": 4.598039215686274,
+      "rthevenin_ohm": 665.6209150326797
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 97,
+      "voltage_v": 4.640931372549019,
+      "ideal_v": 4.640931372549019,
+      "rthevenin_ohm": 627.6307189542483
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 98,
+      "voltage_v": 4.6838235294117645,
+      "ideal_v": 4.6838235294117645,
+      "rthevenin_ohm": 588.8235294117648
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 99,
+      "voltage_v": 4.72671568627451,
+      "ideal_v": 4.72671568627451,
+      "rthevenin_ohm": 549.1993464052288
+    },
+    {
+      "vref": 5.25,
+      "load": "unloaded",
+      "position_pct": 100,
+      "voltage_v": 4.769607843137255,
+      "ideal_v": 4.769607843137255,
+      "rthevenin_ohm": 508.75816993464053
+    }
+  ],
+  "ectIat": [
+    {
+      "position_pct": 0,
+      "resistance_ohm": 220
+    },
+    {
+      "position_pct": 1,
+      "resistance_ohm": 1220
+    },
+    {
+      "position_pct": 2,
+      "resistance_ohm": 2220
+    },
+    {
+      "position_pct": 3,
+      "resistance_ohm": 3220
+    },
+    {
+      "position_pct": 4,
+      "resistance_ohm": 4220
+    },
+    {
+      "position_pct": 5,
+      "resistance_ohm": 5220
+    },
+    {
+      "position_pct": 6,
+      "resistance_ohm": 6220
+    },
+    {
+      "position_pct": 7,
+      "resistance_ohm": 7220
+    },
+    {
+      "position_pct": 8,
+      "resistance_ohm": 8220
+    },
+    {
+      "position_pct": 9,
+      "resistance_ohm": 9220
+    },
+    {
+      "position_pct": 10,
+      "resistance_ohm": 10220
+    },
+    {
+      "position_pct": 11,
+      "resistance_ohm": 11220
+    },
+    {
+      "position_pct": 12,
+      "resistance_ohm": 12220
+    },
+    {
+      "position_pct": 13,
+      "resistance_ohm": 13220
+    },
+    {
+      "position_pct": 14,
+      "resistance_ohm": 14220
+    },
+    {
+      "position_pct": 15,
+      "resistance_ohm": 15220
+    },
+    {
+      "position_pct": 16,
+      "resistance_ohm": 16220
+    },
+    {
+      "position_pct": 17,
+      "resistance_ohm": 17220
+    },
+    {
+      "position_pct": 18,
+      "resistance_ohm": 18220
+    },
+    {
+      "position_pct": 19,
+      "resistance_ohm": 19220
+    },
+    {
+      "position_pct": 20,
+      "resistance_ohm": 20220
+    },
+    {
+      "position_pct": 21,
+      "resistance_ohm": 21220
+    },
+    {
+      "position_pct": 22,
+      "resistance_ohm": 22220
+    },
+    {
+      "position_pct": 23,
+      "resistance_ohm": 23220
+    },
+    {
+      "position_pct": 24,
+      "resistance_ohm": 24220
+    },
+    {
+      "position_pct": 25,
+      "resistance_ohm": 25220
+    },
+    {
+      "position_pct": 26,
+      "resistance_ohm": 26220
+    },
+    {
+      "position_pct": 27,
+      "resistance_ohm": 27220
+    },
+    {
+      "position_pct": 28,
+      "resistance_ohm": 28220
+    },
+    {
+      "position_pct": 29,
+      "resistance_ohm": 29220
+    },
+    {
+      "position_pct": 30,
+      "resistance_ohm": 30220
+    },
+    {
+      "position_pct": 31,
+      "resistance_ohm": 31220
+    },
+    {
+      "position_pct": 32,
+      "resistance_ohm": 32220
+    },
+    {
+      "position_pct": 33,
+      "resistance_ohm": 33220
+    },
+    {
+      "position_pct": 34,
+      "resistance_ohm": 34220
+    },
+    {
+      "position_pct": 35,
+      "resistance_ohm": 35220
+    },
+    {
+      "position_pct": 36,
+      "resistance_ohm": 36220
+    },
+    {
+      "position_pct": 37,
+      "resistance_ohm": 37220
+    },
+    {
+      "position_pct": 38,
+      "resistance_ohm": 38220
+    },
+    {
+      "position_pct": 39,
+      "resistance_ohm": 39220
+    },
+    {
+      "position_pct": 40,
+      "resistance_ohm": 40220
+    },
+    {
+      "position_pct": 41,
+      "resistance_ohm": 41220
+    },
+    {
+      "position_pct": 42,
+      "resistance_ohm": 42220
+    },
+    {
+      "position_pct": 43,
+      "resistance_ohm": 43220
+    },
+    {
+      "position_pct": 44,
+      "resistance_ohm": 44220
+    },
+    {
+      "position_pct": 45,
+      "resistance_ohm": 45220
+    },
+    {
+      "position_pct": 46,
+      "resistance_ohm": 46220
+    },
+    {
+      "position_pct": 47,
+      "resistance_ohm": 47220
+    },
+    {
+      "position_pct": 48,
+      "resistance_ohm": 48220
+    },
+    {
+      "position_pct": 49,
+      "resistance_ohm": 49220
+    },
+    {
+      "position_pct": 50,
+      "resistance_ohm": 50220
+    },
+    {
+      "position_pct": 51,
+      "resistance_ohm": 51220
+    },
+    {
+      "position_pct": 52,
+      "resistance_ohm": 52220
+    },
+    {
+      "position_pct": 53,
+      "resistance_ohm": 53220
+    },
+    {
+      "position_pct": 54,
+      "resistance_ohm": 54220
+    },
+    {
+      "position_pct": 55,
+      "resistance_ohm": 55220
+    },
+    {
+      "position_pct": 56,
+      "resistance_ohm": 56220
+    },
+    {
+      "position_pct": 57,
+      "resistance_ohm": 57220
+    },
+    {
+      "position_pct": 58,
+      "resistance_ohm": 58220
+    },
+    {
+      "position_pct": 59,
+      "resistance_ohm": 59220
+    },
+    {
+      "position_pct": 60,
+      "resistance_ohm": 60220
+    },
+    {
+      "position_pct": 61,
+      "resistance_ohm": 61220
+    },
+    {
+      "position_pct": 62,
+      "resistance_ohm": 62220
+    },
+    {
+      "position_pct": 63,
+      "resistance_ohm": 63220
+    },
+    {
+      "position_pct": 64,
+      "resistance_ohm": 64220
+    },
+    {
+      "position_pct": 65,
+      "resistance_ohm": 65220
+    },
+    {
+      "position_pct": 66,
+      "resistance_ohm": 66220
+    },
+    {
+      "position_pct": 67,
+      "resistance_ohm": 67220
+    },
+    {
+      "position_pct": 68,
+      "resistance_ohm": 68220
+    },
+    {
+      "position_pct": 69,
+      "resistance_ohm": 69220
+    },
+    {
+      "position_pct": 70,
+      "resistance_ohm": 70220
+    },
+    {
+      "position_pct": 71,
+      "resistance_ohm": 71220
+    },
+    {
+      "position_pct": 72,
+      "resistance_ohm": 72220
+    },
+    {
+      "position_pct": 73,
+      "resistance_ohm": 73220
+    },
+    {
+      "position_pct": 74,
+      "resistance_ohm": 74220
+    },
+    {
+      "position_pct": 75,
+      "resistance_ohm": 75220
+    },
+    {
+      "position_pct": 76,
+      "resistance_ohm": 76220
+    },
+    {
+      "position_pct": 77,
+      "resistance_ohm": 77220
+    },
+    {
+      "position_pct": 78,
+      "resistance_ohm": 78220
+    },
+    {
+      "position_pct": 79,
+      "resistance_ohm": 79220
+    },
+    {
+      "position_pct": 80,
+      "resistance_ohm": 80220
+    },
+    {
+      "position_pct": 81,
+      "resistance_ohm": 81220
+    },
+    {
+      "position_pct": 82,
+      "resistance_ohm": 82220
+    },
+    {
+      "position_pct": 83,
+      "resistance_ohm": 83220
+    },
+    {
+      "position_pct": 84,
+      "resistance_ohm": 84220
+    },
+    {
+      "position_pct": 85,
+      "resistance_ohm": 85220
+    },
+    {
+      "position_pct": 86,
+      "resistance_ohm": 86220
+    },
+    {
+      "position_pct": 87,
+      "resistance_ohm": 87220
+    },
+    {
+      "position_pct": 88,
+      "resistance_ohm": 88220
+    },
+    {
+      "position_pct": 89,
+      "resistance_ohm": 89220
+    },
+    {
+      "position_pct": 90,
+      "resistance_ohm": 90220
+    },
+    {
+      "position_pct": 91,
+      "resistance_ohm": 91220
+    },
+    {
+      "position_pct": 92,
+      "resistance_ohm": 92220
+    },
+    {
+      "position_pct": 93,
+      "resistance_ohm": 93220
+    },
+    {
+      "position_pct": 94,
+      "resistance_ohm": 94220
+    },
+    {
+      "position_pct": 95,
+      "resistance_ohm": 95220
+    },
+    {
+      "position_pct": 96,
+      "resistance_ohm": 96220
+    },
+    {
+      "position_pct": 97,
+      "resistance_ohm": 97220
+    },
+    {
+      "position_pct": 98,
+      "resistance_ohm": 98220
+    },
+    {
+      "position_pct": 99,
+      "resistance_ohm": 99220
+    },
+    {
+      "position_pct": 100,
+      "resistance_ohm": 100220
+    }
+  ]
+}

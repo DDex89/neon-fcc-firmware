@@ -1,0 +1,62 @@
+{
+  "id": "HC11-90",
+  "date": "2026-12-05",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "scope": "consolidated synthetic HC11 and historical peripheral/host regression evidence",
+  "archiveIdentityAudit": {
+    "architectureInputs": 26,
+    "recentInputs": 12,
+    "historicalInputs": 35,
+    "totalReferences": 73,
+    "distinctPaths": 71,
+    "conflicts": 0,
+    "mismatches": 0
+  },
+  "suites": [
+    {
+      "id": "HC11-CORE-QUALIFICATION-08",
+      "leafModules": 22,
+      "checks": 136953543,
+      "evidencePath": "profiles/HC11_CORE_QUALIFICATION_08_NATIVE_RUN.json",
+      "evidenceBlob": "2d7acd3c26744e2cdc85fa2e2fc823bccbc9b359",
+      "nativeReplay": {
+        "node": "v22.16.0",
+        "exit": 0,
+        "elapsedSeconds": 14.402,
+        "byteIdentical": true,
+        "stdoutSHA256": "f8f7b70924ebd84b3cefa7af325b08822b1b91617960b28ae264855ca8181652"
+      }
+    },
+    {
+      "id": "HC11-85/89",
+      "leafModules": 10,
+      "checks": 340799233,
+      "manifestPath": "profiles/HC11_RECENT_REGRESSION_85.json",
+      "manifestBlob": "6044c668832ea8af7847757ac8e448ea25de49dd",
+      "evidencePath": "profiles/HC11_NATIVE_REGRESSION_89.md",
+      "evidenceBlob": "86b71fc6fa366bb7a1d7fe931e003a77e3351147",
+      "execution": "prior reported native result; not rerun in HC11-90"
+    },
+    {
+      "id": "HC11-87/89",
+      "leafModules": 20,
+      "checks": 659367,
+      "manifestPath": "profiles/HC11_HISTORICAL_COMPATIBILITY_87.json",
+      "manifestBlob": "19631d99b211175338a449f202d8819715af67ef",
+      "evidencePath": "profiles/HC11_NATIVE_REGRESSION_89.md",
+      "execution": "prior reported native leaf results; not rerun in HC11-90"
+    }
+  ],
+  "total": {
+    "distinctLeafModulePaths": 52,
+    "recordedAssertionExecutions": 478412143,
+    "newUniqueCoverageClaimed": 0
+  },
+  "limits": [
+    "Counts overlap semantically across distinct suites; no global unique machine-state count.",
+    "CPU architectural boundary and logical callback conformance only; not physical bus-cycle accuracy.",
+    "Special TEST and hardware illegal-opcode trap behavior, late arbitration and oscillator startup remain outside qualified model.",
+    "Legacy mode is distinct from architectural/cpuOnly mode.",
+    "Full production ECU integration and physical qualification remain open."
+  ]
+}

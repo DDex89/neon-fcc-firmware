@@ -1,0 +1,660 @@
+{
+  "checks": {
+    "checks": 37,
+    "rows": [
+      {
+        "at": 254,
+        "val": 254,
+        "deferred": 0
+      },
+      {
+        "at": 255,
+        "val": 255,
+        "deferred": 0
+      },
+      {
+        "at": 256,
+        "val": 4660,
+        "deferred": 1
+      },
+      {
+        "at": 257,
+        "val": 4660,
+        "deferred": 0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": false,
+        "nestedAllowed": null
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 81.792625,
+      "adc": {
+        "conversions": 1061,
+        "early": 0,
+        "aborts": 0
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 0,
+        "writes": 0,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {},
+        "writeSites": {}
+      },
+      "main": 24,
+      "loopMax": 80211
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": null
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 81.7925625,
+      "adc": {
+        "conversions": 1060,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 2436,
+        "writes": 1132,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {
+          "1224": 334,
+          "7991": 640,
+          "7995": 640,
+          "9275": 1,
+          "8f7d": 1,
+          "91d4": 1,
+          "92ef": 24,
+          "7c25": 80,
+          "7c38": 80,
+          "7c62": 80,
+          "7e9e": 80,
+          "7eac": 80,
+          "7c99": 79,
+          "7cac": 79,
+          "7cd6": 79,
+          "7f1a": 79,
+          "7f28": 79
+        },
+        "writeSites": {
+          "1229": 334,
+          "8f7f": 1,
+          "927a": 1,
+          "844e": 160,
+          "7c14": 80,
+          "7c2e": 80,
+          "7c51": 80,
+          "7eaa": 80,
+          "7c88": 79,
+          "7ca2": 79,
+          "7cc5": 79,
+          "7f26": 79
+        }
+      },
+      "main": 24,
+      "loopMax": 80211
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": false,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 81.792625,
+      "adc": {
+        "conversions": 1061,
+        "early": 0,
+        "aborts": 0
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 0,
+        "writes": 0,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {},
+        "writeSites": {}
+      },
+      "main": 24,
+      "loopMax": 80211
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 81.796125,
+      "adc": {
+        "conversions": 1061,
+        "early": 0,
+        "aborts": 0
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 2438,
+        "writes": 1132,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {
+          "1224": 334,
+          "7991": 640,
+          "7995": 640,
+          "8386": 2,
+          "9275": 1,
+          "8f7d": 1,
+          "91d4": 1,
+          "92ef": 24,
+          "7c25": 80,
+          "7c38": 80,
+          "7c62": 80,
+          "7e9e": 80,
+          "7eac": 80,
+          "7c99": 79,
+          "7cac": 79,
+          "7cd6": 79,
+          "7f1a": 79,
+          "7f28": 79
+        },
+        "writeSites": {
+          "1229": 334,
+          "8f7f": 1,
+          "927a": 1,
+          "844e": 160,
+          "7c14": 80,
+          "7c2e": 80,
+          "7c51": 80,
+          "7eaa": 80,
+          "7c88": 79,
+          "7ca2": 79,
+          "7cc5": 79,
+          "7f26": 79
+        }
+      },
+      "main": 24,
+      "loopMax": 80211
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": false,
+        "nestedAllowed": null
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 89.95232186010058,
+      "adc": {
+        "conversions": 1022,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 0,
+        "writes": 0,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {},
+        "writeSites": {}
+      },
+      "main": 12,
+      "loopMax": 290265
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": null
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 89.74263429457322,
+      "adc": {
+        "conversions": 1023,
+        "early": 0,
+        "aborts": 3
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 2425,
+        "writes": 1132,
+        "deferredCaptures": 3,
+        "inhibitedComparisons": 0,
+        "readSites": {
+          "1224": 334,
+          "7991": 640,
+          "7995": 640,
+          "9275": 1,
+          "8f7d": 1,
+          "91d4": 1,
+          "92ef": 13,
+          "7c25": 80,
+          "7c38": 80,
+          "7c62": 80,
+          "7e9e": 80,
+          "7eac": 80,
+          "7c99": 79,
+          "7cac": 79,
+          "7cd6": 79,
+          "7f1a": 79,
+          "7f28": 79
+        },
+        "writeSites": {
+          "1229": 334,
+          "8f7f": 1,
+          "927a": 1,
+          "844e": 160,
+          "7c14": 80,
+          "7c2e": 80,
+          "7c51": 80,
+          "7eaa": 80,
+          "7c88": 79,
+          "7ca2": 79,
+          "7cc5": 79,
+          "7f26": 79
+        }
+      },
+      "main": 13,
+      "loopMax": 290118
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": false,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 89.96332186353808,
+      "adc": {
+        "conversions": 1023,
+        "early": 0,
+        "aborts": 0
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 0,
+        "writes": 0,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {},
+        "writeSites": {}
+      },
+      "main": 12,
+      "loopMax": 290111
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 89.75803429938571,
+      "adc": {
+        "conversions": 1022,
+        "early": 0,
+        "aborts": 2
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 2435,
+        "writes": 1132,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {
+          "1224": 334,
+          "7991": 640,
+          "7995": 640,
+          "8386": 5,
+          "9275": 1,
+          "8f7d": 1,
+          "91d4": 1,
+          "92ef": 12,
+          "7c25": 80,
+          "7c38": 80,
+          "7c62": 80,
+          "7e9e": 80,
+          "7eac": 80,
+          "7c99": 79,
+          "7cac": 79,
+          "7cd6": 79,
+          "7f1a": 79,
+          "7f28": 79,
+          "830d": 6
+        },
+        "writeSites": {
+          "1229": 334,
+          "8f7f": 1,
+          "927a": 1,
+          "844e": 160,
+          "7c14": 80,
+          "7c2e": 80,
+          "7c51": 80,
+          "7eaa": 80,
+          "7c88": 79,
+          "7ca2": 79,
+          "7cc5": 79,
+          "7f26": 79
+        }
+      },
+      "main": 12,
+      "loopMax": 145920
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": false,
+        "nestedAllowed": null
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {
+        "IC1": 1
+      },
+      "load": 96.38233333333334,
+      "adc": {
+        "conversions": 789,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 0,
+        "writes": 0,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {},
+        "writeSites": {}
+      },
+      "main": 6,
+      "loopMax": 554790
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": null
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+      "phase": 0,
+      "wrong": 0,
+      "drops": 3,
+      "loss": {
+        "IC1": 6
+      },
+      "load": 94.04892695972651,
+      "adc": {
+        "conversions": 748,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 1,
+      "bus": {
+        "reads": 2141,
+        "writes": 929,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {
+          "1224": 232,
+          "7991": 602,
+          "7995": 602,
+          "9275": 1,
+          "8f7d": 1,
+          "91d4": 1,
+          "92ef": 6,
+          "7c25": 74,
+          "7c38": 74,
+          "7c62": 74,
+          "7e9e": 73,
+          "7eac": 59,
+          "7c99": 73,
+          "7cac": 73,
+          "7cd6": 73,
+          "7f1a": 71,
+          "7f28": 52
+        },
+        "writeSites": {
+          "1229": 232,
+          "8f7f": 1,
+          "927a": 1,
+          "7c14": 74,
+          "7c2e": 74,
+          "7c51": 74,
+          "7eaa": 59,
+          "844e": 143,
+          "7c88": 73,
+          "7ca2": 73,
+          "7cc5": 73,
+          "7f26": 52
+        }
+      },
+      "main": 6,
+      "loopMax": 547115
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": false,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 96.35366666666667,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 0,
+        "writes": 0,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {},
+        "writeSites": {}
+      },
+      "main": 6,
+      "loopMax": 547825
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 96.381,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "entryReadDifferent": 0,
+      "bus": {
+        "reads": 2285,
+        "writes": 1000,
+        "deferredCaptures": 0,
+        "inhibitedComparisons": 0,
+        "readSites": {
+          "1224": 207,
+          "7991": 640,
+          "7995": 640,
+          "9275": 1,
+          "8f7d": 1,
+          "91d4": 1,
+          "92ef": 6,
+          "7c25": 80,
+          "7c38": 80,
+          "7c62": 80,
+          "7e9e": 80,
+          "7eac": 77,
+          "7c99": 79,
+          "7cac": 79,
+          "7cd6": 79,
+          "7f1a": 78,
+          "7f28": 77
+        },
+        "writeSites": {
+          "1229": 207,
+          "8f7f": 1,
+          "927a": 1,
+          "844e": 160,
+          "7c14": 80,
+          "7c2e": 80,
+          "7c51": 80,
+          "7eaa": 77,
+          "7c88": 79,
+          "7ca2": 79,
+          "7cc5": 79,
+          "7f26": 77
+        }
+      },
+      "main": 6,
+      "loopMax": 547466
+    }
+  ]
+}

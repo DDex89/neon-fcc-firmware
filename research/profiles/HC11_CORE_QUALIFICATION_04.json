@@ -1,0 +1,60 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-04",
+  "date": "2026-12-05",
+  "architecture": "HC11",
+  "status": "open: boundary arbitration tested; bus ordering discrepancy remains",
+  "coreBlob": "acad736957aba8e1786c3b4f233a9c62a62699ea",
+  "reference": "M68HC11E Family Data Sheet Rev. 5.1, pp.85,87,89,95-96; tables 5-3,5-4,5-5 and sections 5.4-5.6",
+  "referenceUrl": "https://www.nxp.com/docs/en/data-sheet/M68HC11E.pdf",
+  "suites": [
+    {
+      "path": "tools/verify_hc11_boundary_arbitration.mjs",
+      "commit": "bc5605d58334b45f08ec80c5f0421f66d1092748",
+      "cases": 8388608,
+      "checks": 8388613,
+      "failedAssertions": 0
+    },
+    {
+      "path": "tools/verify_hc11_boundary_service.mjs",
+      "commit": "8814f0918cbdda58cdfd6d4cc4eeca7cc5a4dbff",
+      "cases": 26112,
+      "checks": 98688,
+      "failedAssertions": 0
+    },
+    {
+      "path": "tools/verify_hc11_logical_bus_order.mjs",
+      "commit": "534a1fa09d5d41fda34c3c8700f47026842e0a3a",
+      "cases": 1876,
+      "checks": 9212,
+      "failedAssertions": 0,
+      "knownVectorBeforeFrame": 1792
+    }
+  ],
+  "module": {
+    "path": "tools/hc11_boundary_arbitration.mjs",
+    "blob": "d6b7aefa9de310e8bb260d18b5f3cb9f3e46b800",
+    "commits": [
+      "176e3d6d07e8db414f2d46b60761997f3964c7be",
+      "e16b026390e2f817912566b5456e20cd7552460d"
+    ]
+  },
+  "totals": {
+    "cases": 8416596,
+    "checks": 8496513,
+    "failedAssertions": 0,
+    "knownArchitecturalOrderDiscrepancyCases": 1792
+  },
+  "limitations": [
+    "Resolver takes a snapshot of locally enabled pending sources; no local peripheral flag or priority sampling during stack writes, no reset arbitration, no pin-level timing.",
+    "STOP adapter uses an explicit masked-XIRQ wake policy; simultaneous wake events and oscillator restart not independently qualified at physical level.",
+    "Logical callback trace is not a physical bus waveform. IRQ target prevalidation currently emits vector reads before stack writes, unlike documented architectural order. This is tracked, not counted as passed conformance.",
+    "Illegal opcode trap timing and special TEST remain open; strict fail-fast behavior retained.",
+    "Tests executed as function bodies in session JavaScript, not standalone native CLI. Prior 17-suite regression not rerun; core blob unchanged. Historical pinned manifests unchanged.",
+    "Synthetic CPU only; no production firmware or hardware execution."
+  ],
+  "deferred": {
+    "ramOwnership": "30/42 paused",
+    "romPotentialBytes": 37,
+    "romNewlyAdmitted": 0
+  }
+}

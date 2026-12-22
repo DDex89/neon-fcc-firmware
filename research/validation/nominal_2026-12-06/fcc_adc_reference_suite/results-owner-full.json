@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "provenance": "Owner-supplied JSON pasted into conversation; structured transcription, not original file bytes. Local full Node run reported by owner; local script identity and verifier output pending.",
+  "comparison": {
+    "status": "PASS",
+    "matchedFieldGroups": 24,
+    "manifestBlob": "e2379fc100b4be871ed15792ce53b67a4899e024",
+    "newMathematicalCoverage": 0,
+    "newNativeCoverage": 0
+  },
+  "report": {
+    "status": "PASS",
+    "source": {
+      "repo": "DDex89/neon-fcc-firmware",
+      "pin": "69cebe5d65e113567a6f4571d387de5dc44c3cce",
+      "blobs": [
+        "5350e098bdc446bac4be744a656431bd654d4e51",
+        "e57ec8e4e7d16e15c44d218b1077f9995866ba1a"
+      ]
+    },
+    "core": {
+      "schema": 1,
+      "mode": "full",
+      "scope": "offline nominal calibration arithmetic; no native execution",
+      "sections": {
+        "bytes": {
+          "bytes": 595,
+          "diffs": 281,
+          "changed": 12
+        },
+        "curves": {
+          "instances": 32,
+          "inputs": 8192,
+          "mismatch": 72,
+          "maxError": 0.6239999999999952
+        },
+        "maps": {
+          "inputs": 524288,
+          "scalingChanges": 38472,
+          "maxScaling": 2,
+          "rows": [
+            {
+              "table": "CURV3D",
+              "rom": "5007033",
+              "count": 16905
+            },
+            {
+              "table": "CURV3D",
+              "rom": "5269718",
+              "count": 16551
+            },
+            {
+              "table": "CLDLDP",
+              "rom": "5007033",
+              "count": 478
+            },
+            {
+              "table": "CLDLDP",
+              "rom": "5269718",
+              "count": 117
+            },
+            {
+              "table": "CLDLDI",
+              "rom": "5007033",
+              "count": 736
+            },
+            {
+              "table": "CLDLDI",
+              "rom": "5269718",
+              "count": 622
+            },
+            {
+              "table": "TABLEc690",
+              "rom": "5007033",
+              "count": 2808
+            },
+            {
+              "table": "TABLEc690",
+              "rom": "5269718",
+              "count": 255
+            }
+          ]
+        },
+        "coordinates": [
+          {
+            "n": "CLDLDP",
+            "delta": 51188,
+            "max": 22
+          },
+          {
+            "n": "CLDLDI",
+            "delta": 50285,
+            "max": 14
+          },
+          {
+            "n": "CURV3D",
+            "delta": 55299,
+            "max": 160
+          }
+        ],
+        "thermal": [
+          {
+            "changed": 40800,
+            "capped": 16670,
+            "upper": 982
+          },
+          {
+            "changed": 40800,
+            "capped": 16670,
+            "upper": 946
+          }
+        ],
+        "factors": [
+          {
+            "chain": "BARENR",
+            "delta": 15047168,
+            "max": 10
+          },
+          {
+            "chain": "AIRTMP",
+            "delta": 16496650,
+            "max": 27
+          }
+        ],
+        "joint": [
+          {
+            "groups": 1276,
+            "range": [
+              269,
+              378
+            ],
+            "distinct": 110
+          },
+          {
+            "groups": 64,
+            "range": [
+              278,
+              370
+            ],
+            "distinct": 93
+          }
+        ]
+      },
+      "assertions": 69307478
+    },
+    "history": {
+      "scope": "historical mathematical regression only",
+      "checks": 45,
+      "inventory": {
+        "maps": 17,
+        "groups": 8,
+        "adjacentEqual": 15
+      },
+      "idealMaps": {
+        "comparisons": 524288,
+        "rows": [
+          {
+            "n": "CURV3D",
+            "diff": 64641
+          },
+          {
+            "n": "CLDLDP",
+            "diff": 53568
+          },
+          {
+            "n": "CLDLDI",
+            "diff": 53051
+          },
+          {
+            "n": "TABLEc690",
+            "diff": 48960
+          }
+        ],
+        "sensitivity": {
+          "single": 32914,
+          "order": 19725,
+          "nearest": 37660,
+          "tie": 4540
+        }
+      },
+      "idealCurves": {
+        "comparisons": 8192,
+        "initial15Differences": 1457,
+        "baschgDiff": 255
+      }
+    },
+    "accounting": "Replays of mathematical evidence, not new firmware or hardware coverage"
+  }
+}

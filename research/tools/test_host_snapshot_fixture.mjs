@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {hostSnapshotFixture} from './host_snapshot_fixture.mjs';
+let checks=0, cases=0;
+const eq=(a,b,label)=>{checks++;assert.deepEqual(a,b,label);};
+const reject=fn=>{checks++;assert.throws(fn);};
+const data=(n,seed)=>Uint8Array.from({length:n},(_,i)=>(seed+i*31)&255);
+for (const n of [0,1,2,17,256]) for (const seed of [0,1,127,128,255]) for (const sessionPolicy of ['clear','retain']) {
+  const initial={scratch:data(n,seed),session:data(n,seed^85),durable:data(n,seed^170)};
+  const expected=Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,v.slice()]));
+  const a=hostSnapshotFixture(initial);
+  initial.session.fill(0); initial.durable.fill(0); initial.scratch.fill(0);
+  eq(a.snapshot(),expected,'constructor detaches input');
+  const detached=a.snapshot(); detached.session.fill(0); detached.durable.fill(0); detached.scratch.fill(0);
+  eq(a.snapshot(),expected,'snapshot detaches output');
+  const b=a.restart({sessionPolicy});
+  const bExpected={scratch:new Uint8Array(n),session:sessionPolicy==='clear'?new Uint8Array(n):expected.session.slice(),durable:expected.durable.slice()};
+  eq(b.snapshot(),bExpected,'explicit restart policy');
+  eq(a.snapshot(),expected,'restart leaves parent intact');
+  const replacement={scratch:data(n,11),session:data(n,22),durable:data(n,33)};
+  const replacementExpected=Object.fromEntries(Object.entries(replacement).map(([k,v])=>[k,v.slice()]));
+  b.replace(replacement); replacement.durable.fill(0);
+  eq(b.snapshot(),replacementExpected,'replacement detached');
+  eq(a.snapshot(),expected,'child changes leave parent intact');
+  const c=b.restart({sessionPolicy:'retain'});
+  eq(c.snapshot(),{scratch:new Uint8Array(n),session:replacementExpected.session,durable:replacementExpected.durable},'second restart retains explicit state');
+  reject(()=>b.restart()); eq(b.snapshot(),replacementExpected,'invalid restart unchanged');
+  reject(()=>b.replace({...replacementExpected,durable:new Uint8Array(n+1)}));
+  eq(b.snapshot(),replacementExpected,'invalid replacement unchanged');
+  cases++;
+}
+reject(()=>hostSnapshotFixture({scratch:[],session:new Uint8Array(0),durable:new Uint8Array(0)}));
+reject(()=>hostSnapshotFixture({scratch:new Uint8Array(0),session:new Uint8Array(0)}));
+console.log(JSON.stringify({checks,cases,node:process.version},null,2));

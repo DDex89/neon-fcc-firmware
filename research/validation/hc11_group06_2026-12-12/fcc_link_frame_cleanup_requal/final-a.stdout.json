@@ -1,0 +1,1 @@
+{"histories":92,"attempts":220,"accepted":128,"timeouts":80,"badChecksums":8,"badHeaders":4,"linkBytes":572,"cleanupReads":92,"unknownReads":52,"rollovers":4,"instructions":26564,"cycles":76008,"counts":{"frame":2276,"cleanup":415,"guards":93,"clock":26564},"total":29348,"diagnosticSha256":"e04414f70c2addeeea82d15315666cd876b60ac1dec25b0167075ac099a6dffa"}

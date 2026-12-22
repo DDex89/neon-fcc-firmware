@@ -1,0 +1,8 @@
+{
+  "cases": 327680,
+  "checks": 2621440,
+  "limitRaw": 57344,
+  "overflowFirstCount": 8192,
+  "overflowSecondPairs": 32896,
+  "notes": "second divisor zero included; X is indeterminate at routine exit in exceptional second division, immediately killed by next caller"
+}

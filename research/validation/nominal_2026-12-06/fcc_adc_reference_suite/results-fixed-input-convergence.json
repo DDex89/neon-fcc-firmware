@@ -1,0 +1,6166 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "execution": "Exact mathematical function body evaluated in-session; standalone CLI pending",
+  "scriptBlob": "2b0bff022a7f669f9a6a15d03c82b47c96e47c61",
+  "fixtureBlob": "6b8a5efae660a7286f5e40919160266de9caf229",
+  "sourceBlobs": [
+    "a4f77b3ea1144fc0422951f88042b59d3d9d8305",
+    "9fddf3a2ee241ca620f9ef8c274b67dfbf5d71af",
+    "3aaf90146246e9da697e5889c302e88faa5c12a5"
+  ],
+  "newAssertions": 12712986,
+  "scalarCases": 12697344,
+  "derivedDPStates": 77856768,
+  "trajectoryControls": 11880,
+  "newNativeCoverage": 0,
+  "accounting": "Fixed-input abstract model only. Dynamic-programming states are derived counts, not individually executed hardware/CPU tests. Historical count unchanged.",
+  "report": {
+    "status": "PASS",
+    "scope": "offline scalar convergence under fixed ordinary reference inputs; not native execution, elapsed time or full system lifecycle",
+    "assertions": 12712986,
+    "distinctCoefficientPairs": 198,
+    "scalarCases": 12697344,
+    "trajectoryControls": 11880,
+    "summary": [
+      {
+        "decay": 7,
+        "pressureFactor": 254,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 33
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 253,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 31
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 252,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 251,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 250,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 249,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 248,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 247,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 246,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 245,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 244,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 243,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 242,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 241,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 240,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 239,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 238,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 237,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 236,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 235,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 234,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 233,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 232,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 231,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 230,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 229,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 228,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 227,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 226,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 225,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 224,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 223,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 7,
+        "pressureFactor": 222,
+        "scalarCases": 63488,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 254,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 37
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 32
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 253,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 35
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 252,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 33
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 251,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 32
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 250,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 249,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 248,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 247,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 246,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 245,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 244,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 243,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 242,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 241,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 240,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 239,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 238,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 237,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 236,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 235,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 234,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 233,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 232,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 231,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 230,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 229,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 228,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 227,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 226,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 225,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 224,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 223,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 6,
+        "pressureFactor": 222,
+        "scalarCases": 63744,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 254,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 43
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 37
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 31
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 253,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 41
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 34
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 252,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 38
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 32
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 251,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 36
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 250,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 34
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 249,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 32
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 248,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 31
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 247,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 246,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 245,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 244,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 243,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 242,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 241,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 240,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 239,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 238,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 237,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 236,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 235,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 234,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 233,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 232,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 231,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 230,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 229,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 228,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 227,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 226,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 225,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 224,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 223,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 5,
+        "pressureFactor": 222,
+        "scalarCases": 64000,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 254,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 52
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 45
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 37
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 253,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 48
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 41
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 34
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 252,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 45
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 37
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 31
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 251,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 42
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 35
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 250,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 39
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 32
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 249,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 37
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 248,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 36
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 247,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 34
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 246,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 32
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 245,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 31
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 244,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 243,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 242,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 241,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 240,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 239,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 238,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 237,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 236,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 235,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 234,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 233,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 232,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 231,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 230,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 229,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 228,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 227,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 226,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 225,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 224,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 223,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 4,
+        "pressureFactor": 222,
+        "scalarCases": 64256,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 254,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 66
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 56
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 46
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 253,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 59
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 50
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 41
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 252,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 55
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 45
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 36
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 251,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 51
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 41
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 33
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 250,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 47
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 38
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 249,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 44
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 35
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 248,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 42
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 33
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 247,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 40
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 31
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 246,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 38
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 245,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 36
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 244,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 35
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 243,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 33
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 242,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 32
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 241,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 31
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 240,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 239,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 238,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 237,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 236,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 235,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 234,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 233,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 232,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 231,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 230,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 229,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 228,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 227,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 226,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 225,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 224,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 223,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 3,
+        "pressureFactor": 222,
+        "scalarCases": 64512,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 254,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 89
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 74
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 61
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 37
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 253,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 78
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 64
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 51
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 31
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 252,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 70
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 56
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 45
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 251,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 64
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 51
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 40
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 250,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 59
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 46
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 36
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 249,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 55
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 42
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 33
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 248,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 52
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 39
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 247,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 48
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 36
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 246,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 46
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 34
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 245,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 43
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 32
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 244,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 41
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 243,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 40
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 242,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 38
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 241,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 36
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 240,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 35
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 239,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 34
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 238,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 33
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 237,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 31
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 236,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 30
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 9
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 5
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 235,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 20
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 234,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 29
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 233,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 28
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 19
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 232,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 27
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 18
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 8
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 231,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 13
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 230,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 26
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 17
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 229,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 25
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 228,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 16
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 12
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 227,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 24
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 7
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 226,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 4
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 225,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 23
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 15
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 224,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 11
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 223,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 22
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      },
+      {
+        "decay": 2,
+        "pressureFactor": 222,
+        "scalarCases": 64768,
+        "rows": [
+          {
+            "referenceLevel": 0,
+            "maximumSelectionCalls": 21
+          },
+          {
+            "referenceLevel": 32,
+            "maximumSelectionCalls": 14
+          },
+          {
+            "referenceLevel": 64,
+            "maximumSelectionCalls": 10
+          },
+          {
+            "referenceLevel": 128,
+            "maximumSelectionCalls": 6
+          },
+          {
+            "referenceLevel": 192,
+            "maximumSelectionCalls": 3
+          },
+          {
+            "referenceLevel": 255,
+            "maximumSelectionCalls": 1
+          }
+        ]
+      }
+    ]
+  }
+}

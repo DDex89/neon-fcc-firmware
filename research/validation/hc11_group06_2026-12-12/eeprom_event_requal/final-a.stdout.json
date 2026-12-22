@@ -1,0 +1,1 @@
+{"isolated":72,"integrationCases":48,"instructions":1056,"resets":48,"totalCycles":3120,"completed":16,"interrupted":24,"unscheduled":8,"counts":{"event":648,"integration":480,"clock":2400,"guards":346},"totalChecks":3874,"diagnosticSha256":"3cd0798e9ff45fb3cbf830abee85dec9e4bed18dfd48d1f860aa218e7fdfcbe7"}

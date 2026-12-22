@@ -1,0 +1,9 @@
+# BPROT Read Only — historical evidence recovery, 2026-12-11
+
+Status: HISTORICAL NATIVE RESULT / INCOMPLETE SOURCE PACKAGE. No new CPU execution or qualification. Original historical report, manifest and log recovered from Library text, terminal LF restored, SHA-256 matches 2026-12-10 group handoff (see source-reconciliation.json). Both final stdout records extracted from log, byte-identical, SHA-256 matches original manifest. One standalone stdout published; duplicate retained in original log. Original stderr files and ZIP unavailable; empty stderr and exit 0 are historical log records. Trial not counted.
+
+Summary exactly matches manifest: 768 register cases, 64 map configurations, 64 integration cases, 64 resets, 4416 instructions, 15424 E cycles. 6147 register + 65920 map + 832 integration + 8960 clock + 7 guards = 81866 checks per run. All 64 integration diagnostic keys unique and their cycle sum matches. Repeat and reused checks are not new coverage. No independent fixture reconstruction.
+
+Current source inventory against original manifest: 25/42 Git blob matches, 14 missing paths, 3 different blobs. Full expected identities and actual observations in source-reconciliation.json. Source SHA-256 not independently recomputed; seven external source-reference pins not reverified. The two standalone BPROT source files are missing and direct blob lookup returned 404. Do not replace historical sources or overwrite current versions. Recover original archive (recorded SHA-256 ab853c4a7cfdc96d9266987e68f4209e42548468010b93b40dcfefcff06970c1 is log hash, not archive hash; archive identity must be taken from original handoff) before asserting complete reproducibility.
+
+Synthetic read-only normal-mode scope; no physical device access, actual EEPROM retention/programming or stock ROM equivalence. CONFIG is an explicit external seed. No common register, stock firmware, existing source or CI changes.

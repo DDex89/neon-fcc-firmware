@@ -1,0 +1,3540 @@
+[
+  {
+    "variant": "base",
+    "opt": {
+      "rpm": 6000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000
+    },
+    "error": null,
+    "clock": 1706000,
+    "end": 1700000,
+    "phase": 32,
+    "wrong": 0,
+    "drops": 0,
+    "loss": {},
+    "depth": 1,
+    "load": 81.5068125,
+    "adc": {
+      "conversions": 1060,
+      "early": 0,
+      "aborts": 1
+    },
+    "stats": {
+      "ic1Entries": 640,
+      "entryReadDifferent": 0,
+      "readClearDifferent": 0,
+      "clearInstructionArrival": 0,
+      "maxEntryToRead": 15,
+      "maxReadToClear": 25,
+      "stackLow": 1240,
+      "readAfterNestedWrite": 0
+    },
+    "nestCounts": {},
+    "nested": [],
+    "unmasked": [],
+    "clears": [],
+    "conflicts": [],
+    "captureReads": [
+      {
+        "entry": 106170,
+        "entryCapture": 106167,
+        "cycle": 106185,
+        "capture": 106167,
+        "pc": 31121
+      },
+      {
+        "entry": 107281,
+        "entryCapture": 107278,
+        "cycle": 107296,
+        "capture": 107278,
+        "pc": 31121
+      },
+      {
+        "entry": 109197,
+        "entryCapture": 108389,
+        "cycle": 109212,
+        "capture": 108389,
+        "pc": 31121
+      },
+      {
+        "entry": 109844,
+        "entryCapture": 109500,
+        "cycle": 109859,
+        "capture": 109500,
+        "pc": 31121
+      },
+      {
+        "entry": 116169,
+        "entryCapture": 116167,
+        "cycle": 116184,
+        "capture": 116167,
+        "pc": 31121
+      },
+      {
+        "entry": 118073,
+        "entryCapture": 117278,
+        "cycle": 118088,
+        "capture": 117278,
+        "pc": 31121
+      },
+      {
+        "entry": 118705,
+        "entryCapture": 118389,
+        "cycle": 118720,
+        "capture": 118389,
+        "pc": 31121
+      },
+      {
+        "entry": 119503,
+        "entryCapture": 119500,
+        "cycle": 119518,
+        "capture": 119500,
+        "pc": 31121
+      },
+      {
+        "entry": 126169,
+        "entryCapture": 126167,
+        "cycle": 126184,
+        "capture": 126167,
+        "pc": 31121
+      },
+      {
+        "entry": 128082,
+        "entryCapture": 127278,
+        "cycle": 128097,
+        "capture": 127278,
+        "pc": 31121
+      },
+      {
+        "entry": 128714,
+        "entryCapture": 128389,
+        "cycle": 128729,
+        "capture": 128389,
+        "pc": 31121
+      },
+      {
+        "entry": 129500,
+        "entryCapture": 129500,
+        "cycle": 129515,
+        "capture": 129500,
+        "pc": 31121
+      },
+      {
+        "entry": 136171,
+        "entryCapture": 136167,
+        "cycle": 136186,
+        "capture": 136167,
+        "pc": 31121
+      },
+      {
+        "entry": 137326,
+        "entryCapture": 137278,
+        "cycle": 137341,
+        "capture": 137278,
+        "pc": 31121
+      },
+      {
+        "entry": 138774,
+        "entryCapture": 138389,
+        "cycle": 138789,
+        "capture": 138389,
+        "pc": 31121
+      },
+      {
+        "entry": 139501,
+        "entryCapture": 139500,
+        "cycle": 139516,
+        "capture": 139500,
+        "pc": 31121
+      },
+      {
+        "entry": 146169,
+        "entryCapture": 146167,
+        "cycle": 146184,
+        "capture": 146167,
+        "pc": 31121
+      },
+      {
+        "entry": 147340,
+        "entryCapture": 147278,
+        "cycle": 147355,
+        "capture": 147278,
+        "pc": 31121
+      },
+      {
+        "entry": 148797,
+        "entryCapture": 148389,
+        "cycle": 148812,
+        "capture": 148389,
+        "pc": 31121
+      },
+      {
+        "entry": 149501,
+        "entryCapture": 149500,
+        "cycle": 149516,
+        "capture": 149500,
+        "pc": 31121
+      },
+      {
+        "entry": 156167,
+        "entryCapture": 156167,
+        "cycle": 156182,
+        "capture": 156167,
+        "pc": 31121
+      },
+      {
+        "entry": 157383,
+        "entryCapture": 157278,
+        "cycle": 157398,
+        "capture": 157278,
+        "pc": 31121
+      },
+      {
+        "entry": 158839,
+        "entryCapture": 158389,
+        "cycle": 158854,
+        "capture": 158389,
+        "pc": 31121
+      },
+      {
+        "entry": 159500,
+        "entryCapture": 159500,
+        "cycle": 159515,
+        "capture": 159500,
+        "pc": 31121
+      },
+      {
+        "entry": 166167,
+        "entryCapture": 166167,
+        "cycle": 166182,
+        "capture": 166167,
+        "pc": 31121
+      },
+      {
+        "entry": 167390,
+        "entryCapture": 167278,
+        "cycle": 167405,
+        "capture": 167278,
+        "pc": 31121
+      },
+      {
+        "entry": 168847,
+        "entryCapture": 168389,
+        "cycle": 168862,
+        "capture": 168389,
+        "pc": 31121
+      },
+      {
+        "entry": 169501,
+        "entryCapture": 169500,
+        "cycle": 169516,
+        "capture": 169500,
+        "pc": 31121
+      },
+      {
+        "entry": 176169,
+        "entryCapture": 176167,
+        "cycle": 176184,
+        "capture": 176167,
+        "pc": 31121
+      },
+      {
+        "entry": 177318,
+        "entryCapture": 177278,
+        "cycle": 177333,
+        "capture": 177278,
+        "pc": 31121
+      }
+    ],
+    "adcAborts": [
+      {
+        "previous": {
+          "cycle": 824387,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 1,
+          "control": 3
+        },
+        "new": {
+          "cycle": 824473,
+          "pc": 57900,
+          "owner": 0,
+          "depth": 0,
+          "control": 16
+        },
+        "aborted": {
+          "clock": 824477,
+          "control": 3,
+          "done": 2
+        }
+      }
+    ]
+  },
+  {
+    "variant": "maskedControl",
+    "opt": {
+      "rpm": 6000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000
+    },
+    "error": null,
+    "clock": 1706005,
+    "end": 1700000,
+    "phase": 32,
+    "wrong": 0,
+    "drops": 0,
+    "loss": {},
+    "depth": 1,
+    "load": 81.792625,
+    "adc": {
+      "conversions": 1061,
+      "early": 0,
+      "aborts": 0
+    },
+    "stats": {
+      "ic1Entries": 640,
+      "entryReadDifferent": 0,
+      "readClearDifferent": 0,
+      "clearInstructionArrival": 0,
+      "maxEntryToRead": 15,
+      "maxReadToClear": 25,
+      "stackLow": 1240,
+      "readAfterNestedWrite": 0
+    },
+    "nestCounts": {},
+    "nested": [],
+    "unmasked": [],
+    "clears": [],
+    "conflicts": [],
+    "captureReads": [
+      {
+        "entry": 106168,
+        "entryCapture": 106167,
+        "cycle": 106183,
+        "capture": 106167,
+        "pc": 31121
+      },
+      {
+        "entry": 107280,
+        "entryCapture": 107278,
+        "cycle": 107295,
+        "capture": 107278,
+        "pc": 31121
+      },
+      {
+        "entry": 109157,
+        "entryCapture": 108389,
+        "cycle": 109172,
+        "capture": 108389,
+        "pc": 31121
+      },
+      {
+        "entry": 109804,
+        "entryCapture": 109500,
+        "cycle": 109819,
+        "capture": 109500,
+        "pc": 31121
+      },
+      {
+        "entry": 116168,
+        "entryCapture": 116167,
+        "cycle": 116183,
+        "capture": 116167,
+        "pc": 31121
+      },
+      {
+        "entry": 118047,
+        "entryCapture": 117278,
+        "cycle": 118062,
+        "capture": 117278,
+        "pc": 31121
+      },
+      {
+        "entry": 118679,
+        "entryCapture": 118389,
+        "cycle": 118694,
+        "capture": 118389,
+        "pc": 31121
+      },
+      {
+        "entry": 119538,
+        "entryCapture": 119500,
+        "cycle": 119553,
+        "capture": 119500,
+        "pc": 31121
+      },
+      {
+        "entry": 126173,
+        "entryCapture": 126167,
+        "cycle": 126188,
+        "capture": 126167,
+        "pc": 31121
+      },
+      {
+        "entry": 128101,
+        "entryCapture": 127278,
+        "cycle": 128116,
+        "capture": 127278,
+        "pc": 31121
+      },
+      {
+        "entry": 128733,
+        "entryCapture": 128389,
+        "cycle": 128748,
+        "capture": 128389,
+        "pc": 31121
+      },
+      {
+        "entry": 129501,
+        "entryCapture": 129500,
+        "cycle": 129516,
+        "capture": 129500,
+        "pc": 31121
+      },
+      {
+        "entry": 136168,
+        "entryCapture": 136167,
+        "cycle": 136183,
+        "capture": 136167,
+        "pc": 31121
+      },
+      {
+        "entry": 137323,
+        "entryCapture": 137278,
+        "cycle": 137338,
+        "capture": 137278,
+        "pc": 31121
+      },
+      {
+        "entry": 138786,
+        "entryCapture": 138389,
+        "cycle": 138801,
+        "capture": 138389,
+        "pc": 31121
+      },
+      {
+        "entry": 139501,
+        "entryCapture": 139500,
+        "cycle": 139516,
+        "capture": 139500,
+        "pc": 31121
+      },
+      {
+        "entry": 146178,
+        "entryCapture": 146167,
+        "cycle": 146193,
+        "capture": 146167,
+        "pc": 31121
+      },
+      {
+        "entry": 147349,
+        "entryCapture": 147278,
+        "cycle": 147364,
+        "capture": 147278,
+        "pc": 31121
+      },
+      {
+        "entry": 148821,
+        "entryCapture": 148389,
+        "cycle": 148836,
+        "capture": 148389,
+        "pc": 31121
+      },
+      {
+        "entry": 149610,
+        "entryCapture": 149500,
+        "cycle": 149625,
+        "capture": 149500,
+        "pc": 31121
+      },
+      {
+        "entry": 156169,
+        "entryCapture": 156167,
+        "cycle": 156184,
+        "capture": 156167,
+        "pc": 31121
+      },
+      {
+        "entry": 157385,
+        "entryCapture": 157278,
+        "cycle": 157400,
+        "capture": 157278,
+        "pc": 31121
+      },
+      {
+        "entry": 158856,
+        "entryCapture": 158389,
+        "cycle": 158871,
+        "capture": 158389,
+        "pc": 31121
+      },
+      {
+        "entry": 159501,
+        "entryCapture": 159500,
+        "cycle": 159516,
+        "capture": 159500,
+        "pc": 31121
+      },
+      {
+        "entry": 166171,
+        "entryCapture": 166167,
+        "cycle": 166186,
+        "capture": 166167,
+        "pc": 31121
+      },
+      {
+        "entry": 167394,
+        "entryCapture": 167278,
+        "cycle": 167409,
+        "capture": 167278,
+        "pc": 31121
+      },
+      {
+        "entry": 168866,
+        "entryCapture": 168389,
+        "cycle": 168881,
+        "capture": 168389,
+        "pc": 31121
+      },
+      {
+        "entry": 169501,
+        "entryCapture": 169500,
+        "cycle": 169516,
+        "capture": 169500,
+        "pc": 31121
+      },
+      {
+        "entry": 176169,
+        "entryCapture": 176167,
+        "cycle": 176184,
+        "capture": 176167,
+        "pc": 31121
+      },
+      {
+        "entry": 177318,
+        "entryCapture": 177278,
+        "cycle": 177333,
+        "capture": 177278,
+        "pc": 31121
+      }
+    ],
+    "adcAborts": []
+  },
+  {
+    "variant": "open",
+    "opt": {
+      "rpm": 6000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000
+    },
+    "error": null,
+    "clock": 1706005,
+    "end": 1700000,
+    "phase": 32,
+    "wrong": 0,
+    "drops": 0,
+    "loss": {},
+    "depth": 2,
+    "load": 81.792625,
+    "adc": {
+      "conversions": 1061,
+      "early": 0,
+      "aborts": 0
+    },
+    "stats": {
+      "ic1Entries": 640,
+      "entryReadDifferent": 0,
+      "readClearDifferent": 0,
+      "clearInstructionArrival": 0,
+      "maxEntryToRead": 15,
+      "maxReadToClear": 25,
+      "stackLow": 1233,
+      "readAfterNestedWrite": 53
+    },
+    "nestCounts": {
+      "ffe8>ffee": 46,
+      "ffe8>ffe4": 80,
+      "ffe8>ffe0": 79,
+      "ffe8>ffe2": 7
+    },
+    "nested": [
+      {
+        "cycle": 108579,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1259,
+        "cc": 192,
+        "cap": 108389
+      },
+      {
+        "cycle": 117469,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": 117278
+      },
+      {
+        "cycle": 123622,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 127529,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1255,
+        "cc": 192,
+        "cap": 127278
+      },
+      {
+        "cycle": 133471,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1252,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 143459,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 153588,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 163467,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1261,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 168393,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46432,
+        "sp": 1261,
+        "cc": 200,
+        "cap": 168389
+      },
+      {
+        "cycle": 173464,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1261,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 183448,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1261,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 193472,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1261,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 203469,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1260,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 208393,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46432,
+        "sp": 1261,
+        "cc": 200,
+        "cap": 208389
+      },
+      {
+        "cycle": 213498,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 223446,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 233479,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1261,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 243475,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1260,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 248391,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46432,
+        "sp": 1253,
+        "cc": 200,
+        "cap": 248389
+      },
+      {
+        "cycle": 253469,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1253,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 263701,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 273728,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1260,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 283723,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 288391,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46409,
+        "sp": 1259,
+        "cc": 200,
+        "cap": 288389
+      },
+      {
+        "cycle": 293721,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 303698,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 313730,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1251,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 323717,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1261,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 328389,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46432,
+        "sp": 1261,
+        "cc": 200,
+        "cap": 328389
+      },
+      {
+        "cycle": 333718,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": null
+      }
+    ],
+    "unmasked": [
+      {
+        "cycle": 54915,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 58861,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 62541,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 66533,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 70213,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 74205,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 77885,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 81875,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 85556,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 89549,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 93231,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 97220,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 100898,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 104891,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 108579,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 113789,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 117469,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 123622,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 127529,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 133471,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 138214,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 143459,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 148243,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 153588,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 158278,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 163467,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 168288,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 173464,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 178209,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 183448,
+        "pc": 46487,
+        "owner": 65512
+      }
+    ],
+    "clears": [],
+    "conflicts": [
+      {
+        "cycle": 109354,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 118229,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 128289,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 169001,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 209001,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 248999,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 289037,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 328997,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 364304,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 368997,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 408999,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 448999,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 488999,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 528997,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 569056,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 604389,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 608999,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 648998,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 674400,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 688997,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 728997,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 768999,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 799066,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 804284,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 809004,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 849000,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 878998,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 888999,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 914358,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 928998,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      }
+    ],
+    "captureReads": [
+      {
+        "entry": 106168,
+        "entryCapture": 106167,
+        "cycle": 106183,
+        "capture": 106167,
+        "pc": 31121
+      },
+      {
+        "entry": 107280,
+        "entryCapture": 107278,
+        "cycle": 107295,
+        "capture": 107278,
+        "pc": 31121
+      },
+      {
+        "entry": 108579,
+        "entryCapture": 108389,
+        "cycle": 108594,
+        "capture": 108389,
+        "pc": 31121
+      },
+      {
+        "entry": 109804,
+        "entryCapture": 109500,
+        "cycle": 109819,
+        "capture": 109500,
+        "pc": 31121
+      },
+      {
+        "entry": 116168,
+        "entryCapture": 116167,
+        "cycle": 116183,
+        "capture": 116167,
+        "pc": 31121
+      },
+      {
+        "entry": 117469,
+        "entryCapture": 117278,
+        "cycle": 117484,
+        "capture": 117278,
+        "pc": 31121
+      },
+      {
+        "entry": 118679,
+        "entryCapture": 118389,
+        "cycle": 118694,
+        "capture": 118389,
+        "pc": 31121
+      },
+      {
+        "entry": 119538,
+        "entryCapture": 119500,
+        "cycle": 119553,
+        "capture": 119500,
+        "pc": 31121
+      },
+      {
+        "entry": 126173,
+        "entryCapture": 126167,
+        "cycle": 126188,
+        "capture": 126167,
+        "pc": 31121
+      },
+      {
+        "entry": 127529,
+        "entryCapture": 127278,
+        "cycle": 127544,
+        "capture": 127278,
+        "pc": 31121
+      },
+      {
+        "entry": 128733,
+        "entryCapture": 128389,
+        "cycle": 128748,
+        "capture": 128389,
+        "pc": 31121
+      },
+      {
+        "entry": 129501,
+        "entryCapture": 129500,
+        "cycle": 129516,
+        "capture": 129500,
+        "pc": 31121
+      },
+      {
+        "entry": 136168,
+        "entryCapture": 136167,
+        "cycle": 136183,
+        "capture": 136167,
+        "pc": 31121
+      },
+      {
+        "entry": 137323,
+        "entryCapture": 137278,
+        "cycle": 137338,
+        "capture": 137278,
+        "pc": 31121
+      },
+      {
+        "entry": 138786,
+        "entryCapture": 138389,
+        "cycle": 138801,
+        "capture": 138389,
+        "pc": 31121
+      },
+      {
+        "entry": 139501,
+        "entryCapture": 139500,
+        "cycle": 139516,
+        "capture": 139500,
+        "pc": 31121
+      },
+      {
+        "entry": 146178,
+        "entryCapture": 146167,
+        "cycle": 146193,
+        "capture": 146167,
+        "pc": 31121
+      },
+      {
+        "entry": 147349,
+        "entryCapture": 147278,
+        "cycle": 147364,
+        "capture": 147278,
+        "pc": 31121
+      },
+      {
+        "entry": 148821,
+        "entryCapture": 148389,
+        "cycle": 148836,
+        "capture": 148389,
+        "pc": 31121
+      },
+      {
+        "entry": 149610,
+        "entryCapture": 149500,
+        "cycle": 149625,
+        "capture": 149500,
+        "pc": 31121
+      },
+      {
+        "entry": 156169,
+        "entryCapture": 156167,
+        "cycle": 156184,
+        "capture": 156167,
+        "pc": 31121
+      },
+      {
+        "entry": 157385,
+        "entryCapture": 157278,
+        "cycle": 157400,
+        "capture": 157278,
+        "pc": 31121
+      },
+      {
+        "entry": 158856,
+        "entryCapture": 158389,
+        "cycle": 158871,
+        "capture": 158389,
+        "pc": 31121
+      },
+      {
+        "entry": 159501,
+        "entryCapture": 159500,
+        "cycle": 159516,
+        "capture": 159500,
+        "pc": 31121
+      },
+      {
+        "entry": 166171,
+        "entryCapture": 166167,
+        "cycle": 166186,
+        "capture": 166167,
+        "pc": 31121
+      },
+      {
+        "entry": 167394,
+        "entryCapture": 167278,
+        "cycle": 167409,
+        "capture": 167278,
+        "pc": 31121
+      },
+      {
+        "entry": 168393,
+        "entryCapture": 168389,
+        "cycle": 168408,
+        "capture": 168389,
+        "pc": 31121
+      },
+      {
+        "entry": 169501,
+        "entryCapture": 169500,
+        "cycle": 169516,
+        "capture": 169500,
+        "pc": 31121
+      },
+      {
+        "entry": 176169,
+        "entryCapture": 176167,
+        "cycle": 176184,
+        "capture": 176167,
+        "pc": 31121
+      },
+      {
+        "entry": 177318,
+        "entryCapture": 177278,
+        "cycle": 177333,
+        "capture": 177278,
+        "pc": 31121
+      }
+    ],
+    "adcAborts": []
+  },
+  {
+    "variant": "base",
+    "opt": {
+      "rpm": 8000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000
+    },
+    "error": null,
+    "clock": 1306002,
+    "end": 1300000,
+    "phase": 32,
+    "wrong": 0,
+    "drops": 1,
+    "loss": {
+      "IC1": 3
+    },
+    "depth": 1,
+    "load": 95.14875,
+    "adc": {
+      "conversions": 788,
+      "early": 0,
+      "aborts": 2
+    },
+    "stats": {
+      "ic1Entries": 637,
+      "entryReadDifferent": 0,
+      "readClearDifferent": 0,
+      "clearInstructionArrival": 0,
+      "maxEntryToRead": 15,
+      "maxReadToClear": 25,
+      "stackLow": 1241,
+      "readAfterNestedWrite": 0
+    },
+    "nestCounts": {},
+    "nested": [],
+    "unmasked": [],
+    "clears": [],
+    "conflicts": [],
+    "captureReads": [
+      {
+        "entry": 105510,
+        "entryCapture": 105458,
+        "cycle": 105525,
+        "capture": 105458,
+        "pc": 31121
+      },
+      {
+        "entry": 106410,
+        "entryCapture": 106292,
+        "cycle": 106425,
+        "capture": 106292,
+        "pc": 31121
+      },
+      {
+        "entry": 107126,
+        "entryCapture": 107125,
+        "cycle": 107141,
+        "capture": 107125,
+        "pc": 31121
+      },
+      {
+        "entry": 112127,
+        "entryCapture": 112125,
+        "cycle": 112142,
+        "capture": 112125,
+        "pc": 31121
+      },
+      {
+        "entry": 113202,
+        "entryCapture": 112958,
+        "cycle": 113217,
+        "capture": 112958,
+        "pc": 31121
+      },
+      {
+        "entry": 113834,
+        "entryCapture": 113792,
+        "cycle": 113849,
+        "capture": 113792,
+        "pc": 31121
+      },
+      {
+        "entry": 115459,
+        "entryCapture": 114625,
+        "cycle": 115474,
+        "capture": 114625,
+        "pc": 31121
+      },
+      {
+        "entry": 119875,
+        "entryCapture": 119625,
+        "cycle": 119890,
+        "capture": 119625,
+        "pc": 31121
+      },
+      {
+        "entry": 121023,
+        "entryCapture": 120458,
+        "cycle": 121038,
+        "capture": 120458,
+        "pc": 31121
+      },
+      {
+        "entry": 121662,
+        "entryCapture": 121292,
+        "cycle": 121677,
+        "capture": 121292,
+        "pc": 31121
+      },
+      {
+        "entry": 122247,
+        "entryCapture": 122125,
+        "cycle": 122262,
+        "capture": 122125,
+        "pc": 31121
+      },
+      {
+        "entry": 127127,
+        "entryCapture": 127125,
+        "cycle": 127142,
+        "capture": 127125,
+        "pc": 31121
+      },
+      {
+        "entry": 128294,
+        "entryCapture": 127958,
+        "cycle": 128309,
+        "capture": 127958,
+        "pc": 31121
+      },
+      {
+        "entry": 128926,
+        "entryCapture": 128792,
+        "cycle": 128941,
+        "capture": 128792,
+        "pc": 31121
+      },
+      {
+        "entry": 130414,
+        "entryCapture": 129625,
+        "cycle": 130429,
+        "capture": 129625,
+        "pc": 31121
+      },
+      {
+        "entry": 134958,
+        "entryCapture": 134625,
+        "cycle": 134973,
+        "capture": 134625,
+        "pc": 31121
+      },
+      {
+        "entry": 136150,
+        "entryCapture": 135458,
+        "cycle": 136165,
+        "capture": 135458,
+        "pc": 31121
+      },
+      {
+        "entry": 136763,
+        "entryCapture": 136292,
+        "cycle": 136778,
+        "capture": 136292,
+        "pc": 31121
+      },
+      {
+        "entry": 137348,
+        "entryCapture": 137125,
+        "cycle": 137363,
+        "capture": 137125,
+        "pc": 31121
+      },
+      {
+        "entry": 142126,
+        "entryCapture": 142125,
+        "cycle": 142141,
+        "capture": 142125,
+        "pc": 31121
+      },
+      {
+        "entry": 143220,
+        "entryCapture": 142958,
+        "cycle": 143235,
+        "capture": 142958,
+        "pc": 31121
+      },
+      {
+        "entry": 143852,
+        "entryCapture": 143792,
+        "cycle": 143867,
+        "capture": 143792,
+        "pc": 31121
+      },
+      {
+        "entry": 144625,
+        "entryCapture": 144625,
+        "cycle": 144640,
+        "capture": 144625,
+        "pc": 31121
+      },
+      {
+        "entry": 149627,
+        "entryCapture": 149625,
+        "cycle": 149642,
+        "capture": 149625,
+        "pc": 31121
+      },
+      {
+        "entry": 150743,
+        "entryCapture": 150458,
+        "cycle": 150758,
+        "capture": 150458,
+        "pc": 31121
+      },
+      {
+        "entry": 151375,
+        "entryCapture": 151292,
+        "cycle": 151390,
+        "capture": 151292,
+        "pc": 31121
+      },
+      {
+        "entry": 152779,
+        "entryCapture": 152125,
+        "cycle": 152794,
+        "capture": 152125,
+        "pc": 31121
+      },
+      {
+        "entry": 157321,
+        "entryCapture": 157125,
+        "cycle": 157336,
+        "capture": 157125,
+        "pc": 31121
+      },
+      {
+        "entry": 158508,
+        "entryCapture": 157958,
+        "cycle": 158523,
+        "capture": 157958,
+        "pc": 31121
+      },
+      {
+        "entry": 159147,
+        "entryCapture": 158792,
+        "cycle": 159162,
+        "capture": 158792,
+        "pc": 31121
+      }
+    ],
+    "adcAborts": [
+      {
+        "previous": {
+          "cycle": 389241,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 1,
+          "control": 3
+        },
+        "new": {
+          "cycle": 389355,
+          "pc": 57962,
+          "owner": 0,
+          "depth": 0,
+          "control": 20
+        },
+        "aborted": {
+          "clock": 389359,
+          "control": 3,
+          "done": 3
+        }
+      },
+      {
+        "previous": {
+          "cycle": 1229456,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 1,
+          "control": 3
+        },
+        "new": {
+          "cycle": 1229570,
+          "pc": 57962,
+          "owner": 0,
+          "depth": 0,
+          "control": 20
+        },
+        "aborted": {
+          "clock": 1229574,
+          "control": 3,
+          "done": 3
+        }
+      }
+    ]
+  },
+  {
+    "variant": "maskedControl",
+    "opt": {
+      "rpm": 8000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000
+    },
+    "error": null,
+    "clock": 1306004,
+    "end": 1300000,
+    "phase": 32,
+    "wrong": 0,
+    "drops": 0,
+    "loss": {
+      "IC1": 1
+    },
+    "depth": 1,
+    "load": 96.38233333333334,
+    "adc": {
+      "conversions": 789,
+      "early": 0,
+      "aborts": 1
+    },
+    "stats": {
+      "ic1Entries": 639,
+      "entryReadDifferent": 0,
+      "readClearDifferent": 0,
+      "clearInstructionArrival": 0,
+      "maxEntryToRead": 15,
+      "maxReadToClear": 25,
+      "stackLow": 1240,
+      "readAfterNestedWrite": 0
+    },
+    "nestCounts": {},
+    "nested": [],
+    "unmasked": [],
+    "clears": [],
+    "conflicts": [],
+    "captureReads": [
+      {
+        "entry": 105469,
+        "entryCapture": 105458,
+        "cycle": 105484,
+        "capture": 105458,
+        "pc": 31121
+      },
+      {
+        "entry": 106369,
+        "entryCapture": 106292,
+        "cycle": 106384,
+        "capture": 106292,
+        "pc": 31121
+      },
+      {
+        "entry": 107127,
+        "entryCapture": 107125,
+        "cycle": 107142,
+        "capture": 107125,
+        "pc": 31121
+      },
+      {
+        "entry": 112127,
+        "entryCapture": 112125,
+        "cycle": 112142,
+        "capture": 112125,
+        "pc": 31121
+      },
+      {
+        "entry": 113202,
+        "entryCapture": 112958,
+        "cycle": 113217,
+        "capture": 112958,
+        "pc": 31121
+      },
+      {
+        "entry": 113834,
+        "entryCapture": 113792,
+        "cycle": 113849,
+        "capture": 113792,
+        "pc": 31121
+      },
+      {
+        "entry": 115474,
+        "entryCapture": 114625,
+        "cycle": 115489,
+        "capture": 114625,
+        "pc": 31121
+      },
+      {
+        "entry": 119905,
+        "entryCapture": 119625,
+        "cycle": 119920,
+        "capture": 119625,
+        "pc": 31121
+      },
+      {
+        "entry": 121053,
+        "entryCapture": 120458,
+        "cycle": 121068,
+        "capture": 120458,
+        "pc": 31121
+      },
+      {
+        "entry": 121692,
+        "entryCapture": 121292,
+        "cycle": 121707,
+        "capture": 121292,
+        "pc": 31121
+      },
+      {
+        "entry": 122277,
+        "entryCapture": 122125,
+        "cycle": 122292,
+        "capture": 122125,
+        "pc": 31121
+      },
+      {
+        "entry": 127127,
+        "entryCapture": 127125,
+        "cycle": 127142,
+        "capture": 127125,
+        "pc": 31121
+      },
+      {
+        "entry": 128294,
+        "entryCapture": 127958,
+        "cycle": 128309,
+        "capture": 127958,
+        "pc": 31121
+      },
+      {
+        "entry": 128926,
+        "entryCapture": 128792,
+        "cycle": 128941,
+        "capture": 128792,
+        "pc": 31121
+      },
+      {
+        "entry": 129627,
+        "entryCapture": 129625,
+        "cycle": 129642,
+        "capture": 129625,
+        "pc": 31121
+      },
+      {
+        "entry": 134629,
+        "entryCapture": 134625,
+        "cycle": 134644,
+        "capture": 134625,
+        "pc": 31121
+      },
+      {
+        "entry": 135795,
+        "entryCapture": 135458,
+        "cycle": 135810,
+        "capture": 135458,
+        "pc": 31121
+      },
+      {
+        "entry": 136427,
+        "entryCapture": 136292,
+        "cycle": 136442,
+        "capture": 136292,
+        "pc": 31121
+      },
+      {
+        "entry": 138086,
+        "entryCapture": 137125,
+        "cycle": 138101,
+        "capture": 137125,
+        "pc": 31121
+      },
+      {
+        "entry": 142393,
+        "entryCapture": 142125,
+        "cycle": 142408,
+        "capture": 142125,
+        "pc": 31121
+      },
+      {
+        "entry": 143513,
+        "entryCapture": 142958,
+        "cycle": 143528,
+        "capture": 142958,
+        "pc": 31121
+      },
+      {
+        "entry": 144152,
+        "entryCapture": 143792,
+        "cycle": 144167,
+        "capture": 143792,
+        "pc": 31121
+      },
+      {
+        "entry": 144740,
+        "entryCapture": 144625,
+        "cycle": 144755,
+        "capture": 144625,
+        "pc": 31121
+      },
+      {
+        "entry": 149627,
+        "entryCapture": 149625,
+        "cycle": 149642,
+        "capture": 149625,
+        "pc": 31121
+      },
+      {
+        "entry": 150743,
+        "entryCapture": 150458,
+        "cycle": 150758,
+        "capture": 150458,
+        "pc": 31121
+      },
+      {
+        "entry": 151375,
+        "entryCapture": 151292,
+        "cycle": 151390,
+        "capture": 151292,
+        "pc": 31121
+      },
+      {
+        "entry": 152871,
+        "entryCapture": 152125,
+        "cycle": 152886,
+        "capture": 152125,
+        "pc": 31121
+      },
+      {
+        "entry": 157428,
+        "entryCapture": 157125,
+        "cycle": 157443,
+        "capture": 157125,
+        "pc": 31121
+      },
+      {
+        "entry": 158615,
+        "entryCapture": 157958,
+        "cycle": 158630,
+        "capture": 157958,
+        "pc": 31121
+      },
+      {
+        "entry": 159228,
+        "entryCapture": 158792,
+        "cycle": 159243,
+        "capture": 158792,
+        "pc": 31121
+      }
+    ],
+    "adcAborts": [
+      {
+        "previous": {
+          "cycle": 396679,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 1,
+          "control": 3
+        },
+        "new": {
+          "cycle": 396765,
+          "pc": 57900,
+          "owner": 0,
+          "depth": 0,
+          "control": 16
+        },
+        "aborted": {
+          "clock": 396769,
+          "control": 3,
+          "done": 2
+        }
+      }
+    ]
+  },
+  {
+    "variant": "open",
+    "opt": {
+      "rpm": 8000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000
+    },
+    "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+    "clock": 1154363,
+    "end": 1300000,
+    "phase": 0,
+    "wrong": 0,
+    "drops": 1,
+    "loss": {
+      "IC1": 2
+    },
+    "depth": 2,
+    "load": 94.54599601844906,
+    "adc": {
+      "conversions": 545,
+      "early": 0,
+      "aborts": 130
+    },
+    "stats": {
+      "ic1Entries": 558,
+      "entryReadDifferent": 0,
+      "readClearDifferent": 2,
+      "clearInstructionArrival": 1,
+      "maxEntryToRead": 15,
+      "maxReadToClear": 25,
+      "stackLow": 1227,
+      "readAfterNestedWrite": 144
+    },
+    "nestCounts": {
+      "ffe8>ffee": 17,
+      "ffe8>ffda": 2,
+      "ffe8>ffe2": 136,
+      "ffe8>ffe4": 1,
+      "ffe8>ffe0": 1
+    },
+    "nested": [
+      {
+        "cycle": 104891,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1254,
+        "cc": 192,
+        "cap": 104625
+      },
+      {
+        "cycle": 105791,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1254,
+        "cc": 192,
+        "cap": 105458
+      },
+      {
+        "cycle": 106442,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1254,
+        "cc": 192,
+        "cap": 106292
+      },
+      {
+        "cycle": 107126,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46380,
+        "sp": 1250,
+        "cc": 201,
+        "cap": 107125
+      },
+      {
+        "cycle": 110570,
+        "vec": 65498,
+        "parent": 65512,
+        "pc": 46380,
+        "sp": 1250,
+        "cc": 201,
+        "cap": null
+      },
+      {
+        "cycle": 110695,
+        "vec": 65506,
+        "parent": 65512,
+        "pc": 46380,
+        "sp": 1250,
+        "cc": 201,
+        "cap": null
+      },
+      {
+        "cycle": 118711,
+        "vec": 65506,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1260,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 122302,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1261,
+        "cc": 192,
+        "cap": 122125
+      },
+      {
+        "cycle": 125777,
+        "vec": 65506,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1261,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 133571,
+        "vec": 65506,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1261,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 141112,
+        "vec": 65506,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1254,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 144770,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1251,
+        "cc": 224,
+        "cap": 144625
+      },
+      {
+        "cycle": 148249,
+        "vec": 65508,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1251,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 148326,
+        "vec": 65506,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1251,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 157168,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1257,
+        "cc": 192,
+        "cap": 157125
+      },
+      {
+        "cycle": 164840,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 224,
+        "cap": 164625
+      },
+      {
+        "cycle": 166011,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 224,
+        "cap": 165458
+      },
+      {
+        "cycle": 166643,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 224,
+        "cap": 166292
+      },
+      {
+        "cycle": 167228,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 224,
+        "cap": 167125
+      },
+      {
+        "cycle": 170704,
+        "vec": 65506,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 178585,
+        "vec": 65506,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 182250,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1265,
+        "cc": 224,
+        "cap": 182125
+      },
+      {
+        "cycle": 185735,
+        "vec": 65506,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1265,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 185831,
+        "vec": 65504,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1265,
+        "cc": 224,
+        "cap": null
+      },
+      {
+        "cycle": 194665,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": 194625
+      },
+      {
+        "cycle": 198333,
+        "vec": 65498,
+        "parent": 65512,
+        "pc": 46412,
+        "sp": 1257,
+        "cc": 192,
+        "cap": null
+      },
+      {
+        "cycle": 202338,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": 202125
+      },
+      {
+        "cycle": 203500,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": 202958
+      },
+      {
+        "cycle": 204139,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": 203792
+      },
+      {
+        "cycle": 204727,
+        "vec": 65518,
+        "parent": 65512,
+        "pc": 46488,
+        "sp": 1263,
+        "cc": 192,
+        "cap": 204625
+      }
+    ],
+    "unmasked": [
+      {
+        "cycle": 54915,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 58861,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 62541,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 66533,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 70213,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 74205,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 77885,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 81875,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 85556,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 89549,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 93231,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 97220,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 100898,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 104891,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 111554,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 118711,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 122302,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 126945,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 133571,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 141112,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 144770,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 149494,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 153095,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 157168,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 160764,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 164840,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 171640,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 178585,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 182250,
+        "pc": 46487,
+        "owner": 65512
+      },
+      {
+        "cycle": 186988,
+        "pc": 46487,
+        "owner": 65512
+      }
+    ],
+    "clears": [
+      {
+        "pc": 31131,
+        "cycle": 151294,
+        "prior": 151292,
+        "read": {
+          "cycle": 151273,
+          "capture": 150458,
+          "pc": 31121
+        },
+        "owner": 65518,
+        "flag": true,
+        "end": 151298,
+        "latest": 151292,
+        "after": false
+      },
+      {
+        "pc": 31131,
+        "cycle": 188789,
+        "prior": 187958,
+        "read": {
+          "cycle": 188768,
+          "capture": 187958,
+          "pc": 31121
+        },
+        "owner": 65518,
+        "flag": true,
+        "end": 188793,
+        "latest": 188792,
+        "after": false
+      }
+    ],
+    "conflicts": [
+      {
+        "cycle": 110840,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 111060,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 119149,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 126001,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 126215,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 134009,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 141550,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 148550,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 148764,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 157555,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 170928,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 171148,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 179029,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 186036,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 186256,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 195049,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 208717,
+        "pc": 5152,
+        "owner": 65512,
+        "address": 103,
+        "value": 70
+      },
+      {
+        "cycle": 208937,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 216966,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 224058,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 231797,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 239038,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 246804,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 254057,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 261794,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 269040,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 276806,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 284057,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 291794,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      },
+      {
+        "cycle": 299038,
+        "pc": 5619,
+        "owner": 65512,
+        "address": 1027,
+        "value": 6
+      }
+    ],
+    "captureReads": [
+      {
+        "entry": 104891,
+        "entryCapture": 104625,
+        "cycle": 104906,
+        "capture": 104625,
+        "pc": 31121
+      },
+      {
+        "entry": 105791,
+        "entryCapture": 105458,
+        "cycle": 105806,
+        "capture": 105458,
+        "pc": 31121
+      },
+      {
+        "entry": 106442,
+        "entryCapture": 106292,
+        "cycle": 106457,
+        "capture": 106292,
+        "pc": 31121
+      },
+      {
+        "entry": 107126,
+        "entryCapture": 107125,
+        "cycle": 107141,
+        "capture": 107125,
+        "pc": 31121
+      },
+      {
+        "entry": 112132,
+        "entryCapture": 112125,
+        "cycle": 112147,
+        "capture": 112125,
+        "pc": 31121
+      },
+      {
+        "entry": 113174,
+        "entryCapture": 112958,
+        "cycle": 113189,
+        "capture": 112958,
+        "pc": 31121
+      },
+      {
+        "entry": 113806,
+        "entryCapture": 113792,
+        "cycle": 113821,
+        "capture": 113792,
+        "pc": 31121
+      },
+      {
+        "entry": 114627,
+        "entryCapture": 114625,
+        "cycle": 114642,
+        "capture": 114625,
+        "pc": 31121
+      },
+      {
+        "entry": 119626,
+        "entryCapture": 119625,
+        "cycle": 119641,
+        "capture": 119625,
+        "pc": 31121
+      },
+      {
+        "entry": 120738,
+        "entryCapture": 120458,
+        "cycle": 120753,
+        "capture": 120458,
+        "pc": 31121
+      },
+      {
+        "entry": 121370,
+        "entryCapture": 121292,
+        "cycle": 121385,
+        "capture": 121292,
+        "pc": 31121
+      },
+      {
+        "entry": 122302,
+        "entryCapture": 122125,
+        "cycle": 122317,
+        "capture": 122125,
+        "pc": 31121
+      },
+      {
+        "entry": 127517,
+        "entryCapture": 127125,
+        "cycle": 127532,
+        "capture": 127125,
+        "pc": 31121
+      },
+      {
+        "entry": 128643,
+        "entryCapture": 127958,
+        "cycle": 128658,
+        "capture": 127958,
+        "pc": 31121
+      },
+      {
+        "entry": 129256,
+        "entryCapture": 128792,
+        "cycle": 129271,
+        "capture": 128792,
+        "pc": 31121
+      },
+      {
+        "entry": 129844,
+        "entryCapture": 129625,
+        "cycle": 129859,
+        "capture": 129625,
+        "pc": 31121
+      },
+      {
+        "entry": 134629,
+        "entryCapture": 134625,
+        "cycle": 134644,
+        "capture": 134625,
+        "pc": 31121
+      },
+      {
+        "entry": 135745,
+        "entryCapture": 135458,
+        "cycle": 135760,
+        "capture": 135458,
+        "pc": 31121
+      },
+      {
+        "entry": 136377,
+        "entryCapture": 136292,
+        "cycle": 136392,
+        "capture": 136292,
+        "pc": 31121
+      },
+      {
+        "entry": 137125,
+        "entryCapture": 137125,
+        "cycle": 137140,
+        "capture": 137125,
+        "pc": 31121
+      },
+      {
+        "entry": 142130,
+        "entryCapture": 142125,
+        "cycle": 142145,
+        "capture": 142125,
+        "pc": 31121
+      },
+      {
+        "entry": 143291,
+        "entryCapture": 142958,
+        "cycle": 143306,
+        "capture": 142958,
+        "pc": 31121
+      },
+      {
+        "entry": 143923,
+        "entryCapture": 143792,
+        "cycle": 143938,
+        "capture": 143792,
+        "pc": 31121
+      },
+      {
+        "entry": 144770,
+        "entryCapture": 144625,
+        "cycle": 144785,
+        "capture": 144625,
+        "pc": 31121
+      },
+      {
+        "entry": 150066,
+        "entryCapture": 149625,
+        "cycle": 150081,
+        "capture": 149625,
+        "pc": 31121
+      },
+      {
+        "entry": 151258,
+        "entryCapture": 150458,
+        "cycle": 151273,
+        "capture": 150458,
+        "pc": 31121
+      },
+      {
+        "entry": 152125,
+        "entryCapture": 152125,
+        "cycle": 152140,
+        "capture": 152125,
+        "pc": 31121
+      },
+      {
+        "entry": 157168,
+        "entryCapture": 157125,
+        "cycle": 157183,
+        "capture": 157125,
+        "pc": 31121
+      },
+      {
+        "entry": 157999,
+        "entryCapture": 157958,
+        "cycle": 158014,
+        "capture": 157958,
+        "pc": 31121
+      },
+      {
+        "entry": 158797,
+        "entryCapture": 158792,
+        "cycle": 158812,
+        "capture": 158792,
+        "pc": 31121
+      }
+    ],
+    "adcAborts": [
+      {
+        "previous": {
+          "cycle": 118657,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 118731,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 118735,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 133517,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 133591,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 133595,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 141058,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 141132,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 141136,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 178531,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 178605,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 178609,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 216468,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 216542,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 216546,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 223560,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 223634,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 223638,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 231299,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 231373,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 231377,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 238540,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 238614,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 238618,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 246306,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 246380,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 246384,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 253559,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 253633,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 253637,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 261296,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 261370,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 261374,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 268542,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 268616,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 268620,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 276308,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 276382,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 276386,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 283559,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 283633,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 283637,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 291296,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 291370,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 291374,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 298540,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 298614,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 298618,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 306309,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 306383,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 306387,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 313559,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 313633,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 313637,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 321305,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 321379,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 321383,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 328542,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 328616,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 328620,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 336306,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 336380,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 336384,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 343560,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 343634,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 343638,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 351296,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 351370,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 351374,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 358546,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 358620,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 358624,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 366307,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 366381,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 366385,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 373558,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 373632,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 373636,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 381298,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 381372,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 381376,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 388542,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 388616,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 388620,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 396309,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 396383,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 396387,
+          "control": 0,
+          "done": 2
+        }
+      },
+      {
+        "previous": {
+          "cycle": 403560,
+          "pc": 5123,
+          "owner": 65512,
+          "depth": 1,
+          "control": 0
+        },
+        "new": {
+          "cycle": 403634,
+          "pc": 44582,
+          "owner": 65506,
+          "depth": 2,
+          "control": 3
+        },
+        "aborted": {
+          "clock": 403638,
+          "control": 0,
+          "done": 2
+        }
+      }
+    ]
+  }
+]

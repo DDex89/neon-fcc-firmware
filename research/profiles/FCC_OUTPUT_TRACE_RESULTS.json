@@ -1,0 +1,1422 @@
+{
+  "checks": {
+    "checks": 2,
+    "events": [
+      {
+        "kind": "compare",
+        "ch": 3,
+        "cycle": 3,
+        "tcnt": 3,
+        "target": 3,
+        "before": 0,
+        "after": 32,
+        "mode": 1,
+        "enabled": false
+      },
+      {
+        "kind": "force",
+        "ch": 3,
+        "cycle": 6,
+        "tcnt": 6,
+        "target": 3,
+        "before": 32,
+        "after": 32,
+        "mode": 0,
+        "enabled": false
+      }
+    ]
+  },
+  "rows": [
+    {
+      "name": "masked",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "nestedAllowed": null
+      },
+      "error": null,
+      "load": 81.792625,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "channels": {
+        "3": {
+          "matches": 158,
+          "matchPinChanges": 158,
+          "maskedPinChanges": 79,
+          "forces": 82,
+          "forcePinChanges": 1,
+          "programs": 317,
+          "shortLead": 0,
+          "largeModuloLead": 79,
+          "matchedProgram": 158,
+          "rewrittenBeforeMatch": 158,
+          "unmatchedAtEnd": 1,
+          "forceRequests": 82
+        },
+        "4": {
+          "matches": 159,
+          "matchPinChanges": 0,
+          "maskedPinChanges": 0,
+          "forces": 0,
+          "forcePinChanges": 0,
+          "programs": 160,
+          "shortLead": 0,
+          "largeModuloLead": 0,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 0,
+          "unmatchedAtEnd": 1,
+          "forceRequests": 0
+        },
+        "5": {
+          "matches": 159,
+          "matchPinChanges": 159,
+          "maskedPinChanges": 80,
+          "forces": 80,
+          "forcePinChanges": 0,
+          "programs": 319,
+          "shortLead": 0,
+          "largeModuloLead": 80,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 160,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 80
+        }
+      },
+      "commandValues": {
+        "2": 159
+      },
+      "commandOwners": {
+        "ffee": 159
+      },
+      "commandMaxGap": 10141,
+      "traceCounts": {
+        "commands": 159,
+        "programs": 796,
+        "events": 638
+      },
+      "samples": {
+        "commands": [
+          {
+            "cycle": 110741,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 109500,
+            "mask": 15,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 120600,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 119500,
+            "mask": 12,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 130555,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 129500,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 140538,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 139500,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2595
+            }
+          }
+        ],
+        "programs": [
+          {
+            "ch": 4,
+            "pc": 33870,
+            "cycle": 110234,
+            "target": 28495,
+            "tcnt": 27572,
+            "lead": 923,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31764,
+            "cycle": 116885,
+            "target": 27743,
+            "tcnt": 29235,
+            "lead": 64044,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31790,
+            "cycle": 116938,
+            "target": 29739,
+            "tcnt": 29248,
+            "lead": 491,
+            "owner": 65518,
+            "mode": 3
+          },
+          {
+            "ch": 3,
+            "pc": 31825,
+            "cycle": 117007,
+            "target": 30243,
+            "tcnt": 29266,
+            "lead": 977,
+            "owner": 65518,
+            "mode": 2
+          }
+        ],
+        "events": [
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 107791,
+            "tcnt": 26962,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 109631,
+            "tcnt": 27422,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 110115,
+            "tcnt": 27543,
+            "target": 65535,
+            "before": 109,
+            "after": 77,
+            "mode": 2,
+            "enabled": false,
+            "changed": true,
+            "owner": 65518
+          },
+          {
+            "kind": "compare",
+            "ch": 4,
+            "cycle": 113923,
+            "tcnt": 28495,
+            "target": 28495,
+            "before": 200,
+            "after": 200,
+            "mode": 2,
+            "enabled": true,
+            "changed": false,
+            "owner": 65512
+          }
+        ]
+      }
+    },
+    {
+      "name": "ckpCmp",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "load": 81.792625,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "channels": {
+        "3": {
+          "matches": 158,
+          "matchPinChanges": 158,
+          "maskedPinChanges": 79,
+          "forces": 82,
+          "forcePinChanges": 1,
+          "programs": 317,
+          "shortLead": 0,
+          "largeModuloLead": 79,
+          "matchedProgram": 158,
+          "rewrittenBeforeMatch": 158,
+          "unmatchedAtEnd": 1,
+          "forceRequests": 82
+        },
+        "4": {
+          "matches": 159,
+          "matchPinChanges": 0,
+          "maskedPinChanges": 0,
+          "forces": 0,
+          "forcePinChanges": 0,
+          "programs": 160,
+          "shortLead": 0,
+          "largeModuloLead": 0,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 0,
+          "unmatchedAtEnd": 1,
+          "forceRequests": 0
+        },
+        "5": {
+          "matches": 159,
+          "matchPinChanges": 159,
+          "maskedPinChanges": 80,
+          "forces": 80,
+          "forcePinChanges": 0,
+          "programs": 319,
+          "shortLead": 0,
+          "largeModuloLead": 80,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 160,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 80
+        }
+      },
+      "commandValues": {
+        "2": 159
+      },
+      "commandOwners": {
+        "ffee": 159
+      },
+      "commandMaxGap": 10141,
+      "traceCounts": {
+        "commands": 159,
+        "programs": 796,
+        "events": 638
+      },
+      "samples": {
+        "commands": [
+          {
+            "cycle": 110741,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 109500,
+            "mask": 15,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 120600,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 119500,
+            "mask": 12,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 130555,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 129500,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 140538,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 139500,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2595
+            }
+          }
+        ],
+        "programs": [
+          {
+            "ch": 4,
+            "pc": 33870,
+            "cycle": 110234,
+            "target": 28495,
+            "tcnt": 27572,
+            "lead": 923,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31764,
+            "cycle": 116885,
+            "target": 27743,
+            "tcnt": 29235,
+            "lead": 64044,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31790,
+            "cycle": 116938,
+            "target": 29739,
+            "tcnt": 29248,
+            "lead": 491,
+            "owner": 65518,
+            "mode": 3
+          },
+          {
+            "ch": 3,
+            "pc": 31825,
+            "cycle": 117007,
+            "target": 30243,
+            "tcnt": 29266,
+            "lead": 977,
+            "owner": 65518,
+            "mode": 2
+          }
+        ],
+        "events": [
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 107791,
+            "tcnt": 26962,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 109051,
+            "tcnt": 27277,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 110115,
+            "tcnt": 27543,
+            "target": 65535,
+            "before": 109,
+            "after": 77,
+            "mode": 2,
+            "enabled": false,
+            "changed": true,
+            "owner": 65518
+          },
+          {
+            "kind": "compare",
+            "ch": 4,
+            "cycle": 113923,
+            "tcnt": 28495,
+            "target": 28495,
+            "before": 200,
+            "after": 200,
+            "mode": 2,
+            "enabled": true,
+            "changed": false,
+            "owner": 65512
+          }
+        ]
+      }
+    },
+    {
+      "name": "masked",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "nestedAllowed": null
+      },
+      "error": null,
+      "load": 89.95232186010058,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "channels": {
+        "3": {
+          "matches": 158,
+          "matchPinChanges": 158,
+          "maskedPinChanges": 79,
+          "forces": 82,
+          "forcePinChanges": 1,
+          "programs": 317,
+          "shortLead": 0,
+          "largeModuloLead": 79,
+          "matchedProgram": 158,
+          "rewrittenBeforeMatch": 158,
+          "unmatchedAtEnd": 1,
+          "forceRequests": 82
+        },
+        "4": {
+          "matches": 159,
+          "matchPinChanges": 0,
+          "maskedPinChanges": 0,
+          "forces": 0,
+          "forcePinChanges": 0,
+          "programs": 159,
+          "shortLead": 0,
+          "largeModuloLead": 0,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 0,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 0
+        },
+        "5": {
+          "matches": 159,
+          "matchPinChanges": 159,
+          "maskedPinChanges": 80,
+          "forces": 80,
+          "forcePinChanges": 0,
+          "programs": 319,
+          "shortLead": 0,
+          "largeModuloLead": 80,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 160,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 80
+        }
+      },
+      "commandValues": {
+        "2": 159
+      },
+      "commandOwners": {
+        "ffee": 159
+      },
+      "commandMaxGap": 9280,
+      "traceCounts": {
+        "commands": 159,
+        "programs": 795,
+        "events": 638
+      },
+      "samples": {
+        "commands": [
+          {
+            "cycle": 110092,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 108636,
+            "mask": 15,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 119092,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 117727,
+            "mask": 12,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 127987,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 126818,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 137122,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 135909,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2437
+            }
+          }
+        ],
+        "programs": [
+          {
+            "ch": 4,
+            "pc": 33870,
+            "cycle": 109585,
+            "target": 28180,
+            "tcnt": 27410,
+            "lead": 770,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31764,
+            "cycle": 115416,
+            "target": 27312,
+            "tcnt": 28868,
+            "lead": 63980,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31790,
+            "cycle": 115469,
+            "target": 29308,
+            "tcnt": 28881,
+            "lead": 427,
+            "owner": 65518,
+            "mode": 3
+          },
+          {
+            "ch": 3,
+            "pc": 31825,
+            "cycle": 115538,
+            "target": 29585,
+            "tcnt": 28898,
+            "lead": 687,
+            "owner": 65518,
+            "mode": 2
+          }
+        ],
+        "events": [
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 107127,
+            "tcnt": 26796,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 108107,
+            "tcnt": 27041,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 109467,
+            "tcnt": 27381,
+            "target": 65535,
+            "before": 109,
+            "after": 77,
+            "mode": 2,
+            "enabled": false,
+            "changed": true,
+            "owner": 65518
+          },
+          {
+            "kind": "compare",
+            "ch": 4,
+            "cycle": 112663,
+            "tcnt": 28180,
+            "target": 28180,
+            "before": 200,
+            "after": 200,
+            "mode": 2,
+            "enabled": true,
+            "changed": false,
+            "owner": 65498
+          }
+        ]
+      }
+    },
+    {
+      "name": "ckpCmp",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "load": 89.96332186353808,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "channels": {
+        "3": {
+          "matches": 158,
+          "matchPinChanges": 154,
+          "maskedPinChanges": 75,
+          "forces": 88,
+          "forcePinChanges": 5,
+          "programs": 317,
+          "shortLead": 0,
+          "largeModuloLead": 79,
+          "matchedProgram": 158,
+          "rewrittenBeforeMatch": 158,
+          "unmatchedAtEnd": 1,
+          "forceRequests": 88
+        },
+        "4": {
+          "matches": 159,
+          "matchPinChanges": 0,
+          "maskedPinChanges": 0,
+          "forces": 0,
+          "forcePinChanges": 0,
+          "programs": 159,
+          "shortLead": 0,
+          "largeModuloLead": 0,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 0,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 0
+        },
+        "5": {
+          "matches": 159,
+          "matchPinChanges": 156,
+          "maskedPinChanges": 77,
+          "forces": 86,
+          "forcePinChanges": 3,
+          "programs": 319,
+          "shortLead": 0,
+          "largeModuloLead": 80,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 160,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 86
+        }
+      },
+      "commandValues": {
+        "2": 159
+      },
+      "commandOwners": {
+        "ffee": 159
+      },
+      "commandMaxGap": 9513,
+      "traceCounts": {
+        "commands": 159,
+        "programs": 795,
+        "events": 650
+      },
+      "samples": {
+        "commands": [
+          {
+            "cycle": 109573,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 108636,
+            "mask": 15,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 119086,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 117727,
+            "mask": 12,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 128025,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 126818,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 137158,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 135909,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2437
+            }
+          }
+        ],
+        "programs": [
+          {
+            "ch": 4,
+            "pc": 33870,
+            "cycle": 109066,
+            "target": 28180,
+            "tcnt": 27280,
+            "lead": 900,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31764,
+            "cycle": 115416,
+            "target": 27312,
+            "tcnt": 28868,
+            "lead": 63980,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31790,
+            "cycle": 115469,
+            "target": 29308,
+            "tcnt": 28881,
+            "lead": 427,
+            "owner": 65518,
+            "mode": 3
+          },
+          {
+            "ch": 3,
+            "pc": 31825,
+            "cycle": 115538,
+            "target": 29585,
+            "tcnt": 28898,
+            "lead": 687,
+            "owner": 65518,
+            "mode": 2
+          }
+        ],
+        "events": [
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 107127,
+            "tcnt": 26796,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 108107,
+            "tcnt": 27041,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 108947,
+            "tcnt": 27251,
+            "target": 65535,
+            "before": 109,
+            "after": 77,
+            "mode": 2,
+            "enabled": false,
+            "changed": true,
+            "owner": 65518
+          },
+          {
+            "kind": "compare",
+            "ch": 4,
+            "cycle": 112663,
+            "tcnt": 28180,
+            "target": 28180,
+            "before": 200,
+            "after": 200,
+            "mode": 2,
+            "enabled": true,
+            "changed": false,
+            "owner": 65512
+          }
+        ]
+      }
+    },
+    {
+      "name": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "nestedAllowed": null
+      },
+      "error": null,
+      "load": 96.38233333333334,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {
+        "IC1": 1
+      },
+      "channels": {
+        "3": {
+          "matches": 158,
+          "matchPinChanges": 107,
+          "maskedPinChanges": 57,
+          "forces": 136,
+          "forcePinChanges": 51,
+          "programs": 297,
+          "shortLead": 7,
+          "largeModuloLead": 80,
+          "matchedProgram": 158,
+          "rewrittenBeforeMatch": 139,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 136
+        },
+        "4": {
+          "matches": 158,
+          "matchPinChanges": 0,
+          "maskedPinChanges": 0,
+          "forces": 0,
+          "forcePinChanges": 0,
+          "programs": 159,
+          "shortLead": 0,
+          "largeModuloLead": 0,
+          "matchedProgram": 158,
+          "rewrittenBeforeMatch": 0,
+          "unmatchedAtEnd": 1,
+          "forceRequests": 0
+        },
+        "5": {
+          "matches": 159,
+          "matchPinChanges": 105,
+          "maskedPinChanges": 58,
+          "forces": 138,
+          "forcePinChanges": 54,
+          "programs": 301,
+          "shortLead": 9,
+          "largeModuloLead": 80,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 142,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 138
+        }
+      },
+      "commandValues": {
+        "2": 158
+      },
+      "commandOwners": {
+        "ffee": 158
+      },
+      "commandMaxGap": 8478,
+      "traceCounts": {
+        "commands": 158,
+        "programs": 757,
+        "events": 749
+      },
+      "samples": {
+        "commands": [
+          {
+            "cycle": 116564,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 114625,
+            "mask": 15,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 123347,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 122125,
+            "mask": 8,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 130691,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 129625,
+            "mask": 8,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 139147,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 137125,
+            "mask": 8,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          }
+        ],
+        "programs": [
+          {
+            "ch": 5,
+            "pc": 31764,
+            "cycle": 112827,
+            "target": 26501,
+            "tcnt": 28221,
+            "lead": 63816,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31790,
+            "cycle": 112880,
+            "target": 28497,
+            "tcnt": 28234,
+            "lead": 263,
+            "owner": 65518,
+            "mode": 3
+          },
+          {
+            "ch": 3,
+            "pc": 31825,
+            "cycle": 112949,
+            "target": 28168,
+            "tcnt": 28251,
+            "lead": 65453,
+            "owner": 65518,
+            "mode": 3
+          },
+          {
+            "ch": 5,
+            "pc": 32426,
+            "cycle": 113673,
+            "target": 28532,
+            "tcnt": 28432,
+            "lead": 100,
+            "owner": 65518,
+            "mode": 2
+          }
+        ],
+        "events": [
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 106883,
+            "tcnt": 26735,
+            "target": 65535,
+            "before": 104,
+            "after": 104,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 107599,
+            "tcnt": 26914,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 5,
+            "cycle": 112875,
+            "tcnt": 28233,
+            "target": 26501,
+            "before": 232,
+            "after": 232,
+            "mode": 3,
+            "enabled": true,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 113007,
+            "tcnt": 28266,
+            "target": 28168,
+            "before": 237,
+            "after": 237,
+            "mode": 3,
+            "enabled": true,
+            "changed": false,
+            "owner": 65518
+          }
+        ]
+      }
+    },
+    {
+      "name": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "load": 96.35366666666667,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "channels": {
+        "3": {
+          "matches": 159,
+          "matchPinChanges": 147,
+          "maskedPinChanges": 77,
+          "forces": 95,
+          "forcePinChanges": 13,
+          "programs": 317,
+          "shortLead": 3,
+          "largeModuloLead": 79,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 158,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 95
+        },
+        "4": {
+          "matches": 159,
+          "matchPinChanges": 0,
+          "maskedPinChanges": 0,
+          "forces": 0,
+          "forcePinChanges": 0,
+          "programs": 160,
+          "shortLead": 0,
+          "largeModuloLead": 0,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 0,
+          "unmatchedAtEnd": 1,
+          "forceRequests": 0
+        },
+        "5": {
+          "matches": 159,
+          "matchPinChanges": 148,
+          "maskedPinChanges": 77,
+          "forces": 91,
+          "forcePinChanges": 11,
+          "programs": 318,
+          "shortLead": 2,
+          "largeModuloLead": 80,
+          "matchedProgram": 159,
+          "rewrittenBeforeMatch": 159,
+          "unmatchedAtEnd": 0,
+          "forceRequests": 91
+        }
+      },
+      "commandValues": {
+        "2": 159
+      },
+      "commandOwners": {
+        "ffee": 159
+      },
+      "commandMaxGap": 7881,
+      "traceCounts": {
+        "commands": 159,
+        "programs": 795,
+        "events": 663
+      },
+      "samples": {
+        "commands": [
+          {
+            "cycle": 108063,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 107125,
+            "mask": 15,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 115689,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 114625,
+            "mask": 12,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 123363,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 122125,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          },
+          {
+            "cycle": 130818,
+            "pc": 35115,
+            "owner": 65518,
+            "value": 2,
+            "cap": 129625,
+            "mask": 2,
+            "widths": {
+              "1": 2868,
+              "2": 2868,
+              "3": 2868,
+              "4": 2868
+            }
+          }
+        ],
+        "programs": [
+          {
+            "ch": 4,
+            "pc": 33870,
+            "cycle": 107556,
+            "target": 27625,
+            "tcnt": 26903,
+            "lead": 722,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31764,
+            "cycle": 112849,
+            "target": 26559,
+            "tcnt": 28226,
+            "lead": 63869,
+            "owner": 65518,
+            "mode": 2
+          },
+          {
+            "ch": 5,
+            "pc": 31790,
+            "cycle": 112902,
+            "target": 28555,
+            "tcnt": 28239,
+            "lead": 316,
+            "owner": 65518,
+            "mode": 3
+          },
+          {
+            "ch": 3,
+            "pc": 31825,
+            "cycle": 112971,
+            "target": 28434,
+            "tcnt": 28257,
+            "lead": 177,
+            "owner": 65518,
+            "mode": 2
+          }
+        ],
+        "events": [
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 106303,
+            "tcnt": 26590,
+            "target": 65535,
+            "before": 109,
+            "after": 109,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 106915,
+            "tcnt": 26743,
+            "target": 65535,
+            "before": 104,
+            "after": 104,
+            "mode": 3,
+            "enabled": false,
+            "changed": false,
+            "owner": 65518
+          },
+          {
+            "kind": "force",
+            "ch": 3,
+            "cycle": 107439,
+            "tcnt": 26874,
+            "target": 65535,
+            "before": 109,
+            "after": 77,
+            "mode": 2,
+            "enabled": false,
+            "changed": true,
+            "owner": 65518
+          },
+          {
+            "kind": "compare",
+            "ch": 4,
+            "cycle": 110443,
+            "tcnt": 27625,
+            "target": 27625,
+            "before": 200,
+            "after": 200,
+            "mode": 2,
+            "enabled": true,
+            "changed": false,
+            "owner": 65518
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,711 @@
+{
+  "threshold": 110,
+  "tableBytes": 512,
+  "codeBytes": 28,
+  "cases": 4096,
+  "checks": 32768,
+  "diffMask": 33,
+  "cycles": {
+    "min": 56,
+    "max": 56,
+    "savingsMin": 187,
+    "savingsMax": 201
+  },
+  "checksum": 51,
+  "counts": {
+    "original": {
+      "complete": 15,
+      "lossFree": 12,
+      "loss": 32,
+      "phasePass": 14
+    },
+    "trial": {
+      "complete": 17,
+      "lossFree": 16,
+      "loss": 1,
+      "phasePass": 17
+    }
+  },
+  "rows": [
+    {
+      "original": {
+        "rpm": 850,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 36.04296749104844,
+        "oc1": 1333,
+        "phase3": 3529,
+        "main": 66,
+        "adc": {
+          "conversions": 831,
+          "early": 0,
+          "aborts": 2
+        },
+        "latency": 654
+      },
+      "trial": {
+        "rpm": 850,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 31.121256016404995,
+        "oc1": 1110,
+        "phase3": 3529,
+        "main": 68,
+        "adc": {
+          "conversions": 838,
+          "early": 0,
+          "aborts": 1
+        },
+        "latency": 460
+      }
+    },
+    {
+      "original": {
+        "rpm": 3000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 56.30675,
+        "oc1": 1229,
+        "phase3": 3525,
+        "main": 16,
+        "adc": {
+          "conversions": 283,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 1043
+      },
+      "trial": {
+        "rpm": 3000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 51.50975,
+        "oc1": 1036,
+        "phase3": 3525,
+        "main": 17,
+        "adc": {
+          "conversions": 285,
+          "early": 0,
+          "aborts": 1
+        },
+        "latency": 847
+      }
+    },
+    {
+      "original": {
+        "rpm": 6000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 81.457,
+        "oc1": 1201,
+        "phase3": 3766,
+        "main": 5,
+        "adc": {
+          "conversions": 161,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 940
+      },
+      "trial": {
+        "rpm": 6000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 77.8675,
+        "oc1": 1008,
+        "phase3": 3769,
+        "main": 6,
+        "adc": {
+          "conversions": 164,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 745
+      }
+    },
+    {
+      "original": {
+        "rpm": 6000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 80.7045,
+        "oc1": 1201,
+        "phase3": 3769,
+        "main": 6,
+        "adc": {
+          "conversions": 163,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 837
+      },
+      "trial": {
+        "rpm": 6000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 77.118,
+        "oc1": 1008,
+        "phase3": 3772,
+        "main": 6,
+        "adc": {
+          "conversions": 163,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 744
+      }
+    },
+    {
+      "original": {
+        "rpm": 6000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 80.748,
+        "oc1": 1201,
+        "phase3": 3763,
+        "main": 6,
+        "adc": {
+          "conversions": 162,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 942
+      },
+      "trial": {
+        "rpm": 6000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 77.2565,
+        "oc1": 1008,
+        "phase3": 3769,
+        "main": 6,
+        "adc": {
+          "conversions": 160,
+          "early": 0,
+          "aborts": 2
+        },
+        "latency": 750
+      }
+    },
+    {
+      "original": {
+        "rpm": 6600,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 89.10998910998912,
+        "oc1": 1201,
+        "phase3": 3628,
+        "main": 4,
+        "adc": {
+          "conversions": 157,
+          "early": 0,
+          "aborts": 1
+        },
+        "latency": 914
+      },
+      "trial": {
+        "rpm": 6600,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 84.87993487993488,
+        "oc1": 1008,
+        "phase3": 3628,
+        "main": 5,
+        "adc": {
+          "conversions": 161,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 709
+      }
+    },
+    {
+      "original": {
+        "rpm": 6600,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 87.85433785433786,
+        "oc1": 1201,
+        "phase3": 3532,
+        "main": 4,
+        "adc": {
+          "conversions": 157,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 828
+      },
+      "trial": {
+        "rpm": 6600,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 83.61658361658361,
+        "oc1": 1008,
+        "phase3": 3532,
+        "main": 5,
+        "adc": {
+          "conversions": 158,
+          "early": 0,
+          "aborts": 1
+        },
+        "latency": 642
+      }
+    },
+    {
+      "original": {
+        "rpm": 6600,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 88.31248831248831,
+        "oc1": 1201,
+        "phase3": 3540,
+        "main": 4,
+        "adc": {
+          "conversions": 157,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 848
+      },
+      "trial": {
+        "rpm": 6600,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 84.08463408463409,
+        "oc1": 1008,
+        "phase3": 3540,
+        "main": 5,
+        "adc": {
+          "conversions": 159,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 657
+      }
+    },
+    {
+      "original": {
+        "rpm": 7000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 2,
+        "loss": 3,
+        "load": 84.43962223427775,
+        "oc1": 1201,
+        "phase3": 3534,
+        "main": 5,
+        "adc": {
+          "conversions": 151,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 950
+      },
+      "trial": {
+        "rpm": 7000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 89.75435894743596,
+        "oc1": 1008,
+        "phase3": 3628,
+        "main": 4,
+        "adc": {
+          "conversions": 156,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 755
+      }
+    },
+    {
+      "original": {
+        "rpm": 7000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 93.09626725933185,
+        "oc1": 1195,
+        "phase3": 3532,
+        "main": 3,
+        "adc": {
+          "conversions": 152,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 839
+      },
+      "trial": {
+        "rpm": 7000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 88.65944501805411,
+        "oc1": 1008,
+        "phase3": 3532,
+        "main": 4,
+        "adc": {
+          "conversions": 155,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 678
+      }
+    },
+    {
+      "original": {
+        "rpm": 7000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 93.55593277683472,
+        "oc1": 1195,
+        "phase3": 3540,
+        "main": 3,
+        "adc": {
+          "conversions": 154,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 669
+      },
+      "trial": {
+        "rpm": 7000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 89.10569390243191,
+        "oc1": 1008,
+        "phase3": 3540,
+        "main": 4,
+        "adc": {
+          "conversions": 156,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 474
+      }
+    },
+    {
+      "original": {
+        "rpm": 7500,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 93.4425,
+        "oc1": 1195,
+        "phase3": 3628,
+        "main": 3,
+        "adc": {
+          "conversions": 140,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 951
+      },
+      "trial": {
+        "rpm": 7500,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 91.873125,
+        "oc1": 1002,
+        "phase3": 3628,
+        "main": 3,
+        "adc": {
+          "conversions": 145,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 744
+      }
+    },
+    {
+      "original": {
+        "rpm": 7500,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 1,
+        "loss": 2,
+        "load": 86.02625,
+        "oc1": 1201,
+        "phase3": 3652,
+        "main": 5,
+        "adc": {
+          "conversions": 140,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 922
+      },
+      "trial": {
+        "rpm": 7500,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 91.13875,
+        "oc1": 1006,
+        "phase3": 3532,
+        "main": 4,
+        "adc": {
+          "conversions": 146,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 748
+      }
+    },
+    {
+      "original": {
+        "rpm": 7500,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 93.249375,
+        "oc1": 1195,
+        "phase3": 3540,
+        "main": 3,
+        "adc": {
+          "conversions": 141,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 924
+      },
+      "trial": {
+        "rpm": 7500,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 90.97,
+        "oc1": 1008,
+        "phase3": 3540,
+        "main": 4,
+        "adc": {
+          "conversions": 144,
+          "early": 0,
+          "aborts": 1
+        },
+        "latency": 721
+      }
+    },
+    {
+      "original": {
+        "rpm": 8000,
+        "start": 0,
+        "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+        "steady": 13,
+        "wrong": 8,
+        "drops": 3,
+        "loss": 10,
+        "load": 61.734310952023556,
+        "oc1": 1201,
+        "phase3": 3779,
+        "main": 6,
+        "adc": {
+          "conversions": 112,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 1151
+      },
+      "trial": {
+        "rpm": 8000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 1,
+        "load": 92.21533333333333,
+        "oc1": 1002,
+        "phase3": 3646,
+        "main": 3,
+        "adc": {
+          "conversions": 129,
+          "early": 0,
+          "aborts": 1
+        },
+        "latency": 981
+      }
+    },
+    {
+      "original": {
+        "rpm": 8000,
+        "start": 119,
+        "error": null,
+        "steady": 18,
+        "wrong": 8,
+        "drops": 4,
+        "loss": 8,
+        "load": 67.196,
+        "oc1": 1201,
+        "phase3": 3779,
+        "main": 6,
+        "adc": {
+          "conversions": 123,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 1152
+      },
+      "trial": {
+        "rpm": 8000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 93.84333333333333,
+        "oc1": 1002,
+        "phase3": 3532,
+        "main": 3,
+        "adc": {
+          "conversions": 130,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 958
+      }
+    },
+    {
+      "original": {
+        "rpm": 8000,
+        "start": 500,
+        "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+        "steady": 17,
+        "wrong": 7,
+        "drops": 2,
+        "loss": 9,
+        "load": 67.29533333333333,
+        "oc1": 1201,
+        "phase3": 3753,
+        "main": 6,
+        "adc": {
+          "conversions": 123,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 1081
+      },
+      "trial": {
+        "rpm": 8000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 94.61333333333333,
+        "oc1": 1002,
+        "phase3": 3540,
+        "main": 3,
+        "adc": {
+          "conversions": 131,
+          "early": 0,
+          "aborts": 0
+        },
+        "latency": 965
+      }
+    }
+  ]
+}

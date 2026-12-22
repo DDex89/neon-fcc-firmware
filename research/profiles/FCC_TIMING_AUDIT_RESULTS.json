@@ -1,0 +1,2157 @@
+{
+  "blob": "992d67d6f33a66fef6a0727c5088f18ee46cb94a",
+  "assertions": 524464,
+  "legacyISRAssertions": 4783,
+  "rows": [
+    {
+      "baseline": {
+        "rpm": 6000,
+        "start": 0,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 81.457,
+        "oc1": {
+          "count": 41,
+          "total": 43936,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67321,
+          "max": 3766,
+          "min": 3490
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 6000,
+        "start": 0,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 81.457,
+        "oc1": {
+          "count": 41,
+          "total": 43936,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67321,
+          "max": 3766,
+          "min": 3490
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 6000,
+        "start": 0,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 81.457,
+        "oc1": {
+          "count": 41,
+          "total": 43936,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67321,
+          "max": 3766,
+          "min": 3490
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 6000,
+        "start": 0,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 81.457,
+        "oc1": {
+          "count": 41,
+          "total": 43936,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67321,
+          "max": 3766,
+          "min": 3490
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 6000,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 80.7045,
+        "oc1": {
+          "count": 41,
+          "total": 43864,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67464,
+          "max": 3769,
+          "min": 3495
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 6000,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 80.7045,
+        "oc1": {
+          "count": 41,
+          "total": 43864,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67464,
+          "max": 3769,
+          "min": 3495
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 6000,
+        "start": 119,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 80.7045,
+        "oc1": {
+          "count": 41,
+          "total": 43864,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67464,
+          "max": 3769,
+          "min": 3495
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 6000,
+        "start": 119,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 80.7035,
+        "oc1": {
+          "count": 41,
+          "total": 43864,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67464,
+          "max": 3769,
+          "min": 3495
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 6000,
+        "start": 500,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 80.748,
+        "oc1": {
+          "count": 40,
+          "total": 42990,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67479,
+          "max": 3763,
+          "min": 3492
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 6000,
+        "start": 500,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 80.748,
+        "oc1": {
+          "count": 40,
+          "total": 42990,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67479,
+          "max": 3763,
+          "min": 3492
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 6000,
+        "start": 500,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 80.748,
+        "oc1": {
+          "count": 40,
+          "total": 42990,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67479,
+          "max": 3763,
+          "min": 3492
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 6000,
+        "start": 500,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 80.748,
+        "oc1": {
+          "count": 40,
+          "total": 42990,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 67479,
+          "max": 3763,
+          "min": 3492
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 6600,
+        "start": 0,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 89.10998910998912,
+        "oc1": {
+          "count": 41,
+          "total": 43870,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66837,
+          "max": 3628,
+          "min": 3490
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 6600,
+        "start": 0,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 89.10998910998912,
+        "oc1": {
+          "count": 41,
+          "total": 43870,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66837,
+          "max": 3628,
+          "min": 3490
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 6600,
+        "start": 0,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 89.10723910723911,
+        "oc1": {
+          "count": 41,
+          "total": 43870,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66837,
+          "max": 3628,
+          "min": 3490
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 6600,
+        "start": 0,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 89.10723910723911,
+        "oc1": {
+          "count": 41,
+          "total": 43870,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66837,
+          "max": 3628,
+          "min": 3490
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 6600,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 87.85433785433786,
+        "oc1": {
+          "count": 40,
+          "total": 42954,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66741,
+          "max": 3532,
+          "min": 3495
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 6600,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 87.85433785433786,
+        "oc1": {
+          "count": 40,
+          "total": 42954,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66741,
+          "max": 3532,
+          "min": 3495
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 6600,
+        "start": 119,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 87.85433785433786,
+        "oc1": {
+          "count": 40,
+          "total": 42954,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66741,
+          "max": 3532,
+          "min": 3495
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 6600,
+        "start": 119,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 87.85433785433786,
+        "oc1": {
+          "count": 40,
+          "total": 42954,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66741,
+          "max": 3532,
+          "min": 3495
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 6600,
+        "start": 500,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 88.31248831248831,
+        "oc1": {
+          "count": 40,
+          "total": 42930,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66762,
+          "max": 3540,
+          "min": 3495
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 6600,
+        "start": 500,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 88.31248831248831,
+        "oc1": {
+          "count": 40,
+          "total": 42930,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66762,
+          "max": 3540,
+          "min": 3495
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 6600,
+        "start": 500,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 88.30973830973831,
+        "oc1": {
+          "count": 40,
+          "total": 42930,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66762,
+          "max": 3540,
+          "min": 3495
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 6600,
+        "start": 500,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 88.30973830973831,
+        "oc1": {
+          "count": 40,
+          "total": 42930,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66762,
+          "max": 3540,
+          "min": 3495
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 7000,
+        "start": 0,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 2,
+        "loss": {
+          "IC1": 3
+        },
+        "load": 84.43962223427775,
+        "oc1": {
+          "count": 40,
+          "total": 42748,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 15,
+          "total": 52726,
+          "max": 3534,
+          "min": 3490
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 351,
+            "high": true,
+            "ch": 1,
+            "expected": 3,
+            "reference": true,
+            "cycle": 116714,
+            "i": 0
+          },
+          "prior": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115762,
+            "i": 0
+          },
+          "clock": 116712,
+          "observed": 116724,
+          "pc": 31118,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 116712,
+          "phase": null,
+          "blocked": {
+            "start": 116724,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "audited": {
+        "rpm": 7000,
+        "start": 0,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 2,
+        "loss": {
+          "IC1": 3
+        },
+        "load": 84.43962223427775,
+        "oc1": {
+          "count": 40,
+          "total": 42748,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 15,
+          "total": 52726,
+          "max": 3534,
+          "min": 3490
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 351,
+            "high": true,
+            "ch": 1,
+            "expected": 3,
+            "reference": true,
+            "cycle": 116714,
+            "i": 0
+          },
+          "prior": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115762,
+            "i": 0
+          },
+          "clock": 116712,
+          "observed": 116724,
+          "pc": 31118,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 116712,
+          "phase": null,
+          "blocked": {
+            "start": 116724,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "delay1": {
+        "rpm": 7000,
+        "start": 0,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 2,
+        "loss": {
+          "IC1": 3
+        },
+        "load": 84.43787223865273,
+        "oc1": {
+          "count": 40,
+          "total": 42748,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 15,
+          "total": 52726,
+          "max": 3534,
+          "min": 3490
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 351,
+            "high": true,
+            "ch": 1,
+            "expected": 3,
+            "reference": true,
+            "cycle": 116715,
+            "i": 0
+          },
+          "prior": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115763,
+            "i": 0
+          },
+          "clock": 116712,
+          "observed": 116724,
+          "pc": 31118,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 116712,
+          "phase": null,
+          "blocked": {
+            "start": 116724,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "delay2": {
+        "rpm": 7000,
+        "start": 0,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 2,
+        "loss": {
+          "IC1": 3
+        },
+        "load": 84.43787223865273,
+        "oc1": {
+          "count": 40,
+          "total": 42748,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 15,
+          "total": 52726,
+          "max": 3534,
+          "min": 3490
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 351,
+            "high": true,
+            "ch": 1,
+            "expected": 3,
+            "reference": true,
+            "cycle": 116716,
+            "i": 0
+          },
+          "prior": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115764,
+            "i": 0
+          },
+          "clock": 116712,
+          "observed": 116724,
+          "pc": 31118,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 116712,
+          "phase": null,
+          "blocked": {
+            "start": 116724,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 7000,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.09626725933185,
+        "oc1": {
+          "count": 40,
+          "total": 42804,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66771,
+          "max": 3532,
+          "min": 3496
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 7000,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.09626725933185,
+        "oc1": {
+          "count": 40,
+          "total": 42804,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66771,
+          "max": 3532,
+          "min": 3496
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 7000,
+        "start": 119,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.09451726370683,
+        "oc1": {
+          "count": 40,
+          "total": 42804,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66771,
+          "max": 3532,
+          "min": 3496
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 7000,
+        "start": 119,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.09451726370683,
+        "oc1": {
+          "count": 40,
+          "total": 42804,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66771,
+          "max": 3532,
+          "min": 3496
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 7000,
+        "start": 500,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.55593277683472,
+        "oc1": {
+          "count": 40,
+          "total": 42804,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66786,
+          "max": 3540,
+          "min": 3497
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 7000,
+        "start": 500,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.55593277683472,
+        "oc1": {
+          "count": 40,
+          "total": 42804,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66786,
+          "max": 3540,
+          "min": 3497
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 7000,
+        "start": 500,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.55593277683472,
+        "oc1": {
+          "count": 40,
+          "total": 42804,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66786,
+          "max": 3540,
+          "min": 3497
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 7000,
+        "start": 500,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.55476611308471,
+        "oc1": {
+          "count": 40,
+          "total": 42804,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66786,
+          "max": 3540,
+          "min": 3497
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 7500,
+        "start": 0,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.4425,
+        "oc1": {
+          "count": 30,
+          "total": 32079,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66977,
+          "max": 3628,
+          "min": 3490
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 7500,
+        "start": 0,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.4425,
+        "oc1": {
+          "count": 30,
+          "total": 32079,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66977,
+          "max": 3628,
+          "min": 3490
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 7500,
+        "start": 0,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.53,
+        "oc1": {
+          "count": 30,
+          "total": 32079,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66977,
+          "max": 3628,
+          "min": 3490
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 7500,
+        "start": 0,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.52375,
+        "oc1": {
+          "count": 30,
+          "total": 32079,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66977,
+          "max": 3628,
+          "min": 3490
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 7500,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 1,
+        "loss": {
+          "IC1": 2
+        },
+        "load": 86.02625,
+        "oc1": {
+          "count": 32,
+          "total": 34246,
+          "max": 1201,
+          "min": 958
+        },
+        "phase3": {
+          "count": 16,
+          "total": 56496,
+          "max": 3652,
+          "min": 3505
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 109422,
+            "i": 0
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 108533,
+            "i": 0
+          },
+          "clock": 109418,
+          "observed": 109425,
+          "pc": 6504,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 108505,
+          "phase": null,
+          "blocked": {
+            "start": 108517,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      },
+      "audited": {
+        "rpm": 7500,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 1,
+        "loss": {
+          "IC1": 2
+        },
+        "load": 86.02625,
+        "oc1": {
+          "count": 32,
+          "total": 34246,
+          "max": 1201,
+          "min": 958
+        },
+        "phase3": {
+          "count": 16,
+          "total": 56496,
+          "max": 3652,
+          "min": 3505
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 109422,
+            "i": 0
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 108533,
+            "i": 0
+          },
+          "clock": 109418,
+          "observed": 109425,
+          "pc": 6504,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 108505,
+          "phase": null,
+          "blocked": {
+            "start": 108517,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      },
+      "delay1": {
+        "rpm": 7500,
+        "start": 119,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 1,
+        "loss": {
+          "IC1": 2
+        },
+        "load": 86.489375,
+        "oc1": {
+          "count": 33,
+          "total": 35206,
+          "max": 1201,
+          "min": 958
+        },
+        "phase3": {
+          "count": 16,
+          "total": 56496,
+          "max": 3652,
+          "min": 3505
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 109423,
+            "i": 0
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 108534,
+            "i": 0
+          },
+          "clock": 109418,
+          "observed": 109425,
+          "pc": 6504,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 108505,
+          "phase": null,
+          "blocked": {
+            "start": 108517,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      },
+      "delay2": {
+        "rpm": 7500,
+        "start": 119,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 1,
+        "loss": {
+          "IC1": 2
+        },
+        "load": 86.50625,
+        "oc1": {
+          "count": 33,
+          "total": 35206,
+          "max": 1201,
+          "min": 958
+        },
+        "phase3": {
+          "count": 16,
+          "total": 56496,
+          "max": 3652,
+          "min": 3505
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 109424,
+            "i": 0
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 108535,
+            "i": 0
+          },
+          "clock": 109418,
+          "observed": 109425,
+          "pc": 6504,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 108505,
+          "phase": null,
+          "blocked": {
+            "start": 108517,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 7500,
+        "start": 500,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.249375,
+        "oc1": {
+          "count": 31,
+          "total": 33021,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66905,
+          "max": 3540,
+          "min": 3504
+        },
+        "first": null
+      },
+      "audited": {
+        "rpm": 7500,
+        "start": 500,
+        "delay": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.249375,
+        "oc1": {
+          "count": 31,
+          "total": 33021,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66905,
+          "max": 3540,
+          "min": 3504
+        },
+        "first": null
+      },
+      "delay1": {
+        "rpm": 7500,
+        "start": 500,
+        "delay": 1,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.249375,
+        "oc1": {
+          "count": 31,
+          "total": 33021,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66905,
+          "max": 3540,
+          "min": 3504
+        },
+        "first": null
+      },
+      "delay2": {
+        "rpm": 7500,
+        "start": 500,
+        "delay": 2,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": {},
+        "load": 93.249375,
+        "oc1": {
+          "count": 31,
+          "total": 33021,
+          "max": 1195,
+          "min": 952
+        },
+        "phase3": {
+          "count": 19,
+          "total": 66905,
+          "max": 3540,
+          "min": 3504
+        },
+        "first": null
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 8000,
+        "start": 0,
+        "delay": 0,
+        "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+        "steady": 13,
+        "wrong": 8,
+        "drops": 3,
+        "loss": {
+          "IC1": 10
+        },
+        "load": 61.734310952023556,
+        "oc1": {
+          "count": 33,
+          "total": 35331,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 4,
+          "total": 14760,
+          "max": 3779,
+          "min": 3565
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 105458,
+            "i": 0
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 104625,
+            "i": 0
+          },
+          "clock": 105456,
+          "observed": 105460,
+          "pc": 5578,
+          "cc": 216,
+          "owner": 65512,
+          "frame": 104591,
+          "phase": null,
+          "blocked": {
+            "start": 104603,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      },
+      "audited": {
+        "rpm": 8000,
+        "start": 0,
+        "delay": 0,
+        "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+        "steady": 13,
+        "wrong": 8,
+        "drops": 3,
+        "loss": {
+          "IC1": 10
+        },
+        "load": 61.734310952023556,
+        "oc1": {
+          "count": 33,
+          "total": 35331,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 4,
+          "total": 14760,
+          "max": 3779,
+          "min": 3565
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 105458,
+            "i": 0
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 104625,
+            "i": 0
+          },
+          "clock": 105456,
+          "observed": 105460,
+          "pc": 5578,
+          "cc": 216,
+          "owner": 65512,
+          "frame": 104591,
+          "phase": null,
+          "blocked": {
+            "start": 104603,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      },
+      "delay1": {
+        "rpm": 8000,
+        "start": 0,
+        "delay": 1,
+        "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+        "steady": 13,
+        "wrong": 8,
+        "drops": 3,
+        "loss": {
+          "IC1": 10
+        },
+        "load": 61.734310952023556,
+        "oc1": {
+          "count": 33,
+          "total": 35331,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 4,
+          "total": 14760,
+          "max": 3779,
+          "min": 3565
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 105459,
+            "i": 0
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 104626,
+            "i": 0
+          },
+          "clock": 105456,
+          "observed": 105460,
+          "pc": 5578,
+          "cc": 216,
+          "owner": 65512,
+          "frame": 104591,
+          "phase": null,
+          "blocked": {
+            "start": 104603,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      },
+      "delay2": {
+        "rpm": 8000,
+        "start": 0,
+        "delay": 2,
+        "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+        "steady": 13,
+        "wrong": 8,
+        "drops": 3,
+        "loss": {
+          "IC1": 10
+        },
+        "load": 61.734310952023556,
+        "oc1": {
+          "count": 33,
+          "total": 35331,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 4,
+          "total": 14760,
+          "max": 3779,
+          "min": 3565
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 105460,
+            "i": 0
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 104627,
+            "i": 0
+          },
+          "clock": 105456,
+          "observed": 105460,
+          "pc": 5578,
+          "cc": 216,
+          "owner": 65512,
+          "frame": 104591,
+          "phase": null,
+          "blocked": {
+            "start": 104603,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 8000,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 18,
+        "wrong": 8,
+        "drops": 4,
+        "loss": {
+          "IC1": 8
+        },
+        "load": 67.196,
+        "oc1": {
+          "count": 34,
+          "total": 36487,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 7,
+          "total": 25134,
+          "max": 3779,
+          "min": 3496
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 138833,
+            "i": 1
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 138000,
+            "i": 1
+          },
+          "clock": 138831,
+          "observed": 138834,
+          "pc": 32769,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 137734,
+          "phase": 0,
+          "blocked": {
+            "start": 137746,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "audited": {
+        "rpm": 8000,
+        "start": 119,
+        "delay": 0,
+        "error": null,
+        "steady": 18,
+        "wrong": 8,
+        "drops": 4,
+        "loss": {
+          "IC1": 8
+        },
+        "load": 67.196,
+        "oc1": {
+          "count": 34,
+          "total": 36487,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 7,
+          "total": 25134,
+          "max": 3779,
+          "min": 3496
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 138833,
+            "i": 1
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 138000,
+            "i": 1
+          },
+          "clock": 138831,
+          "observed": 138834,
+          "pc": 32769,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 137734,
+          "phase": 0,
+          "blocked": {
+            "start": 137746,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "delay1": {
+        "rpm": 8000,
+        "start": 119,
+        "delay": 1,
+        "error": null,
+        "steady": 18,
+        "wrong": 8,
+        "drops": 4,
+        "loss": {
+          "IC1": 8
+        },
+        "load": 67.2,
+        "oc1": {
+          "count": 34,
+          "total": 36493,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 7,
+          "total": 25134,
+          "max": 3779,
+          "min": 3496
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 138834,
+            "i": 1
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 138001,
+            "i": 1
+          },
+          "clock": 138829,
+          "observed": 138835,
+          "pc": 32766,
+          "cc": 213,
+          "owner": 65518,
+          "frame": 137740,
+          "phase": 0,
+          "blocked": {
+            "start": 137752,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "delay2": {
+        "rpm": 8000,
+        "start": 119,
+        "delay": 2,
+        "error": null,
+        "steady": 18,
+        "wrong": 8,
+        "drops": 4,
+        "loss": {
+          "IC1": 8
+        },
+        "load": 67.2,
+        "oc1": {
+          "count": 34,
+          "total": 36493,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 7,
+          "total": 25134,
+          "max": 3779,
+          "min": 3496
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 138835,
+            "i": 1
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 138002,
+            "i": 1
+          },
+          "clock": 138829,
+          "observed": 138835,
+          "pc": 32766,
+          "cc": 213,
+          "owner": 65518,
+          "frame": 137740,
+          "phase": 0,
+          "blocked": {
+            "start": 137752,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      }
+    },
+    {
+      "baseline": {
+        "rpm": 8000,
+        "start": 500,
+        "delay": 0,
+        "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+        "steady": 17,
+        "wrong": 7,
+        "drops": 2,
+        "loss": {
+          "IC1": 9
+        },
+        "load": 67.29533333333333,
+        "oc1": {
+          "count": 35,
+          "total": 37218,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 7,
+          "total": 24917,
+          "max": 3753,
+          "min": 3512
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 151,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115458,
+            "i": 0
+          },
+          "prior": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 114625,
+            "i": 0
+          },
+          "clock": 115454,
+          "observed": 115460,
+          "pc": 32783,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 114350,
+          "phase": 0,
+          "blocked": {
+            "start": 114362,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "audited": {
+        "rpm": 8000,
+        "start": 500,
+        "delay": 0,
+        "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+        "steady": 17,
+        "wrong": 7,
+        "drops": 2,
+        "loss": {
+          "IC1": 9
+        },
+        "load": 67.29533333333333,
+        "oc1": {
+          "count": 35,
+          "total": 37218,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 7,
+          "total": 24917,
+          "max": 3753,
+          "min": 3512
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 151,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115458,
+            "i": 0
+          },
+          "prior": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 114625,
+            "i": 0
+          },
+          "clock": 115454,
+          "observed": 115460,
+          "pc": 32783,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 114350,
+          "phase": 0,
+          "blocked": {
+            "start": 114362,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "delay1": {
+        "rpm": 8000,
+        "start": 500,
+        "delay": 1,
+        "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+        "steady": 17,
+        "wrong": 7,
+        "drops": 2,
+        "loss": {
+          "IC1": 9
+        },
+        "load": 67.29266666666666,
+        "oc1": {
+          "count": 35,
+          "total": 37218,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 7,
+          "total": 24917,
+          "max": 3753,
+          "min": 3512
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 151,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115459,
+            "i": 0
+          },
+          "prior": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 114626,
+            "i": 0
+          },
+          "clock": 115454,
+          "observed": 115460,
+          "pc": 32783,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 114350,
+          "phase": 0,
+          "blocked": {
+            "start": 114362,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "delay2": {
+        "rpm": 8000,
+        "start": 500,
+        "delay": 2,
+        "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+        "steady": 17,
+        "wrong": 7,
+        "drops": 2,
+        "loss": {
+          "IC1": 9
+        },
+        "load": 67.29266666666666,
+        "oc1": {
+          "count": 35,
+          "total": 37218,
+          "max": 1201,
+          "min": 952
+        },
+        "phase3": {
+          "count": 7,
+          "total": 24917,
+          "max": 3753,
+          "min": 3512
+        },
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 151,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115460,
+            "i": 0
+          },
+          "prior": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 114627,
+            "i": 0
+          },
+          "clock": 115454,
+          "observed": 115460,
+          "pc": 32783,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 114350,
+          "phase": 0,
+          "blocked": {
+            "start": 114362,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      }
+    }
+  ]
+}

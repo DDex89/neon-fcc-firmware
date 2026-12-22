@@ -1,0 +1,19 @@
+{
+  "unit": {
+    "cases": 9760,
+    "assertions": 19688,
+    "undefinedCases": 2499
+  },
+  "priorOpcodeAssertions": 1595,
+  "legacyISRAssertions": 4783,
+  "isolatedFullPhaseCases": 8,
+  "continuous": {
+    "total": 42,
+    "pass": 42,
+    "dispatches": 1344,
+    "wrong": 0,
+    "drops": 0,
+    "commands": 2352,
+    "edges": 2624
+  }
+}

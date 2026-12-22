@@ -1,0 +1,1080 @@
+{
+  "researchId": "FCC-C4/5007033/O2-SPARK-RAM-OWNERSHIP-49",
+  "scope": "Documentation completeness and cross-reference navigation only. Existing ECU metadata not modified; no calibration or physical-unit qualification.",
+  "sources": {
+    "manifest": {
+      "path": "enhanced/engine-test/rev-c3/calibration-manifest-RevC3.json",
+      "blob": "44fbbcde14956a9993d7adee3c3883b80893d5c1"
+    },
+    "xdf": {
+      "path": "enhanced/engine-test/rev-c3/FCC-Enhanced-5007033-Alpha-RevC3.xdf",
+      "blob": "0742dd264e10907b371c9dca5b72480e475c6426"
+    },
+    "english": {
+      "path": "docs/en/calibration_tables.md",
+      "blob": "ebb8be5c60d94109eb39d7c2db84c05d75255eea"
+    },
+    "russian": {
+      "path": "docs/ru/calibration_tables.md",
+      "blob": "63ca1c3268ffcaa5360e71f7e863ad49a0377fea"
+    }
+  },
+  "counts": {
+    "backlog": 81,
+    "manifestMatches": 81,
+    "bilingualReferenceCandidates": 22,
+    "noExactReferenceHit": 59,
+    "priority": 10,
+    "priorityBilingualCandidates": 7,
+    "priorityNoExactHit": 3
+  },
+  "rows": [
+    {
+      "xdfId": "0x1001",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1002",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1004",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1005",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1007",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1008",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1009",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1014",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1015",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x101b",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1026",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1027",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1028",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1029",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x102a",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x103a",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x103b",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x103d",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        265
+      ],
+      "russianReferenceLines": [
+        265
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 265,
+          "russianLine": 265,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x103e",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        266
+      ],
+      "russianReferenceLines": [
+        266
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 266,
+          "russianLine": 266,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x103f",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        226
+      ],
+      "russianReferenceLines": [
+        226
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 226,
+          "russianLine": 226,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1040",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        228
+      ],
+      "russianReferenceLines": [
+        228
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 228,
+          "russianLine": 228,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1041",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        182
+      ],
+      "russianReferenceLines": [
+        182
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 182,
+          "russianLine": 182,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1042",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1043",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1044",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1045",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        175
+      ],
+      "russianReferenceLines": [
+        175
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 175,
+          "russianLine": 175,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1046",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        176
+      ],
+      "russianReferenceLines": [
+        176
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 176,
+          "russianLine": 176,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1047",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        161
+      ],
+      "russianReferenceLines": [
+        161
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 161,
+          "russianLine": 161,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1048",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        104
+      ],
+      "russianReferenceLines": [
+        104
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 104,
+          "russianLine": 104,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1049",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        723
+      ],
+      "russianReferenceLines": [
+        723
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 723,
+          "russianLine": 723,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x104a",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        227
+      ],
+      "russianReferenceLines": [
+        227
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 227,
+          "russianLine": 227,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x104b",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        156
+      ],
+      "russianReferenceLines": [
+        156
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 156,
+          "russianLine": 156,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x104c",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        157
+      ],
+      "russianReferenceLines": [
+        157
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 157,
+          "russianLine": 157,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x104d",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        158
+      ],
+      "russianReferenceLines": [
+        158
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 158,
+          "russianLine": 158,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x104e",
+      "missingDescription": true,
+      "rawUnit": false,
+      "englishReferenceLines": [
+        159
+      ],
+      "russianReferenceLines": [
+        159
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 159,
+          "russianLine": 159,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x104f",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [
+        103
+      ],
+      "russianReferenceLines": [
+        103
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 103,
+          "russianLine": 103,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1050",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1051",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1052",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1053",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1054",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1055",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1056",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1057",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1058",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1059",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x105a",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x105b",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x105c",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x105d",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x105e",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x105f",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1060",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1061",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1062",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1063",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1064",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1065",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1073",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [
+        312
+      ],
+      "russianReferenceLines": [
+        312
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 312,
+          "russianLine": 312,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1074",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [
+        316
+      ],
+      "russianReferenceLines": [
+        316
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 316,
+          "russianLine": 316,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": false
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1075",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [
+        317
+      ],
+      "russianReferenceLines": [
+        317
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 317,
+          "russianLine": 317,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": false
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1076",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [
+        318,
+        319
+      ],
+      "russianReferenceLines": [
+        318,
+        319
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 318,
+          "russianLine": 318,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        },
+        {
+          "englishLine": 319,
+          "russianLine": 319,
+          "identity": "contextual-only",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1077",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [
+        107
+      ],
+      "russianReferenceLines": [
+        107
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 107,
+          "russianLine": 107,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x1078",
+      "missingDescription": true,
+      "rawUnit": true,
+      "englishReferenceLines": [
+        492
+      ],
+      "russianReferenceLines": [
+        492
+      ],
+      "status": "bilingual-reference-candidate",
+      "semanticReview": "pending",
+      "referenceReview": [
+        {
+          "englishLine": 492,
+          "russianLine": 492,
+          "identity": "exact-name-column",
+          "bilingualFieldsConsistent": true,
+          "bothDescriptionsPresent": true
+        }
+      ]
+    },
+    {
+      "xdfId": "0x107d",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x107e",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x107f",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1080",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1081",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1083",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1084",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1085",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1086",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1087",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1089",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x108a",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x108b",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x108c",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x108e",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x108f",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    },
+    {
+      "xdfId": "0x1090",
+      "missingDescription": false,
+      "rawUnit": true,
+      "englishReferenceLines": [],
+      "russianReferenceLines": [],
+      "status": "no-exact-reference-hit",
+      "semanticReview": "pending"
+    }
+  ],
+  "limitations": [
+    "Exact token matches and line locations only. A match is not proof of semantics or units.",
+    "No absence claim for alternative names or other documentation sources.",
+    "No XDF changes, firmware execution or owner-row qualification."
+  ],
+  "referenceReview": {
+    "date": "2026-12-05",
+    "method": "Exact Name-column match against manifest; paired EN/RU document fields, nonempty descriptions only.",
+    "counts": {
+      "definitions": 22,
+      "matchedLinePairs": 23,
+      "exactNamePairs": 22,
+      "contextOnlyPairs": 1,
+      "exactPairsWithBothDescriptions": 20,
+      "exactPairsMissingDescription": 2,
+      "pairedFieldChecks": 161,
+      "pairedFieldFailures": 0
+    },
+    "limitations": [
+      "Text presence is not validation of meaning or physical units.",
+      "No calibration values, address mappings, formulas or firmware behavior changed."
+    ]
+  }
+}

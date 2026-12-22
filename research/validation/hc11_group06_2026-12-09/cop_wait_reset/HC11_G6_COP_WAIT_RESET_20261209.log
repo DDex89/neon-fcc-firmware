@@ -1,0 +1,30 @@
+HC11_G6_COP_WAIT_RESET_20261209
+Environment Linux x86_64; Node v22.16.0; Git 2.47.3
+Upstream 246a0a8aa927f2cdce9d70451a3419b50165c09f; remote group branch not found
+Local parent 63ae83cfe76dafd610fb9bb9f2583c17cb5d8570; local commit cf3bbbbb0742a79f8a9f83c9f2dde7c9c8fdabcb; clean branch ecu/06-hc11-emulator
+Previous archive HC11_G7_CPU_ADDRESS_TIMER_IRQ_20261209.zip SHA256 7c52232f899edf34f455357d9e1568ea344332a1a69b933e36a4ae3d2e85aa92 CRC PASS
+Original core and timer Git blobs matched upstream and parent after execution.
+Command (single native invocation): node --check tools/hc11e_cop_expiry_fixture.mjs && node --check tools/test_hc11e_cop_wait_reset_20261209.mjs && time node tools/test_hc11e_cop_wait_reset_20261209.mjs > /mnt/data/cop_trial_stdout.json
+Exit 0; two syntax checks passed; shell output real 0m0.143s user 0m0.152s sys 0m0.015s. No diagnostic error reported; stderr not independently redirected or hashed.
+Summary {"isolatedCases":12,"integrationCases":5,"resetHandoffs":5,"checks":{"isolated":60,"integration":115,"reused":60},"totalChecks":235}
+stdout SHA256 bf2386c387991661b8e0bba4286039bec46b000be489d2df32391b5972a5d6ba
+Source manifest {
+  "tools/verify_fcc_binary_isr.mjs": {
+    "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+    "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+  },
+  "tools/probe_fcc_audited_timing.mjs": {
+    "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+    "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+  },
+  "tools/hc11e_cop_expiry_fixture.mjs": {
+    "gitBlob": "75e45ca59b119062c0bf2ed93056482fedddd140",
+    "sha256": "54adbd09bbc660facd8637a87dfc06012154cb89d4235a3cd6da6846ab16b3c0"
+  },
+  "tools/test_hc11e_cop_wait_reset_20261209.mjs": {
+    "gitBlob": "4130e3ec253fbc94415e1bc050f21dbc557373a6",
+    "sha256": "1f8a8d0b03a3541b980cdb3efe426e5a458e8091234313257359b8bb5063d371"
+  }
+}
+--- complete native stdout ---
+{"isolatedCases":12,"integrationCases":5,"resetHandoffs":5,"checks":{"isolated":60,"integration":115,"reused":60},"totalChecks":235,"diagnostics":[{"rate":0,"phase":0,"deadline":32768,"oldTimer":{"clock":32768,"tcnt":32768,"div":1,"phase":0,"wraps":0},"event":{"cause":"cop","at":32768,"observed":32768},"postResetClock":9,"absolute":32777,"trace":[{"epoch":0,"kind":"instruction","end":12,"cost":12,"absolute":12},{"epoch":0,"kind":"wait","end":32767,"cost":32755,"absolute":32767},{"epoch":0,"kind":"wait","end":32768,"cost":1,"absolute":32768},{"epoch":1,"kind":"cpuReset","end":3,"cost":3,"absolute":32771,"cause":"cop","vector":65530},{"epoch":1,"kind":"instruction","end":5,"cost":2,"absolute":32773},{"epoch":1,"kind":"instruction","end":9,"cost":4,"absolute":32777}],"fixtureSha256":"bcfcf6c1e453643c7f2f084cceef5ba3fd22236527220b41bdd2d8fa43d5243c"},{"rate":1,"phase":0,"deadline":131072,"oldTimer":{"clock":131072,"tcnt":0,"div":1,"phase":0,"wraps":2},"event":{"cause":"cop","at":131072,"observed":131072},"postResetClock":9,"absolute":131081,"trace":[{"epoch":0,"kind":"instruction","end":12,"cost":12,"absolute":12},{"epoch":0,"kind":"wait","end":131071,"cost":131059,"absolute":131071},{"epoch":0,"kind":"wait","end":131072,"cost":1,"absolute":131072},{"epoch":1,"kind":"cpuReset","end":3,"cost":3,"absolute":131075,"cause":"cop","vector":65530},{"epoch":1,"kind":"instruction","end":5,"cost":2,"absolute":131077},{"epoch":1,"kind":"instruction","end":9,"cost":4,"absolute":131081}],"fixtureSha256":"bcfcf6c1e453643c7f2f084cceef5ba3fd22236527220b41bdd2d8fa43d5243c"},{"rate":2,"phase":0,"deadline":524288,"oldTimer":{"clock":524288,"tcnt":0,"div":1,"phase":0,"wraps":8},"event":{"cause":"cop","at":524288,"observed":524288},"postResetClock":9,"absolute":524297,"trace":[{"epoch":0,"kind":"instruction","end":12,"cost":12,"absolute":12},{"epoch":0,"kind":"wait","end":524287,"cost":524275,"absolute":524287},{"epoch":0,"kind":"wait","end":524288,"cost":1,"absolute":524288},{"epoch":1,"kind":"cpuReset","end":3,"cost":3,"absolute":524291,"cause":"cop","vector":65530},{"epoch":1,"kind":"instruction","end":5,"cost":2,"absolute":524293},{"epoch":1,"kind":"instruction","end":9,"cost":4,"absolute":524297}],"fixtureSha256":"bcfcf6c1e453643c7f2f084cceef5ba3fd22236527220b41bdd2d8fa43d5243c"},{"rate":3,"phase":0,"deadline":2097152,"oldTimer":{"clock":2097152,"tcnt":0,"div":1,"phase":0,"wraps":32},"event":{"cause":"cop","at":2097152,"observed":2097152},"postResetClock":9,"absolute":2097161,"trace":[{"epoch":0,"kind":"instruction","end":12,"cost":12,"absolute":12},{"epoch":0,"kind":"wait","end":2097151,"cost":2097139,"absolute":2097151},{"epoch":0,"kind":"wait","end":2097152,"cost":1,"absolute":2097152},{"epoch":1,"kind":"cpuReset","end":3,"cost":3,"absolute":2097155,"cause":"cop","vector":65530},{"epoch":1,"kind":"instruction","end":5,"cost":2,"absolute":2097157},{"epoch":1,"kind":"instruction","end":9,"cost":4,"absolute":2097161}],"fixtureSha256":"bcfcf6c1e453643c7f2f084cceef5ba3fd22236527220b41bdd2d8fa43d5243c"},{"rate":0,"phase":32767,"deadline":65535,"oldTimer":{"clock":65535,"tcnt":65535,"div":1,"phase":0,"wraps":0},"event":{"cause":"cop","at":65535,"observed":65535},"postResetClock":9,"absolute":65544,"trace":[{"epoch":0,"kind":"instruction","end":12,"cost":12,"absolute":12},{"epoch":0,"kind":"wait","end":65534,"cost":65522,"absolute":65534},{"epoch":0,"kind":"wait","end":65535,"cost":1,"absolute":65535},{"epoch":1,"kind":"cpuReset","end":3,"cost":3,"absolute":65538,"cause":"cop","vector":65530},{"epoch":1,"kind":"instruction","end":5,"cost":2,"absolute":65540},{"epoch":1,"kind":"instruction","end":9,"cost":4,"absolute":65544}],"fixtureSha256":"bcfcf6c1e453643c7f2f084cceef5ba3fd22236527220b41bdd2d8fa43d5243c"}]}

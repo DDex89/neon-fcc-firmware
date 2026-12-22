@@ -1,0 +1,1052 @@
+{
+  "blob": "992d67d6f33a66fef6a0727c5088f18ee46cb94a",
+  "resetOpcodeAssertions": 66060,
+  "regression": {
+    "context": 10,
+    "adc": 20,
+    "extra": 2123,
+    "isr": 4783,
+    "old": 1595,
+    "division": 19688,
+    "scheduler": 1543,
+    "isolated": 8,
+    "main": 3,
+    "continuous": 42
+  },
+  "equalBoundaries": 260,
+  "common": 260,
+  "runs": [
+    {
+      "entry": 36331,
+      "remainder": null,
+      "limit": 260,
+      "latency": 4,
+      "completed": 3,
+      "error": "Error: FDIV indeterminate D @6175 D=42752 X=42752",
+      "last": 24949,
+      "boot": {
+        "a": 49,
+        "b": 70,
+        "x": 4096,
+        "y": 51365,
+        "sp": 1279,
+        "pc": 37504,
+        "cc": 201,
+        "steps": 12804,
+        "baro": 167,
+        "map": 167,
+        "battery": 147,
+        "coolant": 255,
+        "charge": 177
+      },
+      "calls": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "returns": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exceptions": [
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ],
+      "conversions": 19,
+      "wraps": 0,
+      "state": {
+        "a": 167,
+        "b": 0,
+        "x": 65535,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24950,
+        "cc": 194,
+        "steps": 32291
+      }
+    },
+    {
+      "entry": 36331,
+      "remainder": 0,
+      "limit": 260,
+      "latency": 4,
+      "completed": 260,
+      "error": null,
+      "last": 37575,
+      "boot": {
+        "a": 49,
+        "b": 70,
+        "x": 4096,
+        "y": 51365,
+        "sp": 1279,
+        "pc": 37504,
+        "cc": 201,
+        "steps": 12804,
+        "baro": 167,
+        "map": 167,
+        "battery": 147,
+        "coolant": 255,
+        "charge": 177
+      },
+      "calls": [
+        130,
+        65,
+        33,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "returns": [
+        130,
+        65,
+        33,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "exceptions": [
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ],
+      "conversions": 828,
+      "wraps": 21,
+      "state": {
+        "a": 133,
+        "b": 154,
+        "x": 1182,
+        "y": 54955,
+        "sp": 1279,
+        "pc": 37504,
+        "cc": 201,
+        "steps": 1410564
+      }
+    },
+    {
+      "entry": 36331,
+      "remainder": 65535,
+      "limit": 260,
+      "latency": 4,
+      "completed": 260,
+      "error": null,
+      "last": 37575,
+      "boot": {
+        "a": 49,
+        "b": 70,
+        "x": 4096,
+        "y": 51365,
+        "sp": 1279,
+        "pc": 37504,
+        "cc": 201,
+        "steps": 12804,
+        "baro": 167,
+        "map": 167,
+        "battery": 147,
+        "coolant": 255,
+        "charge": 177
+      },
+      "calls": [
+        130,
+        65,
+        33,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "returns": [
+        130,
+        65,
+        33,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "exceptions": [
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ],
+      "conversions": 828,
+      "wraps": 21,
+      "state": {
+        "a": 133,
+        "b": 154,
+        "x": 1182,
+        "y": 54955,
+        "sp": 1279,
+        "pc": 37504,
+        "cc": 201,
+        "steps": 1410564
+      }
+    },
+    {
+      "entry": 36331,
+      "remainder": 42330,
+      "limit": 260,
+      "latency": 4,
+      "completed": 260,
+      "error": null,
+      "last": 37575,
+      "boot": {
+        "a": 49,
+        "b": 70,
+        "x": 4096,
+        "y": 51365,
+        "sp": 1279,
+        "pc": 37504,
+        "cc": 201,
+        "steps": 12804,
+        "baro": 167,
+        "map": 167,
+        "battery": 147,
+        "coolant": 255,
+        "charge": 177
+      },
+      "calls": [
+        130,
+        65,
+        33,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "returns": [
+        130,
+        65,
+        33,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "exceptions": [
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        },
+        {
+          "op": 3,
+          "loc": 24949,
+          "dividend": 42752,
+          "divisor": 42752,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ],
+      "conversions": 828,
+      "wraps": 21,
+      "state": {
+        "a": 133,
+        "b": 154,
+        "x": 1182,
+        "y": 54955,
+        "sp": 1279,
+        "pc": 37504,
+        "cc": 201,
+        "steps": 1410564
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"witnessCases":256,"cpuCases":512,"unknownReads":512,"frames":512,"instructions":11264,"cycles":33792,"counts":{"isolated":2579,"guards":777,"cpu":4094,"clock":11264},"total":18714,"diagnosticSha256":"953ea919066e5203cdaf5d5e11a5a184091d25bfda135030b9aaea0fa590ea37"}

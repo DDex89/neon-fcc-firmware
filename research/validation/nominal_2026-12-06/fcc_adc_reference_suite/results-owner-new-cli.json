@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "provenance": "Structured transcription of owner-uploaded fcc_adc_new_cli_report.json; separately supplied console EXIT CODE: 0. Original upload byte identity not asserted.",
+  "runnerCommit": "ae56a17d4a59f3d04cd011f816a0f5841ed1576c",
+  "runnerBlob": "7f911938fd01e6a58e44381cbe842060c36cae19",
+  "exitCode": 0,
+  "report": {
+    "status": "PASS",
+    "node": "v24.22.1",
+    "verifiedFiles": 13,
+    "modules": [
+      {
+        "module": "thermal_composition.cjs",
+        "status": "PASS",
+        "assertions": 1542,
+        "reportFieldsCompared": 1559
+      },
+      {
+        "module": "joint_warmup_reference.cjs",
+        "status": "PASS",
+        "assertions": 5664,
+        "reportFieldsCompared": 2859
+      },
+      {
+        "module": "warmup_dependence.cjs",
+        "status": "PASS",
+        "assertions": 1590,
+        "reportFieldsCompared": 2915
+      },
+      {
+        "module": "starting_temperature_reference.cjs",
+        "status": "PASS",
+        "assertions": 3092,
+        "reportFieldsCompared": 3123
+      },
+      {
+        "module": "starting_coefficients.cjs",
+        "status": "PASS",
+        "assertions": 285322,
+        "reportFieldsCompared": 34951
+      },
+      {
+        "module": "start_run_selection_reference.cjs",
+        "status": "PASS",
+        "assertions": 895112,
+        "reportFieldsCompared": 63
+      }
+    ],
+    "totalAssertions": 1192322,
+    "reportFieldsCompared": 45470,
+    "newMathematicalCoverage": 0,
+    "newNativeCoverage": 0
+  },
+  "referenceChecks": [
+    {
+      "module": "thermal_composition.cjs",
+      "expectedAssertions": 1542,
+      "expectedFields": 1559,
+      "evidenceBlob": "9545281844e2c947d9724fa14c1098cc38540418",
+      "pass": true
+    },
+    {
+      "module": "joint_warmup_reference.cjs",
+      "expectedAssertions": 5664,
+      "expectedFields": 2859,
+      "evidenceBlob": "eb4cdb15ffb122c809d3822acf74bd81d9ab43f8",
+      "pass": true
+    },
+    {
+      "module": "warmup_dependence.cjs",
+      "expectedAssertions": 1590,
+      "expectedFields": 2915,
+      "evidenceBlob": "15496056aec6ee96e6b3babd3fa501ece4b94800",
+      "pass": true
+    },
+    {
+      "module": "starting_temperature_reference.cjs",
+      "expectedAssertions": 3092,
+      "expectedFields": 3123,
+      "evidenceBlob": "aa2f31f5528ac150ffb3e8cd0495856302a1dec7",
+      "pass": true
+    },
+    {
+      "module": "starting_coefficients.cjs",
+      "expectedAssertions": 285322,
+      "expectedFields": 34951,
+      "evidenceBlob": "f511a437056ee422d65135d8e6f6d6a8b43f90f2",
+      "pass": true
+    },
+    {
+      "module": "start_run_selection_reference.cjs",
+      "expectedAssertions": 895112,
+      "expectedFields": 63,
+      "evidenceBlob": "dc03c2cf9d7cd851c824df556686377344681561",
+      "pass": true
+    }
+  ],
+  "accounting": "Owner-host independent CLI replay, no new mathematical or native coverage. 13 file checks reported by runner; bootstrap runner hash check not present in uploaded JSON."
+}

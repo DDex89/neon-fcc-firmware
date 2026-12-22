@@ -1,0 +1,172 @@
+{
+  "scope": "synthetic HC11 only",
+  "node": "v22.16.0",
+  "blobs": {
+    "verify_fcc_binary_isr.mjs": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+    "hc11_boundary_arbitration.mjs": "d6b7aefa9de310e8bb260d18b5f3cb9f3e46b800",
+    "run_hc11_synthetic_regression.mjs": "f9f14d6de7b0a7962752d785984ff21f76483a47",
+    "probe_hc11_synthetic_indexed_memory.mjs": "c8b2c3879f4b80b4abcc69bf1ad82bdc12dadf7a",
+    "probe_hc11_synthetic_indexed_context.mjs": "8ead94f53dae56113963ea95ec0c2d898034a67b",
+    "probe_hc11_synthetic_nested_index.mjs": "51eb5d158f7aba843ce809999f9b0e223c1b4405",
+    "probe_hc11_ccr_context_fixture.mjs": "910d0a9ec1d4929fa3f30bda6bd50ddd10cc4452",
+    "verify_hc11_core_regular.mjs": "58e8ba95a3cb1a829fe4e069b852713e2cf75fc9",
+    "verify_hc11_daa_swi.mjs": "9157a0dd8d3f8e7d3712cf458c40c7ceeb495df5",
+    "verify_hc11_low_power.mjs": "7f3cce83d0777203de2e00b39b2f5a9131ccdb15",
+    "verify_hc11_opcode_inventory.mjs": "163ef48fe265711c675f69eb9b9e4f327744a54d",
+    "verify_hc11_byte_alu_matrix.mjs": "f803785062794369c77f6ae18e50ef47763b8d73",
+    "verify_hc11_word_matrix.mjs": "cd59d51b9037d9b348987e4fbefd2cec96b703e0",
+    "verify_hc11_unary_matrix.mjs": "02e4091b581946a6269436c3506055dca253f1ce",
+    "verify_hc11_inherent_matrix.mjs": "7126b1a9390031cfab99a99107e166ca59e3f4d6",
+    "verify_hc11_bit_branch_matrix.mjs": "eedec2c498c8380463d3ba660eb5187af8c8c4f5",
+    "verify_hc11_cpu_only.mjs": "74282b75940831dccfca78dd44be73c72114c3aa",
+    "verify_hc11_stack_control_matrix.mjs": "22200d842e1405114acdbd757eb2f10e4ae994d6",
+    "verify_hc11_irq_reset_boundary.mjs": "879e147d3788ebb3b286587c9f3f973dbdf40b52",
+    "verify_hc11_timed_helpers.mjs": "76a9380d740c1ceec3b77408d352d09ad7e3df79",
+    "verify_hc11_boundary_arbitration.mjs": "9c5aca48dc76d65cb7e79cdb5a444e9ec5c1fd3f",
+    "verify_hc11_boundary_service.mjs": "f1e86b8cfb9148b2d2e2cbfc3fe67e81539ab25f",
+    "verify_hc11_logical_bus_order.mjs": "168fcedf19466220386960c2aeddbfa329dfce9f",
+    "verify_hc11_frame_order.mjs": "3b0f400d58983df268d600ff5bd67daa36c113ff",
+    "verify_hc11_decode_contract.mjs": "4805091b12c075dbc5caa4aba405984aab5e8a89",
+    "hc11_synthetic_regression_contract.mjs": "29d6a4d4364fff75dedef1f248ae9cebba10c58f"
+  },
+  "results": [
+    {
+      "name": "probe_hc11_synthetic_indexed_memory",
+      "cases": 61260,
+      "checks": 428820,
+      "failures": 0
+    },
+    {
+      "name": "probe_hc11_synthetic_indexed_context",
+      "cases": 125952,
+      "checks": 498688,
+      "failures": 0
+    },
+    {
+      "name": "probe_hc11_synthetic_nested_index",
+      "cases": 534368,
+      "checks": 1126816,
+      "failures": 0
+    },
+    {
+      "name": "probe_hc11_ccr_context_fixture",
+      "cases": 10240,
+      "checks": 28672,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_core_regular",
+      "cases": 98360,
+      "checks": 491632,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_daa_swi",
+      "cases": 20768,
+      "checks": 84608,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_low_power",
+      "cases": 4612,
+      "checks": 48964,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_opcode_inventory",
+      "cases": 1020,
+      "checks": 3060,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_byte_alu_matrix",
+      "cases": 6635520,
+      "checks": 39813120,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_word_matrix",
+      "cases": 6302376,
+      "checks": 31511880,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_unary_matrix",
+      "cases": 4128768,
+      "checks": 20119552,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_inherent_matrix",
+      "cases": 2359296,
+      "checks": 7077888,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_bit_branch_matrix",
+      "cases": 7340032,
+      "checks": 25165824,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_cpu_only",
+      "cases": 3,
+      "checks": 9,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_stack_control_matrix",
+      "cases": 582912,
+      "checks": 1883648,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_irq_reset_boundary",
+      "cases": 22144,
+      "checks": 145923,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_timed_helpers",
+      "cases": 1793,
+      "checks": 6403,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_boundary_arbitration",
+      "cases": 8388608,
+      "checks": 8388613,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_boundary_service",
+      "cases": 26112,
+      "checks": 98688,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_logical_bus_order",
+      "cases": 1876,
+      "checks": 9212,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_frame_order",
+      "cases": 4355,
+      "checks": 20483,
+      "failures": 0
+    },
+    {
+      "name": "verify_hc11_decode_contract",
+      "cases": 1024,
+      "checks": 1040,
+      "failures": 0
+    }
+  ],
+  "total": {
+    "suites": 22,
+    "cases": 36651399,
+    "checks": 136953543,
+    "failures": 0
+  }
+}

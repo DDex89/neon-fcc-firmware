@@ -1,0 +1,247 @@
+{
+  "blob": "992d67d6f33a66fef6a0727c5088f18ee46cb94a",
+  "extraOpcodeAssertions": 2123,
+  "contextAssertions": 10,
+  "adcAssertions": 20,
+  "legacyISRAssertions": 4783,
+  "legacyOpcodeAssertions": 1595,
+  "divisionAssertions": 19688,
+  "isolatedFullPhaseCases": 8,
+  "continuousSequencePass": 42,
+  "mainCall": [
+    {
+      "latency": 4,
+      "completed": true,
+      "stackRestored": true,
+      "error": null,
+      "state": {
+        "a": 1,
+        "b": 147,
+        "x": 276,
+        "y": 1024,
+        "sp": 1279,
+        "pc": 37506,
+        "cc": 1,
+        "steps": 3056
+      },
+      "uniquePCs": 1821,
+      "conversions": [
+        {
+          "control": 16,
+          "mux": 0,
+          "values": [
+            81,
+            147,
+            112,
+            56
+          ],
+          "due": 70,
+          "step": 70
+        },
+        {
+          "control": 20,
+          "mux": 1,
+          "values": [
+            45,
+            89,
+            133,
+            177
+          ],
+          "due": 125,
+          "step": 125
+        },
+        {
+          "control": 16,
+          "mux": 1,
+          "values": [
+            81,
+            147,
+            112,
+            56
+          ],
+          "due": 2833,
+          "step": 2833
+        }
+      ],
+      "earlyResultReads": [],
+      "watchdogWrites": [
+        {
+          "step": 31,
+          "p": 4154,
+          "v": 85
+        },
+        {
+          "step": 32,
+          "p": 4154,
+          "v": 170
+        },
+        {
+          "step": 1881,
+          "p": 4154,
+          "v": 85
+        },
+        {
+          "step": 1883,
+          "p": 4154,
+          "v": 170
+        }
+      ]
+    },
+    {
+      "latency": 16,
+      "completed": true,
+      "stackRestored": true,
+      "error": null,
+      "state": {
+        "a": 1,
+        "b": 147,
+        "x": 276,
+        "y": 1024,
+        "sp": 1279,
+        "pc": 37506,
+        "cc": 1,
+        "steps": 3068
+      },
+      "uniquePCs": 1821,
+      "conversions": [
+        {
+          "control": 16,
+          "mux": 0,
+          "values": [
+            81,
+            147,
+            112,
+            56
+          ],
+          "due": 82,
+          "step": 82
+        },
+        {
+          "control": 20,
+          "mux": 1,
+          "values": [
+            45,
+            89,
+            133,
+            177
+          ],
+          "due": 137,
+          "step": 137
+        },
+        {
+          "control": 16,
+          "mux": 1,
+          "values": [
+            81,
+            147,
+            112,
+            56
+          ],
+          "due": 2857,
+          "step": 2857
+        }
+      ],
+      "earlyResultReads": [],
+      "watchdogWrites": [
+        {
+          "step": 31,
+          "p": 4154,
+          "v": 85
+        },
+        {
+          "step": 32,
+          "p": 4154,
+          "v": 170
+        },
+        {
+          "step": 1893,
+          "p": 4154,
+          "v": 85
+        },
+        {
+          "step": 1895,
+          "p": 4154,
+          "v": 170
+        }
+      ]
+    },
+    {
+      "latency": 40,
+      "completed": true,
+      "stackRestored": true,
+      "error": null,
+      "state": {
+        "a": 1,
+        "b": 147,
+        "x": 276,
+        "y": 1024,
+        "sp": 1279,
+        "pc": 37506,
+        "cc": 1,
+        "steps": 3092
+      },
+      "uniquePCs": 1821,
+      "conversions": [
+        {
+          "control": 16,
+          "mux": 0,
+          "values": [
+            81,
+            147,
+            112,
+            56
+          ],
+          "due": 106,
+          "step": 106
+        },
+        {
+          "control": 20,
+          "mux": 1,
+          "values": [
+            45,
+            89,
+            133,
+            177
+          ],
+          "due": 161,
+          "step": 161
+        },
+        {
+          "control": 16,
+          "mux": 1,
+          "values": [
+            81,
+            147,
+            112,
+            56
+          ],
+          "due": 2905,
+          "step": 2905
+        }
+      ],
+      "earlyResultReads": [],
+      "watchdogWrites": [
+        {
+          "step": 31,
+          "p": 4154,
+          "v": 85
+        },
+        {
+          "step": 32,
+          "p": 4154,
+          "v": 170
+        },
+        {
+          "step": 1917,
+          "p": 4154,
+          "v": 85
+        },
+        {
+          "step": 1919,
+          "p": 4154,
+          "v": 170
+        }
+      ]
+    }
+  ]
+}

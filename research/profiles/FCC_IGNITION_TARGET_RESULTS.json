@@ -1,0 +1,1627 @@
+{
+  "checks": 8,
+  "multiAngle": {
+    "note": "Eight 40-cycle integration runs executed separately in this turn (legacy vs wordBus, masked vs virtual CKP+CMP). Selected metrics transcribed.",
+    "rows": [
+      {
+        "start": 119,
+        "variant": "masked",
+        "wordBus": false,
+        "loss": 7,
+        "drops": 3,
+        "error": "FDIV"
+      },
+      {
+        "start": 119,
+        "variant": "masked",
+        "wordBus": true,
+        "loss": 7,
+        "drops": 3,
+        "error": "FDIV"
+      },
+      {
+        "start": 119,
+        "variant": "ckpCmp",
+        "wordBus": false,
+        "loss": 0,
+        "drops": 0,
+        "error": null
+      },
+      {
+        "start": 119,
+        "variant": "ckpCmp",
+        "wordBus": true,
+        "loss": 0,
+        "drops": 0,
+        "error": null
+      },
+      {
+        "start": 500,
+        "variant": "masked",
+        "wordBus": false,
+        "loss": 6,
+        "drops": 4,
+        "error": "FDIV"
+      },
+      {
+        "start": 500,
+        "variant": "masked",
+        "wordBus": true,
+        "loss": 5,
+        "drops": 4,
+        "error": "FDIV"
+      },
+      {
+        "start": 500,
+        "variant": "ckpCmp",
+        "wordBus": false,
+        "loss": 0,
+        "drops": 0,
+        "error": null
+      },
+      {
+        "start": 500,
+        "variant": "ckpCmp",
+        "wordBus": true,
+        "loss": 0,
+        "drops": 0,
+        "error": null
+      }
+    ]
+  },
+  "rows": [
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": null
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 81.7925625,
+      "channels": {
+        "3": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 0,
+          "forcedFalls": 0,
+          "plans": 228,
+          "replaced": 152,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 76,
+          "early": 0,
+          "late": 0,
+          "errorCycles": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.938,
+            "max": 3.938,
+            "mean": 3.937999999999994,
+            "p95": 3.938
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 360,
+            "max": 360,
+            "mean": 360,
+            "p95": 360
+          },
+          "samples": [
+            {
+              "ch": 3,
+              "cycle": 188715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 156.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 187707,
+                "target": 47193,
+                "tcnt": 46941,
+                "div": 4,
+                "targetCycle": 188715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 3,
+              "cycle": 208715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 516.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 207758,
+                "target": 52193,
+                "tcnt": 51953,
+                "div": 4,
+                "targetCycle": 208715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 3,
+              "cycle": 228715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 156.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 227706,
+                "target": 57193,
+                "tcnt": 56940,
+                "div": 4,
+                "targetCycle": 228715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            }
+          ],
+          "unmatchedSamples": []
+        },
+        "5": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 0,
+          "forcedFalls": 0,
+          "plans": 228,
+          "replaced": 152,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 76,
+          "early": 0,
+          "late": 0,
+          "errorCycles": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.938,
+            "max": 3.938,
+            "mean": 3.937999999999994,
+            "p95": 3.938
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 360,
+            "max": 360,
+            "mean": 360,
+            "p95": 360
+          },
+          "samples": [
+            {
+              "ch": 5,
+              "cycle": 198715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 336.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 197752,
+                "target": 49693,
+                "tcnt": 49452,
+                "div": 4,
+                "targetCycle": 198715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 5,
+              "cycle": 218715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 696.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 217684,
+                "target": 54693,
+                "tcnt": 54435,
+                "div": 4,
+                "targetCycle": 218715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 5,
+              "cycle": 238715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 336.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 237749,
+                "target": 59693,
+                "tcnt": 59451,
+                "div": 4,
+                "targetCycle": 238715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            }
+          ],
+          "unmatchedSamples": []
+        }
+      },
+      "traceCounts": {
+        "plans": 456,
+        "edges": 304
+      }
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 81.796125,
+      "channels": {
+        "3": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 0,
+          "forcedFalls": 0,
+          "plans": 228,
+          "replaced": 151,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 76,
+          "early": 0,
+          "late": 0,
+          "errorCycles": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.938,
+            "max": 3.938,
+            "mean": 3.937999999999994,
+            "p95": 3.938
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 360,
+            "max": 360,
+            "mean": 360,
+            "p95": 360
+          },
+          "samples": [
+            {
+              "ch": 3,
+              "cycle": 188715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 156.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 187704,
+                "target": 47193,
+                "tcnt": 46940,
+                "div": 4,
+                "targetCycle": 188715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 3,
+              "cycle": 208715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 516.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 207815,
+                "target": 52193,
+                "tcnt": 51968,
+                "div": 4,
+                "targetCycle": 208715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 3,
+              "cycle": 228715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 156.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 227707,
+                "target": 57193,
+                "tcnt": 56941,
+                "div": 4,
+                "targetCycle": 228715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            }
+          ],
+          "unmatchedSamples": []
+        },
+        "5": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 0,
+          "forcedFalls": 0,
+          "plans": 228,
+          "replaced": 152,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 76,
+          "early": 0,
+          "late": 0,
+          "errorCycles": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.938,
+            "max": 3.938,
+            "mean": 3.937999999999994,
+            "p95": 3.938
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 360,
+            "max": 360,
+            "mean": 360,
+            "p95": 360
+          },
+          "samples": [
+            {
+              "ch": 5,
+              "cycle": 198715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 336.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 197750,
+                "target": 49693,
+                "tcnt": 49451,
+                "div": 4,
+                "targetCycle": 198715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 5,
+              "cycle": 218715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 696.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 217684,
+                "target": 54693,
+                "tcnt": 54435,
+                "div": 4,
+                "targetCycle": 218715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 5,
+              "cycle": 238715,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 336.8699999999999,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 237750,
+                "target": 59693,
+                "tcnt": 59451,
+                "div": 4,
+                "targetCycle": 238715,
+                "advanceRaw": 41,
+                "replaced": true
+              },
+              "errorCycles": 0
+            }
+          ],
+          "unmatchedSamples": []
+        }
+      },
+      "traceCounts": {
+        "plans": 456,
+        "edges": 304
+      }
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": null
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 89.74263429457322,
+      "channels": {
+        "3": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 0,
+          "forcedFalls": 0,
+          "plans": 228,
+          "replaced": 152,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 76,
+          "early": 0,
+          "late": 0,
+          "errorCycles": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.776,
+            "max": 3.924,
+            "mean": 3.917315789473685,
+            "p95": 3.924
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 354.816,
+            "max": 360.0432,
+            "mean": 359.931264,
+            "p95": 360.0432
+          },
+          "samples": [
+            {
+              "ch": 3,
+              "cycle": 180859,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 161.0082,
+              "highCycles": 7824,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 179912,
+                "target": 45229,
+                "tcnt": 44992,
+                "div": 4,
+                "targetCycle": 180859,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 3,
+              "cycle": 199039,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 520.9721999999999,
+              "highCycles": 7812,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 198105,
+                "target": 49774,
+                "tcnt": 49540,
+                "div": 4,
+                "targetCycle": 199039,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 3,
+              "cycle": 217223,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 161.01540000000023,
+              "highCycles": 7824,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 216234,
+                "target": 54320,
+                "tcnt": 54072,
+                "div": 4,
+                "targetCycle": 217223,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": 0
+            }
+          ],
+          "unmatchedSamples": []
+        },
+        "5": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 0,
+          "forcedFalls": 0,
+          "plans": 228,
+          "replaced": 152,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 76,
+          "early": 0,
+          "late": 0,
+          "errorCycles": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "p95": 0
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.906,
+            "max": 3.924,
+            "mean": 3.9191842105263164,
+            "p95": 3.924
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 354.8952,
+            "max": 360.0432,
+            "mean": 359.93232,
+            "p95": 360.0432
+          },
+          "samples": [
+            {
+              "ch": 5,
+              "cycle": 189947,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 340.9505999999999,
+              "highCycles": 7812,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 189006,
+                "target": 47501,
+                "tcnt": 47265,
+                "div": 4,
+                "targetCycle": 189947,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 5,
+              "cycle": 208131,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 700.9938000000002,
+              "highCycles": 7812,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 207123,
+                "target": 52047,
+                "tcnt": 51795,
+                "div": 4,
+                "targetCycle": 208131,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 5,
+              "cycle": 226311,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65512,
+              "phaseDeg": 340.95780000000013,
+              "highCycles": 7812,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 225370,
+                "target": 56592,
+                "tcnt": 56356,
+                "div": 4,
+                "targetCycle": 226311,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": 0
+            }
+          ],
+          "unmatchedSamples": []
+        }
+      },
+      "traceCounts": {
+        "plans": 456,
+        "edges": 304
+      }
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 89.75803429938571,
+      "channels": {
+        "3": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 0,
+          "forcedFalls": 1,
+          "plans": 228,
+          "replaced": 151,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 74,
+          "early": 2,
+          "late": 0,
+          "errorCycles": {
+            "n": 76,
+            "min": -132,
+            "max": 0,
+            "mean": -3.210526315789474,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 2.6136,
+            "mean": 0.06356842105263158,
+            "p95": 0
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.776,
+            "max": 3.924,
+            "mean": 3.917157894736843,
+            "p95": 3.924
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 355.2912,
+            "max": 360.0432,
+            "mean": 359.931264,
+            "p95": 360.0432
+          },
+          "samples": [
+            {
+              "ch": 3,
+              "cycle": 180859,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 161.0082,
+              "highCycles": 7824,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 180040,
+                "target": 45229,
+                "tcnt": 45024,
+                "div": 4,
+                "targetCycle": 180859,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 3,
+              "cycle": 199039,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 520.9721999999999,
+              "highCycles": 7812,
+              "plan": {
+                "pc": 33448,
+                "phase": 2,
+                "ch": 3,
+                "cycle": 198965,
+                "target": 49802,
+                "tcnt": 49755,
+                "div": 4,
+                "targetCycle": 199151,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": -112
+            },
+            {
+              "ch": 3,
+              "cycle": 217199,
+              "kind": "force",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 160.5401999999999,
+              "highCycles": 7800,
+              "plan": {
+                "pc": 33448,
+                "phase": 2,
+                "ch": 3,
+                "cycle": 217095,
+                "target": 54347,
+                "tcnt": 54288,
+                "div": 4,
+                "targetCycle": 217331,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": -132
+            }
+          ],
+          "unmatchedSamples": []
+        },
+        "5": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 0,
+          "forcedFalls": 1,
+          "plans": 228,
+          "replaced": 151,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 73,
+          "early": 3,
+          "late": 0,
+          "errorCycles": {
+            "n": 76,
+            "min": -156,
+            "max": 0,
+            "mean": -5,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 3.0888,
+            "mean": 0.099,
+            "p95": 0
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.882,
+            "max": 3.924,
+            "mean": 3.9188684210526326,
+            "p95": 3.924
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 354.8952,
+            "max": 360.9144,
+            "mean": 359.93232000000006,
+            "p95": 360.0432
+          },
+          "samples": [
+            {
+              "ch": 5,
+              "cycle": 189947,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 340.9505999999999,
+              "highCycles": 7812,
+              "plan": {
+                "pc": 33448,
+                "phase": 2,
+                "ch": 5,
+                "cycle": 189862,
+                "target": 47529,
+                "tcnt": 47479,
+                "div": 4,
+                "targetCycle": 190059,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": -112
+            },
+            {
+              "ch": 5,
+              "cycle": 208083,
+              "kind": "force",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 700.0434,
+              "highCycles": 7764,
+              "plan": {
+                "pc": 33448,
+                "phase": 2,
+                "ch": 5,
+                "cycle": 207979,
+                "target": 52074,
+                "tcnt": 52009,
+                "div": 4,
+                "targetCycle": 208239,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": -156
+            },
+            {
+              "ch": 5,
+              "cycle": 226311,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 340.95780000000013,
+              "highCycles": 7812,
+              "plan": {
+                "pc": 33448,
+                "phase": 2,
+                "ch": 5,
+                "cycle": 226229,
+                "target": 56620,
+                "tcnt": 56571,
+                "div": 4,
+                "targetCycle": 226423,
+                "advanceRaw": 29,
+                "replaced": true
+              },
+              "errorCycles": -112
+            }
+          ],
+          "unmatchedSamples": []
+        }
+      },
+      "traceCounts": {
+        "plans": 456,
+        "edges": 304
+      }
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": null
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+      "phase": 0,
+      "wrong": 0,
+      "drops": 3,
+      "loss": {
+        "IC1": 6
+      },
+      "load": 94.04892695972651,
+      "channels": {
+        "3": {
+          "rises": 69,
+          "falls": 70,
+          "forcedRises": 26,
+          "forcedFalls": 29,
+          "plans": 210,
+          "replaced": 140,
+          "matched": 70,
+          "unmatched": 0,
+          "exactTarget": 40,
+          "early": 12,
+          "late": 18,
+          "errorCycles": {
+            "n": 70,
+            "min": -76,
+            "max": 76,
+            "mean": 5.542857142857143,
+            "p95": 76
+          },
+          "absErrorDeg": {
+            "n": 70,
+            "min": 0,
+            "max": 1.824,
+            "mean": 0.5938285714285714,
+            "p95": 1.824
+          },
+          "highMs": {
+            "n": 70,
+            "min": 0.512,
+            "max": 19.012,
+            "mean": 4.16617142857143,
+            "p95": 4.122
+          },
+          "fallGapDeg": {
+            "n": 69,
+            "min": 357.216,
+            "max": 1081.824,
+            "mean": 370.44591304347813,
+            "p95": 362.784
+          },
+          "samples": [
+            {
+              "ch": 3,
+              "cycle": 166571,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 157.70399999999995,
+              "highCycles": 8176,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 166157,
+                "target": 41657,
+                "tcnt": 41553,
+                "div": 4,
+                "targetCycle": 166571,
+                "advanceRaw": 38,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 3,
+              "cycle": 181523,
+              "kind": "force",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 516.5519999999999,
+              "highCycles": 7844,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 181389,
+                "target": 45407,
+                "tcnt": 45361,
+                "div": 4,
+                "targetCycle": 181571,
+                "advanceRaw": 38,
+                "replaced": true
+              },
+              "errorCycles": -48
+            },
+            {
+              "ch": 3,
+              "cycle": 196635,
+              "kind": "force",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 159.23999999999978,
+              "highCycles": 7956,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 196528,
+                "target": 49157,
+                "tcnt": 49146,
+                "div": 4,
+                "targetCycle": 196571,
+                "advanceRaw": 38,
+                "replaced": true
+              },
+              "errorCycles": 64
+            }
+          ],
+          "unmatchedSamples": []
+        },
+        "5": {
+          "rises": 71,
+          "falls": 70,
+          "forcedRises": 35,
+          "forcedFalls": 16,
+          "plans": 210,
+          "replaced": 140,
+          "matched": 70,
+          "unmatched": 0,
+          "exactTarget": 47,
+          "early": 10,
+          "late": 13,
+          "errorCycles": {
+            "n": 70,
+            "min": -52,
+            "max": 92,
+            "mean": 8.571428571428571,
+            "p95": 76
+          },
+          "absErrorDeg": {
+            "n": 70,
+            "min": 0,
+            "max": 2.208,
+            "mean": 0.34285714285714286,
+            "p95": 1.824
+          },
+          "highMs": {
+            "n": 70,
+            "min": 0.494,
+            "max": 11.458,
+            "mean": 4.0302571428571445,
+            "p95": 4.136
+          },
+          "fallGapDeg": {
+            "n": 69,
+            "min": 339.936,
+            "max": 721.824,
+            "mean": 365.2020869565217,
+            "p95": 362.112
+          },
+          "samples": [
+            {
+              "ch": 5,
+              "cycle": 174071,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 337.70399999999995,
+              "highCycles": 7892,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 173585,
+                "target": 43532,
+                "tcnt": 43410,
+                "div": 4,
+                "targetCycle": 174071,
+                "advanceRaw": 38,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 5,
+              "cycle": 189071,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 697.7040000000002,
+              "highCycles": 8244,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 188652,
+                "target": 47282,
+                "tcnt": 47177,
+                "div": 4,
+                "targetCycle": 189071,
+                "advanceRaw": 38,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 5,
+              "cycle": 204071,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 337.7040000000002,
+              "highCycles": 8156,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 203586,
+                "target": 51032,
+                "tcnt": 50910,
+                "div": 4,
+                "targetCycle": 204071,
+                "advanceRaw": 38,
+                "replaced": true
+              },
+              "errorCycles": 0
+            }
+          ],
+          "unmatchedSamples": []
+        }
+      },
+      "traceCounts": {
+        "plans": 420,
+        "edges": 280
+      }
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 96.381,
+      "channels": {
+        "3": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 11,
+          "forcedFalls": 3,
+          "plans": 228,
+          "replaced": 152,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 65,
+          "early": 9,
+          "late": 2,
+          "errorCycles": {
+            "n": 76,
+            "min": -68,
+            "max": 76,
+            "mean": -5.578947368421052,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 1.824,
+            "mean": 0.22736842105263155,
+            "p95": 1.632
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.836,
+            "max": 4.17,
+            "mean": 3.9745526315789514,
+            "p95": 4.166
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 355.104,
+            "max": 362.88,
+            "mean": 360.00128,
+            "p95": 361.152
+          },
+          "samples": [
+            {
+              "ch": 3,
+              "cycle": 166523,
+              "kind": "force",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 156.5519999999999,
+              "highCycles": 7844,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 166388,
+                "target": 41657,
+                "tcnt": 41611,
+                "div": 4,
+                "targetCycle": 166571,
+                "advanceRaw": 38,
+                "replaced": true
+              },
+              "errorCycles": -48
+            },
+            {
+              "ch": 3,
+              "cycle": 181643,
+              "kind": "force",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 519.432,
+              "highCycles": 7964,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 3,
+                "cycle": 181533,
+                "target": 45407,
+                "tcnt": 45397,
+                "div": 4,
+                "targetCycle": 181571,
+                "advanceRaw": 38,
+                "replaced": true
+              },
+              "errorCycles": 72
+            },
+            {
+              "ch": 3,
+              "cycle": 196731,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 161.54399999999987,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 33448,
+                "phase": 2,
+                "ch": 3,
+                "cycle": 196705,
+                "target": 49214,
+                "tcnt": 49190,
+                "div": 4,
+                "targetCycle": 196799,
+                "advanceRaw": 30,
+                "replaced": true
+              },
+              "errorCycles": -68
+            }
+          ],
+          "unmatchedSamples": []
+        },
+        "5": {
+          "rises": 76,
+          "falls": 76,
+          "forcedRises": 8,
+          "forcedFalls": 4,
+          "plans": 228,
+          "replaced": 152,
+          "matched": 76,
+          "unmatched": 0,
+          "exactTarget": 61,
+          "early": 14,
+          "late": 1,
+          "errorCycles": {
+            "n": 76,
+            "min": -72,
+            "max": 76,
+            "mean": -10.157894736842104,
+            "p95": 0
+          },
+          "absErrorDeg": {
+            "n": 76,
+            "min": 0,
+            "max": 1.824,
+            "mean": 0.29178947368421054,
+            "p95": 1.632
+          },
+          "highMs": {
+            "n": 76,
+            "min": 3.912,
+            "max": 4.166,
+            "mean": 3.966868421052635,
+            "p95": 4.154
+          },
+          "fallGapDeg": {
+            "n": 75,
+            "min": 354.912,
+            "max": 363.84,
+            "mean": 359.98592,
+            "p95": 361.248
+          },
+          "samples": [
+            {
+              "ch": 5,
+              "cycle": 174071,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 337.70399999999995,
+              "highCycles": 8244,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 173659,
+                "target": 43532,
+                "tcnt": 43429,
+                "div": 4,
+                "targetCycle": 174071,
+                "advanceRaw": 38,
+                "replaced": true
+              },
+              "errorCycles": 0
+            },
+            {
+              "ch": 5,
+              "cycle": 189231,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 701.5439999999999,
+              "highCycles": 8308,
+              "plan": {
+                "pc": 33448,
+                "phase": 2,
+                "ch": 5,
+                "cycle": 189183,
+                "target": 47339,
+                "tcnt": 47310,
+                "div": 4,
+                "targetCycle": 189299,
+                "advanceRaw": 30,
+                "replaced": true
+              },
+              "errorCycles": -68
+            },
+            {
+              "ch": 5,
+              "cycle": 204231,
+              "kind": "compare",
+              "rise": false,
+              "mode": 2,
+              "enabled": false,
+              "owner": 65518,
+              "phaseDeg": 341.54399999999987,
+              "highCycles": 7876,
+              "plan": {
+                "pc": 32298,
+                "phase": 1,
+                "ch": 5,
+                "cycle": 203877,
+                "target": 51072,
+                "tcnt": 50983,
+                "div": 4,
+                "targetCycle": 204231,
+                "advanceRaw": 30,
+                "replaced": true
+              },
+              "errorCycles": 0
+            }
+          ],
+          "unmatchedSamples": []
+        }
+      },
+      "traceCounts": {
+        "plans": 456,
+        "edges": 304
+      }
+    }
+  ]
+}

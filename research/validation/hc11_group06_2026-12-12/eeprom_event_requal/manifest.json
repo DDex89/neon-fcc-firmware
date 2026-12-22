@@ -1,0 +1,80 @@
+{
+  "id": "HC11-G6-EEPROM-EVENT-REQUAL-20261212",
+  "status": "NATIVE PASS (synthetic scoped)",
+  "base": "7bdff3a30cd92386efa66ee83b7386e0146d28e7",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "sources": {
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    },
+    "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs": {
+      "gitBlob": "2cb61755b8824efaf733289468de9a916b272739",
+      "sha256": "f3ebd150fc598d5369531dd351042746e4c229200434a86ace14b59a861ed4ec"
+    },
+    "tools/hc11_eeprom_event_fixture_requal_20261212.mjs": {
+      "gitBlob": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "sha256": "9aed1dbc130e8029b5d4b44d74c854071105d31ca7ee6e42cf7c94a973a65198"
+    },
+    "tools/test_hc11_eeprom_event_requal_20261212.mjs": {
+      "gitBlob": "a861a7ed58b40034b27711bca3e2a0ac296d1899",
+      "sha256": "668574aa4cabc38cf2af6891d192a0bea5ab45ac946d9dcee6192760ff889ab5"
+    }
+  },
+  "command": "node tools/test_hc11_eeprom_event_requal_20261212.mjs",
+  "syntaxChecks": 2,
+  "trial": {
+    "exit": 0,
+    "excludedFromFinalTotals": true
+  },
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutBytes": 309,
+      "stdoutSha256": "155c0c7b45a40c7b0cbd89d9726d8cef3124a2fc777ea7bf3b7160a02062c6d0",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutBytes": 309,
+      "stdoutSha256": "155c0c7b45a40c7b0cbd89d9726d8cef3124a2fc777ea7bf3b7160a02062c6d0",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "isolated": 72,
+    "integrationCases": 48,
+    "instructions": 1056,
+    "resets": 48,
+    "totalCycles": 3120,
+    "completed": 16,
+    "interrupted": 24,
+    "unscheduled": 8,
+    "counts": {
+      "event": 648,
+      "integration": 480,
+      "clock": 2400,
+      "guards": 346
+    },
+    "totalChecks": 3874,
+    "diagnosticSha256": "3cd0798e9ff45fb3cbf830abee85dec9e4bed18dfd48d1f860aa218e7fdfcbe7"
+  },
+  "historicalEvidence": "validation/hc11_group06_2026-12-10/eeprom_event",
+  "accounting": {
+    "historicalFinalChecks": 13404,
+    "newFinalChecks": 7748,
+    "totalFinalChecks": 21152,
+    "uniqueCoverage": "not computed; overlapping scenarios and reused clock contracts",
+    "trialExcluded": true
+  },
+  "scope": "Host-supplied synthetic byte outcomes only; admission through read-only BPROT/EEON; CPU read mapping; no register-level programming, physical I/O or silicon qualification."
+}

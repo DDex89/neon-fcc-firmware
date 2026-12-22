@@ -1,0 +1,59 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-07",
+  "date": "2026-12-05",
+  "status": "OPEN: native subprocess wrapper qualified with mock suites; full native CPU replay blocked by repository access",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "arbitrationBlob": "d6b7aefa9de310e8bb260d18b5f3cb9f3e46b800",
+  "contractBlob": "29d6a4d4364fff75dedef1f248ae9cebba10c58f",
+  "runnerBlob": "f9f14d6de7b0a7962752d785984ff21f76483a47",
+  "nativeWrapperSelfTestBlob": "814d2d39bd0caab9f16fda6d00e5cff31424bf97",
+  "commits": [
+    "30b5c188055e93cc40d5c626e8a39da554a30921",
+    "b360a83497e155071862cd053efa9b40ce6ff765",
+    "621214e67adb3be87846f2e9fc9f1241831d2849"
+  ],
+  "results": {
+    "pinnedFiles": 25,
+    "contractSelfTest": {
+      "cases": 25,
+      "checks": 25,
+      "failures": 0,
+      "previous": 19
+    },
+    "nativeWrapperSelfTest": {
+      "node": "v22.16.0",
+      "cases": 7,
+      "checks": 16,
+      "failures": 0,
+      "scope": "exact published wrapper executed against controlled mock child processes, not CPU suites"
+    },
+    "selectedActualReplay": {
+      "suites": 3,
+      "cases": 536412,
+      "checks": 1130916,
+      "failures": 0,
+      "overlapWithPriorEvidence": true
+    },
+    "priorFullEvidence": {
+      "suites": 22,
+      "cases": 36651399,
+      "checks": 136953543,
+      "failures": 0,
+      "stage": "HC11-CORE-QUALIFICATION-06",
+      "native": false
+    }
+  },
+  "blocker": "Container Node.js available; direct git ls-remote failed with Could not resolve host: github.com. Connector fetch accessible, but repository not available as native checkout.",
+  "limitations": [
+    "All 25 pinned Git blob IDs fetched again and matched previous identities. The contract itself is recorded separately by blob, not self-pinned.",
+    "Native mock wrapper self-test used the byte-identical published runner and a separate minimal mock contract. It verifies process, JSON, source and result failure paths, not native execution of the actual 22 processor suites.",
+    "Actual results of three published suites re-executed in session JS and validated by the tightened contract. Remaining 19 unchanged suites were not re-executed this phase; prior totals not added again.",
+    "No new hardware exception, TEST, late arbitration or physical bus timing implementation. Full native integration remains open.",
+    "No production ROM, firmware, ASM, FLASH, calibrations, XDF, CI or hardware changes."
+  ],
+  "deferred": {
+    "ramOwnership": "30/42 paused",
+    "romPotentialBytes": 37,
+    "romNewlyAdmitted": 0
+  }
+}

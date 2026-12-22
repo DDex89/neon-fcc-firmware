@@ -1,0 +1,152 @@
+{
+  "isolated": {
+    "equal": {
+      "cases": 363040,
+      "checks": 2904320,
+      "saveEqual": 68,
+      "otherSavings": [
+        -9,
+        0
+      ]
+    },
+    "short": {
+      "cases": 270336,
+      "checks": 1892352,
+      "smallSaving": 10,
+      "wideSaving": -11
+    },
+    "fuel": {
+      "cases": 321024,
+      "checks": 2568192,
+      "normalSaving": 36,
+      "fallbackSaving": -26
+    }
+  },
+  "shortRuns": {
+    "equal": {
+      "pairs": 17,
+      "phasePass": 17,
+      "lossFree": 16,
+      "loss": 1,
+      "phase3At6000": [
+        3723,
+        3729
+      ]
+    },
+    "short": {
+      "pairs": 12,
+      "smallCalls": 0,
+      "wideCalls": 231,
+      "phase3At6000": [
+        3723,
+        3734
+      ],
+      "loss": 1
+    },
+    "fuel": {
+      "pairs": 17,
+      "phasePass": 17,
+      "lossFree": 16,
+      "loss": 1,
+      "phase3At6000": [
+        3723,
+        3687
+      ],
+      "loadAt6000": [
+        78.5895,
+        78.256
+      ],
+      "loadAt6600": [
+        85.65543565543565,
+        85.26988526988526
+      ]
+    }
+  },
+  "long": [
+    {
+      "prior": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 81.5068125,
+        "oc1": 1167,
+        "p3": 3726,
+        "main": 24,
+        "filterCalls": {
+          "small": 112,
+          "wide": 48,
+          "equal": 0,
+          "nonzero": 160
+        }
+      },
+      "trial": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 81.148375,
+        "oc1": 1167,
+        "p3": 3690,
+        "main": 24,
+        "filterCalls": {
+          "small": 112,
+          "wide": 48,
+          "equal": 0,
+          "nonzero": 160
+        }
+      }
+    },
+    {
+      "prior": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 1,
+        "loss": 3,
+        "load": 95.14875,
+        "oc1": 1154,
+        "p3": 3733,
+        "main": 6,
+        "filterCalls": {
+          "small": 107,
+          "wide": 48,
+          "equal": 0,
+          "nonzero": 155
+        }
+      },
+      "trial": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+        "steady": 0,
+        "wrong": 0,
+        "drops": 2,
+        "loss": 5,
+        "load": 94.92421420715222,
+        "oc1": 1154,
+        "p3": 3754,
+        "main": 6,
+        "filterCalls": {
+          "small": 97,
+          "wide": 48,
+          "equal": 0,
+          "nonzero": 145
+        }
+      }
+    }
+  ],
+  "notes": "Isolated and short runs executed in separate earlier tool invocations this turn; compact selected metrics transcribed. Larger batch timed out and was not counted. Long fuel pairs executed here."
+}

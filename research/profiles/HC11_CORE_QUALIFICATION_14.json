@@ -1,0 +1,70 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-14",
+  "date": "2026-12-05",
+  "status": "OPEN",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "archiveReview": {
+    "archive": "ECU-Test-Bench-main.zip",
+    "members": 602,
+    "matchingReportNames": 11,
+    "accountingBlob": "e135b6f7130bc616000c27922970cf581cb492e0",
+    "ledgerBlob": "10a1d9f12dbf431ab38a979384ae1f1cba5c66d7",
+    "primaryTableRecovered": false,
+    "scope": "Archive member names and existing report identities; not exhaustive proof that no primary artifact exists."
+  },
+  "test": {
+    "path": "tools/verify_hc11_reset_epoch_contract.mjs",
+    "blob": "e24c3f68f0c6313c4656f0517602363a4c04aafc",
+    "commit": "ef8a8d69ab82b50bf7657b8867bb03e6c67fc87a",
+    "command": "node verify_hc11_reset_epoch_contract.mjs",
+    "node": "v22.16.0",
+    "cwd": "/tmp/hc11-phase08",
+    "cases": 4096,
+    "checks": 111616,
+    "callbacks": 50176,
+    "resetEvents": 12288,
+    "failures": 0,
+    "scope": "Three ordinary modeled reset epochs per scenario; four reset causes, four WAIT durations and all CCR seeds. External elapsed accumulator is an independent test oracle, not physical peripheral time.",
+    "initialAttempt": {
+      "exitCode": 1,
+      "stderrSummary": "Error: independent elapsed accounting",
+      "elapsedSeconds": 0.05299,
+      "reason": "Test oracle expected 59 + 3*wait instead of 53 + 3*wait; corrected only the test."
+    },
+    "runs": [
+      {
+        "exitCode": 0,
+        "stderr": "",
+        "elapsedSeconds": 0.119522
+      },
+      {
+        "exitCode": 0,
+        "stderr": "",
+        "elapsedSeconds": 0.129149
+      }
+    ],
+    "stdoutIdentical": true
+  },
+  "priorEvidence": {
+    "cpu": {
+      "stage": "HC11-CORE-QUALIFICATION-13",
+      "suites": 27,
+      "cases": 36798343,
+      "checks": 151739335,
+      "failures": 0
+    },
+    "integration": {
+      "stage": "HC11-INTEGRATION-COMPATIBILITY-52",
+      "suites": 20,
+      "checks": 659367,
+      "failures": 0
+    },
+    "notRerun": true
+  },
+  "open": [
+    "Primary ownership table with individual row evidence not recovered; 30/42 conditional classifications retained.",
+    "Actual ECU/peripheral integration and electrical reset behavior not qualified.",
+    "Hardware exception handling, special TEST, late arbitration and physical bus timing remain unqualified."
+  ],
+  "constraints": "No production firmware execution, core, firmware, calibration, XDF, historical runner, CI or hardware changes."
+}

@@ -1,0 +1,46 @@
+// Synthetic same-stack RESET at completed ISR instruction boundaries.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {machine} from './verify_fcc_binary_isr.mjs';
+import {irqDevice,pendingVector} from './probe_fcc_audited_timing.mjs';
+const counts={lifecycle:0,clock:0},rows=[];
+const eq=(k,a,b,l)=>{assert.deepEqual(a,b,l);counts[k]++;};
+const life=(...a)=>eq('lifecycle',...a),clk=(...a)=>eq('clock',...a);
+const vectors={external:0xfffe,por:0xfffe,clockMonitor:0xfffc,cop:0xfffa};
+const SP=0x4ff,OC1=0xffe8,OLD=0x4000,NEW=0x8000,ISR=0xa000;
+const oldSeed={a:0x51,b:0x62,x:0x1234,y:0x5678,sp:SP,cc:0};
+const newSeed={a:0x19,b:0x83,x:0x4321,y:0x8765,sp:0x4bf,cc:0};
+const set=(p,v)=>[0x86,v,0xb7,p>>8,p&255];
+const config=div=>[...set(0x1024,div===1?0:1),...set(0x1016,0),...set(0x1017,64),...set(0x1022,0x80)];
+const frame=s=>[s.pc&255,s.pc>>8,s.y&255,s.y>>8,s.x&255,s.x>>8,s.a,s.b,s.cc];
+const descending=Array.from({length:9},(_,i)=>SP-i),ascending=[...descending].reverse();
+let instructions=0,cycles=0,oldIRQs=0,newIRQs=0,resets=0,rtis=0;
+for(const [cause,vector] of Object.entries(vectors))for(const div of [1,4])for(const cut of [0,1,5,6]){
+ const chunks=[{start:OLD,bytes:[...config(div),...Array(150).fill(1)]},{start:NEW,bytes:[0x0f,0x8e,0x04,0xff,...config(div),0x0e,...Array(150).fill(1)]},{start:ISR,bytes:[0x36,...set(0x1023,0x80),...set(0x0200,0x42),0x32,0x3b]},{start:vector,bytes:[NEW>>8,NEW&255]},{start:OC1,bytes:[ISR>>8,ISR&255]}];
+ const make=()=>irqDevice([],{timerOrder:'clearWins'});
+ let dev=make(),absolute=0,offset=0;const access=[];
+ const tracked=p=>p>=0x4b0&&p<=0x50f;
+ const cpu=machine({cpuOnly:true,chunks},{read(p,m){if(tracked(p))access.push(['r',p,m[p]]);return dev.read(p,m);},write(p,v,m){if(tracked(p))access.push(['w',p,v]);return dev.write(p,v,m);},afterCycles(m,end,cost,ev){dev.afterCycles(m,end,cost,ev);clk(dev.stats().clock,end);clk(offset+end,absolute+cost);absolute=offset+end;}});
+ const tick=()=>{dev.begin(cpu.state().cc);cpu.tick();instructions++;};
+ const run=n=>{for(let i=0;i<n;i++)tick();};
+ const waitIRQ=()=>{let n=0;while(pendingVector(cpu.m,cpu.state().cc)!==OC1||cpu.isIRQDeferred()){if(++n>150)throw Error('IRQ deadline');tick();}return cpu.clock();};
+ const bytes=()=>descending.map(p=>cpu.m[p]);
+ const untouched=()=>Array.from(cpu.m.slice(0x4b0,SP-9)).concat(Array.from(cpu.m.slice(SP+1,0x510)));
+ dev.init(cpu.m);cpu.m.fill(0xa5,0x4b0,0x510);const guards=untouched();cpu.start(OLD,oldSeed);run(8);const oldAt=waitIRQ();
+ const prior=cpu.state();life(access,[]);life(cpu.enterInterrupt(OC1),true);oldIRQs++;
+ life(access,descending.map((p,i)=>['w',p,frame(prior)[i]]));life(bytes(),frame(prior));life(cpu.state().sp,SP-9);
+ access.length=0;run(cut);const oldCut=cpu.clock();life(bytes(),frame(prior));
+ const scratch=SP-9;life(access,cut===0?[]:cut===6?[['w',scratch,prior.a],['r',scratch,prior.a]]:[['w',scratch,prior.a]]);
+ life(cpu.state().sp,cut===0||cut===6?SP-9:SP-10);life(untouched(),guards);
+ const oldFrame=bytes(),oldDev=dev,oldState=structuredClone(dev.stats()),oldStats=structuredClone(dev.irqStats),cutAbsolute=absolute;
+ access.length=0;offset=absolute;dev=make();cpu.m.fill(0,0x1000,0x1040);dev.init(cpu.m);cpu.resetCPU(cause,newSeed);resets++;
+ life(cpu.state().sp,newSeed.sp);life(cpu.state().pc,NEW);life(bytes(),oldFrame);life(access,[]);clk(cpu.clock(),3);
+ run(2);life(cpu.state().sp,SP);life(access,[]);run(9);life(bytes(),oldFrame);life(access,[]);
+ const newAt=waitIRQ();life(bytes(),oldFrame);life(access,[]);const fresh=cpu.state();life(fresh.sp,SP);life(frame(fresh).every((v,i)=>v===oldFrame[i]),false);
+ life(cpu.enterInterrupt(OC1),true);newIRQs++;life(cpu.state().sp,SP-9);life(access,descending.map((p,i)=>['w',p,frame(fresh)[i]]));life(bytes(),frame(fresh));
+ access.length=0;run(7);rtis++;life(access,[['w',scratch,fresh.a],['r',scratch,fresh.a],...ascending.map(p=>['r',p,frame(fresh)[SP-p]])]);
+ for(const k of ['a','b','x','y','sp','pc','cc'])life(cpu.state()[k],fresh[k],'RTI '+k);
+ life(cpu.m[0x0200],0x42);life(pendingVector(cpu.m,cpu.state().cc),null);life(bytes(),frame(fresh));life(untouched(),guards);life(oldDev.stats(),oldState);life(oldDev.irqStats,oldStats);clk(cpu.clock(),newAt+43);clk(absolute,cutAbsolute+cpu.clock());
+ cycles+=absolute;rows.push([cause,div,cut,oldAt,oldCut,newAt,cpu.clock(),absolute,createHash('sha256').update(JSON.stringify(chunks)).digest('hex')]);
+}
+console.log(JSON.stringify({cases:rows.length,instructions,cycles,oldIRQs,newIRQs,resets,rtis,counts,total:Object.values(counts).reduce((a,b)=>a+b,0),diagnosticSha256:createHash('sha256').update(JSON.stringify(rows)).digest('hex')}));

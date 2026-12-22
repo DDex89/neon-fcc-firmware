@@ -1,0 +1,63 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-05",
+  "date": "2026-12-05",
+  "architecture": "HC11",
+  "status": "open: architectural callback frame/vector order corrected",
+  "baselineBlob": "acad736957aba8e1786c3b4f233a9c62a62699ea",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "reference": "https://www.nxp.com/docs/en/data-sheet/M68HC11E.pdf, Rev. 5.1, printed pp.88,89,92; page images reviewed",
+  "changes": [
+    {
+      "commit": "fc18ff0caa9a59a9e17a3721264d15e95a51d930",
+      "scope": "Architectural IRQ/XIRQ/SWI: silent static fixture preflight, frame write, CCR masks, vector byte callbacks; WAIT no duplicate frame; legacy default preserved."
+    }
+  ],
+  "newSuite": {
+    "path": "tools/verify_hc11_frame_order.mjs",
+    "blob": "3b0f400d58983df268d600ff5bd67daa36c113ff",
+    "commit": "a3c24777d4c007eb720c1316f0d3ee4923218f64",
+    "cases": 4355,
+    "checks": 20483,
+    "failures": 0,
+    "excludedConfigurations": 1,
+    "baselineNegativeControlDetected": true
+  },
+  "regression": {
+    "prior17": {
+      "cases": 28229424,
+      "checks": 128435507
+    },
+    "phase04Three": {
+      "cases": 8416596,
+      "checks": 8496513
+    },
+    "final21": {
+      "cases": 36650375,
+      "checks": 136952503,
+      "failures": 0
+    },
+    "vectorBeforeFrame": {
+      "before": 1792,
+      "after": 0,
+      "scenarios": 1792
+    },
+    "divisionSeparate": {
+      "cases": 9760,
+      "checks": 19688,
+      "undefinedCases": 2499
+    }
+  },
+  "limitations": [
+    "Architectural order fixed in cpuOnly/architecturalIRQ configurations; legacy defaults intentionally remain unchanged.",
+    "Static preflight requires both vector bytes and raw destination in verified fixture ranges; frame writes into ROM rejected before any IRQ bus callbacks. If peripheral callbacks change actual destination to invalid after preflight, exception occurs after frame and mask updates; not transactional rollback.",
+    "Logical callback ordering is not a physical E-cycle schedule. No dummy access model, late interrupt arbitration or physical timing proof.",
+    "Illegal Opcode Trap and TEST special mode remain unimplemented; fail-fast behavior unchanged.",
+    "All tests executed in session JS with published function bodies. The first replay reached tool-call limit after 18 suites; remaining three and separate division ran in another invocation on the same blob. Standalone Node CLI and full native peripheral integration not run. Historical manifest pins unchanged.",
+    "One positive SWI stack configuration overlaps protected vector and was excluded; aborted preliminary run not counted."
+  ],
+  "deferred": {
+    "ramOwnership": "30/42 paused",
+    "romPotentialBytes": 37,
+    "romNewlyAdmitted": 0
+  }
+}

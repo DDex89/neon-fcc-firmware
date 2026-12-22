@@ -1,0 +1,290 @@
+{
+  "id": "HC11-G6-G7-UNIFIED-IRQ-RESET-REQUAL-20261212",
+  "status": "NATIVE PASS (timer-only synthetic scope)",
+  "base": "dbaa1323f946cedd611b8da645b0a4be56a5713c",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "sources": {
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    },
+    "tools/probe_fcc_audited_timing.mjs": {
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+    },
+    "tools/test_hc11_unified_irq_reset_requal_20261212.mjs": {
+      "gitBlob": "429c957c272b6f1fbb4fbf64f2b3bc0e282ed4e8",
+      "sha256": "0012e2d27a235b24456a1ca3b74c736ca28fb549c8671203955a3fa813a035d7"
+    }
+  },
+  "command": "node tools/test_hc11_unified_irq_reset_requal_20261212.mjs",
+  "syntaxChecks": 1,
+  "trial": {
+    "exit": 0,
+    "excludedFromFinalTotals": true
+  },
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutBytes": 3461,
+      "stdoutSha256": "6dd9c4464259be7e3d4a13841551fe69b97f83f3e49563b6ec076e2080441f9c",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutBytes": 3461,
+      "stdoutSha256": "6dd9c4464259be7e3d4a13841551fe69b97f83f3e49563b6ec076e2080441f9c",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "cases": 16,
+    "steps": 3440,
+    "cycles": 7664,
+    "interrupts": 16,
+    "resets": 16,
+    "rtis": 16,
+    "counts": {
+      "lifecycle": 1680,
+      "clock": 7024
+    },
+    "total": 8704,
+    "rows": [
+      {
+        "cause": "external",
+        "div": 1,
+        "masked": false,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 64,
+        "quiet": 18,
+        "irqAt": 65,
+        "rtiAt": 101,
+        "cycles": 397,
+        "fixtureSha256": "91b9a4d2e37005f886f233ffac576beaf85412b0bb12ac2e2d298caeec28a6dd"
+      },
+      {
+        "cause": "external",
+        "div": 1,
+        "masked": true,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 64,
+        "quiet": 18,
+        "irqAt": 65,
+        "rtiAt": 101,
+        "cycles": 397,
+        "fixtureSha256": "91b9a4d2e37005f886f233ffac576beaf85412b0bb12ac2e2d298caeec28a6dd"
+      },
+      {
+        "cause": "external",
+        "div": 4,
+        "masked": false,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 229,
+        "quiet": 100,
+        "irqAt": 229,
+        "rtiAt": 265,
+        "cycles": 561,
+        "fixtureSha256": "42b78c9c4a41cf9a4b3b95d01863b83cd5c4bec69d4542e15e804b1bd8cd4af0"
+      },
+      {
+        "cause": "external",
+        "div": 4,
+        "masked": true,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 229,
+        "quiet": 100,
+        "irqAt": 229,
+        "rtiAt": 265,
+        "cycles": 561,
+        "fixtureSha256": "42b78c9c4a41cf9a4b3b95d01863b83cd5c4bec69d4542e15e804b1bd8cd4af0"
+      },
+      {
+        "cause": "por",
+        "div": 1,
+        "masked": false,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 64,
+        "quiet": 18,
+        "irqAt": 65,
+        "rtiAt": 101,
+        "cycles": 397,
+        "fixtureSha256": "91b9a4d2e37005f886f233ffac576beaf85412b0bb12ac2e2d298caeec28a6dd"
+      },
+      {
+        "cause": "por",
+        "div": 1,
+        "masked": true,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 64,
+        "quiet": 18,
+        "irqAt": 65,
+        "rtiAt": 101,
+        "cycles": 397,
+        "fixtureSha256": "91b9a4d2e37005f886f233ffac576beaf85412b0bb12ac2e2d298caeec28a6dd"
+      },
+      {
+        "cause": "por",
+        "div": 4,
+        "masked": false,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 229,
+        "quiet": 100,
+        "irqAt": 229,
+        "rtiAt": 265,
+        "cycles": 561,
+        "fixtureSha256": "42b78c9c4a41cf9a4b3b95d01863b83cd5c4bec69d4542e15e804b1bd8cd4af0"
+      },
+      {
+        "cause": "por",
+        "div": 4,
+        "masked": true,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 229,
+        "quiet": 100,
+        "irqAt": 229,
+        "rtiAt": 265,
+        "cycles": 561,
+        "fixtureSha256": "42b78c9c4a41cf9a4b3b95d01863b83cd5c4bec69d4542e15e804b1bd8cd4af0"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 1,
+        "masked": false,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 64,
+        "quiet": 18,
+        "irqAt": 65,
+        "rtiAt": 101,
+        "cycles": 397,
+        "fixtureSha256": "609e1f59b029daada79b1c453c0e064f003d2c3d13fda6777aa4af1be8d84371"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 1,
+        "masked": true,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 64,
+        "quiet": 18,
+        "irqAt": 65,
+        "rtiAt": 101,
+        "cycles": 397,
+        "fixtureSha256": "609e1f59b029daada79b1c453c0e064f003d2c3d13fda6777aa4af1be8d84371"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 4,
+        "masked": false,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 229,
+        "quiet": 100,
+        "irqAt": 229,
+        "rtiAt": 265,
+        "cycles": 561,
+        "fixtureSha256": "d6077780d94e0581b1c536760d177a48c72fd1d8ae10237344769c97ef9ce100"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 4,
+        "masked": true,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 229,
+        "quiet": 100,
+        "irqAt": 229,
+        "rtiAt": 265,
+        "cycles": 561,
+        "fixtureSha256": "d6077780d94e0581b1c536760d177a48c72fd1d8ae10237344769c97ef9ce100"
+      },
+      {
+        "cause": "cop",
+        "div": 1,
+        "masked": false,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 64,
+        "quiet": 18,
+        "irqAt": 65,
+        "rtiAt": 101,
+        "cycles": 397,
+        "fixtureSha256": "48a1765bb2d1359110de14f3f9a6159d638a15dfc7f542a85e5d24b9af183d9a"
+      },
+      {
+        "cause": "cop",
+        "div": 1,
+        "masked": true,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 64,
+        "quiet": 18,
+        "irqAt": 65,
+        "rtiAt": 101,
+        "cycles": 397,
+        "fixtureSha256": "48a1765bb2d1359110de14f3f9a6159d638a15dfc7f542a85e5d24b9af183d9a"
+      },
+      {
+        "cause": "cop",
+        "div": 4,
+        "masked": false,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 229,
+        "quiet": 100,
+        "irqAt": 229,
+        "rtiAt": 265,
+        "cycles": 561,
+        "fixtureSha256": "4a332cb24709020c7833a9dae4aca42a3ccbef43cb3fd2d7ab66b0d5ab46cc87"
+      },
+      {
+        "cause": "cop",
+        "div": 4,
+        "masked": true,
+        "cut": 296,
+        "oldFlags": 160,
+        "due": 229,
+        "quiet": 100,
+        "irqAt": 229,
+        "rtiAt": 265,
+        "cycles": 561,
+        "fixtureSha256": "4a332cb24709020c7833a9dae4aca42a3ccbef43cb3fd2d7ab66b0d5ab46cc87"
+      }
+    ]
+  },
+  "historical": {
+    "id": "HC11-G6-G7-UNIFIED-IRQ-RESET-20261210",
+    "stdoutSha256": "48bc2e9c1f32a10ce365fae5ee9d9f38ccee0b2c5d8b23dd8e93e91ce4a9816d",
+    "originalFinalRuns": 2,
+    "assertionsPerRun": 10752,
+    "replayRecordedIn": "HC11-G6-G7-PROFILE-RECONCILIATION-20261210",
+    "replayAssertions": 10752
+  },
+  "accounting": {
+    "historicalOriginalFinalChecks": 21504,
+    "newFinalChecks": 17408,
+    "combinedOriginalAndNew": 38912,
+    "additionalHistoricalReplayChecks": 10752,
+    "combinedIncludingReplay": 49664,
+    "uniqueCoverage": "not computed; overlap and reused clock contracts",
+    "trialExcluded": true
+  },
+  "scope": "CPU and timer IRQ epoch isolation, explicit host reset before interrupt admission. No BAUD-policy or full peripheral composition, actual ROM, physical reset arbitration, or silicon qualification."
+}

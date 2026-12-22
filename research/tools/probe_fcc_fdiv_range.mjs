@@ -1,0 +1,9 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import {machine} from './verify_fcc_binary_isr.mjs';
+import {engineProbe} from './probe_fcc_audited_timing.mjs';
+import {exactExperiment} from './probe_fcc_exact_lut_experiment.mjs';
+import {windowOverlay} from './probe_fcc_nested_irq.mjs';
+import {isolated} from './lib_fcc_fdiv_range.mjs';
+function matrix(machine,engineProbe,exactExperiment,windowOverlay,base,profile,enh,rpms){const image=windowOverlay(exactExperiment(machine,engineProbe,base,profile,enh,true).trial,true),rows=[];for(const rpm of rpms)for(const saturation of [undefined,0,0xffff,0xa55a]){const opt={rpm,start:0,cycles:40,drain:6000,timerOrder:"clearWins",captureIdentity:"read",wordBus:true,nestedAllowed:[0xffee,0xffda],...(saturation===undefined?{}:{saturation})};const r=engineProbe(machine,{...base,chunks:[{start:0x1200,bytes:image}]},profile,opt);rows.push({rpm,remainder:saturation??"strict",error:r.error,clock:r.clock,phase:r.steadyDispatches,wrong:r.wrong,drops:r.syncDrops,loss:r.stats.enabledOverwrites,load:r.activeIsrPct,main:r.main,flags:r.flags,adc:r.adc,rpmRaw:r.rpmRaw,divisionEvents:r.divisionEvents,phases:r.phases.map(p=>[p.clock,p.p,p.expected,p.flags])});}return rows;}
+const image=Array.from(fs.readFileSync(process.argv[2]));if(crypto.createHash('sha256').update(Buffer.from(image)).digest('hex')!=='21fdfde7c2b132a1f12ebc8deea5e308bb8ba3d4fc9b1619fe488ae1202603cf')throw Error('ROM hash');const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),'utf8')),base=read('../profiles/FCC_SEGMENTED_INTEGRATION_FIXTURE.json');console.log(JSON.stringify({checks:isolated(machine,base,image),rows:matrix(machine,engineProbe,exactExperiment,windowOverlay,base,read('../profiles/NEON_420A_CANDIDATE_01.json'),image,process.argv[3]?[Number(process.argv[3])]:[7500,8000])},null,2));

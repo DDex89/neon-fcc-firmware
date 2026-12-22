@@ -1,0 +1,182 @@
+{
+  "researchId": "FCC-C4/5007033/O2-SPARK-RAM-OWNERSHIP-49",
+  "date": "2026-12-05",
+  "scope": "Recovery of explicit row identifiers from published ordinary ownership reports only; no fresh firmware survey, no execution.",
+  "sources": [
+    {
+      "stage": 46,
+      "path": "profiles/FCC_C4_SPARK_INDEXED_OWNER_DELTA.md",
+      "commit": "7e187cf8bd5816f666a894a941576f7d5e7018a2",
+      "blob": "88e424525f2be80c857b4bd91040609134bb13af"
+    },
+    {
+      "stage": 47,
+      "path": "profiles/FCC_C4_SPARK_SHARED_OWNER_DELTA.md",
+      "commit": "8d7986be8316c37b326efce5f57480427c7f72c4",
+      "blob": "d5c605a516c0bc962d0b43bbc78c9bf4760a4ce3"
+    },
+    {
+      "stage": 48,
+      "path": "profiles/FCC_C4_SPARK_ADAPTIVE_OWNER_TRACE.md",
+      "commit": "5af8b7f32b864ba93391b7555447fdd591845599",
+      "blob": "710e58f379c5f4c0fdce24cbbcb3991fd3ad2721"
+    }
+  ],
+  "counts": {
+    "candidateRows": 42,
+    "classifiedRows": 30,
+    "explicitClassifiedRows": 20,
+    "groupOnlyClassifiedRows": 10,
+    "unclassifiedRows": 12,
+    "missingRowIdentities": 22,
+    "separateResetLoops": 3
+  },
+  "rows": [
+    {
+      "pc": "8908",
+      "category": "ordinary timing ownership",
+      "stage": 46,
+      "classification": "existing owner"
+    },
+    {
+      "pc": "8912",
+      "category": "ordinary timing ownership",
+      "stage": 46,
+      "classification": "existing owner"
+    },
+    {
+      "pc": "8918",
+      "category": "ordinary timing ownership",
+      "stage": 46,
+      "classification": "existing owner"
+    },
+    {
+      "pc": "ACCE",
+      "category": "ordinary timing ownership",
+      "stage": 46,
+      "classification": "existing owner"
+    },
+    {
+      "pc": "ACD5",
+      "category": "ordinary timing ownership",
+      "stage": 46,
+      "classification": "existing owner"
+    },
+    {
+      "pc": "A086",
+      "category": "ordinary adaptive memory",
+      "stage": 46,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "A09D",
+      "category": "ordinary adaptive memory",
+      "stage": 46,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "A0AD",
+      "category": "ordinary adaptive memory",
+      "stage": 46,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "A0D4",
+      "category": "ordinary adaptive memory",
+      "stage": 46,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "A0D8",
+      "category": "ordinary adaptive memory",
+      "stage": 46,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "9F79",
+      "category": "ordinary adaptive memory",
+      "stage": 46,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "9F9E",
+      "category": "ordinary adaptive memory",
+      "stage": 46,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "9FC3",
+      "category": "ordinary adaptive memory",
+      "stage": 46,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "8E5C",
+      "category": "ordinary reset table",
+      "stage": 46,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "9932",
+      "category": "ordinary adaptive consumers",
+      "stage": 47,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "A458",
+      "category": "ordinary adaptive consumers",
+      "stage": 47,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "4D18",
+      "category": "selected adaptive trace",
+      "stage": 48,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "4D30",
+      "category": "selected adaptive trace",
+      "stage": 48,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "4D3E",
+      "category": "selected adaptive trace",
+      "stage": 48,
+      "classification": "conditional non-overlap"
+    },
+    {
+      "pc": "4D61",
+      "category": "selected adaptive trace",
+      "stage": 48,
+      "classification": "conditional non-overlap"
+    }
+  ],
+  "groupOnly": [
+    {
+      "stage": 47,
+      "category": "existing shared owner",
+      "count": 10,
+      "finite": 8,
+      "partial": 2,
+      "individualIds": null
+    }
+  ],
+  "unclassified": {
+    "count": 12,
+    "individualIds": null,
+    "finiteBounds": [
+      7,
+      12
+    ],
+    "partialBounds": [
+      0,
+      5
+    ]
+  },
+  "limitations": [
+    "Published ordinary-path contracts remain conditional; no global alias or runtime admission proof.",
+    "No inferred IDs, no newly classified candidates, no allocation, no new native or physical execution."
+  ]
+}

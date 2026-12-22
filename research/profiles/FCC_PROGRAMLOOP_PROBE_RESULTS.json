@@ -1,0 +1,479 @@
+{
+  "blob": "992d67d6f33a66fef6a0727c5088f18ee46cb94a",
+  "schedulerAssertions": 1543,
+  "regression": {
+    "context": 10,
+    "adc": 20,
+    "extra": 2123,
+    "ISR": 4783,
+    "priorOpcodes": 1595,
+    "division": 19688,
+    "isolated": 8,
+    "continuous": 42,
+    "mainCalls": 3
+  },
+  "probes": [
+    {
+      "initialTick": 0,
+      "latency": 4,
+      "limit": 16,
+      "completedPasses": 3,
+      "error": "Error: FDIV indeterminate D @6175 D=0 X=0",
+      "state": {
+        "a": 0,
+        "b": 0,
+        "x": 65535,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24950,
+        "cc": 3,
+        "steps": 19010
+      },
+      "last": {
+        "a": 0,
+        "b": 0,
+        "x": 0,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24949,
+        "cc": 4,
+        "steps": 19009
+      },
+      "calls": [
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 3073
+        },
+        {
+          "target": 1,
+          "mask": 2,
+          "at": 8203
+        },
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 13570
+        },
+        {
+          "target": 2,
+          "mask": 4,
+          "at": 18955
+        }
+      ],
+      "passes": [
+        {
+          "ticks": 5636,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 42,
+          "subloop": 0
+        },
+        {
+          "ticks": 5376,
+          "mask": 2,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 63,
+          "subloop": 1
+        },
+        {
+          "ticks": 5376,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 84,
+          "subloop": 0
+        }
+      ],
+      "wraps": 0,
+      "conversions": 12
+    },
+    {
+      "initialTick": 0,
+      "latency": 16,
+      "limit": 16,
+      "completedPasses": 3,
+      "error": "Error: FDIV indeterminate D @6175 D=0 X=0",
+      "state": {
+        "a": 0,
+        "b": 0,
+        "x": 65535,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24950,
+        "cc": 3,
+        "steps": 19022
+      },
+      "last": {
+        "a": 0,
+        "b": 0,
+        "x": 0,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24949,
+        "cc": 4,
+        "steps": 19021
+      },
+      "calls": [
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 3085
+        },
+        {
+          "target": 1,
+          "mask": 2,
+          "at": 8215
+        },
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 13582
+        },
+        {
+          "target": 2,
+          "mask": 4,
+          "at": 18967
+        }
+      ],
+      "passes": [
+        {
+          "ticks": 5636,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 42,
+          "subloop": 0
+        },
+        {
+          "ticks": 5376,
+          "mask": 2,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 63,
+          "subloop": 1
+        },
+        {
+          "ticks": 5376,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 84,
+          "subloop": 0
+        }
+      ],
+      "wraps": 0,
+      "conversions": 12
+    },
+    {
+      "initialTick": 0,
+      "latency": 40,
+      "limit": 16,
+      "completedPasses": 3,
+      "error": "Error: FDIV indeterminate D @6175 D=0 X=0",
+      "state": {
+        "a": 0,
+        "b": 0,
+        "x": 65535,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24950,
+        "cc": 3,
+        "steps": 19046
+      },
+      "last": {
+        "a": 0,
+        "b": 0,
+        "x": 0,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24949,
+        "cc": 4,
+        "steps": 19045
+      },
+      "calls": [
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 3109
+        },
+        {
+          "target": 1,
+          "mask": 2,
+          "at": 8239
+        },
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 13606
+        },
+        {
+          "target": 2,
+          "mask": 4,
+          "at": 18991
+        }
+      ],
+      "passes": [
+        {
+          "ticks": 5636,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 42,
+          "subloop": 0
+        },
+        {
+          "ticks": 5376,
+          "mask": 2,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 63,
+          "subloop": 1
+        },
+        {
+          "ticks": 5376,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 84,
+          "subloop": 0
+        }
+      ],
+      "wraps": 0,
+      "conversions": 12
+    },
+    {
+      "initialTick": 65280,
+      "latency": 4,
+      "limit": 16,
+      "completedPasses": 3,
+      "error": "Error: FDIV indeterminate D @6175 D=0 X=0",
+      "state": {
+        "a": 0,
+        "b": 0,
+        "x": 65535,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24950,
+        "cc": 3,
+        "steps": 18862
+      },
+      "last": {
+        "a": 0,
+        "b": 0,
+        "x": 0,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24949,
+        "cc": 4,
+        "steps": 18861
+      },
+      "calls": [
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 68365
+        },
+        {
+          "target": 1,
+          "mask": 2,
+          "at": 73349
+        },
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 78703
+        },
+        {
+          "target": 2,
+          "mask": 4,
+          "at": 84087
+        }
+      ],
+      "passes": [
+        {
+          "ticks": 5636,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 41,
+          "subloop": 0
+        },
+        {
+          "ticks": 5376,
+          "mask": 2,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 62,
+          "subloop": 1
+        },
+        {
+          "ticks": 5375,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 83,
+          "subloop": 0
+        }
+      ],
+      "wraps": 1,
+      "conversions": 12
+    },
+    {
+      "initialTick": 65280,
+      "latency": 16,
+      "limit": 16,
+      "completedPasses": 3,
+      "error": "Error: FDIV indeterminate D @6175 D=0 X=0",
+      "state": {
+        "a": 0,
+        "b": 0,
+        "x": 65535,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24950,
+        "cc": 3,
+        "steps": 18874
+      },
+      "last": {
+        "a": 0,
+        "b": 0,
+        "x": 0,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24949,
+        "cc": 4,
+        "steps": 18873
+      },
+      "calls": [
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 68377
+        },
+        {
+          "target": 1,
+          "mask": 2,
+          "at": 73361
+        },
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 78715
+        },
+        {
+          "target": 2,
+          "mask": 4,
+          "at": 84099
+        }
+      ],
+      "passes": [
+        {
+          "ticks": 5636,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 41,
+          "subloop": 0
+        },
+        {
+          "ticks": 5376,
+          "mask": 2,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 62,
+          "subloop": 1
+        },
+        {
+          "ticks": 5375,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 83,
+          "subloop": 0
+        }
+      ],
+      "wraps": 1,
+      "conversions": 12
+    },
+    {
+      "initialTick": 65280,
+      "latency": 40,
+      "limit": 16,
+      "completedPasses": 3,
+      "error": "Error: FDIV indeterminate D @6175 D=0 X=0",
+      "state": {
+        "a": 0,
+        "b": 0,
+        "x": 65535,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24950,
+        "cc": 3,
+        "steps": 18898
+      },
+      "last": {
+        "a": 0,
+        "b": 0,
+        "x": 0,
+        "y": 1024,
+        "sp": 1275,
+        "pc": 24949,
+        "cc": 4,
+        "steps": 18897
+      },
+      "calls": [
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 68401
+        },
+        {
+          "target": 1,
+          "mask": 2,
+          "at": 73385
+        },
+        {
+          "target": 0,
+          "mask": 1,
+          "at": 78739
+        },
+        {
+          "target": 2,
+          "mask": 4,
+          "at": 84123
+        }
+      ],
+      "passes": [
+        {
+          "ticks": 5636,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 41,
+          "subloop": 0
+        },
+        {
+          "ticks": 5376,
+          "mask": 2,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 62,
+          "subloop": 1
+        },
+        {
+          "ticks": 5375,
+          "mask": 1,
+          "after": 0,
+          "sp": 1279,
+          "deadline": 83,
+          "subloop": 0
+        }
+      ],
+      "wraps": 1,
+      "conversions": 12
+    }
+  ]
+}

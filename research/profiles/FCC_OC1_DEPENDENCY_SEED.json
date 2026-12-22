@@ -1,0 +1,451 @@
+{
+  "status": "partial source-derived map + selected binary suffix execution; not complete",
+  "sources": [
+    {
+      "repo": "neon-fcc-firmware",
+      "ref": "d322ceee4a41ec57bca722f584c855d30ba1738c",
+      "role": "pinned source baseline",
+      "paths": [
+        "src/code/01_isr_toc1.asm",
+        "src/code/02_charging_drb_ram.asm",
+        "src/code/03_ais_driver.asm",
+        "src/code/06_iso_diagnostics.asm",
+        "enhanced/code/obd16.asm",
+        "enhanced/code/map_conversion.asm",
+        "src_b4c2/code/01_isr_toc1.asm",
+        "src_b4c2/code/02_charging_drb_ram.asm",
+        "src_b4f3/code/01_isr_toc1.asm",
+        "src_b4f3/code/02_charging_drb_ram.asm",
+        "src_b559/code/01_isr_toc1.asm",
+        "src_b559/code/02_charging_drb_ram.asm"
+      ]
+    },
+    {
+      "repo": "neon-fcc-firmware",
+      "ref": "d75e1cbb2522ef21eb970b4d8e1022da3b3e3a36",
+      "role": "current documentation, independent source version",
+      "paths": [
+        "docs/en/isr_races.md",
+        "enhanced/engine-test/rev-c4-experiment/adc-knock-audit.md"
+      ]
+    },
+    {
+      "repo": "neon-sbec3-firmware",
+      "ref": "e06417412c2b78bff3bf02a6f9ec2064766b948b",
+      "role": "CPU16 stock reference, architecture and race candidates",
+      "paths": [
+        "docs/en/architecture.md",
+        "docs/en/isr_races.md"
+      ]
+    },
+    {
+      "repo": "recore-sbec3",
+      "ref": "368a0a35f0ee6f4f88ea6f039a57e9b7ec2b2f75",
+      "branch": "dinofuel-128k",
+      "role": "experimental CPU16 timer arithmetic",
+      "paths": [
+        "patches/spark/TIMER_ARITHMETIC.md"
+      ]
+    },
+    {
+      "repo": "dinofuel",
+      "ref": "e4df2dec47579356737b45474deb9f4c0a6b39cd",
+      "role": "CPU16 fuel algorithm reference",
+      "paths": [
+        "README.md"
+      ]
+    },
+    {
+      "repo": "turbonator-wiki",
+      "ref": "0a1bec074e4e2c9d1e88ada5e8d0c5ef23d6348d",
+      "role": "secondary summaries, hardware claims inferred unless verified",
+      "paths": [
+        "wiki/data/pages/fcc_overview.txt",
+        "wiki/data/pages/sbec3_overview.txt",
+        "wiki/data/pages/fcc_sci.txt"
+      ]
+    }
+  ],
+  "comparison": {
+    "method": "strip comments, normalize whitespace, compare nonempty source lines",
+    "modules": [
+      {
+        "file": "01_isr_toc1.asm",
+        "lines": 131
+      },
+      {
+        "file": "02_charging_drb_ram.asm",
+        "lines": 308
+      }
+    ],
+    "variants": [
+      "B4CC",
+      "B4C2",
+      "B4F3",
+      "B559"
+    ],
+    "allIdentical": true,
+    "scope": "two modules only; not assembled binary or calibration equality"
+  },
+  "nodes": [
+    {
+      "id": "OC1",
+      "pc": "1219",
+      "effect": "clear flag, read TCNT, program TOC1=TCNT+03B9, disable OC1 mask"
+    },
+    {
+      "id": "LINK",
+      "pc": "1265",
+      "effect": "queue link frames, handshake external I/O"
+    },
+    {
+      "id": "VSS",
+      "pc": "12D6",
+      "effect": "modulo-five divider and conditional speed decay, uses InjCylinderMask word as scratch"
+    },
+    {
+      "id": "ALT",
+      "pc": "131E",
+      "effect": "ADCTL=01, battery/target comparison, field control, duty tracking"
+    },
+    {
+      "id": "MAP",
+      "pc": "1402",
+      "effect": "ADCTL=00, fixed delay, ADR1 read, conversion, OBD cache, raw MAP bounds"
+    },
+    {
+      "id": "ISO",
+      "pc": "1ABA",
+      "effect": "indexed diagnostic dispatch via ISODiagTestOffset"
+    },
+    {
+      "id": "DRB",
+      "pc": "144B",
+      "effect": "SCI receive, table-selected or direct low-page read, transmit; diagnostic bypass path"
+    },
+    {
+      "id": "AIS",
+      "pc": "1563",
+      "effect": "AIS/CCD/link service; common exit re-enables OC1 at 16B3 and RTI",
+      "pcStatus": "entry follows module boundary; re-enable verified in source/dynamic trace"
+    },
+    {
+      "id": "ENH_OBD",
+      "effect": "EnhancedObdRefresh preserves X/Y, changes diagnostic cache and legacy MAP count, calls 16-bit MAP conversion and ScaleYbyA; no engine MAP16 write"
+    }
+  ],
+  "edges": [
+    {
+      "from": "OC1",
+      "to": "LINK",
+      "condition": "conditional queue"
+    },
+    {
+      "from": "OC1",
+      "to": "DRB",
+      "condition": "monitor status bypass"
+    },
+    {
+      "from": "OC1",
+      "to": "VSS",
+      "condition": "normal"
+    },
+    {
+      "from": "VSS",
+      "to": "ALT",
+      "condition": "Timer_AlternatorDutyCycle bit0 clear"
+    },
+    {
+      "from": "VSS",
+      "to": "MAP",
+      "condition": "otherwise"
+    },
+    {
+      "from": "ALT",
+      "to": "MAP",
+      "condition": "fallthrough"
+    },
+    {
+      "from": "MAP",
+      "to": "ENH_OBD",
+      "condition": "Enhanced hook only"
+    },
+    {
+      "from": "MAP",
+      "to": "ISO",
+      "condition": "JSR"
+    },
+    {
+      "from": "ISO",
+      "to": "DRB",
+      "condition": "return to 144B"
+    },
+    {
+      "from": "DRB",
+      "to": "AIS",
+      "condition": "JMP"
+    },
+    {
+      "from": "AIS",
+      "to": "OC1",
+      "condition": "next compare enabled"
+    }
+  ],
+  "open": [
+    "resolve all diagnostic dispatch entries and computed DRB table reads (including possible $043C alias)",
+    "all consumers of MAPTemp_A/B, shared InjCylinderMask scratch and ADC ownership",
+    "exact branch costs and real cadence under load",
+    "source comparison beyond two modules",
+    "validate external peripheral protocol, pin polarity and timer timing",
+    "all candidate races review"
+  ],
+  "isoDispatch": {
+    "stateRam": 1158,
+    "table": 6854,
+    "states": [
+      {
+        "index": 0,
+        "target": 6962,
+        "next": [
+          0,
+          1
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 1,
+        "target": 7031,
+        "next": [
+          0,
+          1,
+          2
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 2,
+        "target": 7087,
+        "next": [
+          0,
+          2,
+          3
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 3,
+        "target": 7153,
+        "next": [
+          0,
+          3,
+          4
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 4,
+        "target": 7252,
+        "next": [
+          4,
+          5
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 5,
+        "target": 7261,
+        "next": [
+          6
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 6,
+        "target": 7307,
+        "next": [
+          6,
+          7
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 7,
+        "target": 7316,
+        "next": [
+          8
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 8,
+        "target": 7336,
+        "next": [
+          8,
+          9
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 9,
+        "target": 7345,
+        "next": [
+          10
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 10,
+        "target": 7365,
+        "next": [
+          10,
+          11
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 11,
+        "target": 7385,
+        "next": [
+          0,
+          11,
+          12
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 12,
+        "target": 7430,
+        "next": [
+          12,
+          13
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 13,
+        "target": 7439,
+        "next": [
+          14
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 14,
+        "target": 7460,
+        "next": [
+          14,
+          15
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 15,
+        "target": 7480,
+        "next": [
+          0,
+          15,
+          16
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 16,
+        "target": 7526,
+        "next": [
+          0,
+          15,
+          16,
+          17
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      },
+      {
+        "index": 17,
+        "target": 7619,
+        "next": [
+          14,
+          17
+        ],
+        "status": "source-derived normal handler successors; no asynchronous writer proof"
+      }
+    ],
+    "stepRam": 1157,
+    "timerRam": 1165,
+    "timerOwner": "SubLoopA $1E0E",
+    "receive": {
+      "first": 1166,
+      "last": 1172,
+      "pointer": 1159
+    },
+    "tx": {
+      "pointer": 1161,
+      "end": 1163
+    },
+    "unresolved": "full state reachability, checksum and packet, external state writes, actual cadence"
+  },
+  "linkDispatch": [
+    {
+      "pc": 5613,
+      "condition": "0403 bit0 set",
+      "target": 5807
+    },
+    {
+      "pc": 5635,
+      "condition": "EA bit5 set",
+      "target": 5815
+    },
+    {
+      "pc": 5640,
+      "condition": "IC1F pending",
+      "target": 5666
+    },
+    {
+      "pc": 5646,
+      "condition": "EA bit7 set and EB&82=0",
+      "target": 6024
+    },
+    {
+      "pc": 5659,
+      "condition": "EA bit6 set",
+      "target": 6271
+    },
+    {
+      "pc": 5666,
+      "condition": "otherwise",
+      "target": 5666
+    }
+  ],
+  "sharedRam": [
+    {
+      "address": "00FD",
+      "roles": [
+        "injector cylinder mask",
+        "OC1 VSS scratch word FD/FE",
+        "Frame C / CCD / register frame checksum"
+      ],
+      "risk": "do not introduce nesting without lifetime analysis"
+    },
+    {
+      "address": "043C",
+      "roles": [
+        "computed OBD load",
+        "PID04 / freeze frame",
+        "DRBIII arbitrary address read suffix",
+        "DRB special RAM write suffix"
+      ],
+      "evidence": "512 isolated cases, no normal serial trajectory proven"
+    }
+  ],
+  "importedEvidence": {
+    "ref": "ca9687e893cbeff5df0884f5c4cd1672d340a124",
+    "scope": "C3-derived C4/DTC/sentinel experiments; not Enhanced-255",
+    "reports": [
+      "large-irq-index-iso-y-audit.md",
+      "iso-y-reload-stack-buffer-audit.md",
+      "toc1-correlated-ccd-audit.md",
+      "frame-c-ic3-tof-audit.md",
+      "iso-dtc-publication-audit.md",
+      "ais-start-delay-audit.md"
+    ]
+  }
+}

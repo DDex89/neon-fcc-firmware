@@ -1,0 +1,96 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-13",
+  "date": "2026-12-05",
+  "status": "OPEN",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "reconciled": {
+    "initialRegistryEntries": 242,
+    "latestPrior": "HC11-CORE-QUALIFICATION-12"
+  },
+  "environment": {
+    "node": "v22.16.0",
+    "cwd": "/tmp/hc11-phase08",
+    "source": "Existing local phase-08 source directory; exact Git blob identities verified. Prior DNS/integration blockers not retested."
+  },
+  "newTest": {
+    "path": "tools/verify_hc11_clock_partition_contract.mjs",
+    "blob": "99d6a6cadedb6469e39d9016c2ee4bbba5755c34",
+    "commit": "320816351928deab76b797695b80195abf24a199",
+    "command": "node verify_hc11_clock_partition_contract.mjs",
+    "cases": 13824,
+    "checks": 349440,
+    "events": 188160,
+    "failures": 0,
+    "exitCode": 0,
+    "stderr": "",
+    "elapsedSeconds": 0.203
+  },
+  "fullReplay": {
+    "path": "tools/run_hc11_full_synthetic_regression.mjs",
+    "blob": "1c0ef2dc29394ccda034648d1a42048483981121",
+    "commit": "c38d27058066c0ff9d444160d253e161b28cdddf",
+    "command": "node run_hc11_full_synthetic_regression.mjs",
+    "pinnedInputs": 31,
+    "suites": 27,
+    "cases": 36798343,
+    "checks": 151739335,
+    "failures": 0,
+    "exitCode": 0,
+    "stderr": "",
+    "elapsedSeconds": 24.686,
+    "baseline": {
+      "suites": 22,
+      "cases": 36651399,
+      "checks": 136953543,
+      "failures": 0,
+      "exitCode": 0
+    },
+    "supplemental": [
+      {
+        "name": "word hook",
+        "cases": 24576,
+        "checks": 172032,
+        "exitCode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "byte hook",
+        "cases": 65536,
+        "checks": 458752,
+        "exitCode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "loop timing",
+        "cases": 18432,
+        "checks": 12625920,
+        "instructions": 4190208,
+        "exitCode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "subroutine timing",
+        "cases": 24576,
+        "checks": 1179648,
+        "instructions": 368640,
+        "exitCode": 0,
+        "stderr": ""
+      },
+      {
+        "name": "clock partition",
+        "cases": 13824,
+        "checks": 349440,
+        "events": 188160,
+        "exitCode": 0,
+        "stderr": ""
+      }
+    ]
+  },
+  "scope": "Toy clock consumer; two origins, three periods, six WAIT durations, 128 admissible CCR seeds, three time partitions; ordinary WAIT/resume, independent periodic marks, instruction-boundary callbacks, word snapshot, context and aggregate cycle continuity.",
+  "limits": [
+    "Synthetic clock-consumer integration only; no physical bus slots, real peripheral sampling or ECU integration established.",
+    "Hardware exception/TEST behavior, late interrupt arbitration, physical timing and native peripheral integration remain open; prior integration blockers not retested.",
+    "Historical 22- and 25-suite manifests preserved; replay counts are not independent additive coverage or unique state counts.",
+    "No changes to CPU core, production firmware, calibration, XDF, CI or hardware. RAM-OWNERSHIP-49 paused 30/42; 37 potential ROM bytes unqualified."
+  ]
+}

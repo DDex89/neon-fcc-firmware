@@ -1,0 +1,22 @@
+# FCC Stock S01 F04 — native emission DTC maturation and publication interval
+
+2026-12-05 · FCC-stock/S01/DTC-EMISSION-33. Initial registry ea303c9f5d9ddf703d6291b638bac6fc0d1caeeb; pre-write registry b7db271ca078e74d10b9e12d435cfd5f31bd39de. Preserve parallel SBEC3 EEPROM-FAULT-07/RING-LAST-WRITER-20 and FCC-C4 RAWREF-31. Reuse DTC-PRODUCER-32 and existing C3/C4 conditional ISO publication audit (neon-fcc-firmware/enhanced/engine-test/rev-c4-experiment/iso-dtc-publication-audit.md; 52976 prior selected page cases, not repeated). Actual stock B4CC 5007033/5269718 reconstructed length60928, connector blob pins verified 992d67d6f33a66fef6a0727c5088f18ee46cb94a/66d49c86761ae0ad75c61a48c911023e74962fac, no fresh SHA256. 
+
+## Method
+Continuous native RESET to 40 candidate 850rpm cycles, stop before key-off, no runtime/diagnostic slot/count/bitmap seed. Prior chronological timer/wordBus/gated PA, AN1=190, synthetic ASD feedback high at0400 reads. During native injector monitor 5E95..5EE3 only, read-side 0401 high nibble forced low; 0410 bit2 returns low for all channels (all), only Var044E=0 (selected), or high for all (pass). Other reads use existing model. These are explicit synthetic feedback predicates, not real injector current or electrical failure modeling. Native scheduling, selection, two-slot maturation, handler calls and stores run unchanged. One prior conditional FDIV6175 equal-operands57088 policy per run. Exploratory 32-cycle all-fail 5007033: 414 monitor entries,127 fault calls,512 phase dispatches,3089 matched RTI, zero mature emission publications; not included in six final rows.
+
+| ROM | Feedback | Monitor entries | DTC calls | Mature descriptor | Count-store E | Bitmap-store E | RTI checks |
+|---|---|---:|---:|---|---:|---:|---:|
+|5007033|selected|517|36|D58B|9816088|9816096|3857|
+|5007033|pass|517|1|none|-|-|3857|
+|5007033|all|517|135|D6CB|9682772|9682780|3857|
+|5269718|selected|517|36|D58B|9819000|9819008|3857|
+|5269718|pass|518|1|none|-|-|3857|
+|5269718|all|518|136|D6CB|9689415|9689423|3857|
+
+Six complete,3840 phase dispatches,192 correct final-tail phases (32/run),23142 matched full RTI contexts,3104 monitor visits,345 DTC calls. No EEPROM writes. Every selected/all run reaches one actual emission count increment and one bitmap publication; controls none. Selected descriptor D58B bytes15 00 27 C3 20 03 02 01 (P0201; bitmap0138.5); all descriptor D6CB bytes3D 00 27 C3 20 06 02 04 (P0204; bitmap013B.5). Both caller return5ED5 (JSR5ED2), foreground, I=0; final count1 and corresponding single bitmap bit. Pass controls only unmatured D61B, count0 and empty bitmap. Selected slot state at mature handler entry 00 15 00 20 (0054..0057); all 14 3D 20 20. With native compare/ increment this permits maturity on next admitted report beyond count32; selected ends all slots zero, all ends14 00 20 00. Rotating all-fail case leaves other code20 pending and no independent maturity of all channels; do not claim general fixed priority or physical frequency.
+
+## Actual noncoherent publication window
+All four mature trajectories execute 5BA4 STAB010D -> 5BA7 ORAA00,X -> 5BA9 STAA00,X. Count 0->1 at first store completion, target bit stays0 until second store completion8 E later; I=0 at both. At two instruction boundaries5BA7 and5BA9 pendingVector returned null in every observed witness. 8 E =4us at assumed2MHz; actual native witness of transient count/bitmap inconsistency under supplied feedback, not a demonstrated competing ISO/DRB read or end-to-end diagnostic response omission. Prior selected 52976 C3 fixtures remain conditional, distinct. Need targeted phase-controlled TOC1 admission and actual ISO service03 state reachability; no evidence of physical fuel/ignition malfunction from diagnostic interval. No patch or production changes.
+
+[Saved SHA-gated runner](https://github.com/DDex89/ECU-Test-Bench/commit/f72fac88477eedf279aaab217dac737b8914a103); same function executed in session, standalone CLI not launched. Runner asserts completion/RTI/tail/EEPROM absence, logs detailed publication observations; exact summary counts are recorded here rather than all asserted in CLI. No new confirmed firmware defect; native noncoherent publication now established, reader interference unqualified. Full natural112-wrap runtime, unseeded crank diagnosis/earlier720 FDIV blockers, native CCD/DRB, F03 long timeout, physical gates remain open. F01–F03 and parallel lanes unchanged. No production ROM/ASM/FLASH/calibration/XDF/CI/hardware changes. S01 OPEN.

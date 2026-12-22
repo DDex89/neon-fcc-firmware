@@ -1,0 +1,12 @@
+// Register-aware SCI bridge; no serial interrupt arbitration.
+export function attachSciControl(timer,sci){
+ const owned=p=>p>=0x102b&&p<=0x102f;
+ return {...timer,
+  read(p,m){return owned(p)?sci.read(p):timer.read(p,m)},
+  write(p,v,m){return owned(p)?sci.write(p,v):timer.write(p,v,m)},
+  afterCycles(m,end,cost,ev){
+   timer.afterCycles(m,end,cost,ev);sci.advance(end);
+   if(timer.stats().clock!==sci.state().now)throw Error('peripheral clock divergence');
+  }
+ };
+}

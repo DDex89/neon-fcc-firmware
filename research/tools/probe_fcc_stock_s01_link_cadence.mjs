@@ -1,0 +1,12 @@
+// Passive observation of Link and diagnostic routine cadence, no external commands.
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import {machine} from './verify_fcc_binary_isr.mjs';
+import {restoreStock} from './compare_fcc_stock_enhanced.mjs';
+import {engineProbe} from './probe_fcc_audited_timing.mjs';
+function run(machine,engineProbe,bytes,profile,rpm){let visits={},last={},gaps={},changes=[],errors=0,reloads=0;const sites=[0x9280,0x1961,0x1984,0x5a0c,0x5df0];const wrapped=(fixture,dev)=>{const cpu=machine(fixture,dev),m=cpu.m;const tick=cpu.tick;cpu.tick=()=>{const pc=cpu.state().pc,clock=cpu.clock();if(sites.includes(pc)){let k=pc.toString(16);visits[k]=(visits[k]||0)+1;if(last[k]!==undefined){let d=clock-last[k],g=gaps[k]??={min:d,max:d,n:0};g.min=Math.min(g.min,d);g.max=Math.max(g.max,d);g.n++;}last[k]=clock;if(pc===0x1961)errors++;if(pc===0x1984)reloads++;}let a=m[0x167];let r=tick();if(a!==m[0x167]&&changes.length<60)changes.push({pc:pc.toString(16),clock,a,b:m[0x167]});return r};return cpu};let r=engineProbe(wrapped,{chunks:[{start:0x1200,bytes:bytes.slice(0,0xb600-0x1200)},{start:0xb800,bytes:bytes.slice(0xb800-0x1200)}]},profile,{rpm,start:119,cycles:8,drain:6000,timerOrder:"clearWins",wordBus:true,gatedPulseAccumulator:true});return{rpm,error:r.error,phase:r.phaseCount,wrong:r.wrong,visits,gaps,errors,reloads,changes}}
+const profile=JSON.parse(fs.readFileSync(new URL('../profiles/NEON_420A_CANDIDATE_01.json',import.meta.url),'utf8'));
+const pins=[[5007033,'21fdfde7c2b132a1f12ebc8deea5e308bb8ba3d4fc9b1619fe488ae1202603cf','12182bc24d611152e1d17195b11808677e1e73f528f8f4b8c4f97b3018c3bdc6'],[5269718,'62598894ced362a8bbfce6e9a8399583c20c3a35a6258714188823d5220873ef','db0b88190e14bdb86be18f655cd4b49d87675876aeb89dabfd47410c5669bab7']];
+const sha=x=>crypto.createHash('sha256').update(Buffer.from(x)).digest('hex');
+const paths=process.argv.slice(2);if(paths.length!==2)throw Error('two enhanced ROM inputs required');
+const rows=[];for(let i=0;i<2;i++){const [part,enh,stock]=pins[i],raw=fs.readFileSync(paths[i]);if(raw.length!==60928||sha(raw)!==enh)throw Error('input '+part);const bytes=restoreStock(raw);if(sha(bytes)!==stock)throw Error('stock '+part);for(const rpm of [850,3000]){const r=run(machine,engineProbe,bytes,profile,rpm);if(r.error)throw Error(JSON.stringify({part,r}));rows.push({part,...r});}}console.log(JSON.stringify(rows,null,2));

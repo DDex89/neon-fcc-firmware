@@ -1,0 +1,171 @@
+{
+  "scope": "Documentary comparison only, not direct ROM byte verification or runtime coverage",
+  "sourcePin": "69cebe5d65e113567a6f4571d387de5dc44c3cce",
+  "paths": [
+    "docs/en/calibration_tables.md",
+    "docs/ru/calibration_tables.md",
+    "docs/en/calibration_variants.md",
+    "docs/ru/calibration_variants.md"
+  ],
+  "totals": {
+    "tables": 19,
+    "listedChanged": 11,
+    "notListed": 8,
+    "reportedChangedBytes": 176,
+    "documentChecks": 76
+  },
+  "rows": [
+    {
+      "group": "VBAT",
+      "key": "BATOFF",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 12
+    },
+    {
+      "group": "VBAT",
+      "key": "BATVLT",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": false,
+      "documentedChangedBytes": null
+    },
+    {
+      "group": "Temperature fuel",
+      "key": "STFTMP",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": false,
+      "documentedChangedBytes": null
+    },
+    {
+      "group": "Temperature fuel",
+      "key": "STFTM2",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": false,
+      "documentedChangedBytes": null
+    },
+    {
+      "group": "Temperature fuel",
+      "key": "CURV3D",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 69
+    },
+    {
+      "group": "Temperature fuel",
+      "key": "AIRTMP",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 8
+    },
+    {
+      "group": "BARO fuel",
+      "key": "BAROCP",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": false,
+      "documentedChangedBytes": null
+    },
+    {
+      "group": "BARO fuel",
+      "key": "BARENR",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 8
+    },
+    {
+      "group": "BARO fuel",
+      "key": "BARMAP",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 5
+    },
+    {
+      "group": "BARO fuel",
+      "key": "BARRPM",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": false,
+      "documentedChangedBytes": null
+    },
+    {
+      "group": "AIS",
+      "key": "BARAIS",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 12
+    },
+    {
+      "group": "AIS",
+      "key": "BARFLR",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": false,
+      "documentedChangedBytes": null
+    },
+    {
+      "group": "AIS",
+      "key": "MPTEMP",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": false,
+      "documentedChangedBytes": null
+    },
+    {
+      "group": "Ignition and idle",
+      "key": "BASADV",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 36
+    },
+    {
+      "group": "Ignition and idle",
+      "key": "IDLADV",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 3
+    },
+    {
+      "group": "Ignition and idle",
+      "key": "IDLAD2",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 6
+    },
+    {
+      "group": "Ignition and idle",
+      "key": "BASCHG",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 12
+    },
+    {
+      "group": "Ignition and idle",
+      "key": "BASMAP",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": true,
+      "documentedChangedBytes": 5
+    },
+    {
+      "group": "Ignition and idle",
+      "key": "IDLIAT",
+      "catalogEn": 1,
+      "catalogRu": 1,
+      "variantChangeListed": false,
+      "documentedChangedBytes": null
+    }
+  ]
+}

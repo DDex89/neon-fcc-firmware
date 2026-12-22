@@ -1,0 +1,440 @@
+{
+  "id": "HC11-G6-G7-RESET-IN-ISR-REQUAL-20261212",
+  "status": "NATIVE PASS (synthetic CPU/timer/read-only storage scope)",
+  "base": "eb59882abd8d9ecb3a1becb595c54f78a86f19e6",
+  "publicationBase": "1af2c07a78fa6c6855dc2778e1ec5aa27d05aa6a",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "sources": {
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    },
+    "tools/probe_fcc_audited_timing.mjs": {
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+    },
+    "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs": {
+      "gitBlob": "2cb61755b8824efaf733289468de9a916b272739",
+      "sha256": "f3ebd150fc598d5369531dd351042746e4c229200434a86ace14b59a861ed4ec"
+    },
+    "tools/test_hc11_reset_in_isr_requal_20261212.mjs": {
+      "gitBlob": "4de3619ec254c22c2701dfe7222a148021237d1b",
+      "sha256": "92ad2602a3d7c9f18e92552e6f166ce677610f1c44629e7e26ab06082ac5e659"
+    }
+  },
+  "command": "node tools/test_hc11_reset_in_isr_requal_20261212.mjs",
+  "syntaxChecks": 4,
+  "trial": {
+    "exit": 0,
+    "excludedFromFinalTotals": true
+  },
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutBytes": 5889,
+      "stdoutSha256": "7f2f1e27ba81f7e4b5414996764865ed5f52f6491cf30073a4e06bef3a987685",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutBytes": 5889,
+      "stdoutSha256": "7f2f1e27ba81f7e4b5414996764865ed5f52f6491cf30073a4e06bef3a987685",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "cases": 32,
+    "instructions": 4688,
+    "cycles": 11592,
+    "oldIRQs": 32,
+    "newIRQs": 32,
+    "resets": 32,
+    "rtis": 32,
+    "counts": {
+      "lifecycle": 1696,
+      "clock": 14448
+    },
+    "total": 16144,
+    "rows": [
+      {
+        "cause": "external",
+        "div": 1,
+        "cut": 0,
+        "oldAt": 64,
+        "oldCut": 76,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 184,
+        "fixtureSha256": "e833bb92ac31586063d99dd95c24b5bf16b2e36ceab417f12012f3e2833eb3db"
+      },
+      {
+        "cause": "external",
+        "div": 1,
+        "cut": 1,
+        "oldAt": 64,
+        "oldCut": 79,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 187,
+        "fixtureSha256": "e833bb92ac31586063d99dd95c24b5bf16b2e36ceab417f12012f3e2833eb3db"
+      },
+      {
+        "cause": "external",
+        "div": 1,
+        "cut": 5,
+        "oldAt": 64,
+        "oldCut": 91,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 199,
+        "fixtureSha256": "e833bb92ac31586063d99dd95c24b5bf16b2e36ceab417f12012f3e2833eb3db"
+      },
+      {
+        "cause": "external",
+        "div": 1,
+        "cut": 6,
+        "oldAt": 64,
+        "oldCut": 95,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 203,
+        "fixtureSha256": "e833bb92ac31586063d99dd95c24b5bf16b2e36ceab417f12012f3e2833eb3db"
+      },
+      {
+        "cause": "external",
+        "div": 4,
+        "cut": 0,
+        "oldAt": 238,
+        "oldCut": 250,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 522,
+        "fixtureSha256": "590b77806c575aae50c677cec85684882debfe811f5834ce1233063d28d553f6"
+      },
+      {
+        "cause": "external",
+        "div": 4,
+        "cut": 1,
+        "oldAt": 238,
+        "oldCut": 253,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 525,
+        "fixtureSha256": "590b77806c575aae50c677cec85684882debfe811f5834ce1233063d28d553f6"
+      },
+      {
+        "cause": "external",
+        "div": 4,
+        "cut": 5,
+        "oldAt": 238,
+        "oldCut": 265,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 537,
+        "fixtureSha256": "590b77806c575aae50c677cec85684882debfe811f5834ce1233063d28d553f6"
+      },
+      {
+        "cause": "external",
+        "div": 4,
+        "cut": 6,
+        "oldAt": 238,
+        "oldCut": 269,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 541,
+        "fixtureSha256": "590b77806c575aae50c677cec85684882debfe811f5834ce1233063d28d553f6"
+      },
+      {
+        "cause": "por",
+        "div": 1,
+        "cut": 0,
+        "oldAt": 64,
+        "oldCut": 76,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 184,
+        "fixtureSha256": "e833bb92ac31586063d99dd95c24b5bf16b2e36ceab417f12012f3e2833eb3db"
+      },
+      {
+        "cause": "por",
+        "div": 1,
+        "cut": 1,
+        "oldAt": 64,
+        "oldCut": 79,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 187,
+        "fixtureSha256": "e833bb92ac31586063d99dd95c24b5bf16b2e36ceab417f12012f3e2833eb3db"
+      },
+      {
+        "cause": "por",
+        "div": 1,
+        "cut": 5,
+        "oldAt": 64,
+        "oldCut": 91,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 199,
+        "fixtureSha256": "e833bb92ac31586063d99dd95c24b5bf16b2e36ceab417f12012f3e2833eb3db"
+      },
+      {
+        "cause": "por",
+        "div": 1,
+        "cut": 6,
+        "oldAt": 64,
+        "oldCut": 95,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 203,
+        "fixtureSha256": "e833bb92ac31586063d99dd95c24b5bf16b2e36ceab417f12012f3e2833eb3db"
+      },
+      {
+        "cause": "por",
+        "div": 4,
+        "cut": 0,
+        "oldAt": 238,
+        "oldCut": 250,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 522,
+        "fixtureSha256": "590b77806c575aae50c677cec85684882debfe811f5834ce1233063d28d553f6"
+      },
+      {
+        "cause": "por",
+        "div": 4,
+        "cut": 1,
+        "oldAt": 238,
+        "oldCut": 253,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 525,
+        "fixtureSha256": "590b77806c575aae50c677cec85684882debfe811f5834ce1233063d28d553f6"
+      },
+      {
+        "cause": "por",
+        "div": 4,
+        "cut": 5,
+        "oldAt": 238,
+        "oldCut": 265,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 537,
+        "fixtureSha256": "590b77806c575aae50c677cec85684882debfe811f5834ce1233063d28d553f6"
+      },
+      {
+        "cause": "por",
+        "div": 4,
+        "cut": 6,
+        "oldAt": 238,
+        "oldCut": 269,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 541,
+        "fixtureSha256": "590b77806c575aae50c677cec85684882debfe811f5834ce1233063d28d553f6"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 1,
+        "cut": 0,
+        "oldAt": 64,
+        "oldCut": 76,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 184,
+        "fixtureSha256": "ce8e24bf7b757a559f8a4e41b2525bb969140f89152ab93aa416ae5eb32b2698"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 1,
+        "cut": 1,
+        "oldAt": 64,
+        "oldCut": 79,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 187,
+        "fixtureSha256": "ce8e24bf7b757a559f8a4e41b2525bb969140f89152ab93aa416ae5eb32b2698"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 1,
+        "cut": 5,
+        "oldAt": 64,
+        "oldCut": 91,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 199,
+        "fixtureSha256": "ce8e24bf7b757a559f8a4e41b2525bb969140f89152ab93aa416ae5eb32b2698"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 1,
+        "cut": 6,
+        "oldAt": 64,
+        "oldCut": 95,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 203,
+        "fixtureSha256": "ce8e24bf7b757a559f8a4e41b2525bb969140f89152ab93aa416ae5eb32b2698"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 4,
+        "cut": 0,
+        "oldAt": 238,
+        "oldCut": 250,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 522,
+        "fixtureSha256": "85e51e4720ad9cd5bb672002d4907408f7e9de5432ecdff0dbe14411e59a820b"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 4,
+        "cut": 1,
+        "oldAt": 238,
+        "oldCut": 253,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 525,
+        "fixtureSha256": "85e51e4720ad9cd5bb672002d4907408f7e9de5432ecdff0dbe14411e59a820b"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 4,
+        "cut": 5,
+        "oldAt": 238,
+        "oldCut": 265,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 537,
+        "fixtureSha256": "85e51e4720ad9cd5bb672002d4907408f7e9de5432ecdff0dbe14411e59a820b"
+      },
+      {
+        "cause": "clockMonitor",
+        "div": 4,
+        "cut": 6,
+        "oldAt": 238,
+        "oldCut": 269,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 541,
+        "fixtureSha256": "85e51e4720ad9cd5bb672002d4907408f7e9de5432ecdff0dbe14411e59a820b"
+      },
+      {
+        "cause": "cop",
+        "div": 1,
+        "cut": 0,
+        "oldAt": 64,
+        "oldCut": 76,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 184,
+        "fixtureSha256": "6df26facffb917039b3bea17934fc31ccdf75716ec8f45573d7be4c2c86c9c60"
+      },
+      {
+        "cause": "cop",
+        "div": 1,
+        "cut": 1,
+        "oldAt": 64,
+        "oldCut": 79,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 187,
+        "fixtureSha256": "6df26facffb917039b3bea17934fc31ccdf75716ec8f45573d7be4c2c86c9c60"
+      },
+      {
+        "cause": "cop",
+        "div": 1,
+        "cut": 5,
+        "oldAt": 64,
+        "oldCut": 91,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 199,
+        "fixtureSha256": "6df26facffb917039b3bea17934fc31ccdf75716ec8f45573d7be4c2c86c9c60"
+      },
+      {
+        "cause": "cop",
+        "div": 1,
+        "cut": 6,
+        "oldAt": 64,
+        "oldCut": 95,
+        "newAt": 65,
+        "rtiAt": 108,
+        "cycles": 203,
+        "fixtureSha256": "6df26facffb917039b3bea17934fc31ccdf75716ec8f45573d7be4c2c86c9c60"
+      },
+      {
+        "cause": "cop",
+        "div": 4,
+        "cut": 0,
+        "oldAt": 238,
+        "oldCut": 250,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 522,
+        "fixtureSha256": "af62b033c016c0dd5e6bbf163ec1a6c0b00f554478d2025cc86ac0ff10348139"
+      },
+      {
+        "cause": "cop",
+        "div": 4,
+        "cut": 1,
+        "oldAt": 238,
+        "oldCut": 253,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 525,
+        "fixtureSha256": "af62b033c016c0dd5e6bbf163ec1a6c0b00f554478d2025cc86ac0ff10348139"
+      },
+      {
+        "cause": "cop",
+        "div": 4,
+        "cut": 5,
+        "oldAt": 238,
+        "oldCut": 265,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 537,
+        "fixtureSha256": "af62b033c016c0dd5e6bbf163ec1a6c0b00f554478d2025cc86ac0ff10348139"
+      },
+      {
+        "cause": "cop",
+        "div": 4,
+        "cut": 6,
+        "oldAt": 238,
+        "oldCut": 269,
+        "newAt": 229,
+        "rtiAt": 272,
+        "cycles": 541,
+        "fixtureSha256": "af62b033c016c0dd5e6bbf163ec1a6c0b00f554478d2025cc86ac0ff10348139"
+      }
+    ]
+  },
+  "historical": {
+    "id": "HC11-G6-G7-RESET-IN-ISR-20261210",
+    "stdoutSha256": "186e05ed1d7716df7942864249219881fcff45d2b5dd1d3908ae2e441ee168cd",
+    "originalFinalRuns": 2,
+    "assertionsPerRun": 33504,
+    "replayRecordedIn": "HC11-G6-G7-PROFILE-RECONCILIATION-20261210",
+    "replayAssertions": 33504
+  },
+  "accounting": {
+    "historicalOriginalFinalChecks": 67008,
+    "newFinalChecks": 32288,
+    "combinedOriginalAndNew": 99296,
+    "additionalHistoricalReplayChecks": 33504,
+    "combinedIncludingReplay": 132800,
+    "uniqueCoverage": "not computed; overlap and reused clock contracts",
+    "trialExcluded": true
+  },
+  "scope": "Explicit reset at ISR instruction boundaries, separate stack seeds, CPU/timer/read-only BPROT/EEPROM overlay. No full peripheral composition, physical bus cycles, asynchronous reset, automatic reset arbitration, actual ROM or silicon qualification."
+}

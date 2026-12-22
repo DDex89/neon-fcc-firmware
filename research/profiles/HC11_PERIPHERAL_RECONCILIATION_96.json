@@ -1,0 +1,376 @@
+{
+  "id": "HC11-96",
+  "date": "2026-12-05",
+  "recordKind": "documentary reconciliation; no new runtime execution",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "sources": [
+    {
+      "path": "profiles/HC11_CORE_QUALIFICATION_08_NATIVE_RUN.json",
+      "blob": "2d7acd3c26744e2cdc85fa2e2fc823bccbc9b359"
+    },
+    {
+      "path": "profiles/HC11_CORE_QUALIFICATION_13.json",
+      "blob": "8751eecdab3abfaa216d47a8b153e7b357258b57"
+    },
+    {
+      "path": "profiles/HC11_CORE_QUALIFICATION_14.json",
+      "blob": "5bd407752ec4df84d3109c4bb15dc8453e53231d"
+    },
+    {
+      "path": "profiles/HC11_INTEGRATION_COMPATIBILITY_52.json",
+      "blob": "53649a15f48089754d4a63f3c70b46f1e83329d5"
+    },
+    {
+      "path": "profiles/HC11_RECENT_REGRESSION_85.json",
+      "blob": "6044c668832ea8af7847757ac8e448ea25de49dd"
+    },
+    {
+      "path": "profiles/HC11_NATIVE_REGRESSION_89.md",
+      "blob": "86b71fc6fa366bb7a1d7fe931e003a77e3351147"
+    },
+    {
+      "path": "tools/run_hc11_full_synthetic_regression.mjs",
+      "blob": "1c0ef2dc29394ccda034648d1a42048483981121"
+    },
+    {
+      "path": "profiles/HC11_SCI_CLOCK_PARTITION_92.md",
+      "blob": "2611d914086b21172bc90bc406641e505bd05b21"
+    },
+    {
+      "path": "profiles/HC11_SCI_NOMINAL_RECONFIGURATION_93.md",
+      "blob": "02e5c7a145634872924c07b46358ca00809169a0"
+    },
+    {
+      "path": "profiles/HC11_SCI_CPU_CLOCK_94.md",
+      "blob": "9836b22b2b7baa170742da7e3f8a5cf3f1dce976"
+    },
+    {
+      "path": "profiles/HC11_SCI_NOMINAL_MMIO_95.md",
+      "blob": "60c2ed2ce69bc3cfab3f3d56f0b0f9834dca346e"
+    },
+    {
+      "path": "tools/verify_fcc_binary_isr.mjs",
+      "blob": "ab66b128d0b6ef3e836623676fa70b05c731e812"
+    }
+  ],
+  "groups": [
+    {
+      "id": "CORE-QUALIFICATION-13",
+      "evidence": "profiles/HC11_CORE_QUALIFICATION_13.json",
+      "checks": 151739335,
+      "modules": [
+        {
+          "path": "tools/probe_hc11_synthetic_indexed_memory.mjs",
+          "checks": 428820
+        },
+        {
+          "path": "tools/probe_hc11_synthetic_indexed_context.mjs",
+          "checks": 498688
+        },
+        {
+          "path": "tools/probe_hc11_synthetic_nested_index.mjs",
+          "checks": 1126816
+        },
+        {
+          "path": "tools/probe_hc11_ccr_context_fixture.mjs",
+          "checks": 28672
+        },
+        {
+          "path": "tools/verify_hc11_core_regular.mjs",
+          "checks": 491632
+        },
+        {
+          "path": "tools/verify_hc11_daa_swi.mjs",
+          "checks": 84608
+        },
+        {
+          "path": "tools/verify_hc11_low_power.mjs",
+          "checks": 48964
+        },
+        {
+          "path": "tools/verify_hc11_opcode_inventory.mjs",
+          "checks": 3060
+        },
+        {
+          "path": "tools/verify_hc11_byte_alu_matrix.mjs",
+          "checks": 39813120
+        },
+        {
+          "path": "tools/verify_hc11_word_matrix.mjs",
+          "checks": 31511880
+        },
+        {
+          "path": "tools/verify_hc11_unary_matrix.mjs",
+          "checks": 20119552
+        },
+        {
+          "path": "tools/verify_hc11_inherent_matrix.mjs",
+          "checks": 7077888
+        },
+        {
+          "path": "tools/verify_hc11_bit_branch_matrix.mjs",
+          "checks": 25165824
+        },
+        {
+          "path": "tools/verify_hc11_cpu_only.mjs",
+          "checks": 9
+        },
+        {
+          "path": "tools/verify_hc11_stack_control_matrix.mjs",
+          "checks": 1883648
+        },
+        {
+          "path": "tools/verify_hc11_irq_reset_boundary.mjs",
+          "checks": 145923
+        },
+        {
+          "path": "tools/verify_hc11_timed_helpers.mjs",
+          "checks": 6403
+        },
+        {
+          "path": "tools/verify_hc11_boundary_arbitration.mjs",
+          "checks": 8388613
+        },
+        {
+          "path": "tools/verify_hc11_boundary_service.mjs",
+          "checks": 98688
+        },
+        {
+          "path": "tools/verify_hc11_logical_bus_order.mjs",
+          "checks": 9212
+        },
+        {
+          "path": "tools/verify_hc11_frame_order.mjs",
+          "checks": 20483
+        },
+        {
+          "path": "tools/verify_hc11_decode_contract.mjs",
+          "checks": 1040
+        },
+        {
+          "path": "tools/verify_hc11_word_hook_contract.mjs",
+          "checks": 172032
+        },
+        {
+          "path": "tools/verify_hc11_byte_hook_contract.mjs",
+          "checks": 458752
+        },
+        {
+          "path": "tools/verify_hc11_loop_timing_contract.mjs",
+          "checks": 12625920
+        },
+        {
+          "path": "tools/verify_hc11_subroutine_timing_contract.mjs",
+          "checks": 1179648
+        },
+        {
+          "path": "tools/verify_hc11_clock_partition_contract.mjs",
+          "checks": 349440
+        }
+      ]
+    },
+    {
+      "id": "CORE-QUALIFICATION-14",
+      "evidence": "profiles/HC11_CORE_QUALIFICATION_14.json",
+      "checks": 111616,
+      "modules": [
+        {
+          "path": "tools/verify_hc11_reset_epoch_contract.mjs",
+          "checks": 111616
+        }
+      ]
+    },
+    {
+      "id": "HC11-85/89",
+      "evidence": "profiles/HC11_NATIVE_REGRESSION_89.md",
+      "checks": 340799233,
+      "modules": [
+        {
+          "path": "tools/test_hc11_opcode_adc_sbc_69.mjs",
+          "checks": 5430670
+        },
+        {
+          "path": "tools/test_hc11_add_sub_cmp_72.mjs",
+          "checks": 47989760
+        },
+        {
+          "path": "tools/test_hc11_logic_unary_shift_74.mjs",
+          "checks": 86918656
+        },
+        {
+          "path": "tools/test_hc11_mul_div_daa_77.mjs",
+          "checks": 33341427
+        },
+        {
+          "path": "tools/test_hc11_load_store_transfer_78.mjs",
+          "checks": 88748032
+        },
+        {
+          "path": "tools/test_hc11_branch_index_flags_79.mjs",
+          "checks": 45559296
+        },
+        {
+          "path": "tools/test_hc11_stack_calls_80.mjs",
+          "checks": 3618816
+        },
+        {
+          "path": "tools/test_hc11_control_modes_81.mjs",
+          "checks": 38400
+        },
+        {
+          "path": "tools/test_hc11_ordinary_addressing_83.mjs",
+          "checks": 28642176
+        },
+        {
+          "path": "tools/test_hc11_sequence_observation_84.mjs",
+          "checks": 512000
+        }
+      ]
+    },
+    {
+      "id": "INTEGRATION-COMPATIBILITY-52",
+      "evidence": "profiles/HC11_INTEGRATION_COMPATIBILITY_52.json",
+      "checks": 659367,
+      "modules": [
+        {
+          "path": "tools/test_fcc_sci_timed_model.mjs",
+          "checks": 641
+        },
+        {
+          "path": "tools/test_fcc_sci_configured_model.mjs",
+          "checks": 12416
+        },
+        {
+          "path": "tools/test_fcc_sci_tx_control.mjs",
+          "checks": 992
+        },
+        {
+          "path": "tools/test_fcc_sci_rx_control.mjs",
+          "checks": 1440
+        },
+        {
+          "path": "tools/test_fcc_sci_control_model.mjs",
+          "checks": 416
+        },
+        {
+          "path": "tools/test_fcc_sci_composed_model.mjs",
+          "checks": 1344
+        },
+        {
+          "path": "tools/test_fcc_sci_reset_lifecycle.mjs",
+          "checks": 33280
+        },
+        {
+          "path": "tools/test_fcc_sci_conformance.mjs",
+          "checks": 1120
+        },
+        {
+          "path": "tools/test_fcc_sci_clock_bridge.mjs",
+          "checks": 19224
+        },
+        {
+          "path": "tools/test_fcc_sci_control_bridge.mjs",
+          "checks": 19260
+        },
+        {
+          "path": "tools/test_fcc_sci_composed_cpu.mjs",
+          "checks": 19716
+        },
+        {
+          "path": "tools/test_fcc_sci_host_restart.mjs",
+          "checks": 53184
+        },
+        {
+          "path": "tools/test_fcc_sci_long_clock.mjs",
+          "checks": 8832
+        },
+        {
+          "path": "tools/test_fcc_sci_ideal_frames.mjs",
+          "checks": 139392
+        },
+        {
+          "path": "tools/test_fcc_sci_word_registers.mjs",
+          "checks": 221408
+        },
+        {
+          "path": "tools/test_fcc_sci_scope.mjs",
+          "checks": 1194
+        },
+        {
+          "path": "tools/test_fcc_synthetic_reset_contract.mjs",
+          "checks": 57348
+        },
+        {
+          "path": "tools/test_fcc_synthetic_reset_fixture.mjs",
+          "checks": 67176
+        },
+        {
+          "path": "tools/test_host_snapshot_fixture.mjs",
+          "checks": 552
+        },
+        {
+          "path": "tools/test_synthetic_host_lifecycle.mjs",
+          "checks": 432
+        }
+      ]
+    },
+    {
+      "id": "HC11-92–95",
+      "evidence": [
+        "profiles/HC11_SCI_CLOCK_PARTITION_92.md",
+        "profiles/HC11_SCI_NOMINAL_RECONFIGURATION_93.md",
+        "profiles/HC11_SCI_CPU_CLOCK_94.md",
+        "profiles/HC11_SCI_NOMINAL_MMIO_95.md"
+      ],
+      "checks": 8698020,
+      "modules": [
+        {
+          "path": "tools/test_hc11_sci_clock_partition_92.mjs",
+          "checks": 86592,
+          "evidence": "profiles/HC11_SCI_CLOCK_PARTITION_92.md"
+        },
+        {
+          "path": "tools/test_hc11_sci_nominal_reconfiguration_93.mjs",
+          "checks": 151552,
+          "evidence": "profiles/HC11_SCI_NOMINAL_RECONFIGURATION_93.md"
+        },
+        {
+          "path": "tools/test_hc11_sci_cpu_clock_94.mjs",
+          "checks": 6171456,
+          "evidence": "profiles/HC11_SCI_CPU_CLOCK_94.md"
+        },
+        {
+          "path": "tools/test_hc11_sci_nominal_mmio_95.mjs",
+          "checks": 2288420,
+          "evidence": "profiles/HC11_SCI_NOMINAL_MMIO_95.md"
+        }
+      ]
+    }
+  ],
+  "accounting": {
+    "distinctLeafPaths": 62,
+    "recordedAssertionExecutions": 502007571,
+    "newRuntimeAssertions": 0,
+    "semanticOverlap": true
+  },
+  "supersedesCounting": [
+    "CORE-QUALIFICATION-13 includes phase 08/11/12; do not add those again",
+    "INTEGRATION-COMPATIBILITY-52 includes historical 20 modules reported in HC11-89 and compatibility-51",
+    "HC11-14 standalone is not a 28-suite combined invocation"
+  ],
+  "status": {
+    "ordinaryISA": "qualified at tested depth",
+    "nominalSCI": "qualified in existing synthetic 8N1 subset",
+    "nominalHistoricalIntegration": "current-core pinned runner reported PASS",
+    "storage": "PARTIAL",
+    "physical": "DEFERRED",
+    "S01": "OPEN"
+  },
+  "limits": [
+    "Documentary reconciliation only; no native process executed in HC11-96",
+    "No unique machine-state count or combined invocation claimed",
+    "Optional SCI modes deferred per SCI-SCOPE-53 until demonstrated requirement",
+    "Real ECU integration and device/electrical behavior remain unqualified",
+    "RAM-OWNERSHIP-49 remains 30/42 conditional; primary evidence missing"
+  ]
+}

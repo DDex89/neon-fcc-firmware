@@ -1,0 +1,54 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-12",
+  "date": "2026-12-05",
+  "status": "OPEN",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "reconciled": {
+    "initialRegistryEntries": 241,
+    "latestPrior": "HC11-CORE-QUALIFICATION-11",
+    "parallelEntries": [
+      "HC11-92",
+      "HC11-93"
+    ]
+  },
+  "newTest": {
+    "path": "tools/verify_hc11_subroutine_timing_contract.mjs",
+    "blob": "d22ba54db7261c73e0c96ef2694150a52e328d99",
+    "commit": "6c0223b7b09f4c369ebeb4f92e79f1e0b9f328da",
+    "command": "node verify_hc11_subroutine_timing_contract.mjs",
+    "cwd": "/tmp/hc11-phase08",
+    "node": "v22.16.0",
+    "cases": 24576,
+    "instructions": 368640,
+    "checks": 1179648,
+    "failures": 0,
+    "exitCode": 0,
+    "stderr": "",
+    "elapsedSeconds": 0.715,
+    "sourceIdentityVerified": true
+  },
+  "priorEvidence": {
+    "phase": "HC11-CORE-QUALIFICATION-11",
+    "path": "profiles/HC11_CORE_QUALIFICATION_11.json",
+    "runnerBlob": "665170d47fa8bc69bd2b944e6bb265f15db0b3ac",
+    "suites": 25,
+    "cases": 36759943,
+    "checks": 150210247,
+    "failures": 0,
+    "notRerunThisPhase": true
+  },
+  "combinedEvidence": {
+    "suites": 26,
+    "cases": 36784519,
+    "checks": 151389895,
+    "failures": 0,
+    "scope": "Separate native reports on unchanged core; not a single 26-suite invocation and not unique processor states"
+  },
+  "scope": "Ordinary bounded subroutine composition with register preservation, arithmetic and instruction boundary state/callback validation; all 256 CCR seeds, 3 ordinary stack locations, 8 initial A values, 4 initial X/Y pairs. 15 instructions per scenario. No physical timing or peripheral integration claim.",
+  "limits": [
+    "Historical 22- and 25-suite runners and evidence preserved. New test native standalone only; previous 25-suite runner not rerun this pass.",
+    "No CPU core, firmware, calibration, XDF, CI or hardware changes.",
+    "Hardware exception/TEST, late arbitration, physical timing and native peripheral integration remain open. Existing integration blockers not retested.",
+    "RAM-OWNERSHIP-49 paused 30/42; 37 potential ROM bytes unqualified."
+  ]
+}

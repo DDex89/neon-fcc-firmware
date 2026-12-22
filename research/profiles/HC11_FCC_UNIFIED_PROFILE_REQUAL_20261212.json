@@ -1,0 +1,56 @@
+{
+  "id": "HC11-FCC-UNIFIED-PROFILE-REQUAL-20261212",
+  "status": "NATIVE PASS scoped; historical parity incomplete",
+  "group": "06",
+  "g6g7": "PARTIAL",
+  "g8": "reference input pending",
+  "g9": "DEFERRED",
+  "execution": "tools/test_hc11_fcc_unified_profile_requal_20261212.mjs",
+  "parameters": {
+    "registerBase": 4096,
+    "configSeed": 1,
+    "eHz": 2000000,
+    "priorBaud": 3,
+    "priorDivider": 0,
+    "phaseOffset": 0,
+    "baudPolicies": [
+      "summary",
+      "retain"
+    ],
+    "resetCauses": [
+      "external",
+      "cop"
+    ],
+    "eventPolicies": [
+      "completed",
+      "interrupted"
+    ],
+    "adcSeed": 85
+  },
+  "composition": [
+    "machine",
+    "createResetPeripheralEpoch",
+    "attachOptionConfig",
+    "createEepromEvent (includes createBprotReadonly)"
+  ],
+  "addressPolicy": "storage overlay first, remaining register accesses to OPTION/CONFIG and reset epoch; shared CONFIG seed explicit",
+  "clockPolicy": "nine exposed component clocks in one vector assertion plus absolute clock assertion per callback",
+  "verified": [
+    "ordinary SPI selected master byte completion and interrupted old transfer isolation",
+    "SCI TX preamble and data after RESET",
+    "ADC completion after OPTION settling",
+    "COP service pair in each epoch",
+    "BPROT reset mask and EEPROM event outcome",
+    "external/COP host RESET handoff"
+  ],
+  "notVerified": [
+    "historical FCC Link byte routing or full frame",
+    "SCI RX traffic in this matrix",
+    "IRQ admission in this matrix",
+    "automatic watchdog expiry delivery",
+    "PPROG register programming",
+    "physical I/O or actual stock ROM",
+    "full GPIO or external clock monitor"
+  ],
+  "evidence": "validation/hc11_group06_2026-12-12/unified_profile_requal/manifest.json"
+}

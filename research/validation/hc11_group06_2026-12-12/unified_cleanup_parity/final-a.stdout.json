@@ -1,0 +1,1 @@
+{"cases":512,"instructions":38912,"cycles":124928,"unknown":512,"known":512,"counts":{"state":8836,"guards":54,"clock":38912},"total":47802,"ramHashes":{"summary":"71ad0e0c8cfdaca6ede2d2ebb0bf2ec5e46bc97563e760090625e05ff151e67c","retain":"71ad0e0c8cfdaca6ede2d2ebb0bf2ec5e46bc97563e760090625e05ff151e67c"}}

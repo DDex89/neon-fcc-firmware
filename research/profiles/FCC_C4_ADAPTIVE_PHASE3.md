@@ -1,0 +1,15 @@
+# FCC C4 adaptive counter phase-3 IRQ interleavings — 2026-12-04
+
+Research ID FCC-C4/5007033/O2-PHASE3-05. Preflight MD register 75a1be35f43d9c19755ba0a927bfc451e8a4631a, JSON 52f75f24754cf25ec0840c76997d27d8930475ba. Independent complement to O2-ADAPTIVE-IRQ-04, whose TIC1 did not reach 88B2. Stock S01 heater work remains separate, not duplicated.
+
+Existing HC11 CPU/timed device and fixture as in O2-ADAPTIVE-IRQ-04; C3 fetched, C4/DTC/sentinel/ISO-Y old-byte checked reconstruction, prior composite SHA256 81166be772a3835f734412d059c1578199bce5b3bbf25b17e0ec660ce7cbbe13 not freshly computed. Applied existing no-cave corrections in memory, checksum 33. Saved [regression](../tools/probe_fcc_c4_adaptive_phase3.mjs), commit fc0119d12f797b3214b1b25919c8f9b7f38277ec; JS core executed in-session, standalone CLI not independently launched.
+
+## Actual synchronized phase dispatch
+Synthetic predecessor from existing full-phase fixture: 74=80,75=62,5A=08, TIC3=1000,TIC1=1200, 0449=7, PACTL40, C8=3A, 018F=10,0190=20,90=100, IO0400=10. Entry 4CA9, SP04FD, synthetic return1200. Set TFLG1 IC1 bit at chosen foreground PC, local mask4, pendingVector actual admission, native F FEE vector ->798E -> phase3/83E4 ->88B2 -> increments at88B8/88BB -> RTI. Phase prior1 and3 smoke controls returned without producer (not counted); prior2 reaches producer. No physical edge or continuous sync claim. Phase3 is zero-based fourth slot, not a new phase. No FDIV override.
+
+## Matrix
+4 pointers 0/2/5/13 x2 throttle x2 AF1/FF x5 timer (0,threshold-1,threshold,threshold+1,255) x3 BC(0,254,255) x4 sites(4D03,4D06,4D0B,4D30) x2 pressure unchanged/validity0 =1920. Synthetic pressure changes may occur while masked; no claim such a publication is naturally reachable. Cell42, base adaptive only, PW0113, MAP180/BARO200. Timer subtraction occurs in masked window, so producer sees post-subtraction remainder (or unchanged below threshold), increments B8 and BC exactly once. No-IRQ mathematical oracle for expected cell, BA, B8, BC plus expected admission PC, full interrupted ABI restoration, successful return SP04FF I=0.
+
+1920/1920 actual native phase3 accepted and returned; 7680 grouped checks zero mismatches. 960 pending stimuli at 4D03/4D06 admitted after CLI at4D0B. 640 BC wraps FF->00; B8 wrap not exercised because timer255 subtracts threshold before ISR (no claim of B8 overflow closure). 432 late eligible invalidation cases clear B8 after actual increment and prevent cell store, BA retains old cell; BC increment preserved. At4D30 after-store invalidation does not roll back committed cell. Selected IRQ cost3417..3439 E incl entry/RTI, min SP04E1. No physical timing bound. No whole RAM or synchronized waveform qualification. Both original-image P0 defects remain; no working firmware/calibration, CI, hardware or EEPROM changes.
+
+Next: actual AF/BA fuel and idle-spark consumers with late invalidation, valid/invalid/hysteresis transitions, B8 wrap before read, remaining natural heater negatives/timeout and separate candidate qualification.

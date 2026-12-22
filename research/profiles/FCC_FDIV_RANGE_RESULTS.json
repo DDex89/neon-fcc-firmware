@@ -1,0 +1,258 @@
+{
+  "checks": {
+    "cases": 327680,
+    "checks": 2621440,
+    "limitRaw": 57344,
+    "overflowFirstCount": 8192,
+    "overflowSecondPairs": 32896,
+    "notes": "second divisor zero included; X is indeterminate at routine exit in exceptional second division, immediately killed by next caller"
+  },
+  "equality": [
+    {
+      "rpm": 7500,
+      "identical": true
+    },
+    {
+      "rpm": 8000,
+      "identical": true
+    }
+  ],
+  "rows": [
+    {
+      "rpm": 7500,
+      "remainder": "strict",
+      "error": "Error: FDIV indeterminate D @6169 D=59969 X=57344",
+      "clock": 1312805,
+      "phase": 0,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 95.02838461253046,
+      "main": 6,
+      "flags": [
+        33,
+        227,
+        1
+      ],
+      "adc": {
+        "conversions": 841,
+        "early": 0,
+        "aborts": 3
+      },
+      "rpmRaw": 59969,
+      "divisionEvents": [
+        {
+          "op": 3,
+          "loc": 24937,
+          "dividend": 59969,
+          "divisor": 57344,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ],
+      "phaseCount": 604
+    },
+    {
+      "rpm": 7500,
+      "remainder": 0,
+      "error": null,
+      "clock": 1386008,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 95.07453125,
+      "main": 7,
+      "flags": [
+        34,
+        99,
+        1
+      ],
+      "adc": {
+        "conversions": 891,
+        "early": 0,
+        "aborts": 4
+      },
+      "rpmRaw": 61097,
+      "divisionEvents": [
+        {
+          "op": 3,
+          "loc": 24937,
+          "dividend": 59969,
+          "divisor": 57344,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ],
+      "phaseCount": 640
+    },
+    {
+      "rpm": 7500,
+      "remainder": 65535,
+      "error": null,
+      "clock": 1386008,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 95.07453125,
+      "main": 7,
+      "flags": [
+        34,
+        99,
+        1
+      ],
+      "adc": {
+        "conversions": 891,
+        "early": 0,
+        "aborts": 4
+      },
+      "rpmRaw": 61097,
+      "divisionEvents": [
+        {
+          "op": 3,
+          "loc": 24937,
+          "dividend": 59969,
+          "divisor": 57344,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ],
+      "phaseCount": 640
+    },
+    {
+      "rpm": 7500,
+      "remainder": 42330,
+      "error": null,
+      "clock": 1386008,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 95.07453125,
+      "main": 7,
+      "flags": [
+        34,
+        99,
+        1
+      ],
+      "adc": {
+        "conversions": 891,
+        "early": 0,
+        "aborts": 4
+      },
+      "rpmRaw": 61097,
+      "divisionEvents": [
+        {
+          "op": 3,
+          "loc": 24937,
+          "dividend": 59969,
+          "divisor": 57344,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ],
+      "phaseCount": 640
+    },
+    {
+      "rpm": 8000,
+      "remainder": "strict",
+      "error": null,
+      "clock": 1306001,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 96.381,
+      "main": 6,
+      "flags": [
+        34,
+        99,
+        1
+      ],
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "rpmRaw": 65203,
+      "divisionEvents": [],
+      "phaseCount": 640
+    },
+    {
+      "rpm": 8000,
+      "remainder": 0,
+      "error": null,
+      "clock": 1306001,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 96.381,
+      "main": 6,
+      "flags": [
+        34,
+        99,
+        1
+      ],
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "rpmRaw": 65203,
+      "divisionEvents": [],
+      "phaseCount": 640
+    },
+    {
+      "rpm": 8000,
+      "remainder": 65535,
+      "error": null,
+      "clock": 1306001,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 96.381,
+      "main": 6,
+      "flags": [
+        34,
+        99,
+        1
+      ],
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "rpmRaw": 65203,
+      "divisionEvents": [],
+      "phaseCount": 640
+    },
+    {
+      "rpm": 8000,
+      "remainder": 42330,
+      "error": null,
+      "clock": 1306001,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 96.381,
+      "main": 6,
+      "flags": [
+        34,
+        99,
+        1
+      ],
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "rpmRaw": 65203,
+      "divisionEvents": [],
+      "phaseCount": 640
+    }
+  ]
+}

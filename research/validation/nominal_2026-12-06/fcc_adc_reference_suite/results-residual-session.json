@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "status": "PASS",
+  "execution": "Exact mathematical function bodies executed in-session from pinned fixture JSON; standalone Node CLI wrapper not executed.",
+  "scripts": {
+    "residual_metrics.cjs": "27b1de74e586b5971ecbee6a2c04f5d8111c8eb6",
+    "curve_metrics.cjs": "a53ba182fb644ab84e5b5488500da8d095718e75",
+    "run_residual.cjs": "cd6bdfdc4b1cd4b928eebf1bf473ddf1a52c7e6b"
+  },
+  "fixtureBlob": "6b8a5efae660a7286f5e40919160266de9caf229",
+  "checks": {
+    "namedSpansAndFactors": 95,
+    "curves": 61,
+    "total": 156
+  },
+  "spans": {
+    "tables": 19,
+    "bytesPerVariant": 595,
+    "changedBytes": 281
+  },
+  "curves": {
+    "initialTables": 16,
+    "inputs": 8192,
+    "segments": 69,
+    "halfFractions": 37,
+    "additionalTables": 6
+  },
+  "rounding": {
+    "representedTriples": 67108864,
+    "distinctOutputTriples": 70753,
+    "rows": [
+      {
+        "chain": "BARENR",
+        "rom": "5007033",
+        "range": [
+          0,
+          40
+        ],
+        "changed": 345088,
+        "negative": 0,
+        "positive": 345088
+      },
+      {
+        "chain": "BARENR",
+        "rom": "5269718",
+        "range": [
+          0,
+          32
+        ],
+        "changed": 422144,
+        "negative": 0,
+        "positive": 422144
+      },
+      {
+        "chain": "AIRTMP",
+        "rom": "5007033",
+        "range": [
+          13,
+          95
+        ],
+        "changed": 5707359,
+        "negative": 110753,
+        "positive": 5596606
+      },
+      {
+        "chain": "AIRTMP",
+        "rom": "5269718",
+        "range": [
+          22,
+          73
+        ],
+        "changed": 8060928,
+        "negative": 0,
+        "positive": 8060928
+      }
+    ],
+    "maxAbsoluteDelta": 1
+  },
+  "newMathematicalCoverage": 0,
+  "newNativeCoverage": 0,
+  "accounting": "Historical replay; weighted output tuples represent previously analyzed coordinate triples, not newly executed coordinate cases. Signed-delta histogram is additional descriptive evidence."
+}

@@ -1,0 +1,1877 @@
+{
+  "checks": {
+    "cases": 4096,
+    "checks": 40960,
+    "tpaChecks": 256,
+    "overheadMin": 102,
+    "overheadMax": 102,
+    "code": [
+      230,
+      34,
+      55,
+      230,
+      36,
+      55,
+      29,
+      34,
+      251,
+      29,
+      36,
+      224,
+      14,
+      189,
+      181,
+      22,
+      15,
+      54,
+      7,
+      54,
+      55,
+      60,
+      48,
+      166,
+      5,
+      183,
+      16,
+      36,
+      166,
+      6,
+      183,
+      16,
+      34,
+      56,
+      51,
+      50,
+      6,
+      50,
+      49,
+      49,
+      57
+    ]
+  },
+  "rows": [
+    {
+      "variant": "virtual",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "saturation": 0,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "rawLost": {
+        "PAI": 78
+      },
+      "depth": 2,
+      "load": 81.796125,
+      "main": 24,
+      "adc": {
+        "conversions": 1061,
+        "early": 0,
+        "aborts": 0
+      },
+      "nested": {
+        "ffe8>ffee": 53
+      },
+      "maskWrites": {},
+      "stats": {
+        "windows": 0,
+        "nestedMaskWrites": 0,
+        "nestedMaskChanges": 0,
+        "restoreClobberWindows": 0,
+        "unexpectedNested": 0
+      },
+      "samples": []
+    },
+    {
+      "variant": "physicalMasked",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "saturation": 0
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "rawLost": {
+        "IC3": 1,
+        "PAI": 78
+      },
+      "depth": 1,
+      "load": 83.51075,
+      "main": 22,
+      "adc": {
+        "conversions": 1052,
+        "early": 0,
+        "aborts": 2
+      },
+      "nested": {},
+      "maskWrites": {
+        "1022:b59d:ffe8": 334,
+        "1024:b5a0:ffe8": 334,
+        "1024:b5b0:ffe8": 334,
+        "1022:b5b5:ffe8": 334
+      },
+      "stats": {
+        "windows": 334,
+        "nestedMaskWrites": 0,
+        "nestedMaskChanges": 0,
+        "restoreClobberWindows": 0,
+        "unexpectedNested": 0
+      },
+      "samples": []
+    },
+    {
+      "variant": "physicalOpen",
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "saturation": 0
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "rawLost": {
+        "PAI": 78
+      },
+      "depth": 2,
+      "load": 83.5159375,
+      "main": 22,
+      "adc": {
+        "conversions": 1051,
+        "early": 0,
+        "aborts": 3
+      },
+      "nested": {
+        "ffe8>ffee": 84
+      },
+      "maskWrites": {
+        "1022:b59d:ffe8": 334,
+        "1024:b5a0:ffe8": 334,
+        "1024:b5b0:ffe8": 334,
+        "1022:b5b5:ffe8": 334,
+        "1024:7aa2:ffee": 84,
+        "1024:7df0:ffee": 1,
+        "1022:7df3:ffee": 1,
+        "1022:7f08:ffee": 1,
+        "1022:8374:ffee": 2,
+        "1022:82fb:ffee": 1
+      },
+      "stats": {
+        "windows": 334,
+        "nestedMaskWrites": 90,
+        "nestedMaskChanges": 0,
+        "restoreClobberWindows": 4,
+        "unexpectedNested": 0
+      },
+      "samples": [
+        {
+          "start": 127523,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 127688
+            },
+            {
+              "p": 4132,
+              "pc": 32240,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 127764
+            },
+            {
+              "p": 4130,
+              "pc": 32243,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 127771
+            },
+            {
+              "p": 4130,
+              "pc": 32520,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 127982
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 148287,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 148526
+            },
+            {
+              "p": 4130,
+              "pc": 33652,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 148782
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 158275,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 158524
+            },
+            {
+              "p": 4130,
+              "pc": 33531,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 158780
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 168282,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 168525
+            },
+            {
+              "p": 4130,
+              "pc": 33652,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 168781
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 198275,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 198524
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 208287,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 208526
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 228362,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 228527
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 238273,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 238524
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 248285,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 248524
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 278272,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 278527
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 288288,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 288527
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 308253,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 308528
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": false
+        }
+      ]
+    },
+    {
+      "variant": "virtual",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "saturation": 0,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "rawLost": {
+        "PAI": 78
+      },
+      "depth": 2,
+      "load": 89.75803429938571,
+      "main": 12,
+      "adc": {
+        "conversions": 1022,
+        "early": 0,
+        "aborts": 2
+      },
+      "nested": {
+        "ffe8>ffee": 160,
+        "ffe8>ffda": 1
+      },
+      "maskWrites": {},
+      "stats": {
+        "windows": 0,
+        "nestedMaskWrites": 0,
+        "nestedMaskChanges": 0,
+        "restoreClobberWindows": 0,
+        "unexpectedNested": 0
+      },
+      "samples": []
+    },
+    {
+      "variant": "physicalMasked",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "saturation": 0
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "rawLost": {
+        "IC3": 158,
+        "PAI": 78
+      },
+      "depth": 1,
+      "load": 91.81090994090935,
+      "main": 8,
+      "adc": {
+        "conversions": 1012,
+        "early": 0,
+        "aborts": 0
+      },
+      "nested": {},
+      "maskWrites": {
+        "1022:b59d:ffe8": 334,
+        "1024:b5a0:ffe8": 334,
+        "1024:b5b0:ffe8": 334,
+        "1022:b5b5:ffe8": 334
+      },
+      "stats": {
+        "windows": 334,
+        "nestedMaskWrites": 0,
+        "nestedMaskChanges": 0,
+        "restoreClobberWindows": 0,
+        "unexpectedNested": 0
+      },
+      "samples": []
+    },
+    {
+      "variant": "physicalOpen",
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "saturation": 0
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "rawLost": {
+        "PAI": 78
+      },
+      "depth": 2,
+      "load": 91.81888494340154,
+      "main": 8,
+      "adc": {
+        "conversions": 1012,
+        "early": 0,
+        "aborts": 0
+      },
+      "nested": {
+        "ffe8>ffee": 160,
+        "ffe8>ffda": 1
+      },
+      "maskWrites": {
+        "1022:b59d:ffe8": 334,
+        "1024:b5a0:ffe8": 334,
+        "1024:b5b0:ffe8": 334,
+        "1022:b5b5:ffe8": 334,
+        "1024:7a71:ffee": 1,
+        "1024:7a7b:ffee": 1,
+        "1024:7aa2:ffee": 159,
+        "1022:82fb:ffee": 7,
+        "1022:8374:ffee": 4
+      },
+      "stats": {
+        "windows": 334,
+        "nestedMaskWrites": 172,
+        "nestedMaskChanges": 0,
+        "restoreClobberWindows": 11,
+        "unexpectedNested": 0
+      },
+      "samples": [
+        {
+          "start": 108657,
+          "initial": [
+            30,
+            17
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 108843
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 108863
+            }
+          ],
+          "preRestore": [
+            4,
+            17
+          ],
+          "restored": [
+            30,
+            17
+          ],
+          "clobber": false
+        },
+        {
+          "start": 117608,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 117871
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 125953,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 126118
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 134923,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 135088
+            },
+            {
+              "p": 4130,
+              "pc": 33531,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 135344
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 144034,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 144199
+            },
+            {
+              "p": 4130,
+              "pc": 33652,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 144455
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 153168,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 153333
+            },
+            {
+              "p": 4130,
+              "pc": 33531,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 153589
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 162268,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 162433
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 171281,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 171446
+            },
+            {
+              "p": 4130,
+              "pc": 33531,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 171702
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 180397,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 180562
+            },
+            {
+              "p": 4130,
+              "pc": 33652,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 180818
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 189530,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 189695
+            },
+            {
+              "p": 4130,
+              "pc": 33531,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 189951
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 198636,
+          "initial": [
+            30,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 198801
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            30,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 207651,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 207816
+            },
+            {
+              "p": 4130,
+              "pc": 33531,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 208072
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": true
+        }
+      ]
+    },
+    {
+      "variant": "virtual",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "saturation": 0,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "rawLost": {
+        "IC3": 26,
+        "PAI": 78
+      },
+      "depth": 2,
+      "load": 96.381,
+      "main": 6,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "nested": {
+        "ffe8>ffee": 37,
+        "ffe8>ffda": 1
+      },
+      "maskWrites": {},
+      "stats": {
+        "windows": 0,
+        "nestedMaskWrites": 0,
+        "nestedMaskChanges": 0,
+        "restoreClobberWindows": 0,
+        "unexpectedNested": 0
+      },
+      "samples": []
+    },
+    {
+      "variant": "physicalMasked",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "saturation": 0
+      },
+      "error": null,
+      "phase": 17,
+      "wrong": 7,
+      "drops": 20,
+      "loss": {
+        "IC1": 94
+      },
+      "rawLost": {
+        "IC3": 123,
+        "IC1": 94,
+        "PAI": 5
+      },
+      "depth": 1,
+      "load": 64.27825,
+      "main": 34,
+      "adc": {
+        "conversions": 743,
+        "early": 0,
+        "aborts": 0
+      },
+      "nested": {},
+      "maskWrites": {
+        "1022:b59d:ffe8": 289,
+        "1024:b5a0:ffe8": 289,
+        "1024:b5b0:ffe8": 289,
+        "1022:b5b5:ffe8": 289
+      },
+      "stats": {
+        "windows": 289,
+        "nestedMaskWrites": 0,
+        "nestedMaskChanges": 0,
+        "restoreClobberWindows": 0,
+        "unexpectedNested": 0
+      },
+      "samples": []
+    },
+    {
+      "variant": "physicalOpen",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "saturation": 0
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 3,
+      "loss": {
+        "IC1": 3
+      },
+      "rawLost": {
+        "IC3": 5,
+        "IC1": 3,
+        "PAI": 72
+      },
+      "depth": 2,
+      "load": 95.32216666666666,
+      "main": 6,
+      "adc": {
+        "conversions": 761,
+        "early": 0,
+        "aborts": 0
+      },
+      "nested": {
+        "ffe8>ffee": 23,
+        "ffe8>ffda": 2
+      },
+      "maskWrites": {
+        "1022:b59d:ffe8": 184,
+        "1024:b5a0:ffe8": 184,
+        "1024:b5b0:ffe8": 184,
+        "1022:b5b5:ffe8": 184,
+        "1024:7a71:ffee": 10,
+        "1024:7a7b:ffee": 10,
+        "1024:7df0:ffee": 4,
+        "1022:7df3:ffee": 4,
+        "1022:7edc:ffee": 1,
+        "1022:8345:ffee": 1,
+        "1024:7aa2:ffee": 13,
+        "1022:7c1d:ffee": 1,
+        "1022:7c33:ffee": 1,
+        "1022:7c5a:ffee": 1,
+        "1022:7e8c:ffee": 1,
+        "1022:7c91:ffee": 2,
+        "1022:7ca7:ffee": 2,
+        "1022:7cce:ffee": 2,
+        "1022:7f08:ffee": 2
+      },
+      "stats": {
+        "windows": 184,
+        "nestedMaskWrites": 55,
+        "nestedMaskChanges": 15,
+        "restoreClobberWindows": 7,
+        "unexpectedNested": 0
+      },
+      "samples": [
+        {
+          "start": 104968,
+          "initial": [
+            62,
+            17
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 105129
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 105149
+            },
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 106046
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 106066
+            },
+            {
+              "p": 4132,
+              "pc": 32240,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 106173
+            },
+            {
+              "p": 4130,
+              "pc": 32243,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 106180
+            },
+            {
+              "p": 4130,
+              "pc": 32476,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 106385
+            },
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 106697
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 106717
+            },
+            {
+              "p": 4130,
+              "pc": 33605,
+              "v": 4,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 106990
+            },
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 107352
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 107372
+            }
+          ],
+          "preRestore": [
+            4,
+            17
+          ],
+          "restored": [
+            62,
+            17
+          ],
+          "clobber": true
+        },
+        {
+          "start": 122347,
+          "initial": [
+            22,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 122520
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            22,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 134665,
+          "initial": [
+            22,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 134848
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 134868
+            }
+          ],
+          "preRestore": [
+            4,
+            17
+          ],
+          "restored": [
+            22,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 142346,
+          "initial": [
+            22,
+            17
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 142511
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 142531
+            },
+            {
+              "p": 4130,
+              "pc": 31773,
+              "v": 12,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 143222
+            },
+            {
+              "p": 4130,
+              "pc": 31795,
+              "v": 4,
+              "prior": 12,
+              "owner": 65518,
+              "cycle": 143269
+            },
+            {
+              "p": 4130,
+              "pc": 31834,
+              "v": 36,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 143344
+            },
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 143613
+            },
+            {
+              "p": 4132,
+              "pc": 32240,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 143689
+            },
+            {
+              "p": 4130,
+              "pc": 32243,
+              "v": 36,
+              "prior": 36,
+              "owner": 65518,
+              "cycle": 143696
+            },
+            {
+              "p": 4130,
+              "pc": 32396,
+              "v": 36,
+              "prior": 36,
+              "owner": 65518,
+              "cycle": 143904
+            },
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 144245
+            },
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 144841
+            }
+          ],
+          "preRestore": [
+            36,
+            1
+          ],
+          "restored": [
+            22,
+            17
+          ],
+          "clobber": true
+        },
+        {
+          "start": 159767,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 159940
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 172094,
+          "initial": [
+            22,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 172286
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 172306
+            }
+          ],
+          "preRestore": [
+            4,
+            17
+          ],
+          "restored": [
+            22,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 179777,
+          "initial": [
+            22,
+            17
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 179939
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 179959
+            },
+            {
+              "p": 4130,
+              "pc": 31889,
+              "v": 36,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 180650
+            },
+            {
+              "p": 4130,
+              "pc": 31911,
+              "v": 4,
+              "prior": 36,
+              "owner": 65518,
+              "cycle": 180697
+            },
+            {
+              "p": 4130,
+              "pc": 31950,
+              "v": 12,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 180772
+            },
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 181113
+            },
+            {
+              "p": 4132,
+              "pc": 32240,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 181189
+            },
+            {
+              "p": 4130,
+              "pc": 32243,
+              "v": 12,
+              "prior": 12,
+              "owner": 65518,
+              "cycle": 181196
+            },
+            {
+              "p": 4130,
+              "pc": 32520,
+              "v": 12,
+              "prior": 12,
+              "owner": 65518,
+              "cycle": 181407
+            },
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 181745
+            },
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 182338
+            }
+          ],
+          "preRestore": [
+            12,
+            1
+          ],
+          "restored": [
+            22,
+            17
+          ],
+          "clobber": true
+        },
+        {
+          "start": 197306,
+          "initial": [
+            22,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 197479
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            22,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 219766,
+          "initial": [
+            54,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 219939
+            }
+          ],
+          "preRestore": [
+            4,
+            1
+          ],
+          "restored": [
+            54,
+            1
+          ],
+          "clobber": false
+        },
+        {
+          "start": 232088,
+          "initial": [
+            22,
+            1
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 232284
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 232304
+            }
+          ],
+          "preRestore": [
+            4,
+            17
+          ],
+          "restored": [
+            22,
+            1
+          ],
+          "clobber": true
+        },
+        {
+          "start": 239765,
+          "initial": [
+            22,
+            17
+          ],
+          "changes": [
+            {
+              "p": 4132,
+              "pc": 31345,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 239927
+            },
+            {
+              "p": 4132,
+              "pc": 31355,
+              "v": 17,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 239947
+            },
+            {
+              "p": 4130,
+              "pc": 31889,
+              "v": 36,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 240638
+            },
+            {
+              "p": 4130,
+              "pc": 31911,
+              "v": 4,
+              "prior": 36,
+              "owner": 65518,
+              "cycle": 240685
+            },
+            {
+              "p": 4130,
+              "pc": 31950,
+              "v": 12,
+              "prior": 4,
+              "owner": 65518,
+              "cycle": 240760
+            },
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 17,
+              "owner": 65518,
+              "cycle": 241101
+            },
+            {
+              "p": 4132,
+              "pc": 32240,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 241177
+            },
+            {
+              "p": 4130,
+              "pc": 32243,
+              "v": 12,
+              "prior": 12,
+              "owner": 65518,
+              "cycle": 241184
+            },
+            {
+              "p": 4130,
+              "pc": 32520,
+              "v": 12,
+              "prior": 12,
+              "owner": 65518,
+              "cycle": 241395
+            },
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 241740
+            },
+            {
+              "p": 4132,
+              "pc": 31394,
+              "v": 1,
+              "prior": 1,
+              "owner": 65518,
+              "cycle": 242333
+            }
+          ],
+          "preRestore": [
+            12,
+            1
+          ],
+          "restored": [
+            22,
+            17
+          ],
+          "clobber": true
+        }
+      ]
+    }
+  ]
+}

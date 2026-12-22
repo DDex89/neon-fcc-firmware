@@ -1,0 +1,74 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-03",
+  "date": "2026-12-05",
+  "architecture": "HC11",
+  "status": "open: CPU reset boundary and opt-in timed helper parity qualified",
+  "baselineBlob": "4d568611acb7cb3bb6daad77ec1dae51f8f8e60e",
+  "coreBlob": "acad736957aba8e1786c3b4f233a9c62a62699ea",
+  "references": [
+    {
+      "url": "https://www.nxp.com/docs/en/reference-manual/M68HC11RM.pdf",
+      "section": "5.7.2, printed p.192; page image reviewed"
+    },
+    {
+      "url": "https://www.nxp.com/docs/en/data-sheet/M68HC11E.pdf",
+      "section": "5.3.1 p.83, 5.5.3 p.89; page images reviewed"
+    }
+  ],
+  "changes": [
+    {
+      "commit": "e926dd319330d0cb61cb514d90919785cf17a88b",
+      "description": "Deferred maskable interrupt admission after CLI/TAP I transition; RTI no added delay. CPU-only reset vector and explicit indeterminate-register seed contract."
+    },
+    {
+      "commit": "338a38a80f8f9069025ff473950bd8b3007a00da",
+      "description": "CPU-only and opt-in helper paths use tick; timed legacy irq uses enterInterrupt; unchanged default legacy mode."
+    }
+  ],
+  "suites": [
+    {
+      "path": "tools/verify_hc11_irq_reset_boundary.mjs",
+      "blob": "879e147d3788ebb3b286587c9f3f973dbdf40b52",
+      "commit": "4010418d56ddd8455ba862d55ef154749606043f",
+      "cases": 22144,
+      "checks": 145923,
+      "failures": 0
+    },
+    {
+      "path": "tools/verify_hc11_timed_helpers.mjs",
+      "blob": "76a9380d740c1ceec3b77408d352d09ad7e3df79",
+      "commit": "3f448c64a0e1037a1b7b75a253408f27f2f82cb0",
+      "cases": 1793,
+      "checks": 6403,
+      "failures": 0
+    }
+  ],
+  "totals": {
+    "newCases": 23937,
+    "newChecks": 152326,
+    "previous15SuiteReplayCases": 28205487,
+    "previous15SuiteReplayChecks": 128283181,
+    "final17SuiteCases": 28229424,
+    "final17SuiteChecks": 128435507,
+    "failures": 0
+  },
+  "divisionReplay": {
+    "cases": 9760,
+    "checks": 19688,
+    "undefinedCases": 2499,
+    "includedInTotal": false
+  },
+  "limitations": [
+    "IRQ admission modeled at instruction boundaries, not physical sampling phase, late priority resolution or arbitration. Caller retains pending sources.",
+    "resetCPU is CPU-only, post-oscillator-start reset contract; new cycle epoch begins at three E cycles, register seeds are explicit, RAM preserved as fixture policy, peripheral reset not implied.",
+    "timedHelpers opt-in for legacy fixtures; default legacy untimed behavior deliberately preserved. Synthetic return sentinel push not counted as an instruction.",
+    "Illegal-opcode trap still fail-fast; documented return-address and frame behavior reviewed, timing and implementation pending. TEST special mode not implemented.",
+    "Session JS function bodies executed; standalone Node CLI/full native pinned integration suite not run. Old manifest pins unchanged.",
+    "No production ECU ROM execution or physical qualification."
+  ],
+  "deferred": {
+    "ramOwnership": "30/42 paused",
+    "romPotentialBytes": 37,
+    "romNewlyAdmitted": 0
+  }
+}

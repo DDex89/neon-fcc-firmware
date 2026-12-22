@@ -1,0 +1,55 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-06",
+  "date": "2026-12-05",
+  "status": "OPEN: fixed synthetic regression runner and full static decode classification",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "arbitrationBlob": "d6b7aefa9de310e8bb260d18b5f3cb9f3e46b800",
+  "contractBlob": "e128bb625326e030ce28f9747abde676277e84fa",
+  "reference": "M68HC11E Rev 5.1 p.89 and M68HC11RM Rev 6.1 p.189 (page images reviewed)",
+  "commits": [
+    "0076cc84f27f49c23c9f9395b539abdd4d65a658",
+    "91cc4445c8c3cd0034a9f78fa799f4fe4aa42f7b",
+    "66203c01985eb2a6982b1a42aa73454bbb821183",
+    "ed44d9532b23131a369821bf79a0cc4af3ea2a17",
+    "24ba8caf7eb0e59a4897fd6af76541e1a156b71c"
+  ],
+  "results": {
+    "prior21Replay": {
+      "suites": 21,
+      "cases": 36650375,
+      "checks": 136952503,
+      "failures": 0
+    },
+    "decode": {
+      "cases": 1024,
+      "checks": 1040,
+      "documented": 307,
+      "reserved": 714,
+      "prefixOnly": 3,
+      "failures": 0
+    },
+    "combined": {
+      "suites": 22,
+      "cases": 36651399,
+      "checks": 136953543,
+      "failures": 0
+    },
+    "contractSelfTest": {
+      "cases": 19,
+      "checks": 19,
+      "failures": 0,
+      "reportedSeparately": true
+    }
+  },
+  "limitations": [
+    "All 21 prior function bodies replayed with actual result validation, then the static decoder suite executed and combined counts verified. The native child-process wrapper itself has not been executed in this environment.",
+    "Only static normal-mode classification, not execution or timing of reserved opcodes. Hardware illegal-opcode trap and special TEST behavior remain open. No assumed exception cycle count introduced.",
+    "Source identity checks pin CPU core and arbitration module; suite identities recorded before and after native run, rather than all individually pinned to historical blobs. Legacy peripheral integration and physical bus timing still open.",
+    "No production ROM or hardware execution; prior firmware and CI unchanged."
+  ],
+  "deferred": {
+    "ramOwnership": "30/42 paused",
+    "romPotentialBytes": 37,
+    "romNewlyAdmitted": 0
+  }
+}

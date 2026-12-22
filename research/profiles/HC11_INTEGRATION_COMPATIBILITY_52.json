@@ -1,0 +1,262 @@
+{
+  "id": "HC11-INTEGRATION-COMPATIBILITY-52",
+  "date": "2026-12-05",
+  "status": "PASS_NATIVE_FULL_HISTORICAL_SYNTHETIC_MODULE_SET_ON_CURRENT_CORE",
+  "scope": "Offline synthetic SCI and host fixtures; not production firmware, actual peripherals, or physical timing",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "node": "v22.16.0",
+  "archive": "ECU-Test-Bench-main.zip",
+  "sourceTree": "2b7bb71724ba2c255624991fe24a17059f0b52df",
+  "pins": {
+    "fcc_sci_clock_bridge.mjs": "79a673fd7045793453dfca70a6cf5a8f0bc709af",
+    "fcc_sci_composed_model.mjs": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+    "fcc_sci_configured_model.mjs": "9e942aafd88d81668c25a9f1dcbd7286f671929c",
+    "fcc_sci_control_bridge.mjs": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+    "fcc_sci_control_model.mjs": "774c3ed1e8a5bfd9641754225ba0b597267df4e7",
+    "fcc_sci_rx_control.mjs": "956ea1b8f6529479dcd665aada957b04b35f6449",
+    "fcc_sci_timed_model.mjs": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+    "fcc_sci_tx_control.mjs": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+    "fcc_synthetic_reset_fixture.mjs": "ad198c253093fac82b15a79f4a77a4a819d17386",
+    "host_snapshot_fixture.mjs": "dfcf1a1de3306bde85a0338381dcfc67544f137e",
+    "probe_fcc_audited_timing.mjs": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+    "run_fcc_sci_regression.mjs": "4b105c744a1cce644bf398ba8380ec2c761b9506",
+    "run_fcc_sci_regression_extended.mjs": "92803295da55e1bca5197264fd03663b9996f1fb",
+    "synthetic_host_lifecycle.mjs": "408d49c1c95f52e907f8e7c8d46bbd573a7779b3",
+    "test_fcc_sci_clock_bridge.mjs": "047229c0f9410ebbdad49693180c62050b2afb23",
+    "test_fcc_sci_composed_cpu.mjs": "8a773952a5ac4f3c4b7a6e1bbd37cb6e7a3f903c",
+    "test_fcc_sci_composed_model.mjs": "ea08e224b037f24c6e8fd3014ef3d6bfddd2467a",
+    "test_fcc_sci_configured_model.mjs": "a95946308c129b63b7eceecc9f762ddb47f84956",
+    "test_fcc_sci_conformance.mjs": "a487b8b171052155356b9d3f563dbb61ededcb85",
+    "test_fcc_sci_control_bridge.mjs": "f58f85e621e29c3652834d572c4530ed46e0b875",
+    "test_fcc_sci_control_model.mjs": "bd2d6ea8c75a080f0961df9e7246e450485c1bb6",
+    "test_fcc_sci_host_restart.mjs": "4cb52f8e33e51dcde8303f97664defabc1e30e1e",
+    "test_fcc_sci_ideal_frames.mjs": "73810a32a180e68aa7b84f9fce80ec374f375086",
+    "test_fcc_sci_long_clock.mjs": "01af2a0e5c0bf9b85ad571309266ddec7685eed3",
+    "test_fcc_sci_reset_lifecycle.mjs": "a57de687a03dcba57721ffb60d4b6987e9b54458",
+    "test_fcc_sci_rx_control.mjs": "7ad1513aa672c790d5d71f61c621e59436384289",
+    "test_fcc_sci_scope.mjs": "7573574c216407f834a6a26ee1da9f61ba0c6bb9",
+    "test_fcc_sci_timed_model.mjs": "5ed910a120eee34934bbd1b224d7f3d564e27341",
+    "test_fcc_sci_tx_control.mjs": "905e71bceae40030cd41e6137c4589840761482b",
+    "test_fcc_sci_word_registers.mjs": "0f455be6ac236da83e7b92c8bf9f92a1ab2b3373",
+    "test_fcc_synthetic_reset_contract.mjs": "c34647404ba5f5470034b3eb07b5f2c930e31e6e",
+    "test_fcc_synthetic_reset_fixture.mjs": "66e9fcd0f4e49da9eb92686935a8a0ddda8f1260",
+    "test_host_snapshot_fixture.mjs": "f28e1896d3b8ca3d1e80e14b71cd2e925084441d",
+    "test_synthetic_host_lifecycle.mjs": "9a9033d00140b998925947a4bf0af03712a8012f",
+    "verify_fcc_binary_isr.mjs": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+    "run_synthetic_host_regression.mjs": "36f9d502249f2ef56c015cd01f669583a35e5526"
+  },
+  "verifiedBefore": 36,
+  "verifiedAfter": 36,
+  "currentTreeMatches": 36,
+  "historicalInvocations": [
+    {
+      "command": "node run_fcc_sci_regression.mjs",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "Git blob mismatch: verify_fcc_binary_isr expected 5999dce85a74501bb8c99e82fd85ebedbcf558df got ab66b128d0b6ef3e836623676fa70b05c731e812\n",
+      "elapsedSeconds": 0.051103
+    },
+    {
+      "command": "node run_fcc_sci_regression_extended.mjs",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "run_fcc_sci_regression.mjs failed: Git blob mismatch: verify_fcc_binary_isr expected 5999dce85a74501bb8c99e82fd85ebedbcf558df got ab66b128d0b6ef3e836623676fa70b05c731e812\n\n",
+      "elapsedSeconds": 0.09227
+    },
+    {
+      "command": "node run_synthetic_host_regression.mjs",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "Git blob mismatch: verify_fcc_binary_isr.mjs\n",
+      "elapsedSeconds": 0.037541
+    }
+  ],
+  "results": [
+    {
+      "module": "test_fcc_sci_timed_model.mjs",
+      "checks": 641,
+      "expectedChecks": 641,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "6bde09fd95cd1336b55b984df2987660f417533a91ee9782c19606303f21f70a"
+    },
+    {
+      "module": "test_fcc_sci_configured_model.mjs",
+      "checks": 12416,
+      "expectedChecks": 12416,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "01787efcbc79ac4ea82714c69c5bc9307212923eba98873a1911e1927d1039d8"
+    },
+    {
+      "module": "test_fcc_sci_tx_control.mjs",
+      "checks": 992,
+      "expectedChecks": 992,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "be024713c272b024ab8886f3805de55c209093e924670a08e6448a329aa1440b"
+    },
+    {
+      "module": "test_fcc_sci_rx_control.mjs",
+      "checks": 1440,
+      "expectedChecks": 1440,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "f7a822ec52294f803beb409cd16df50655745a269e98255e528f48bccb57d404"
+    },
+    {
+      "module": "test_fcc_sci_control_model.mjs",
+      "checks": 416,
+      "expectedChecks": 416,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "d5d0cd433153a38af46fea24cbf19d809623ee378412e2b806fcabe6460ac445"
+    },
+    {
+      "module": "test_fcc_sci_composed_model.mjs",
+      "checks": 1344,
+      "expectedChecks": 1344,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "33429d38ce6cf0590da0f6947a7c81df7cf9fe78be434bfd54d8526f3440f556"
+    },
+    {
+      "module": "test_fcc_sci_reset_lifecycle.mjs",
+      "checks": 33280,
+      "expectedChecks": 33280,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "6b56dd9003c193e7aeb80280830749fb62f025b5bd0030c33aa39ffcbfd09122"
+    },
+    {
+      "module": "test_fcc_sci_conformance.mjs",
+      "checks": 1120,
+      "expectedChecks": 1120,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "d574b9cffba874c81df3a740314ebdffdd8d03a9dc61d318a309022beb9b139b"
+    },
+    {
+      "module": "test_fcc_sci_clock_bridge.mjs",
+      "checks": 19224,
+      "expectedChecks": 19224,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "b253775fcfe76a79c56c6b08c4b94a999d68dcd1091061dc61a994c3e70b759e"
+    },
+    {
+      "module": "test_fcc_sci_control_bridge.mjs",
+      "checks": 19260,
+      "expectedChecks": 19260,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "da1e88c79f5a68c9d4eb808125943a97b1940fe4209bcd37ec88146d34d7b567"
+    },
+    {
+      "module": "test_fcc_sci_composed_cpu.mjs",
+      "checks": 19716,
+      "expectedChecks": 19716,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "cf4fc2f19946368e2feeabcf8c644c47018e3ef1aed539a10249c143ec7f523b"
+    },
+    {
+      "module": "test_fcc_sci_host_restart.mjs",
+      "checks": 53184,
+      "expectedChecks": 53184,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "05e294b0d4cdb1c8a426fd1c84eebb0827938419046259694f7c8e01a9013dce"
+    },
+    {
+      "module": "test_fcc_sci_long_clock.mjs",
+      "checks": 8832,
+      "expectedChecks": 8832,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "91ad1b7c52c31b03aa6a21931b55d149e8e45ed62a3d48786690ec795d8d2f80"
+    },
+    {
+      "module": "test_fcc_sci_ideal_frames.mjs",
+      "checks": 139392,
+      "expectedChecks": 139392,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "4ae68cd8723786cab974c6c05136a51c867eda8c906c314293bea8195c99e9b2"
+    },
+    {
+      "module": "test_fcc_sci_word_registers.mjs",
+      "checks": 221408,
+      "expectedChecks": 221408,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "0175dfcc35163c417f32d5e77047caf012dc2fc41bbd9114ca42375fa912c667"
+    },
+    {
+      "module": "test_fcc_sci_scope.mjs",
+      "checks": 1194,
+      "expectedChecks": 1194,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "681e57176f457ebf6da6e8b6386affe1685b38061992c61dac8069e3d5ae34be"
+    },
+    {
+      "module": "test_fcc_synthetic_reset_contract.mjs",
+      "checks": 57348,
+      "expectedChecks": 57348,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "ca3bfabe8d91e0fefc76426e2c2b0ea38aad9f45a1c61b83251e138e8c12eb42"
+    },
+    {
+      "module": "test_fcc_synthetic_reset_fixture.mjs",
+      "checks": 67176,
+      "expectedChecks": 67176,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "35e42b5a5c601bef2dee00c0404f0dfaec47397b35834498dce523dca2d4df35"
+    },
+    {
+      "module": "test_host_snapshot_fixture.mjs",
+      "checks": 552,
+      "expectedChecks": 552,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "95a0e962369ad4702732183f550e5cc6d1d760dcc21c79bb795ad9736e5f8c49"
+    },
+    {
+      "module": "test_synthetic_host_lifecycle.mjs",
+      "checks": 432,
+      "expectedChecks": 432,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutSha256": "d33f655720e5cee4a75fc4697790fa0c1de932f9139c51f3749324ccb05e6dbf"
+    }
+  ],
+  "direct": {
+    "modules": 20,
+    "passed": 20,
+    "checks": 659367,
+    "failed": 0
+  },
+  "runner": {
+    "path": "tools/run_hc11_current_nominal_integration.mjs",
+    "commit": "61def445a2a2cd4b1daa29b740a5db123bc1ed43",
+    "blob": "a36ec561b3b102851a41c9919c3a428fca957473",
+    "command": "node run_hc11_current_nominal_integration.mjs",
+    "elapsedSeconds": 1.406,
+    "exitCode": 0,
+    "stderr": "",
+    "modules": 20,
+    "checks": 659367,
+    "verifiedFiles": 36,
+    "stdoutSha256": "90a21960f6fc54384d3f80b483e41ba8f5ef65294f148a73ae73677b1617fe01",
+    "identicalModuleStdoutHashes": 20
+  },
+  "limitations": [
+    "Historical runners correctly retain the historical core pin and fail on current core; they were not changed. New runner fixes a distinct current-core input set, not a bypass of source identity checks.",
+    "Repeated invocations are not additive coverage. No production ROM execution or physical integration claim.",
+    "RAM-OWNERSHIP-49 remains 30/42; primary row-level evidence unavailable. No allocation admitted.",
+    "Core, firmware, calibration, XDF, CI and hardware unchanged."
+  ]
+}

@@ -1,0 +1,434 @@
+{
+  "id": "HC11-G6-G7-CLOSURE-AUDIT-20261212",
+  "status": "DOCUMENTARY PASS; gates remain PARTIAL",
+  "auditedRevision": "eacd73c46bc38916ba2b863d90b8cc5d63f2862d",
+  "publicationBase": "eacd73c46bc38916ba2b863d90b8cc5d63f2862d",
+  "referencePins": {
+    "profiles/HC11_G6_G7_RECONCILIATION_117.md": "656917625c29c7a25ba6b129e80db7baac993a1a",
+    "profiles/HC11_G7_RESIDUAL_SCOPE_114.md": "dbd231ad0d0b2bbafa3fb09a3a02b2a6ee874a2d",
+    "profiles/HC11_PERIPHERAL_REQUIREMENTS_122.md": "16f51bc821f2da0760731ed1be82de9add3e37f3",
+    "profiles/HC11_REMAINING_PERIPHERAL_INVENTORY_124.md": "89ff0f65c33afc625c9a34ff381a1cface113461",
+    "profiles/HC11_RESIDUAL_REFERENCE_126.md": "8b473b302afec0a84b13471715ffe957cbf10ee5",
+    "profiles/HC11_STOCK_G8_COVERAGE_128.md": "e52713aa8097d5df3f06162cf27929afddbf8642",
+    "profiles/HC11_CORE_QUALIFICATION_14.md": "c93c75020f13d2a52dbcd4647b72cb883e1eaa72",
+    "profiles/HC11_INDEPENDENT_REPLAY_PREFLIGHT_127.md": "5e648b3ef1010e032ef2e10ff016fdaa6e70e8c7",
+    "profiles/HC11_SOFTWARE_READINESS_100.md": "350ed5d51fa4280ea24173e5f7280d46e265f340",
+    "tools/hc11e_fcc_unified_epoch_requal_20261212.mjs": "d74af2ef7517e75d2a8595ce51c25f2c6ec1a8f4",
+    "tools/hc11e_reset_peripheral_epoch.mjs": "071fe842ba8c82530c8e3682abc3a0e0dc13141c"
+  },
+  "method": "Read 14 requalification manifests and original G6/G7 requirement profiles; compare all source Git blob pins to full remote tree; recompute SHA-256 on one final stdout per pair from fetched UTF-8 text using isolated JS (abc and empty known-answer tests passed); identical Git blob for paired stdout; zero-size stderr blobs; check summary arithmetic and stdout totals. Exit codes are recorded, not observed new execution.",
+  "packages": [
+    {
+      "name": "cop_wait_reset_requal",
+      "dir": "validation/hc11_group06_2026-12-11/cop_wait_reset_requal/",
+      "manifestBlob": "f3a3bcf90e5877a17e8d8adc52af428ae7c7f89b",
+      "perRun": 269,
+      "finalRuns": 2,
+      "finalChecks": 538,
+      "sourcePins": 4,
+      "stdoutBlob": "366eb84b36e28cfc7a2e7d15603d2af70f684aa1",
+      "stdoutSha256": "710fdfe9092e87a1c127240a65e6d704f84adff4f48756c3d06e881b0b2732ac",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "bprot_readonly_requal",
+      "dir": "validation/hc11_group06_2026-12-12/bprot_readonly_requal/",
+      "manifestBlob": "18f83f6049466d2a0ba4ba090dc8adfc49716cf0",
+      "perRun": 79945,
+      "finalRuns": 2,
+      "finalChecks": 159890,
+      "sourcePins": 3,
+      "stdoutBlob": "066aa8c38d38f3f550a5864f6544f9903c76325e",
+      "stdoutSha256": "e9b1520b79381acf942f468d684088f5409b099ccb12d84638b1302338439fac",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "eeprom_event_requal",
+      "dir": "validation/hc11_group06_2026-12-12/eeprom_event_requal/",
+      "manifestBlob": "5c8bee8a9de14c8c9f388a6c3137654ffca6dd9e",
+      "perRun": 3874,
+      "finalRuns": 2,
+      "finalChecks": 7748,
+      "sourcePins": 4,
+      "stdoutBlob": "f3ae28ab02fdf5e6dcab438f6886e4c2b605946f",
+      "stdoutSha256": "155c0c7b45a40c7b0cbd89d9726d8cef3124a2fc777ea7bf3b7160a02062c6d0",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "fcc_link_byte_requal",
+      "dir": "validation/hc11_group06_2026-12-12/fcc_link_byte_requal/",
+      "manifestBlob": "560019aeeae79ce9f5ec4df1f53ceb916bf092a6",
+      "perRun": 5834,
+      "finalRuns": 2,
+      "finalChecks": 11668,
+      "sourcePins": 16,
+      "stdoutBlob": "d810fe0077b6d8c14599aec0ae078c5c3a261282",
+      "stdoutSha256": "6bc4b5d27ac94dda74159211b485cf56099b3bf7351a9e3cd989ec459755411b",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "fcc_link_frame_cleanup_requal",
+      "dir": "validation/hc11_group06_2026-12-12/fcc_link_frame_cleanup_requal/",
+      "manifestBlob": "77ed1d8e6edb8bd28e739873a6ca85f8471bab6a",
+      "perRun": 29348,
+      "finalRuns": 2,
+      "finalChecks": 58696,
+      "sourcePins": 18,
+      "stdoutBlob": "8fe245d79e09dbd2372876060f4fa03cb9a52490",
+      "stdoutSha256": "49c5c10cbbf6fd025e20fe783a1438d34dba5fcca8ec893af47af65626ac1a8f",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "fcc_link_frame_requal",
+      "dir": "validation/hc11_group06_2026-12-12/fcc_link_frame_requal/",
+      "manifestBlob": "473675d737580ae2fe8be9122ce42ef0bfd3c250",
+      "perRun": 15202,
+      "finalRuns": 2,
+      "finalChecks": 30404,
+      "sourcePins": 17,
+      "stdoutBlob": "dd0b85e2067e8871278385ce98335d28a5a8eafe",
+      "stdoutSha256": "1d4af83708fe459a61b9e4c00946b515304fee3264b2366a40ef559b8ba8fe3b",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "fcc_spi_route_requal",
+      "dir": "validation/hc11_group06_2026-12-12/fcc_spi_route_requal/",
+      "manifestBlob": "414f71a7dc996caa660e58a2725e849a794cbdc9",
+      "perRun": 9664,
+      "finalRuns": 2,
+      "finalChecks": 19328,
+      "sourcePins": 16,
+      "stdoutBlob": "d291c7ab246eda97c3c055f0e736ccd2d9189e46",
+      "stdoutSha256": "1760805d4c7038687fb74f0ea1d879cc0cd07acc51caef5672555dd5241b6073",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "fcc_startup_profile_requal",
+      "dir": "validation/hc11_group06_2026-12-12/fcc_startup_profile_requal/",
+      "manifestBlob": "e7bae4f2245ff58084aaf32ef9e32c918eff77c5",
+      "perRun": 15424,
+      "finalRuns": 2,
+      "finalChecks": 30848,
+      "sourcePins": 20,
+      "stdoutBlob": "0d4dc6a8ceede500032312efba7517b4355761f6",
+      "stdoutSha256": "07183ec0cf7dd065a4cc507a9798755f63253740b090ed08efdedf7911b6cc67",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "reset_in_isr_requal",
+      "dir": "validation/hc11_group06_2026-12-12/reset_in_isr_requal/",
+      "manifestBlob": "28f879ba69c4fa3d365f119b0ce1390f8eff2e1c",
+      "perRun": 16144,
+      "finalRuns": 2,
+      "finalChecks": 32288,
+      "sourcePins": 4,
+      "stdoutBlob": "4a353844d3002d3fbc83f3e098e9a251debeed60",
+      "stdoutSha256": "7f2f1e27ba81f7e4b5414996764865ed5f52f6491cf30073a4e06bef3a987685",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "same_stack_reset_requal",
+      "dir": "validation/hc11_group06_2026-12-12/same_stack_reset_requal/",
+      "manifestBlob": "ae1ea1e70f6b3a0f943113312540ab24132b02bf",
+      "perRun": 10816,
+      "finalRuns": 2,
+      "finalChecks": 21632,
+      "sourcePins": 3,
+      "stdoutBlob": "5b675b93f8da7b8888e3a49741da188308e78808",
+      "stdoutSha256": "2dc64145e3655e0c58f87ce0c3db33c2d45774d5b57d6c805a6d40f737c51b1f",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "spi_unknown_cleanup_requal",
+      "dir": "validation/hc11_group06_2026-12-12/spi_unknown_cleanup_requal/",
+      "manifestBlob": "48928d03b6d3f0394bda7422b31ab3b32fe20518",
+      "perRun": 18714,
+      "finalRuns": 2,
+      "finalChecks": 37428,
+      "sourcePins": 16,
+      "stdoutBlob": "5ce78008ea205e0eb54f6bdec77485e73545ac65",
+      "stdoutSha256": "5b375af7d1e2037eb760d3412ffc2690ce598856ee2b4d113c49e247371c60d8",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "unified_epoch_requal",
+      "dir": "validation/hc11_group06_2026-12-12/unified_epoch_requal/",
+      "manifestBlob": "0d1b8b40d780bfa419d3ab316074e210017573e8",
+      "perRun": 105584,
+      "finalRuns": 2,
+      "finalChecks": 211168,
+      "sourcePins": 22,
+      "stdoutBlob": "e9d137d03ef3cea2f37b09f38826dda737605c56",
+      "stdoutSha256": "85ec32a0ade3a225034b43ad5f264c78b74f56d5f13efdec67353bf88f6d22f4",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "unified_irq_reset_requal",
+      "dir": "validation/hc11_group06_2026-12-12/unified_irq_reset_requal/",
+      "manifestBlob": "aa8b11bbadc28ab3b844e6309ad791011fefda4c",
+      "perRun": 8704,
+      "finalRuns": 2,
+      "finalChecks": 17408,
+      "sourcePins": 3,
+      "stdoutBlob": "6a673724a21330bba675f2b058239e834fea02ac",
+      "stdoutSha256": "6dd9c4464259be7e3d4a13841551fe69b97f83f3e49563b6ec076e2080441f9c",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    },
+    {
+      "name": "unified_profile_requal",
+      "dir": "validation/hc11_group06_2026-12-12/unified_profile_requal/",
+      "manifestBlob": "5a21a0b19bb6a357c2bdeb33d4d7526cee6adb2b",
+      "perRun": 50712,
+      "finalRuns": 2,
+      "finalChecks": 101424,
+      "sourcePins": 19,
+      "stdoutBlob": "d63d1fbb6f4a7b481d4b8cd32efdb8aacbb60537",
+      "stdoutSha256": "d8295a1fb29efa7ee028da417f181a6a388e708c034030448ba69ceb03a349d7",
+      "sha256RecomputedFromFinalA": true,
+      "finalBIdenticalGitBlob": true,
+      "stderrBytes": 0,
+      "declaredExit": [
+        0,
+        0
+      ],
+      "countReconciled": true
+    }
+  ],
+  "sourcePinOccurrences": 165,
+  "uniqueSourcePaths": 40,
+  "sourcePinsMatched": 165,
+  "sourceContentSha256Recomputed": false,
+  "stdoutSha256Matched": 14,
+  "pairedStdoutIdentityMatched": 14,
+  "stderrZeroFiles": 28,
+  "accounting": {
+    "newlyExecutedThisAudit": 0,
+    "documentaryFinalChecksIn14Packages": 740468,
+    "previousNewStrictReplay": 15202,
+    "previousHistoricalFinalChecks": 637859,
+    "previousHistoricalReplays": 111868,
+    "documentedRecoveryTotal": 1505397,
+    "olderSeparateBaseline": {
+      "source": "HC11-122/126",
+      "recordedLeafPaths": 77,
+      "recordedAssertions": 513371415,
+      "combinedWithRecovery": false
+    },
+    "uniqueCoverage": "not computed"
+  },
+  "requirements": [
+    {
+      "id": "G6-01",
+      "contract": "Host state snapshots, clear/retain policy, independent epochs",
+      "status": "PASS_SCOPED",
+      "evidence": "HC11-101/102/119/120; HC11-117",
+      "remaining": "Actual persistence distinct"
+    },
+    {
+      "id": "G6-02",
+      "contract": "CPU reset causes, WAIT, local and absolute clocks",
+      "status": "PASS_SCOPED",
+      "evidence": "CORE-QUALIFICATION-14; unified_irq_reset, same_stack_reset, reset_in_isr, unified_epoch",
+      "remaining": "Host-selected reset; no automatic arbitration"
+    },
+    {
+      "id": "G6-03",
+      "contract": "Peripheral restart and isolation of pending events",
+      "status": "PASS_SCOPED",
+      "evidence": "unified_epoch_requal",
+      "remaining": "Selected SPI/SCI and EEPROM events; not full device reset"
+    },
+    {
+      "id": "G6-04",
+      "contract": "CONFIG/OPTION/BPROT and EEPROM mapping/event lifecycle",
+      "status": "PASS_SCOPED",
+      "evidence": "option_config, bprot_readonly_requal, eeprom_event_requal, unified_epoch_requal",
+      "remaining": "Synthetic storage and protection; programming and actual retention OPEN"
+    },
+    {
+      "id": "G6-05",
+      "contract": "COP service/expiry and reset delivery",
+      "status": "PARTIAL",
+      "evidence": "cop_service, cop_wait_reset_requal, unified_epoch_requal",
+      "remaining": "Independent expiry fixture and explicit handoff exist; integrated automatic delivery OPEN"
+    },
+    {
+      "id": "G6-06",
+      "contract": "Exact BAUD reset convention and actual MCU reset/retention",
+      "status": "REFERENCE_OPEN",
+      "evidence": "HC11-126; two explicit alternatives exercised",
+      "remaining": "Exact-device reference required; do not silently choose"
+    },
+    {
+      "id": "G7-01",
+      "contract": "Ordinary CPU/timer/ADC/SCI and directed prescaled rollover",
+      "status": "PASS_SCOPED",
+      "evidence": "HC11-117/122/124; HC11-127 independent nominal replay",
+      "remaining": "No redundant nominal matrix"
+    },
+    {
+      "id": "G7-02",
+      "contract": "Ordinary CPU-addressed SPI and dual-peer routing",
+      "status": "PASS_SCOPED",
+      "evidence": "spi_cpu_address_shared, fcc_spi_route_requal, unified_epoch_requal",
+      "remaining": "Fixed normal base, synthetic peers, no electrical timing"
+    },
+    {
+      "id": "G7-03",
+      "contract": "Link READY/strobe, header/checksum, timeout and retry",
+      "status": "PASS_SCOPED",
+      "evidence": "fcc_link_byte_requal, fcc_link_frame_requal, unified_epoch_requal",
+      "remaining": "Host-delimited records, selected synthetic frames, no real LinkError"
+    },
+    {
+      "id": "G7-04",
+      "contract": "Authorized idle SPDR discard",
+      "status": "PARTIAL_INTEGRATION",
+      "evidence": "fcc_link_frame_cleanup_requal; spi_unknown_cleanup_requal; unified_epoch_requal",
+      "remaining": "Standalone 256 values; unified adapter only 0/255; directed negative-path parity OPEN"
+    },
+    {
+      "id": "G7-05",
+      "contract": "Selected reconstructed FCC startup",
+      "status": "PASS_SCOPED",
+      "evidence": "fcc_startup_profile_requal; unified_epoch_requal",
+      "remaining": "Not stock boot, exact delay loops or warm RAM validation"
+    },
+    {
+      "id": "G7-06",
+      "contract": "IRQ admission/RTI in current unified peripheral epoch",
+      "status": "OPEN",
+      "evidence": "unified_irq_reset_requal; reset_in_isr_requal; same_stack_reset_requal",
+      "remaining": "Separate CPU/timer tests PASS; current integrated adapter has no tested IRQ admission API"
+    },
+    {
+      "id": "G7-07",
+      "contract": "Optional SCI modes, continuous ADC",
+      "status": "DEFERRED_REQUIREMENT_DRIVEN",
+      "evidence": "HC11-122/124/126",
+      "remaining": "Require concrete ordinary-use reference; no assertion of stock absence"
+    },
+    {
+      "id": "G7-08",
+      "contract": "Register relocation, capture, WCOL/MODF, full GPIO",
+      "status": "UNQUALIFIED_REQUIREMENT_DRIVEN",
+      "evidence": "HC11-122; unified_epoch_requal; reset_peripheral_epoch",
+      "remaining": "Do not infer model behavior from backing bytes; prioritize actual requirement"
+    },
+    {
+      "id": "G8",
+      "contract": "Stock S01/F04 independent normal-operation comparison",
+      "status": "OPEN_INPUT_PENDING",
+      "evidence": "HC11-100/128/150",
+      "remaining": "Group 02 owns exact ROM variant/image SHA-256 and common baseline; not stock qualification"
+    },
+    {
+      "id": "G9",
+      "contract": "Physical reference/HIL",
+      "status": "DEFERRED",
+      "evidence": "HC11-100/117",
+      "remaining": "Separate physical worklist"
+    }
+  ],
+  "next": {
+    "id": "G7-06",
+    "acceptance": "Directed integrated timer IRQ/RTI with current shared epoch and CPU interrupt admission, existing separate tests reused as contract. Expose necessary modeled timer boundary/pending interface only if required. Fresh IRQ after reset; exact stack/RTI and uninterrupted peripheral clocks; retired epoch cannot affect new one. No broad nominal rerun or hardware claim."
+  },
+  "limitations": [
+    "Historical originals not all available; historical sums carried as documentary, not independent reproduction.",
+    "No full source-content SHA-256 audit or fresh runtime execution; mounted local directory had user recovery archive and scan helper only, no previous native logs or full checkout.",
+    "G8 historical reference intake JSON path returned 404 at audited revision; G8 disposition based on HC11-100/128/150, no global absence claim.",
+    "Prior standalone adapter semantics not automatically equivalent to shared epoch; full 256-witness and negative cases remain open."
+  ]
+}

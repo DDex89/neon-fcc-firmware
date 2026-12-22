@@ -1,0 +1,212 @@
+{
+  "candidates": [
+    {
+      "address": 8755,
+      "previous": 182,
+      "around": [
+        31,
+        23,
+        182,
+        4,
+        60,
+        183,
+        4,
+        147
+      ]
+    },
+    {
+      "address": 24636,
+      "previous": 0,
+      "around": [
+        12,
+        30,
+        0,
+        4,
+        60,
+        28,
+        0,
+        4
+      ]
+    },
+    {
+      "address": 24957,
+      "previous": 183,
+      "around": [
+        137,
+        0,
+        183,
+        4,
+        60,
+        57,
+        182,
+        205
+      ]
+    },
+    {
+      "address": 60582,
+      "previous": 182,
+      "around": [
+        167,
+        1,
+        182,
+        4,
+        60,
+        167,
+        2,
+        182
+      ]
+    }
+  ],
+  "checks": {
+    "cases": 1024,
+    "checks": 4864
+  },
+  "rows": [
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "saturation": 0
+      },
+      "error": null,
+      "phase": 32,
+      "loss": {},
+      "drops": 0,
+      "hits": {
+        "W:8f1e:0": {
+          "count": 1,
+          "min": 0,
+          "max": 0
+        },
+        "W:617c:0": {
+          "count": 3,
+          "min": 217,
+          "max": 217
+        }
+      },
+      "samples": [
+        {
+          "op": "W",
+          "pc": 36638,
+          "cycle": 19675,
+          "v": 0,
+          "owner": 0
+        },
+        {
+          "op": "W",
+          "pc": 24956,
+          "cycle": 364974,
+          "v": 217,
+          "owner": 0
+        },
+        {
+          "op": "W",
+          "pc": 24956,
+          "cycle": 985050,
+          "v": 217,
+          "owner": 0
+        },
+        {
+          "op": "W",
+          "pc": 24956,
+          "cycle": 1609441,
+          "v": 217,
+          "owner": 0
+        }
+      ]
+    },
+    {
+      "opt": {
+        "rpm": 7500,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "saturation": 0
+      },
+      "error": null,
+      "phase": 32,
+      "loss": {},
+      "drops": 0,
+      "hits": {
+        "W:8f1e:0": {
+          "count": 1,
+          "min": 0,
+          "max": 0
+        },
+        "W:617c:0": {
+          "count": 1,
+          "min": 254,
+          "max": 254
+        }
+      },
+      "samples": [
+        {
+          "op": "W",
+          "pc": 36638,
+          "cycle": 19675,
+          "v": 0,
+          "owner": 0
+        },
+        {
+          "op": "W",
+          "pc": 24956,
+          "cycle": 1312926,
+          "v": 254,
+          "owner": 0
+        }
+      ]
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "saturation": 0
+      },
+      "error": null,
+      "phase": 32,
+      "loss": {},
+      "drops": 0,
+      "hits": {
+        "W:8f1e:0": {
+          "count": 1,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "samples": [
+        {
+          "op": "W",
+          "pc": 36638,
+          "cycle": 19675,
+          "v": 0,
+          "owner": 0
+        }
+      ]
+    }
+  ]
+}

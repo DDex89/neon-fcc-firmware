@@ -1,0 +1,35 @@
+Upstream source commit: 246a0a8aa927f2cdce9d70451a3419b50165c09f
+Local reconstructed snapshot (not upstream checkout):
+c92efb86a78a52d5bb60b88322778fc72393c4ab
+ecu/06-hc11-emulator
+v22.16.0
+git version 2.47.3
+Linux x86_64
+Source hashes before:
+tools/generic_spi_clock_bridge.mjs 68c50af2d75ce75e8102614b0fde180dd163bee1
+tools/generic_spi_controller.mjs b040e9329e52f7a011d71ecfdec49902e57c0493
+tools/hc11e_spi_nominal_adapter.mjs d8a19ea31e74f3cbf774c8760e7926b623e3c256
+tools/hc11e_spi_nominal_reference.mjs a0d20a55a3a367331e0302257f0ba0bfb0fee98b
+tools/hc11e_spi_register_fixture.mjs 218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3
+tools/test_hc11e_spi_disabled_idle_20261209.mjs 4da74cf07a0b334ee0df7bf9ed491bf5864364c2
+Syntax checks:
+PASS tools/generic_spi_clock_bridge.mjs
+PASS tools/generic_spi_controller.mjs
+PASS tools/hc11e_spi_nominal_adapter.mjs
+PASS tools/hc11e_spi_nominal_reference.mjs
+PASS tools/hc11e_spi_register_fixture.mjs
+PASS tools/test_hc11e_spi_disabled_idle_20261209.mjs
+Native stdout:
+{"selector":0,"divisor":2,"mode":0,"cycles":70,"finalReceive":{"known":true,"value":90},"status":"PASS"}
+{"selector":1,"divisor":4,"mode":1,"cycles":134,"finalReceive":{"known":true,"value":90},"status":"PASS"}
+{"selector":2,"divisor":16,"mode":2,"cycles":518,"finalReceive":{"known":true,"value":90},"status":"PASS"}
+{"selector":3,"divisor":32,"mode":3,"cycles":1030,"finalReceive":{"known":true,"value":90},"status":"PASS"}
+{"cases":4,"disabledWindows":8,"frames":8,"checks":196,"status":"PASS"}
+Source hashes after:
+tools/generic_spi_clock_bridge.mjs 68c50af2d75ce75e8102614b0fde180dd163bee1
+tools/generic_spi_controller.mjs b040e9329e52f7a011d71ecfdec49902e57c0493
+tools/hc11e_spi_nominal_adapter.mjs d8a19ea31e74f3cbf774c8760e7926b623e3c256
+tools/hc11e_spi_nominal_reference.mjs a0d20a55a3a367331e0302257f0ba0bfb0fee98b
+tools/hc11e_spi_register_fixture.mjs 218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3
+tools/test_hc11e_spi_disabled_idle_20261209.mjs 4da74cf07a0b334ee0df7bf9ed491bf5864364c2
+Exit: 0

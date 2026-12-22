@@ -1,0 +1,426 @@
+{
+  "id": "HC11-121",
+  "scope": "Transcription of supplied owner execution JSON and reported direct counters; not new execution or a byte-for-byte transcript of Git transport messages.",
+  "preflight": "acbb66c3666a137942895b882a83c9bd2817ccc7",
+  "direct": [
+    {
+      "id": "HC11-110",
+      "revision": "5a6d46113f7f9d490978dc65233632a3e6b51cf9",
+      "reportCommit": "17ded4d2d0f8d0d3603e616cd3c39a123dad6d4a",
+      "stdout": {
+        "cases": 12,
+        "instructions": 716904,
+        "conversions": 12,
+        "checks": 3584676
+      },
+      "explicitExit": null,
+      "node": null,
+      "localInputHashes": null,
+      "subsequentReplay": "HC11-115"
+    },
+    {
+      "id": "HC11-112",
+      "revision": "96c1a6edce3635d6ed5db4a7ba61df1553575838",
+      "reportCommit": "9b3ee818da62235565a73cb6d2bd1668d1b6d6e8",
+      "stdout": {
+        "cases": 8,
+        "instructions": 19296,
+        "conversions": 24,
+        "framePairs": 24,
+        "checks": 96616
+      },
+      "explicitExit": null,
+      "node": null,
+      "localInputHashes": null,
+      "subsequentReplay": "HC11-115"
+    },
+    {
+      "id": "HC11-113",
+      "revision": "96c1a6edce3635d6ed5db4a7ba61df1553575838",
+      "reportCommit": "4caa568a46a019404b09b08e28a0ac6a4976bc6b",
+      "stdout": {
+        "cases": 16,
+        "instructions": 12960,
+        "conversions": 16,
+        "checks": 39120
+      },
+      "explicitExit": null,
+      "node": null,
+      "localInputHashes": null,
+      "subsequentReplay": "HC11-115"
+    },
+    {
+      "id": "HC11-116",
+      "revision": "da6aec18a1eeba14840f0574b8f99561c5762229",
+      "reportCommit": "945d20b5ecd046a8f7ca1f7446417f3f21164b66",
+      "stdout": {
+        "cases": 4,
+        "instructions": 634208,
+        "conversions": 4,
+        "checks": 1902700
+      },
+      "explicitExit": null,
+      "node": null,
+      "localInputHashes": null,
+      "subsequentReplay": "HC11-118"
+    },
+    {
+      "id": "HC11-119",
+      "revision": "75a9adb167f685ec4d45a142df460688580ce8bd",
+      "reportCommit": "f1822bb9f371c4a1fbc9d12770e9a603e807ffff",
+      "stdout": {
+        "cases": 8,
+        "steps": 40,
+        "forks": 32,
+        "checks": 192
+      },
+      "explicitExit": null,
+      "node": null,
+      "localInputHashes": null,
+      "subsequentReplay": "HC11-120"
+    }
+  ],
+  "replays": [
+    {
+      "id": "HC11-115",
+      "revision": "6200fa9e072f9524e589276f9c0922c2390e941e",
+      "runner": "tools/run_hc11_nominal_replay_115.mjs",
+      "runnerBlob": "d0f38862115228edef2d5fa8685b55e40225e8a2",
+      "reportCommit": "fd23de946bc31758a4f7cc9f7aeaa61cd1728968",
+      "status": "PASS",
+      "node": "v24.22.1",
+      "platform": "win32",
+      "inputs": {
+        "test_hc11_nominal_cpu_adc_sci_110.mjs": {
+          "gitBlob": "d085b352f54cb2c90ff69532e25ad17fc14c4caa",
+          "rawBlob": "59c58f76623dceffbd5c16e1e804befcd621a8ec",
+          "lineEndings": "CRLF-normalized"
+        },
+        "test_hc11_nominal_cpu_adc_sequence_112.mjs": {
+          "gitBlob": "16e31fec9c43bb7e1f819b61b54940654d84d9e2",
+          "rawBlob": "40898e021618d83f0fbbd713393cd1e14624acfc",
+          "lineEndings": "CRLF-normalized"
+        },
+        "test_hc11_nominal_cpu_prescaled_adc_sci_113.mjs": {
+          "gitBlob": "f1ee0de9bbee4c4ebafb19df10d194fc9736c6c3",
+          "rawBlob": "010916deaea581d8018a9b71f4fa893824a84c72",
+          "lineEndings": "CRLF-normalized"
+        },
+        "verify_fcc_binary_isr.mjs": {
+          "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+          "rawBlob": "d1b88179714dafe49ad51dfee758a003d9fe44d2",
+          "lineEndings": "CRLF-normalized"
+        },
+        "probe_fcc_audited_timing.mjs": {
+          "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+          "rawBlob": "16143d44a4fff1f538f9a4220c3c19c0bd7d09e7",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_composed_model.mjs": {
+          "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+          "rawBlob": "bdad706bdd251baf20ebb24a87f0bf8cb9caf713",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_control_bridge.mjs": {
+          "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+          "rawBlob": "91abc12d9fff6d93660c629b8bfa450e41879ad2",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_timed_model.mjs": {
+          "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+          "rawBlob": "d4d2f5fe2c7cfdb9a3e8e2e87c4c03688784caf8",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_tx_control.mjs": {
+          "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+          "rawBlob": "339d532e41077abccd0d7443a4fa871a98b9f5bf",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_rx_control.mjs": {
+          "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+          "rawBlob": "228ccaeb276adcb9542331cc38f8d3bdaedfeb36",
+          "lineEndings": "CRLF-normalized"
+        }
+      },
+      "runs": [
+        {
+          "round": 1,
+          "results": [
+            {
+              "id": "HC11-110",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "a01ba6fc53e18b6e659e210c101ace63da5e9ce727125e117564ec920c56d470",
+              "cases": 12,
+              "instructions": 716904,
+              "conversions": 12,
+              "checks": 3584676
+            },
+            {
+              "id": "HC11-112",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "a8313e2908096e30d346f7596d0bfdb3118b5d14c693314a5459e5834e5ed0d8",
+              "cases": 8,
+              "instructions": 19296,
+              "conversions": 24,
+              "framePairs": 24,
+              "checks": 96616
+            },
+            {
+              "id": "HC11-113",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "c7f8d87b8aea2b3f2be95b06192fcc0a83e89f139e73c58fa55c98c8fdd70b0e",
+              "cases": 16,
+              "instructions": 12960,
+              "conversions": 16,
+              "checks": 39120
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "results": [
+            {
+              "id": "HC11-110",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "a01ba6fc53e18b6e659e210c101ace63da5e9ce727125e117564ec920c56d470",
+              "cases": 12,
+              "instructions": 716904,
+              "conversions": 12,
+              "checks": 3584676
+            },
+            {
+              "id": "HC11-112",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "a8313e2908096e30d346f7596d0bfdb3118b5d14c693314a5459e5834e5ed0d8",
+              "cases": 8,
+              "instructions": 19296,
+              "conversions": 24,
+              "framePairs": 24,
+              "checks": 96616
+            },
+            {
+              "id": "HC11-113",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "c7f8d87b8aea2b3f2be95b06192fcc0a83e89f139e73c58fa55c98c8fdd70b0e",
+              "cases": 16,
+              "instructions": 12960,
+              "conversions": 16,
+              "checks": 39120
+            }
+          ]
+        }
+      ],
+      "replayedAssertionsPerRound": 3720412,
+      "newFunctionalAssertions": 0
+    },
+    {
+      "id": "HC11-118",
+      "revision": "75a9adb167f685ec4d45a142df460688580ce8bd",
+      "runner": "tools/run_hc11_rollover_replay_118.mjs",
+      "runnerBlob": "9f22c0be6b7b9162272f24787f7b0765e5dba1b7",
+      "reportCommit": "7c0e9dfc1f8f838d8a2bdcc78fe32bed112aa483",
+      "status": "PASS",
+      "node": "v24.22.1",
+      "platform": "win32",
+      "inputs": {
+        "test_hc11_nominal_cpu_rollover_adc_sci_116.mjs": {
+          "gitBlob": "d39328a26e4279e5dfc1935c1f94f118eb68e637",
+          "rawBlob": "9faf320bfc41be499ae7b61fc5994f1926023af1",
+          "lineEndings": "CRLF-normalized"
+        },
+        "verify_fcc_binary_isr.mjs": {
+          "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+          "rawBlob": "d1b88179714dafe49ad51dfee758a003d9fe44d2",
+          "lineEndings": "CRLF-normalized"
+        },
+        "probe_fcc_audited_timing.mjs": {
+          "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+          "rawBlob": "16143d44a4fff1f538f9a4220c3c19c0bd7d09e7",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_composed_model.mjs": {
+          "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+          "rawBlob": "bdad706bdd251baf20ebb24a87f0bf8cb9caf713",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_control_bridge.mjs": {
+          "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+          "rawBlob": "91abc12d9fff6d93660c629b8bfa450e41879ad2",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_timed_model.mjs": {
+          "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+          "rawBlob": "d4d2f5fe2c7cfdb9a3e8e2e87c4c03688784caf8",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_tx_control.mjs": {
+          "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+          "rawBlob": "339d532e41077abccd0d7443a4fa871a98b9f5bf",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_rx_control.mjs": {
+          "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+          "rawBlob": "228ccaeb276adcb9542331cc38f8d3bdaedfeb36",
+          "lineEndings": "CRLF-normalized"
+        }
+      },
+      "runs": [
+        {
+          "round": 1,
+          "results": [
+            {
+              "id": "HC11-116",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "cb01ac1448369d428b9fc824181e081b785c27ecd76a979f5b6b16e790d5b0e7",
+              "cases": 4,
+              "instructions": 634208,
+              "conversions": 4,
+              "checks": 1902700
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "results": [
+            {
+              "id": "HC11-116",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "cb01ac1448369d428b9fc824181e081b785c27ecd76a979f5b6b16e790d5b0e7",
+              "cases": 4,
+              "instructions": 634208,
+              "conversions": 4,
+              "checks": 1902700
+            }
+          ]
+        }
+      ],
+      "replayedAssertionsPerRound": 1902700,
+      "newFunctionalAssertions": 0
+    },
+    {
+      "id": "HC11-120",
+      "revision": "e3f7363d23ede68944696ab1720bb1cfacf99cd3",
+      "runner": "tools/run_hc11_host_branch_replay_120.mjs",
+      "runnerBlob": "6a44f943bec4b0965673cec16913b8d21928ec90",
+      "reportCommit": "59258128c183f2dfd95e2de4c2e80e418e053738",
+      "status": "PASS",
+      "node": "v24.22.1",
+      "platform": "win32",
+      "inputs": {
+        "test_hc11_host_branch_policy_119.mjs": {
+          "gitBlob": "8e08c29b8fa50a777d5d10d7c0357a23a0055fb6",
+          "rawBlob": "45b1122895b8cc4e5fbc069fbd9be04e93b305da",
+          "lineEndings": "CRLF-normalized"
+        },
+        "synthetic_host_lifecycle.mjs": {
+          "gitBlob": "408d49c1c95f52e907f8e7c8d46bbd573a7779b3",
+          "rawBlob": "b0b406d1098dd9465cdf4abe764e3af32d6ad69b",
+          "lineEndings": "CRLF-normalized"
+        },
+        "host_snapshot_fixture.mjs": {
+          "gitBlob": "dfcf1a1de3306bde85a0338381dcfc67544f137e",
+          "rawBlob": "137ad47e541a3ccdcbd6eda46431f6701f400789",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_synthetic_reset_fixture.mjs": {
+          "gitBlob": "ad198c253093fac82b15a79f4a77a4a819d17386",
+          "rawBlob": "0905a9171d529175975e5b83e4d1e521792897fe",
+          "lineEndings": "CRLF-normalized"
+        },
+        "verify_fcc_binary_isr.mjs": {
+          "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+          "rawBlob": "d1b88179714dafe49ad51dfee758a003d9fe44d2",
+          "lineEndings": "CRLF-normalized"
+        },
+        "probe_fcc_audited_timing.mjs": {
+          "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+          "rawBlob": "16143d44a4fff1f538f9a4220c3c19c0bd7d09e7",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_composed_model.mjs": {
+          "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+          "rawBlob": "bdad706bdd251baf20ebb24a87f0bf8cb9caf713",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_control_bridge.mjs": {
+          "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+          "rawBlob": "91abc12d9fff6d93660c629b8bfa450e41879ad2",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_timed_model.mjs": {
+          "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+          "rawBlob": "d4d2f5fe2c7cfdb9a3e8e2e87c4c03688784caf8",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_tx_control.mjs": {
+          "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+          "rawBlob": "339d532e41077abccd0d7443a4fa871a98b9f5bf",
+          "lineEndings": "CRLF-normalized"
+        },
+        "fcc_sci_rx_control.mjs": {
+          "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+          "rawBlob": "228ccaeb276adcb9542331cc38f8d3bdaedfeb36",
+          "lineEndings": "CRLF-normalized"
+        }
+      },
+      "runs": [
+        {
+          "round": 1,
+          "results": [
+            {
+              "id": "HC11-119",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "6b7324e9e9ceec7ec3afcaeb85bb90de5fe908994e49399784ad5e0abede2605",
+              "cases": 8,
+              "steps": 40,
+              "forks": 32,
+              "checks": 192
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "results": [
+            {
+              "id": "HC11-119",
+              "exit": 0,
+              "stderrBytes": 0,
+              "stdoutSha256": "6b7324e9e9ceec7ec3afcaeb85bb90de5fe908994e49399784ad5e0abede2605",
+              "cases": 8,
+              "steps": 40,
+              "forks": 32,
+              "checks": 192
+            }
+          ]
+        }
+      ],
+      "replayedAssertionsPerRound": 192,
+      "newFunctionalAssertions": 0
+    }
+  ],
+  "accounting": {
+    "priorLeafPaths": 72,
+    "priorRecordedAssertions": 507748111,
+    "newLeafPaths": 5,
+    "newRecordedAssertions": 5623304,
+    "replayedAssertions": 11246608,
+    "totalLeafPaths": 77,
+    "totalRecordedAssertions": 513371415,
+    "uniqueStates": false,
+    "combinedInvocation": false
+  },
+  "limitations": [
+    "Original direct-run fields not supplied remain null; later replays are separate evidence.",
+    "Independent second-host and physical qualification not established.",
+    "Git transport warnings and historical preflight CRLF mismatch documented in HC11-115 report."
+  ]
+}

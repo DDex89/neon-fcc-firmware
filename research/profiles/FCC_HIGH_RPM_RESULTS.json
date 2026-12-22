@@ -1,0 +1,2976 @@
+{
+  "blob": "992d67d6f33a66fef6a0727c5088f18ee46cb94a",
+  "summary": [
+    {
+      "rpm": 6000,
+      "start": 0,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 81.457,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 67321,
+        "max": 3766,
+        "min": 3490
+      },
+      "oc1": {
+        "count": 41,
+        "total": 43936,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 6000,
+      "start": 119,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 80.7045,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 67464,
+        "max": 3769,
+        "min": 3495
+      },
+      "oc1": {
+        "count": 41,
+        "total": 43864,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 6000,
+      "start": 500,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 80.748,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 67479,
+        "max": 3763,
+        "min": 3492
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42990,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 6500,
+      "start": 0,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 88.06760014083363,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 67336,
+        "max": 3766,
+        "min": 3490
+      },
+      "oc1": {
+        "count": 41,
+        "total": 43888,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 6500,
+      "start": 119,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 86.53143027381307,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66738,
+        "max": 3532,
+        "min": 3495
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42966,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 6500,
+      "start": 500,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 86.99563957424911,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66756,
+        "max": 3540,
+        "min": 3495
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42954,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 6600,
+      "start": 0,
+      "inWindow": 31,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 89.10998910998912,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66837,
+        "max": 3628,
+        "min": 3490
+      },
+      "oc1": {
+        "count": 41,
+        "total": 43870,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 6600,
+      "start": 119,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 87.85433785433786,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66741,
+        "max": 3532,
+        "min": 3495
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42954,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 6600,
+      "start": 500,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 88.31248831248831,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66762,
+        "max": 3540,
+        "min": 3495
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42930,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 7000,
+      "start": 0,
+      "inWindow": 31,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 2,
+      "overwrites": {
+        "IC1": 3
+      },
+      "load": 84.43962223427775,
+      "error": null,
+      "first": {
+        "channel": "IC1",
+        "event": {
+          "a": 351,
+          "high": true,
+          "ch": 1,
+          "expected": 3,
+          "reference": true,
+          "cycle": 116714,
+          "i": 0
+        },
+        "prior": {
+          "a": 331,
+          "high": true,
+          "ch": 1,
+          "expected": 2,
+          "reference": true,
+          "cycle": 115762,
+          "i": 0
+        },
+        "clock": 116712,
+        "observed": 116724,
+        "pc": 31118,
+        "cc": 212,
+        "owner": 65518,
+        "frame": 116712,
+        "phase": null,
+        "blocked": {
+          "start": 116724,
+          "pc": 31118,
+          "owner": 65518
+        }
+      },
+      "phase3": {
+        "count": 15,
+        "total": 52726,
+        "max": 3534,
+        "min": 3490
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42748,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 7000,
+      "start": 119,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 93.09626725933185,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66771,
+        "max": 3532,
+        "min": 3496
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42804,
+        "max": 1195,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 7000,
+      "start": 500,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 93.55593277683472,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66786,
+        "max": 3540,
+        "min": 3497
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42804,
+        "max": 1195,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 7200,
+      "start": 0,
+      "inWindow": 31,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 1,
+      "overwrites": {
+        "IC1": 1
+      },
+      "load": 90.48761902476195,
+      "error": null,
+      "first": {
+        "channel": "IC1",
+        "event": {
+          "a": 171,
+          "high": true,
+          "ch": 1,
+          "expected": 3,
+          "reference": true,
+          "cycle": 141250,
+          "i": 1
+        },
+        "prior": {
+          "a": 151,
+          "high": true,
+          "ch": 1,
+          "expected": 2,
+          "reference": true,
+          "cycle": 140324,
+          "i": 1
+        },
+        "clock": 141245,
+        "observed": 141251,
+        "pc": 31127,
+        "cc": 217,
+        "owner": 65518,
+        "frame": 141221,
+        "phase": null,
+        "blocked": {
+          "start": 141233,
+          "pc": 31118,
+          "owner": 65518
+        }
+      },
+      "phase3": {
+        "count": 17,
+        "total": 59891,
+        "max": 3628,
+        "min": 3490
+      },
+      "oc1": {
+        "count": 38,
+        "total": 40831,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 7200,
+      "start": 119,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 95.28700942598115,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66883,
+        "max": 3532,
+        "min": 3496
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42804,
+        "max": 1195,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 7200,
+      "start": 500,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 96.14200771598456,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66905,
+        "max": 3540,
+        "min": 3504
+      },
+      "oc1": {
+        "count": 40,
+        "total": 42804,
+        "max": 1195,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 7500,
+      "start": 0,
+      "inWindow": 31,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 93.4425,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66977,
+        "max": 3628,
+        "min": 3490
+      },
+      "oc1": {
+        "count": 30,
+        "total": 32079,
+        "max": 1195,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 7500,
+      "start": 119,
+      "inWindow": 32,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 1,
+      "overwrites": {
+        "IC1": 2
+      },
+      "load": 86.02625,
+      "error": null,
+      "first": {
+        "channel": "IC1",
+        "event": {
+          "a": 331,
+          "high": true,
+          "ch": 1,
+          "expected": 2,
+          "reference": true,
+          "cycle": 109422,
+          "i": 0
+        },
+        "prior": {
+          "a": 311,
+          "high": true,
+          "ch": 1,
+          "expected": 1,
+          "reference": true,
+          "cycle": 108533,
+          "i": 0
+        },
+        "clock": 109418,
+        "observed": 109425,
+        "pc": 6504,
+        "cc": 208,
+        "owner": 65512,
+        "frame": 108505,
+        "phase": null,
+        "blocked": {
+          "start": 108517,
+          "pc": 4633,
+          "owner": 65512
+        }
+      },
+      "phase3": {
+        "count": 16,
+        "total": 56496,
+        "max": 3652,
+        "min": 3505
+      },
+      "oc1": {
+        "count": 32,
+        "total": 34246,
+        "max": 1201,
+        "min": 958
+      }
+    },
+    {
+      "rpm": 7500,
+      "start": 500,
+      "inWindow": 31,
+      "drained": 32,
+      "wrong": 0,
+      "syncDrops": 0,
+      "overwrites": {},
+      "load": 93.249375,
+      "error": null,
+      "first": null,
+      "phase3": {
+        "count": 19,
+        "total": 66905,
+        "max": 3540,
+        "min": 3504
+      },
+      "oc1": {
+        "count": 31,
+        "total": 33021,
+        "max": 1195,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 8000,
+      "start": 0,
+      "inWindow": 13,
+      "drained": 13,
+      "wrong": 8,
+      "syncDrops": 3,
+      "overwrites": {
+        "IC1": 10
+      },
+      "load": 61.734310952023556,
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "first": {
+        "channel": "IC1",
+        "event": {
+          "a": 131,
+          "high": true,
+          "ch": 1,
+          "expected": 1,
+          "reference": true,
+          "cycle": 105458,
+          "i": 0
+        },
+        "prior": {
+          "a": 111,
+          "high": true,
+          "ch": 1,
+          "expected": 0,
+          "reference": true,
+          "cycle": 104625,
+          "i": 0
+        },
+        "clock": 105456,
+        "observed": 105460,
+        "pc": 5578,
+        "cc": 216,
+        "owner": 65512,
+        "frame": 104591,
+        "phase": null,
+        "blocked": {
+          "start": 104603,
+          "pc": 4633,
+          "owner": 65512
+        }
+      },
+      "phase3": {
+        "count": 4,
+        "total": 14760,
+        "max": 3779,
+        "min": 3565
+      },
+      "oc1": {
+        "count": 33,
+        "total": 35331,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 8000,
+      "start": 119,
+      "inWindow": 17,
+      "drained": 18,
+      "wrong": 8,
+      "syncDrops": 4,
+      "overwrites": {
+        "IC1": 8
+      },
+      "load": 67.196,
+      "error": null,
+      "first": {
+        "channel": "IC1",
+        "event": {
+          "a": 331,
+          "high": true,
+          "ch": 1,
+          "expected": 2,
+          "reference": true,
+          "cycle": 138833,
+          "i": 1
+        },
+        "prior": {
+          "a": 311,
+          "high": true,
+          "ch": 1,
+          "expected": 1,
+          "reference": true,
+          "cycle": 138000,
+          "i": 1
+        },
+        "clock": 138831,
+        "observed": 138834,
+        "pc": 32769,
+        "cc": 212,
+        "owner": 65518,
+        "frame": 137734,
+        "phase": 0,
+        "blocked": {
+          "start": 137746,
+          "pc": 31118,
+          "owner": 65518
+        }
+      },
+      "phase3": {
+        "count": 7,
+        "total": 25134,
+        "max": 3779,
+        "min": 3496
+      },
+      "oc1": {
+        "count": 34,
+        "total": 36487,
+        "max": 1201,
+        "min": 952
+      }
+    },
+    {
+      "rpm": 8000,
+      "start": 500,
+      "inWindow": 17,
+      "drained": 17,
+      "wrong": 7,
+      "syncDrops": 2,
+      "overwrites": {
+        "IC1": 9
+      },
+      "load": 67.29533333333333,
+      "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+      "first": {
+        "channel": "IC1",
+        "event": {
+          "a": 151,
+          "high": true,
+          "ch": 1,
+          "expected": 2,
+          "reference": true,
+          "cycle": 115458,
+          "i": 0
+        },
+        "prior": {
+          "a": 131,
+          "high": true,
+          "ch": 1,
+          "expected": 1,
+          "reference": true,
+          "cycle": 114625,
+          "i": 0
+        },
+        "clock": 115454,
+        "observed": 115460,
+        "pc": 32783,
+        "cc": 212,
+        "owner": 65518,
+        "frame": 114350,
+        "phase": 0,
+        "blocked": {
+          "start": 114362,
+          "pc": 31118,
+          "owner": 65518
+        }
+      },
+      "phase3": {
+        "count": 7,
+        "total": 24917,
+        "max": 3753,
+        "min": 3512
+      },
+      "oc1": {
+        "count": 35,
+        "total": 37218,
+        "max": 1201,
+        "min": 952
+      }
+    }
+  ],
+  "variants": [
+    {
+      "rpm": 8000,
+      "start": 0,
+      "saturation": 0,
+      "error": null,
+      "inWindow": 16,
+      "drained": 17,
+      "wrong": 8,
+      "syncDrops": 4,
+      "load": 61.18266666666667,
+      "overwrites": {
+        "IC1": 10
+      },
+      "first": {
+        "channel": "IC1",
+        "event": {
+          "a": 131,
+          "high": true,
+          "ch": 1,
+          "expected": 1,
+          "reference": true,
+          "cycle": 105458,
+          "i": 0
+        },
+        "prior": {
+          "a": 111,
+          "high": true,
+          "ch": 1,
+          "expected": 0,
+          "reference": true,
+          "cycle": 104625,
+          "i": 0
+        },
+        "clock": 105456,
+        "observed": 105460,
+        "pc": 5578,
+        "cc": 216,
+        "owner": 65512,
+        "frame": 104591,
+        "phase": null,
+        "blocked": {
+          "start": 104603,
+          "pc": 4633,
+          "owner": 65512
+        }
+      },
+      "phase3": {
+        "count": 4,
+        "total": 14760,
+        "max": 3779,
+        "min": 3565
+      },
+      "oc1": {
+        "count": 35,
+        "total": 37491,
+        "max": 1201,
+        "min": 952
+      },
+      "windowState": {
+        "clock": 250000,
+        "phaseCount": 43,
+        "activeVector": 65512,
+        "phase": null,
+        "flags": 234,
+        "pendingIC1": true
+      },
+      "divisionEvents": [
+        {
+          "op": 3,
+          "loc": 24937,
+          "dividend": 63999,
+          "divisor": 57344,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "rpm": 8000,
+      "start": 0,
+      "saturation": 65535,
+      "error": null,
+      "inWindow": 16,
+      "drained": 17,
+      "wrong": 8,
+      "syncDrops": 4,
+      "load": 61.18266666666667,
+      "overwrites": {
+        "IC1": 10
+      },
+      "first": {
+        "channel": "IC1",
+        "event": {
+          "a": 131,
+          "high": true,
+          "ch": 1,
+          "expected": 1,
+          "reference": true,
+          "cycle": 105458,
+          "i": 0
+        },
+        "prior": {
+          "a": 111,
+          "high": true,
+          "ch": 1,
+          "expected": 0,
+          "reference": true,
+          "cycle": 104625,
+          "i": 0
+        },
+        "clock": 105456,
+        "observed": 105460,
+        "pc": 5578,
+        "cc": 216,
+        "owner": 65512,
+        "frame": 104591,
+        "phase": null,
+        "blocked": {
+          "start": 104603,
+          "pc": 4633,
+          "owner": 65512
+        }
+      },
+      "phase3": {
+        "count": 4,
+        "total": 14760,
+        "max": 3779,
+        "min": 3565
+      },
+      "oc1": {
+        "count": 35,
+        "total": 37491,
+        "max": 1201,
+        "min": 952
+      },
+      "windowState": {
+        "clock": 250000,
+        "phaseCount": 43,
+        "activeVector": 65512,
+        "phase": null,
+        "flags": 234,
+        "pendingIC1": true
+      },
+      "divisionEvents": [
+        {
+          "op": 3,
+          "loc": 24937,
+          "dividend": 63999,
+          "divisor": 57344,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ]
+    },
+    {
+      "rpm": 8000,
+      "start": 0,
+      "saturation": 42330,
+      "error": null,
+      "inWindow": 16,
+      "drained": 17,
+      "wrong": 8,
+      "syncDrops": 4,
+      "load": 61.18266666666667,
+      "overwrites": {
+        "IC1": 10
+      },
+      "first": {
+        "channel": "IC1",
+        "event": {
+          "a": 131,
+          "high": true,
+          "ch": 1,
+          "expected": 1,
+          "reference": true,
+          "cycle": 105458,
+          "i": 0
+        },
+        "prior": {
+          "a": 111,
+          "high": true,
+          "ch": 1,
+          "expected": 0,
+          "reference": true,
+          "cycle": 104625,
+          "i": 0
+        },
+        "clock": 105456,
+        "observed": 105460,
+        "pc": 5578,
+        "cc": 216,
+        "owner": 65512,
+        "frame": 104591,
+        "phase": null,
+        "blocked": {
+          "start": 104603,
+          "pc": 4633,
+          "owner": 65512
+        }
+      },
+      "phase3": {
+        "count": 4,
+        "total": 14760,
+        "max": 3779,
+        "min": 3565
+      },
+      "oc1": {
+        "count": 35,
+        "total": 37491,
+        "max": 1201,
+        "min": 952
+      },
+      "windowState": {
+        "clock": 250000,
+        "phaseCount": 43,
+        "activeVector": 65512,
+        "phase": null,
+        "flags": 234,
+        "pendingIC1": true
+      },
+      "divisionEvents": [
+        {
+          "op": 3,
+          "loc": 24937,
+          "dividend": 63999,
+          "divisor": 57344,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ]
+    }
+  ],
+  "variantSelectedObservationsEqual": true,
+  "details": {
+    "baseline6000": {
+      "divisionEvents": [],
+      "trace": [],
+      "costs": {
+        "ffe8": {
+          "count": 41,
+          "total": 43936,
+          "max": 1201,
+          "min": 952
+        },
+        "ffda": {
+          "count": 2,
+          "total": 262,
+          "max": 137,
+          "min": 125
+        },
+        "ffee:0": {
+          "count": 20,
+          "total": 23227,
+          "max": 1223,
+          "min": 900
+        },
+        "ffee:1": {
+          "count": 20,
+          "total": 12666,
+          "max": 651,
+          "min": 632
+        },
+        "ffee:2": {
+          "count": 20,
+          "total": 11837,
+          "max": 647,
+          "min": 585
+        },
+        "ffee:3": {
+          "count": 19,
+          "total": 67321,
+          "max": 3766,
+          "min": 3490
+        },
+        "ffe2": {
+          "count": 19,
+          "total": 1782,
+          "max": 96,
+          "min": 54
+        },
+        "ffe4": {
+          "count": 9,
+          "total": 693,
+          "max": 77,
+          "min": 77
+        },
+        "ffe0": {
+          "count": 9,
+          "total": 693,
+          "max": 77,
+          "min": 77
+        }
+      },
+      "blocks": [
+        {
+          "start": 279575,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 283329,
+          "duration": 3754
+        },
+        {
+          "start": 289582,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 293333,
+          "duration": 3751
+        },
+        {
+          "start": 119514,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 123130,
+          "duration": 3616
+        },
+        {
+          "start": 149522,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 153034,
+          "duration": 3512
+        },
+        {
+          "start": 189529,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 193038,
+          "duration": 3509
+        },
+        {
+          "start": 229530,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 233039,
+          "duration": 3509
+        },
+        {
+          "start": 269532,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 273041,
+          "duration": 3509
+        },
+        {
+          "start": 159578,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 163084,
+          "duration": 3506
+        },
+        {
+          "start": 199575,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 203078,
+          "duration": 3503
+        },
+        {
+          "start": 239573,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 243076,
+          "duration": 3503
+        }
+      ],
+      "windowState": {
+        "clock": 300000,
+        "phaseCount": 80,
+        "activeVector": 65518,
+        "phase": 3,
+        "flags": 99,
+        "pendingIC1": false
+      },
+      "inWindowDispatches": 32,
+      "wrongInWindow": 0,
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 5,
+        "drain": 6000
+      },
+      "error": null,
+      "last": 44318,
+      "clock": 306002,
+      "end": 300000,
+      "executed": 76581,
+      "boot": 55629,
+      "main": 5,
+      "entries": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 20,
+        "65508": 10,
+        "65512": 54,
+        "65518": 80
+      },
+      "returns": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 20,
+        "65508": 10,
+        "65512": 54,
+        "65518": 80
+      },
+      "maxDepth": 1,
+      "isr": 179883,
+      "activeIsr": 162914,
+      "activeIsrPct": 81.457,
+      "firstSync": 113558,
+      "syncDrops": 0,
+      "phaseCount": 80,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "sequencePass": true,
+      "loopCycles": [
+        79712
+      ],
+      "rpmSamples": [
+        {
+          "cycle": 155577,
+          "raw": 48018
+        },
+        {
+          "cycle": 235289,
+          "raw": 48018
+        }
+      ],
+      "latencies": [
+        2,
+        2,
+        0,
+        499,
+        0,
+        1,
+        480,
+        2,
+        2,
+        940,
+        468,
+        2,
+        0,
+        44,
+        517,
+        2,
+        0,
+        60,
+        536,
+        10,
+        3,
+        108,
+        589,
+        66,
+        1,
+        113,
+        595,
+        69,
+        2,
+        40,
+        519,
+        0,
+        1,
+        61,
+        543,
+        17,
+        2,
+        107,
+        586,
+        63,
+        5,
+        117,
+        601,
+        75,
+        0,
+        38,
+        517,
+        4,
+        2,
+        62,
+        544,
+        18,
+        0,
+        105,
+        584,
+        61,
+        1,
+        113,
+        595,
+        69,
+        1,
+        39,
+        520,
+        3,
+        4,
+        64,
+        546,
+        20,
+        2,
+        107,
+        586,
+        63,
+        2,
+        114,
+        596,
+        70,
+        2,
+        40,
+        519,
+        3
+      ],
+      "phases": [
+        {
+          "clock": 106406,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 111,
+          "flags": 32
+        },
+        {
+          "clock": 107534,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 131,
+          "flags": 41
+        },
+        {
+          "clock": 108643,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 151,
+          "flags": 34
+        },
+        {
+          "clock": 110261,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 171,
+          "flags": 171
+        },
+        {
+          "clock": 116407,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 117469,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 119059,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 119700,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 126342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 128408,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 129047,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 129700,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 136340,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 137512,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 139096,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 139700,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 146340,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 147528,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 149115,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 149708,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 156343,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 157576,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 159168,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 159764,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 166341,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 167581,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 169174,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 169767,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 176342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 177508,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 179098,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 179698,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 186341,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 187529,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 189122,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 189715,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 196342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 197575,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 199165,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 199761,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 206345,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 207585,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 209180,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 209773,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 216340,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 217506,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 219096,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 219702,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 226342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 227530,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 229123,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 229716,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 236340,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 237573,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 239163,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 239759,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 246341,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 247581,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 249174,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 249767,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 256341,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 257507,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 259099,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 259701,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 266344,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 267532,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 269125,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 269718,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 276342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 277575,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 279165,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 279761,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 286342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 287582,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 289175,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 289768,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 296342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 297508,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 299098,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 299701,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 711,
+          "flags": 107
+        }
+      ],
+      "flags": [
+        34,
+        99,
+        1
+      ],
+      "rpmRaw": 48922,
+      "stats": {
+        "captures": {
+          "PAI": 11,
+          "IC3": 80,
+          "IC1": 80
+        },
+        "lost": {
+          "IC3": 1,
+          "PAI": 8
+        },
+        "enabledOverwrites": {},
+        "compares": {
+          "OC1": 54,
+          "OC4": 20,
+          "OC5": 19,
+          "OC3": 19,
+          "OC2": 1
+        },
+        "edges": 340,
+        "force": 24
+      },
+      "adc": {
+        "conversions": 161,
+        "early": 0,
+        "aborts": 0
+      }
+    },
+    "baseline8000": {
+      "divisionEvents": [
+        {
+          "op": 3,
+          "loc": 24937,
+          "dividend": 63999,
+          "divisor": 57344,
+          "quotient": 65535,
+          "flags": 2
+        }
+      ],
+      "trace": [
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 105458,
+            "i": 0
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 104625,
+            "i": 0
+          },
+          "clock": 105456,
+          "observed": 105460,
+          "pc": 5578,
+          "cc": 216,
+          "owner": 65512,
+          "frame": 104591,
+          "phase": null,
+          "blocked": {
+            "start": 104603,
+            "pc": 4633,
+            "owner": 65512
+          }
+        },
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 511,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 121292,
+            "i": 0
+          },
+          "prior": {
+            "a": 491,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 120458,
+            "i": 0
+          },
+          "clock": 121289,
+          "observed": 121295,
+          "pc": 32634,
+          "cc": 209,
+          "owner": 65518,
+          "frame": 120193,
+          "phase": 0,
+          "blocked": {
+            "start": 120205,
+            "pc": 31118,
+            "owner": 65518
+          }
+        },
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 135458,
+            "i": 1
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 134625,
+            "i": 1
+          },
+          "clock": 135456,
+          "observed": 135459,
+          "pc": 5825,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 134588,
+          "phase": null,
+          "blocked": {
+            "start": 134600,
+            "pc": 4633,
+            "owner": 65512
+          }
+        },
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 691,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 158792,
+            "i": 1
+          },
+          "prior": {
+            "a": 671,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 157958,
+            "i": 1
+          },
+          "clock": 158791,
+          "observed": 158794,
+          "pc": 32604,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 157687,
+          "phase": 0,
+          "blocked": {
+            "start": 157699,
+            "pc": 31118,
+            "owner": 65518
+          }
+        },
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 172958,
+            "i": 2
+          },
+          "prior": {
+            "a": 291,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 172125,
+            "i": 2
+          },
+          "clock": 172950,
+          "observed": 172958,
+          "pc": 5830,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 171836,
+          "phase": null,
+          "blocked": {
+            "start": 171848,
+            "pc": 4633,
+            "owner": 65512
+          }
+        },
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 491,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 180458,
+            "i": 2
+          },
+          "prior": {
+            "a": 471,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 179625,
+            "i": 2
+          },
+          "clock": 180456,
+          "observed": 180459,
+          "pc": 5576,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 179510,
+          "phase": null,
+          "blocked": {
+            "start": 179522,
+            "pc": 4633,
+            "owner": 65512
+          }
+        },
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 195458,
+            "i": 3
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 194625,
+            "i": 3
+          },
+          "clock": 195457,
+          "observed": 195460,
+          "pc": 6497,
+          "cc": 212,
+          "owner": 65512,
+          "frame": 194555,
+          "phase": null,
+          "blocked": {
+            "start": 194567,
+            "pc": 4633,
+            "owner": 65512
+          }
+        },
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 671,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 217958,
+            "i": 3
+          },
+          "prior": {
+            "a": 651,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 217125,
+            "i": 3
+          },
+          "clock": 217951,
+          "observed": 217963,
+          "pc": 31118,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 217951,
+          "phase": null,
+          "blocked": {
+            "start": 217963,
+            "pc": 31118,
+            "owner": 65518
+          }
+        },
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 225458,
+            "i": 4
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 224625,
+            "i": 4
+          },
+          "clock": 225451,
+          "observed": 225459,
+          "pc": 5830,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 224430,
+          "phase": null,
+          "blocked": {
+            "start": 224442,
+            "pc": 4633,
+            "owner": 65512
+          }
+        },
+        {
+          "channel": "IC1",
+          "event": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 232958,
+            "i": 4
+          },
+          "prior": {
+            "a": 291,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 232125,
+            "i": 4
+          },
+          "clock": 232957,
+          "observed": 232963,
+          "pc": 5209,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 232105,
+          "phase": null,
+          "blocked": {
+            "start": 232117,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      ],
+      "costs": {
+        "ffe8": {
+          "count": 33,
+          "total": 35331,
+          "max": 1201,
+          "min": 952
+        },
+        "ffda": {
+          "count": 8,
+          "total": 1114,
+          "max": 147,
+          "min": 128
+        },
+        "ffee:0": {
+          "count": 12,
+          "total": 13482,
+          "max": 1229,
+          "min": 900
+        },
+        "ffee:1": {
+          "count": 12,
+          "total": 7492,
+          "max": 651,
+          "min": 577
+        },
+        "ffee:2": {
+          "count": 12,
+          "total": 7145,
+          "max": 647,
+          "min": 585
+        },
+        "ffee:3": {
+          "count": 4,
+          "total": 14760,
+          "max": 3779,
+          "min": 3565
+        },
+        "ffe2": {
+          "count": 4,
+          "total": 384,
+          "max": 96,
+          "min": 96
+        },
+        "ffee": {
+          "count": 22,
+          "total": 5572,
+          "max": 259,
+          "min": 250
+        },
+        "ffe0": {
+          "count": 2,
+          "total": 141,
+          "max": 77,
+          "min": 64
+        },
+        "ffe4": {
+          "count": 2,
+          "total": 123,
+          "max": 77,
+          "min": 46
+        }
+      },
+      "blocks": [
+        {
+          "start": 190788,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 194555,
+          "duration": 3767
+        },
+        {
+          "start": 212992,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 216750,
+          "duration": 3758
+        },
+        {
+          "start": 115607,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 119241,
+          "duration": 3634
+        },
+        {
+          "start": 152935,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 156488,
+          "duration": 3553
+        },
+        {
+          "start": 187140,
+          "pc": 31118,
+          "owner": 65518,
+          "end": 188357,
+          "duration": 1217
+        },
+        {
+          "start": 171848,
+          "pc": 4633,
+          "owner": 65512,
+          "end": 173037,
+          "duration": 1189
+        },
+        {
+          "start": 216762,
+          "pc": 4633,
+          "owner": 65512,
+          "end": 217951,
+          "duration": 1189
+        },
+        {
+          "start": 138435,
+          "pc": 4633,
+          "owner": 65512,
+          "end": 139622,
+          "duration": 1187
+        },
+        {
+          "start": 146235,
+          "pc": 4633,
+          "owner": 65512,
+          "end": 147422,
+          "duration": 1187
+        },
+        {
+          "start": 156500,
+          "pc": 4633,
+          "owner": 65512,
+          "end": 157687,
+          "duration": 1187
+        }
+      ],
+      "windowState": null,
+      "inWindowDispatches": 13,
+      "wrongInWindow": 8,
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 5,
+        "drain": 6000
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "last": 24937,
+      "clock": 238568,
+      "end": 250000,
+      "executed": 60420,
+      "boot": 55629,
+      "main": 6,
+      "entries": {
+        "65498": 8,
+        "65504": 2,
+        "65506": 4,
+        "65508": 2,
+        "65512": 45,
+        "65518": 62
+      },
+      "returns": {
+        "65498": 8,
+        "65504": 2,
+        "65506": 4,
+        "65508": 2,
+        "65512": 45,
+        "65518": 62
+      },
+      "maxDepth": 1,
+      "isr": 97892,
+      "activeIsr": 85544,
+      "activeIsrPct": 61.734310952023556,
+      "firstSync": 108407,
+      "syncDrops": 3,
+      "phaseCount": 40,
+      "steadyDispatches": 13,
+      "wrong": 8,
+      "sequencePass": false,
+      "loopCycles": [
+        35386,
+        36306
+      ],
+      "rpmSamples": [
+        {
+          "cycle": 132596,
+          "raw": 65203
+        },
+        {
+          "cycle": 167982,
+          "raw": 63999
+        },
+        {
+          "cycle": 204288,
+          "raw": 65203
+        }
+      ],
+      "latencies": [
+        248,
+        314,
+        132,
+        2,
+        244,
+        42,
+        970,
+        568,
+        49,
+        0,
+        741,
+        167,
+        6,
+        1,
+        88,
+        381,
+        180,
+        3,
+        390,
+        2,
+        1,
+        0,
+        288,
+        86,
+        798,
+        562,
+        82,
+        0,
+        738,
+        161,
+        18,
+        0,
+        79,
+        407,
+        206,
+        251,
+        1,
+        2,
+        3,
+        399,
+        197,
+        1151,
+        60,
+        392,
+        191,
+        1,
+        385,
+        5,
+        41,
+        6,
+        344,
+        142,
+        855,
+        826,
+        253,
+        52,
+        171,
+        0,
+        2,
+        346,
+        614,
+        412
+      ],
+      "phases": [
+        {
+          "clock": 105943,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 131,
+          "flags": 32
+        },
+        {
+          "clock": 106860,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 151,
+          "flags": 41
+        },
+        {
+          "clock": 107511,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 171,
+          "flags": 34
+        },
+        {
+          "clock": 112367,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 291,
+          "flags": 232
+        },
+        {
+          "clock": 113392,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 114024,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 115793,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 120366,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 121531,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 511,
+          "flags": 105
+        },
+        {
+          "clock": 122315,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 531,
+          "flags": 98
+        },
+        {
+          "clock": 135784,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 131,
+          "flags": 40
+        },
+        {
+          "clock": 136863,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 151,
+          "flags": 41
+        },
+        {
+          "clock": 137495,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 171,
+          "flags": 34
+        },
+        {
+          "clock": 149863,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 471,
+          "flags": 40
+        },
+        {
+          "clock": 150936,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 491,
+          "flags": 41
+        },
+        {
+          "clock": 151568,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 511,
+          "flags": 34
+        },
+        {
+          "clock": 153121,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 531,
+          "flags": 171
+        },
+        {
+          "clock": 157860,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 651,
+          "flags": 160
+        },
+        {
+          "clock": 159064,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 691,
+          "flags": 169
+        },
+        {
+          "clock": 159815,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 711,
+          "flags": 162
+        },
+        {
+          "clock": 173278,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 311,
+          "flags": 232
+        },
+        {
+          "clock": 174389,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 331,
+          "flags": 233
+        },
+        {
+          "clock": 175021,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 351,
+          "flags": 226
+        },
+        {
+          "clock": 187369,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 651,
+          "flags": 232
+        },
+        {
+          "clock": 188547,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 189179,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 190974,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 195691,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 131,
+          "flags": 96
+        },
+        {
+          "clock": 196874,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 151,
+          "flags": 105
+        },
+        {
+          "clock": 197506,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 171,
+          "flags": 98
+        },
+        {
+          "clock": 209869,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 471,
+          "flags": 40
+        },
+        {
+          "clock": 210992,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 491,
+          "flags": 41
+        },
+        {
+          "clock": 211624,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 511,
+          "flags": 34
+        },
+        {
+          "clock": 213178,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 531,
+          "flags": 171
+        },
+        {
+          "clock": 218124,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 651,
+          "flags": 160
+        },
+        {
+          "clock": 219235,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 691,
+          "flags": 169
+        },
+        {
+          "clock": 219867,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 711,
+          "flags": 162
+        },
+        {
+          "clock": 233545,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 311,
+          "flags": 232
+        },
+        {
+          "clock": 234596,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 331,
+          "flags": 233
+        },
+        {
+          "clock": 235227,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 351,
+          "flags": 226
+        }
+      ],
+      "flags": [
+        34,
+        234,
+        1
+      ],
+      "rpmRaw": 63999,
+      "stats": {
+        "captures": {
+          "PAI": 15,
+          "IC3": 72,
+          "IC1": 72
+        },
+        "lost": {
+          "IC3": 13,
+          "IC1": 10
+        },
+        "enabledOverwrites": {
+          "IC1": 10
+        },
+        "compares": {
+          "OC1": 45,
+          "OC5": 8,
+          "OC4": 4,
+          "OC3": 8
+        },
+        "edges": 307,
+        "force": 18
+      },
+      "adc": {
+        "conversions": 112,
+        "early": 0,
+        "aborts": 0
+      }
+    }
+  }
+}

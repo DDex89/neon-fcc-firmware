@@ -1,0 +1,31 @@
+# FCC O2 live targets: no-new-cave control-flow repair experiment — 2026-12-04
+
+Research ID FCC-HC11/5007033/O2-NO-CAVE-04. Follow-up to [O2-LIVE-TARGETS-03](FCC_O2_LIVE_TARGETS_AUDIT.md) and [O2-ADAPTIVE-02](FCC_O2_ADAPTIVE_AUDIT.md). FCC starting revision 3f33133186648626bb2e2ff98218a6e61d992b80; Test-Bench preflight 801bcd896d835ca7a14b378435084058551dcb65. Other agent's CCD/DRB, O2 heater/ADC and CPU16 evidence not duplicated. EEPROM deferred. Published working ROMs not modified.
+
+## No-cave design and exact byte contract
+
+The prior test helper at E14E was inside an unqualified diagnostic table; this experiment uses no new code/data space. Existing C3 AdaptiveWrite JMP at 4D2D and guard at DF79 unchanged. Original 4D06 BCS jumps to overwritten CLI operand at 4D2F. Rewrite the existing 23-byte window (4D06..4D1C inclusive) in memory:
+
+```
+4D06 before 25 27 97 b8 0e b6 c4 e9 d6 af 2a 01 40 f6 c4 f4 ab 00 28 09 a6 00 2a 0e
+4D06 after  25 02 97 b8 0e 25 23 b6 c4 e9 d6 af 2a 01 40 f6 c4 f4 ab 00 28 07 2b 0e
+```
+
+4D06 BCS 4D0A skips timer store; 4D0A CLI on both paths; 4D0B BCS 4D30 skips arithmetic and store on timer borrow. STAA B8 and CLI preserve C. When no borrow, relocated ordinary calculation starts at 4D0D. 4D18 ADDA 0,X; 4D1A BVC 4D23. With signed overflow, result sign is opposite the original cell sign, so replace original LDAA 0,X / BPL with BMI 4D2C (clamp max) else fall through to load min at 4D1E. No extra pushes, no new RAM; unchanged downstream clamp and guard. Normal condition flags at return qualified below, not arbitrary internal equivalence. Only local old label 4D13 moves to 4D15; symbolic search found only internal BPL predecessor in four source families. No targets into 4D06..4D22 among 1042 annotated pointer words of reconstructed composite. This is not exhaustive decoded/indirect entry proof. Other labels 4D23/4D2C/4D2D remain at same address. Prior fix for second P0 retained: 4C44 23->D9 (BMI 4C1E); 4C65 02->B8 (BHI 4C1E). The RTS at 4C1E unchanged. Exact previous rejected-feedback ABI evidence applies to these identical branch changes; not counted anew.
+
+22 different bytes including FF50 checksum on C3 and composite; sum33; all 145 C3 manifest entries unmodified, no vector changes on C3; same patch addresses on composite, vectors untouched by construction. No cave E14E modification in new variant. No image emitted. Neither P0 is closed in working images; separate integration/approval needed.
+
+## Execution
+
+Actual selected instructions using existing bench HC11 CPU blob 3241b45cd916e8f2bf5071e557d1d1a8d2634ccc; exact fetched C3 blob f17b24f3143d2059c68738b288a9c0f76b04d8e5 (previously verified SHA256 3afc652c94525275edd3d57b830b70195ebd43a9143b03d0bd894a93c889409b). Composite C4+DTC+sentinel+ISO-Y reconstructed with exact old-byte tuple checks and sum33 using current builders, prior SHA identity 81166be772a3835f734412d059c1578199bce5b3bbf25b17e0ec660ce7cbbe13; no fresh full hash calculated in-session. Test wrapper requires exact SHA files. No working firmware, hardware or CI.
+
+- 114688 C3 comparisons of no-cave variant to previous isolated cave fixture: 14 cells x256 old values x four AF values 00/7F/80/FF x two throttle modes x four timer values 0,threshold-1,threshold,255. Valid BARO200/MAP16=180, PW0113, no redirect/inhibit. Compare full A/B/X/Y/SP/PC/CCR and entire 0000..03FF RAM at return. 229376 assertions, zero mismatch.
+- 2400 C3 redirect comparisons: ptr2/5/13 x five old values x four AF x two throttle x five timer0/7/8/9/255 x two DB.4 states x two 0117.2 states. D9=1, base/cylinder values initially equal for this comparison. Full ABI and RAM, 4800 assertions, zero mismatch. This supplements, not repeats, the previous 5880 selected comparison to provisional Alpha.
+- 22400 corrected composite independent source-oracle fixtures: all14 ptr x D9 0/1 x37.3 0/1 x DB.4 0/1 x four AF x throttle x five timer values x five admission modes normal, below PW, 66.2 inhibit, 049E.4 override, invalid BARO. Distinct cell values: base7F, cyl2 80, cyl1 22, cyl3 99; 0117=0; no secondary-air readback override in this matrix. Actual address: ptr13 ->26/cyl2, ptr2 ->27/cyl1, ptr5 ->28/cyl3 only D9 nonzero and37.3 clear; otherwise base0D+ptr. On first redirect DB.4 clear, AF zeroed and DB.4 set. D9 zero clears DB.4, invalid BARO entry bypasses both changes and clears BA/B8. Timer below threshold preserves cell and B8; qualifying update subtracts interval, otherwise inhibition path clamps timer to threshold. 21440 base-target fixtures, 320 each cylinder (not number of writes). Verify target byte, AF/DB, BA/B8, returned SP04FF/I0, 89600 assertions zero mismatch. Other RAM writes not independently exhaustively checked in composite oracle.
+- 224 C3 actual TOF vector injection fixtures:14 cells x throttle x four timer values x TCNT0/3F00. Attempt entry FFDE at 4D06 while I=1 rejected; at new 4D0B after CLI accepted; execute stock ISR to RTI, compare full interrupted state, final ABI and selected adaptive bytes to no-IRQ control, verify 0478 increment threshold and W1C1025, measure modeled extra cost exactly ISR cycles. 224 rejected and 224 accepted; 1120 assertions zero mismatch. 42..48 modeled E cycles incl entry+RTI. Forced single event, no full scheduler, other vectors/priority, device timing or hardware qualification.
+
+Totals 139712 new fixtures / 324896 assertions, zero mismatch. Assertions are grouped predicates, not count of all RAM bytes. [Saved standalone regression](../tools/probe_fcc_o2_no_cave.mjs) at 3a98487e8b67ea44d26aba73d234e4509ba55b66. Test cores executed in session; wrapper not independently launched. Cave reference exists only inside selected comparison, not exported or proposed.
+
+## Remaining gates
+
+Audit decoded incoming direct/relative/fallthrough and computed edges beyond existing symbolic/annotated screen; confirm shifted arithmetic internal boundaries and pressure guard paths under changing MAP/BARO, accepted TIC1/OC1 near actual timer store/readback, full main trajectory and fuel/spark consumers. Independently verify complete composite checksum/hash and source-only build integration if approved. No engine readiness; both P0 original-image defects remain open. Reconcile with heater agent and new DRB fast table evidence (separate scope). No EEPROM work, no ROM/calibration changes, no CI/hardware.

@@ -1,0 +1,53 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-10",
+  "date": "2026-12-05",
+  "status": "OPEN",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "environment": {
+    "node": "v22.16.0",
+    "localSource": "Previously restored phase-08 local source directory; core hash verified using git hash-object; no new DNS test required",
+    "execution": "native Node CLI"
+  },
+  "runs": [
+    {
+      "path": "tools/verify_hc11_word_hook_contract.mjs",
+      "blob": "bbf5eaf152876c9c5663232d5e336ed826c46db0",
+      "command": "node verify_hc11_word_hook_contract.mjs",
+      "cwd": "/tmp/hc11-phase08",
+      "exitCode": 0,
+      "stderr": "",
+      "elapsedSeconds": 0.33,
+      "stdout": {
+        "cases": 24576,
+        "checks": 172032,
+        "failures": 0,
+        "scope": "logical instruction-boundary callback and aggregate cycles, not physical bus timing"
+      },
+      "priorEvidence": "HC11-CORE-QUALIFICATION-09; overlapping replay, not additive"
+    },
+    {
+      "path": "tools/verify_hc11_byte_hook_contract.mjs",
+      "blob": "41e57254942a4967ed8e72d6cb286b406fb01e44",
+      "commit": "152de2d45d46c5e142aef085cec2b44207cab8a7",
+      "command": "node verify_hc11_byte_hook_contract.mjs",
+      "cwd": "/tmp/hc11-phase08",
+      "exitCode": 0,
+      "stderr": "",
+      "elapsedSeconds": 0.471,
+      "stdout": {
+        "cases": 65536,
+        "checks": 458752,
+        "failures": 0,
+        "scope": "ordinary byte access callback and aggregate instruction timing, not physical bus timing"
+      },
+      "newEvidence": true
+    }
+  ],
+  "baselineNativeEvidence": "HC11-CORE-QUALIFICATION-08; unchanged fixed 22-suite manifest and report",
+  "scope": "Generic ordinary LDAA/STAA/LDAB/STAB in direct, extended, indexed X and indexed Y forms; 256 CCR seeds, eight byte values, four read/write callback combinations; data, callback ownership and order, context, aggregate cycles.",
+  "open": [
+    "Physical bus timing and architectural exception/TEST/late arbitration not qualified",
+    "Native peripheral integration remains open with prior independent input-version/environment blockers; not executed in this pass"
+  ],
+  "constraints": "No core, firmware, calibration, XDF, CI or hardware changes. RAM-OWNERSHIP-49 remains paused 30/42; 37 potential ROM bytes unqualified."
+}

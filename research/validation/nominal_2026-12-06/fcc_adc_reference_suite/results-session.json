@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "status": "PASS",
+  "execution": "JavaScript function bodies run in session, before publication; Node CLI wrapper not executed",
+  "coreAssertions": 69307478,
+  "historicalSummaryAssertions": 45,
+  "historicalIdealMapComparisons": 524288,
+  "historicalIdealCurveComparisons": 8192,
+  "sourcePin": "69cebe5d65e113567a6f4571d387de5dc44c3cce",
+  "scripts": {
+    "run.cjs": "6b8a5efae660a7286f5e40919160266de9caf229",
+    "historical.cjs": "e3c43e1ec8200cc591249f61054dfb8a20d0b50b",
+    "run_all.cjs": "98fad24c6319e01bbd36d7019409f56038dafe59"
+  },
+  "newNativeCoverage": 0,
+  "accounting": "Replays; do not add these to previously recorded unique coverage.",
+  "verified": {
+    "namedSpans": 19,
+    "bytesPerVariant": 595,
+    "differingBytes": 281,
+    "changedSpans": 12,
+    "roundedIdealDifferences": 72,
+    "axisScalingChanges": 38472,
+    "coldCoordinateDifferences": [
+      51188,
+      50285,
+      55299
+    ],
+    "heatChanged": 40800,
+    "heatCapped": 16670,
+    "warmupBounds": [
+      982,
+      946
+    ],
+    "factorPairedDifferences": [
+      15047168,
+      16496650
+    ],
+    "jointBounds": [
+      [
+        269,
+        378
+      ],
+      [
+        278,
+        370
+      ]
+    ],
+    "aisInventory": 17,
+    "aisGroups": 8,
+    "idealMapDifferences": [
+      64641,
+      53568,
+      53051,
+      48960
+    ],
+    "roundingSensitivity": [
+      32914,
+      19725,
+      37660,
+      4540
+    ],
+    "idealCurveDifferences": 1457,
+    "baschgIdealDifferences": 255
+  }
+}

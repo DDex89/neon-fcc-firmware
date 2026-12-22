@@ -1,0 +1,614 @@
+{
+  "id": "HC11_G6_OPTION_CONFIG_20261209",
+  "upstream": "246a0a8aa927f2cdce9d70451a3419b50165c09f",
+  "upstreamBranchPresent": false,
+  "previousLocalHead": "8215058b9fc627fec1bf3a408e8877110e07ed25",
+  "commit": "0f0748588dca5f49b46feb88578bcfeb6e01b0ec",
+  "branch": "ecu/06-hc11-emulator",
+  "environment": {
+    "os": "Linux x86_64",
+    "node": "v22.16.0",
+    "git": "git version 2.47.3"
+  },
+  "summary": {
+    "isolated": 1540,
+    "integrationCases": 48,
+    "resets": 48,
+    "services": 24,
+    "instructions": 16880,
+    "counts": {
+      "register": 16923,
+      "integration": 807,
+      "reused": 34000
+    },
+    "total": 51730
+  },
+  "totalScenarioAbsoluteCycles": 8776384,
+  "repeatChecks": 51730,
+  "stdoutSha256": "d334a306b71aaa6b20cc0605fcfe345526e70ca6a6377db670776a5f52cd78e2",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files": [
+    {
+      "file": "tools/generic_spi_controller.mjs",
+      "gitBlob": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "sha256": "8a52908e679b5b249b65319c656955f146b131f99d956f819dbecf4d31c00b53",
+      "bytes": 2255,
+      "upstreamPin": "b040e9329e52f7a011d71ecfdec49902e57c0493"
+    },
+    {
+      "file": "tools/generic_spi_clock_bridge.mjs",
+      "gitBlob": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "sha256": "b141f089b75ca036cf08da706ab8824d5e192e32a0326ca74dd474145ab6ef29",
+      "bytes": 535,
+      "upstreamPin": "68c50af2d75ce75e8102614b0fde180dd163bee1"
+    },
+    {
+      "file": "tools/hc11e_spi_nominal_reference.mjs",
+      "gitBlob": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "sha256": "e0d5e783e29bde719ce4c0fac3cdc7362a7fda21f61324fe144d1ad7be72fcf7",
+      "bytes": 1433,
+      "upstreamPin": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b"
+    },
+    {
+      "file": "tools/hc11e_spi_nominal_adapter.mjs",
+      "gitBlob": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "sha256": "954a626dca2635c55b84f2bc80acee35c8732ec137dd991e22d47d06eaae3fc0",
+      "bytes": 1844,
+      "upstreamPin": "d8a19ea31e74f3cbf774c8760e7926b623e3c256"
+    },
+    {
+      "file": "tools/hc11e_spi_register_fixture.mjs",
+      "gitBlob": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "sha256": "6f3729f47d931c1ef7e84241160e8535a5ac0f983518ae816aab63f67ade4145",
+      "bytes": 2179,
+      "upstreamPin": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3"
+    },
+    {
+      "file": "tools/verify_fcc_binary_isr.mjs",
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8",
+      "bytes": 26537,
+      "upstreamPin": "ab66b128d0b6ef3e836623676fa70b05c731e812"
+    },
+    {
+      "file": "tools/probe_fcc_audited_timing.mjs",
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1",
+      "bytes": 21377,
+      "upstreamPin": "a30cabead19ac4fc55d1756657acc53db28f42d8"
+    },
+    {
+      "file": "tools/fcc_sci_composed_model.mjs",
+      "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "sha256": "3bdcb336077d76c1b144fdb2eda5883627fed9278ac3382c8e77fa6e73acb01e",
+      "bytes": 2341,
+      "upstreamPin": "9d215e1e6b6c121282e8c79755379eb9d880a97f"
+    },
+    {
+      "file": "tools/fcc_sci_control_bridge.mjs",
+      "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "sha256": "54163e36188dacbd3a073e4e46394b68e756885e6c114ece387eb0fb9c870033",
+      "bytes": 472,
+      "upstreamPin": "80af4f88336555e1179d964e2de3b5c0e5e20f6f"
+    },
+    {
+      "file": "tools/fcc_sci_timed_model.mjs",
+      "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "sha256": "a56c2eebe41005b56f07e6bf4056dd9f59cd63d216a980191779cb1dc9f30b5f",
+      "bytes": 2238,
+      "upstreamPin": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c"
+    },
+    {
+      "file": "tools/fcc_sci_tx_control.mjs",
+      "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "sha256": "730b23285ec52510265fd44a4abff1c730d08b8a92dacad08f2a6633e68b6c9f",
+      "bytes": 1835,
+      "upstreamPin": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e"
+    },
+    {
+      "file": "tools/fcc_sci_rx_control.mjs",
+      "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "sha256": "8a50c57889169f472a2eee9214f5b2648ac7915c2859b8049d0fbb8189397799",
+      "bytes": 2153,
+      "upstreamPin": "956ea1b8f6529479dcd665aada957b04b35f6449"
+    },
+    {
+      "file": "tools/hc11e_spi_address_bus.mjs",
+      "gitBlob": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "sha256": "b5c8e547b8856f4b3f56236c1a064dc80487fa79f84a8e97830631e882b2ddbf",
+      "bytes": 967,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/hc11e_reset_peripheral_epoch.mjs",
+      "gitBlob": "071fe842ba8c82530c8e3682abc3a0e0dc13141c",
+      "sha256": "ca043efe06d6855aad67ce9978f7209fdf3504b5de3fb1e9f56d0775ab7c77eb",
+      "bytes": 3458,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/host_snapshot_fixture.mjs",
+      "gitBlob": "dfcf1a1de3306bde85a0338381dcfc67544f137e",
+      "sha256": "285b6e392e2ae6bd9794e8f05988974c91399a1de340116cd03801702fa4d306",
+      "bytes": 1195,
+      "upstreamPin": "dfcf1a1de3306bde85a0338381dcfc67544f137e"
+    },
+    {
+      "file": "tools/hc11e_reset_storage_fixture.mjs",
+      "gitBlob": "1d8017eaf52e63e4717de4bf2449aaa636180522",
+      "sha256": "be82a458746ddc1d2e706b79b58a60457e273aead7284029ca415258c95c1fe5",
+      "bytes": 1352,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/test_hc11e_reset_storage_20261209.mjs",
+      "gitBlob": "69b40c500286fc9defb367bcf541d9d656944e22",
+      "sha256": "310ecbc79be89d8e9432698b8d7391cae5eccea6aeca6841cb79047c232cbfae",
+      "bytes": 7202,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/hc11e_cop_service_fixture.mjs",
+      "gitBlob": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "sha256": "0c521c32dea30a573dab609053f9664f7bb70c547b729f314a313a9fd637cadf",
+      "bytes": 1622,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/test_hc11e_cop_service_20261209.mjs",
+      "gitBlob": "619c01bf7cb6a449672d6a772fda1a8d57fa71bb",
+      "sha256": "89a54a57d8c9c54beb0d3312af34c4569c11fff9828a078ebcb39dd3ef7c11da",
+      "bytes": 6725,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/hc11e_option_config_fixture.mjs",
+      "gitBlob": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "sha256": "401c19e697f3ec21d71e0964598219d2cfbbabd183168680ac92ec5c3f9d474b",
+      "bytes": 3739,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/test_hc11e_option_config_20261209.mjs",
+      "gitBlob": "1b1a63aee86cb0df62c0732762eb0e3d1b779cb0",
+      "sha256": "b0d03808f09b06501647b801a0e874dffecec239f8202d6e9e9a76b00a10d811",
+      "bytes": 7238,
+      "upstreamPin": null
+    }
+  ],
+  "rom": null,
+  "fixtureDigests": [
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 0,
+        "eHz": 1000000,
+        "late": false
+      },
+      "sha256": "26db0a604a9a6945fc6d5950566e59bd922c43b8dbbaa5ac858fb7f470b7579c"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 0,
+        "eHz": 1000000,
+        "late": true
+      },
+      "sha256": "2358594256bfa450812fe79a6199bc6886d218c5bdd31a81953c5865320d37cb"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 0,
+        "eHz": 2000000,
+        "late": false
+      },
+      "sha256": "439ff561719ef1d580eb2dfa2483966d7db8180edc6ad5091a90671cdf769f57"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 0,
+        "eHz": 2000000,
+        "late": true
+      },
+      "sha256": "0f576b1f8c8f6f3a284a988f6144050b7dd768f8a9a0876a7bd28680c835beda"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 0,
+        "eHz": 4000000,
+        "late": false
+      },
+      "sha256": "8de41afffb79eea6da3f282ec161b4535ba452e701265c3cef4780dd8aa8051e"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 0,
+        "eHz": 4000000,
+        "late": true
+      },
+      "sha256": "d7f65428184e80bfba905d51a7254bafc58bda2923026d2c3f39c6bf311ec82a"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 1,
+        "eHz": 1000000,
+        "late": false
+      },
+      "sha256": "49fe1727addfa5cf0b49f0473d9ce8204742310e7e7f772d0a3f7d01e4319790"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 1,
+        "eHz": 1000000,
+        "late": true
+      },
+      "sha256": "664a33ccdc6094411c5cf854e7f007befc6d098bd0264a76a4ad293550b54a60"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 1,
+        "eHz": 2000000,
+        "late": false
+      },
+      "sha256": "7bf58cf811731497e498af790b8433c139e0619d8cd11853c2c936d0bcbf3891"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 1,
+        "eHz": 2000000,
+        "late": true
+      },
+      "sha256": "66c5543015fc26ef6543bd8340b4598d1d64a4e45ccbd87417269ca7dc35815e"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 1,
+        "eHz": 4000000,
+        "late": false
+      },
+      "sha256": "a06f54725025b086635b79c1256a8152dcc930e783d41e3358ea229e01fa51ea"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 1,
+        "eHz": 4000000,
+        "late": true
+      },
+      "sha256": "1685701c645017ac17e8679eee856240c7f025fc65433d9840ee026a9b31a78d"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 2,
+        "eHz": 1000000,
+        "late": false
+      },
+      "sha256": "2f932a829488269b71f92d6aadf27cbf1d17d2dc4f03994aa44b8938a7095e80"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 2,
+        "eHz": 1000000,
+        "late": true
+      },
+      "sha256": "6bb7b2b7a758b8ba5ed597583e8a80a871e7fde4a40ba46472f8138424f16f1f"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 2,
+        "eHz": 2000000,
+        "late": false
+      },
+      "sha256": "289543e81a9753e08c05cf00f0cb8f855d3b087eba693e0b334b01eecf989282"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 2,
+        "eHz": 2000000,
+        "late": true
+      },
+      "sha256": "2760944a814d359e53c6e852b1f5832759e69b5045d624185f33e3814a1ad987"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 2,
+        "eHz": 4000000,
+        "late": false
+      },
+      "sha256": "74199e80c4b117633a8cf27bfe9a6005dbe36670028e7abb049dfd7bd9651d65"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 2,
+        "eHz": 4000000,
+        "late": true
+      },
+      "sha256": "72d77fcd32db53f67412ea07dfcefa4913d1185d53a8abb3f81a08922e07e86d"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 3,
+        "eHz": 1000000,
+        "late": false
+      },
+      "sha256": "19375c09debbba44b7f2fae98b3861fe37085263267248d9a947ccf9bed7150f"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 3,
+        "eHz": 1000000,
+        "late": true
+      },
+      "sha256": "dcbe98e87dbcb3530a98f20918e2f8c43586cbdd390a3ab84ea264823c81cc88"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 3,
+        "eHz": 2000000,
+        "late": false
+      },
+      "sha256": "9f82e9d06b28af4493edb0be7078f5948916706f63843d57903d616a2fda88fe"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 3,
+        "eHz": 2000000,
+        "late": true
+      },
+      "sha256": "c3db975fce2089d6615d4862e228d7c749ec8c413b5a48c1521dc2300d5d517d"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 3,
+        "eHz": 4000000,
+        "late": false
+      },
+      "sha256": "e39fbdd6b0539cc9d0a357136bae25aec28ef5ded95b103d942d896f9e1e3618"
+    },
+    {
+      "scenario": {
+        "configSeed": 0,
+        "rate": 3,
+        "eHz": 4000000,
+        "late": true
+      },
+      "sha256": "bc325210946d16736f6be7595776e9d2ec9b31de427fa71d50af5fa3ce441bce"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 0,
+        "eHz": 1000000,
+        "late": false
+      },
+      "sha256": "76efef26508aa38bf9e598ecffb92bf567b351e38a5728c9a9f555992c8a1673"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 0,
+        "eHz": 1000000,
+        "late": true
+      },
+      "sha256": "f36ab4fcc8d2a517771cf0f5fa79d1376782336ffb0acedc387adda38fd8136f"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 0,
+        "eHz": 2000000,
+        "late": false
+      },
+      "sha256": "d729fc5d9f35ffecd45bc38198da41bd4979f05478be4ed2d20beb2e4f794a98"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 0,
+        "eHz": 2000000,
+        "late": true
+      },
+      "sha256": "da684392142fb4860645f9249bd264b1a4d2810dec43340ee05126e9837d37e3"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 0,
+        "eHz": 4000000,
+        "late": false
+      },
+      "sha256": "6c17c3b71ccf0f3987b67d27c6e080b05ef4559b05953b2358ed274665d49775"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 0,
+        "eHz": 4000000,
+        "late": true
+      },
+      "sha256": "fd12822f4d426242cf31add250314279a86b690ac9e93aefa8cd08142045c197"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 1,
+        "eHz": 1000000,
+        "late": false
+      },
+      "sha256": "2f933acb4075ee932a70078c4e0ce44ab3c816fc2f0dd1682ca6f4bf95ebf19a"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 1,
+        "eHz": 1000000,
+        "late": true
+      },
+      "sha256": "b8df896edbf10f2a008c9435efa8e60093adcf08e7f118be0745d17d764ab9dc"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 1,
+        "eHz": 2000000,
+        "late": false
+      },
+      "sha256": "a51fe759db4a40ea2cb0254fdbc151b1fe21c2ded7cbdd0168b86fc3d22349c7"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 1,
+        "eHz": 2000000,
+        "late": true
+      },
+      "sha256": "60721d7c778aa4944c61d9bf42782d530aced87c0dd8b37fa286d765966694bd"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 1,
+        "eHz": 4000000,
+        "late": false
+      },
+      "sha256": "343aaa34adab791eb9eefcc635ccaf648b93d2c51e767856acbca74b84f7f2dd"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 1,
+        "eHz": 4000000,
+        "late": true
+      },
+      "sha256": "56b93aab20abc5ca05d126ec90560a8e39c5eadc23e3f6e515b951a69f030389"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 2,
+        "eHz": 1000000,
+        "late": false
+      },
+      "sha256": "e7d69b862e1cacf1a095de1478dc61155341cd4fa0baa7c33f242154f78a1bc1"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 2,
+        "eHz": 1000000,
+        "late": true
+      },
+      "sha256": "9047a6f9503e780ac8ae6b23fc19975dd0e134ee8e14807240bea18029cf9c32"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 2,
+        "eHz": 2000000,
+        "late": false
+      },
+      "sha256": "bbb0d746b664c8ebf346d67f6a560796a01802c11cb988c0f90fb2b3b445d9d5"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 2,
+        "eHz": 2000000,
+        "late": true
+      },
+      "sha256": "3bc9fc034b4a632e25add83ebe319633805d5331b871730b51968a1c755fed27"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 2,
+        "eHz": 4000000,
+        "late": false
+      },
+      "sha256": "947747dedf2edbf10803b6b0ed08a98a7843aa43515b55941871e9e098e9d44b"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 2,
+        "eHz": 4000000,
+        "late": true
+      },
+      "sha256": "097859dba168015f9c8e9f79fe99773924552fb6c4fe83371bf93b2fe1535144"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 3,
+        "eHz": 1000000,
+        "late": false
+      },
+      "sha256": "986f325486906a0394b48a6c3f26045e92977985c342ccd7a84c377929d7f646"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 3,
+        "eHz": 1000000,
+        "late": true
+      },
+      "sha256": "c7a7e198125659e9d8551fb6a76a2b9c3a9687ec288119d6d24824cab1434c62"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 3,
+        "eHz": 2000000,
+        "late": false
+      },
+      "sha256": "84504f8f80d7cecb000899673c9edc344bf948b1fbaad2bc3c08a71757a40310"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 3,
+        "eHz": 2000000,
+        "late": true
+      },
+      "sha256": "2d2285245264699f9c8a439d7edc899e96a175cecf123d0e570dfc8bd1029ed0"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 3,
+        "eHz": 4000000,
+        "late": false
+      },
+      "sha256": "0d229443b8802c93405b876e28ca8a5dbbb0370fc1414ce6e5bc3840bb9bfac6"
+    },
+    {
+      "scenario": {
+        "configSeed": 4,
+        "rate": 3,
+        "eHz": 4000000,
+        "late": true
+      },
+      "sha256": "0c5f4b399642571784d25c0694e2f5bf2213ab185ca7e6fb457b04f9a5b3cf8d"
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "checks": {
+    "checks": 72,
+    "rows": [
+      {
+        "mode": "legacy",
+        "at": 3,
+        "at4": 0,
+        "at5": 0,
+        "overwrites": 1
+      },
+      {
+        "mode": "legacy",
+        "at": 4,
+        "at4": 0,
+        "at5": 0,
+        "overwrites": 1
+      },
+      {
+        "mode": "legacy",
+        "at": 5,
+        "at4": 0,
+        "at5": 4,
+        "overwrites": 0
+      },
+      {
+        "mode": "clearWins",
+        "at": 3,
+        "at4": 0,
+        "at5": 0,
+        "overwrites": 1
+      },
+      {
+        "mode": "clearWins",
+        "at": 4,
+        "at4": 0,
+        "at5": 0,
+        "overwrites": 1
+      },
+      {
+        "mode": "clearWins",
+        "at": 5,
+        "at4": 0,
+        "at5": 4,
+        "overwrites": 0
+      },
+      {
+        "mode": "setWins",
+        "at": 3,
+        "at4": 0,
+        "at5": 0,
+        "overwrites": 1
+      },
+      {
+        "mode": "setWins",
+        "at": 4,
+        "at4": 4,
+        "at5": 4,
+        "overwrites": 0
+      },
+      {
+        "mode": "setWins",
+        "at": 5,
+        "at4": 0,
+        "at5": 4,
+        "overwrites": 0
+      },
+      {
+        "mode": "legacy",
+        "target": 3,
+        "at4": 0,
+        "at5": 0,
+        "pin": true
+      },
+      {
+        "mode": "legacy",
+        "target": 4,
+        "at4": 0,
+        "at5": 0,
+        "pin": true
+      },
+      {
+        "mode": "legacy",
+        "target": 5,
+        "at4": 0,
+        "at5": 32,
+        "pin": true
+      },
+      {
+        "mode": "clearWins",
+        "target": 3,
+        "at4": 0,
+        "at5": 0,
+        "pin": true
+      },
+      {
+        "mode": "clearWins",
+        "target": 4,
+        "at4": 0,
+        "at5": 0,
+        "pin": true
+      },
+      {
+        "mode": "clearWins",
+        "target": 5,
+        "at4": 0,
+        "at5": 32,
+        "pin": true
+      },
+      {
+        "mode": "setWins",
+        "target": 3,
+        "at4": 0,
+        "at5": 0,
+        "pin": true
+      },
+      {
+        "mode": "setWins",
+        "target": 4,
+        "at4": 32,
+        "at5": 32,
+        "pin": true
+      },
+      {
+        "mode": "setWins",
+        "target": 5,
+        "at4": 0,
+        "at5": 32,
+        "pin": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null,
+        "timerOrder": "legacy",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306004,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {
+        "IC1": 1
+      },
+      "depth": 1,
+      "load": 96.38233333333334,
+      "adc": {
+        "conversions": 789,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 639,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 554790
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306004,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {
+        "IC1": 1
+      },
+      "depth": 1,
+      "load": 96.38233333333334,
+      "adc": {
+        "conversions": 789,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 639,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 554790
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null,
+        "timerOrder": "setWins",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306004,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {
+        "IC1": 1
+      },
+      "depth": 1,
+      "load": 96.38233333333334,
+      "adc": {
+        "conversions": 789,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 639,
+      "chronology": {
+        "sameBoundaryClears": 1679,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 554790
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "timerOrder": "legacy",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306000,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.35366666666667,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 640,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 547825
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "timerOrder": "clearWins",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306000,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.35366666666667,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 640,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 547825
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "timerOrder": "setWins",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306000,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.35366666666667,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 640,
+      "chronology": {
+        "sameBoundaryClears": 1738,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 547825
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null,
+        "timerOrder": "legacy",
+        "captureIdentity": "read"
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "elapsed": 758876,
+      "phase": 0,
+      "wrong": 0,
+      "drops": 3,
+      "loss": {
+        "IC1": 7
+      },
+      "depth": 1,
+      "load": 91.64364766663226,
+      "adc": {
+        "conversions": 444,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 2,
+      "readIdentities": 344,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 287436
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read"
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "elapsed": 758876,
+      "phase": 0,
+      "wrong": 0,
+      "drops": 3,
+      "loss": {
+        "IC1": 7
+      },
+      "depth": 1,
+      "load": 91.64364766663226,
+      "adc": {
+        "conversions": 444,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 2,
+      "readIdentities": 344,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 287436
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null,
+        "timerOrder": "setWins",
+        "captureIdentity": "read"
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "elapsed": 758876,
+      "phase": 0,
+      "wrong": 0,
+      "drops": 3,
+      "loss": {
+        "IC1": 7
+      },
+      "depth": 1,
+      "load": 91.64364766663226,
+      "adc": {
+        "conversions": 444,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 2,
+      "readIdentities": 344,
+      "chronology": {
+        "sameBoundaryClears": 903,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 287436
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "timerOrder": "legacy",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306000,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.28441666666667,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 640,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 547258
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "timerOrder": "clearWins",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306000,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.28441666666667,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 640,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 547258
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "timerOrder": "setWins",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306000,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.28441666666667,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 640,
+      "chronology": {
+        "sameBoundaryClears": 1734,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 547258
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null,
+        "timerOrder": "legacy",
+        "captureIdentity": "read"
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "elapsed": 764497,
+      "phase": 0,
+      "wrong": 0,
+      "drops": 4,
+      "loss": {
+        "IC1": 6
+      },
+      "depth": 1,
+      "load": 91.29416686606561,
+      "adc": {
+        "conversions": 447,
+        "early": 0,
+        "aborts": 0
+      },
+      "entryReadDifferent": 1,
+      "readIdentities": 348,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 269935
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read"
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "elapsed": 764497,
+      "phase": 0,
+      "wrong": 0,
+      "drops": 4,
+      "loss": {
+        "IC1": 6
+      },
+      "depth": 1,
+      "load": 91.29416686606561,
+      "adc": {
+        "conversions": 447,
+        "early": 0,
+        "aborts": 0
+      },
+      "entryReadDifferent": 1,
+      "readIdentities": 348,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 269935
+    },
+    {
+      "variant": "masked",
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null,
+        "timerOrder": "setWins",
+        "captureIdentity": "read"
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "elapsed": 764497,
+      "phase": 0,
+      "wrong": 0,
+      "drops": 4,
+      "loss": {
+        "IC1": 6
+      },
+      "depth": 1,
+      "load": 91.29416686606561,
+      "adc": {
+        "conversions": 447,
+        "early": 0,
+        "aborts": 0
+      },
+      "entryReadDifferent": 1,
+      "readIdentities": 348,
+      "chronology": {
+        "sameBoundaryClears": 910,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 269935
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "timerOrder": "legacy",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306004,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.33441666666667,
+      "adc": {
+        "conversions": 779,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 640,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 532814
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "timerOrder": "clearWins",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306004,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.33441666666667,
+      "adc": {
+        "conversions": 779,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 640,
+      "chronology": {
+        "sameBoundaryClears": 0,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 532814
+    },
+    {
+      "variant": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ],
+        "timerOrder": "setWins",
+        "captureIdentity": "read"
+      },
+      "error": null,
+      "elapsed": 1306004,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.33441666666667,
+      "adc": {
+        "conversions": 779,
+        "early": 0,
+        "aborts": 1
+      },
+      "entryReadDifferent": 0,
+      "readIdentities": 640,
+      "chronology": {
+        "sameBoundaryClears": 1738,
+        "retainedSetFlags": 0
+      },
+      "main": 6,
+      "loopMax": 532814
+    }
+  ]
+}

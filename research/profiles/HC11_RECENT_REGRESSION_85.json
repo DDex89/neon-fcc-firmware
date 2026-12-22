@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "scope": "generic synthetic HC11 instruction and ordinary addressing/sequence campaigns",
+  "snapshot": "b9cb7dc3817dd2f4e31f5737cb65e53bab8aa901",
+  "dependencies": [
+    {
+      "path": "tools/verify_fcc_binary_isr.mjs",
+      "blob": "ab66b128d0b6ef3e836623676fa70b05c731e812"
+    },
+    {
+      "path": "profiles/HC11_OPCODE_TIMING_67.md",
+      "blob": "d2f7df44b7a3dc4662ef0105fda2c380391751b4"
+    }
+  ],
+  "tests": [
+    {
+      "stage": 69,
+      "path": "tools/test_hc11_opcode_adc_sbc_69.mjs",
+      "blob": "a2a95b82a9ede38c4a63d6c13252565f3d92a53d",
+      "assertions": 5430670
+    },
+    {
+      "stage": 72,
+      "path": "tools/test_hc11_add_sub_cmp_72.mjs",
+      "blob": "81a88097e3cc3e670d841a5162480314bc7544d0",
+      "assertions": 47989760
+    },
+    {
+      "stage": 74,
+      "path": "tools/test_hc11_logic_unary_shift_74.mjs",
+      "blob": "cf724f74ae9883920f8b229d045bd0204da5ae20",
+      "assertions": 86918656
+    },
+    {
+      "stage": 77,
+      "path": "tools/test_hc11_mul_div_daa_77.mjs",
+      "blob": "b5f7617086549b2290556abe5c252df1ffe4489d",
+      "assertions": 33341427
+    },
+    {
+      "stage": 78,
+      "path": "tools/test_hc11_load_store_transfer_78.mjs",
+      "blob": "d4c422f29ed40b161fa6a8091402ed371490a326",
+      "assertions": 88748032
+    },
+    {
+      "stage": 79,
+      "path": "tools/test_hc11_branch_index_flags_79.mjs",
+      "blob": "12d619cc38f7040523dead5000d1de121173769f",
+      "assertions": 45559296
+    },
+    {
+      "stage": 80,
+      "path": "tools/test_hc11_stack_calls_80.mjs",
+      "blob": "464a68813b676254807a3718c5fde01e97491e58",
+      "assertions": 3618816
+    },
+    {
+      "stage": 81,
+      "path": "tools/test_hc11_control_modes_81.mjs",
+      "blob": "01f7a63137873c745b30ca84be9d2f2d7f9591b7",
+      "assertions": 38400
+    },
+    {
+      "stage": 83,
+      "path": "tools/test_hc11_ordinary_addressing_83.mjs",
+      "blob": "d50683a5341a0ba727c7f56dab903accdf060ecf",
+      "assertions": 28642176
+    },
+    {
+      "stage": 84,
+      "path": "tools/test_hc11_sequence_observation_84.mjs",
+      "blob": "975beda165b626279d0066cf2c1a60bc2a493cb7",
+      "assertions": 512000
+    }
+  ],
+  "expectedAssertions": 340799233,
+  "semanticEncodingCount": 307,
+  "executionEvidence": "V8 isolated function-body replays; direct Node module suite not yet executed",
+  "historicalManifest": "tools/run_synthetic_host_regression.mjs (preserve its independent older pin)"
+}

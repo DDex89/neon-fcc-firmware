@@ -1,0 +1,1336 @@
+{
+  "checks": {
+    "cases": 2496,
+    "checks": 34944
+  },
+  "rows": [
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "gate": "natural",
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 81.796125,
+      "checks": {
+        "pairs": 152,
+        "brokenPairs": 0,
+        "command04": 0,
+        "command04WithoutFreshPW": 0,
+        "command04BelowThreshold": 0,
+        "command04WithoutGate": 0,
+        "command04MaskMismatch": 0
+      },
+      "values": {
+        "2": 152
+      },
+      "sites": {
+        "892b:2": 152
+      },
+      "byCylinder": {
+        "1": {
+          "writes": 38,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 38,
+            "min": 3364,
+            "max": 3507,
+            "mean": 3447.7368421052633
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "2": {
+          "writes": 38,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 38,
+            "min": 3364,
+            "max": 3507,
+            "mean": 3449.2105263157896
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "3": {
+          "writes": 38,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 38,
+            "min": 3364,
+            "max": 3507,
+            "mean": 3447.7368421052633
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "4": {
+          "writes": 38,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 38,
+            "min": 3364,
+            "max": 3507,
+            "mean": 3447.7368421052633
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        }
+      },
+      "gateReads": 152,
+      "gateHigh": 0,
+      "command04LatencyCycles": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "command04RelativeDeg": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "samples": {
+        "commands": [],
+        "writes": [
+          {
+            "cycle": 187304,
+            "pc": 32833,
+            "p": 1064,
+            "cyl": 2,
+            "raw": 3420,
+            "phase": 0,
+            "cap": {
+              "a": 111,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 186167,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 197350,
+            "pc": 32833,
+            "p": 1060,
+            "cyl": 1,
+            "raw": 3364,
+            "phase": 0,
+            "cap": {
+              "a": 291,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 196167,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 207415,
+            "pc": 32833,
+            "p": 1068,
+            "cyl": 3,
+            "raw": 3364,
+            "phase": 0,
+            "cap": {
+              "a": 471,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 206167,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 217284,
+            "pc": 32833,
+            "p": 1072,
+            "cyl": 4,
+            "raw": 3364,
+            "phase": 0,
+            "cap": {
+              "a": 651,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 216167,
+              "i": 2
+            },
+            "owner": 65518
+          }
+        ]
+      }
+    },
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "gate": "high",
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 81.9085,
+      "checks": {
+        "pairs": 152,
+        "brokenPairs": 0,
+        "command04": 152,
+        "command04WithoutFreshPW": 0,
+        "command04BelowThreshold": 0,
+        "command04WithoutGate": 0,
+        "command04MaskMismatch": 0
+      },
+      "values": {
+        "2": 152,
+        "4": 152
+      },
+      "sites": {
+        "892b:2": 152,
+        "8055:4": 152
+      },
+      "byCylinder": {
+        "1": {
+          "writes": 38,
+          "commandAssociated": 38,
+          "pwRaw": {
+            "n": 38,
+            "min": 3364,
+            "max": 3507,
+            "mean": 3447.7368421052633
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "2": {
+          "writes": 38,
+          "commandAssociated": 38,
+          "pwRaw": {
+            "n": 38,
+            "min": 3364,
+            "max": 3551,
+            "mean": 3450.3684210526317
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "3": {
+          "writes": 38,
+          "commandAssociated": 38,
+          "pwRaw": {
+            "n": 38,
+            "min": 3364,
+            "max": 3507,
+            "mean": 3447.7368421052633
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "4": {
+          "writes": 38,
+          "commandAssociated": 38,
+          "pwRaw": {
+            "n": 38,
+            "min": 3364,
+            "max": 3507,
+            "mean": 3447.7368421052633
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        }
+      },
+      "gateReads": 152,
+      "gateHigh": 152,
+      "command04LatencyCycles": {
+        "n": 152,
+        "min": 1144,
+        "max": 1347,
+        "mean": 1190.5855263157894
+      },
+      "command04RelativeDeg": {
+        "n": 152,
+        "min": 20.592,
+        "max": 24.246,
+        "mean": 21.430539473684195
+      },
+      "samples": {
+        "commands": [
+          {
+            "cycle": 187336,
+            "pc": 32853,
+            "value": 4,
+            "owner": 65518,
+            "phase": 0,
+            "cap": {
+              "a": 111,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 186167,
+              "i": 2
+            },
+            "gate": {
+              "cycle": 187315,
+              "pc": 32841,
+              "value": 29
+            },
+            "mask": 2,
+            "total": 3420,
+            "fresh": [
+              {
+                "cycle": 187307,
+                "pc": 32833,
+                "p": 1064,
+                "cyl": 2,
+                "raw": 3420,
+                "phase": 0,
+                "cap": {
+                  "a": 111,
+                  "high": true,
+                  "ch": 1,
+                  "expected": 0,
+                  "reference": true,
+                  "cycle": 186167,
+                  "i": 2
+                },
+                "owner": 65518
+              }
+            ],
+            "widths": [
+              3420,
+              3420,
+              2648,
+              3420
+            ]
+          },
+          {
+            "cycle": 197379,
+            "pc": 32853,
+            "value": 4,
+            "owner": 65518,
+            "phase": 0,
+            "cap": {
+              "a": 291,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 196167,
+              "i": 2
+            },
+            "gate": {
+              "cycle": 197358,
+              "pc": 32841,
+              "value": 29
+            },
+            "mask": 2,
+            "total": 3364,
+            "fresh": [
+              {
+                "cycle": 197350,
+                "pc": 32833,
+                "p": 1060,
+                "cyl": 1,
+                "raw": 3364,
+                "phase": 0,
+                "cap": {
+                  "a": 291,
+                  "high": true,
+                  "ch": 1,
+                  "expected": 0,
+                  "reference": true,
+                  "cycle": 196167,
+                  "i": 2
+                },
+                "owner": 65518
+              }
+            ],
+            "widths": [
+              3420,
+              3420,
+              3364,
+              3420
+            ]
+          },
+          {
+            "cycle": 207385,
+            "pc": 32853,
+            "value": 4,
+            "owner": 65518,
+            "phase": 0,
+            "cap": {
+              "a": 471,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 206167,
+              "i": 2
+            },
+            "gate": {
+              "cycle": 207364,
+              "pc": 32841,
+              "value": 29
+            },
+            "mask": 2,
+            "total": 3364,
+            "fresh": [
+              {
+                "cycle": 207356,
+                "pc": 32833,
+                "p": 1068,
+                "cyl": 3,
+                "raw": 3364,
+                "phase": 0,
+                "cap": {
+                  "a": 471,
+                  "high": true,
+                  "ch": 1,
+                  "expected": 0,
+                  "reference": true,
+                  "cycle": 206167,
+                  "i": 2
+                },
+                "owner": 65518
+              }
+            ],
+            "widths": [
+              3420,
+              3420,
+              3364,
+              3364
+            ]
+          },
+          {
+            "cycle": 217312,
+            "pc": 32853,
+            "value": 4,
+            "owner": 65518,
+            "phase": 0,
+            "cap": {
+              "a": 651,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 216167,
+              "i": 2
+            },
+            "gate": {
+              "cycle": 217291,
+              "pc": 32841,
+              "value": 29
+            },
+            "mask": 2,
+            "total": 3364,
+            "fresh": [
+              {
+                "cycle": 217283,
+                "pc": 32833,
+                "p": 1072,
+                "cyl": 4,
+                "raw": 3364,
+                "phase": 0,
+                "cap": {
+                  "a": 651,
+                  "high": true,
+                  "ch": 1,
+                  "expected": 0,
+                  "reference": true,
+                  "cycle": 216167,
+                  "i": 2
+                },
+                "owner": 65518
+              }
+            ],
+            "widths": [
+              3364,
+              3420,
+              3364,
+              3364
+            ]
+          }
+        ],
+        "writes": [
+          {
+            "cycle": 187307,
+            "pc": 32833,
+            "p": 1064,
+            "cyl": 2,
+            "raw": 3420,
+            "phase": 0,
+            "cap": {
+              "a": 111,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 186167,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 197350,
+            "pc": 32833,
+            "p": 1060,
+            "cyl": 1,
+            "raw": 3364,
+            "phase": 0,
+            "cap": {
+              "a": 291,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 196167,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 207356,
+            "pc": 32833,
+            "p": 1068,
+            "cyl": 3,
+            "raw": 3364,
+            "phase": 0,
+            "cap": {
+              "a": 471,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 206167,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 217283,
+            "pc": 32833,
+            "p": 1072,
+            "cyl": 4,
+            "raw": 3364,
+            "phase": 0,
+            "cap": {
+              "a": 651,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 216167,
+              "i": 2
+            },
+            "owner": 65518
+          }
+        ]
+      }
+    },
+    {
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "gate": "natural",
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 89.75803429938571,
+      "checks": {
+        "pairs": 152,
+        "brokenPairs": 0,
+        "command04": 0,
+        "command04WithoutFreshPW": 0,
+        "command04BelowThreshold": 0,
+        "command04WithoutGate": 0,
+        "command04MaskMismatch": 0
+      },
+      "values": {
+        "2": 152
+      },
+      "sites": {
+        "892b:2": 152
+      },
+      "byCylinder": {
+        "1": {
+          "writes": 38,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 38,
+            "min": 2640,
+            "max": 3507,
+            "mean": 3417.315789473684
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "2": {
+          "writes": 38,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 38,
+            "min": 2640,
+            "max": 3507,
+            "mean": 3419.7105263157896
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "3": {
+          "writes": 38,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 38,
+            "min": 3321,
+            "max": 3448,
+            "mean": 3436.0789473684213
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "4": {
+          "writes": 38,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 38,
+            "min": 3321,
+            "max": 3448,
+            "mean": 3436.0789473684213
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        }
+      },
+      "gateReads": 152,
+      "gateHigh": 0,
+      "command04LatencyCycles": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "command04RelativeDeg": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "samples": {
+        "commands": [],
+        "writes": [
+          {
+            "cycle": 179640,
+            "pc": 32833,
+            "p": 1064,
+            "cyl": 2,
+            "raw": 2640,
+            "phase": 0,
+            "cap": {
+              "a": 111,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 178333,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 188606,
+            "pc": 32833,
+            "p": 1060,
+            "cyl": 1,
+            "raw": 2640,
+            "phase": 0,
+            "cap": {
+              "a": 291,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 187424,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 197704,
+            "pc": 32833,
+            "p": 1068,
+            "cyl": 3,
+            "raw": 3412,
+            "phase": 0,
+            "cap": {
+              "a": 471,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 196515,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 206723,
+            "pc": 32833,
+            "p": 1072,
+            "cyl": 4,
+            "raw": 3412,
+            "phase": 0,
+            "cap": {
+              "a": 651,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 205606,
+              "i": 2
+            },
+            "owner": 65518
+          }
+        ]
+      }
+    },
+    {
+      "opt": {
+        "rpm": 6600,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "gate": "high",
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 89.88611558941112,
+      "checks": {
+        "pairs": 152,
+        "brokenPairs": 0,
+        "command04": 152,
+        "command04WithoutFreshPW": 0,
+        "command04BelowThreshold": 0,
+        "command04WithoutGate": 0,
+        "command04MaskMismatch": 0
+      },
+      "values": {
+        "2": 152,
+        "4": 152
+      },
+      "sites": {
+        "892b:2": 152,
+        "8055:4": 152
+      },
+      "byCylinder": {
+        "1": {
+          "writes": 38,
+          "commandAssociated": 38,
+          "pwRaw": {
+            "n": 38,
+            "min": 2640,
+            "max": 3507,
+            "mean": 3417.315789473684
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "2": {
+          "writes": 38,
+          "commandAssociated": 38,
+          "pwRaw": {
+            "n": 38,
+            "min": 2640,
+            "max": 3507,
+            "mean": 3419.7105263157896
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "3": {
+          "writes": 38,
+          "commandAssociated": 38,
+          "pwRaw": {
+            "n": 38,
+            "min": 3321,
+            "max": 3448,
+            "mean": 3436.0789473684213
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        },
+        "4": {
+          "writes": 38,
+          "commandAssociated": 38,
+          "pwRaw": {
+            "n": 38,
+            "min": 3321,
+            "max": 3448,
+            "mean": 3436.0789473684213
+          },
+          "writePhaseCounts": {
+            "0": 38
+          }
+        }
+      },
+      "gateReads": 152,
+      "gateHigh": 152,
+      "command04LatencyCycles": {
+        "n": 152,
+        "min": 1144,
+        "max": 1223,
+        "mean": 1186.9802631578948
+      },
+      "command04RelativeDeg": {
+        "n": 152,
+        "min": 22.6512,
+        "max": 24.2154,
+        "mean": 23.502209210526306
+      },
+      "samples": {
+        "commands": [
+          {
+            "cycle": 179529,
+            "pc": 32853,
+            "value": 4,
+            "owner": 65518,
+            "phase": 0,
+            "cap": {
+              "a": 111,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 178333,
+              "i": 2
+            },
+            "gate": {
+              "cycle": 179508,
+              "pc": 32841,
+              "value": 29
+            },
+            "mask": 2,
+            "total": 2640,
+            "fresh": [
+              {
+                "cycle": 179500,
+                "pc": 32833,
+                "p": 1064,
+                "cyl": 2,
+                "raw": 2640,
+                "phase": 0,
+                "cap": {
+                  "a": 111,
+                  "high": true,
+                  "ch": 1,
+                  "expected": 0,
+                  "reference": true,
+                  "cycle": 178333,
+                  "i": 2
+                },
+                "owner": 65518
+              }
+            ],
+            "widths": [
+              2640,
+              2640,
+              2587,
+              2587
+            ]
+          },
+          {
+            "cycle": 188637,
+            "pc": 32853,
+            "value": 4,
+            "owner": 65518,
+            "phase": 0,
+            "cap": {
+              "a": 291,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 187424,
+              "i": 2
+            },
+            "gate": {
+              "cycle": 188616,
+              "pc": 32841,
+              "value": 29
+            },
+            "mask": 2,
+            "total": 2640,
+            "fresh": [
+              {
+                "cycle": 188608,
+                "pc": 32833,
+                "p": 1060,
+                "cyl": 1,
+                "raw": 2640,
+                "phase": 0,
+                "cap": {
+                  "a": 291,
+                  "high": true,
+                  "ch": 1,
+                  "expected": 0,
+                  "reference": true,
+                  "cycle": 187424,
+                  "i": 2
+                },
+                "owner": 65518
+              }
+            ],
+            "widths": [
+              2640,
+              2640,
+              2640,
+              2587
+            ]
+          },
+          {
+            "cycle": 197736,
+            "pc": 32853,
+            "value": 4,
+            "owner": 65518,
+            "phase": 0,
+            "cap": {
+              "a": 471,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 196515,
+              "i": 2
+            },
+            "gate": {
+              "cycle": 197715,
+              "pc": 32841,
+              "value": 29
+            },
+            "mask": 2,
+            "total": 3412,
+            "fresh": [
+              {
+                "cycle": 197707,
+                "pc": 32833,
+                "p": 1068,
+                "cyl": 3,
+                "raw": 3412,
+                "phase": 0,
+                "cap": {
+                  "a": 471,
+                  "high": true,
+                  "ch": 1,
+                  "expected": 0,
+                  "reference": true,
+                  "cycle": 196515,
+                  "i": 2
+                },
+                "owner": 65518
+              }
+            ],
+            "widths": [
+              2640,
+              2640,
+              2640,
+              3412
+            ]
+          },
+          {
+            "cycle": 206750,
+            "pc": 32853,
+            "value": 4,
+            "owner": 65518,
+            "phase": 0,
+            "cap": {
+              "a": 651,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 205606,
+              "i": 2
+            },
+            "gate": {
+              "cycle": 206729,
+              "pc": 32841,
+              "value": 29
+            },
+            "mask": 2,
+            "total": 3412,
+            "fresh": [
+              {
+                "cycle": 206721,
+                "pc": 32833,
+                "p": 1072,
+                "cyl": 4,
+                "raw": 3412,
+                "phase": 0,
+                "cap": {
+                  "a": 651,
+                  "high": true,
+                  "ch": 1,
+                  "expected": 0,
+                  "reference": true,
+                  "cycle": 205606,
+                  "i": 2
+                },
+                "owner": 65518
+              }
+            ],
+            "widths": [
+              3412,
+              2640,
+              2640,
+              3412
+            ]
+          }
+        ],
+        "writes": [
+          {
+            "cycle": 179500,
+            "pc": 32833,
+            "p": 1064,
+            "cyl": 2,
+            "raw": 2640,
+            "phase": 0,
+            "cap": {
+              "a": 111,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 178333,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 188608,
+            "pc": 32833,
+            "p": 1060,
+            "cyl": 1,
+            "raw": 2640,
+            "phase": 0,
+            "cap": {
+              "a": 291,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 187424,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 197707,
+            "pc": 32833,
+            "p": 1068,
+            "cyl": 3,
+            "raw": 3412,
+            "phase": 0,
+            "cap": {
+              "a": 471,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 196515,
+              "i": 2
+            },
+            "owner": 65518
+          },
+          {
+            "cycle": 206721,
+            "pc": 32833,
+            "p": 1072,
+            "cyl": 4,
+            "raw": 3412,
+            "phase": 0,
+            "cap": {
+              "a": 651,
+              "high": true,
+              "ch": 1,
+              "expected": 0,
+              "reference": true,
+              "cycle": 205606,
+              "i": 2
+            },
+            "owner": 65518
+          }
+        ]
+      }
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "gate": "natural",
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 96.381,
+      "checks": {
+        "pairs": 0,
+        "brokenPairs": 0,
+        "command04": 0,
+        "command04WithoutFreshPW": 0,
+        "command04BelowThreshold": 0,
+        "command04WithoutGate": 0,
+        "command04MaskMismatch": 0
+      },
+      "values": {
+        "2": 152
+      },
+      "sites": {
+        "892b:2": 152
+      },
+      "byCylinder": {
+        "1": {
+          "writes": 0,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "mean": null
+          },
+          "writePhaseCounts": {}
+        },
+        "2": {
+          "writes": 0,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "mean": null
+          },
+          "writePhaseCounts": {}
+        },
+        "3": {
+          "writes": 0,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "mean": null
+          },
+          "writePhaseCounts": {}
+        },
+        "4": {
+          "writes": 0,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "mean": null
+          },
+          "writePhaseCounts": {}
+        }
+      },
+      "gateReads": 0,
+      "gateHigh": 0,
+      "command04LatencyCycles": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "command04RelativeDeg": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "samples": {
+        "commands": [],
+        "writes": []
+      }
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 40,
+        "drain": 6000,
+        "timerOrder": "clearWins",
+        "captureIdentity": "read",
+        "wordBus": true,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "gate": "high",
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "load": 96.3505,
+      "checks": {
+        "pairs": 0,
+        "brokenPairs": 0,
+        "command04": 0,
+        "command04WithoutFreshPW": 0,
+        "command04BelowThreshold": 0,
+        "command04WithoutGate": 0,
+        "command04MaskMismatch": 0
+      },
+      "values": {
+        "2": 152
+      },
+      "sites": {
+        "892b:2": 152
+      },
+      "byCylinder": {
+        "1": {
+          "writes": 0,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "mean": null
+          },
+          "writePhaseCounts": {}
+        },
+        "2": {
+          "writes": 0,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "mean": null
+          },
+          "writePhaseCounts": {}
+        },
+        "3": {
+          "writes": 0,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "mean": null
+          },
+          "writePhaseCounts": {}
+        },
+        "4": {
+          "writes": 0,
+          "commandAssociated": 0,
+          "pwRaw": {
+            "n": 0,
+            "min": null,
+            "max": null,
+            "mean": null
+          },
+          "writePhaseCounts": {}
+        }
+      },
+      "gateReads": 0,
+      "gateHigh": 0,
+      "command04LatencyCycles": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "command04RelativeDeg": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "mean": null
+      },
+      "samples": {
+        "commands": [],
+        "writes": []
+      }
+    }
+  ]
+}

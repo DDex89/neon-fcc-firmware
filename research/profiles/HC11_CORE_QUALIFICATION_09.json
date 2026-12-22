@@ -1,0 +1,30 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-09",
+  "date": "2026-12-05",
+  "status": "OPEN",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "baselineNativeEvidence": {
+    "path": "profiles/HC11_CORE_QUALIFICATION_08_NATIVE_RUN.json",
+    "blob": "2d7acd3c26744e2cdc85fa2e2fc823bccbc9b359",
+    "suites": 22,
+    "cases": 36651399,
+    "checks": 136953543,
+    "failures": 0
+  },
+  "newEvidence": {
+    "path": "tools/verify_hc11_word_hook_contract.mjs",
+    "blob": "bbf5eaf152876c9c5663232d5e336ed826c46db0",
+    "commit": "64bf9b34b34ee4bcb87caf08d4c578ff6d60401d",
+    "cases": 24576,
+    "checks": 172032,
+    "failures": 0,
+    "execution": "published function body executed in session JS; not native CLI",
+    "scope": "CPU-only synthetic standard extended LDD/STD, LDX/STX, LDY/STY; all CCR seeds, eight representative word values, four read/write callback combinations; callback metadata and logical order, final state, source and destination, adjacent canaries; not physical cycle slots"
+  },
+  "open": [
+    "New test native standalone execution not performed in this session",
+    "Native peripheral integration historical pins and environment blockers retained; no current-core integration result",
+    "Illegal opcode trap, special TEST, late arbitration and physical bus timing remain open"
+  ],
+  "constraints": "No changes to existing native manifest, core, firmware, calibration, XDF, CI or hardware. RAM-OWNERSHIP-49 remains paused at 30/42; 37 potential ROM bytes unqualified."
+}

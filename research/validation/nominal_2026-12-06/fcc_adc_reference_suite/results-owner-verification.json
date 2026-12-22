@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "provenance": "Owner-supplied console output transcribed from conversation; local execution reported by owner. Absolute personal filesystem paths omitted.",
+  "manifestBlob": "e2379fc100b4be871ed15792ce53b67a4899e024",
+  "ownerFullReportBlob": "6e9323d29191501b2c34f0cd08b264f509f99803",
+  "reportedScriptChecks": {
+    "run.cjs": "PASS",
+    "historical.cjs": "PASS",
+    "run_all.cjs": "PASS"
+  },
+  "expectedScriptBlobs": {
+    "run.cjs": "6b8a5efae660a7286f5e40919160266de9caf229",
+    "historical.cjs": "e3c43e1ec8200cc591249f61054dfb8a20d0b50b",
+    "run_all.cjs": "98fad24c6319e01bbd36d7019409f56038dafe59"
+  },
+  "output": {
+    "status": "PASS",
+    "mode": "full",
+    "reportChecks": 28,
+    "replayedCoreAssertions": 69307478,
+    "historicalSummaryAssertions": 45,
+    "historicalIdealMapComparisons": 524288,
+    "historicalIdealCurveComparisons": 8192,
+    "newNativeCoverage": 0,
+    "newMathematicalCoverage": 0
+  },
+  "exitCode": 0,
+  "disposition": "Owner-host full replay and report verification PASS; no new mathematical or native coverage. Quick CLI execution, remaining historical metrics, native HC11 and physical qualification not established."
+}

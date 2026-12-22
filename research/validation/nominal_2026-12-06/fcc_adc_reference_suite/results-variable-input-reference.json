@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "execution": "Exact function body evaluated in-session; standalone Node CLI pending",
+  "scriptBlob": "4c7671ca58ac9ef4d2c414d4d9c314435192449f",
+  "sourceEvidenceBlobs": [
+    "f32967cb8234e3dec627708ced8ba4826b062a10",
+    "dc03c2cf9d7cd851c824df556686377344681561"
+  ],
+  "newAssertions": 61736,
+  "newScenarios": 7680,
+  "newNativeCoverage": 0,
+  "accounting": "New varying-input abstract sequence checks; reused fixed-input published bounds and decay inventory, no repeated fixed sweep or target execution.",
+  "report": {
+    "status": "PASS",
+    "scope": "offline bounded scalar sequences with varying supplied abstract coefficients; no device execution, elapsed time or complete lifecycle",
+    "assertions": 61736,
+    "scenarios": 7680,
+    "retainedSteps": 6195,
+    "terminalSteps": 7680,
+    "rows": [
+      {
+        "variant": "5007033",
+        "referenceFloor": 0,
+        "publishedFixedEnvelope": 89,
+        "scenarios": 640,
+        "retainedSteps": 936,
+        "observedMaxCalls": 10,
+        "callHistogram": [
+          [
+            1,
+            402
+          ],
+          [
+            2,
+            39
+          ],
+          [
+            3,
+            38
+          ],
+          [
+            4,
+            33
+          ],
+          [
+            5,
+            37
+          ],
+          [
+            6,
+            32
+          ],
+          [
+            7,
+            22
+          ],
+          [
+            8,
+            21
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            7
+          ]
+        ]
+      },
+      {
+        "variant": "5007033",
+        "referenceFloor": 32,
+        "publishedFixedEnvelope": 74,
+        "scenarios": 640,
+        "retainedSteps": 813,
+        "observedMaxCalls": 9,
+        "callHistogram": [
+          [
+            1,
+            416
+          ],
+          [
+            2,
+            35
+          ],
+          [
+            3,
+            45
+          ],
+          [
+            4,
+            37
+          ],
+          [
+            5,
+            37
+          ],
+          [
+            6,
+            23
+          ],
+          [
+            7,
+            25
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            10
+          ]
+        ]
+      },
+      {
+        "variant": "5007033",
+        "referenceFloor": 64,
+        "publishedFixedEnvelope": 61,
+        "scenarios": 640,
+        "retainedSteps": 639,
+        "observedMaxCalls": 8,
+        "callHistogram": [
+          [
+            1,
+            429
+          ],
+          [
+            2,
+            45
+          ],
+          [
+            3,
+            51
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            6,
+            20
+          ],
+          [
+            7,
+            22
+          ],
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      {
+        "variant": "5007033",
+        "referenceFloor": 128,
+        "publishedFixedEnvelope": 37,
+        "scenarios": 640,
+        "retainedSteps": 363,
+        "observedMaxCalls": 6,
+        "callHistogram": [
+          [
+            1,
+            488
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            3,
+            48
+          ],
+          [
+            4,
+            30
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      {
+        "variant": "5007033",
+        "referenceFloor": 192,
+        "publishedFixedEnvelope": 18,
+        "scenarios": 640,
+        "retainedSteps": 190,
+        "observedMaxCalls": 4,
+        "callHistogram": [
+          [
+            1,
+            522
+          ],
+          [
+            2,
+            52
+          ],
+          [
+            3,
+            60
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      {
+        "variant": "5007033",
+        "referenceFloor": 255,
+        "publishedFixedEnvelope": 1,
+        "scenarios": 640,
+        "retainedSteps": 0,
+        "observedMaxCalls": 1,
+        "callHistogram": [
+          [
+            1,
+            640
+          ]
+        ]
+      },
+      {
+        "variant": "5269718",
+        "referenceFloor": 0,
+        "publishedFixedEnvelope": 89,
+        "scenarios": 640,
+        "retainedSteps": 1031,
+        "observedMaxCalls": 11,
+        "callHistogram": [
+          [
+            1,
+            400
+          ],
+          [
+            2,
+            37
+          ],
+          [
+            3,
+            32
+          ],
+          [
+            4,
+            30
+          ],
+          [
+            5,
+            32
+          ],
+          [
+            6,
+            35
+          ],
+          [
+            7,
+            28
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            4
+          ]
+        ]
+      },
+      {
+        "variant": "5269718",
+        "referenceFloor": 32,
+        "publishedFixedEnvelope": 74,
+        "scenarios": 640,
+        "retainedSteps": 900,
+        "observedMaxCalls": 10,
+        "callHistogram": [
+          [
+            1,
+            413
+          ],
+          [
+            2,
+            31
+          ],
+          [
+            3,
+            40
+          ],
+          [
+            4,
+            32
+          ],
+          [
+            5,
+            41
+          ],
+          [
+            6,
+            27
+          ],
+          [
+            7,
+            22
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            6
+          ]
+        ]
+      },
+      {
+        "variant": "5269718",
+        "referenceFloor": 64,
+        "publishedFixedEnvelope": 61,
+        "scenarios": 640,
+        "retainedSteps": 716,
+        "observedMaxCalls": 9,
+        "callHistogram": [
+          [
+            1,
+            426
+          ],
+          [
+            2,
+            38
+          ],
+          [
+            3,
+            49
+          ],
+          [
+            4,
+            41
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            6,
+            29
+          ],
+          [
+            7,
+            20
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      {
+        "variant": "5269718",
+        "referenceFloor": 128,
+        "publishedFixedEnvelope": 37,
+        "scenarios": 640,
+        "retainedSteps": 397,
+        "observedMaxCalls": 6,
+        "callHistogram": [
+          [
+            1,
+            486
+          ],
+          [
+            2,
+            37
+          ],
+          [
+            3,
+            44
+          ],
+          [
+            4,
+            31
+          ],
+          [
+            5,
+            31
+          ],
+          [
+            6,
+            11
+          ]
+        ]
+      },
+      {
+        "variant": "5269718",
+        "referenceFloor": 192,
+        "publishedFixedEnvelope": 18,
+        "scenarios": 640,
+        "retainedSteps": 210,
+        "observedMaxCalls": 4,
+        "callHistogram": [
+          [
+            1,
+            518
+          ],
+          [
+            2,
+            47
+          ],
+          [
+            3,
+            62
+          ],
+          [
+            4,
+            13
+          ]
+        ]
+      },
+      {
+        "variant": "5269718",
+        "referenceFloor": 255,
+        "publishedFixedEnvelope": 1,
+        "scenarios": 640,
+        "retainedSteps": 0,
+        "observedMaxCalls": 1,
+        "callHistogram": [
+          [
+            1,
+            640
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# FCC TIC1 source-level fixture (2026-12-02)
+
+The pinned stock B4C2 and B559 listings have identical normalized `Isr_TIC1_CrankEvent` text (155 lines including labels). The JSON keeps the exact normalized instructions and both Git blob IDs. The standalone Node fixture interprets the register/flag operations up to RTI or the indirect JSR through CrankPickupIntrAddressTable. It deliberately stops at that boundary. RAM is supplied as synthetic named locations; direct and extended operands alias. Reads must be initialized. This is not a binary HC11 emulator, cycle-accurate timer, or proof of continuous sync. Peripheral flag writes are recorded, not a full W1C interrupt model. The interpreter implements only instructions in this routine.
+
+Executed in the editing JS runtime: 4324 assertions passed. Tests cover noise threshold boundaries (12/24 ticks and timer wrap), counter wrap, four-way dispatch, CAM level mismatch and PAI rearming, expected CAM bit flip, dispatch qualification and unsynchronized capture enable. Run locally with `node tools/verify_fcc_tic1_candidate.mjs`.
+
+Together with the existing FCC PAI fixture, this isolates both entry handlers. The next required step is to implement actual phase-handler side effects, timer capture/overflow, PAI interrupt selection and reset/initialization, then connect the edge stream without pre-seeding sync flags. Do not claim stockFccExecuted or sustained FCC lock from these tests. Keep Candidate 01 research-only. No firmware changes or CI.

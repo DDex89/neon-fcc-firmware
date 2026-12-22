@@ -1,0 +1,68 @@
+{
+  "id": "HC11-G6-BPROT-READONLY-REQUAL-20261212",
+  "status": "NATIVE PASS (synthetic scoped)",
+  "base": "6b9f048996e2b27f7a0a2516c5ceef6138c4ec8b",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "sources": {
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    },
+    "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs": {
+      "gitBlob": "2cb61755b8824efaf733289468de9a916b272739",
+      "sha256": "f3ebd150fc598d5369531dd351042746e4c229200434a86ace14b59a861ed4ec"
+    },
+    "tools/test_hc11e_bprot_readonly_requal_20261212.mjs": {
+      "gitBlob": "e6629596ec557b7a2c6b3d1673ac6365573a720d",
+      "sha256": "10384d9c363c52fc00d7578a83a67c2cfe98f05a1c5694078a4d28dd47a8e520"
+    }
+  },
+  "command": "node tools/test_hc11e_bprot_readonly_requal_20261212.mjs",
+  "syntaxChecks": 2,
+  "trial": {
+    "exit": 0,
+    "excluded": true
+  },
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutSha256": "e9b1520b79381acf942f468d684088f5409b099ccb12d84638b1302338439fac",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutSha256": "e9b1520b79381acf942f468d684088f5409b099ccb12d84638b1302338439fac",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0
+    }
+  ],
+  "summary": {
+    "registerCases": 768,
+    "mapCases": 64,
+    "integrationCases": 64,
+    "instructions": 4064,
+    "resets": 64,
+    "cycles": 12416,
+    "counts": {
+      "register": 4609,
+      "map": 66081,
+      "integration": 640,
+      "clock": 8448,
+      "guards": 167
+    },
+    "totalChecks": 79945,
+    "diagnosticSha256": "81e7dadefe7fb55d6cd8a64b5acc6eb4b27983920d036d041c517ddf00411ec8"
+  },
+  "historicalEvidence": "validation/hc11_group06_2026-12-10/bprot_readonly",
+  "scope": "Normal-mode fixed-base synthetic read-only 512-byte overlay. No hardware, programming, stock ROM, special modes or E2. Explicit CONFIG seed. Instruction-end first-write policy; no subcycle claim. Clock assertions are not new CPU coverage.",
+  "reference": "NXP M68HC11E Family Data Sheet Rev. 5.1, printed pp.42,51,52",
+  "accounting": "Requalification with overlapping scenarios; not additive coverage. Two identical final runs; trial excluded."
+}

@@ -1,0 +1,310 @@
+{
+  "id": "HC11_G6_COP_SERVICE_20261209",
+  "upstream": "246a0a8aa927f2cdce9d70451a3419b50165c09f",
+  "branch": "ecu/06-hc11-emulator",
+  "previousLocalHead": "6cbb074f824d573b54a3847704e94aa747ee0c1c",
+  "commit": "8215058b9fc627fec1bf3a408e8877110e07ed25",
+  "environment": {
+    "os": "Linux x86_64",
+    "node": "v22.16.0",
+    "git": "git version 2.47.3"
+  },
+  "summary": {
+    "isolatedCases": 36,
+    "integrationCases": 24,
+    "services": 16,
+    "resets": 24,
+    "instructions": 5752,
+    "waitCycles": 17092852,
+    "checks": {
+      "isolated": 570,
+      "integration": 392,
+      "reused": 11696
+    },
+    "totalChecks": 12658
+  },
+  "repeatChecks": 12658,
+  "stdoutSha256": "ae2b40311c880866da5293bb43bdda407ba928f7c047add151eaf42224b94efc",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files": [
+    {
+      "file": "tools/generic_spi_controller.mjs",
+      "gitBlob": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "sha256": "8a52908e679b5b249b65319c656955f146b131f99d956f819dbecf4d31c00b53",
+      "bytes": 2255,
+      "upstreamPin": "b040e9329e52f7a011d71ecfdec49902e57c0493"
+    },
+    {
+      "file": "tools/generic_spi_clock_bridge.mjs",
+      "gitBlob": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "sha256": "b141f089b75ca036cf08da706ab8824d5e192e32a0326ca74dd474145ab6ef29",
+      "bytes": 535,
+      "upstreamPin": "68c50af2d75ce75e8102614b0fde180dd163bee1"
+    },
+    {
+      "file": "tools/hc11e_spi_nominal_reference.mjs",
+      "gitBlob": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "sha256": "e0d5e783e29bde719ce4c0fac3cdc7362a7fda21f61324fe144d1ad7be72fcf7",
+      "bytes": 1433,
+      "upstreamPin": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b"
+    },
+    {
+      "file": "tools/hc11e_spi_nominal_adapter.mjs",
+      "gitBlob": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "sha256": "954a626dca2635c55b84f2bc80acee35c8732ec137dd991e22d47d06eaae3fc0",
+      "bytes": 1844,
+      "upstreamPin": "d8a19ea31e74f3cbf774c8760e7926b623e3c256"
+    },
+    {
+      "file": "tools/hc11e_spi_register_fixture.mjs",
+      "gitBlob": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "sha256": "6f3729f47d931c1ef7e84241160e8535a5ac0f983518ae816aab63f67ade4145",
+      "bytes": 2179,
+      "upstreamPin": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3"
+    },
+    {
+      "file": "tools/verify_fcc_binary_isr.mjs",
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8",
+      "bytes": 26537,
+      "upstreamPin": "ab66b128d0b6ef3e836623676fa70b05c731e812"
+    },
+    {
+      "file": "tools/probe_fcc_audited_timing.mjs",
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1",
+      "bytes": 21377,
+      "upstreamPin": "a30cabead19ac4fc55d1756657acc53db28f42d8"
+    },
+    {
+      "file": "tools/fcc_sci_composed_model.mjs",
+      "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "sha256": "3bdcb336077d76c1b144fdb2eda5883627fed9278ac3382c8e77fa6e73acb01e",
+      "bytes": 2341,
+      "upstreamPin": "9d215e1e6b6c121282e8c79755379eb9d880a97f"
+    },
+    {
+      "file": "tools/fcc_sci_control_bridge.mjs",
+      "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "sha256": "54163e36188dacbd3a073e4e46394b68e756885e6c114ece387eb0fb9c870033",
+      "bytes": 472,
+      "upstreamPin": "80af4f88336555e1179d964e2de3b5c0e5e20f6f"
+    },
+    {
+      "file": "tools/fcc_sci_timed_model.mjs",
+      "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "sha256": "a56c2eebe41005b56f07e6bf4056dd9f59cd63d216a980191779cb1dc9f30b5f",
+      "bytes": 2238,
+      "upstreamPin": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c"
+    },
+    {
+      "file": "tools/fcc_sci_tx_control.mjs",
+      "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "sha256": "730b23285ec52510265fd44a4abff1c730d08b8a92dacad08f2a6633e68b6c9f",
+      "bytes": 1835,
+      "upstreamPin": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e"
+    },
+    {
+      "file": "tools/fcc_sci_rx_control.mjs",
+      "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "sha256": "8a50c57889169f472a2eee9214f5b2648ac7915c2859b8049d0fbb8189397799",
+      "bytes": 2153,
+      "upstreamPin": "956ea1b8f6529479dcd665aada957b04b35f6449"
+    },
+    {
+      "file": "tools/hc11e_spi_address_bus.mjs",
+      "gitBlob": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "sha256": "b5c8e547b8856f4b3f56236c1a064dc80487fa79f84a8e97830631e882b2ddbf",
+      "bytes": 967,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/hc11e_reset_peripheral_epoch.mjs",
+      "gitBlob": "071fe842ba8c82530c8e3682abc3a0e0dc13141c",
+      "sha256": "ca043efe06d6855aad67ce9978f7209fdf3504b5de3fb1e9f56d0775ab7c77eb",
+      "bytes": 3458,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/host_snapshot_fixture.mjs",
+      "gitBlob": "dfcf1a1de3306bde85a0338381dcfc67544f137e",
+      "sha256": "285b6e392e2ae6bd9794e8f05988974c91399a1de340116cd03801702fa4d306",
+      "bytes": 1195,
+      "upstreamPin": "dfcf1a1de3306bde85a0338381dcfc67544f137e"
+    },
+    {
+      "file": "tools/hc11e_reset_storage_fixture.mjs",
+      "gitBlob": "1d8017eaf52e63e4717de4bf2449aaa636180522",
+      "sha256": "be82a458746ddc1d2e706b79b58a60457e273aead7284029ca415258c95c1fe5",
+      "bytes": 1352,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/test_hc11e_reset_storage_20261209.mjs",
+      "gitBlob": "69b40c500286fc9defb367bcf541d9d656944e22",
+      "sha256": "310ecbc79be89d8e9432698b8d7391cae5eccea6aeca6841cb79047c232cbfae",
+      "bytes": 7202,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/hc11e_cop_service_fixture.mjs",
+      "gitBlob": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "sha256": "0c521c32dea30a573dab609053f9664f7bb70c547b729f314a313a9fd637cadf",
+      "bytes": 1622,
+      "upstreamPin": null
+    },
+    {
+      "file": "tools/test_hc11e_cop_service_20261209.mjs",
+      "gitBlob": "619c01bf7cb6a449672d6a772fda1a8d57fa71bb",
+      "sha256": "89a54a57d8c9c54beb0d3312af34c4569c11fff9828a078ebcb39dd3ef7c11da",
+      "bytes": 6725,
+      "upstreamPin": null
+    }
+  ],
+  "fixtures": [
+    {
+      "rate": 0,
+      "phaseOffset": 0,
+      "mode": "none",
+      "sha256": "e3d7748bc20b00a8fce82b0907dc20da0d7bf419f5e04e4dfb9c33a79dba541a"
+    },
+    {
+      "rate": 0,
+      "phaseOffset": 0,
+      "mode": "arm",
+      "sha256": "4622dec61a7fdf9c0df42a3f057f85d2f160a5f981dcf3bd42c93769b7b59411"
+    },
+    {
+      "rate": 0,
+      "phaseOffset": 0,
+      "mode": "twoPairs",
+      "sha256": "984319e287003d51d4f78c94b10a3f23c605ad4267359a1aba7afbd490745056"
+    },
+    {
+      "rate": 0,
+      "phaseOffset": 32767,
+      "mode": "none",
+      "sha256": "e3d7748bc20b00a8fce82b0907dc20da0d7bf419f5e04e4dfb9c33a79dba541a"
+    },
+    {
+      "rate": 0,
+      "phaseOffset": 32767,
+      "mode": "arm",
+      "sha256": "4622dec61a7fdf9c0df42a3f057f85d2f160a5f981dcf3bd42c93769b7b59411"
+    },
+    {
+      "rate": 0,
+      "phaseOffset": 32767,
+      "mode": "twoPairs",
+      "sha256": "984319e287003d51d4f78c94b10a3f23c605ad4267359a1aba7afbd490745056"
+    },
+    {
+      "rate": 1,
+      "phaseOffset": 0,
+      "mode": "none",
+      "sha256": "e3d7748bc20b00a8fce82b0907dc20da0d7bf419f5e04e4dfb9c33a79dba541a"
+    },
+    {
+      "rate": 1,
+      "phaseOffset": 0,
+      "mode": "arm",
+      "sha256": "4622dec61a7fdf9c0df42a3f057f85d2f160a5f981dcf3bd42c93769b7b59411"
+    },
+    {
+      "rate": 1,
+      "phaseOffset": 0,
+      "mode": "twoPairs",
+      "sha256": "984319e287003d51d4f78c94b10a3f23c605ad4267359a1aba7afbd490745056"
+    },
+    {
+      "rate": 1,
+      "phaseOffset": 32767,
+      "mode": "none",
+      "sha256": "e3d7748bc20b00a8fce82b0907dc20da0d7bf419f5e04e4dfb9c33a79dba541a"
+    },
+    {
+      "rate": 1,
+      "phaseOffset": 32767,
+      "mode": "arm",
+      "sha256": "4622dec61a7fdf9c0df42a3f057f85d2f160a5f981dcf3bd42c93769b7b59411"
+    },
+    {
+      "rate": 1,
+      "phaseOffset": 32767,
+      "mode": "twoPairs",
+      "sha256": "984319e287003d51d4f78c94b10a3f23c605ad4267359a1aba7afbd490745056"
+    },
+    {
+      "rate": 2,
+      "phaseOffset": 0,
+      "mode": "none",
+      "sha256": "e3d7748bc20b00a8fce82b0907dc20da0d7bf419f5e04e4dfb9c33a79dba541a"
+    },
+    {
+      "rate": 2,
+      "phaseOffset": 0,
+      "mode": "arm",
+      "sha256": "4622dec61a7fdf9c0df42a3f057f85d2f160a5f981dcf3bd42c93769b7b59411"
+    },
+    {
+      "rate": 2,
+      "phaseOffset": 0,
+      "mode": "twoPairs",
+      "sha256": "984319e287003d51d4f78c94b10a3f23c605ad4267359a1aba7afbd490745056"
+    },
+    {
+      "rate": 2,
+      "phaseOffset": 32767,
+      "mode": "none",
+      "sha256": "e3d7748bc20b00a8fce82b0907dc20da0d7bf419f5e04e4dfb9c33a79dba541a"
+    },
+    {
+      "rate": 2,
+      "phaseOffset": 32767,
+      "mode": "arm",
+      "sha256": "4622dec61a7fdf9c0df42a3f057f85d2f160a5f981dcf3bd42c93769b7b59411"
+    },
+    {
+      "rate": 2,
+      "phaseOffset": 32767,
+      "mode": "twoPairs",
+      "sha256": "984319e287003d51d4f78c94b10a3f23c605ad4267359a1aba7afbd490745056"
+    },
+    {
+      "rate": 3,
+      "phaseOffset": 0,
+      "mode": "none",
+      "sha256": "e3d7748bc20b00a8fce82b0907dc20da0d7bf419f5e04e4dfb9c33a79dba541a"
+    },
+    {
+      "rate": 3,
+      "phaseOffset": 0,
+      "mode": "arm",
+      "sha256": "4622dec61a7fdf9c0df42a3f057f85d2f160a5f981dcf3bd42c93769b7b59411"
+    },
+    {
+      "rate": 3,
+      "phaseOffset": 0,
+      "mode": "twoPairs",
+      "sha256": "984319e287003d51d4f78c94b10a3f23c605ad4267359a1aba7afbd490745056"
+    },
+    {
+      "rate": 3,
+      "phaseOffset": 32767,
+      "mode": "none",
+      "sha256": "e3d7748bc20b00a8fce82b0907dc20da0d7bf419f5e04e4dfb9c33a79dba541a"
+    },
+    {
+      "rate": 3,
+      "phaseOffset": 32767,
+      "mode": "arm",
+      "sha256": "4622dec61a7fdf9c0df42a3f057f85d2f160a5f981dcf3bd42c93769b7b59411"
+    },
+    {
+      "rate": 3,
+      "phaseOffset": 32767,
+      "mode": "twoPairs",
+      "sha256": "984319e287003d51d4f78c94b10a3f23c605ad4267359a1aba7afbd490745056"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "opcodeAssertions": 1595,
+  "regressionAssertions": 4783,
+  "blob": "992d67d6f33a66fef6a0727c5088f18ee46cb94a",
+  "verifiedBytes": 1608,
+  "total": 8,
+  "completed": 8,
+  "rows": [
+    {
+      "expected": 1,
+      "mapHigh": 0,
+      "status": "RTI",
+      "steps": 130
+    },
+    {
+      "expected": 1,
+      "mapHigh": 1,
+      "status": "RTI",
+      "steps": 130
+    },
+    {
+      "expected": 2,
+      "mapHigh": 0,
+      "status": "RTI",
+      "steps": 137
+    },
+    {
+      "expected": 2,
+      "mapHigh": 1,
+      "status": "RTI",
+      "steps": 137
+    },
+    {
+      "expected": 3,
+      "mapHigh": 0,
+      "status": "RTI",
+      "steps": 816
+    },
+    {
+      "expected": 3,
+      "mapHigh": 1,
+      "status": "RTI",
+      "steps": 816
+    },
+    {
+      "expected": 0,
+      "mapHigh": 0,
+      "status": "RTI",
+      "steps": 239
+    },
+    {
+      "expected": 0,
+      "mapHigh": 1,
+      "status": "RTI",
+      "steps": 242
+    }
+  ]
+}

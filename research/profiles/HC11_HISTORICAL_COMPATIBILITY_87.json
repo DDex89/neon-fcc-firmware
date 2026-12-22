@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "snapshot": "cf05d0bae91b7930b2195424ce7e77f368190eef",
+  "scope": "historical synthetic SCI and host fixture regression compatibility",
+  "originalRunnerBlob": "36f9d502249f2ef56c015cd01f669583a35e5526",
+  "inputs": [
+    {
+      "path": "tools/fcc_sci_clock_bridge.mjs",
+      "historicalBlob": "79a673fd7045793453dfca70a6cf5a8f0bc709af",
+      "currentBlob": "79a673fd7045793453dfca70a6cf5a8f0bc709af"
+    },
+    {
+      "path": "tools/fcc_sci_composed_model.mjs",
+      "historicalBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "currentBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f"
+    },
+    {
+      "path": "tools/fcc_sci_configured_model.mjs",
+      "historicalBlob": "9e942aafd88d81668c25a9f1dcbd7286f671929c",
+      "currentBlob": "9e942aafd88d81668c25a9f1dcbd7286f671929c"
+    },
+    {
+      "path": "tools/fcc_sci_control_bridge.mjs",
+      "historicalBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "currentBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f"
+    },
+    {
+      "path": "tools/fcc_sci_control_model.mjs",
+      "historicalBlob": "774c3ed1e8a5bfd9641754225ba0b597267df4e7",
+      "currentBlob": "774c3ed1e8a5bfd9641754225ba0b597267df4e7"
+    },
+    {
+      "path": "tools/fcc_sci_rx_control.mjs",
+      "historicalBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "currentBlob": "956ea1b8f6529479dcd665aada957b04b35f6449"
+    },
+    {
+      "path": "tools/fcc_sci_timed_model.mjs",
+      "historicalBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "currentBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c"
+    },
+    {
+      "path": "tools/fcc_sci_tx_control.mjs",
+      "historicalBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "currentBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e"
+    },
+    {
+      "path": "tools/fcc_synthetic_reset_fixture.mjs",
+      "historicalBlob": "ad198c253093fac82b15a79f4a77a4a819d17386",
+      "currentBlob": "ad198c253093fac82b15a79f4a77a4a819d17386"
+    },
+    {
+      "path": "tools/host_snapshot_fixture.mjs",
+      "historicalBlob": "dfcf1a1de3306bde85a0338381dcfc67544f137e",
+      "currentBlob": "dfcf1a1de3306bde85a0338381dcfc67544f137e"
+    },
+    {
+      "path": "tools/probe_fcc_audited_timing.mjs",
+      "historicalBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "currentBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8"
+    },
+    {
+      "path": "tools/run_fcc_sci_regression.mjs",
+      "historicalBlob": "4b105c744a1cce644bf398ba8380ec2c761b9506",
+      "currentBlob": "4b105c744a1cce644bf398ba8380ec2c761b9506"
+    },
+    {
+      "path": "tools/run_fcc_sci_regression_extended.mjs",
+      "historicalBlob": "92803295da55e1bca5197264fd03663b9996f1fb",
+      "currentBlob": "92803295da55e1bca5197264fd03663b9996f1fb"
+    },
+    {
+      "path": "tools/synthetic_host_lifecycle.mjs",
+      "historicalBlob": "408d49c1c95f52e907f8e7c8d46bbd573a7779b3",
+      "currentBlob": "408d49c1c95f52e907f8e7c8d46bbd573a7779b3"
+    },
+    {
+      "path": "tools/test_fcc_sci_clock_bridge.mjs",
+      "historicalBlob": "047229c0f9410ebbdad49693180c62050b2afb23",
+      "currentBlob": "047229c0f9410ebbdad49693180c62050b2afb23"
+    },
+    {
+      "path": "tools/test_fcc_sci_composed_cpu.mjs",
+      "historicalBlob": "8a773952a5ac4f3c4b7a6e1bbd37cb6e7a3f903c",
+      "currentBlob": "8a773952a5ac4f3c4b7a6e1bbd37cb6e7a3f903c"
+    },
+    {
+      "path": "tools/test_fcc_sci_composed_model.mjs",
+      "historicalBlob": "ea08e224b037f24c6e8fd3014ef3d6bfddd2467a",
+      "currentBlob": "ea08e224b037f24c6e8fd3014ef3d6bfddd2467a"
+    },
+    {
+      "path": "tools/test_fcc_sci_configured_model.mjs",
+      "historicalBlob": "a95946308c129b63b7eceecc9f762ddb47f84956",
+      "currentBlob": "a95946308c129b63b7eceecc9f762ddb47f84956"
+    },
+    {
+      "path": "tools/test_fcc_sci_conformance.mjs",
+      "historicalBlob": "a487b8b171052155356b9d3f563dbb61ededcb85",
+      "currentBlob": "a487b8b171052155356b9d3f563dbb61ededcb85"
+    },
+    {
+      "path": "tools/test_fcc_sci_control_bridge.mjs",
+      "historicalBlob": "f58f85e621e29c3652834d572c4530ed46e0b875",
+      "currentBlob": "f58f85e621e29c3652834d572c4530ed46e0b875"
+    },
+    {
+      "path": "tools/test_fcc_sci_control_model.mjs",
+      "historicalBlob": "bd2d6ea8c75a080f0961df9e7246e450485c1bb6",
+      "currentBlob": "bd2d6ea8c75a080f0961df9e7246e450485c1bb6"
+    },
+    {
+      "path": "tools/test_fcc_sci_host_restart.mjs",
+      "historicalBlob": "4cb52f8e33e51dcde8303f97664defabc1e30e1e",
+      "currentBlob": "4cb52f8e33e51dcde8303f97664defabc1e30e1e"
+    },
+    {
+      "path": "tools/test_fcc_sci_ideal_frames.mjs",
+      "historicalBlob": "73810a32a180e68aa7b84f9fce80ec374f375086",
+      "currentBlob": "73810a32a180e68aa7b84f9fce80ec374f375086"
+    },
+    {
+      "path": "tools/test_fcc_sci_long_clock.mjs",
+      "historicalBlob": "01af2a0e5c0bf9b85ad571309266ddec7685eed3",
+      "currentBlob": "01af2a0e5c0bf9b85ad571309266ddec7685eed3"
+    },
+    {
+      "path": "tools/test_fcc_sci_reset_lifecycle.mjs",
+      "historicalBlob": "a57de687a03dcba57721ffb60d4b6987e9b54458",
+      "currentBlob": "a57de687a03dcba57721ffb60d4b6987e9b54458"
+    },
+    {
+      "path": "tools/test_fcc_sci_rx_control.mjs",
+      "historicalBlob": "7ad1513aa672c790d5d71f61c621e59436384289",
+      "currentBlob": "7ad1513aa672c790d5d71f61c621e59436384289"
+    },
+    {
+      "path": "tools/test_fcc_sci_scope.mjs",
+      "historicalBlob": "7573574c216407f834a6a26ee1da9f61ba0c6bb9",
+      "currentBlob": "7573574c216407f834a6a26ee1da9f61ba0c6bb9"
+    },
+    {
+      "path": "tools/test_fcc_sci_timed_model.mjs",
+      "historicalBlob": "5ed910a120eee34934bbd1b224d7f3d564e27341",
+      "currentBlob": "5ed910a120eee34934bbd1b224d7f3d564e27341"
+    },
+    {
+      "path": "tools/test_fcc_sci_tx_control.mjs",
+      "historicalBlob": "905e71bceae40030cd41e6137c4589840761482b",
+      "currentBlob": "905e71bceae40030cd41e6137c4589840761482b"
+    },
+    {
+      "path": "tools/test_fcc_sci_word_registers.mjs",
+      "historicalBlob": "0f455be6ac236da83e7b92c8bf9f92a1ab2b3373",
+      "currentBlob": "0f455be6ac236da83e7b92c8bf9f92a1ab2b3373"
+    },
+    {
+      "path": "tools/test_fcc_synthetic_reset_contract.mjs",
+      "historicalBlob": "c34647404ba5f5470034b3eb07b5f2c930e31e6e",
+      "currentBlob": "c34647404ba5f5470034b3eb07b5f2c930e31e6e"
+    },
+    {
+      "path": "tools/test_fcc_synthetic_reset_fixture.mjs",
+      "historicalBlob": "66e9fcd0f4e49da9eb92686935a8a0ddda8f1260",
+      "currentBlob": "66e9fcd0f4e49da9eb92686935a8a0ddda8f1260"
+    },
+    {
+      "path": "tools/test_host_snapshot_fixture.mjs",
+      "historicalBlob": "f28e1896d3b8ca3d1e80e14b71cd2e925084441d",
+      "currentBlob": "f28e1896d3b8ca3d1e80e14b71cd2e925084441d"
+    },
+    {
+      "path": "tools/test_synthetic_host_lifecycle.mjs",
+      "historicalBlob": "9a9033d00140b998925947a4bf0af03712a8012f",
+      "currentBlob": "9a9033d00140b998925947a4bf0af03712a8012f"
+    },
+    {
+      "path": "tools/verify_fcc_binary_isr.mjs",
+      "historicalBlob": "5999dce85a74501bb8c99e82fd85ebedbcf558df",
+      "currentBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tools/test_fcc_sci_clock_bridge.mjs",
+      "checks": 19224,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_control_bridge.mjs",
+      "checks": 19260,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_composed_cpu.mjs",
+      "checks": 19716,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_host_restart.mjs",
+      "checks": 53184,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_synthetic_reset_contract.mjs",
+      "checks": 57348,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_synthetic_reset_fixture.mjs",
+      "checks": 67176,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_synthetic_host_lifecycle.mjs",
+      "checks": 432,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_timed_model.mjs",
+      "checks": 641,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_configured_model.mjs",
+      "checks": 12416,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_tx_control.mjs",
+      "checks": 992,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_rx_control.mjs",
+      "checks": 1440,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_control_model.mjs",
+      "checks": 416,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_composed_model.mjs",
+      "checks": 1344,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_reset_lifecycle.mjs",
+      "checks": 33280,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_conformance.mjs",
+      "checks": 1120,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_long_clock.mjs",
+      "checks": 8832,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_ideal_frames.mjs",
+      "checks": 139392,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_word_registers.mjs",
+      "checks": 221408,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_fcc_sci_scope.mjs",
+      "checks": 1194,
+      "status": "PASS",
+      "coverage": "repeat"
+    },
+    {
+      "path": "tools/test_host_snapshot_fixture.mjs",
+      "checks": 552,
+      "status": "PASS",
+      "coverage": "repeat"
+    }
+  ],
+  "totalChecks": 659367,
+  "execution": "V8 function-body replay; not native module or launcher execution",
+  "unchangedHistoricalManifest": true
+}

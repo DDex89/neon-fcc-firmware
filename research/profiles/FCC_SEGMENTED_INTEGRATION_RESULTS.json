@@ -1,0 +1,3212 @@
+{
+  "assertions": 3950,
+  "total": 42,
+  "completed": 42,
+  "errors": [],
+  "periodsChecked": 1288,
+  "commandChecked": 1302,
+  "summary": [
+    {
+      "opt": {
+        "rpm": 150,
+        "start": 0,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 639,
+      "ocIrqs": 0,
+      "periods": 31,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 150,
+        "start": 0,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 639,
+      "ocIrqs": 0,
+      "periods": 31,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 150,
+        "start": 119,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 639,
+      "ocIrqs": 0,
+      "periods": 32,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 150,
+        "start": 119,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 639,
+      "ocIrqs": 0,
+      "periods": 32,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 150,
+        "start": 500,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 639,
+      "ocIrqs": 0,
+      "periods": 32,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 150,
+        "start": 500,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 639,
+      "ocIrqs": 0,
+      "periods": 32,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 300,
+        "start": 0,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 319,
+      "ocIrqs": 0,
+      "periods": 31,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 300,
+        "start": 0,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 319,
+      "ocIrqs": 0,
+      "periods": 31,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 300,
+        "start": 119,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 319,
+      "ocIrqs": 0,
+      "periods": 32,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 300,
+        "start": 119,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 319,
+      "ocIrqs": 0,
+      "periods": 32,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 300,
+        "start": 500,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 319,
+      "ocIrqs": 0,
+      "periods": 32,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 300,
+        "start": 500,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 319,
+      "ocIrqs": 0,
+      "periods": 32,
+      "commands": 31,
+      "edges": 0
+    },
+    {
+      "opt": {
+        "rpm": 850,
+        "start": 0,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 112,
+      "ocIrqs": 31,
+      "periods": 31,
+      "commands": 31,
+      "edges": 62
+    },
+    {
+      "opt": {
+        "rpm": 850,
+        "start": 0,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 112,
+      "ocIrqs": 31,
+      "periods": 31,
+      "commands": 31,
+      "edges": 59
+    },
+    {
+      "opt": {
+        "rpm": 850,
+        "start": 119,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 112,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 62
+    },
+    {
+      "opt": {
+        "rpm": 850,
+        "start": 119,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 112,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 62
+    },
+    {
+      "opt": {
+        "rpm": 850,
+        "start": 500,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 112,
+      "ocIrqs": 32,
+      "periods": 32,
+      "commands": 31,
+      "edges": 62
+    },
+    {
+      "opt": {
+        "rpm": 850,
+        "start": 500,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 112,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 62
+    },
+    {
+      "opt": {
+        "rpm": 1500,
+        "start": 0,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 63,
+      "ocIrqs": 31,
+      "periods": 31,
+      "commands": 31,
+      "edges": 62
+    },
+    {
+      "opt": {
+        "rpm": 1500,
+        "start": 0,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 63,
+      "ocIrqs": 31,
+      "periods": 31,
+      "commands": 31,
+      "edges": 30
+    },
+    {
+      "opt": {
+        "rpm": 1500,
+        "start": 119,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 63,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 62
+    },
+    {
+      "opt": {
+        "rpm": 1500,
+        "start": 119,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 63,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 31
+    },
+    {
+      "opt": {
+        "rpm": 1500,
+        "start": 500,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 63,
+      "ocIrqs": 33,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 1500,
+        "start": 500,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 63,
+      "ocIrqs": 32,
+      "periods": 32,
+      "commands": 31,
+      "edges": 31
+    },
+    {
+      "opt": {
+        "rpm": 3000,
+        "start": 0,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 31,
+      "ocIrqs": 30,
+      "periods": 31,
+      "commands": 31,
+      "edges": 62
+    },
+    {
+      "opt": {
+        "rpm": 3000,
+        "start": 0,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 31,
+      "ocIrqs": 31,
+      "periods": 31,
+      "commands": 31,
+      "edges": 4
+    },
+    {
+      "opt": {
+        "rpm": 3000,
+        "start": 119,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 31,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 3000,
+        "start": 119,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 31,
+      "ocIrqs": 32,
+      "periods": 32,
+      "commands": 31,
+      "edges": 2
+    },
+    {
+      "opt": {
+        "rpm": 3000,
+        "start": 500,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 31,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 3000,
+        "start": 500,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 31,
+      "ocIrqs": 32,
+      "periods": 32,
+      "commands": 31,
+      "edges": 4
+    },
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 15,
+      "ocIrqs": 29,
+      "periods": 31,
+      "commands": 31,
+      "edges": 62
+    },
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 15,
+      "ocIrqs": 29,
+      "periods": 31,
+      "commands": 31,
+      "edges": 61
+    },
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 119,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 15,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 119,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 15,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 500,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 15,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 500,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 15,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 11,
+      "ocIrqs": 30,
+      "periods": 31,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 11,
+      "ocIrqs": 29,
+      "periods": 31,
+      "commands": 31,
+      "edges": 61
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 11,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 11,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "mapHigh": 0
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 11,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "mapHigh": 1
+      },
+      "unsupported": null,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "samples": 11,
+      "ocIrqs": 31,
+      "periods": 32,
+      "commands": 31,
+      "edges": 63
+    }
+  ],
+  "example": {
+    "opt": {
+      "rpm": 850,
+      "start": 0,
+      "mapHigh": 0
+    },
+    "unsupported": null,
+    "samples": 112,
+    "irq": {
+      "tic1": 128,
+      "tic3": 0,
+      "pai": 3,
+      "tof": 0
+    },
+    "ocIrqs": 31,
+    "steadyDispatches": 32,
+    "wrong": 0,
+    "periods": [
+      {
+        "cycle": 0,
+        "tick": 28529,
+        "elapsed": null,
+        "measured": 28529,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 0,
+        "tick": 46176,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 0,
+        "tick": 63823,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 1,
+        "tick": 81470,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 1,
+        "tick": 99117,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 1,
+        "tick": 116764,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 1,
+        "tick": 134411,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 2,
+        "tick": 152058,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 2,
+        "tick": 169705,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 2,
+        "tick": 187352,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 2,
+        "tick": 205000,
+        "elapsed": 17648,
+        "measured": 17648,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 3,
+        "tick": 222647,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 3,
+        "tick": 240294,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 3,
+        "tick": 257941,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 3,
+        "tick": 275588,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 4,
+        "tick": 293235,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 4,
+        "tick": 310882,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 4,
+        "tick": 328529,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 4,
+        "tick": 346176,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 5,
+        "tick": 363823,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 5,
+        "tick": 381470,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 5,
+        "tick": 399117,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 5,
+        "tick": 416764,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 6,
+        "tick": 434411,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 6,
+        "tick": 452058,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 6,
+        "tick": 469705,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 6,
+        "tick": 487352,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 7,
+        "tick": 505000,
+        "elapsed": 17648,
+        "measured": 17648,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 7,
+        "tick": 522647,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 7,
+        "tick": 540294,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      },
+      {
+        "cycle": 7,
+        "tick": 557941,
+        "elapsed": 17647,
+        "measured": 17647,
+        "overflows": 0,
+        "rawAdvance": 58
+      }
+    ],
+    "schedules": [
+      {
+        "cycle": 0,
+        "tick": 28529,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 61740,
+        "toc5": 33291,
+        "mask": 190
+      },
+      {
+        "cycle": 0,
+        "tick": 46176,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 48435,
+        "toc5": 626,
+        "mask": 190
+      },
+      {
+        "cycle": 0,
+        "tick": 63823,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 18193,
+        "toc5": 626,
+        "mask": 190
+      },
+      {
+        "cycle": 1,
+        "tick": 81470,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 18193,
+        "toc5": 35920,
+        "mask": 190
+      },
+      {
+        "cycle": 1,
+        "tick": 99117,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 53487,
+        "toc5": 35920,
+        "mask": 190
+      },
+      {
+        "cycle": 1,
+        "tick": 116764,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 53487,
+        "toc5": 5678,
+        "mask": 190
+      },
+      {
+        "cycle": 1,
+        "tick": 134411,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 23245,
+        "toc5": 5678,
+        "mask": 190
+      },
+      {
+        "cycle": 2,
+        "tick": 152058,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 23245,
+        "toc5": 40972,
+        "mask": 190
+      },
+      {
+        "cycle": 2,
+        "tick": 169705,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 58539,
+        "toc5": 40972,
+        "mask": 190
+      },
+      {
+        "cycle": 2,
+        "tick": 187352,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 58539,
+        "toc5": 10730,
+        "mask": 190
+      },
+      {
+        "cycle": 2,
+        "tick": 205000,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 28299,
+        "toc5": 10731,
+        "mask": 190
+      },
+      {
+        "cycle": 3,
+        "tick": 222647,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 28298,
+        "toc5": 46025,
+        "mask": 190
+      },
+      {
+        "cycle": 3,
+        "tick": 240294,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 63592,
+        "toc5": 46025,
+        "mask": 190
+      },
+      {
+        "cycle": 3,
+        "tick": 257941,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 63592,
+        "toc5": 15783,
+        "mask": 190
+      },
+      {
+        "cycle": 3,
+        "tick": 275588,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 33350,
+        "toc5": 15783,
+        "mask": 190
+      },
+      {
+        "cycle": 4,
+        "tick": 293235,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 33350,
+        "toc5": 51077,
+        "mask": 190
+      },
+      {
+        "cycle": 4,
+        "tick": 310882,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 3108,
+        "toc5": 51077,
+        "mask": 190
+      },
+      {
+        "cycle": 4,
+        "tick": 328529,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 3108,
+        "toc5": 20835,
+        "mask": 190
+      },
+      {
+        "cycle": 4,
+        "tick": 346176,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 38402,
+        "toc5": 20835,
+        "mask": 190
+      },
+      {
+        "cycle": 5,
+        "tick": 363823,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 38402,
+        "toc5": 56129,
+        "mask": 190
+      },
+      {
+        "cycle": 5,
+        "tick": 381470,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 8160,
+        "toc5": 56129,
+        "mask": 190
+      },
+      {
+        "cycle": 5,
+        "tick": 399117,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 8160,
+        "toc5": 25887,
+        "mask": 190
+      },
+      {
+        "cycle": 5,
+        "tick": 416764,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 43454,
+        "toc5": 25887,
+        "mask": 190
+      },
+      {
+        "cycle": 6,
+        "tick": 434411,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 43454,
+        "toc5": 61181,
+        "mask": 190
+      },
+      {
+        "cycle": 6,
+        "tick": 452058,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 13212,
+        "toc5": 61181,
+        "mask": 190
+      },
+      {
+        "cycle": 6,
+        "tick": 469705,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 13212,
+        "toc5": 30939,
+        "mask": 190
+      },
+      {
+        "cycle": 6,
+        "tick": 487352,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 48506,
+        "toc5": 30939,
+        "mask": 190
+      },
+      {
+        "cycle": 7,
+        "tick": 505000,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 48507,
+        "toc5": 699,
+        "mask": 190
+      },
+      {
+        "cycle": 7,
+        "tick": 522647,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 18265,
+        "toc5": 698,
+        "mask": 190
+      },
+      {
+        "cycle": 7,
+        "tick": 540294,
+        "bank": 1,
+        "rawAdvance": 58,
+        "toc3": 18265,
+        "toc5": 35992,
+        "mask": 190
+      },
+      {
+        "cycle": 7,
+        "tick": 557941,
+        "bank": 0,
+        "rawAdvance": 58,
+        "toc3": 53559,
+        "toc5": 35992,
+        "mask": 190
+      }
+    ],
+    "commands": [
+      {
+        "cycle": 0,
+        "tick": 34411,
+        "candidateCylinder": 4,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 4,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          0,
+          0,
+          0,
+          1200
+        ]
+      },
+      {
+        "cycle": 0,
+        "tick": 52058,
+        "candidateCylinder": 2,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 2,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          0,
+          1200,
+          0,
+          1200
+        ]
+      },
+      {
+        "cycle": 0,
+        "tick": 69705,
+        "candidateCylinder": 1,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 1,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          0,
+          1200
+        ]
+      },
+      {
+        "cycle": 1,
+        "tick": 87352,
+        "candidateCylinder": 3,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 3,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 1,
+        "tick": 105000,
+        "candidateCylinder": 4,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 4,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 1,
+        "tick": 122647,
+        "candidateCylinder": 2,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 2,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 1,
+        "tick": 140294,
+        "candidateCylinder": 1,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 1,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 2,
+        "tick": 157941,
+        "candidateCylinder": 3,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 3,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 2,
+        "tick": 175588,
+        "candidateCylinder": 4,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 4,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 2,
+        "tick": 193235,
+        "candidateCylinder": 2,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 2,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 2,
+        "tick": 210882,
+        "candidateCylinder": 1,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 1,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 3,
+        "tick": 228529,
+        "candidateCylinder": 3,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 3,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 3,
+        "tick": 246176,
+        "candidateCylinder": 4,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 4,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 3,
+        "tick": 263823,
+        "candidateCylinder": 2,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 2,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 3,
+        "tick": 281470,
+        "candidateCylinder": 1,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 1,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 4,
+        "tick": 299117,
+        "candidateCylinder": 3,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 3,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 4,
+        "tick": 316764,
+        "candidateCylinder": 4,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 4,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 4,
+        "tick": 334411,
+        "candidateCylinder": 2,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 2,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 4,
+        "tick": 352058,
+        "candidateCylinder": 1,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 1,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 5,
+        "tick": 369705,
+        "candidateCylinder": 3,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 3,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 5,
+        "tick": 387352,
+        "candidateCylinder": 4,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 4,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 5,
+        "tick": 405000,
+        "candidateCylinder": 2,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 2,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 5,
+        "tick": 422647,
+        "candidateCylinder": 1,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 1,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 6,
+        "tick": 440294,
+        "candidateCylinder": 3,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 3,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 6,
+        "tick": 457941,
+        "candidateCylinder": 4,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 4,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 6,
+        "tick": 475588,
+        "candidateCylinder": 2,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 2,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 6,
+        "tick": 493235,
+        "candidateCylinder": 1,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 1,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 7,
+        "tick": 510882,
+        "candidateCylinder": 3,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 3,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 7,
+        "tick": 528529,
+        "candidateCylinder": 4,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 4,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 7,
+        "tick": 546176,
+        "candidateCylinder": 2,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 2,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      },
+      {
+        "cycle": 7,
+        "tick": 563823,
+        "candidateCylinder": 1,
+        "value": 4,
+        "status": 16,
+        "fresh": [
+          {
+            "cylinder": 1,
+            "requestedUs": 1200
+          }
+        ],
+        "partial": [],
+        "registers": [
+          1200,
+          1200,
+          1200,
+          1200
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "tick": 33291,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 34411,
+        "ch": 5,
+        "level": 0,
+        "source": "force"
+      },
+      {
+        "tick": 48435,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 50095,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 66162,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 67742,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 83729,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 85389,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 101456,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 103036,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 119023,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 120683,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 136750,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 138330,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 154317,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 155977,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 172044,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 173624,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 189611,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 191271,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 207339,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 208919,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 224906,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 226566,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 242633,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 244213,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 260200,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 261860,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 277927,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 279507,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 295494,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 297154,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 313221,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 314801,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 330788,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 332448,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 348515,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 350095,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 366082,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 367742,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 383809,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 385389,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 401376,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 403036,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 419103,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 420683,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 436670,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 438330,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 454397,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 455977,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 471964,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 473624,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 489691,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 491271,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 507259,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 508919,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 524986,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 526566,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 542553,
+        "ch": 3,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 544213,
+        "ch": 3,
+        "level": 0,
+        "source": "compare"
+      },
+      {
+        "tick": 560280,
+        "ch": 5,
+        "level": 1,
+        "source": "compare"
+      },
+      {
+        "tick": 561860,
+        "ch": 5,
+        "level": 0,
+        "source": "compare"
+      }
+    ],
+    "rows": [
+      {
+        "cycle": 0,
+        "angle": 111,
+        "expected": 0,
+        "phase": null,
+        "flags": 32,
+        "before": 35
+      },
+      {
+        "cycle": 0,
+        "angle": 131,
+        "expected": 1,
+        "phase": null,
+        "flags": 0,
+        "before": 32
+      },
+      {
+        "cycle": 0,
+        "angle": 151,
+        "expected": 2,
+        "phase": null,
+        "flags": 0,
+        "before": 0
+      },
+      {
+        "cycle": 0,
+        "angle": 171,
+        "expected": 3,
+        "phase": null,
+        "flags": 0,
+        "before": 0
+      },
+      {
+        "cycle": 0,
+        "angle": 291,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 0,
+        "angle": 311,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 0,
+        "angle": 331,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 0,
+        "angle": 351,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 0,
+        "angle": 471,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 0,
+        "angle": 491,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 0,
+        "angle": 511,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 0,
+        "angle": 531,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 0,
+        "angle": 651,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 0,
+        "angle": 671,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 0,
+        "angle": 691,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 0,
+        "angle": 711,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 1,
+        "angle": 111,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 1,
+        "angle": 131,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 1,
+        "angle": 151,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 1,
+        "angle": 171,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 1,
+        "angle": 291,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 1,
+        "angle": 311,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 1,
+        "angle": 331,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 1,
+        "angle": 351,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 1,
+        "angle": 471,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 1,
+        "angle": 491,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 1,
+        "angle": 511,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 1,
+        "angle": 531,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 1,
+        "angle": 651,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 1,
+        "angle": 671,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 1,
+        "angle": 691,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 1,
+        "angle": 711,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 2,
+        "angle": 111,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 2,
+        "angle": 131,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 2,
+        "angle": 151,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 2,
+        "angle": 171,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 2,
+        "angle": 291,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 2,
+        "angle": 311,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 2,
+        "angle": 331,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 2,
+        "angle": 351,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 2,
+        "angle": 471,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 2,
+        "angle": 491,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 2,
+        "angle": 511,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 2,
+        "angle": 531,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 2,
+        "angle": 651,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 2,
+        "angle": 671,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 2,
+        "angle": 691,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 2,
+        "angle": 711,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 3,
+        "angle": 111,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 3,
+        "angle": 131,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 3,
+        "angle": 151,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 3,
+        "angle": 171,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 3,
+        "angle": 291,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 3,
+        "angle": 311,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 3,
+        "angle": 331,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 3,
+        "angle": 351,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 3,
+        "angle": 471,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 3,
+        "angle": 491,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 3,
+        "angle": 511,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 3,
+        "angle": 531,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 3,
+        "angle": 651,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 3,
+        "angle": 671,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 3,
+        "angle": 691,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 3,
+        "angle": 711,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 4,
+        "angle": 111,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 4,
+        "angle": 131,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 4,
+        "angle": 151,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 4,
+        "angle": 171,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 4,
+        "angle": 291,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 4,
+        "angle": 311,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 4,
+        "angle": 331,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 4,
+        "angle": 351,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 4,
+        "angle": 471,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 4,
+        "angle": 491,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 4,
+        "angle": 511,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 4,
+        "angle": 531,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 4,
+        "angle": 651,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 4,
+        "angle": 671,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 4,
+        "angle": 691,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 4,
+        "angle": 711,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 5,
+        "angle": 111,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 5,
+        "angle": 131,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 5,
+        "angle": 151,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 5,
+        "angle": 171,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 5,
+        "angle": 291,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 5,
+        "angle": 311,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 5,
+        "angle": 331,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 5,
+        "angle": 351,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 5,
+        "angle": 471,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 5,
+        "angle": 491,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 5,
+        "angle": 511,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 5,
+        "angle": 531,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 5,
+        "angle": 651,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 5,
+        "angle": 671,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 5,
+        "angle": 691,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 5,
+        "angle": 711,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 6,
+        "angle": 111,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 6,
+        "angle": 131,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 6,
+        "angle": 151,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 6,
+        "angle": 171,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 6,
+        "angle": 291,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 6,
+        "angle": 311,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 6,
+        "angle": 331,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 6,
+        "angle": 351,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 6,
+        "angle": 471,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 6,
+        "angle": 491,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 6,
+        "angle": 511,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 6,
+        "angle": 531,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 6,
+        "angle": 651,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 6,
+        "angle": 671,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 6,
+        "angle": 691,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 6,
+        "angle": 711,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 7,
+        "angle": 111,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 7,
+        "angle": 131,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 7,
+        "angle": 151,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 7,
+        "angle": 171,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 7,
+        "angle": 291,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 7,
+        "angle": 311,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 7,
+        "angle": 331,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 7,
+        "angle": 351,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      },
+      {
+        "cycle": 7,
+        "angle": 471,
+        "expected": 0,
+        "phase": 0,
+        "flags": 104,
+        "before": 99
+      },
+      {
+        "cycle": 7,
+        "angle": 491,
+        "expected": 1,
+        "phase": 1,
+        "flags": 97,
+        "before": 104
+      },
+      {
+        "cycle": 7,
+        "angle": 511,
+        "expected": 2,
+        "phase": 2,
+        "flags": 106,
+        "before": 97
+      },
+      {
+        "cycle": 7,
+        "angle": 531,
+        "expected": 3,
+        "phase": 3,
+        "flags": 227,
+        "before": 106
+      },
+      {
+        "cycle": 7,
+        "angle": 651,
+        "expected": 0,
+        "phase": 0,
+        "flags": 232,
+        "before": 227
+      },
+      {
+        "cycle": 7,
+        "angle": 671,
+        "expected": 1,
+        "phase": 1,
+        "flags": 225,
+        "before": 232
+      },
+      {
+        "cycle": 7,
+        "angle": 691,
+        "expected": 2,
+        "phase": 2,
+        "flags": 234,
+        "before": 225
+      },
+      {
+        "cycle": 7,
+        "angle": 711,
+        "expected": 3,
+        "phase": 3,
+        "flags": 99,
+        "before": 234
+      }
+    ]
+  },
+  "firstBlocked": null
+}

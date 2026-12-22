@@ -1,0 +1,82 @@
+{
+  "id": "HC11-G6-G7-SAME-STACK-RESET-REQUAL-20261212",
+  "status": "NATIVE PASS (CPU/timer synthetic scope)",
+  "base": "d9534ab7f62dbb182fece9436af4a467b955e082",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "sources": {
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    },
+    "tools/probe_fcc_audited_timing.mjs": {
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+    },
+    "tools/test_hc11_same_stack_reset_requal_20261212.mjs": {
+      "gitBlob": "7258e46c4e4b47992540c6c5e69a7be07398a964",
+      "sha256": "648822912d8ece6b8b0a92b7d4d9a939d1340c098b31b1f8f9838a306dec3fec"
+    }
+  },
+  "command": "node tools/test_hc11_same_stack_reset_requal_20261212.mjs",
+  "syntaxChecks": 3,
+  "trial": {
+    "exit": 0,
+    "excludedFromFinalTotals": true
+  },
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutBytes": 237,
+      "stdoutSha256": "2dc64145e3655e0c58f87ce0c3db33c2d45774d5b57d6c805a6d40f737c51b1f",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutBytes": 237,
+      "stdoutSha256": "2dc64145e3655e0c58f87ce0c3db33c2d45774d5b57d6c805a6d40f737c51b1f",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "cases": 32,
+    "instructions": 4640,
+    "cycles": 11336,
+    "oldIRQs": 32,
+    "newIRQs": 32,
+    "resets": 32,
+    "rtis": 32,
+    "counts": {
+      "lifecycle": 1248,
+      "clock": 9568
+    },
+    "total": 10816,
+    "diagnosticSha256": "e20197c142fcacc263b5c38fbc2c28f2f3a7ca35124a46aeb2d6a9f7002f664a"
+  },
+  "historical": {
+    "id": "HC11-G6-G7-SAME-STACK-RESET-20261210",
+    "stdoutSha256": "0617a6a5a32edca142ce3f9bdb196003149f92929f87bc283ced0dc9aa0d5687",
+    "originalFinalRuns": 2,
+    "assertionsPerRun": 7256,
+    "replayRecordedIn": "HC11-G6-G7-PROFILE-RECONCILIATION-20261210",
+    "replayAssertions": 7256
+  },
+  "accounting": {
+    "historicalOriginalFinalChecks": 14512,
+    "newFinalChecks": 21632,
+    "combinedOriginalAndNew": 36144,
+    "additionalHistoricalReplayChecks": 7256,
+    "combinedIncludingReplay": 43400,
+    "uniqueCoverage": "not computed; overlap and reused clock contracts",
+    "trialExcluded": true
+  },
+  "scope": "CPU and timer only; logical stack accesses, explicit reset at completed ISR instruction boundaries, actual SEI/LDS startup. No full peripheral composition, EEPROM retention, physical bus cycles, asynchronous reset or automatic reset arbitration."
+}

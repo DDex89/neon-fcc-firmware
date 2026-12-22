@@ -1,0 +1,47 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-08",
+  "date": "2026-12-05",
+  "status": "PASS: full pinned native synthetic regression; overall architectural qualification remains open",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "contractBlob": "29d6a4d4364fff75dedef1f248ae9cebba10c58f",
+  "runnerBlob": "f9f14d6de7b0a7962752d785984ff21f76483a47",
+  "nativeReport": {
+    "path": "profiles/HC11_CORE_QUALIFICATION_08_NATIVE_RUN.json",
+    "blob": "2d7acd3c26744e2cdc85fa2e2fc823bccbc9b359",
+    "sha256": "f8f7b70924ebd84b3cefa7af325b08822b1b91617960b28ae264855ca8181652",
+    "bytes": 5099,
+    "commit": "ef7b5bac9b834324fa9acb62e9daa3b310c3d923"
+  },
+  "execution": {
+    "node": "v22.16.0",
+    "elapsedSeconds": 14.91,
+    "userSeconds": 18.43,
+    "systemSeconds": 1.306,
+    "verifiedInputs": 26,
+    "pinnedInputs": 25,
+    "exitCode": 0,
+    "total": {
+      "suites": 22,
+      "cases": 36651399,
+      "checks": 136953543,
+      "failures": 0
+    },
+    "contractSelfTest": {
+      "cases": 25,
+      "checks": 25,
+      "failures": 0
+    }
+  },
+  "sourceTransfer": "Direct Git clone unavailable due to DNS. GitHub connector read followed by local exact-byte reconstruction and git blob verification. All pinned sources plus contract matched. Original runner executed unmodified in native Node; no production ROM or hardware.",
+  "limits": [
+    "Regression covers synthetic CPU and boundary arbitration only. No claim of native peripheral or ECU integration qualification.",
+    "Illegal opcode trap timing, special TEST, late arbitration and physical per-cycle bus timing remain open.",
+    "No new independent test cases; native results are replay of phase-06 suite on unchanged source.",
+    "No changes to emulator code, firmware, ASM, FLASH, calibration, XDF, CI or hardware."
+  ],
+  "deferred": {
+    "ramOwnership": "30/42 paused",
+    "romPotentialBytes": 37,
+    "romNewlyAdmitted": 0
+  }
+}

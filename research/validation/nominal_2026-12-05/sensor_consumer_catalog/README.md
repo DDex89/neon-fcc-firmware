@@ -1,0 +1,11 @@
+# FCC nominal sensor-consumer calibration catalogue reconciliation
+
+Date: 2026-12-05. Documentary evidence only. FCC source pin 69cebe5d65e113567a6f4571d387de5dc44c3cce; bench register reviewed at 0e68cc7f0aa9ed68690cedbf86a81334ba7694b9 (285 entries).
+
+Reviewed both EN/RU versions of docs/calibration_tables.md and docs/calibration_variants.md (under docs/en and docs/ru in FCC). The variants catalogue identifies 5269718 as the 1995 DOHC Racing calibration and 5007033 as the 1995 SOHC Mopar Performance calibration, and states identical program code with differences in calibration. This statement is documentary evidence, not a fresh byte-level comparison. Here stock means unmodified reference ROM of each variant, not a claim that both are standard production calibrations.
+
+Selected 19 documented ordinary compensation table names in five groups: battery, temperature fuel, barometric fuel, idle/AIS, and ignition/idle. For each, checked unique presence in both language catalogues, matching presence/count in both variant-difference lists, and matching reported number of changed bytes. 76 documentary checks, zero disagreements. 11 names listed as different, eight not listed in the difference tables; sum of reported changed bytes for selected entries 176. See summary.json. Absence from list is not a fresh proof of identical bytes. Grouping is a research classification, not a source-derived dependency graph.
+
+Existing stock nominal ADC observation, LINK-SUPPLY-27 and ADC-SEQUENCE-RECON-20261205 support modeled acquisition only, not qualification of these compensation outputs. O2 and SBEC3 evidence retained in its own variant/architecture scope. The catalogue distinguishes internal compensation tables from physical sensor transfer characteristics: the latter remain unqualified. Different calibration tables require separate reference expectations even with common code. No physical coefficient or output value inferred from names.
+
+Disposition: catalogue reconciliation complete for selected entries; functional compensation coverage remains OPEN. No new native execution, no new confirmed defect, no source firmware, calibration, emulator, CI or hardware change. Historical RAM-OWNERSHIP and S01 gates unchanged.

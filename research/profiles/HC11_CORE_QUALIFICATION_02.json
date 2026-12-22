@@ -1,0 +1,112 @@
+{
+  "id": "HC11-CORE-QUALIFICATION-02",
+  "date": "2026-12-05",
+  "architecture": "HC11",
+  "status": "open: semantic matrices and standalone CPU fixtures qualified; architectural timing and integration gates remain",
+  "baselineBlob": "32e947a61734a7db2262e43d8632e50e9c6f7427",
+  "coreBlob": "4d568611acb7cb3bb6daad77ec1dae51f8f8e60e",
+  "reference": "https://www.nxp.com/docs/en/data-sheet/M68HC11E.pdf (Rev. 5.1, Table 4-2, printed pp.72–78, all seven page images reviewed)",
+  "scope": "synthetic CPU-only or legacy synthetic fixtures; no production ROM or hardware",
+  "changes": {
+    "coreCommit": "a27e46729926e37846ed76b2ca3a0f83f1295953",
+    "description": "Opt-in fixture.cpuOnly bypasses legacy dispatch discovery and special W1C fallback; legacy defaults unchanged; optional write callback guarded; legacy irq helper explicitly unavailable in cpuOnly, generic enterInterrupt preserved."
+  },
+  "suites": [
+    {
+      "path": "tools/verify_hc11_byte_alu_matrix.mjs",
+      "commit": "9e351ba636f2201f65c9c83c2345876481a4967c",
+      "blob": "f803785062794369c77f6ae18e50ef47763b8d73",
+      "cases": 6635520,
+      "checks": 39813120,
+      "encodings": 100,
+      "failures": 0
+    },
+    {
+      "path": "tools/verify_hc11_word_matrix.mjs",
+      "commit": "4541ef44dc9a362fcee6645e3d02d365f9d0f23e",
+      "blob": "cd59d51b9037d9b348987e4fbefd2cec96b703e0",
+      "cases": 6302376,
+      "checks": 31511880,
+      "encodings": 61,
+      "failures": 0
+    },
+    {
+      "path": "tools/verify_hc11_unary_matrix.mjs",
+      "commit": "1d1da6420ac9abb698cc96e05464f3c208edbcc1",
+      "blob": "02e4091b581946a6269436c3506055dca253f1ce",
+      "cases": 4128768,
+      "checks": 20119552,
+      "encodings": 57,
+      "failures": 0
+    },
+    {
+      "path": "tools/verify_hc11_inherent_matrix.mjs",
+      "commit": "2023c6774f4e5aea139734348c356a95f4310703",
+      "blob": "7126b1a9390031cfab99a99107e166ca59e3f4d6",
+      "cases": 2359296,
+      "checks": 7077888,
+      "encodings": 16,
+      "failures": 0
+    },
+    {
+      "path": "tools/verify_hc11_bit_branch_matrix.mjs",
+      "commit": "466566df9dc0e45d2a1313802de9f4a4c4526d81",
+      "blob": "eedec2c498c8380463d3ba660eb5187af8c8c4f5",
+      "cases": 7340032,
+      "checks": 25165824,
+      "encodings": 28,
+      "failures": 0
+    },
+    {
+      "path": "tools/verify_hc11_cpu_only.mjs",
+      "commit": "d3a40f7aa515724897984393908e4a880358ce73",
+      "blob": "74282b75940831dccfca78dd44be73c72114c3aa",
+      "cases": 3,
+      "checks": 9,
+      "encodings": null,
+      "failures": 0
+    },
+    {
+      "path": "tools/verify_hc11_stack_control_matrix.mjs",
+      "commit": "9bab573df3f546feab48950528f5eb926286bafe",
+      "blob": "22200d842e1405114acdbd757eb2f10e4ae994d6",
+      "cases": 582912,
+      "checks": 1883648,
+      "encodings": 32,
+      "failures": 0
+    }
+  ],
+  "totals": {
+    "newMatrixCases": 27348907,
+    "newMatrixChecks": 125571921,
+    "distinctEncodingCoverageInSixMatrices": 294,
+    "priorPhaseRegressionCases": 856580,
+    "priorPhaseRegressionChecks": 2711260,
+    "finalFifteenSuiteCases": 28205487,
+    "finalFifteenSuiteChecks": 128283181,
+    "failures": 0
+  },
+  "divisionRegression": {
+    "path": "tools/verify_fcc_division.mjs",
+    "blob": "db3831a0ad8a1039a4b0d235e792625091c7c1ab",
+    "cases": 9760,
+    "checks": 19688,
+    "undefinedCases": 2499,
+    "extraRegisterChecksIncluded": true,
+    "failures": 0,
+    "classification": "existing function body rerun with synthetic cpuOnly fixture; not original stock CLI fixture, reported separately"
+  },
+  "open": [
+    "Exhaustive Cartesian products not claimed for 16-bit operands or memory-address domains; selected CCR patterns except explicitly all-CCR matrices.",
+    "Full CPU integration, deferred mask/interrupt recognition, reset and illegal-opcode trap, special TEST mode, bus cycles and oscillator startup remain unqualified.",
+    "runSlice and irq still use untimed legacy execution; no full native pinned integration regression or manifest update.",
+    "Previous overlapping matrices and parallel evidence not independent additional coverage; new matrix totals count test executions, not unique states.",
+    "No physical MCU or ECU firmware qualification."
+  ],
+  "deferred": {
+    "ramOwnership": "30/42 paused",
+    "romPotentialBytes": 37,
+    "romNewlyAdmitted": 0
+  },
+  "modifiedScope": "emulator, synthetic tests and documentation only; production firmware, ASM, FLASH, calibration, XDF, CI and hardware unchanged"
+}

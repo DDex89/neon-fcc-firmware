@@ -1,0 +1,773 @@
+{
+  "blob": "992d67d6f33a66fef6a0727c5088f18ee46cb94a",
+  "checksumAssertions": 834,
+  "assertions": 76,
+  "checksum": 4388,
+  "rows": [
+    {
+      "name": "zero RAM + zero checksum",
+      "warm": true,
+      "computedChecksum": 0,
+      "storedChecksum": 0,
+      "boot": {
+        "state": {
+          "a": 49,
+          "b": 70,
+          "x": 4096,
+          "y": 51365,
+          "sp": 1279,
+          "pc": 37504,
+          "cc": 201,
+          "steps": 12804
+        },
+        "checksum": 43685,
+        "min": 0,
+        "knock": 0,
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          0,
+          0,
+          64
+        ],
+        "protectedMarker": 0
+      },
+      "clearEntry": {
+        "state": {
+          "a": 170,
+          "b": 165,
+          "x": 55,
+          "y": 334,
+          "sp": 1279,
+          "pc": 36565,
+          "cc": 212,
+          "steps": 1281
+        },
+        "checksum": 43685,
+        "min": 0,
+        "knock": 0,
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baro": 0,
+        "map": 0,
+        "volatile": [
+          0,
+          0,
+          0
+        ],
+        "protectedMarker": 0
+      },
+      "passes": 16,
+      "exceptions": 2,
+      "error": null
+    },
+    {
+      "name": "blank RAM + invalid checksum",
+      "warm": false,
+      "computedChecksum": 0,
+      "storedChecksum": 65535,
+      "boot": {
+        "state": {
+          "a": 52,
+          "b": 73,
+          "x": 4096,
+          "y": 51365,
+          "sp": 1279,
+          "pc": 37504,
+          "cc": 201,
+          "steps": 13571
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          0,
+          0,
+          64
+        ],
+        "protectedMarker": 0
+      },
+      "clearEntry": {
+        "state": {
+          "a": 255,
+          "b": 0,
+          "x": 11,
+          "y": 258,
+          "sp": 1279,
+          "pc": 36565,
+          "cc": 208,
+          "steps": 1488
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baro": 0,
+        "map": 0,
+        "volatile": [
+          0,
+          0,
+          0
+        ],
+        "protectedMarker": 0
+      },
+      "passes": 16,
+      "exceptions": 2,
+      "error": null
+    },
+    {
+      "name": "valid retained RAM",
+      "warm": true,
+      "computedChecksum": 4388,
+      "storedChecksum": 4388,
+      "boot": {
+        "state": {
+          "a": 50,
+          "b": 71,
+          "x": 4096,
+          "y": 51365,
+          "sp": 1279,
+          "pc": 37504,
+          "cc": 201,
+          "steps": 13059
+        },
+        "checksum": 43685,
+        "min": 53,
+        "knock": 17767,
+        "cells": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          0,
+          0,
+          64
+        ],
+        "protectedMarker": 49
+      },
+      "clearEntry": {
+        "state": {
+          "a": 170,
+          "b": 165,
+          "x": 55,
+          "y": 334,
+          "sp": 1279,
+          "pc": 36565,
+          "cc": 212,
+          "steps": 1298
+        },
+        "checksum": 43685,
+        "min": 53,
+        "knock": 17767,
+        "cells": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          145,
+          146,
+          147
+        ],
+        "protectedMarker": 49
+      },
+      "passes": 16,
+      "exceptions": 2,
+      "error": null
+    },
+    {
+      "name": "low protected byte corruption",
+      "warm": false,
+      "computedChecksum": 4389,
+      "storedChecksum": 4388,
+      "boot": {
+        "state": {
+          "a": 52,
+          "b": 73,
+          "x": 4096,
+          "y": 51365,
+          "sp": 1279,
+          "pc": 37504,
+          "cc": 201,
+          "steps": 13572
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          0,
+          0,
+          64
+        ],
+        "protectedMarker": 0
+      },
+      "clearEntry": {
+        "state": {
+          "a": 255,
+          "b": 0,
+          "x": 11,
+          "y": 258,
+          "sp": 1279,
+          "pc": 36565,
+          "cc": 208,
+          "steps": 1505
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          113,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          145,
+          146,
+          147
+        ],
+        "protectedMarker": 0
+      },
+      "passes": 16,
+      "exceptions": 2,
+      "error": null
+    },
+    {
+      "name": "high protected byte corruption",
+      "warm": false,
+      "computedChecksum": 4387,
+      "storedChecksum": 4388,
+      "boot": {
+        "state": {
+          "a": 52,
+          "b": 73,
+          "x": 4096,
+          "y": 51365,
+          "sp": 1279,
+          "pc": 37504,
+          "cc": 201,
+          "steps": 13572
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          0,
+          0,
+          64
+        ],
+        "protectedMarker": 0
+      },
+      "clearEntry": {
+        "state": {
+          "a": 255,
+          "b": 0,
+          "x": 11,
+          "y": 258,
+          "sp": 1279,
+          "pc": 36565,
+          "cc": 208,
+          "steps": 1505
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          145,
+          146,
+          147
+        ],
+        "protectedMarker": 0
+      },
+      "passes": 16,
+      "exceptions": 2,
+      "error": null
+    },
+    {
+      "name": "stored checksum corruption",
+      "warm": false,
+      "computedChecksum": 4388,
+      "storedChecksum": 4389,
+      "boot": {
+        "state": {
+          "a": 52,
+          "b": 73,
+          "x": 4096,
+          "y": 51365,
+          "sp": 1279,
+          "pc": 37504,
+          "cc": 201,
+          "steps": 13572
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          0,
+          0,
+          64
+        ],
+        "protectedMarker": 0
+      },
+      "clearEntry": {
+        "state": {
+          "a": 255,
+          "b": 0,
+          "x": 11,
+          "y": 258,
+          "sp": 1279,
+          "pc": 36565,
+          "cc": 208,
+          "steps": 1505
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          145,
+          146,
+          147
+        ],
+        "protectedMarker": 0
+      },
+      "passes": 16,
+      "exceptions": 2,
+      "error": null
+    },
+    {
+      "name": "AAA5 instead of checksum",
+      "warm": false,
+      "computedChecksum": 4388,
+      "storedChecksum": 43685,
+      "boot": {
+        "state": {
+          "a": 52,
+          "b": 73,
+          "x": 4096,
+          "y": 51365,
+          "sp": 1279,
+          "pc": 37504,
+          "cc": 201,
+          "steps": 13572
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          0,
+          0,
+          64
+        ],
+        "protectedMarker": 0
+      },
+      "clearEntry": {
+        "state": {
+          "a": 255,
+          "b": 0,
+          "x": 11,
+          "y": 258,
+          "sp": 1279,
+          "pc": 36565,
+          "cc": 208,
+          "steps": 1505
+        },
+        "checksum": 0,
+        "min": 53,
+        "knock": 13056,
+        "cells": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          145,
+          146,
+          147
+        ],
+        "protectedMarker": 0
+      },
+      "passes": 16,
+      "exceptions": 2,
+      "error": null
+    },
+    {
+      "name": "outside protected ranges",
+      "warm": true,
+      "computedChecksum": 4388,
+      "storedChecksum": 4388,
+      "boot": {
+        "state": {
+          "a": 50,
+          "b": 71,
+          "x": 4096,
+          "y": 51365,
+          "sp": 1279,
+          "pc": 37504,
+          "cc": 201,
+          "steps": 13059
+        },
+        "checksum": 43685,
+        "min": 53,
+        "knock": 17767,
+        "cells": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          0,
+          0,
+          64
+        ],
+        "protectedMarker": 49
+      },
+      "clearEntry": {
+        "state": {
+          "a": 170,
+          "b": 165,
+          "x": 55,
+          "y": 334,
+          "sp": 1279,
+          "pc": 36565,
+          "cc": 212,
+          "steps": 1298
+        },
+        "checksum": 43685,
+        "min": 53,
+        "knock": 17767,
+        "cells": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          110,
+          109,
+          108
+        ],
+        "protectedMarker": 49
+      },
+      "passes": 16,
+      "exceptions": 2,
+      "error": null
+    },
+    {
+      "name": "compensating checksum collision",
+      "warm": true,
+      "computedChecksum": 4388,
+      "storedChecksum": 4388,
+      "boot": {
+        "state": {
+          "a": 50,
+          "b": 71,
+          "x": 4096,
+          "y": 51365,
+          "sp": 1279,
+          "pc": 37504,
+          "cc": 201,
+          "steps": 13059
+        },
+        "checksum": 43685,
+        "min": 53,
+        "knock": 17767,
+        "cells": [
+          113,
+          112,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          0,
+          0,
+          64
+        ],
+        "protectedMarker": 49
+      },
+      "clearEntry": {
+        "state": {
+          "a": 170,
+          "b": 165,
+          "x": 55,
+          "y": 334,
+          "sp": 1279,
+          "pc": 36565,
+          "cc": 212,
+          "steps": 1298
+        },
+        "checksum": 43685,
+        "min": 53,
+        "knock": 17767,
+        "cells": [
+          113,
+          112,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "baro": 167,
+        "map": 167,
+        "volatile": [
+          145,
+          146,
+          147
+        ],
+        "protectedMarker": 49
+      },
+      "passes": 16,
+      "exceptions": 2,
+      "error": null
+    }
+  ]
+}

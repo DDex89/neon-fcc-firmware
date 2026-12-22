@@ -1,0 +1,14 @@
+# FCC nominal ADC compensation — remaining ideal mathematical reference tables
+2026-12-05. Mathematical reference only, not target execution. Follow-up to [15 one-dimensional tables](../adc_consumer_reference/README.md). Registry preflight 290 deltas; refreshed to 291 after concurrent publication conflict. Source FCC snapshot 69cebe5d65e113567a6f4571d387de5dc44c3cce; calibration blobs 5350e098bdc446bac4be744a656431bd654d4e51 (5007033) and e57ec8e4e7d16e15c44d218b1077f9995866ba1a (5269718). [Reviewed routine documentation](https://github.com/DDex89/neon-fcc-firmware/blob/69cebe5d65e113567a6f4571d387de5dc44c3cce/annotations/routines.md) describes the custom column axis and bilinear interpolation; [BASCHG caller source](https://github.com/DDex89/neon-fcc-firmware/blob/69cebe5d65e113567a6f4571d387de5dc44c3cce/src/code/26_spark_advance.asm) identifies point-slope format despite catalogue type 2.
+
+Each of six multidimensional declarations has 93 literal bytes: three header bytes (9 rows, 9 columns, unsigned), nine strictly ascending column knots, and 81 unsigned cells. No padding. Compare sequential column and row interpolation against four-corner weighted sum, using a normalized row axis with eight equal intervals over 0–255 and clamping at column endpoints. Both raw coordinates varied over 0–255. These are explicit ideal-model conventions, not verified native scaling, rounding or boundary behavior. BASCHG contains two versus four point-slope knots, active spans seven versus fifteen bytes, eight padding bytes in the former. Signed-byte interpretation of knot values is an explicit ideal-reference convention; actual caller composition is unqualified. Compare direct interpolation versus clipped segment contributions. No encoded slope or physical-unit claims.
+
+| Table | Changed column knots / 9 | Changed cells / 81 | Different modeled pairs / 65536 | Maximum absolute ideal delta (raw) |
+|---|---:|---:|---:|---:|
+| CURV3D | 4 | 65 | 64641 | 159.347826 |
+| CLDLDP | 1 | 67 | 53568 | 21.988235 |
+| CLDLDI | 1 | 67 | 53051 | 13.960784 |
+
+BASCHG: 255/256 modeled inputs differ, maximum absolute signed-reference delta 4 raw units. All eight new instances passed geometry/axis prerequisites. 393216 bilinear comparisons plus 512 BASCHG comparisons = 393728, zero discrepancies above 1e-9; maximum formula discrepancy 8.526512829121202e-14 raw. Executed in-session JavaScript; no standalone runner or complete per-point trace preserved.
+
+Selected scope now has 19/19 ideal references, 401408 total formula comparisons across these two distinct passes; not native ECU test coverage. No stock firmware execution, fresh ROM hash or measured sensor qualification. Actual target arithmetic, rounding, consumer composition, TABLEc690 semantic ownership and S01 remain open. No stock source, calibration, model, firmware, CI or hardware changes.

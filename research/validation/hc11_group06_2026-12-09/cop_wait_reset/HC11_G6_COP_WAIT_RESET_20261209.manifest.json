@@ -1,0 +1,36 @@
+{
+  "upstream": "246a0a8aa927f2cdce9d70451a3419b50165c09f",
+  "parent": "63ae83cfe76dafd610fb9bb9f2583c17cb5d8570",
+  "commit": "cf3bbbbb0742a79f8a9f83c9f2dde7c9c8fdabcb",
+  "files": {
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    },
+    "tools/probe_fcc_audited_timing.mjs": {
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+    },
+    "tools/hc11e_cop_expiry_fixture.mjs": {
+      "gitBlob": "75e45ca59b119062c0bf2ed93056482fedddd140",
+      "sha256": "54adbd09bbc660facd8637a87dfc06012154cb89d4235a3cd6da6846ab16b3c0"
+    },
+    "tools/test_hc11e_cop_wait_reset_20261209.mjs": {
+      "gitBlob": "4130e3ec253fbc94415e1bc050f21dbc557373a6",
+      "sha256": "1f8a8d0b03a3541b980cdb3efe426e5a458e8091234313257359b8bb5063d371"
+    }
+  },
+  "stdoutSha256": "bf2386c387991661b8e0bba4286039bec46b000be489d2df32391b5972a5d6ba",
+  "logSha256": "a7498011ab32f48565467074fdaedfe33200bd9d119ddf01295f603b3c856f0e",
+  "summary": {
+    "isolatedCases": 12,
+    "integrationCases": 5,
+    "resetHandoffs": 5,
+    "checks": {
+      "isolated": 60,
+      "integration": 115,
+      "reused": 60
+    },
+    "totalChecks": 235
+  }
+}

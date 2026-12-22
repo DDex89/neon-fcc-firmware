@@ -1,0 +1,574 @@
+{
+  "assertions": 28514,
+  "scenarios": 3024,
+  "commandCases": 1200,
+  "blockedCases": 1824,
+  "saturated": 588,
+  "examples": [
+    {
+      "path": "mask",
+      "base": 124,
+      "lat": 0,
+      "selector": 15,
+      "ready": true,
+      "selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "requestedUs": 124,
+      "command": false,
+      "registers": [
+        124,
+        124,
+        124,
+        124
+      ],
+      "events": [],
+      "steps": 19
+    },
+    {
+      "path": "mask",
+      "base": 125,
+      "lat": 0,
+      "selector": 15,
+      "ready": true,
+      "selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "requestedUs": 125,
+      "command": false,
+      "registers": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "events": [],
+      "steps": 19
+    },
+    {
+      "path": "mask",
+      "base": 126,
+      "lat": 0,
+      "selector": 15,
+      "ready": true,
+      "selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "requestedUs": 126,
+      "command": true,
+      "registers": [
+        126,
+        126,
+        126,
+        126
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 4,
+              "requestedUs": 126
+            },
+            {
+              "cylinder": 2,
+              "requestedUs": 126
+            },
+            {
+              "cylinder": 1,
+              "requestedUs": 126
+            },
+            {
+              "cylinder": 3,
+              "requestedUs": 126
+            }
+          ],
+          "partial": [],
+          "registers": [
+            126,
+            126,
+            126,
+            126
+          ]
+        }
+      ],
+      "steps": 25
+    },
+    {
+      "path": "mask",
+      "base": 1000,
+      "lat": 50,
+      "selector": 0,
+      "ready": true,
+      "selected": [],
+      "requestedUs": 1200,
+      "command": false,
+      "registers": [
+        4369,
+        8738,
+        13107,
+        17476
+      ],
+      "events": [],
+      "steps": 13
+    },
+    {
+      "path": "mask",
+      "base": 1000,
+      "lat": 50,
+      "selector": 1,
+      "ready": true,
+      "selected": [
+        4
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        4369,
+        8738,
+        13107,
+        1200
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 4,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            4369,
+            8738,
+            13107,
+            1200
+          ]
+        }
+      ],
+      "steps": 22
+    },
+    {
+      "path": "mask",
+      "base": 1000,
+      "lat": 50,
+      "selector": 2,
+      "ready": true,
+      "selected": [
+        2
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        4369,
+        1200,
+        13107,
+        17476
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 2,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            4369,
+            1200,
+            13107,
+            17476
+          ]
+        }
+      ],
+      "steps": 22
+    },
+    {
+      "path": "mask",
+      "base": 1000,
+      "lat": 50,
+      "selector": 4,
+      "ready": true,
+      "selected": [
+        1
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        1200,
+        8738,
+        13107,
+        17476
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 1,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            1200,
+            8738,
+            13107,
+            17476
+          ]
+        }
+      ],
+      "steps": 22
+    },
+    {
+      "path": "mask",
+      "base": 1000,
+      "lat": 50,
+      "selector": 8,
+      "ready": true,
+      "selected": [
+        3
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        4369,
+        8738,
+        1200,
+        17476
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 3,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            4369,
+            8738,
+            1200,
+            17476
+          ]
+        }
+      ],
+      "steps": 22
+    },
+    {
+      "path": "mask",
+      "base": 1000,
+      "lat": 50,
+      "selector": 15,
+      "ready": true,
+      "selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 4,
+              "requestedUs": 1200
+            },
+            {
+              "cylinder": 2,
+              "requestedUs": 1200
+            },
+            {
+              "cylinder": 1,
+              "requestedUs": 1200
+            },
+            {
+              "cylinder": 3,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            1200,
+            1200,
+            1200,
+            1200
+          ]
+        }
+      ],
+      "steps": 25
+    },
+    {
+      "path": "single",
+      "base": 1000,
+      "lat": 50,
+      "selector": 0,
+      "ready": true,
+      "selected": [
+        4
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        4369,
+        8738,
+        13107,
+        1200
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 4,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            4369,
+            8738,
+            13107,
+            1200
+          ]
+        }
+      ],
+      "steps": 24
+    },
+    {
+      "path": "single",
+      "base": 1000,
+      "lat": 50,
+      "selector": 2,
+      "ready": true,
+      "selected": [
+        2
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        4369,
+        1200,
+        13107,
+        17476
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 2,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            4369,
+            1200,
+            13107,
+            17476
+          ]
+        }
+      ],
+      "steps": 24
+    },
+    {
+      "path": "single",
+      "base": 1000,
+      "lat": 50,
+      "selector": 4,
+      "ready": true,
+      "selected": [
+        1
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        1200,
+        8738,
+        13107,
+        17476
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 1,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            1200,
+            8738,
+            13107,
+            17476
+          ]
+        }
+      ],
+      "steps": 24
+    },
+    {
+      "path": "single",
+      "base": 1000,
+      "lat": 50,
+      "selector": 6,
+      "ready": true,
+      "selected": [
+        3
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        4369,
+        8738,
+        1200,
+        17476
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 3,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            4369,
+            8738,
+            1200,
+            17476
+          ]
+        }
+      ],
+      "steps": 24
+    },
+    {
+      "path": "single",
+      "base": 1000,
+      "lat": 50,
+      "selector": 8,
+      "ready": true,
+      "selected": [
+        3
+      ],
+      "requestedUs": 1200,
+      "command": true,
+      "registers": [
+        4369,
+        8738,
+        1200,
+        17476
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 3,
+              "requestedUs": 1200
+            }
+          ],
+          "partial": [],
+          "registers": [
+            4369,
+            8738,
+            1200,
+            17476
+          ]
+        }
+      ],
+      "steps": 25
+    },
+    {
+      "path": "mask",
+      "base": 65535,
+      "lat": 0,
+      "selector": 15,
+      "ready": true,
+      "selected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "requestedUs": 65535,
+      "command": true,
+      "registers": [
+        65535,
+        65535,
+        65535,
+        65535
+      ],
+      "events": [
+        {
+          "value": 4,
+          "status": 16,
+          "fresh": [
+            {
+              "cylinder": 4,
+              "requestedUs": 65535
+            },
+            {
+              "cylinder": 2,
+              "requestedUs": 65535
+            },
+            {
+              "cylinder": 1,
+              "requestedUs": 65535
+            },
+            {
+              "cylinder": 3,
+              "requestedUs": 65535
+            }
+          ],
+          "partial": [],
+          "registers": [
+            65535,
+            65535,
+            65535,
+            65535
+          ]
+        }
+      ],
+      "steps": 25
+    }
+  ]
+}

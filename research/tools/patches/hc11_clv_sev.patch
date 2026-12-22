@@ -1,0 +1,10 @@
+--- a/tools/verify_fcc_binary_isr.mjs
++++ b/tools/verify_fcc_binary_isr.mjs
+@@ -83,6 +83,7 @@
+    const indexed=op>=0x1c,p=indexed?((pg===0x18?y:x)+fetch())&65535:fetch(),mask=fetch(),kind=indexed?[2,3,0,1][op-0x1c]:op-0x12;
+    if(kind<2){const v=rb(p)&mask;rel(kind===0?v===mask:v===0);}else{const v=kind===2?rb(p)|mask:rb(p)&~mask;wb(p,v);nz(v);}return;
+   }
++  if(!pg&&(op===0x0a||op===0x0b)){flag(V,op===0x0b);return;}
+   if(!pg&&(op===0x0c||op===0x0d)){flag(C,op===0x0d);return;}
+   if(!pg&&op===0x7e){pc=word();return;}
+   if(!pg&&op===0xbd){const target=word();pushw(pc);pc=target;return;}

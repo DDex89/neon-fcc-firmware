@@ -1,0 +1,85 @@
+HC11-G7-SPI-CPU-ADDRESS-NATIVE-20261209
+Upstream main 246a0a8aa927f2cdce9d70451a3419b50165c09f; remote group branch absent by connector.
+Core recovered losslessly from pinned connector content; exact blob independently checked.
+Linux-6.18.64-x86_64-with-glibc2.41
+$ node --version
+exit=0 stdout='v22.16.0\n' stderr=''
+$ git --version
+exit=0 stdout='git version 2.47.3\n' stderr=''
+$ git branch --show-current
+exit=0 stdout='ecu/06-hc11-emulator\n' stderr=''
+$ git rev-parse HEAD
+exit=0 stdout='17d7c349bacbd2fc16857a6fb18875b42eb3065f\n' stderr=''
+$ git hash-object tools/generic_spi_controller.mjs
+exit=0 stdout='b040e9329e52f7a011d71ecfdec49902e57c0493\n' stderr=''
+generic_spi_controller.mjs: SHA256=8a52908e679b5b249b65319c656955f146b131f99d956f819dbecf4d31c00b53 blob=b040e9329e52f7a011d71ecfdec49902e57c0493 PASS
+$ node --check tools/generic_spi_controller.mjs
+exit=0 stdout='' stderr=''
+$ git hash-object tools/generic_spi_clock_bridge.mjs
+exit=0 stdout='68c50af2d75ce75e8102614b0fde180dd163bee1\n' stderr=''
+generic_spi_clock_bridge.mjs: SHA256=b141f089b75ca036cf08da706ab8824d5e192e32a0326ca74dd474145ab6ef29 blob=68c50af2d75ce75e8102614b0fde180dd163bee1 PASS
+$ node --check tools/generic_spi_clock_bridge.mjs
+exit=0 stdout='' stderr=''
+$ git hash-object tools/hc11e_spi_nominal_reference.mjs
+exit=0 stdout='a0d20a55a3a367331e0302257f0ba0bfb0fee98b\n' stderr=''
+hc11e_spi_nominal_reference.mjs: SHA256=e0d5e783e29bde719ce4c0fac3cdc7362a7fda21f61324fe144d1ad7be72fcf7 blob=a0d20a55a3a367331e0302257f0ba0bfb0fee98b PASS
+$ node --check tools/hc11e_spi_nominal_reference.mjs
+exit=0 stdout='' stderr=''
+$ git hash-object tools/hc11e_spi_nominal_adapter.mjs
+exit=0 stdout='d8a19ea31e74f3cbf774c8760e7926b623e3c256\n' stderr=''
+hc11e_spi_nominal_adapter.mjs: SHA256=954a626dca2635c55b84f2bc80acee35c8732ec137dd991e22d47d06eaae3fc0 blob=d8a19ea31e74f3cbf774c8760e7926b623e3c256 PASS
+$ node --check tools/hc11e_spi_nominal_adapter.mjs
+exit=0 stdout='' stderr=''
+$ git hash-object tools/hc11e_spi_register_fixture.mjs
+exit=0 stdout='218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3\n' stderr=''
+hc11e_spi_register_fixture.mjs: SHA256=6f3729f47d931c1ef7e84241160e8535a5ac0f983518ae816aab63f67ade4145 blob=218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3 PASS
+$ node --check tools/hc11e_spi_register_fixture.mjs
+exit=0 stdout='' stderr=''
+$ git hash-object tools/verify_fcc_binary_isr.mjs
+exit=0 stdout='ab66b128d0b6ef3e836623676fa70b05c731e812\n' stderr=''
+verify_fcc_binary_isr.mjs: SHA256=3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8 blob=ab66b128d0b6ef3e836623676fa70b05c731e812 PASS
+$ node --check tools/verify_fcc_binary_isr.mjs
+exit=0 stdout='' stderr=''
+$ git hash-object tools/hc11e_spi_address_bus.mjs
+exit=0 stdout='fa6aa728963e0c0ac6d7597a1640804dfe77de2c\n' stderr=''
+hc11e_spi_address_bus.mjs: SHA256=b5c8e547b8856f4b3f56236c1a064dc80487fa79f84a8e97830631e882b2ddbf blob=fa6aa728963e0c0ac6d7597a1640804dfe77de2c PASS
+$ node --check tools/hc11e_spi_address_bus.mjs
+exit=0 stdout='' stderr=''
+$ git hash-object tools/test_hc11e_spi_cpu_address_20261209.mjs
+exit=0 stdout='d2b51ff6a3e4ec8b0003b84095628d4d88c8c465\n' stderr=''
+test_hc11e_spi_cpu_address_20261209.mjs: SHA256=d37aef883a6bb7ba8acf66859830eb056905a5ebd82d1f99e8266b6929b9c07a blob=d2b51ff6a3e4ec8b0003b84095628d4d88c8c465 PASS
+$ node --check tools/test_hc11e_spi_cpu_address_20261209.mjs
+exit=0 stdout='' stderr=''
+$ git hash-object tools/run_hc11e_spi_cpu_address_20261209.mjs
+exit=0 stdout='1bc93c7fc1feb46fab2e62a8d8c39bb037f7cae4\n' stderr=''
+run_hc11e_spi_cpu_address_20261209.mjs: SHA256=aabab187f986dad0fb1ff21e871f33aa1f360ef93fd49561d327b5daa14af916 blob=1bc93c7fc1feb46fab2e62a8d8c39bb037f7cae4 PASS
+$ node --check tools/run_hc11e_spi_cpu_address_20261209.mjs
+exit=0 stdout='' stderr=''
+$ node tools/run_hc11e_spi_cpu_address_20261209.mjs
+exit=0 stdout='{"cases":4,"checks":328,"instructions":288,"frames":4,"cycles":696,"diagnostics":[{"selector":0,"divisor":2,"bytes":[134,80,183,16,40,182,16,40,183,2,0,134,53,183,16,42,182,16,41,183,2,1,1,1,1,1,1,1,1,1,182,16,41,183,2,2,182,16,42,183,2,3,182,16,41,183,2,4,134,119,183,16,39,182,16,39,183,2,5],"steps":26,"cycles":82,"completion":{"id":1,"at":32,"received":202,"peerReceived":53},"observations":[80,0,128,202,0,119]},{"selector":1,"divisor":4,"bytes":[134,85,183,16,40,182,16,40,183,2,0,134,54,183,16,42,182,16,41,183,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,182,16,41,183,2,2,182,16,42,183,2,3,182,16,41,183,2,4,134,119,183,16,39,182,16,39,183,2,5],"steps":34,"cycles":98,"completion":{"id":1,"at":48,"received":201,"peerReceived":54},"observations":[85,0,128,201,0,119]},{"selector":2,"divisor":16,"bytes":[134,90,183,16,40,182,16,40,183,2,0,134,55,183,16,42,182,16,41,183,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,182,16,41,183,2,2,182,16,42,183,2,3,182,16,41,183,2,4,134,119,183,16,39,182,16,39,183,2,5],"steps":82,"cycles":194,"completion":{"id":1,"at":144,"received":200,"peerReceived":55},"observations":[90,0,128,200,0,119]},{"selector":3,"divisor":32,"bytes":[134,95,183,16,40,182,16,40,183,2,0,134,56,183,16,42,182,16,41,183,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,182,16,41,183,2,2,182,16,42,183,2,3,182,16,41,183,2,4,134,119,183,16,39,182,16,39,183,2,5],"steps":146,"cycles":322,"completion":{"id":1,"at":272,"received":199,"peerReceived":56},"observations":[95,0,128,199,0,119]}]}\n' stderr=''
+Prior V8 JSON and native JSON: full structural equality PASS
+divider=2 steps=26 cycles=82 completion=32 rx=202 image_sha256=72f59e21ae944dea6bb7812664297b63612c9e8a56f8f10e0a6414e837d5ef0d
+divider=4 steps=34 cycles=98 completion=48 rx=201 image_sha256=f790e70b27da285e8b75cff191e17761a6ec860181d52668b44e951ed81bb89d
+divider=16 steps=82 cycles=194 completion=144 rx=200 image_sha256=b6ae6ee3ef983d359edb8226a8aa9cde67bd2b4995d1878938786d376ddf5330
+divider=32 steps=146 cycles=322 completion=272 rx=199 image_sha256=873fd83955e4904052e6e0c5c8604194c7dc82e8d2af2c721bffe5e842dc9002
+$ git hash-object tools/generic_spi_controller.mjs
+exit=0 stdout='b040e9329e52f7a011d71ecfdec49902e57c0493\n' stderr=''
+$ git hash-object tools/generic_spi_clock_bridge.mjs
+exit=0 stdout='68c50af2d75ce75e8102614b0fde180dd163bee1\n' stderr=''
+$ git hash-object tools/hc11e_spi_nominal_reference.mjs
+exit=0 stdout='a0d20a55a3a367331e0302257f0ba0bfb0fee98b\n' stderr=''
+$ git hash-object tools/hc11e_spi_nominal_adapter.mjs
+exit=0 stdout='d8a19ea31e74f3cbf774c8760e7926b623e3c256\n' stderr=''
+$ git hash-object tools/hc11e_spi_register_fixture.mjs
+exit=0 stdout='218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3\n' stderr=''
+$ git hash-object tools/verify_fcc_binary_isr.mjs
+exit=0 stdout='ab66b128d0b6ef3e836623676fa70b05c731e812\n' stderr=''
+$ git hash-object tools/hc11e_spi_address_bus.mjs
+exit=0 stdout='fa6aa728963e0c0ac6d7597a1640804dfe77de2c\n' stderr=''
+$ git hash-object tools/test_hc11e_spi_cpu_address_20261209.mjs
+exit=0 stdout='d2b51ff6a3e4ec8b0003b84095628d4d88c8c465\n' stderr=''
+$ git hash-object tools/run_hc11e_spi_cpu_address_20261209.mjs
+exit=0 stdout='1bc93c7fc1feb46fab2e62a8d8c39bb037f7cae4\n' stderr=''
+Exact identities before/after 9/9; syntax 9/9; native exit 0; stderr 0 bytes; new functional assertions 0; 328 repeated model assertions. No ROM or hardware. No remote writes, no CI.
+stdout SHA256 8479e22ff64159633e089d343f60598586aea29d6e182187b146fe9440c2c959
+previous log SHA256 ad3466c62d44c8b63020ebe2a650970eb64dec987d67fc3e484f01ef02f7ee30

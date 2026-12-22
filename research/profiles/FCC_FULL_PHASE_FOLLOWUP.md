@@ -1,0 +1,3 @@
+# FCC full-phase probe — follow-up 2026-12-03
+
+Added TSX/TSY, INS, TBA, NEGA/B, INX/Y, DECB, indexed TST, Y-indexed SUBD/ADDD and byte loads/stores, X-indexed LDY, SBC. Full-mode instruction guard raised from 500 to 10000, legacy guard unchanged. 49 new and 10 previous opcode checks, 4783 legacy ISR assertions passed in JS runtime. Full pinned image: 6/8 independent synthetic phase-entry cases reached RTI with restored CPU context. Remaining blockers: Error: unsupported opcode 0:76 @8b8f. This is not a validated fuel calculation, physical timing or continuous execution; no main loop or external device response. Node CLI and CI not run. Reproduce using existing tools/probe_fcc_full_phase.mjs with pinned image.

@@ -1,0 +1,218 @@
+{
+  "id": "HC11-FCC-UNIFIED-PROFILE-REQUAL-20261212",
+  "status": "NATIVE PASS scoped; historical parity incomplete",
+  "executionBase": "fd82418d561181224d99c0ea4010019d537d8057",
+  "publicationBase": "a60758896bf176bfba54b4c32a6671e74e4e33ac",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "sources": {
+    "tools/fcc_sci_composed_model.mjs": {
+      "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "sha256": "3bdcb336077d76c1b144fdb2eda5883627fed9278ac3382c8e77fa6e73acb01e"
+    },
+    "tools/fcc_sci_control_bridge.mjs": {
+      "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "sha256": "54163e36188dacbd3a073e4e46394b68e756885e6c114ece387eb0fb9c870033"
+    },
+    "tools/fcc_sci_rx_control.mjs": {
+      "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "sha256": "8a50c57889169f472a2eee9214f5b2648ac7915c2859b8049d0fbb8189397799"
+    },
+    "tools/fcc_sci_timed_model.mjs": {
+      "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "sha256": "a56c2eebe41005b56f07e6bf4056dd9f59cd63d216a980191779cb1dc9f30b5f"
+    },
+    "tools/fcc_sci_tx_control.mjs": {
+      "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "sha256": "730b23285ec52510265fd44a4abff1c730d08b8a92dacad08f2a6633e68b6c9f"
+    },
+    "tools/generic_spi_clock_bridge.mjs": {
+      "gitBlob": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "sha256": "b141f089b75ca036cf08da706ab8824d5e192e32a0326ca74dd474145ab6ef29"
+    },
+    "tools/generic_spi_controller.mjs": {
+      "gitBlob": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "sha256": "8a52908e679b5b249b65319c656955f146b131f99d956f819dbecf4d31c00b53"
+    },
+    "tools/hc11_eeprom_event_fixture_requal_20261212.mjs": {
+      "gitBlob": "5ef9fbdb5f3ab9a22d0a0b3cba846c675f5eee1f",
+      "sha256": "9aed1dbc130e8029b5d4b44d74c854071105d31ca7ee6e42cf7c94a973a65198"
+    },
+    "tools/hc11e_bprot_readonly_fixture_requal_20261212.mjs": {
+      "gitBlob": "2cb61755b8824efaf733289468de9a916b272739",
+      "sha256": "f3ebd150fc598d5369531dd351042746e4c229200434a86ace14b59a861ed4ec"
+    },
+    "tools/hc11e_cop_service_fixture.mjs": {
+      "gitBlob": "9ea4db0831f20651c9cbd6f9e00541979c271623",
+      "sha256": "0c521c32dea30a573dab609053f9664f7bb70c547b729f314a313a9fd637cadf"
+    },
+    "tools/hc11e_option_config_fixture.mjs": {
+      "gitBlob": "7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573",
+      "sha256": "401c19e697f3ec21d71e0964598219d2cfbbabd183168680ac92ec5c3f9d474b"
+    },
+    "tools/hc11e_reset_peripheral_epoch.mjs": {
+      "gitBlob": "071fe842ba8c82530c8e3682abc3a0e0dc13141c",
+      "sha256": "ca043efe06d6855aad67ce9978f7209fdf3504b5de3fb1e9f56d0775ab7c77eb"
+    },
+    "tools/hc11e_spi_address_bus.mjs": {
+      "gitBlob": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "sha256": "b5c8e547b8856f4b3f56236c1a064dc80487fa79f84a8e97830631e882b2ddbf"
+    },
+    "tools/hc11e_spi_nominal_adapter.mjs": {
+      "gitBlob": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "sha256": "954a626dca2635c55b84f2bc80acee35c8732ec137dd991e22d47d06eaae3fc0"
+    },
+    "tools/hc11e_spi_nominal_reference.mjs": {
+      "gitBlob": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "sha256": "e0d5e783e29bde719ce4c0fac3cdc7362a7fda21f61324fe144d1ad7be72fcf7"
+    },
+    "tools/hc11e_spi_register_fixture.mjs": {
+      "gitBlob": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "sha256": "6f3729f47d931c1ef7e84241160e8535a5ac0f983518ae816aab63f67ade4145"
+    },
+    "tools/probe_fcc_audited_timing.mjs": {
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+    },
+    "tools/test_hc11_fcc_unified_profile_requal_20261212.mjs": {
+      "gitBlob": "72a2ed3c3f20173b862572345b0d97f3616aac3d",
+      "sha256": "d3da250d9da6139982a468e70e375a6e1345c09a79e6e968044d49cafcb3e11f"
+    },
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    }
+  },
+  "command": "node tools/test_hc11_fcc_unified_profile_requal_20261212.mjs",
+  "syntaxChecks": 19,
+  "staticRelativeImportEdges": 22,
+  "exploratory": [
+    {
+      "exit": 1,
+      "reason": "incorrect expected COP service cycle (60 instead of 56, plus 3 for reset epoch); corrected expectation from instruction costs"
+    },
+    {
+      "exit": 0,
+      "excludedFromFinalTotals": true
+    }
+  ],
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutBytes": 1616,
+      "stdoutSha256": "d8295a1fb29efa7ee028da417f181a6a388e708c034030448ba69ceb03a349d7",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutBytes": 1616,
+      "stdoutSha256": "d8295a1fb29efa7ee028da417f181a6a388e708c034030448ba69ceb03a349d7",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "cases": 8,
+    "instructions": 25184,
+    "cycles": 51176,
+    "resets": 8,
+    "spiCompleted": 16,
+    "spiInterrupted": 8,
+    "eepromCompleted": 4,
+    "eepromInterrupted": 4,
+    "counts": {
+      "composition": 280,
+      "clock": 50416,
+      "guards": 16
+    },
+    "total": 50712,
+    "rows": [
+      {
+        "baudPolicy": "summary",
+        "cause": "external",
+        "eventPolicy": "completed",
+        "cut": 516,
+        "cycles": 6397,
+        "fixtureSha256": "559a959b5c669c429f87b1338e5e5966afbbd3afedc25009caf8c6fc7ffb6458"
+      },
+      {
+        "baudPolicy": "summary",
+        "cause": "external",
+        "eventPolicy": "interrupted",
+        "cut": 516,
+        "cycles": 6397,
+        "fixtureSha256": "559a959b5c669c429f87b1338e5e5966afbbd3afedc25009caf8c6fc7ffb6458"
+      },
+      {
+        "baudPolicy": "summary",
+        "cause": "cop",
+        "eventPolicy": "completed",
+        "cut": 516,
+        "cycles": 6397,
+        "fixtureSha256": "565fca1308d806eb1fd1cbd3ba3cb1352177a1059e4df9f509080ff7b51616e1"
+      },
+      {
+        "baudPolicy": "summary",
+        "cause": "cop",
+        "eventPolicy": "interrupted",
+        "cut": 516,
+        "cycles": 6397,
+        "fixtureSha256": "565fca1308d806eb1fd1cbd3ba3cb1352177a1059e4df9f509080ff7b51616e1"
+      },
+      {
+        "baudPolicy": "retain",
+        "cause": "external",
+        "eventPolicy": "completed",
+        "cut": 516,
+        "cycles": 6397,
+        "fixtureSha256": "559a959b5c669c429f87b1338e5e5966afbbd3afedc25009caf8c6fc7ffb6458"
+      },
+      {
+        "baudPolicy": "retain",
+        "cause": "external",
+        "eventPolicy": "interrupted",
+        "cut": 516,
+        "cycles": 6397,
+        "fixtureSha256": "559a959b5c669c429f87b1338e5e5966afbbd3afedc25009caf8c6fc7ffb6458"
+      },
+      {
+        "baudPolicy": "retain",
+        "cause": "cop",
+        "eventPolicy": "completed",
+        "cut": 516,
+        "cycles": 6397,
+        "fixtureSha256": "565fca1308d806eb1fd1cbd3ba3cb1352177a1059e4df9f509080ff7b51616e1"
+      },
+      {
+        "baudPolicy": "retain",
+        "cause": "cop",
+        "eventPolicy": "interrupted",
+        "cut": 516,
+        "cycles": 6397,
+        "fixtureSha256": "565fca1308d806eb1fd1cbd3ba3cb1352177a1059e4df9f509080ff7b51616e1"
+      }
+    ]
+  },
+  "historical": {
+    "id": "HC11-G6-G7-UNIFIED-PROFILE-20261210",
+    "stdoutSha256": "8f0a1fac1190b4fc4668d1c946abe71d4feb8e189dba79f5bfe92e52ce99d76c",
+    "originalFinalRuns": 2,
+    "assertionsPerRun": 49544,
+    "additionalReplayCounted": false
+  },
+  "accounting": {
+    "historicalOriginalFinalChecks": 99088,
+    "newFinalChecks": 101424,
+    "combinedOriginalAndNew": 200512,
+    "uniqueCoverage": "not computed; overlap",
+    "exploratoryExcluded": true
+  },
+  "profile": "profiles/HC11_FCC_UNIFIED_PROFILE_REQUAL_20261212.json"
+}

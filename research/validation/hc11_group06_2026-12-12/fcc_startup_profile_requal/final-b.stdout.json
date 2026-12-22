@@ -1,0 +1,1 @@
+{"cases":32,"instructions":13984,"cycles":33344,"driverTransfers":32,"adcConversions":96,"copServices":128,"counts":{"startup":1376,"clock":13984,"guards":64},"total":15424,"diagnosticSha256":"51be0ea0566f621d35c192c4c6cc1bdc90ab3f8c1d33d0117d224e002e15134f"}

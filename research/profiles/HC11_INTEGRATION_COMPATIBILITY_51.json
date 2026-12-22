@@ -1,0 +1,86 @@
+{
+  "id": "HC11-INTEGRATION-COMPATIBILITY-51",
+  "date": "2026-12-05",
+  "status": "PASS_NATIVE_SELECTED_SYNTHETIC",
+  "scope": "Four historical ordinary synthetic CPU/SCI integration modules on current CPU core; no ECU ROM, external device, physical timing or complete historical manifest run",
+  "node": "v22.16.0",
+  "coreBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+  "source": "ECU-Test-Bench-main.zip (owner Library archive)",
+  "localDirectory": "/tmp/hc11-nominal-integration-93w6btfd",
+  "pins": {
+    "verify_fcc_binary_isr.mjs": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+    "probe_fcc_audited_timing.mjs": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+    "fcc_sci_timed_model.mjs": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+    "fcc_sci_control_model.mjs": "774c3ed1e8a5bfd9641754225ba0b597267df4e7",
+    "fcc_sci_composed_model.mjs": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+    "fcc_sci_clock_bridge.mjs": "79a673fd7045793453dfca70a6cf5a8f0bc709af",
+    "fcc_sci_control_bridge.mjs": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+    "fcc_sci_tx_control.mjs": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+    "fcc_sci_rx_control.mjs": "956ea1b8f6529479dcd665aada957b04b35f6449",
+    "test_fcc_sci_clock_bridge.mjs": "047229c0f9410ebbdad49693180c62050b2afb23",
+    "test_fcc_sci_control_bridge.mjs": "f58f85e621e29c3652834d572c4530ed46e0b875",
+    "test_fcc_sci_composed_cpu.mjs": "8a773952a5ac4f3c4b7a6e1bbd37cb6e7a3f903c",
+    "test_fcc_sci_host_restart.mjs": "4cb52f8e33e51dcde8303f97664defabc1e30e1e"
+  },
+  "verifiedBefore": 13,
+  "verifiedAfter": 13,
+  "results": [
+    {
+      "command": "node test_fcc_sci_clock_bridge.mjs",
+      "checks": 19224,
+      "expectedChecks": 19224,
+      "elapsedSeconds": 0.119645,
+      "stdoutSha256": "b253775fcfe76a79c56c6b08c4b94a999d68dcd1091061dc61a994c3e70b759e",
+      "exitCode": 0,
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "command": "node test_fcc_sci_control_bridge.mjs",
+      "checks": 19260,
+      "expectedChecks": 19260,
+      "elapsedSeconds": 0.118569,
+      "stdoutSha256": "da1e88c79f5a68c9d4eb808125943a97b1940fe4209bcd37ec88146d34d7b567",
+      "exitCode": 0,
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "command": "node test_fcc_sci_composed_cpu.mjs",
+      "checks": 19716,
+      "expectedChecks": 19716,
+      "elapsedSeconds": 0.084285,
+      "stdoutSha256": "cf4fc2f19946368e2feeabcf8c644c47018e3ef1aed539a10249c143ec7f523b",
+      "exitCode": 0,
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "command": "node test_fcc_sci_host_restart.mjs",
+      "checks": 53184,
+      "expectedChecks": 53184,
+      "elapsedSeconds": 0.095463,
+      "stdoutSha256": "05e294b0d4cdb1c8a426fd1c84eebb0827938419046259694f7c8e01a9013dce",
+      "exitCode": 0,
+      "stderr": "",
+      "pass": true
+    }
+  ],
+  "total": {
+    "suites": 4,
+    "checks": 111384,
+    "failures": 0
+  },
+  "relatedEvidence": {
+    "phase95": "HC11-95",
+    "phase95Report": "profiles/HC11_SCI_NOMINAL_MMIO_95.md",
+    "phase95CurrentSourceMatches": 7,
+    "phase95Rerun": false
+  },
+  "limitations": [
+    "Historical SCI/Host manifests still pin old CPU; not edited or executed end to end.",
+    "Selected native tests run directly on verified archived sources, not a Git checkout; no new DNS diagnostic.",
+    "Full integration, real timer/serial IRQ arbitration, electrical/physical timing, optional modes remain open. No new ownership classifications; 30/42, primary evidence unavailable.",
+    "No changes to core, firmware, calibrations, XDF, CI, hardware."
+  ]
+}

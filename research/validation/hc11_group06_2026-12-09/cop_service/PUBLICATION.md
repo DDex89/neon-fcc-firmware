@@ -1,0 +1,7 @@
+# Historical evidence publication — 2026-12-11
+
+Original historical run: 2026-12-09, local reconstructed checkout, commit 8215058b9fc627fec1bf3a408e8877110e07ed25. No new CPU execution or CI invocation in this publication.
+
+The original report, manifest and log were recovered from Library text with their final LF restored; SHA-256 matched the 2026-12-10 group 06 handoff: report 588e2d30fa3c6e132e55cf3f7b78d1bed33e7e1f4a8ed1ce8f67415db183a50c; manifest 33525f43f5a83160782b3536e876467e4e29a371291f23f92f1601707553d299; log ae94c86369e44cf1bb1755941874266df92a0d27bb22aca7a09a1210b1e880d2. Native stdout extracted from the full log with final LF; SHA-256 ae2b40311c880866da5293bb43bdda407ba928f7c047add151eaf42224b94efc matched manifest. All 24 diagnostic fixture hashes and summary fields matched manifest. All 19 source paths, Git blob identities and byte sizes matched the group head 6f53bfe82964f1e56f39830e4759a57c0998c404 and main 16ec7652d186f06c97c6cac65baa664005531e5a. Source SHA-256 values are historical manifest values, not independently recomputed in this publication.
+
+Second run and empty stderr are recorded in the original log; independent repeat stdout/stderr files and original ZIP were not available for raw-byte recovery. Do not count repeats or 11696 reused assertions as new coverage. 570 isolated + 392 integration assertions in the historical scoped synthetic test; 36 isolated and 24 integration cases; no production ROM or silicon qualification. CONFIG remains an external synthetic model input. No stock firmware, common registry or CI changes.

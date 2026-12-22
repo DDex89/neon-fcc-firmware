@@ -1,0 +1,1 @@
+{"registerCases":768,"mapCases":64,"integrationCases":64,"instructions":4064,"resets":64,"cycles":12416,"counts":{"register":4609,"map":66081,"integration":640,"clock":8448,"guards":167},"totalChecks":79945,"diagnosticSha256":"81e7dadefe7fb55d6cd8a64b5acc6eb4b27983920d036d041c517ddf00411ec8"}

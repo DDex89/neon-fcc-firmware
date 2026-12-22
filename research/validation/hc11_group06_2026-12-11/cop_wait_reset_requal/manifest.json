@@ -1,0 +1,68 @@
+{
+  "id": "HC11-G6-COP-WAIT-RESET-REQUAL-20261211",
+  "status": "NATIVE PASS (synthetic, scoped)",
+  "base": "5be24189fb55fa0c331d54de478d86b32fe9c199",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "architecture": "x86_64",
+    "os": "Linux"
+  },
+  "sources": {
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    },
+    "tools/probe_fcc_audited_timing.mjs": {
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+    },
+    "tools/hc11e_cop_expiry_fixture_requal_20261211.mjs": {
+      "gitBlob": "90829485be78db72945cb6b8688a71d9b88e1fc6",
+      "sha256": "d1ad406a00dafa62564fc06bd73001fc2a99b49fdfbd643383850e0d4a4a4f62"
+    },
+    "tools/test_hc11e_cop_wait_reset_requal_20261211.mjs": {
+      "gitBlob": "170eae5c77598029201e64640b7620a30102656d",
+      "sha256": "587ba16c01d6667c75ed2b6314fb36fa7ff35bcb72f73dc51135a6e46e5887ad"
+    }
+  },
+  "command": "node tools/test_hc11e_cop_wait_reset_requal_20261211.mjs",
+  "syntaxChecks": 2,
+  "trial": {
+    "exit": 0,
+    "excluded": true
+  },
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutSha256": "710fdfe9092e87a1c127240a65e6d704f84adff4f48756c3d06e881b0b2732ac",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutSha256": "710fdfe9092e87a1c127240a65e6d704f84adff4f48756c3d06e881b0b2732ac",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "isolatedCases": 12,
+    "integrationCases": 5,
+    "resets": 5,
+    "instructions": 15,
+    "waitCycles": 2850755,
+    "checks": {
+      "isolated": 61,
+      "integration": 75,
+      "reusedClock": 115,
+      "guards": 18
+    },
+    "totalChecks": 269
+  },
+  "historicalEvidence": "validation/hc11_group06_2026-12-09/cop_wait_reset",
+  "accounting": "requalification; overlap with historical cases; not additive unique coverage",
+  "scope": "expiry-only synthetic host policy; explicit RESET handoff; no hardware or stock ROM qualification"
+}

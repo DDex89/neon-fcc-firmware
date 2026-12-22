@@ -1,0 +1,182 @@
+[
+  {
+    "part": 5007033,
+    "rpm": 1000,
+    "batteryAdcRaw": 147,
+    "error": null,
+    "main": 93,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 1129,
+      "early": 0,
+      "aborts": 2
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5007033,
+    "rpm": 1000,
+    "batteryAdcRaw": 170,
+    "error": null,
+    "main": 93,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 1124,
+      "early": 0,
+      "aborts": 3
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5007033,
+    "rpm": 1000,
+    "batteryAdcRaw": 190,
+    "error": null,
+    "main": 93,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 1124,
+      "early": 0,
+      "aborts": 3
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5007033,
+    "rpm": 1200,
+    "batteryAdcRaw": 147,
+    "error": null,
+    "main": 76,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 974,
+      "early": 0,
+      "aborts": 1
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5007033,
+    "rpm": 1200,
+    "batteryAdcRaw": 170,
+    "error": null,
+    "main": 76,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 972,
+      "early": 0,
+      "aborts": 1
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5007033,
+    "rpm": 1200,
+    "batteryAdcRaw": 190,
+    "error": null,
+    "main": 76,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 972,
+      "early": 0,
+      "aborts": 1
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5269718,
+    "rpm": 1000,
+    "batteryAdcRaw": 147,
+    "error": null,
+    "main": 92,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 1129,
+      "early": 0,
+      "aborts": 2
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5269718,
+    "rpm": 1000,
+    "batteryAdcRaw": 170,
+    "error": null,
+    "main": 92,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 1129,
+      "early": 0,
+      "aborts": 2
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5269718,
+    "rpm": 1000,
+    "batteryAdcRaw": 190,
+    "error": null,
+    "main": 92,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 1129,
+      "early": 0,
+      "aborts": 2
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5269718,
+    "rpm": 1200,
+    "batteryAdcRaw": 147,
+    "error": null,
+    "main": 76,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 976,
+      "early": 0,
+      "aborts": 1
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5269718,
+    "rpm": 1200,
+    "batteryAdcRaw": 170,
+    "error": null,
+    "main": 77,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 975,
+      "early": 0,
+      "aborts": 1
+    },
+    "modeledDivisionEvents": 0
+  },
+  {
+    "part": 5269718,
+    "rpm": 1200,
+    "batteryAdcRaw": 190,
+    "error": null,
+    "main": 76,
+    "phase": 128,
+    "wrong": 0,
+    "adc": {
+      "conversions": 975,
+      "early": 0,
+      "aborts": 1
+    },
+    "modeledDivisionEvents": 0
+  }
+]

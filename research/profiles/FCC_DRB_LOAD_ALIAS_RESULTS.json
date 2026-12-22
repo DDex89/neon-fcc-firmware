@@ -1,0 +1,87 @@
+{
+  "checks": 1536,
+  "cases": 512,
+  "iso": [
+    {
+      "index": 0,
+      "target": 6962
+    },
+    {
+      "index": 1,
+      "target": 7031
+    },
+    {
+      "index": 2,
+      "target": 7087
+    },
+    {
+      "index": 3,
+      "target": 7153
+    },
+    {
+      "index": 4,
+      "target": 7252
+    },
+    {
+      "index": 5,
+      "target": 7261
+    },
+    {
+      "index": 6,
+      "target": 7307
+    },
+    {
+      "index": 7,
+      "target": 7316
+    },
+    {
+      "index": 8,
+      "target": 7336
+    },
+    {
+      "index": 9,
+      "target": 7345
+    },
+    {
+      "index": 10,
+      "target": 7365
+    },
+    {
+      "index": 11,
+      "target": 7385
+    },
+    {
+      "index": 12,
+      "target": 7430
+    },
+    {
+      "index": 13,
+      "target": 7439
+    },
+    {
+      "index": 14,
+      "target": 7460
+    },
+    {
+      "index": 15,
+      "target": 7480
+    },
+    {
+      "index": 16,
+      "target": 7526
+    },
+    {
+      "index": 17,
+      "target": 7619
+    }
+  ],
+  "fastda": {
+    "count": 95,
+    "matches043c": []
+  },
+  "fastdax": {
+    "rawIndexDomain": 256,
+    "matches043c": []
+  },
+  "scope": "selected instruction suffixes, synthetic RAM, no full serial reception or physical link; raw table scan not proof of reachability"
+}

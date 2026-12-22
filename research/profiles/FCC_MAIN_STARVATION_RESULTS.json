@@ -1,0 +1,1123 @@
+[
+  {
+    "name": "masked",
+    "opt": {
+      "rpm": 6000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000,
+      "timerOrder": "clearWins",
+      "captureIdentity": "read",
+      "nestedAllowed": null
+    },
+    "error": null,
+    "elapsed": 1600000,
+    "load": 81.792625,
+    "phase": 32,
+    "drops": 0,
+    "loss": {},
+    "service": {
+      "ASD": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 3686,
+        "endAge": 64620,
+        "windowGap": 80094
+      },
+      "Fan": {
+        "count": 21,
+        "maxBetween": 80211,
+        "firstWait": 1895,
+        "endAge": 75083,
+        "windowGap": 80211
+      },
+      "O2": {
+        "count": 21,
+        "maxBetween": 85058,
+        "firstWait": 15616,
+        "endAge": 44062,
+        "windowGap": 85058
+      },
+      "EngineCutout": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 19437,
+        "endAge": 35347,
+        "windowGap": 80094
+      },
+      "FuelModifiers": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 25035,
+        "endAge": 34698,
+        "windowGap": 80094
+      },
+      "MainProgramLoop": {
+        "count": 21,
+        "maxBetween": 80211,
+        "firstWait": 45800,
+        "endAge": 5299,
+        "windowGap": 80211
+      },
+      "MainSubLoop": {
+        "count": 21,
+        "maxBetween": 80211,
+        "firstWait": 45806,
+        "endAge": 5293,
+        "windowGap": 80211
+      },
+      "SubLoopA": {
+        "count": 11,
+        "maxBetween": 159692,
+        "firstWait": 45427,
+        "endAge": 13866,
+        "windowGap": 159692
+      },
+      "SubLoopB": {
+        "count": 5,
+        "maxBetween": 318909,
+        "firstWait": 114444,
+        "endAge": 245249,
+        "windowGap": 318909
+      },
+      "SubLoopC": {
+        "count": 3,
+        "maxBetween": 621127,
+        "firstWait": 264750,
+        "endAge": 94047,
+        "windowGap": 621127
+      },
+      "SubLoopD": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 574867,
+        "endAge": 1025133,
+        "windowGap": 1025133
+      },
+      "SubLoopE": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 1195379,
+        "endAge": 404621,
+        "windowGap": 1195379
+      },
+      "SubLoopF": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1600000,
+        "endAge": null,
+        "windowGap": 1600000
+      },
+      "SubLoopG": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1600000,
+        "endAge": null,
+        "windowGap": 1600000
+      },
+      "SubLoopH": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1600000,
+        "endAge": null,
+        "windowGap": 1600000
+      },
+      "SparkAdvance": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 3770,
+        "endAge": 64536,
+        "windowGap": 80094
+      },
+      "KnockRetard": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 35789,
+        "endAge": 15437,
+        "windowGap": 80094
+      },
+      "TPS_ADC": {
+        "count": 21,
+        "maxBetween": 80192,
+        "firstWait": 49417,
+        "endAge": 4891,
+        "windowGap": 80192
+      },
+      "Throttle": {
+        "count": 21,
+        "maxBetween": 85170,
+        "firstWait": 54447,
+        "endAge": 4590,
+        "windowGap": 85170
+      },
+      "BARO": {
+        "count": 21,
+        "maxBetween": 80204,
+        "firstWait": 54688,
+        "endAge": 4365,
+        "windowGap": 80204
+      },
+      "LoopCounters": {
+        "count": 21,
+        "maxBetween": 80223,
+        "firstWait": 45292,
+        "endAge": 14001,
+        "windowGap": 80223
+      }
+    },
+    "cop": {
+      "count": 221,
+      "maxBetween": 10385,
+      "firstWait": 16071,
+      "endAge": 3547,
+      "windowGap": 16071,
+      "owners": {
+        "0": 63,
+        "ffee": 158
+      },
+      "crossOwner": 0
+    },
+    "raw": 48922,
+    "adc": {
+      "conversions": 1061,
+      "early": 0,
+      "aborts": 0
+    }
+  },
+  {
+    "name": "ckpCmp",
+    "opt": {
+      "rpm": 6000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000,
+      "timerOrder": "clearWins",
+      "captureIdentity": "read",
+      "nestedAllowed": [
+        65518,
+        65498
+      ]
+    },
+    "error": null,
+    "elapsed": 1600000,
+    "load": 81.792625,
+    "phase": 32,
+    "drops": 0,
+    "loss": {},
+    "service": {
+      "ASD": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 3686,
+        "endAge": 64620,
+        "windowGap": 80094
+      },
+      "Fan": {
+        "count": 21,
+        "maxBetween": 80211,
+        "firstWait": 1895,
+        "endAge": 75083,
+        "windowGap": 80211
+      },
+      "O2": {
+        "count": 21,
+        "maxBetween": 85058,
+        "firstWait": 15616,
+        "endAge": 44062,
+        "windowGap": 85058
+      },
+      "EngineCutout": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 19437,
+        "endAge": 35347,
+        "windowGap": 80094
+      },
+      "FuelModifiers": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 25035,
+        "endAge": 34698,
+        "windowGap": 80094
+      },
+      "MainProgramLoop": {
+        "count": 21,
+        "maxBetween": 80211,
+        "firstWait": 45800,
+        "endAge": 5299,
+        "windowGap": 80211
+      },
+      "MainSubLoop": {
+        "count": 21,
+        "maxBetween": 80211,
+        "firstWait": 45806,
+        "endAge": 5293,
+        "windowGap": 80211
+      },
+      "SubLoopA": {
+        "count": 11,
+        "maxBetween": 159692,
+        "firstWait": 45427,
+        "endAge": 13866,
+        "windowGap": 159692
+      },
+      "SubLoopB": {
+        "count": 5,
+        "maxBetween": 318909,
+        "firstWait": 114444,
+        "endAge": 245249,
+        "windowGap": 318909
+      },
+      "SubLoopC": {
+        "count": 3,
+        "maxBetween": 621127,
+        "firstWait": 264750,
+        "endAge": 94047,
+        "windowGap": 621127
+      },
+      "SubLoopD": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 574867,
+        "endAge": 1025133,
+        "windowGap": 1025133
+      },
+      "SubLoopE": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 1195379,
+        "endAge": 404621,
+        "windowGap": 1195379
+      },
+      "SubLoopF": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1600000,
+        "endAge": null,
+        "windowGap": 1600000
+      },
+      "SubLoopG": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1600000,
+        "endAge": null,
+        "windowGap": 1600000
+      },
+      "SubLoopH": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1600000,
+        "endAge": null,
+        "windowGap": 1600000
+      },
+      "SparkAdvance": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 3770,
+        "endAge": 64536,
+        "windowGap": 80094
+      },
+      "KnockRetard": {
+        "count": 21,
+        "maxBetween": 80094,
+        "firstWait": 35789,
+        "endAge": 15437,
+        "windowGap": 80094
+      },
+      "TPS_ADC": {
+        "count": 21,
+        "maxBetween": 80192,
+        "firstWait": 49417,
+        "endAge": 4891,
+        "windowGap": 80192
+      },
+      "Throttle": {
+        "count": 21,
+        "maxBetween": 85170,
+        "firstWait": 54447,
+        "endAge": 4590,
+        "windowGap": 85170
+      },
+      "BARO": {
+        "count": 21,
+        "maxBetween": 80204,
+        "firstWait": 54688,
+        "endAge": 4365,
+        "windowGap": 80204
+      },
+      "LoopCounters": {
+        "count": 21,
+        "maxBetween": 80223,
+        "firstWait": 45292,
+        "endAge": 14001,
+        "windowGap": 80223
+      }
+    },
+    "cop": {
+      "count": 221,
+      "maxBetween": 10385,
+      "firstWait": 16071,
+      "endAge": 3547,
+      "windowGap": 16071,
+      "owners": {
+        "0": 63,
+        "ffee": 158
+      },
+      "crossOwner": 0
+    },
+    "raw": 48922,
+    "adc": {
+      "conversions": 1061,
+      "early": 0,
+      "aborts": 0
+    }
+  },
+  {
+    "name": "masked",
+    "opt": {
+      "rpm": 6600,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000,
+      "timerOrder": "clearWins",
+      "captureIdentity": "read",
+      "nestedAllowed": null
+    },
+    "error": null,
+    "elapsed": 1454545,
+    "load": 89.95232186010058,
+    "phase": 32,
+    "drops": 0,
+    "loss": {},
+    "service": {
+      "ASD": {
+        "count": 10,
+        "maxBetween": 273329,
+        "firstWait": 3686,
+        "endAge": 67132,
+        "windowGap": 273329
+      },
+      "Fan": {
+        "count": 10,
+        "maxBetween": 281746,
+        "firstWait": 1895,
+        "endAge": 76980,
+        "windowGap": 281746
+      },
+      "O2": {
+        "count": 10,
+        "maxBetween": 273011,
+        "firstWait": 23630,
+        "endAge": 22161,
+        "windowGap": 273011
+      },
+      "EngineCutout": {
+        "count": 10,
+        "maxBetween": 281218,
+        "firstWait": 32327,
+        "endAge": 13357,
+        "windowGap": 281218
+      },
+      "FuelModifiers": {
+        "count": 10,
+        "maxBetween": 273033,
+        "firstWait": 41005,
+        "endAge": 12708,
+        "windowGap": 273033
+      },
+      "MainProgramLoop": {
+        "count": 9,
+        "maxBetween": 290265,
+        "firstWait": 77883,
+        "endAge": 95307,
+        "windowGap": 290265
+      },
+      "MainSubLoop": {
+        "count": 9,
+        "maxBetween": 290265,
+        "firstWait": 77889,
+        "endAge": 95301,
+        "windowGap": 290265
+      },
+      "SubLoopA": {
+        "count": 5,
+        "maxBetween": 291185,
+        "firstWait": 77510,
+        "endAge": 239951,
+        "windowGap": 291185
+      },
+      "SubLoopB": {
+        "count": 2,
+        "maxBetween": 573045,
+        "firstWait": 204795,
+        "endAge": 676705,
+        "windowGap": 676705
+      },
+      "SubLoopC": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 487155,
+        "endAge": 967390,
+        "windowGap": 967390
+      },
+      "SubLoopD": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 1068737,
+        "endAge": 385808,
+        "windowGap": 1068737
+      },
+      "SubLoopE": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1454545,
+        "endAge": null,
+        "windowGap": 1454545
+      },
+      "SubLoopF": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1454545,
+        "endAge": null,
+        "windowGap": 1454545
+      },
+      "SubLoopG": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1454545,
+        "endAge": null,
+        "windowGap": 1454545
+      },
+      "SubLoopH": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1454545,
+        "endAge": null,
+        "windowGap": 1454545
+      },
+      "SparkAdvance": {
+        "count": 10,
+        "maxBetween": 281497,
+        "firstWait": 3770,
+        "endAge": 58880,
+        "windowGap": 281497
+      },
+      "KnockRetard": {
+        "count": 9,
+        "maxBetween": 153898,
+        "firstWait": 59894,
+        "endAge": 249793,
+        "windowGap": 249793
+      },
+      "TPS_ADC": {
+        "count": 9,
+        "maxBetween": 281974,
+        "firstWait": 78272,
+        "endAge": 94918,
+        "windowGap": 281974
+      },
+      "Throttle": {
+        "count": 9,
+        "maxBetween": 281962,
+        "firstWait": 86530,
+        "endAge": 94617,
+        "windowGap": 281962
+      },
+      "BARO": {
+        "count": 9,
+        "maxBetween": 290197,
+        "firstWait": 86771,
+        "endAge": 86157,
+        "windowGap": 290197
+      },
+      "LoopCounters": {
+        "count": 9,
+        "maxBetween": 153848,
+        "firstWait": 77375,
+        "endAge": 240086,
+        "windowGap": 240086
+      }
+    },
+    "cop": {
+      "count": 186,
+      "maxBetween": 9098,
+      "firstWait": 24071,
+      "endAge": 3200,
+      "windowGap": 24071,
+      "owners": {
+        "0": 28,
+        "ffee": 158
+      },
+      "crossOwner": 0
+    },
+    "raw": 53762,
+    "adc": {
+      "conversions": 1022,
+      "early": 0,
+      "aborts": 1
+    }
+  },
+  {
+    "name": "ckpCmp",
+    "opt": {
+      "rpm": 6600,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000,
+      "timerOrder": "clearWins",
+      "captureIdentity": "read",
+      "nestedAllowed": [
+        65518,
+        65498
+      ]
+    },
+    "error": null,
+    "elapsed": 1454545,
+    "load": 89.96332186353808,
+    "phase": 32,
+    "drops": 0,
+    "loss": {},
+    "service": {
+      "ASD": {
+        "count": 10,
+        "maxBetween": 273175,
+        "firstWait": 3686,
+        "endAge": 67127,
+        "windowGap": 273175
+      },
+      "Fan": {
+        "count": 10,
+        "maxBetween": 281592,
+        "firstWait": 1895,
+        "endAge": 76975,
+        "windowGap": 281592
+      },
+      "O2": {
+        "count": 10,
+        "maxBetween": 272803,
+        "firstWait": 23624,
+        "endAge": 22210,
+        "windowGap": 272803
+      },
+      "EngineCutout": {
+        "count": 10,
+        "maxBetween": 281010,
+        "firstWait": 32357,
+        "endAge": 13406,
+        "windowGap": 281010
+      },
+      "FuelModifiers": {
+        "count": 10,
+        "maxBetween": 272825,
+        "firstWait": 41071,
+        "endAge": 12757,
+        "windowGap": 272825
+      },
+      "MainProgramLoop": {
+        "count": 9,
+        "maxBetween": 290111,
+        "firstWait": 78085,
+        "endAge": 95302,
+        "windowGap": 290111
+      },
+      "MainSubLoop": {
+        "count": 9,
+        "maxBetween": 290111,
+        "firstWait": 78091,
+        "endAge": 95296,
+        "windowGap": 290111
+      },
+      "SubLoopA": {
+        "count": 5,
+        "maxBetween": 299455,
+        "firstWait": 77712,
+        "endAge": 231522,
+        "windowGap": 299455
+      },
+      "SubLoopB": {
+        "count": 2,
+        "maxBetween": 573045,
+        "firstWait": 204954,
+        "endAge": 676546,
+        "windowGap": 676546
+      },
+      "SubLoopC": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 487314,
+        "endAge": 967231,
+        "windowGap": 967231
+      },
+      "SubLoopD": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 1068896,
+        "endAge": 385649,
+        "windowGap": 1068896
+      },
+      "SubLoopE": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1454545,
+        "endAge": null,
+        "windowGap": 1454545
+      },
+      "SubLoopF": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1454545,
+        "endAge": null,
+        "windowGap": 1454545
+      },
+      "SubLoopG": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1454545,
+        "endAge": null,
+        "windowGap": 1454545
+      },
+      "SubLoopH": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1454545,
+        "endAge": null,
+        "windowGap": 1454545
+      },
+      "SparkAdvance": {
+        "count": 10,
+        "maxBetween": 281343,
+        "firstWait": 3770,
+        "endAge": 58875,
+        "windowGap": 281343
+      },
+      "KnockRetard": {
+        "count": 9,
+        "maxBetween": 153898,
+        "firstWait": 60032,
+        "endAge": 249634,
+        "windowGap": 249634
+      },
+      "TPS_ADC": {
+        "count": 9,
+        "maxBetween": 281820,
+        "firstWait": 86467,
+        "endAge": 94913,
+        "windowGap": 281820
+      },
+      "Throttle": {
+        "count": 9,
+        "maxBetween": 281808,
+        "firstWait": 86768,
+        "endAge": 94612,
+        "windowGap": 281808
+      },
+      "BARO": {
+        "count": 9,
+        "maxBetween": 281769,
+        "firstWait": 87009,
+        "endAge": 86152,
+        "windowGap": 281769
+      },
+      "LoopCounters": {
+        "count": 9,
+        "maxBetween": 145920,
+        "firstWait": 77577,
+        "endAge": 239927,
+        "windowGap": 239927
+      }
+    },
+    "cop": {
+      "count": 186,
+      "maxBetween": 9100,
+      "firstWait": 24073,
+      "endAge": 3201,
+      "windowGap": 24073,
+      "owners": {
+        "0": 28,
+        "ffee": 158
+      },
+      "crossOwner": 0
+    },
+    "raw": 53762,
+    "adc": {
+      "conversions": 1023,
+      "early": 0,
+      "aborts": 0
+    }
+  },
+  {
+    "name": "masked",
+    "opt": {
+      "rpm": 8000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000,
+      "timerOrder": "clearWins",
+      "captureIdentity": "read",
+      "nestedAllowed": null
+    },
+    "error": null,
+    "elapsed": 1200000,
+    "load": 96.38233333333334,
+    "phase": 32,
+    "drops": 0,
+    "loss": {
+      "IC1": 1
+    },
+    "service": {
+      "ASD": {
+        "count": 3,
+        "maxBetween": 555074,
+        "firstWait": 3686,
+        "endAge": 250608,
+        "windowGap": 555074
+      },
+      "Fan": {
+        "count": 3,
+        "maxBetween": 540284,
+        "firstWait": 1895,
+        "endAge": 317950,
+        "windowGap": 540284
+      },
+      "O2": {
+        "count": 3,
+        "maxBetween": 569974,
+        "firstWait": 11127,
+        "endAge": 115426,
+        "windowGap": 569974
+      },
+      "EngineCutout": {
+        "count": 3,
+        "maxBetween": 577461,
+        "firstWait": 11721,
+        "endAge": 100437,
+        "windowGap": 577461
+      },
+      "FuelModifiers": {
+        "count": 3,
+        "maxBetween": 565037,
+        "firstWait": 27102,
+        "endAge": 82915,
+        "windowGap": 565037
+      },
+      "MainProgramLoop": {
+        "count": 2,
+        "maxBetween": 554790,
+        "firstWait": 281957,
+        "endAge": 363253,
+        "windowGap": 554790
+      },
+      "MainSubLoop": {
+        "count": 2,
+        "maxBetween": 554790,
+        "firstWait": 281963,
+        "endAge": 363247,
+        "windowGap": 554790
+      },
+      "SubLoopA": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 176843,
+        "endAge": 1023157,
+        "windowGap": 1023157
+      },
+      "SubLoopB": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 701673,
+        "endAge": 498327,
+        "windowGap": 701673
+      },
+      "SubLoopC": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopD": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopE": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopF": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopG": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopH": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SparkAdvance": {
+        "count": 3,
+        "maxBetween": 555074,
+        "firstWait": 3770,
+        "endAge": 250524,
+        "windowGap": 555074
+      },
+      "KnockRetard": {
+        "count": 3,
+        "maxBetween": 539808,
+        "firstWait": 117102,
+        "endAge": 10406,
+        "windowGap": 539808
+      },
+      "TPS_ADC": {
+        "count": 2,
+        "maxBetween": 542703,
+        "firstWait": 296891,
+        "endAge": 360406,
+        "windowGap": 542703
+      },
+      "Throttle": {
+        "count": 2,
+        "maxBetween": 540256,
+        "firstWait": 304305,
+        "endAge": 355439,
+        "windowGap": 540256
+      },
+      "BARO": {
+        "count": 2,
+        "maxBetween": 554819,
+        "firstWait": 304546,
+        "endAge": 340635,
+        "windowGap": 554819
+      },
+      "LoopCounters": {
+        "count": 2,
+        "maxBetween": 535109,
+        "firstWait": 162000,
+        "endAge": 502891,
+        "windowGap": 535109
+      }
+    },
+    "cop": {
+      "count": 165,
+      "maxBetween": 8606,
+      "firstWait": 11582,
+      "endAge": 2591,
+      "windowGap": 11582,
+      "owners": {
+        "0": 7,
+        "ffee": 158
+      },
+      "crossOwner": 0
+    },
+    "raw": 65203,
+    "adc": {
+      "conversions": 789,
+      "early": 0,
+      "aborts": 1
+    }
+  },
+  {
+    "name": "ckpCmp",
+    "opt": {
+      "rpm": 8000,
+      "start": 0,
+      "cycles": 40,
+      "drain": 6000,
+      "timerOrder": "clearWins",
+      "captureIdentity": "read",
+      "nestedAllowed": [
+        65518,
+        65498
+      ]
+    },
+    "error": null,
+    "elapsed": 1200000,
+    "load": 96.35366666666667,
+    "phase": 32,
+    "drops": 0,
+    "loss": {},
+    "service": {
+      "ASD": {
+        "count": 3,
+        "maxBetween": 525042,
+        "firstWait": 3686,
+        "endAge": 220406,
+        "windowGap": 525042
+      },
+      "Fan": {
+        "count": 3,
+        "maxBetween": 550023,
+        "firstWait": 1895,
+        "endAge": 262934,
+        "windowGap": 550023
+      },
+      "O2": {
+        "count": 3,
+        "maxBetween": 502693,
+        "firstWait": 109156,
+        "endAge": 115472,
+        "windowGap": 502693
+      },
+      "EngineCutout": {
+        "count": 3,
+        "maxBetween": 487621,
+        "firstWait": 139392,
+        "endAge": 100443,
+        "windowGap": 487621
+      },
+      "FuelModifiers": {
+        "count": 3,
+        "maxBetween": 480170,
+        "firstWait": 161817,
+        "endAge": 85439,
+        "windowGap": 480170
+      },
+      "MainProgramLoop": {
+        "count": 2,
+        "maxBetween": 547825,
+        "firstWait": 341716,
+        "endAge": 310459,
+        "windowGap": 547825
+      },
+      "MainSubLoop": {
+        "count": 2,
+        "maxBetween": 547825,
+        "firstWait": 341722,
+        "endAge": 310453,
+        "windowGap": 547825
+      },
+      "SubLoopA": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 326822,
+        "endAge": 873178,
+        "windowGap": 873178
+      },
+      "SubLoopB": {
+        "count": 1,
+        "maxBetween": 0,
+        "firstWait": 754599,
+        "endAge": 445401,
+        "windowGap": 754599
+      },
+      "SubLoopC": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopD": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopE": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopF": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopG": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SubLoopH": {
+        "count": 0,
+        "maxBetween": 0,
+        "firstWait": 1200000,
+        "endAge": null,
+        "windowGap": 1200000
+      },
+      "SparkAdvance": {
+        "count": 3,
+        "maxBetween": 517531,
+        "firstWait": 3770,
+        "endAge": 213205,
+        "windowGap": 517531
+      },
+      "KnockRetard": {
+        "count": 3,
+        "maxBetween": 472506,
+        "firstWait": 266953,
+        "endAge": 10415,
+        "windowGap": 472506
+      },
+      "TPS_ADC": {
+        "count": 2,
+        "maxBetween": 554944,
+        "firstWait": 342105,
+        "endAge": 302951,
+        "windowGap": 554944
+      },
+      "Throttle": {
+        "count": 2,
+        "maxBetween": 555066,
+        "firstWait": 349517,
+        "endAge": 295417,
+        "windowGap": 555066
+      },
+      "BARO": {
+        "count": 2,
+        "maxBetween": 547583,
+        "firstWait": 364320,
+        "endAge": 288097,
+        "windowGap": 547583
+      },
+      "LoopCounters": {
+        "count": 2,
+        "maxBetween": 429985,
+        "firstWait": 319577,
+        "endAge": 450438,
+        "windowGap": 450438
+      }
+    },
+    "cop": {
+      "count": 165,
+      "maxBetween": 7872,
+      "firstWait": 19909,
+      "endAge": 2592,
+      "windowGap": 19909,
+      "owners": {
+        "0": 7,
+        "ffee": 158
+      },
+      "crossOwner": 0
+    },
+    "raw": 65203,
+    "adc": {
+      "conversions": 777,
+      "early": 0,
+      "aborts": 1
+    }
+  }
+]

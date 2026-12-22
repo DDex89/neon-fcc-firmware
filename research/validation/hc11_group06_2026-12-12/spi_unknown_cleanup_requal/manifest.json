@@ -1,0 +1,135 @@
+{
+  "id": "HC11-G7-SPI-UNKNOWN-CLEANUP-REQUAL-20261212",
+  "status": "NATIVE PASS scoped",
+  "executionBase": "61824801ed66a06b77e9e336b6873c3caab5ab0c",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "provenance": "Actual Node execution in local analysis container. Dependencies recovered from user HC11_LOCAL_RECOVERY_20261211_181349_931927.zip and two GitHub source files transcribed with matching Git blob and SHA-256. No full GitHub checkout; all 14 dependency identities checked against pinned tree.",
+  "sources": {
+    "tools/hc11e_spi_unknown_cleanup_requal_20261212.mjs": {
+      "gitBlob": "5806ac75b23f233ef79dc93cf7abf24c5bf15048",
+      "sha256": "c224642f08c969a4a58fbaa6b6d412f36c842565db644f72e86d0afe2606bc12"
+    },
+    "tools/test_hc11_spi_unknown_cleanup_requal_20261212.mjs": {
+      "gitBlob": "559298eb053ae913f8a5d50475cc2a56700fe6ab",
+      "sha256": "43fc7474a30239361969fb3815c60edd334c846e19f5f266c58a82f05b78e94e"
+    },
+    "tools/hc11e_reset_peripheral_epoch.mjs": {
+      "gitBlob": "071fe842ba8c82530c8e3682abc3a0e0dc13141c",
+      "sha256": "ca043efe06d6855aad67ce9978f7209fdf3504b5de3fb1e9f56d0775ab7c77eb"
+    },
+    "tools/hc11e_spi_address_bus.mjs": {
+      "gitBlob": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "sha256": "b5c8e547b8856f4b3f56236c1a064dc80487fa79f84a8e97830631e882b2ddbf"
+    },
+    "tools/fcc_sci_composed_model.mjs": {
+      "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "sha256": "3bdcb336077d76c1b144fdb2eda5883627fed9278ac3382c8e77fa6e73acb01e"
+    },
+    "tools/fcc_sci_control_bridge.mjs": {
+      "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "sha256": "54163e36188dacbd3a073e4e46394b68e756885e6c114ece387eb0fb9c870033"
+    },
+    "tools/fcc_sci_rx_control.mjs": {
+      "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "sha256": "8a50c57889169f472a2eee9214f5b2648ac7915c2859b8049d0fbb8189397799"
+    },
+    "tools/fcc_sci_timed_model.mjs": {
+      "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "sha256": "a56c2eebe41005b56f07e6bf4056dd9f59cd63d216a980191779cb1dc9f30b5f"
+    },
+    "tools/fcc_sci_tx_control.mjs": {
+      "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "sha256": "730b23285ec52510265fd44a4abff1c730d08b8a92dacad08f2a6633e68b6c9f"
+    },
+    "tools/generic_spi_clock_bridge.mjs": {
+      "gitBlob": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "sha256": "b141f089b75ca036cf08da706ab8824d5e192e32a0326ca74dd474145ab6ef29"
+    },
+    "tools/generic_spi_controller.mjs": {
+      "gitBlob": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "sha256": "8a52908e679b5b249b65319c656955f146b131f99d956f819dbecf4d31c00b53"
+    },
+    "tools/hc11e_spi_nominal_adapter.mjs": {
+      "gitBlob": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "sha256": "954a626dca2635c55b84f2bc80acee35c8732ec137dd991e22d47d06eaae3fc0"
+    },
+    "tools/hc11e_spi_nominal_reference.mjs": {
+      "gitBlob": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "sha256": "e0d5e783e29bde719ce4c0fac3cdc7362a7fda21f61324fe144d1ad7be72fcf7"
+    },
+    "tools/hc11e_spi_register_fixture.mjs": {
+      "gitBlob": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "sha256": "6f3729f47d931c1ef7e84241160e8535a5ac0f983518ae816aab63f67ade4145"
+    },
+    "tools/probe_fcc_audited_timing.mjs": {
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+    },
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    }
+  },
+  "command": "node tools/test_hc11_spi_unknown_cleanup_requal_20261212.mjs",
+  "syntaxChecks": 16,
+  "trial": {
+    "exit": 0,
+    "excluded": true
+  },
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutBytes": 269,
+      "stdoutSha256": "5b375af7d1e2037eb760d3412ffc2690ce598856ee2b4d113c49e247371c60d8",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutBytes": 269,
+      "stdoutSha256": "5b375af7d1e2037eb760d3412ffc2690ce598856ee2b4d113c49e247371c60d8",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "witnessCases": 256,
+    "cpuCases": 512,
+    "unknownReads": 512,
+    "frames": 512,
+    "instructions": 11264,
+    "cycles": 33792,
+    "counts": {
+      "isolated": 2579,
+      "guards": 777,
+      "cpu": 4094,
+      "clock": 11264
+    },
+    "total": 18714,
+    "diagnosticSha256": "953ea919066e5203cdaf5d5e11a5a184091d25bfda135030b9aaea0fa590ea37"
+  },
+  "historical": {
+    "id": "HC11-G7-SPI-UNKNOWN-CLEANUP-20261210",
+    "basis": "original report and manifest inspected in preceding Frame Cleanup step; original archive not independently reverified",
+    "isolatedRuns": 2,
+    "assertionsPerRun": 27661,
+    "finalChecks": 55322,
+    "stdoutSha256": "274d0e2d449c5dc2d7f8dfcc8bdc3c2b7c565fe5d5bc9cc9151e141819a0a4f7",
+    "frameCleanupAndStrictReplays": "already accounted in preceding frame cleanup package; not added again"
+  },
+  "accounting": {
+    "historicalFinalChecks": 55322,
+    "newFinalChecks": 37428,
+    "combinedFinalChecks": 92750,
+    "uniqueCoverage": "not computed; repeated and reused checks overlap",
+    "trialExcluded": true
+  },
+  "scope": "Explicit host PC-scoped authorization in CPU test; unknown idle no pending completion, preceding status read, valid byte witness only. Preserve strict known path and unknown backing state. Full RAM SHA-256, CPU and peripheral equality for all witnesses within each BAUD policy. No automatic taint propagation, WCOL/MODF, actual ROM, physical I/O or general busy/unknown semantics. Separate generic adapter; previous frame wrapper unchanged."
+}

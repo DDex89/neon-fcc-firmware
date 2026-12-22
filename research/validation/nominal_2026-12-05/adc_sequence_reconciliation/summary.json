@@ -1,0 +1,83 @@
+{
+  "sourcePin": "fd9925ddb1a6a783437512abdc8efa602c26c27e",
+  "sourcePath": "validation/nominal_2026-12-05/stock_adc_observe/results.json",
+  "total": {
+    "runs": 12,
+    "completedSequences": 12608,
+    "restartedSequences": 20,
+    "completedResultSlots": 50432,
+    "earlyReads": 0,
+    "restartShareOfRecordedOutcomesPct": 0.15837820715869497,
+    "runsWithRestarts": 12
+  },
+  "byRPM": {
+    "1000": {
+      "runs": 6,
+      "completedSequences": 6764,
+      "restartedSequences": 14,
+      "completedResultSlots": 27056,
+      "earlyReads": 0,
+      "restartShareOfRecordedOutcomesPct": 0.20655060489820007,
+      "runsWithRestarts": 6
+    },
+    "1200": {
+      "runs": 6,
+      "completedSequences": 5844,
+      "restartedSequences": 6,
+      "completedResultSlots": 23376,
+      "earlyReads": 0,
+      "restartShareOfRecordedOutcomesPct": 0.10256410256410256,
+      "runsWithRestarts": 6
+    }
+  },
+  "byROM": {
+    "5007033": {
+      "runs": 6,
+      "completedSequences": 6295,
+      "restartedSequences": 11,
+      "completedResultSlots": 25180,
+      "earlyReads": 0,
+      "restartShareOfRecordedOutcomesPct": 0.1744370440849984,
+      "runsWithRestarts": 6
+    },
+    "5269718": {
+      "runs": 6,
+      "completedSequences": 6313,
+      "restartedSequences": 9,
+      "completedResultSlots": 25252,
+      "earlyReads": 0,
+      "restartShareOfRecordedOutcomesPct": 0.14236001265422335,
+      "runsWithRestarts": 6
+    }
+  },
+  "byRawBatteryCode": {
+    "147": {
+      "runs": 4,
+      "completedSequences": 4208,
+      "restartedSequences": 6,
+      "completedResultSlots": 16832,
+      "earlyReads": 0,
+      "restartShareOfRecordedOutcomesPct": 0.14238253440911247,
+      "runsWithRestarts": 4
+    },
+    "170": {
+      "runs": 4,
+      "completedSequences": 4200,
+      "restartedSequences": 7,
+      "completedResultSlots": 16800,
+      "earlyReads": 0,
+      "restartShareOfRecordedOutcomesPct": 0.16638935108153077,
+      "runsWithRestarts": 4
+    },
+    "190": {
+      "runs": 4,
+      "completedSequences": 4200,
+      "restartedSequences": 7,
+      "completedResultSlots": 16800,
+      "earlyReads": 0,
+      "restartShareOfRecordedOutcomesPct": 0.16638935108153077,
+      "runsWithRestarts": 4
+    }
+  },
+  "scope": "Reaggregation of archived nominal outcomes; no new native execution. Denominator excludes any sequence still in progress at termination."
+}

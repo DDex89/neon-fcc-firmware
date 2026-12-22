@@ -1,0 +1,21 @@
+# HC11-G6-OPTION-CONFIG-20261209 — scoped native qualification
+
+2026-12-09. Group 06. **NATIVE PASS scoped**, generic HC11E normal-mode fixed register base 0x1000. No FCC ROM, hardware, CI or shared registry changes. Upstream main `246a0a8aa927f2cdce9d70451a3419b50165c09f` checked via connector; group branch absent remotely. Isolated local clone of previous reconstructed worktree, parent `8215058b9fc627fec1bf3a408e8877110e07ed25`, branch `ecu/06-hc11-emulator`, local commit `0f0748588dca5f49b46feb88578bcfeb6e01b0ec`. Not an upstream checkout/commit ancestry claim. No push.
+
+## Reference and scope
+
+[M68HC11E Family Data Sheet Rev. 5.1](https://www.nxp.com/docs/en/data-sheet/M68HC11E.pdf), printed pp.46,60,80,82,84 (page images reviewed). OPTION 0x1039 reset 0x10, protected mask 0x33 (IRQE/DLY/CR), live mask 0xC8 (ADPU/CSEL/CME), unimplemented bit2 reads zero. CONFIG 0x103F is a supplied read-only byte; only NOCOP bit determines watchdog availability. ADC readiness conservative 100 us converted to E cycles. New adapter intercepts byte accesses and wraps previous epoch/COP fixtures. Not CONFIG EEPROM programming. IRQE/DLY/CME field readback only; no external interrupt electrical mode, STOP oscillator delay, clock-monitor implementation or RC conversion. Fixed register map, no INIT relocation. No hardware claim for cycle 64 edge; commit at instruction end, inclusive <=64. COP rate replacement during startup uses explicit reset-origin phase convention; no phase proof. No COP service with disabled watchdog, unsupported key sequences, active ADC power/clock changes or early ADC conversions (fail-fast fixture policy, not silicon behavior). ADC results read only after new configured conversion; underlying model backing memory is not a claim of actual reset values. Disabled COP horizon tested through direct device advances, not disabled-COP WAIT timer behavior. Reset handed off explicitly by harness. No exact FCC part identity. `configSeed` values 0/4 are artificial test bytes, not FCC configuration dumps. 3 MHz tested in isolated readiness only, not CPU integration.
+
+## Results
+
+Two standalone native runs: `node tools/test_hc11e_option_config_20261209.mjs`. Node v22.16.0, Linux x86_64; both exit 0, stderr empty, identical stdout SHA256 `d334a306b71aaa6b20cc0605fcfe345526e70ca6a6377db670776a5f52cd78e2`. 1540 register cases: 2 seeds x3 boundary positions x256 values, plus four clock-rate cases and separate guards. 48 CPU scenarios: 2 seeds x4 rates x3 clocks x2 early/late writes. 24 completed service pairs, 24 COP reset handoffs and 24 external reset handoffs. 16880 modeled instructions/run, sum 8776384 absolute cycles across the 48 scenarios. Direct disabled-COP horizon 2097153 cycles is separate. All 51730 assertions/run passed: 16923 register, 807 integration, 34000 reused clock/CPU checks. 103460 total over the two matching final runs; repeat excluded from new coverage. Not unique state count or automatic addition to historical total. Previous suites not rerun. 29/29 syntax checks, 19/19 predecessor manifest file identities confirmed before and after. Exploratory direct ADC read assertion failed because it omitted existing backing-memory fallback; corrected in test only. Failed run and corrected trial excluded. Existing source files unchanged.
+
+## Files
+
+- `tools/hc11e_option_config_fixture.mjs`: SHA256 `401c19e697f3ec21d71e0964598219d2cfbbabd183168680ac92ec5c3f9d474b`, blob `7e3a9c40dfcf911928bcbed2184f6ed3c1fa7573`.
+- `tools/test_hc11e_option_config_20261209.mjs`: SHA256 `b0d03808f09b06501647b801a0e874dffecec239f8202d6e9e9a76b00a10d811`, blob `1b1a63aee86cb0df62c0732762eb0e3d1b779cb0`.
+- 21 exact files in manifest, per-scenario synthetic chunk SHA256, full native output in log. No ROM SHA256 because no stock image used.
+
+## Handoff group 01
+
+Record new scoped result once, without re-counting inherited or repeated assertions. G6/G7 PARTIAL, G8/F02–F04 OPEN, G9 DEFERRED. Next: external IRQ mode applicability and ordinary pending/priority requirements, first check existing generic arbitration and exact FCC requirement; no optional matrix without concrete need. Group 02 must supply exact part, original ROM SHA256 and one common reference scenario before G8. No change to common MD/JSON registry, S01, root TODO, firmware, calibration or hardware.

@@ -1,0 +1,869 @@
+{
+  "stockSHA256": "12182bc24d611152e1d17195b11808677e1e73f528f8f4b8c4f97b3018c3bdc6",
+  "enhancedSHA256": "21fdfde7c2b132a1f12ebc8deea5e308bb8ba3d4fc9b1619fe488ae1202603cf",
+  "rows": [
+    {
+      "stock": {
+        "rpm": 850,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 29.59678133400389,
+        "oc1": 1073,
+        "p3": 3149,
+        "main": 69,
+        "loopMax": 25380,
+        "raw": 6926,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 850,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 36.04296749104844,
+        "oc1": 1333,
+        "p3": 3529,
+        "main": 66,
+        "loopMax": 27359,
+        "raw": 6926,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 3000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 48.621,
+        "oc1": 971,
+        "p3": 3150,
+        "main": 19,
+        "loopMax": 28065,
+        "raw": 24446,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 3000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 56.30675,
+        "oc1": 1229,
+        "p3": 3525,
+        "main": 16,
+        "loopMax": 34946,
+        "raw": 24446,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 6000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 72.517,
+        "oc1": 971,
+        "p3": 3227,
+        "main": 7,
+        "loopMax": 50115,
+        "raw": 48922,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 6000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 81.457,
+        "oc1": 1201,
+        "p3": 3766,
+        "main": 5,
+        "loopMax": 79712,
+        "raw": 48922,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 6000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 71.646,
+        "oc1": 973,
+        "p3": 3163,
+        "main": 7,
+        "loopMax": 57518,
+        "raw": 48922,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 6000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 80.7045,
+        "oc1": 1201,
+        "p3": 3769,
+        "main": 6,
+        "loopMax": 79755,
+        "raw": 48922,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 6000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 71.783,
+        "oc1": 971,
+        "p3": 3160,
+        "main": 7,
+        "loopMax": 54364,
+        "raw": 48922,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 6000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 80.748,
+        "oc1": 1201,
+        "p3": 3763,
+        "main": 6,
+        "loopMax": 79755,
+        "raw": 48922,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 6600,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 79.54602954602954,
+        "oc1": 971,
+        "p3": 3227,
+        "main": 6,
+        "loopMax": 71983,
+        "raw": 53762,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 6600,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 89.10998910998912,
+        "oc1": 1201,
+        "p3": 3628,
+        "main": 4,
+        "loopMax": null,
+        "raw": 53762,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 6600,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 78.22382822382822,
+        "oc1": 971,
+        "p3": 3163,
+        "main": 6,
+        "loopMax": 64659,
+        "raw": 53833,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 6600,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 87.85433785433786,
+        "oc1": 1201,
+        "p3": 3532,
+        "main": 4,
+        "loopMax": null,
+        "raw": 53833,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 6600,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 78.71112871112871,
+        "oc1": 971,
+        "p3": 3160,
+        "main": 6,
+        "loopMax": 72024,
+        "raw": 53833,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 6600,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 88.31248831248831,
+        "oc1": 1201,
+        "p3": 3540,
+        "main": 4,
+        "loopMax": null,
+        "raw": 53833,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 7000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 83.76237392739851,
+        "oc1": 971,
+        "p3": 3227,
+        "main": 5,
+        "loopMax": 86608,
+        "raw": 57075,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 7000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 2,
+        "loss": 3,
+        "load": 84.43962223427775,
+        "oc1": 1201,
+        "p3": 3534,
+        "main": 5,
+        "loopMax": 105326,
+        "raw": 57075,
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 351,
+            "high": true,
+            "ch": 1,
+            "expected": 3,
+            "reference": true,
+            "cycle": 116714,
+            "i": 0
+          },
+          "prior": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115762,
+            "i": 0
+          },
+          "clock": 116712,
+          "observed": 116724,
+          "pc": 31118,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 116712,
+          "phase": null,
+          "blocked": {
+            "start": 116724,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      }
+    },
+    {
+      "stock": {
+        "rpm": 7000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 83.06120901364413,
+        "oc1": 971,
+        "p3": 3157,
+        "main": 5,
+        "loopMax": 94166,
+        "raw": 57075,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 7000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 93.09626725933185,
+        "oc1": 1195,
+        "p3": 3532,
+        "main": 3,
+        "loopMax": null,
+        "raw": 57075,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 7000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 83.5523744523972,
+        "oc1": 971,
+        "p3": 3163,
+        "main": 5,
+        "loopMax": 94081,
+        "raw": 57075,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 7000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 93.55593277683472,
+        "oc1": 1195,
+        "p3": 3540,
+        "main": 3,
+        "loopMax": null,
+        "raw": 57075,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 7500,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 1,
+        "loss": 1,
+        "load": 84.30625,
+        "oc1": 971,
+        "p3": 3227,
+        "main": 5,
+        "loopMax": 138620,
+        "raw": 61097,
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 351,
+            "high": true,
+            "ch": 1,
+            "expected": 3,
+            "reference": true,
+            "cycle": 115600,
+            "i": 0
+          },
+          "prior": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 114711,
+            "i": 0
+          },
+          "clock": 115598,
+          "observed": 115602,
+          "pc": 31133,
+          "cc": 209,
+          "owner": 65518,
+          "frame": 115562,
+          "phase": null,
+          "blocked": {
+            "start": 115574,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "enhanced": {
+        "rpm": 7500,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 93.4425,
+        "oc1": 1195,
+        "p3": 3628,
+        "main": 3,
+        "loopMax": null,
+        "raw": 61097,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 7500,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 88.674375,
+        "oc1": 971,
+        "p3": 3157,
+        "main": 4,
+        "loopMax": null,
+        "raw": 61097,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 7500,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 1,
+        "loss": 2,
+        "load": 86.02625,
+        "oc1": 1201,
+        "p3": 3652,
+        "main": 5,
+        "loopMax": 140968,
+        "raw": 61097,
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 109422,
+            "i": 0
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 108533,
+            "i": 0
+          },
+          "clock": 109418,
+          "observed": 109425,
+          "pc": 6504,
+          "cc": 208,
+          "owner": 65512,
+          "frame": 108505,
+          "phase": null,
+          "blocked": {
+            "start": 108517,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      }
+    },
+    {
+      "stock": {
+        "rpm": 7500,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 89.1175,
+        "oc1": 971,
+        "p3": 3166,
+        "main": 4,
+        "loopMax": null,
+        "raw": 61189,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 7500,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 93.249375,
+        "oc1": 1195,
+        "p3": 3540,
+        "main": 3,
+        "loopMax": null,
+        "raw": 61189,
+        "first": null
+      }
+    },
+    {
+      "stock": {
+        "rpm": 8000,
+        "start": 0,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 1,
+        "loss": 2,
+        "load": 83.932,
+        "oc1": 971,
+        "p3": 3306,
+        "main": 5,
+        "loopMax": 133390,
+        "raw": 65203,
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 105458,
+            "i": 0
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 104625,
+            "i": 0
+          },
+          "clock": 105457,
+          "observed": 105463,
+          "pc": 31127,
+          "cc": 217,
+          "owner": 65518,
+          "frame": 105433,
+          "phase": null,
+          "blocked": {
+            "start": 105445,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      },
+      "enhanced": {
+        "rpm": 8000,
+        "start": 0,
+        "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+        "steady": 13,
+        "wrong": 8,
+        "drops": 3,
+        "loss": 10,
+        "load": 61.734310952023556,
+        "oc1": 1201,
+        "p3": 3779,
+        "main": 6,
+        "loopMax": 36306,
+        "raw": 63999,
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 105458,
+            "i": 0
+          },
+          "prior": {
+            "a": 111,
+            "high": true,
+            "ch": 1,
+            "expected": 0,
+            "reference": true,
+            "cycle": 104625,
+            "i": 0
+          },
+          "clock": 105456,
+          "observed": 105460,
+          "pc": 5578,
+          "cc": 216,
+          "owner": 65512,
+          "frame": 104591,
+          "phase": null,
+          "blocked": {
+            "start": 104603,
+            "pc": 4633,
+            "owner": 65512
+          }
+        }
+      }
+    },
+    {
+      "stock": {
+        "rpm": 8000,
+        "start": 119,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 89.39133333333334,
+        "oc1": 971,
+        "p3": 3157,
+        "main": 4,
+        "loopMax": null,
+        "raw": 65203,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 8000,
+        "start": 119,
+        "error": null,
+        "steady": 18,
+        "wrong": 8,
+        "drops": 4,
+        "loss": 8,
+        "load": 67.196,
+        "oc1": 1201,
+        "p3": 3779,
+        "main": 6,
+        "loopMax": 36278,
+        "raw": 65203,
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 331,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 138833,
+            "i": 1
+          },
+          "prior": {
+            "a": 311,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 138000,
+            "i": 1
+          },
+          "clock": 138831,
+          "observed": 138834,
+          "pc": 32769,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 137734,
+          "phase": 0,
+          "blocked": {
+            "start": 137746,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      }
+    },
+    {
+      "stock": {
+        "rpm": 8000,
+        "start": 500,
+        "error": null,
+        "steady": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "load": 89.83,
+        "oc1": 971,
+        "p3": 3166,
+        "main": 4,
+        "loopMax": null,
+        "raw": 65203,
+        "first": null
+      },
+      "enhanced": {
+        "rpm": 8000,
+        "start": 500,
+        "error": "Error: FDIV indeterminate D @6169 D=65203 X=57344",
+        "steady": 17,
+        "wrong": 7,
+        "drops": 2,
+        "loss": 9,
+        "load": 67.29533333333333,
+        "oc1": 1201,
+        "p3": 3753,
+        "main": 6,
+        "loopMax": 53804,
+        "raw": 65203,
+        "first": {
+          "channel": "IC1",
+          "event": {
+            "a": 151,
+            "high": true,
+            "ch": 1,
+            "expected": 2,
+            "reference": true,
+            "cycle": 115458,
+            "i": 0
+          },
+          "prior": {
+            "a": 131,
+            "high": true,
+            "ch": 1,
+            "expected": 1,
+            "reference": true,
+            "cycle": 114625,
+            "i": 0
+          },
+          "clock": 115454,
+          "observed": 115460,
+          "pc": 32783,
+          "cc": 212,
+          "owner": 65518,
+          "frame": 114350,
+          "phase": 0,
+          "blocked": {
+            "start": 114362,
+            "pc": 31118,
+            "owner": 65518
+          }
+        }
+      }
+    }
+  ],
+  "changedBytes": 1592,
+  "sections": [
+    {
+      "name": "TOC1 and charging/diagnostic code",
+      "start": 4633,
+      "endExclusive": 5475,
+      "changed": 10
+    },
+    {
+      "name": "TIC1 and crank/fuel module",
+      "start": 30940,
+      "endExclusive": 36223,
+      "changed": 111
+    },
+    {
+      "name": "RESET",
+      "start": 36331,
+      "endExclusive": 37504,
+      "changed": 7
+    },
+    {
+      "name": "extension gaps",
+      "start": 46285,
+      "endExclusive": 46592,
+      "changed": 71
+    },
+    {
+      "name": "fuel/spark/pressure extension",
+      "start": 55820,
+      "endExclusive": 57344,
+      "changed": 1132
+    },
+    {
+      "name": "OBD extension/checksum",
+      "start": 64986,
+      "endExclusive": 65361,
+      "changed": 47
+    },
+    {
+      "name": "vector table",
+      "start": 65494,
+      "endExclusive": 65536,
+      "changed": 0
+    }
+  ],
+  "counts": {
+    "stock": {
+      "complete": 17,
+      "phasePass": 17,
+      "lossFreePhasePass": 15,
+      "withOverwrites": 2,
+      "overwrites": 3
+    },
+    "enhanced": {
+      "complete": 15,
+      "phasePass": 14,
+      "lossFreePhasePass": 12,
+      "withOverwrites": 5,
+      "overwrites": 32
+    }
+  }
+}

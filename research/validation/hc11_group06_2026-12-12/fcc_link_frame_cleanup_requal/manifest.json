@@ -1,0 +1,176 @@
+{
+  "id": "HC11-G7-FCC-LINK-FRAME-CLEANUP-REQUAL-20261212",
+  "status": "NATIVE PASS scoped",
+  "executionBase": "f283ddae20b91c8de7f363598254cabdeb1e054e",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "sources": {
+    "tools/test_hc11_fcc_link_frame_cleanup_requal_20261212.mjs": {
+      "gitBlob": "a420f4fdf361808740269793a46c2efd9ce2eec3",
+      "sha256": "658d13ba65903dc06bed333640fd35cf342a0036dbd2661f72d3d9c3da1d7ded"
+    },
+    "tools/hc11e_fcc_link_cleanup_fixture_requal_20261212.mjs": {
+      "gitBlob": "e18f6b7ba0200138e51cfbaa8f4a20e6da57eecf",
+      "sha256": "eb3d41123f64761a05fc008632dca67af08fb02f896936fa75a5862696848132"
+    },
+    "tools/hc11e_fcc_link_frame_fixture_requal_20261212.mjs": {
+      "gitBlob": "fcf10a9659286ba7b26e894b92cde516866b45fb",
+      "sha256": "d2ce7038740628ead5bf9d3d329ba177c4300f37579b2b786c19f59ec2e1e1a4"
+    },
+    "tools/hc11e_fcc_spi_route_fixture_requal_20261212.mjs": {
+      "gitBlob": "33cca338245c837cee6efde9b8abd775073c093a",
+      "sha256": "ebdb17eb4a69126e62ad25d376a0d9676f169dfd8c576217c8fbda88ddaffc03"
+    },
+    "tools/hc11e_reset_peripheral_epoch.mjs": {
+      "gitBlob": "071fe842ba8c82530c8e3682abc3a0e0dc13141c",
+      "sha256": "ca043efe06d6855aad67ce9978f7209fdf3504b5de3fb1e9f56d0775ab7c77eb"
+    },
+    "tools/fcc_sci_timed_model.mjs": {
+      "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "sha256": "a56c2eebe41005b56f07e6bf4056dd9f59cd63d216a980191779cb1dc9f30b5f"
+    },
+    "tools/hc11e_spi_address_bus.mjs": {
+      "gitBlob": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "sha256": "b5c8e547b8856f4b3f56236c1a064dc80487fa79f84a8e97830631e882b2ddbf"
+    },
+    "tools/hc11e_spi_register_fixture.mjs": {
+      "gitBlob": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "sha256": "6f3729f47d931c1ef7e84241160e8535a5ac0f983518ae816aab63f67ade4145"
+    },
+    "tools/hc11e_spi_nominal_adapter.mjs": {
+      "gitBlob": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "sha256": "954a626dca2635c55b84f2bc80acee35c8732ec137dd991e22d47d06eaae3fc0"
+    },
+    "tools/hc11e_spi_nominal_reference.mjs": {
+      "gitBlob": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "sha256": "e0d5e783e29bde719ce4c0fac3cdc7362a7fda21f61324fe144d1ad7be72fcf7"
+    },
+    "tools/generic_spi_clock_bridge.mjs": {
+      "gitBlob": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "sha256": "b141f089b75ca036cf08da706ab8824d5e192e32a0326ca74dd474145ab6ef29"
+    },
+    "tools/generic_spi_controller.mjs": {
+      "gitBlob": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "sha256": "8a52908e679b5b249b65319c656955f146b131f99d956f819dbecf4d31c00b53"
+    },
+    "tools/fcc_sci_control_bridge.mjs": {
+      "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "sha256": "54163e36188dacbd3a073e4e46394b68e756885e6c114ece387eb0fb9c870033"
+    },
+    "tools/fcc_sci_composed_model.mjs": {
+      "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "sha256": "3bdcb336077d76c1b144fdb2eda5883627fed9278ac3382c8e77fa6e73acb01e"
+    },
+    "tools/fcc_sci_rx_control.mjs": {
+      "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "sha256": "8a50c57889169f472a2eee9214f5b2648ac7915c2859b8049d0fbb8189397799"
+    },
+    "tools/fcc_sci_tx_control.mjs": {
+      "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "sha256": "730b23285ec52510265fd44a4abff1c730d08b8a92dacad08f2a6633e68b6c9f"
+    },
+    "tools/probe_fcc_audited_timing.mjs": {
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+    },
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    }
+  },
+  "command": "node tools/test_hc11_fcc_link_frame_cleanup_requal_20261212.mjs",
+  "syntaxChecks": 18,
+  "staticRelativeImportEdges": 21,
+  "exploratory": {
+    "exit": 0,
+    "excluded": true
+  },
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutBytes": 359,
+      "stdoutSha256": "49c5c10cbbf6fd025e20fe783a1438d34dba5fcca8ec893af47af65626ac1a8f",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutBytes": 359,
+      "stdoutSha256": "49c5c10cbbf6fd025e20fe783a1438d34dba5fcca8ec893af47af65626ac1a8f",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "histories": 92,
+    "attempts": 220,
+    "accepted": 128,
+    "timeouts": 80,
+    "badChecksums": 8,
+    "badHeaders": 4,
+    "linkBytes": 572,
+    "cleanupReads": 92,
+    "unknownReads": 52,
+    "rollovers": 4,
+    "instructions": 26564,
+    "cycles": 76008,
+    "counts": {
+      "frame": 2276,
+      "cleanup": 415,
+      "guards": 93,
+      "clock": 26564
+    },
+    "total": 29348,
+    "diagnosticSha256": "e04414f70c2addeeea82d15315666cd876b60ac1dec25b0167075ac099a6dffa"
+  },
+  "strictRegression": {
+    "command": "node tools/test_hc11_fcc_link_frame_requal_20261212.mjs",
+    "testGitBlob": "6424cafe70afb663c7c7f12da2c83909bc1a7e43",
+    "exit": 0,
+    "stdoutBytes": 8183,
+    "stdoutSha256": "1d4af83708fe459a61b9e4c00946b515304fee3264b2366a40ef559b8ba8fe3b",
+    "stderrBytes": 0,
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks": 15202,
+    "identicalToPriorFinal": true
+  },
+  "historical": {
+    "id": "HC11-G7-SPI-UNKNOWN-CLEANUP-20261210",
+    "basis": "original report and manifest inspected; archive not reverified",
+    "frameCleanup": {
+      "runs": 2,
+      "perRun": 60940,
+      "finalChecks": 121880,
+      "stdoutSha256": "275500d9e082b6831699f888af0b9d08a1648c76d2dfa00ebae19af18adce3fd"
+    },
+    "strictReplays": {
+      "runs": 2,
+      "perRun": 30178,
+      "finalChecks": 60356,
+      "stdoutSha256": "663c2768f24f6e3ad1b630496ac15f478377dd2b80f3353fc4666eb5698836ab"
+    },
+    "unknownIsolated": {
+      "runs": 2,
+      "perRun": 27661,
+      "finalChecks": 55322,
+      "accountedHere": false
+    }
+  },
+  "accounting": {
+    "historicalNewFrameChecks": 121880,
+    "newFinalChecks": 58696,
+    "additionalHistoricalStrictReplays": 60356,
+    "additionalNewStrictReplay": 15202,
+    "unknownIsolatedDeferred": 55322,
+    "uniqueCoverage": "not computed; repeated scenarios and reused predicates",
+    "assemblyHelperAssertions": "excluded",
+    "trialExcluded": true
+  },
+  "scope": "Instruction-scoped authorized idle unowned discard reads only; known value from previous routed receive history, otherwise host-supplied witness. No mutation of underlying bus snapshot. No generic taint tracking or claim of real reset/LinkError execution. No active or pending transfer cleanup, all-byte witness sweep or hardware."
+}

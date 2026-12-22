@@ -1,0 +1,246 @@
+{
+  "id": "HC11-G6-G7-ACCEPTANCE-DELTA-20261212",
+  "status": "DOCUMENTARY PASS; G6/G7 PARTIAL; G8 OPEN",
+  "auditedRevision": "bc97f8a418c11837b748b4ce99eba511734314e8",
+  "publicationBase": "bc97f8a418c11837b748b4ce99eba511734314e8",
+  "observedMain": "0e5a2a817564bdcc1ea7b45c3923d6911e1be657",
+  "observedGroup02": "fed3a23ce7373baad174e7a40e6a3765b218f519",
+  "referencePins": {
+    "profiles/HC11_SOFTWARE_READINESS_100.md": "350ed5d51fa4280ea24173e5f7280d46e265f340",
+    "profiles/HC11_G6_G7_RECONCILIATION_117.md": "656917625c29c7a25ba6b129e80db7baac993a1a",
+    "profiles/HC11_RESIDUAL_REFERENCE_126.md": "8b473b302afec0a84b13471715ffe957cbf10ee5",
+    "profiles/HC11_STOCK_G8_COVERAGE_128.md": "e52713aa8097d5df3f06162cf27929afddbf8642",
+    "profiles/HC11_PERIPHERAL_REQUIREMENTS_122.md": "16f51bc821f2da0760731ed1be82de9add3e37f3",
+    "profiles/HC11_INDEPENDENT_REPLAY_PREFLIGHT_127.md": "5e648b3ef1010e032ef2e10ff016fdaa6e70e8c7",
+    "STOCK_S01_WORKLIST.md": "9ac25ae678e0cd72011c4cdc8ae86ad378170477",
+    "profiles/FCC_STOCK_F01_REFERENCE_INTAKE.md": "b388412ae460b96446fbbfc69ae74ba84321b668",
+    "profiles/FCC_STOCK_F01_REBUILD_VERIFICATION.md": "9c185703080308000b5f55b836118b717392fa27",
+    "profiles/FCC_STOCK_F04_ASD_5013113_LIFECYCLE_20261212.md": "76f4461a26c5d4ab4f254e353ccae15fedc49a6a",
+    "profiles/FCC_STOCK_F04_B4F3_COOL_IRQ_PROVENANCE_20261212.md": "a6f16e5768d1d157abf84e797eeb89da5f823b51",
+    "tools/probe_fcc_audited_timing.mjs": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+    "validation/hc11_group06_2026-12-12/g6_g7_closure_audit/ledger.json": "cf42eeaebae8459f9756e9aa47a123f60f4297e4",
+    "validation/hc11_group06_2026-12-12/g6_g7_closure_audit/COORDINATOR_ERRATUM.md": "aaaedb2c9014918758a0b8f63b19952d24ae8505",
+    "validation/hc11_group06_2026-12-12/unified_oc1_admission/manifest.json": "3cd47cb78b068fc6e8d286b969648a21710be3e6",
+    "validation/hc11_group06_2026-12-12/unified_cop_scheduler/manifest.json": "92d1687168505bb1d8035f2ec3f8c413518a4482",
+    "validation/hc11_group06_2026-12-12/unified_cleanup_parity/manifest.json": "431f82413bd7fa275f18228b2d9d55a602637b11"
+  },
+  "packages": [
+    {
+      "dir": "unified_oc1_admission",
+      "id": "G7-06",
+      "manifestPath": "validation/hc11_group06_2026-12-12/unified_oc1_admission/manifest.json",
+      "blob": "3cd47cb78b068fc6e8d286b969648a21710be3e6",
+      "sourcePins": 22,
+      "checks": 48664,
+      "finalChecks": 97328,
+      "sha256": "bac3f9ce4f92b2445b010a1388e54c01c3b0d6cca787ad09d2e780b015410fe4",
+      "pairedStdoutIdentical": true,
+      "sha256Recomputed": true,
+      "stderrEmpty": true,
+      "countReconciled": true
+    },
+    {
+      "dir": "unified_cop_scheduler",
+      "id": "G6-05",
+      "manifestPath": "validation/hc11_group06_2026-12-12/unified_cop_scheduler/manifest.json",
+      "blob": "92d1687168505bb1d8035f2ec3f8c413518a4482",
+      "sourcePins": 23,
+      "checks": 787384,
+      "finalChecks": 1574768,
+      "sha256": "276c059b615ac374e5d9b02c20132ede3cc50b3a507229ca5271a728dd084ea8",
+      "pairedStdoutIdentical": true,
+      "sha256Recomputed": true,
+      "stderrEmpty": true,
+      "countReconciled": true
+    },
+    {
+      "dir": "unified_cleanup_parity",
+      "id": "G7-04",
+      "manifestPath": "validation/hc11_group06_2026-12-12/unified_cleanup_parity/manifest.json",
+      "blob": "431f82413bd7fa275f18228b2d9d55a602637b11",
+      "sourcePins": 21,
+      "checks": 47802,
+      "finalChecks": 95604,
+      "sha256": "8a2d4085cbd8bfa22ac12882c5f1f941c59261b7673be95a73ca6c4c0403722d",
+      "pairedStdoutIdentical": true,
+      "sha256Recomputed": true,
+      "stderrEmpty": true,
+      "countReconciled": true
+    }
+  ],
+  "verification": {
+    "sourceOccurrences": 66,
+    "sourceMatches": 66,
+    "uniqueSourcePaths": 25,
+    "stdoutHashPairs": 3,
+    "finalStdoutFiles": 6,
+    "emptyStderrFiles": 6,
+    "sha256KnownAnswerControls": 2,
+    "nativeExecutionsThisPass": 0,
+    "sourceContentSha256Recomputed": false
+  },
+  "requirements": [
+    {
+      "id": "G6-01",
+      "contract": "Host state snapshots, clear/retain policy, independent epochs",
+      "status": "PASS_SCOPED",
+      "evidence": "HC11-101/102/119/120; HC11-117",
+      "remaining": "Actual persistence distinct"
+    },
+    {
+      "id": "G6-02",
+      "contract": "CPU reset causes, WAIT, local and absolute clocks",
+      "status": "PASS_SCOPED",
+      "evidence": "CORE-QUALIFICATION-14; unified_irq_reset, same_stack_reset, reset_in_isr, unified_epoch",
+      "remaining": "Host-selected resets and automatic scoped COP delivery now tested; general reset arbitration not qualified."
+    },
+    {
+      "id": "G6-03",
+      "contract": "Peripheral restart and isolation of pending events",
+      "status": "PASS_SCOPED",
+      "evidence": "unified_epoch_requal",
+      "remaining": "Selected SPI/SCI and EEPROM events; not full device reset"
+    },
+    {
+      "id": "G6-04",
+      "contract": "CONFIG/OPTION/BPROT and EEPROM mapping/event lifecycle",
+      "status": "PASS_SCOPED",
+      "evidence": "option_config, bprot_readonly_requal, eeprom_event_requal, unified_epoch_requal",
+      "remaining": "Synthetic storage and protection; programming and actual retention OPEN"
+    },
+    {
+      "id": "G6-05",
+      "contract": "COP service/expiry and reset delivery",
+      "status": "PASS_SCOPED",
+      "evidence": "unified_cop_scheduler",
+      "remaining": "Rate 0, phases 0/1, running and masked WAIT; other rates, disabled COP, entry/RTI expiry and failure atomicity remain outside current integrated test."
+    },
+    {
+      "id": "G6-06",
+      "contract": "Exact BAUD reset convention and actual MCU reset/retention",
+      "status": "REFERENCE_OPEN",
+      "evidence": "HC11-126; two explicit alternatives exercised",
+      "remaining": "Exact-device reference required; do not silently choose"
+    },
+    {
+      "id": "G7-01",
+      "contract": "Ordinary CPU/timer/ADC/SCI and directed prescaled rollover",
+      "status": "PASS_SCOPED",
+      "evidence": "HC11-117/122/124; HC11-127 independent nominal replay",
+      "remaining": "No redundant nominal matrix"
+    },
+    {
+      "id": "G7-02",
+      "contract": "Ordinary CPU-addressed SPI and dual-peer routing",
+      "status": "PASS_SCOPED",
+      "evidence": "spi_cpu_address_shared, fcc_spi_route_requal, unified_epoch_requal",
+      "remaining": "Fixed normal base, synthetic peers, no electrical timing"
+    },
+    {
+      "id": "G7-03",
+      "contract": "Link READY/strobe, header/checksum, timeout and retry",
+      "status": "PASS_SCOPED",
+      "evidence": "fcc_link_byte_requal, fcc_link_frame_requal, unified_epoch_requal",
+      "remaining": "Host-delimited records, selected synthetic frames, no real LinkError"
+    },
+    {
+      "id": "G7-04",
+      "contract": "Authorized idle SPDR discard",
+      "status": "PASS_SCOPED",
+      "evidence": "unified_cleanup_parity",
+      "remaining": "Authorized idle discard, fixed SPCR=54; actual LinkError, general unknown propagation and combined scheduler interaction not qualified."
+    },
+    {
+      "id": "G7-05",
+      "contract": "Selected reconstructed FCC startup",
+      "status": "PASS_SCOPED",
+      "evidence": "fcc_startup_profile_requal; unified_epoch_requal",
+      "remaining": "Not stock boot, exact delay loops or warm RAM validation"
+    },
+    {
+      "id": "G7-06",
+      "contract": "IRQ admission/RTI in current unified peripheral epoch",
+      "status": "PASS_SCOPED",
+      "evidence": "unified_oc1_admission",
+      "remaining": "Host-polled OC1 only; HPRIO, other vectors, nested IRQ, WAIT/STOP admission not qualified."
+    },
+    {
+      "id": "G7-07",
+      "contract": "Optional SCI modes, continuous ADC",
+      "status": "DEFERRED_REQUIREMENT_DRIVEN",
+      "evidence": "HC11-122/124/126",
+      "remaining": "Require concrete ordinary-use reference; no assertion of stock absence"
+    },
+    {
+      "id": "G7-08",
+      "contract": "Register relocation, capture, WCOL/MODF, full GPIO",
+      "status": "UNQUALIFIED_REQUIREMENT_DRIVEN",
+      "evidence": "HC11-122; unified_epoch_requal; reset_peripheral_epoch",
+      "remaining": "Do not infer model behavior from backing bytes; prioritize actual requirement"
+    },
+    {
+      "id": "G8",
+      "contract": "Stock S01/F04 independent normal-operation comparison",
+      "status": "OPEN_REFERENCE_SELECTION_AND_INPUT_CONTRACT",
+      "evidence": "HC11-100/128/150",
+      "remaining": "F01 reference identities available in reports. Group02 exact shared baseline acceptance and dynamic synthetic input interface required; do not duplicate stock lifecycle."
+    },
+    {
+      "id": "G9",
+      "contract": "Physical reference/HIL",
+      "status": "DEFERRED",
+      "evidence": "HC11-100/117",
+      "remaining": "Separate physical worklist"
+    }
+  ],
+  "accounting": {
+    "previousRecoveryDocumentaryTotal": 1505397,
+    "additionalRecordedFinalChecks": 1767700,
+    "recoveryDocumentaryTotal": 3273097,
+    "recordedNewFinalChecks17Packages": 2508168,
+    "olderBaselineSeparate": 513371415,
+    "olderBaselinePaths": 77,
+    "newRuntimeChecksThisPass": 0,
+    "uniqueCoverage": "not computed",
+    "historicalMuxReportUncounted": 13264,
+    "independentNominalReplaySeparate": 13367824
+  },
+  "g8": {
+    "status": "OPEN",
+    "candidate": {
+      "family": "B4F3",
+      "part": "5269709",
+      "bytes": 60928,
+      "sha256": "d4e9992a6d9a7e9bff33f8cf7bb882ea22d677deee0ebe80cb993d76838e9d98",
+      "selection": "PROPOSED_NOT_AGREED; existing F01 direct comparison and group02 F04 reference use",
+      "imageBytesVerifiedHere": false
+    },
+    "owner": "02-fcc-stock-s01",
+    "required": [
+      "Confirm shared exact ROM and firmware revision; immutable reference manifest and actual bytes or accepted rebuild provenance.",
+      "Provide MCU/configuration and ordinary input fixture contract, expected observables, scheduling/cycle boundary policy and independent reference trace.",
+      "Reuse existing stock owner runner and expected observations; no duplicate full lifecycle execution."
+    ],
+    "blocker": "Dynamic ADC input provider and capture-at-conversion-start contract not present in inspected current timing source. Group02 reports explicitly retain dynamic ADC dependency. Existing static mux-history report does not establish dynamic provider or ASD digital feedback."
+  },
+  "next": {
+    "id": "G7-ADC-DYNAMIC-INPUT",
+    "owner": "06-hc11-emulator",
+    "scope": "Opt-in generic finite-conversion sample provider, preserving existing defaults and timer/ADC semantics. Directed synthetic tests, no stock input profiles chosen or diagnostic modifications.",
+    "acceptance": [
+      "Identify existing historical ADC source and evidence before reconstruction.",
+      "Explicit bounded unsigned-byte channel/mux sample contract, deterministic conversion-start capture; later input changes affect only subsequent conversions.",
+      "Verify unchanged default finite conversion behavior, abort and restart isolation, no early-read relaxation, timestamp and provenance; minimal regression against pinned existing ADC test.",
+      "Provide documented interface and trace to group02; stock input values/ASD semantics remain owner-controlled; no claim of normal-engine or physical validity."
+    ],
+    "historicalReport": "HC11_G7_EPOCH_ADC_MUX_SNAPSHOT_20261210.md, user Library; recorded 6632 per run x2, no remote publication recorded; don't recount until evidence overlap audit.",
+    "stockRequirementSource": "FCC_F04_INPUT_BASELINE_OBSERVATION_20261211.md, user Library; 3 observed prefixes, static ADC limitation and dynamic input contract requested."
+  },
+  "limitations": [
+    "No new native execution; previous exit codes are recorded claims, not observed anew.",
+    "No complete source-content hash audit; Git blob references and saved output hashes verified for three packages.",
+    "No raw ROM image or actual reference trace verified in this audit; candidate not agreed by group02.",
+    "Existing nominal replay closed within scope by HC11-127 later native follow-up; no repetition needed.",
+    "Do not close reference-dependent reset/retention, optional modes or stock/physical gates."
+  ]
+}

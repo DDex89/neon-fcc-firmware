@@ -1,0 +1,164 @@
+{
+  "id": "HC11_G6_RESET_PERIPHERAL_EPOCH_20261209",
+  "upstream": "246a0a8aa927f2cdce9d70451a3419b50165c09f",
+  "branch": "ecu/06-hc11-emulator",
+  "parent": "cf3bbbbb0742a79f8a9f83c9f2dde7c9c8fdabcb",
+  "commit": "8d69b057e7aa7840618affcf4b254b02f343a259",
+  "environment": {
+    "os": "Linux x86_64",
+    "node": "v22.16.0",
+    "git": "git version 2.47.3"
+  },
+  "scope": "synthetic fixed-base HC11E, host-selected reset and fresh peripheral epoch",
+  "files": [
+    {
+      "file": "tools/generic_spi_controller.mjs",
+      "gitBlob": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "sha256": "8a52908e679b5b249b65319c656955f146b131f99d956f819dbecf4d31c00b53",
+      "bytes": 2255,
+      "upstreamPin": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/generic_spi_clock_bridge.mjs",
+      "gitBlob": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "sha256": "b141f089b75ca036cf08da706ab8824d5e192e32a0326ca74dd474145ab6ef29",
+      "bytes": 535,
+      "upstreamPin": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/hc11e_spi_nominal_reference.mjs",
+      "gitBlob": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "sha256": "e0d5e783e29bde719ce4c0fac3cdc7362a7fda21f61324fe144d1ad7be72fcf7",
+      "bytes": 1433,
+      "upstreamPin": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/hc11e_spi_nominal_adapter.mjs",
+      "gitBlob": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "sha256": "954a626dca2635c55b84f2bc80acee35c8732ec137dd991e22d47d06eaae3fc0",
+      "bytes": 1844,
+      "upstreamPin": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/hc11e_spi_register_fixture.mjs",
+      "gitBlob": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "sha256": "6f3729f47d931c1ef7e84241160e8535a5ac0f983518ae816aab63f67ade4145",
+      "bytes": 2179,
+      "upstreamPin": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/verify_fcc_binary_isr.mjs",
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8",
+      "bytes": 26537,
+      "upstreamPin": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/probe_fcc_audited_timing.mjs",
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1",
+      "bytes": 21377,
+      "upstreamPin": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/fcc_sci_composed_model.mjs",
+      "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "sha256": "3bdcb336077d76c1b144fdb2eda5883627fed9278ac3382c8e77fa6e73acb01e",
+      "bytes": 2341,
+      "upstreamPin": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/fcc_sci_control_bridge.mjs",
+      "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "sha256": "54163e36188dacbd3a073e4e46394b68e756885e6c114ece387eb0fb9c870033",
+      "bytes": 472,
+      "upstreamPin": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/fcc_sci_timed_model.mjs",
+      "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "sha256": "a56c2eebe41005b56f07e6bf4056dd9f59cd63d216a980191779cb1dc9f30b5f",
+      "bytes": 2238,
+      "upstreamPin": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/fcc_sci_tx_control.mjs",
+      "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "sha256": "730b23285ec52510265fd44a4abff1c730d08b8a92dacad08f2a6633e68b6c9f",
+      "bytes": 1835,
+      "upstreamPin": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/fcc_sci_rx_control.mjs",
+      "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "sha256": "8a50c57889169f472a2eee9214f5b2648ac7915c2859b8049d0fbb8189397799",
+      "bytes": 2153,
+      "upstreamPin": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "parentMatch": true
+    },
+    {
+      "file": "tools/hc11e_spi_address_bus.mjs",
+      "gitBlob": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "sha256": "b5c8e547b8856f4b3f56236c1a064dc80487fa79f84a8e97830631e882b2ddbf",
+      "bytes": 967,
+      "upstreamPin": null,
+      "parentMatch": true
+    },
+    {
+      "file": "tools/hc11e_reset_peripheral_epoch.mjs",
+      "gitBlob": "071fe842ba8c82530c8e3682abc3a0e0dc13141c",
+      "sha256": "ca043efe06d6855aad67ce9978f7209fdf3504b5de3fb1e9f56d0775ab7c77eb",
+      "bytes": 3458,
+      "new": true
+    },
+    {
+      "file": "tools/test_hc11e_reset_peripheral_epoch_20261209.mjs",
+      "gitBlob": "40891b5533f7b17ab6ef25bf67d8495f5ee796a0",
+      "sha256": "e9353b475447381ea5a03b5d391ba64b84e3ef591ce4425e73f384233e87f876",
+      "bytes": 10243,
+      "new": true
+    }
+  ],
+  "stdoutSha256": "f6ae2cd1a7f418a652e6c394c1bd48a138a652ea0e50fdf56876e793d420ef87",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "summary": {
+    "cases": 96,
+    "isolatedGuards": 6,
+    "lateWindows": 64,
+    "checks": {
+      "transition": 143798,
+      "reused": 139536
+    },
+    "totalChecks": 283334,
+    "instructions": 138800,
+    "oldCycles": 240800,
+    "newCycles": 470016,
+    "notifications": 138960
+  },
+  "byCut": {
+    "active": 32,
+    "pending": 32,
+    "settled": 32
+  },
+  "byCause": {
+    "external": 24,
+    "por": 24,
+    "clockMonitor": 24,
+    "cop": 24
+  },
+  "finalExit": 0,
+  "syntaxChecks": 22,
+  "priorTrialsExcluded": true,
+  "productionROM": null
+}

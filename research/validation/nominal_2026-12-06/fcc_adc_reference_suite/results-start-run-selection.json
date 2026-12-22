@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "execution": "Exact mathematical function body evaluated in-session; standalone CLI pending",
+  "scriptBlob": "2468a30dbbf799ddb33db5813c79b2110619c2ed",
+  "fixtureBlob": "6b8a5efae660a7286f5e40919160266de9caf229",
+  "sourcePin": "69cebe5d65e113567a6f4571d387de5dc44c3cce",
+  "sourceBlobs": [
+    "a4f77b3ea1144fc0422951f88042b59d3d9d8305",
+    "06c2f152b6bc4eec089d8f9f18aaf83fa5ef30f0",
+    "69ed6735ac15e730bc6c70df95a0c371665b8992",
+    "67829c848ce074e88fd3d65bfb29ca2a65114019"
+  ],
+  "newModelAssertions": 895112,
+  "highBytePairs": 393216,
+  "selectedLowByteControls": 54324,
+  "newNativeCoverage": 0,
+  "accounting": "New single-step abstract arithmetic only; SFDCAY fixture evaluation reused to select nominal coefficient values; no lifecycle or physical qualification.",
+  "report": {
+    "status": "PASS",
+    "scope": "offline single-step nominal high-byte selection mathematics, not full transition lifecycle or actuator output",
+    "assertions": 895112,
+    "rows": [
+      {
+        "decay": 2,
+        "highBytePairs": 65536,
+        "retained": 32131,
+        "completed": 33405,
+        "equalHighBytePairs": 254,
+        "selectedLowByteControls": 9144,
+        "selectedWordReferenceDifferences": 3810
+      },
+      {
+        "decay": 3,
+        "highBytePairs": 65536,
+        "retained": 31878,
+        "completed": 33658,
+        "equalHighBytePairs": 253,
+        "selectedLowByteControls": 9108,
+        "selectedWordReferenceDifferences": 3795
+      },
+      {
+        "decay": 4,
+        "highBytePairs": 65536,
+        "retained": 31626,
+        "completed": 33910,
+        "equalHighBytePairs": 252,
+        "selectedLowByteControls": 9072,
+        "selectedWordReferenceDifferences": 3780
+      },
+      {
+        "decay": 5,
+        "highBytePairs": 65536,
+        "retained": 31375,
+        "completed": 34161,
+        "equalHighBytePairs": 251,
+        "selectedLowByteControls": 9036,
+        "selectedWordReferenceDifferences": 3765
+      },
+      {
+        "decay": 6,
+        "highBytePairs": 65536,
+        "retained": 31125,
+        "completed": 34411,
+        "equalHighBytePairs": 250,
+        "selectedLowByteControls": 9000,
+        "selectedWordReferenceDifferences": 3750
+      },
+      {
+        "decay": 7,
+        "highBytePairs": 65536,
+        "retained": 30876,
+        "completed": 34660,
+        "equalHighBytePairs": 249,
+        "selectedLowByteControls": 8964,
+        "selectedWordReferenceDifferences": 3735
+      }
+    ],
+    "controls": [
+      {
+        "variant": "5007033",
+        "temperatureDecayHistogram": [
+          [
+            2,
+            57
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            151
+          ]
+        ],
+        "uniqueDecayValues": 6
+      },
+      {
+        "variant": "5269718",
+        "temperatureDecayHistogram": [
+          [
+            2,
+            256
+          ]
+        ],
+        "uniqueDecayValues": 1
+      }
+    ]
+  }
+}

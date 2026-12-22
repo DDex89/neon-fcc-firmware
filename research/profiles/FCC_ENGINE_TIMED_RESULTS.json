@@ -1,0 +1,6391 @@
+{
+  "blob": "992d67d6f33a66fef6a0727c5088f18ee46cb94a",
+  "opcodeAssertions": 65541,
+  "legacyISRAssertions": 4783,
+  "rows": [
+    {
+      "opt": {
+        "rpm": 300,
+        "start": 0,
+        "cycles": 5
+      },
+      "error": null,
+      "last": 46258,
+      "clock": 4100002,
+      "end": 4100000,
+      "executed": 1062137,
+      "boot": 55629,
+      "main": 188,
+      "entries": {
+        "65498": 20,
+        "65504": 1,
+        "65506": 20,
+        "65512": 1045,
+        "65518": 80
+      },
+      "returns": {
+        "65498": 20,
+        "65504": 1,
+        "65506": 20,
+        "65512": 1045,
+        "65518": 80
+      },
+      "maxDepth": 1,
+      "isr": 1195103,
+      "activeIsr": 1182755,
+      "activeIsrPct": 29.568875,
+      "firstSync": 322296,
+      "syncDrops": 0,
+      "phaseCount": 80,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "sequencePass": true,
+      "loopCycles": [
+        21503,
+        21952,
+        21058,
+        21499,
+        21510,
+        21504,
+        22447,
+        23799,
+        19348,
+        20417,
+        21669,
+        21338,
+        21509,
+        22572,
+        20434,
+        21620,
+        21386,
+        23347,
+        21714,
+        21502,
+        21502,
+        21970,
+        21040,
+        21500,
+        21508,
+        21506,
+        22824,
+        22227,
+        22530,
+        20481,
+        21572,
+        21433,
+        21505,
+        22542,
+        20465,
+        23308,
+        22067,
+        21184,
+        21506,
+        21508,
+        21503,
+        21758,
+        21246,
+        21506,
+        23443,
+        19568,
+        21504,
+        971,
+        20532,
+        21848,
+        21160,
+        21505,
+        22408,
+        20594,
+        21745,
+        21626,
+        22170,
+        21504,
+        21501,
+        21503,
+        21851,
+        21161,
+        21500,
+        21509,
+        23149,
+        21904,
+        22168,
+        20842,
+        21539,
+        21465,
+        21503,
+        22257,
+        20754,
+        22380,
+        21818,
+        21340,
+        21502,
+        22543,
+        20462,
+        21687,
+        21323,
+        21503,
+        23331,
+        21729,
+        21502,
+        21939,
+        21072,
+        21502,
+        21504,
+        21821,
+        22279,
+        20412,
+        23160,
+        21914,
+        21487,
+        21499,
+        22191,
+        20818,
+        21546,
+        21467,
+        21504,
+        22126,
+        22671,
+        20735,
+        21502,
+        21510,
+        21503,
+        22270,
+        20738,
+        21503,
+        22657,
+        22397,
+        21507,
+        21502,
+        21501,
+        21764,
+        21250,
+        21502,
+        21504,
+        23961,
+        22841,
+        20783,
+        21583,
+        21426,
+        21502,
+        22228,
+        20779,
+        21592,
+        23752,
+        19194,
+        21476,
+        21507,
+        22468,
+        20541,
+        21500,
+        21505,
+        21505,
+        22396,
+        22476,
+        21685,
+        21728,
+        21284,
+        21506,
+        22598,
+        20408,
+        21641,
+        21368,
+        22887,
+        22166,
+        21587,
+        21419,
+        21505,
+        22475,
+        20533,
+        21510,
+        21497,
+        23448,
+        21840,
+        22551,
+        21254,
+        21499,
+        22323,
+        20690,
+        21729,
+        21277,
+        22384,
+        21651,
+        21502,
+        21503,
+        21733,
+        21275,
+        21507,
+        21503,
+        21505,
+        26454,
+        19230,
+        22830,
+        20573,
+        21830,
+        21174,
+        21506,
+        22341,
+        20664,
+        21685
+      ],
+      "rpmSamples": [
+        {
+          "cycle": 119765,
+          "raw": 7
+        },
+        {
+          "cycle": 141268,
+          "raw": 7
+        },
+        {
+          "cycle": 163220,
+          "raw": 7
+        },
+        {
+          "cycle": 184278,
+          "raw": 7
+        },
+        {
+          "cycle": 205777,
+          "raw": 7
+        },
+        {
+          "cycle": 227287,
+          "raw": 7
+        },
+        {
+          "cycle": 248791,
+          "raw": 14
+        },
+        {
+          "cycle": 271238,
+          "raw": 14
+        },
+        {
+          "cycle": 295037,
+          "raw": 14
+        },
+        {
+          "cycle": 314385,
+          "raw": 14
+        },
+        {
+          "cycle": 334802,
+          "raw": 14
+        },
+        {
+          "cycle": 356471,
+          "raw": 14
+        },
+        {
+          "cycle": 377809,
+          "raw": 14
+        },
+        {
+          "cycle": 399318,
+          "raw": 14
+        },
+        {
+          "cycle": 421890,
+          "raw": 14
+        },
+        {
+          "cycle": 442324,
+          "raw": 14
+        },
+        {
+          "cycle": 463944,
+          "raw": 14
+        },
+        {
+          "cycle": 485330,
+          "raw": 14
+        },
+        {
+          "cycle": 508677,
+          "raw": 2444
+        },
+        {
+          "cycle": 530391,
+          "raw": 2444
+        },
+        {
+          "cycle": 551893,
+          "raw": 2444
+        },
+        {
+          "cycle": 573395,
+          "raw": 2444
+        },
+        {
+          "cycle": 595365,
+          "raw": 2444
+        },
+        {
+          "cycle": 616405,
+          "raw": 2444
+        },
+        {
+          "cycle": 637905,
+          "raw": 2444
+        },
+        {
+          "cycle": 659413,
+          "raw": 2444
+        },
+        {
+          "cycle": 680919,
+          "raw": 2444
+        },
+        {
+          "cycle": 703743,
+          "raw": 2399
+        },
+        {
+          "cycle": 725970,
+          "raw": 2399
+        },
+        {
+          "cycle": 748500,
+          "raw": 2399
+        },
+        {
+          "cycle": 768981,
+          "raw": 2399
+        },
+        {
+          "cycle": 790553,
+          "raw": 2399
+        },
+        {
+          "cycle": 811986,
+          "raw": 2399
+        },
+        {
+          "cycle": 833491,
+          "raw": 2399
+        },
+        {
+          "cycle": 856033,
+          "raw": 2399
+        },
+        {
+          "cycle": 876498,
+          "raw": 2399
+        },
+        {
+          "cycle": 899806,
+          "raw": 2444
+        },
+        {
+          "cycle": 921873,
+          "raw": 2444
+        },
+        {
+          "cycle": 943057,
+          "raw": 2444
+        },
+        {
+          "cycle": 964563,
+          "raw": 2444
+        },
+        {
+          "cycle": 986071,
+          "raw": 2444
+        },
+        {
+          "cycle": 1007574,
+          "raw": 2444
+        },
+        {
+          "cycle": 1029332,
+          "raw": 2444
+        },
+        {
+          "cycle": 1050578,
+          "raw": 2444
+        },
+        {
+          "cycle": 1072084,
+          "raw": 2444
+        },
+        {
+          "cycle": 1095527,
+          "raw": 2399
+        },
+        {
+          "cycle": 1115095,
+          "raw": 2399
+        },
+        {
+          "cycle": 1136599,
+          "raw": 2399
+        },
+        {
+          "cycle": 1137570,
+          "raw": 2399
+        },
+        {
+          "cycle": 1158102,
+          "raw": 2399
+        },
+        {
+          "cycle": 1179950,
+          "raw": 2399
+        },
+        {
+          "cycle": 1201110,
+          "raw": 2399
+        },
+        {
+          "cycle": 1222615,
+          "raw": 2399
+        },
+        {
+          "cycle": 1245023,
+          "raw": 2399
+        },
+        {
+          "cycle": 1265617,
+          "raw": 2399
+        },
+        {
+          "cycle": 1287362,
+          "raw": 2399
+        },
+        {
+          "cycle": 1308988,
+          "raw": 2444
+        },
+        {
+          "cycle": 1331158,
+          "raw": 2444
+        },
+        {
+          "cycle": 1352662,
+          "raw": 2444
+        },
+        {
+          "cycle": 1374163,
+          "raw": 2444
+        },
+        {
+          "cycle": 1395666,
+          "raw": 2444
+        },
+        {
+          "cycle": 1417517,
+          "raw": 2444
+        },
+        {
+          "cycle": 1438678,
+          "raw": 2444
+        },
+        {
+          "cycle": 1460178,
+          "raw": 2444
+        },
+        {
+          "cycle": 1481687,
+          "raw": 2444
+        },
+        {
+          "cycle": 1504836,
+          "raw": 2399
+        },
+        {
+          "cycle": 1526740,
+          "raw": 2399
+        },
+        {
+          "cycle": 1548908,
+          "raw": 2399
+        },
+        {
+          "cycle": 1569750,
+          "raw": 2399
+        },
+        {
+          "cycle": 1591289,
+          "raw": 2399
+        },
+        {
+          "cycle": 1612754,
+          "raw": 2399
+        },
+        {
+          "cycle": 1634257,
+          "raw": 2399
+        },
+        {
+          "cycle": 1656514,
+          "raw": 2399
+        },
+        {
+          "cycle": 1677268,
+          "raw": 2399
+        },
+        {
+          "cycle": 1699648,
+          "raw": 2444
+        },
+        {
+          "cycle": 1721466,
+          "raw": 2444
+        },
+        {
+          "cycle": 1742806,
+          "raw": 2444
+        },
+        {
+          "cycle": 1764308,
+          "raw": 2444
+        },
+        {
+          "cycle": 1786851,
+          "raw": 2444
+        },
+        {
+          "cycle": 1807313,
+          "raw": 2444
+        },
+        {
+          "cycle": 1829000,
+          "raw": 2444
+        },
+        {
+          "cycle": 1850323,
+          "raw": 2444
+        },
+        {
+          "cycle": 1871826,
+          "raw": 2444
+        },
+        {
+          "cycle": 1895157,
+          "raw": 2399
+        },
+        {
+          "cycle": 1916886,
+          "raw": 2399
+        },
+        {
+          "cycle": 1938388,
+          "raw": 2399
+        },
+        {
+          "cycle": 1960327,
+          "raw": 2399
+        },
+        {
+          "cycle": 1981399,
+          "raw": 2399
+        },
+        {
+          "cycle": 2002901,
+          "raw": 2399
+        },
+        {
+          "cycle": 2024405,
+          "raw": 2399
+        },
+        {
+          "cycle": 2046226,
+          "raw": 2399
+        },
+        {
+          "cycle": 2068505,
+          "raw": 2399
+        },
+        {
+          "cycle": 2088917,
+          "raw": 2399
+        },
+        {
+          "cycle": 2112077,
+          "raw": 2444
+        },
+        {
+          "cycle": 2133991,
+          "raw": 2444
+        },
+        {
+          "cycle": 2155478,
+          "raw": 2444
+        },
+        {
+          "cycle": 2176977,
+          "raw": 2444
+        },
+        {
+          "cycle": 2199168,
+          "raw": 2444
+        },
+        {
+          "cycle": 2219986,
+          "raw": 2444
+        },
+        {
+          "cycle": 2241532,
+          "raw": 2444
+        },
+        {
+          "cycle": 2262999,
+          "raw": 2444
+        },
+        {
+          "cycle": 2284503,
+          "raw": 2444
+        },
+        {
+          "cycle": 2306629,
+          "raw": 2399
+        },
+        {
+          "cycle": 2329300,
+          "raw": 2399
+        },
+        {
+          "cycle": 2350035,
+          "raw": 2399
+        },
+        {
+          "cycle": 2371537,
+          "raw": 2399
+        },
+        {
+          "cycle": 2393047,
+          "raw": 2399
+        },
+        {
+          "cycle": 2414550,
+          "raw": 2399
+        },
+        {
+          "cycle": 2436820,
+          "raw": 2399
+        },
+        {
+          "cycle": 2457558,
+          "raw": 2399
+        },
+        {
+          "cycle": 2479061,
+          "raw": 2399
+        },
+        {
+          "cycle": 2501718,
+          "raw": 2444
+        },
+        {
+          "cycle": 2524115,
+          "raw": 2444
+        },
+        {
+          "cycle": 2545622,
+          "raw": 2444
+        },
+        {
+          "cycle": 2567124,
+          "raw": 2444
+        },
+        {
+          "cycle": 2588625,
+          "raw": 2444
+        },
+        {
+          "cycle": 2610389,
+          "raw": 2444
+        },
+        {
+          "cycle": 2631639,
+          "raw": 2444
+        },
+        {
+          "cycle": 2653141,
+          "raw": 2444
+        },
+        {
+          "cycle": 2674645,
+          "raw": 2444
+        },
+        {
+          "cycle": 2698606,
+          "raw": 2399
+        },
+        {
+          "cycle": 2721447,
+          "raw": 2399
+        },
+        {
+          "cycle": 2742230,
+          "raw": 2399
+        },
+        {
+          "cycle": 2763813,
+          "raw": 2399
+        },
+        {
+          "cycle": 2785239,
+          "raw": 2399
+        },
+        {
+          "cycle": 2806741,
+          "raw": 2399
+        },
+        {
+          "cycle": 2828969,
+          "raw": 2399
+        },
+        {
+          "cycle": 2849748,
+          "raw": 2399
+        },
+        {
+          "cycle": 2871340,
+          "raw": 2399
+        },
+        {
+          "cycle": 2895092,
+          "raw": 2444
+        },
+        {
+          "cycle": 2914286,
+          "raw": 2444
+        },
+        {
+          "cycle": 2935762,
+          "raw": 2444
+        },
+        {
+          "cycle": 2957269,
+          "raw": 2444
+        },
+        {
+          "cycle": 2979737,
+          "raw": 2444
+        },
+        {
+          "cycle": 3000278,
+          "raw": 2444
+        },
+        {
+          "cycle": 3021778,
+          "raw": 2444
+        },
+        {
+          "cycle": 3043283,
+          "raw": 2444
+        },
+        {
+          "cycle": 3064788,
+          "raw": 2444
+        },
+        {
+          "cycle": 3087184,
+          "raw": 2444
+        },
+        {
+          "cycle": 3109660,
+          "raw": 2399
+        },
+        {
+          "cycle": 3131345,
+          "raw": 2399
+        },
+        {
+          "cycle": 3153073,
+          "raw": 2399
+        },
+        {
+          "cycle": 3174357,
+          "raw": 2399
+        },
+        {
+          "cycle": 3195863,
+          "raw": 2399
+        },
+        {
+          "cycle": 3218461,
+          "raw": 2399
+        },
+        {
+          "cycle": 3238869,
+          "raw": 2399
+        },
+        {
+          "cycle": 3260510,
+          "raw": 2399
+        },
+        {
+          "cycle": 3281878,
+          "raw": 2399
+        },
+        {
+          "cycle": 3304765,
+          "raw": 2444
+        },
+        {
+          "cycle": 3326931,
+          "raw": 2444
+        },
+        {
+          "cycle": 3348518,
+          "raw": 2444
+        },
+        {
+          "cycle": 3369937,
+          "raw": 2444
+        },
+        {
+          "cycle": 3391442,
+          "raw": 2444
+        },
+        {
+          "cycle": 3413917,
+          "raw": 2444
+        },
+        {
+          "cycle": 3434450,
+          "raw": 2444
+        },
+        {
+          "cycle": 3455960,
+          "raw": 2444
+        },
+        {
+          "cycle": 3477457,
+          "raw": 2444
+        },
+        {
+          "cycle": 3500905,
+          "raw": 2399
+        },
+        {
+          "cycle": 3522745,
+          "raw": 2399
+        },
+        {
+          "cycle": 3545296,
+          "raw": 2399
+        },
+        {
+          "cycle": 3566550,
+          "raw": 2399
+        },
+        {
+          "cycle": 3588049,
+          "raw": 2399
+        },
+        {
+          "cycle": 3610372,
+          "raw": 2399
+        },
+        {
+          "cycle": 3631062,
+          "raw": 2399
+        },
+        {
+          "cycle": 3652791,
+          "raw": 2399
+        },
+        {
+          "cycle": 3674068,
+          "raw": 2399
+        },
+        {
+          "cycle": 3696452,
+          "raw": 2444
+        },
+        {
+          "cycle": 3718103,
+          "raw": 2444
+        },
+        {
+          "cycle": 3739605,
+          "raw": 2444
+        },
+        {
+          "cycle": 3761108,
+          "raw": 2444
+        },
+        {
+          "cycle": 3782841,
+          "raw": 2444
+        },
+        {
+          "cycle": 3804116,
+          "raw": 2444
+        },
+        {
+          "cycle": 3825623,
+          "raw": 2444
+        },
+        {
+          "cycle": 3847126,
+          "raw": 2444
+        },
+        {
+          "cycle": 3868631,
+          "raw": 2444
+        },
+        {
+          "cycle": 3895085,
+          "raw": 2399
+        },
+        {
+          "cycle": 3914315,
+          "raw": 2399
+        },
+        {
+          "cycle": 3937145,
+          "raw": 2399
+        },
+        {
+          "cycle": 3957718,
+          "raw": 2399
+        },
+        {
+          "cycle": 3979548,
+          "raw": 2399
+        },
+        {
+          "cycle": 4000722,
+          "raw": 2399
+        },
+        {
+          "cycle": 4022228,
+          "raw": 2399
+        },
+        {
+          "cycle": 4044569,
+          "raw": 2399
+        },
+        {
+          "cycle": 4065233,
+          "raw": 2399
+        },
+        {
+          "cycle": 4086918,
+          "raw": 2399
+        }
+      ],
+      "latencies": [
+        3,
+        1,
+        0,
+        566,
+        1,
+        3,
+        146,
+        995,
+        0,
+        1,
+        684,
+        1,
+        4,
+        0,
+        1,
+        394,
+        2,
+        0,
+        0,
+        749,
+        0,
+        49,
+        232,
+        2,
+        2,
+        0,
+        5,
+        589,
+        0,
+        3,
+        386,
+        0,
+        1,
+        0,
+        0,
+        376,
+        2,
+        0,
+        41,
+        880,
+        0,
+        2,
+        581,
+        0,
+        0,
+        6,
+        1,
+        558,
+        0,
+        4,
+        342,
+        2,
+        3,
+        1,
+        6,
+        355,
+        0,
+        1,
+        48,
+        886,
+        5,
+        1,
+        397,
+        0,
+        1,
+        0,
+        1,
+        667,
+        3,
+        1,
+        344,
+        1,
+        0,
+        0,
+        2,
+        328,
+        1,
+        0,
+        0,
+        591
+      ],
+      "phases": [
+        {
+          "clock": 223573,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 111,
+          "flags": 32
+        },
+        {
+          "clock": 245811,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 131,
+          "flags": 41
+        },
+        {
+          "clock": 268032,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 151,
+          "flags": 34
+        },
+        {
+          "clock": 290828,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 171,
+          "flags": 171
+        },
+        {
+          "clock": 423574,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 445816,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 468181,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 491260,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 623570,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 645811,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 668716,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 690263,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 823577,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 845813,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 868036,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 890659,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 1023572,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 1045810,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 1068032,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 1091011,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 1223573,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 1245862,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 1268267,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 1290267,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 1423572,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 1445810,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 1468037,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 1490851,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 1623573,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 1645816,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 1668421,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 1690265,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 1823571,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 1845810,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 1868032,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 1890638,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 2023575,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 2045813,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 2068076,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 2091145,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 2223570,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 2245812,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 2268613,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 2290262,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 2423573,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 2445819,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 2468036,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 2490823,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 2623570,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 2645814,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 2668374,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 2690264,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 2823576,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 2845814,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 2868041,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 2890620,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 3023570,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 3045811,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 3068080,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 3091148,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 3223578,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 3245814,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 3268432,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 3290265,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 3423571,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 3445810,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 3468033,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 3490929,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 3623576,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 3645814,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 3668379,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 3690266,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 3823570,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 3845810,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 3868034,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 3890590,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 4023574,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 4045813,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 4068035,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 4090856,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 711,
+          "flags": 107
+        }
+      ],
+      "flags": [
+        32,
+        99,
+        162
+      ],
+      "rpmRaw": 2444,
+      "stats": {
+        "captures": {
+          "PAI": 20,
+          "IC3": 80,
+          "IC1": 80
+        },
+        "lost": {},
+        "enabledOverwrites": {},
+        "compares": {
+          "OC1": 1045,
+          "OC2": 15,
+          "OC3": 15,
+          "OC4": 20,
+          "OC5": 15
+        },
+        "edges": 340,
+        "force": 61
+      },
+      "adc": {
+        "conversions": 2200,
+        "early": 0,
+        "aborts": 3
+      }
+    },
+    {
+      "opt": {
+        "rpm": 850,
+        "start": 0,
+        "cycles": 5
+      },
+      "error": null,
+      "last": 13835,
+      "clock": 1511770,
+      "end": 1511765,
+      "executed": 389693,
+      "boot": 55629,
+      "main": 66,
+      "entries": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 19,
+        "65508": 9,
+        "65512": 373,
+        "65518": 80
+      },
+      "returns": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 19,
+        "65508": 9,
+        "65512": 372,
+        "65518": 80
+      },
+      "maxDepth": 1,
+      "isr": 521183,
+      "activeIsr": 508842,
+      "activeIsrPct": 36.04296749104844,
+      "firstSync": 179410,
+      "syncDrops": 0,
+      "phaseCount": 80,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "sequencePass": true,
+      "loopCycles": [
+        21509,
+        21953,
+        22639,
+        21963,
+        21622,
+        22277,
+        21640,
+        21501,
+        23723,
+        22362,
+        21922,
+        22796,
+        21839,
+        21937,
+        24611,
+        22883,
+        20683,
+        21770,
+        22226,
+        21535,
+        21509,
+        22991,
+        22288,
+        21277,
+        23644,
+        22435,
+        22092,
+        22431,
+        22040,
+        22517,
+        24603,
+        21489,
+        21500,
+        24207,
+        22354,
+        21024,
+        27359,
+        22146,
+        21156,
+        21500,
+        21992,
+        22038,
+        22482,
+        21751,
+        22332,
+        22683,
+        22931,
+        21970,
+        21666,
+        22649,
+        22243,
+        22035,
+        23329,
+        22221,
+        21504,
+        24355,
+        22641,
+        20608,
+        21837,
+        21849,
+        21826,
+        21507
+      ],
+      "rpmSamples": [
+        {
+          "cycle": 119762,
+          "raw": 7
+        },
+        {
+          "cycle": 141271,
+          "raw": 7
+        },
+        {
+          "cycle": 163224,
+          "raw": 14
+        },
+        {
+          "cycle": 185863,
+          "raw": 14
+        },
+        {
+          "cycle": 207826,
+          "raw": 14
+        },
+        {
+          "cycle": 229448,
+          "raw": 14
+        },
+        {
+          "cycle": 251725,
+          "raw": 6926
+        },
+        {
+          "cycle": 273365,
+          "raw": 6926
+        },
+        {
+          "cycle": 294866,
+          "raw": 6926
+        },
+        {
+          "cycle": 318589,
+          "raw": 6799
+        },
+        {
+          "cycle": 340951,
+          "raw": 6799
+        },
+        {
+          "cycle": 362873,
+          "raw": 6799
+        },
+        {
+          "cycle": 385669,
+          "raw": 6926
+        },
+        {
+          "cycle": 407508,
+          "raw": 6926
+        },
+        {
+          "cycle": 429445,
+          "raw": 6926
+        },
+        {
+          "cycle": 454056,
+          "raw": 6799
+        },
+        {
+          "cycle": 476939,
+          "raw": 6799
+        },
+        {
+          "cycle": 497622,
+          "raw": 6799
+        },
+        {
+          "cycle": 519392,
+          "raw": 6799
+        },
+        {
+          "cycle": 541618,
+          "raw": 6927
+        },
+        {
+          "cycle": 563153,
+          "raw": 6927
+        },
+        {
+          "cycle": 584662,
+          "raw": 6927
+        },
+        {
+          "cycle": 607653,
+          "raw": 6800
+        },
+        {
+          "cycle": 629941,
+          "raw": 6800
+        },
+        {
+          "cycle": 651218,
+          "raw": 6800
+        },
+        {
+          "cycle": 674862,
+          "raw": 6927
+        },
+        {
+          "cycle": 697297,
+          "raw": 6927
+        },
+        {
+          "cycle": 719389,
+          "raw": 6927
+        },
+        {
+          "cycle": 741820,
+          "raw": 6800
+        },
+        {
+          "cycle": 763860,
+          "raw": 6800
+        },
+        {
+          "cycle": 786377,
+          "raw": 6800
+        },
+        {
+          "cycle": 810980,
+          "raw": 6927
+        },
+        {
+          "cycle": 832469,
+          "raw": 6927
+        },
+        {
+          "cycle": 853969,
+          "raw": 6927
+        },
+        {
+          "cycle": 878176,
+          "raw": 6800
+        },
+        {
+          "cycle": 900530,
+          "raw": 6800
+        },
+        {
+          "cycle": 921554,
+          "raw": 6800
+        },
+        {
+          "cycle": 948913,
+          "raw": 6927
+        },
+        {
+          "cycle": 971059,
+          "raw": 6927
+        },
+        {
+          "cycle": 992215,
+          "raw": 6927
+        },
+        {
+          "cycle": 1013715,
+          "raw": 6927
+        },
+        {
+          "cycle": 1035707,
+          "raw": 6800
+        },
+        {
+          "cycle": 1057745,
+          "raw": 6800
+        },
+        {
+          "cycle": 1080227,
+          "raw": 6800
+        },
+        {
+          "cycle": 1101978,
+          "raw": 6927
+        },
+        {
+          "cycle": 1124310,
+          "raw": 6927
+        },
+        {
+          "cycle": 1146993,
+          "raw": 6927
+        },
+        {
+          "cycle": 1169924,
+          "raw": 6800
+        },
+        {
+          "cycle": 1191894,
+          "raw": 6800
+        },
+        {
+          "cycle": 1213560,
+          "raw": 6800
+        },
+        {
+          "cycle": 1236209,
+          "raw": 6927
+        },
+        {
+          "cycle": 1258452,
+          "raw": 6927
+        },
+        {
+          "cycle": 1280487,
+          "raw": 6927
+        },
+        {
+          "cycle": 1303816,
+          "raw": 6799
+        },
+        {
+          "cycle": 1326037,
+          "raw": 6799
+        },
+        {
+          "cycle": 1347541,
+          "raw": 6799
+        },
+        {
+          "cycle": 1371896,
+          "raw": 6926
+        },
+        {
+          "cycle": 1394537,
+          "raw": 6926
+        },
+        {
+          "cycle": 1415145,
+          "raw": 6926
+        },
+        {
+          "cycle": 1436982,
+          "raw": 6926
+        },
+        {
+          "cycle": 1458831,
+          "raw": 6799
+        },
+        {
+          "cycle": 1480657,
+          "raw": 6799
+        },
+        {
+          "cycle": 1502164,
+          "raw": 6799
+        }
+      ],
+      "latencies": [
+        654,
+        488,
+        320,
+        150,
+        1,
+        2,
+        22,
+        1,
+        0,
+        4,
+        8,
+        1,
+        2,
+        8,
+        4,
+        2,
+        5,
+        2,
+        2,
+        0,
+        0,
+        1,
+        2,
+        48,
+        2,
+        53,
+        2,
+        3,
+        4,
+        0,
+        2,
+        2,
+        65,
+        0,
+        1,
+        1,
+        5,
+        107,
+        4,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        7,
+        1,
+        179,
+        99,
+        1,
+        2,
+        2,
+        2,
+        1,
+        143,
+        2,
+        1,
+        1,
+        1,
+        0,
+        9,
+        81,
+        2,
+        1,
+        0,
+        1,
+        0,
+        3,
+        1,
+        0,
+        3,
+        10,
+        4,
+        2,
+        0,
+        0
+      ],
+      "phases": [
+        {
+          "clock": 144420,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 111,
+          "flags": 32
+        },
+        {
+          "clock": 152115,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 131,
+          "flags": 41
+        },
+        {
+          "clock": 159790,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 151,
+          "flags": 34
+        },
+        {
+          "clock": 167471,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 171,
+          "flags": 171
+        },
+        {
+          "clock": 214359,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 222152,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 230015,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 237845,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 284878,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 292742,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 300589,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 308433,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 355468,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 363334,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 371173,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 379023,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 426059,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 433916,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 441760,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 449609,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 496643,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 504504,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 512348,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 520245,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 567233,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 575144,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 582936,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 590788,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 637823,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 645679,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 653524,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 661375,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 708472,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 716267,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 724112,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 731963,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 779001,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 786963,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 794703,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 802551,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 849586,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 857445,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 865288,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 873139,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 920172,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 928032,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 935876,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 943728,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 990760,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 998627,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 1006465,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 1014494,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 1061447,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 1069210,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 1077054,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 1084905,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 1131939,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 1139798,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 1147783,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 1155493,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 1202526,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 1210386,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 1218229,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 1226079,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 1273122,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 1281054,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 1288818,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 1296669,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 1343701,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 1351563,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 1359405,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 1367259,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 1414291,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 1422150,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 1429996,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 1437854,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 1484882,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 1492740,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 1500581,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 1508432,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 711,
+          "flags": 107
+        }
+      ],
+      "flags": [
+        32,
+        99,
+        1
+      ],
+      "rpmRaw": 6926,
+      "stats": {
+        "captures": {
+          "PAI": 11,
+          "IC3": 80,
+          "IC1": 80
+        },
+        "lost": {
+          "PAI": 8
+        },
+        "enabledOverwrites": {},
+        "compares": {
+          "OC1": 373,
+          "OC4": 19,
+          "OC5": 19,
+          "OC2": 5,
+          "OC3": 18
+        },
+        "edges": 340,
+        "force": 4
+      },
+      "adc": {
+        "conversions": 828,
+        "early": 0,
+        "aborts": 2
+      }
+    },
+    {
+      "opt": {
+        "rpm": 1500,
+        "start": 0,
+        "cycles": 5
+      },
+      "error": null,
+      "last": 35490,
+      "clock": 900000,
+      "end": 900000,
+      "executed": 230612,
+      "boot": 55629,
+      "main": 36,
+      "entries": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 19,
+        "65508": 9,
+        "65512": 212,
+        "65518": 80
+      },
+      "returns": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 19,
+        "65508": 9,
+        "65512": 212,
+        "65518": 79
+      },
+      "maxDepth": 1,
+      "isr": 344840,
+      "activeIsr": 334491,
+      "activeIsrPct": 41.811375,
+      "firstSync": 144516,
+      "syncDrops": 0,
+      "phaseCount": 80,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "sequencePass": true,
+      "loopCycles": [
+        26698,
+        20406,
+        25310,
+        22446,
+        22074,
+        26627,
+        23260,
+        25120,
+        22508,
+        21926,
+        26469,
+        21829,
+        26317,
+        22522,
+        22830,
+        26886,
+        23499,
+        24189,
+        22534,
+        23485,
+        26298,
+        23494,
+        24469,
+        22244,
+        22660,
+        26612,
+        17555,
+        27290,
+        22896,
+        24058,
+        22950,
+        22667
+      ],
+      "rpmSamples": [
+        {
+          "cycle": 119761,
+          "raw": 7
+        },
+        {
+          "cycle": 146459,
+          "raw": 7
+        },
+        {
+          "cycle": 166865,
+          "raw": 14
+        },
+        {
+          "cycle": 192175,
+          "raw": 12226
+        },
+        {
+          "cycle": 214621,
+          "raw": 12226
+        },
+        {
+          "cycle": 236695,
+          "raw": 12000
+        },
+        {
+          "cycle": 263322,
+          "raw": 12226
+        },
+        {
+          "cycle": 286582,
+          "raw": 12226
+        },
+        {
+          "cycle": 311702,
+          "raw": 12000
+        },
+        {
+          "cycle": 334210,
+          "raw": 12000
+        },
+        {
+          "cycle": 356136,
+          "raw": 12226
+        },
+        {
+          "cycle": 382605,
+          "raw": 12000
+        },
+        {
+          "cycle": 404434,
+          "raw": 12000
+        },
+        {
+          "cycle": 430751,
+          "raw": 12226
+        },
+        {
+          "cycle": 453273,
+          "raw": 12226
+        },
+        {
+          "cycle": 476103,
+          "raw": 12000
+        },
+        {
+          "cycle": 502989,
+          "raw": 12226
+        },
+        {
+          "cycle": 526488,
+          "raw": 12226
+        },
+        {
+          "cycle": 550677,
+          "raw": 12000
+        },
+        {
+          "cycle": 573211,
+          "raw": 12000
+        },
+        {
+          "cycle": 596696,
+          "raw": 12226
+        },
+        {
+          "cycle": 622994,
+          "raw": 12000
+        },
+        {
+          "cycle": 646488,
+          "raw": 12000
+        },
+        {
+          "cycle": 670957,
+          "raw": 12226
+        },
+        {
+          "cycle": 693201,
+          "raw": 12226
+        },
+        {
+          "cycle": 715861,
+          "raw": 12000
+        },
+        {
+          "cycle": 742473,
+          "raw": 12226
+        },
+        {
+          "cycle": 760028,
+          "raw": 12226
+        },
+        {
+          "cycle": 787318,
+          "raw": 12000
+        },
+        {
+          "cycle": 810214,
+          "raw": 12000
+        },
+        {
+          "cycle": 834272,
+          "raw": 12226
+        },
+        {
+          "cycle": 857222,
+          "raw": 12226
+        },
+        {
+          "cycle": 879889,
+          "raw": 12000
+        }
+      ],
+      "latencies": [
+        171,
+        2,
+        0,
+        2,
+        801,
+        354,
+        1,
+        0,
+        827,
+        458,
+        7,
+        1,
+        809,
+        445,
+        6,
+        2,
+        837,
+        469,
+        1,
+        2,
+        811,
+        446,
+        2,
+        5,
+        793,
+        428,
+        7,
+        0,
+        818,
+        455,
+        3,
+        0,
+        894,
+        525,
+        95,
+        1,
+        807,
+        441,
+        7,
+        5,
+        795,
+        429,
+        2,
+        2,
+        823,
+        460,
+        52,
+        2,
+        814,
+        445,
+        0,
+        2,
+        814,
+        449,
+        2,
+        1,
+        795,
+        427,
+        23,
+        2,
+        816,
+        451,
+        6,
+        3,
+        828,
+        464,
+        68,
+        0,
+        803,
+        437,
+        4,
+        1,
+        793,
+        427,
+        2,
+        1,
+        815,
+        451,
+        0,
+        1
+      ],
+      "phases": [
+        {
+          "clock": 125075,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 111,
+          "flags": 32
+        },
+        {
+          "clock": 129367,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 131,
+          "flags": 41
+        },
+        {
+          "clock": 133810,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 151,
+          "flags": 34
+        },
+        {
+          "clock": 138264,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 171,
+          "flags": 171
+        },
+        {
+          "clock": 165708,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 169654,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 173746,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 178197,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 205666,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 209758,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 213752,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 218198,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 245648,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 249745,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 253751,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 258199,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 285676,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 289769,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 293746,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 298199,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 325650,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 329746,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 333747,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 338202,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 365632,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 369728,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 373752,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 378197,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 405657,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 409755,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 413748,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 418197,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 445733,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 449825,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 453840,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 458198,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 485646,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 489741,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 493752,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 498202,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 525634,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 529729,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 533747,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 538199,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 565662,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 569760,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 573797,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 578199,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 605653,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 609745,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 613745,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 618199,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 645653,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 649749,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 653747,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 658198,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 685634,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 689727,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 693768,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 698199,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 725655,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 729751,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 733751,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 738200,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 765667,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 769764,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 773813,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 778197,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 805642,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 809737,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 813749,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 818198,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 845632,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 849727,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 853747,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 858198,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 885654,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 889751,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 893745,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 898198,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 711,
+          "flags": 107
+        }
+      ],
+      "flags": [
+        32,
+        99,
+        1
+      ],
+      "rpmRaw": 12226,
+      "stats": {
+        "captures": {
+          "PAI": 11,
+          "IC3": 80,
+          "IC1": 80
+        },
+        "lost": {
+          "PAI": 8
+        },
+        "enabledOverwrites": {},
+        "compares": {
+          "OC1": 213,
+          "OC4": 19,
+          "OC5": 20,
+          "OC3": 18,
+          "OC2": 3
+        },
+        "edges": 340,
+        "force": 4
+      },
+      "adc": {
+        "conversions": 495,
+        "early": 0,
+        "aborts": 0
+      }
+    },
+    {
+      "opt": {
+        "rpm": 3000,
+        "start": 0,
+        "cycles": 5
+      },
+      "error": null,
+      "last": 34426,
+      "clock": 500000,
+      "end": 500000,
+      "executed": 126590,
+      "boot": 55629,
+      "main": 16,
+      "entries": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 19,
+        "65508": 9,
+        "65512": 112,
+        "65518": 80
+      },
+      "returns": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 19,
+        "65508": 9,
+        "65512": 112,
+        "65518": 79
+      },
+      "maxDepth": 1,
+      "isr": 236659,
+      "activeIsr": 225227,
+      "activeIsrPct": 56.30675,
+      "firstSync": 122564,
+      "syncDrops": 0,
+      "phaseCount": 80,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "sequencePass": true,
+      "loopCycles": [
+        27546,
+        34327,
+        27999,
+        33803,
+        28922,
+        32649,
+        28861,
+        31587,
+        34946,
+        27451,
+        33515,
+        28443
+      ],
+      "rpmSamples": [
+        {
+          "cycle": 123745,
+          "raw": 7
+        },
+        {
+          "cycle": 151291,
+          "raw": 24446
+        },
+        {
+          "cycle": 185618,
+          "raw": 24446
+        },
+        {
+          "cycle": 213617,
+          "raw": 23994
+        },
+        {
+          "cycle": 247420,
+          "raw": 23994
+        },
+        {
+          "cycle": 276342,
+          "raw": 24446
+        },
+        {
+          "cycle": 308991,
+          "raw": 24446
+        },
+        {
+          "cycle": 337852,
+          "raw": 23994
+        },
+        {
+          "cycle": 369439,
+          "raw": 23994
+        },
+        {
+          "cycle": 404385,
+          "raw": 23994
+        },
+        {
+          "cycle": 431836,
+          "raw": 24446
+        },
+        {
+          "cycle": 465351,
+          "raw": 24446
+        },
+        {
+          "cycle": 493794,
+          "raw": 23994
+        }
+      ],
+      "latencies": [
+        1043,
+        3,
+        276,
+        2,
+        1,
+        533,
+        1,
+        95,
+        0,
+        771,
+        0,
+        2,
+        0,
+        437,
+        2,
+        69,
+        4,
+        738,
+        0,
+        7,
+        0,
+        601,
+        4,
+        237,
+        1,
+        894,
+        1,
+        50,
+        2,
+        484,
+        0,
+        115,
+        3,
+        785,
+        165,
+        3,
+        2,
+        437,
+        1,
+        76,
+        0,
+        739,
+        2,
+        3,
+        4,
+        452,
+        24,
+        83,
+        0,
+        757,
+        1,
+        3,
+        2,
+        427,
+        1,
+        59,
+        0,
+        714,
+        3,
+        5,
+        2,
+        445,
+        2,
+        76,
+        85,
+        743,
+        0,
+        1,
+        2,
+        431,
+        0,
+        64,
+        8,
+        715,
+        0,
+        2,
+        99,
+        452,
+        2,
+        84
+      ],
+      "phases": [
+        {
+          "clock": 113613,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 111,
+          "flags": 32
+        },
+        {
+          "clock": 114813,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 131,
+          "flags": 41
+        },
+        {
+          "clock": 117308,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 151,
+          "flags": 34
+        },
+        {
+          "clock": 119264,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 171,
+          "flags": 171
+        },
+        {
+          "clock": 132574,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 135287,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 136977,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 139301,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 152514,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 155525,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 156976,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 159208,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 172514,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 175191,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 176978,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 179275,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 192518,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 195492,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 196976,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 199213,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 212514,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 215355,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 216980,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 219443,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 232515,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 235648,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 236977,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 239256,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 252516,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 255238,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 256976,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 259321,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 272517,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 275539,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 277141,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 279209,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 292516,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 295191,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 296977,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 299282,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 312514,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 315493,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 316978,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 319209,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 332518,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 335206,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 337000,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 339289,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 352514,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 355511,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 356977,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 359209,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 372516,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 375181,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 376977,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 379265,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 392514,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 395468,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 396979,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 399211,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 412516,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 415199,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 416978,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 419282,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 432599,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 435497,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 436976,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 439207,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 452516,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 455185,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 456976,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 459270,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 472522,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 475469,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 476976,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 479208,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 492613,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 495206,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 496978,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 499290,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 711,
+          "flags": 107
+        }
+      ],
+      "flags": [
+        32,
+        99,
+        1
+      ],
+      "rpmRaw": 24446,
+      "stats": {
+        "captures": {
+          "PAI": 11,
+          "IC3": 80,
+          "IC1": 80
+        },
+        "lost": {
+          "PAI": 8
+        },
+        "enabledOverwrites": {},
+        "compares": {
+          "OC1": 112,
+          "OC4": 19,
+          "OC5": 19,
+          "OC3": 18,
+          "OC2": 1
+        },
+        "edges": 340,
+        "force": 23
+      },
+      "adc": {
+        "conversions": 282,
+        "early": 0,
+        "aborts": 0
+      }
+    },
+    {
+      "opt": {
+        "rpm": 6000,
+        "start": 0,
+        "cycles": 5
+      },
+      "error": null,
+      "last": 46315,
+      "clock": 300000,
+      "end": 300000,
+      "executed": 75124,
+      "boot": 55629,
+      "main": 5,
+      "entries": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 19,
+        "65508": 9,
+        "65512": 53,
+        "65518": 80
+      },
+      "returns": {
+        "65498": 2,
+        "65504": 9,
+        "65506": 19,
+        "65508": 9,
+        "65512": 53,
+        "65518": 79
+      },
+      "maxDepth": 1,
+      "isr": 174765,
+      "activeIsr": 162914,
+      "activeIsrPct": 81.457,
+      "firstSync": 113558,
+      "syncDrops": 0,
+      "phaseCount": 80,
+      "steadyDispatches": 32,
+      "wrong": 0,
+      "sequencePass": true,
+      "loopCycles": [
+        79712
+      ],
+      "rpmSamples": [
+        {
+          "cycle": 155577,
+          "raw": 48018
+        },
+        {
+          "cycle": 235289,
+          "raw": 48018
+        }
+      ],
+      "latencies": [
+        2,
+        2,
+        0,
+        499,
+        0,
+        1,
+        480,
+        2,
+        2,
+        940,
+        468,
+        2,
+        0,
+        44,
+        517,
+        2,
+        0,
+        60,
+        536,
+        10,
+        3,
+        108,
+        589,
+        66,
+        1,
+        113,
+        595,
+        69,
+        2,
+        40,
+        519,
+        0,
+        1,
+        61,
+        543,
+        17,
+        2,
+        107,
+        586,
+        63,
+        5,
+        117,
+        601,
+        75,
+        0,
+        38,
+        517,
+        4,
+        2,
+        62,
+        544,
+        18,
+        0,
+        105,
+        584,
+        61,
+        1,
+        113,
+        595,
+        69,
+        1,
+        39,
+        520,
+        3,
+        4,
+        64,
+        546,
+        20,
+        2,
+        107,
+        586,
+        63,
+        2,
+        114,
+        596,
+        70,
+        2,
+        40,
+        519,
+        3
+      ],
+      "phases": [
+        {
+          "clock": 106406,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 111,
+          "flags": 32
+        },
+        {
+          "clock": 107534,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 131,
+          "flags": 41
+        },
+        {
+          "clock": 108643,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 151,
+          "flags": 34
+        },
+        {
+          "clock": 110261,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 171,
+          "flags": 171
+        },
+        {
+          "clock": 116407,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 117469,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 119059,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 119700,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 126342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 128408,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 129047,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 129700,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 136340,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 137512,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 139096,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 139700,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 146340,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 147528,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 149115,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 149708,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 156343,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 157576,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 159168,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 159764,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 166341,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 167581,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 169174,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 169767,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 176342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 177508,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 179098,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 179698,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 186341,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 187529,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 189122,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 189715,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 196342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 197575,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 199165,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 199761,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 206345,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 207585,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 209180,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 209773,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 216340,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 217506,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 219096,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 219702,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 226342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 227530,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 229123,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 229716,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 236340,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 237573,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 239163,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 239759,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 246341,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 247581,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 249174,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 249767,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 256341,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 257507,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 259099,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 259701,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 266344,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 111,
+          "flags": 96
+        },
+        {
+          "clock": 267532,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 131,
+          "flags": 105
+        },
+        {
+          "clock": 269125,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 151,
+          "flags": 98
+        },
+        {
+          "clock": 269718,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 171,
+          "flags": 235
+        },
+        {
+          "clock": 276342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 291,
+          "flags": 224
+        },
+        {
+          "clock": 277575,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 279165,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 279761,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 286342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 287582,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 491,
+          "flags": 105
+        },
+        {
+          "clock": 289175,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 511,
+          "flags": 98
+        },
+        {
+          "clock": 289768,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 531,
+          "flags": 235
+        },
+        {
+          "clock": 296342,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 651,
+          "flags": 224
+        },
+        {
+          "clock": 297508,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 299098,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 299701,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 711,
+          "flags": 107
+        }
+      ],
+      "flags": [
+        34,
+        99,
+        1
+      ],
+      "rpmRaw": 48018,
+      "stats": {
+        "captures": {
+          "PAI": 11,
+          "IC3": 80,
+          "IC1": 80
+        },
+        "lost": {
+          "IC3": 1,
+          "PAI": 8
+        },
+        "enabledOverwrites": {},
+        "compares": {
+          "OC1": 53,
+          "OC4": 19,
+          "OC5": 19,
+          "OC3": 18,
+          "OC2": 1
+        },
+        "edges": 340,
+        "force": 24
+      },
+      "adc": {
+        "conversions": 158,
+        "early": 0,
+        "aborts": 0
+      }
+    },
+    {
+      "opt": {
+        "rpm": 8000,
+        "start": 0,
+        "cycles": 5
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "last": 24937,
+      "clock": 238568,
+      "end": 250000,
+      "executed": 60420,
+      "boot": 55629,
+      "main": 6,
+      "entries": {
+        "65498": 8,
+        "65504": 2,
+        "65506": 4,
+        "65508": 2,
+        "65512": 45,
+        "65518": 62
+      },
+      "returns": {
+        "65498": 8,
+        "65504": 2,
+        "65506": 4,
+        "65508": 2,
+        "65512": 45,
+        "65518": 62
+      },
+      "maxDepth": 1,
+      "isr": 97892,
+      "activeIsr": 85544,
+      "activeIsrPct": 61.734310952023556,
+      "firstSync": 108407,
+      "syncDrops": 3,
+      "phaseCount": 40,
+      "steadyDispatches": 13,
+      "wrong": 8,
+      "sequencePass": false,
+      "loopCycles": [
+        35386,
+        36306
+      ],
+      "rpmSamples": [
+        {
+          "cycle": 132596,
+          "raw": 65203
+        },
+        {
+          "cycle": 167982,
+          "raw": 63999
+        },
+        {
+          "cycle": 204288,
+          "raw": 65203
+        }
+      ],
+      "latencies": [
+        248,
+        314,
+        132,
+        2,
+        244,
+        42,
+        970,
+        568,
+        49,
+        0,
+        741,
+        167,
+        6,
+        1,
+        88,
+        381,
+        180,
+        3,
+        390,
+        2,
+        1,
+        0,
+        288,
+        86,
+        798,
+        562,
+        82,
+        0,
+        738,
+        161,
+        18,
+        0,
+        79,
+        407,
+        206,
+        251,
+        1,
+        2,
+        3,
+        399,
+        197,
+        1151,
+        60,
+        392,
+        191,
+        1,
+        385,
+        5,
+        41,
+        6,
+        344,
+        142,
+        855,
+        826,
+        253,
+        52,
+        171,
+        0,
+        2,
+        346,
+        614,
+        412
+      ],
+      "phases": [
+        {
+          "clock": 105943,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 131,
+          "flags": 32
+        },
+        {
+          "clock": 106860,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 151,
+          "flags": 41
+        },
+        {
+          "clock": 107511,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 171,
+          "flags": 34
+        },
+        {
+          "clock": 112367,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 291,
+          "flags": 232
+        },
+        {
+          "clock": 113392,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 311,
+          "flags": 233
+        },
+        {
+          "clock": 114024,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 331,
+          "flags": 226
+        },
+        {
+          "clock": 115793,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 351,
+          "flags": 107
+        },
+        {
+          "clock": 120366,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 471,
+          "flags": 96
+        },
+        {
+          "clock": 121531,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 511,
+          "flags": 105
+        },
+        {
+          "clock": 122315,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 0,
+          "angle": 531,
+          "flags": 98
+        },
+        {
+          "clock": 135784,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 131,
+          "flags": 40
+        },
+        {
+          "clock": 136863,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 151,
+          "flags": 41
+        },
+        {
+          "clock": 137495,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 171,
+          "flags": 34
+        },
+        {
+          "clock": 149863,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 471,
+          "flags": 40
+        },
+        {
+          "clock": 150936,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 491,
+          "flags": 41
+        },
+        {
+          "clock": 151568,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 511,
+          "flags": 34
+        },
+        {
+          "clock": 153121,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 531,
+          "flags": 171
+        },
+        {
+          "clock": 157860,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 651,
+          "flags": 160
+        },
+        {
+          "clock": 159064,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 691,
+          "flags": 169
+        },
+        {
+          "clock": 159815,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 1,
+          "angle": 711,
+          "flags": 162
+        },
+        {
+          "clock": 173278,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 311,
+          "flags": 232
+        },
+        {
+          "clock": 174389,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 331,
+          "flags": 233
+        },
+        {
+          "clock": 175021,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 351,
+          "flags": 226
+        },
+        {
+          "clock": 187369,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 651,
+          "flags": 232
+        },
+        {
+          "clock": 188547,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 671,
+          "flags": 233
+        },
+        {
+          "clock": 189179,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 691,
+          "flags": 226
+        },
+        {
+          "clock": 190974,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 2,
+          "angle": 711,
+          "flags": 107
+        },
+        {
+          "clock": 195691,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 131,
+          "flags": 96
+        },
+        {
+          "clock": 196874,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 151,
+          "flags": 105
+        },
+        {
+          "clock": 197506,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 171,
+          "flags": 98
+        },
+        {
+          "clock": 209869,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 471,
+          "flags": 40
+        },
+        {
+          "clock": 210992,
+          "p": 1,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 491,
+          "flags": 41
+        },
+        {
+          "clock": 211624,
+          "p": 2,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 511,
+          "flags": 34
+        },
+        {
+          "clock": 213178,
+          "p": 3,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 531,
+          "flags": 171
+        },
+        {
+          "clock": 218124,
+          "p": 0,
+          "expected": 0,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 651,
+          "flags": 160
+        },
+        {
+          "clock": 219235,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 691,
+          "flags": 169
+        },
+        {
+          "clock": 219867,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 3,
+          "angle": 711,
+          "flags": 162
+        },
+        {
+          "clock": 233545,
+          "p": 0,
+          "expected": 1,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 311,
+          "flags": 232
+        },
+        {
+          "clock": 234596,
+          "p": 1,
+          "expected": 2,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 331,
+          "flags": 233
+        },
+        {
+          "clock": 235227,
+          "p": 2,
+          "expected": 3,
+          "reference": true,
+          "engineCycle": 4,
+          "angle": 351,
+          "flags": 226
+        }
+      ],
+      "flags": [
+        34,
+        234,
+        1
+      ],
+      "rpmRaw": 63999,
+      "stats": {
+        "captures": {
+          "PAI": 15,
+          "IC3": 72,
+          "IC1": 72
+        },
+        "lost": {
+          "IC3": 13,
+          "IC1": 10
+        },
+        "enabledOverwrites": {
+          "IC1": 10
+        },
+        "compares": {
+          "OC1": 45,
+          "OC5": 8,
+          "OC4": 4,
+          "OC3": 8
+        },
+        "edges": 307,
+        "force": 18
+      },
+      "adc": {
+        "conversions": 112,
+        "early": 0,
+        "aborts": 0
+      }
+    }
+  ]
+}

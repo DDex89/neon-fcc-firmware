@@ -1,0 +1,431 @@
+{
+  "id": "HC11-G7-FCC-SPI-ROUTE-REQUAL-20261212",
+  "status": "NATIVE PASS scoped; historical parity unverified",
+  "executionBase": "4a83e65a10a998d864357e3b1320f33653e7c873",
+  "publicationBase": "250d9c2da64ee7f181b89bf9113cc7ce578ccea2",
+  "environment": {
+    "node": "v22.16.0",
+    "git": "2.47.3",
+    "os": "Linux"
+  },
+  "sources": {
+    "tools/fcc_sci_composed_model.mjs": {
+      "gitBlob": "9d215e1e6b6c121282e8c79755379eb9d880a97f",
+      "sha256": "3bdcb336077d76c1b144fdb2eda5883627fed9278ac3382c8e77fa6e73acb01e"
+    },
+    "tools/fcc_sci_control_bridge.mjs": {
+      "gitBlob": "80af4f88336555e1179d964e2de3b5c0e5e20f6f",
+      "sha256": "54163e36188dacbd3a073e4e46394b68e756885e6c114ece387eb0fb9c870033"
+    },
+    "tools/fcc_sci_rx_control.mjs": {
+      "gitBlob": "956ea1b8f6529479dcd665aada957b04b35f6449",
+      "sha256": "8a50c57889169f472a2eee9214f5b2648ac7915c2859b8049d0fbb8189397799"
+    },
+    "tools/fcc_sci_timed_model.mjs": {
+      "gitBlob": "2a86046bf607bb2b348b8bd9437e3a7e19cf861c",
+      "sha256": "a56c2eebe41005b56f07e6bf4056dd9f59cd63d216a980191779cb1dc9f30b5f"
+    },
+    "tools/fcc_sci_tx_control.mjs": {
+      "gitBlob": "1dc027bb4dc868aa4842fa3b20a2dcc5e84f3b1e",
+      "sha256": "730b23285ec52510265fd44a4abff1c730d08b8a92dacad08f2a6633e68b6c9f"
+    },
+    "tools/generic_spi_clock_bridge.mjs": {
+      "gitBlob": "68c50af2d75ce75e8102614b0fde180dd163bee1",
+      "sha256": "b141f089b75ca036cf08da706ab8824d5e192e32a0326ca74dd474145ab6ef29"
+    },
+    "tools/generic_spi_controller.mjs": {
+      "gitBlob": "b040e9329e52f7a011d71ecfdec49902e57c0493",
+      "sha256": "8a52908e679b5b249b65319c656955f146b131f99d956f819dbecf4d31c00b53"
+    },
+    "tools/hc11e_fcc_spi_route_fixture_requal_20261212.mjs": {
+      "gitBlob": "33cca338245c837cee6efde9b8abd775073c093a",
+      "sha256": "ebdb17eb4a69126e62ad25d376a0d9676f169dfd8c576217c8fbda88ddaffc03"
+    },
+    "tools/hc11e_reset_peripheral_epoch.mjs": {
+      "gitBlob": "071fe842ba8c82530c8e3682abc3a0e0dc13141c",
+      "sha256": "ca043efe06d6855aad67ce9978f7209fdf3504b5de3fb1e9f56d0775ab7c77eb"
+    },
+    "tools/hc11e_spi_address_bus.mjs": {
+      "gitBlob": "fa6aa728963e0c0ac6d7597a1640804dfe77de2c",
+      "sha256": "b5c8e547b8856f4b3f56236c1a064dc80487fa79f84a8e97830631e882b2ddbf"
+    },
+    "tools/hc11e_spi_nominal_adapter.mjs": {
+      "gitBlob": "d8a19ea31e74f3cbf774c8760e7926b623e3c256",
+      "sha256": "954a626dca2635c55b84f2bc80acee35c8732ec137dd991e22d47d06eaae3fc0"
+    },
+    "tools/hc11e_spi_nominal_reference.mjs": {
+      "gitBlob": "a0d20a55a3a367331e0302257f0ba0bfb0fee98b",
+      "sha256": "e0d5e783e29bde719ce4c0fac3cdc7362a7fda21f61324fe144d1ad7be72fcf7"
+    },
+    "tools/hc11e_spi_register_fixture.mjs": {
+      "gitBlob": "218fd96582c2cfd52b3e5b1887c0e48edc5bf4c3",
+      "sha256": "6f3729f47d931c1ef7e84241160e8535a5ac0f983518ae816aab63f67ade4145"
+    },
+    "tools/probe_fcc_audited_timing.mjs": {
+      "gitBlob": "a30cabead19ac4fc55d1756657acc53db28f42d8",
+      "sha256": "3ad1cd74cad1245e1c53b813fe50894a848dcada4f63dd680e41ca6ac5566be1"
+    },
+    "tools/test_hc11_fcc_spi_route_requal_20261212.mjs": {
+      "gitBlob": "436a1a5b1ced44e23024e3f7184aa1d91a7fb7c2",
+      "sha256": "e05aa9b011e085015f42f071b068fa50a01a16ed1c8bda8a7e1eb81dbecbb7c9"
+    },
+    "tools/verify_fcc_binary_isr.mjs": {
+      "gitBlob": "ab66b128d0b6ef3e836623676fa70b05c731e812",
+      "sha256": "3d91e30e90256bd857557bf139efa4cc43a1286d1c8be4478a9201cd666ff2a8"
+    }
+  },
+  "sourceReferences": {
+    "revision": "0b7958ef4356380294ff70af3cd4e54b306e02f4",
+    "docs/en/io_map.md": "ba4d0eb26d1105c896b0bab8c92885a0f7f22eae",
+    "docs/en/ccd_and_link.md": "e06424a777deabea8fb43cb63ddcec83c5ce79d5",
+    "src/code/22_reset_init.asm": "1d8db5d8cc3a86b568fa1f822b9fe1f57040e5ea",
+    "src/code/03_ais_driver.asm": "9179a19afc3d2f7d1d1074ec921d25402bc1dd45"
+  },
+  "command": "node tools/test_hc11_fcc_spi_route_requal_20261212.mjs",
+  "syntaxChecks": 16,
+  "staticRelativeImportEdges": 19,
+  "trial": {
+    "exit": 0,
+    "excluded": true
+  },
+  "runs": [
+    {
+      "id": "a",
+      "exit": 0,
+      "stdoutBytes": 5626,
+      "stdoutSha256": "1760805d4c7038687fb74f0ea1d879cc0cd07acc51caef5672555dd5241b6073",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "b",
+      "exit": 0,
+      "stdoutBytes": 5626,
+      "stdoutSha256": "1760805d4c7038687fb74f0ea1d879cc0cd07acc51caef5672555dd5241b6073",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "summary": {
+    "isolatedCases": 16,
+    "integrationCases": 32,
+    "instructions": 8640,
+    "cycles": 19776,
+    "transfers": 128,
+    "counts": {
+      "isolated": 496,
+      "guards": 144,
+      "composition": 352,
+      "clock": 8672
+    },
+    "total": 9664,
+    "rows": [
+      {
+        "baudPolicy": "summary",
+        "first": "driver",
+        "div": 0,
+        "early": false,
+        "steps": 86,
+        "cycles": 250,
+        "fixtureSha256": "c9cd084946ebc9c5a0beab62915b5953021378f8accc99467e79ebbcdd2b3b78"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "driver",
+        "div": 0,
+        "early": true,
+        "steps": 86,
+        "cycles": 250,
+        "fixtureSha256": "6cff5d36a0ac993e12bcad3283da22891b91824e7f6314e64c8c3b2087a2c06e"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "driver",
+        "div": 1,
+        "early": false,
+        "steps": 118,
+        "cycles": 314,
+        "fixtureSha256": "d389bd816ca0101ce19fc89b9ee5c2126cda5ce9ca3f8cdcb44438ade8f3c06b"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "driver",
+        "div": 1,
+        "early": true,
+        "steps": 118,
+        "cycles": 314,
+        "fixtureSha256": "3020aec7a79791e55442f50b0c7f18481a33eb0cb1d065554835d908fbf912b6"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "driver",
+        "div": 2,
+        "early": false,
+        "steps": 310,
+        "cycles": 698,
+        "fixtureSha256": "567029692aa70154677e01ce5b78de585a55e25652b35e11f4d63fdf672f6f22"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "driver",
+        "div": 2,
+        "early": true,
+        "steps": 310,
+        "cycles": 698,
+        "fixtureSha256": "2c3419cdeec1a80507ebd215adfc913fad7bbad4a2db80ac29c2635238496866"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "driver",
+        "div": 3,
+        "early": false,
+        "steps": 566,
+        "cycles": 1210,
+        "fixtureSha256": "445e18c769e686048fa456f1c868b5e635d9f62615063e9eb0ddf0ca5aac986d"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "driver",
+        "div": 3,
+        "early": true,
+        "steps": 566,
+        "cycles": 1210,
+        "fixtureSha256": "263fd8a8e34fc0930b94115d03a0f732beb1225fbff3a67f7bba3822792fde9b"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "link",
+        "div": 0,
+        "early": false,
+        "steps": 86,
+        "cycles": 250,
+        "fixtureSha256": "737474005e8102ac68abd29f24809d859c68d067d582931bcbaa33d45481c860"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "link",
+        "div": 0,
+        "early": true,
+        "steps": 86,
+        "cycles": 250,
+        "fixtureSha256": "5841d5b08bc616f03b8095e2f1c0c76b695769b985e65419c0a6df73e56f9386"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "link",
+        "div": 1,
+        "early": false,
+        "steps": 118,
+        "cycles": 314,
+        "fixtureSha256": "ea22ee83cb2e86a1b51902e5081a0960b1bf7b143be463ed6f329e5f224a2d2f"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "link",
+        "div": 1,
+        "early": true,
+        "steps": 118,
+        "cycles": 314,
+        "fixtureSha256": "c18933db4a6ba1818a29eb494dcafd4d7708db5f549ee4fdd0162e2d0d66bbe4"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "link",
+        "div": 2,
+        "early": false,
+        "steps": 310,
+        "cycles": 698,
+        "fixtureSha256": "382781083d79f1f162bf5118de86a9f4eaea1327b6943558215d39f5592af0b0"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "link",
+        "div": 2,
+        "early": true,
+        "steps": 310,
+        "cycles": 698,
+        "fixtureSha256": "92daa129cc8f456f51e75b05a6914671f8dbe9811380947b9018f161fc22434d"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "link",
+        "div": 3,
+        "early": false,
+        "steps": 566,
+        "cycles": 1210,
+        "fixtureSha256": "ba03291975374dc7ac604f7cbb3f7c9ed553fddf3fcc3b6671539136f7c78649"
+      },
+      {
+        "baudPolicy": "summary",
+        "first": "link",
+        "div": 3,
+        "early": true,
+        "steps": 566,
+        "cycles": 1210,
+        "fixtureSha256": "19fb9bc2e2a4a73984fbf2b72eeef6d246af719aeff0ab009647481d71c3b1ca"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "driver",
+        "div": 0,
+        "early": false,
+        "steps": 86,
+        "cycles": 250,
+        "fixtureSha256": "c9cd084946ebc9c5a0beab62915b5953021378f8accc99467e79ebbcdd2b3b78"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "driver",
+        "div": 0,
+        "early": true,
+        "steps": 86,
+        "cycles": 250,
+        "fixtureSha256": "6cff5d36a0ac993e12bcad3283da22891b91824e7f6314e64c8c3b2087a2c06e"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "driver",
+        "div": 1,
+        "early": false,
+        "steps": 118,
+        "cycles": 314,
+        "fixtureSha256": "d389bd816ca0101ce19fc89b9ee5c2126cda5ce9ca3f8cdcb44438ade8f3c06b"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "driver",
+        "div": 1,
+        "early": true,
+        "steps": 118,
+        "cycles": 314,
+        "fixtureSha256": "3020aec7a79791e55442f50b0c7f18481a33eb0cb1d065554835d908fbf912b6"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "driver",
+        "div": 2,
+        "early": false,
+        "steps": 310,
+        "cycles": 698,
+        "fixtureSha256": "567029692aa70154677e01ce5b78de585a55e25652b35e11f4d63fdf672f6f22"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "driver",
+        "div": 2,
+        "early": true,
+        "steps": 310,
+        "cycles": 698,
+        "fixtureSha256": "2c3419cdeec1a80507ebd215adfc913fad7bbad4a2db80ac29c2635238496866"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "driver",
+        "div": 3,
+        "early": false,
+        "steps": 566,
+        "cycles": 1210,
+        "fixtureSha256": "445e18c769e686048fa456f1c868b5e635d9f62615063e9eb0ddf0ca5aac986d"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "driver",
+        "div": 3,
+        "early": true,
+        "steps": 566,
+        "cycles": 1210,
+        "fixtureSha256": "263fd8a8e34fc0930b94115d03a0f732beb1225fbff3a67f7bba3822792fde9b"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "link",
+        "div": 0,
+        "early": false,
+        "steps": 86,
+        "cycles": 250,
+        "fixtureSha256": "737474005e8102ac68abd29f24809d859c68d067d582931bcbaa33d45481c860"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "link",
+        "div": 0,
+        "early": true,
+        "steps": 86,
+        "cycles": 250,
+        "fixtureSha256": "5841d5b08bc616f03b8095e2f1c0c76b695769b985e65419c0a6df73e56f9386"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "link",
+        "div": 1,
+        "early": false,
+        "steps": 118,
+        "cycles": 314,
+        "fixtureSha256": "ea22ee83cb2e86a1b51902e5081a0960b1bf7b143be463ed6f329e5f224a2d2f"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "link",
+        "div": 1,
+        "early": true,
+        "steps": 118,
+        "cycles": 314,
+        "fixtureSha256": "c18933db4a6ba1818a29eb494dcafd4d7708db5f549ee4fdd0162e2d0d66bbe4"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "link",
+        "div": 2,
+        "early": false,
+        "steps": 310,
+        "cycles": 698,
+        "fixtureSha256": "382781083d79f1f162bf5118de86a9f4eaea1327b6943558215d39f5592af0b0"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "link",
+        "div": 2,
+        "early": true,
+        "steps": 310,
+        "cycles": 698,
+        "fixtureSha256": "92daa129cc8f456f51e75b05a6914671f8dbe9811380947b9018f161fc22434d"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "link",
+        "div": 3,
+        "early": false,
+        "steps": 566,
+        "cycles": 1210,
+        "fixtureSha256": "ba03291975374dc7ac604f7cbb3f7c9ed553fddf3fcc3b6671539136f7c78649"
+      },
+      {
+        "baudPolicy": "retain",
+        "first": "link",
+        "div": 3,
+        "early": true,
+        "steps": 566,
+        "cycles": 1210,
+        "fixtureSha256": "19fb9bc2e2a4a73984fbf2b72eeef6d246af719aeff0ab009647481d71c3b1ca"
+      }
+    ]
+  },
+  "historical": {
+    "sourcePin": "tools/hc11e_fcc_spi_route_fixture.mjs",
+    "gitBlob": "7dece269acd925fd4dff1b056dba717d96f23f8a",
+    "sha256": "d46b877c5ba20d0326996822caa96ff7a36f0d7ed8217db801c2f41a0ec960e5",
+    "testPin": "tools/test_hc11_fcc_spi_route_20261209.mjs",
+    "testGitBlob": "24c607363c6571ec291221fc45053386365a995e",
+    "testSha256": "b3c6ac35fced1790e15e3e2a8cc3885ff982a584466b6444c5aa9a3c246bbedb",
+    "pinSource": "HC11_G7_FCC_LINK_BYTE_20261209.manifest.json",
+    "primaryReport": "not recovered in this pass",
+    "assertionCount": null
+  },
+  "accounting": {
+    "newFinalChecks": 19328,
+    "historicalFinalChecks": null,
+    "uniqueCoverage": "not computed",
+    "trialExcluded": true
+  },
+  "scope": "Ordinary selected master SPI, active-low PD5 and external IO3 bit2. Independent synthetic reply queues. Retain completion owner after deselect; no conflicting selects, busy route change or unserviced switch. Guard policies not physical hardware characterization. No Link ready/strobe/frame/cleanup composition, actual ROM or reset during transfer."
+}

@@ -1,0 +1,31 @@
+# FCC O2 feedback, adaptive and fuel consumers — 2026-12-04
+
+Research ID FCC-HC11/5007033/O2-FEEDBACK-01. Independent complementary audit under current active O2 node rule (FCC a872eeeeefdc1c701806df2a86d11ddc689f3622). Heater dynamics, retained status and diagnostic PID tests remain with other agent. Do not duplicate O2-REKEY-01 or O2-HEATER-STATES-01, or repeat existing C3 FeedbackGuard numeric matrix. EMR/EEPROM deferred until O2 closure.
+
+## Producer and consumer map
+
+B4CC source modules 31_sensor_inputs.asm, 22_reset_init.asm, 12_o2_closed_loop.asm, 19_fuel_modifiers.asm, 20_crank_cam_fuel.asm, 23_main_loop.asm, 26_spark_advance.asm, 15_fault_monitors.asm, 09_misc_2f58.asm.
+- Main E229 masks IRQ, ADCTL10 scan AN0..3, waits fixed 14 loop iterations, LDD ADR2/STD 008C publishes battery and upstream O2 008D (AN2). Reset also STD 008D from ADR3/4. E258 masks IRQ, mux01 ADCTL14 and waits CCF, STD 016E publishes downstream O2 016F (AN5), second word TPS/cruise. Fixed-delay E229 and CCF-poll E258 distinct; ADC latency and accepted IRQ/device behavior not tested here.
+- Stock main sequence: spark advance, PTE, AM timer, HandleO2Processing 48E7, ModifyO2Feedback 4BAB, DetermineAdaptiveCell 4D8B, ClearO2Feedback 4E03, COP, AdaptiveMemory_UpdateCell 4CA9, then cutout/transient/fuel modifier composition 76A1. Stock spark reads previous feedback publication within ordinary pass; IRQ may interleave. C2/C3 main reorders selected fuel publication routines; do not assume exact stock instruction order in all overlays.
+- 65.4 closed loop flag, 65.5 CLTIME expired, 65.2 rich/lean, 66.4 feedback hold, 66.2 adaptive update inhibit, 73.2 blocks negative new trim. 48E7 checks MAPDEC, transient timers, WOT, coolant/timer and signal voltage. 4972 zeros AF, BB, sets 66 mask14, publishes shifted flag at 0484. It does not itself always clear 65.4 (distinct actual open-loop transition vs hold). 4993..49A4 clears 65.4 on invalid-middle/high persistence. 4949 checks EE.0; active ordinary diagnostic 6632 also manipulates EE.0 for O2 middle-voltage test, not exclusively shutdown heater. Need lifecycle/ownership correlation, not rename EE.0 exclusively heater.
+- 4AE8 upstream rich/lean transition resets BB, BC and 73.2; selected response/catalyst counters 01F3,0443/0445 updated under monitor flags. 4B7B primary ramp and 4C04 secondary ramp use 3x3 MAP/RPM + idle table; alternate monitor paths 010E.2,0111.2,043D.3,0112.2,70.4. 4C24 signed additive clamp, 49E.4 can overwrite with 04B3, secondary air limits separately. Actual crank increments B8 (adaptive interval) and BC (toggle interval) together near 88B2. Both are byte increments, not elapsed-ms clocks.
+- 4D8B selects cells 0..13 by MAP/RPM/idle/hysteresis, pointer B9; 4CA9 indexes 000D+B9 or redirects to cylinder trims 26..28 under conditions. B8, PWMIN, 66.2, 49E.4 qualify update; saturation via AMLIMH/L; BA is readback, can be alternate trim under monitor. Full pointer-domain proof, accepted IRQ between timer and store, and alternate monitor paths remain open. Retained cells not erased by Enhanced guard.
+- 76A1..76F2 chooses idle/off-idle alternate correction 0471/0472 under gates, adds BA with signed saturation and writes 0474. 77C4 skips adaptive at WOT; positive correction allowed under off-throttle-enrich, negative may be bypassed; 77E0 applies signed AF with sign-dependent scaling. Enhanced FeedbackConsume can skip both. Final slow fuel word 98/99 consumed by crank calculation with PTE and base PW. Idle spark 26_spark_advance.asm additionally reads AF with 65.4,66.6,B7 and signed ADO2CL/H gates, ADO2C1/2 lookup ->018D. O2 also feeds diagnostics and freeze frame; other agent has fresh ISO publication and warm-status results (1032bb7, ea66e54) so not replayed.
+- 6632 active ASD/upstream O2 legacy diagnostic distinct from dormant-in-B4CC OBD P0133 response monitor 9881. B559/B4F3/B4C2 Main explicitly calls ObdMonitorScheduler, VerifyOperationOfDownstreamO2Sensor and DecrementDSO2SensorDiagnosticCounter; B4CC does not. 742 normalized lines of 12_o2_closed_loop.asm compared: B4CC/B4F3/B4C2 identical ignoring org/comments, B559 differs only catalyst table pointers CCB8->CCBE and CCBC->CCC2. This is source similarity not same calibration or runtime scheduling.
+
+## Selected actual C3 O2 feedback write
+
+Published C3 blob f17b24f3143d2059c68738b288a9c0f76b04d8e5, previously SHA256 verified 3afc652c94525275edd3d57b830b70195ebd43a9143b03d0bd894a93c889409b; existing HC11 CPU blob 3241b45cd916e8f2bf5071e557d1d1a8d2634ccc. Actual $4C24 through return, all 256 prior AF x256 signed delta A for each of four fixture modes. C3 code at 4C66 JMP DF8F; actual guard is included. O2LIMH C46B=7F, O2LIML C46C=80. Set running71=0, fault58=0, BARO33=200, MAP16 word0464=180, 0466=1 (or invalid0); 73=0 except negative inhibit mask4; 49E=0 except override10; 04B3=81; 0112=0; 66=0. No IRQ, no peripheral progress.
+
+| mode | cases | expected AF | mismatches |
+|---|---:|---|---:|
+| normal |65536|clamp(signed prior + signed A,-128,127)|0|
+| lean inhibit |65536|retain prior when saturated result negative, else clamp|0|
+| diagnostic override |65536|81|0|
+| invalid BARO |65536|00|0|
+
+262144 final fixtures. Normal sum overflow below -128 in 8256 and above127 in 8128 cases. Initial trial incorrectly left validity zero while assuming normal operation, and returned zero due to actual C3 O2Write guard; corrected oracle/input contract rather than bypassing ROM. No repeat count for exploratory attempt. Source RevC1 feedback.asm and C3 verify_numeric.py already cover pressure guard/hysteresis; this delta exhausts signed update + actual write wrapper, not new guard suite. No claim all raw input pairs reachable in running engine. No independent complete composite replay, no timed IRQ, no hardware, no standalone CLI saved.
+
+## Next independent O2 work
+
+Coordinate with heater agent before selecting additional slice. Remaining feedback normal state trajectory, adaptive cell pointer and timer ownership, actual MAP16 pressure guard interaction with normal fuel composition and idle spark, source-dormant/active monitor family split. Heater retained and ISO diagnostic publication already under other agent; keep one active node. Physical O2 voltage/ADC, mixture and engine acceptance separate. No firmware, calibration or CI changes.

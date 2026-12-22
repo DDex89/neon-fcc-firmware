@@ -1,0 +1,2163 @@
+{
+  "checks": 66,
+  "prior": {
+    "rpm": 8000,
+    "start": 0,
+    "cycles": 40,
+    "results": [
+      {
+        "name": "control",
+        "phase": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 1,
+        "adcAborts": 1,
+        "error": null,
+        "load": 96.38233333333334
+      },
+      {
+        "name": "all",
+        "phase": 0,
+        "wrong": 0,
+        "drops": 1,
+        "loss": 2,
+        "adcAborts": 130,
+        "error": "FDIV @6169",
+        "load": 94.54599601844906
+      },
+      {
+        "name": "ckp",
+        "phase": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "adcAborts": 1,
+        "error": null,
+        "load": 96.35366666666667
+      },
+      {
+        "name": "ckpCmp",
+        "phase": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "adcAborts": 1,
+        "error": null,
+        "load": 96.35366666666667
+      },
+      {
+        "name": "noOC4",
+        "phase": 32,
+        "wrong": 0,
+        "drops": 0,
+        "loss": 0,
+        "adcAborts": 2,
+        "error": null,
+        "load": 96.22466666666666
+      }
+    ],
+    "note": "Selected metrics transcribed from earlier executed provenance probe; all observed read sites matched their expected ADC channel in this set; no compare timing recorded for these five."
+  },
+  "rows": [
+    {
+      "name": "control",
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "phase": 0,
+      "wrong": 0,
+      "drops": 3,
+      "loss": {
+        "IC1": 7
+      },
+      "depth": 1,
+      "load": 91.64364766663226,
+      "adc": {
+        "conversions": 444,
+        "early": 0,
+        "aborts": 1
+      },
+      "nest": {},
+      "aborts": {
+        "ffe2>0:3>14": 1
+      },
+      "sites": {
+        "140f:ffe8:ADR1": {
+          "count": 129,
+          "sources": {
+            "0:1:ffe8": 129
+          },
+          "values": {
+            "81": 129
+          }
+        },
+        "7ce8:ffee:ADR1": {
+          "count": 83,
+          "sources": {
+            "0:1:ffee": 83
+          },
+          "values": {
+            "81": 83
+          }
+        },
+        "84d0:ffee:ADR1": {
+          "count": 78,
+          "sources": {
+            "0:1:ffee": 78
+          },
+          "values": {
+            "81": 78
+          }
+        },
+        "ae2e:ffe2:ADR1": {
+          "count": 48,
+          "sources": {
+            "3:1:ffe2": 48
+          },
+          "values": {
+            "56": 48
+          }
+        },
+        "1347:ffe8:ADR1": {
+          "count": 62,
+          "sources": {
+            "1:1:ffe8": 62
+          },
+          "values": {
+            "147": 62
+          }
+        },
+        "137c:ffe8:ADR2": {
+          "count": 62,
+          "sources": {
+            "1:1:ffe8": 62
+          },
+          "values": {
+            "147": 62
+          }
+        },
+        "e235:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "1:1:0": 3
+          },
+          "values": {
+            "147": 3
+          }
+        },
+        "e235:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "2:1:0": 3
+          },
+          "values": {
+            "112": 3
+          }
+        },
+        "e270:0:ADR1": {
+          "count": 3,
+          "sources": {
+            "4:1:0": 3
+          },
+          "values": {
+            "45": 3
+          }
+        },
+        "e270:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "5:1:0": 3
+          },
+          "values": {
+            "89": 3
+          }
+        },
+        "e275:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "6:1:0": 3
+          },
+          "values": {
+            "133": 3
+          }
+        },
+        "e275:0:ADR4": {
+          "count": 3,
+          "sources": {
+            "7:1:0": 3
+          },
+          "values": {
+            "177": 3
+          }
+        }
+      },
+      "stats": {
+        "starts": 445,
+        "reads": 480,
+        "unknown": 0,
+        "knownReadChecks": 480,
+        "knownReadMismatches": 0
+      },
+      "oc": {
+        "3": {
+          "enabledMatches": 32,
+          "entriesWithMatch": 19,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 13,
+          "minLatency": 121,
+          "maxLatency": 5394,
+          "maxProgramToReturn": 283,
+          "programWrites": 160,
+          "shortLead": 3,
+          "largeModuloLead": 41
+        },
+        "4": {
+          "enabledMatches": 78,
+          "entriesWithMatch": 48,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 30,
+          "minLatency": 991,
+          "maxLatency": 4055,
+          "maxProgramToReturn": 3440,
+          "programWrites": 78,
+          "shortLead": 0,
+          "largeModuloLead": 0
+        },
+        "5": {
+          "enabledMatches": 29,
+          "entriesWithMatch": 23,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 6,
+          "minLatency": 601,
+          "maxLatency": 5574,
+          "maxProgramToReturn": 311,
+          "programWrites": 162,
+          "shortLead": 1,
+          "largeModuloLead": 42
+        }
+      },
+      "samples": [
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 115409,
+          "tcnt": 28866,
+          "target": 27195,
+          "moduloLead": 63865
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 122950,
+          "tcnt": 30751,
+          "target": 29070,
+          "moduloLead": 63855
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 130706,
+          "tcnt": 32690,
+          "target": 30945,
+          "moduloLead": 63791
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 137932,
+          "tcnt": 34497,
+          "target": 32820,
+          "moduloLead": 63859
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 145783,
+          "tcnt": 36460,
+          "target": 34695,
+          "moduloLead": 63771
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 152952,
+          "tcnt": 38252,
+          "target": 36614,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 160432,
+          "tcnt": 40122,
+          "target": 38489,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 168196,
+          "tcnt": 42063,
+          "target": 40364,
+          "moduloLead": 63837
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 175434,
+          "tcnt": 43872,
+          "target": 42239,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 183249,
+          "tcnt": 45826,
+          "target": 44114,
+          "moduloLead": 63824
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 190433,
+          "tcnt": 47622,
+          "target": 45989,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 197935,
+          "tcnt": 49498,
+          "target": 47864,
+          "moduloLead": 63902
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 205639,
+          "tcnt": 51424,
+          "target": 49739,
+          "moduloLead": 63851
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 212951,
+          "tcnt": 53252,
+          "target": 51614,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 220702,
+          "tcnt": 55189,
+          "target": 53489,
+          "moduloLead": 63836
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 227933,
+          "tcnt": 56997,
+          "target": 55364,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 235767,
+          "tcnt": 58956,
+          "target": 57239,
+          "moduloLead": 63819
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 242953,
+          "tcnt": 60752,
+          "target": 59114,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 250432,
+          "tcnt": 62622,
+          "target": 60989,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 258197,
+          "tcnt": 64563,
+          "target": 62864,
+          "moduloLead": 63837
+        }
+      ]
+    },
+    {
+      "name": "ckp",
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.28441666666667,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "nest": {
+        "ffe8>ffee": 36
+      },
+      "aborts": {
+        "ffe2>0:3>14": 1,
+        "ffe2>0:3>10": 1
+      },
+      "sites": {
+        "140f:ffe8:ADR1": {
+          "count": 194,
+          "sources": {
+            "0:1:ffe8": 194
+          },
+          "values": {
+            "81": 194
+          }
+        },
+        "7ce8:ffee:ADR1": {
+          "count": 160,
+          "sources": {
+            "0:1:ffee": 160
+          },
+          "values": {
+            "81": 160
+          }
+        },
+        "84d0:ffee:ADR1": {
+          "count": 159,
+          "sources": {
+            "0:1:ffee": 159
+          },
+          "values": {
+            "81": 159
+          }
+        },
+        "ae2e:ffe2:ADR1": {
+          "count": 127,
+          "sources": {
+            "3:1:ffe2": 127
+          },
+          "values": {
+            "56": 127
+          }
+        },
+        "1347:ffe8:ADR1": {
+          "count": 95,
+          "sources": {
+            "1:1:ffe8": 95
+          },
+          "values": {
+            "147": 95
+          }
+        },
+        "137c:ffe8:ADR2": {
+          "count": 95,
+          "sources": {
+            "1:1:ffe8": 95
+          },
+          "values": {
+            "147": 95
+          }
+        },
+        "e235:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "1:1:0": 3
+          },
+          "values": {
+            "147": 3
+          }
+        },
+        "e235:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "2:1:0": 3
+          },
+          "values": {
+            "112": 3
+          }
+        },
+        "e270:0:ADR1": {
+          "count": 3,
+          "sources": {
+            "4:1:0": 3
+          },
+          "values": {
+            "45": 3
+          }
+        },
+        "e270:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "5:1:0": 3
+          },
+          "values": {
+            "89": 3
+          }
+        },
+        "e275:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "6:1:0": 3
+          },
+          "values": {
+            "133": 3
+          }
+        },
+        "e275:0:ADR4": {
+          "count": 3,
+          "sources": {
+            "7:1:0": 3
+          },
+          "values": {
+            "177": 3
+          }
+        }
+      },
+      "stats": {
+        "starts": 779,
+        "reads": 848,
+        "unknown": 0,
+        "knownReadChecks": 848,
+        "knownReadMismatches": 0
+      },
+      "oc": {
+        "3": {
+          "enabledMatches": 71,
+          "entriesWithMatch": 58,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 13,
+          "minLatency": 611,
+          "maxLatency": 5394,
+          "maxProgramToReturn": 283,
+          "programWrites": 316,
+          "shortLead": 1,
+          "largeModuloLead": 80
+        },
+        "4": {
+          "enabledMatches": 159,
+          "entriesWithMatch": 127,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 32,
+          "minLatency": 991,
+          "maxLatency": 4055,
+          "maxProgramToReturn": 3381,
+          "programWrites": 159,
+          "shortLead": 0,
+          "largeModuloLead": 0
+        },
+        "5": {
+          "enabledMatches": 71,
+          "entriesWithMatch": 64,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 7,
+          "minLatency": 1,
+          "maxLatency": 5574,
+          "maxProgramToReturn": 311,
+          "programWrites": 317,
+          "shortLead": 1,
+          "largeModuloLead": 79
+        }
+      },
+      "samples": [
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 115409,
+          "tcnt": 28866,
+          "target": 27195,
+          "moduloLead": 63865
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 122950,
+          "tcnt": 30751,
+          "target": 29070,
+          "moduloLead": 63855
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 130706,
+          "tcnt": 32690,
+          "target": 30945,
+          "moduloLead": 63791
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 137932,
+          "tcnt": 34497,
+          "target": 32820,
+          "moduloLead": 63859
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 145783,
+          "tcnt": 36460,
+          "target": 34695,
+          "moduloLead": 63771
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 152952,
+          "tcnt": 38252,
+          "target": 36614,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 160432,
+          "tcnt": 40122,
+          "target": 38489,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 168196,
+          "tcnt": 42063,
+          "target": 40364,
+          "moduloLead": 63837
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 175434,
+          "tcnt": 43872,
+          "target": 42239,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 183249,
+          "tcnt": 45826,
+          "target": 44114,
+          "moduloLead": 63824
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 190433,
+          "tcnt": 47622,
+          "target": 45989,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 197935,
+          "tcnt": 49498,
+          "target": 47864,
+          "moduloLead": 63902
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 205639,
+          "tcnt": 51424,
+          "target": 49739,
+          "moduloLead": 63851
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 212951,
+          "tcnt": 53252,
+          "target": 51614,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 220702,
+          "tcnt": 55189,
+          "target": 53489,
+          "moduloLead": 63836
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 227933,
+          "tcnt": 56997,
+          "target": 55364,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 235767,
+          "tcnt": 58956,
+          "target": 57239,
+          "moduloLead": 63819
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 242953,
+          "tcnt": 60752,
+          "target": 59114,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 250432,
+          "tcnt": 62622,
+          "target": 60989,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 258197,
+          "tcnt": 64563,
+          "target": 62864,
+          "moduloLead": 63837
+        }
+      ]
+    },
+    {
+      "name": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 119,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.28441666666667,
+      "adc": {
+        "conversions": 777,
+        "early": 0,
+        "aborts": 2
+      },
+      "nest": {
+        "ffe8>ffee": 36,
+        "ffe8>ffda": 1
+      },
+      "aborts": {
+        "ffe2>0:3>14": 1,
+        "ffe2>0:3>10": 1
+      },
+      "sites": {
+        "140f:ffe8:ADR1": {
+          "count": 194,
+          "sources": {
+            "0:1:ffe8": 194
+          },
+          "values": {
+            "81": 194
+          }
+        },
+        "7ce8:ffee:ADR1": {
+          "count": 160,
+          "sources": {
+            "0:1:ffee": 160
+          },
+          "values": {
+            "81": 160
+          }
+        },
+        "84d0:ffee:ADR1": {
+          "count": 159,
+          "sources": {
+            "0:1:ffee": 159
+          },
+          "values": {
+            "81": 159
+          }
+        },
+        "ae2e:ffe2:ADR1": {
+          "count": 127,
+          "sources": {
+            "3:1:ffe2": 127
+          },
+          "values": {
+            "56": 127
+          }
+        },
+        "1347:ffe8:ADR1": {
+          "count": 95,
+          "sources": {
+            "1:1:ffe8": 95
+          },
+          "values": {
+            "147": 95
+          }
+        },
+        "137c:ffe8:ADR2": {
+          "count": 95,
+          "sources": {
+            "1:1:ffe8": 95
+          },
+          "values": {
+            "147": 95
+          }
+        },
+        "e235:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "1:1:0": 3
+          },
+          "values": {
+            "147": 3
+          }
+        },
+        "e235:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "2:1:0": 3
+          },
+          "values": {
+            "112": 3
+          }
+        },
+        "e270:0:ADR1": {
+          "count": 3,
+          "sources": {
+            "4:1:0": 3
+          },
+          "values": {
+            "45": 3
+          }
+        },
+        "e270:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "5:1:0": 3
+          },
+          "values": {
+            "89": 3
+          }
+        },
+        "e275:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "6:1:0": 3
+          },
+          "values": {
+            "133": 3
+          }
+        },
+        "e275:0:ADR4": {
+          "count": 3,
+          "sources": {
+            "7:1:0": 3
+          },
+          "values": {
+            "177": 3
+          }
+        }
+      },
+      "stats": {
+        "starts": 779,
+        "reads": 848,
+        "unknown": 0,
+        "knownReadChecks": 848,
+        "knownReadMismatches": 0
+      },
+      "oc": {
+        "3": {
+          "enabledMatches": 71,
+          "entriesWithMatch": 58,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 13,
+          "minLatency": 611,
+          "maxLatency": 5394,
+          "maxProgramToReturn": 283,
+          "programWrites": 316,
+          "shortLead": 1,
+          "largeModuloLead": 80
+        },
+        "4": {
+          "enabledMatches": 159,
+          "entriesWithMatch": 127,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 32,
+          "minLatency": 991,
+          "maxLatency": 4055,
+          "maxProgramToReturn": 3381,
+          "programWrites": 159,
+          "shortLead": 0,
+          "largeModuloLead": 0
+        },
+        "5": {
+          "enabledMatches": 71,
+          "entriesWithMatch": 64,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 7,
+          "minLatency": 1,
+          "maxLatency": 5574,
+          "maxProgramToReturn": 311,
+          "programWrites": 317,
+          "shortLead": 1,
+          "largeModuloLead": 79
+        }
+      },
+      "samples": [
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 115409,
+          "tcnt": 28866,
+          "target": 27195,
+          "moduloLead": 63865
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 122950,
+          "tcnt": 30751,
+          "target": 29070,
+          "moduloLead": 63855
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 130706,
+          "tcnt": 32690,
+          "target": 30945,
+          "moduloLead": 63791
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 137932,
+          "tcnt": 34497,
+          "target": 32820,
+          "moduloLead": 63859
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 145783,
+          "tcnt": 36460,
+          "target": 34695,
+          "moduloLead": 63771
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 152952,
+          "tcnt": 38252,
+          "target": 36614,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 160432,
+          "tcnt": 40122,
+          "target": 38489,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 168196,
+          "tcnt": 42063,
+          "target": 40364,
+          "moduloLead": 63837
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 175434,
+          "tcnt": 43872,
+          "target": 42239,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 183249,
+          "tcnt": 45826,
+          "target": 44114,
+          "moduloLead": 63824
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 190433,
+          "tcnt": 47622,
+          "target": 45989,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 197935,
+          "tcnt": 49498,
+          "target": 47864,
+          "moduloLead": 63902
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 205639,
+          "tcnt": 51424,
+          "target": 49739,
+          "moduloLead": 63851
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 212951,
+          "tcnt": 53252,
+          "target": 51614,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 220702,
+          "tcnt": 55189,
+          "target": 53489,
+          "moduloLead": 63836
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 227933,
+          "tcnt": 56997,
+          "target": 55364,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 235767,
+          "tcnt": 58956,
+          "target": 57239,
+          "moduloLead": 63819
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 242953,
+          "tcnt": 60752,
+          "target": 59114,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 250432,
+          "tcnt": 62622,
+          "target": 60989,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 258197,
+          "tcnt": 64563,
+          "target": 62864,
+          "moduloLead": 63837
+        }
+      ]
+    },
+    {
+      "name": "control",
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": null
+      },
+      "error": "Error: FDIV indeterminate D @6169 D=63999 X=57344",
+      "phase": 0,
+      "wrong": 0,
+      "drops": 4,
+      "loss": {
+        "IC1": 6
+      },
+      "depth": 1,
+      "load": 91.29416686606561,
+      "adc": {
+        "conversions": 447,
+        "early": 0,
+        "aborts": 0
+      },
+      "nest": {},
+      "aborts": {},
+      "sites": {
+        "140f:ffe8:ADR1": {
+          "count": 131,
+          "sources": {
+            "0:1:ffe8": 131
+          },
+          "values": {
+            "81": 131
+          }
+        },
+        "7ce8:ffee:ADR1": {
+          "count": 83,
+          "sources": {
+            "0:1:ffee": 83
+          },
+          "values": {
+            "81": 83
+          }
+        },
+        "84d0:ffee:ADR1": {
+          "count": 78,
+          "sources": {
+            "0:1:ffee": 78
+          },
+          "values": {
+            "81": 78
+          }
+        },
+        "ae2e:ffe2:ADR1": {
+          "count": 47,
+          "sources": {
+            "3:1:ffe2": 47
+          },
+          "values": {
+            "56": 47
+          }
+        },
+        "1347:ffe8:ADR1": {
+          "count": 63,
+          "sources": {
+            "1:1:ffe8": 63
+          },
+          "values": {
+            "147": 63
+          }
+        },
+        "137c:ffe8:ADR2": {
+          "count": 63,
+          "sources": {
+            "1:1:ffe8": 63
+          },
+          "values": {
+            "147": 63
+          }
+        },
+        "e235:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "1:1:0": 3
+          },
+          "values": {
+            "147": 3
+          }
+        },
+        "e235:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "2:1:0": 3
+          },
+          "values": {
+            "112": 3
+          }
+        },
+        "e270:0:ADR1": {
+          "count": 3,
+          "sources": {
+            "4:1:0": 3
+          },
+          "values": {
+            "45": 3
+          }
+        },
+        "e270:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "5:1:0": 3
+          },
+          "values": {
+            "89": 3
+          }
+        },
+        "e275:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "6:1:0": 3
+          },
+          "values": {
+            "133": 3
+          }
+        },
+        "e275:0:ADR4": {
+          "count": 3,
+          "sources": {
+            "7:1:0": 3
+          },
+          "values": {
+            "177": 3
+          }
+        }
+      },
+      "stats": {
+        "starts": 447,
+        "reads": 483,
+        "unknown": 0,
+        "knownReadChecks": 483,
+        "knownReadMismatches": 0
+      },
+      "oc": {
+        "3": {
+          "enabledMatches": 33,
+          "entriesWithMatch": 21,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 12,
+          "minLatency": 2,
+          "maxLatency": 5391,
+          "maxProgramToReturn": 283,
+          "programWrites": 160,
+          "shortLead": 3,
+          "largeModuloLead": 40
+        },
+        "4": {
+          "enabledMatches": 78,
+          "entriesWithMatch": 47,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 31,
+          "minLatency": 991,
+          "maxLatency": 4048,
+          "maxProgramToReturn": 3381,
+          "programWrites": 78,
+          "shortLead": 0,
+          "largeModuloLead": 0
+        },
+        "5": {
+          "enabledMatches": 30,
+          "entriesWithMatch": 23,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 7,
+          "minLatency": 602,
+          "maxLatency": 5579,
+          "maxProgramToReturn": 325,
+          "programWrites": 164,
+          "shortLead": 3,
+          "largeModuloLead": 42
+        }
+      },
+      "samples": [
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 114756,
+          "tcnt": 28703,
+          "target": 26976,
+          "moduloLead": 63809
+        },
+        {
+          "ch": 3,
+          "pc": 32550,
+          "end": 115677,
+          "tcnt": 28933,
+          "target": 28949,
+          "moduloLead": 16
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 122059,
+          "tcnt": 30529,
+          "target": 28851,
+          "moduloLead": 63858
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 129915,
+          "tcnt": 32493,
+          "target": 30726,
+          "moduloLead": 63769
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 137077,
+          "tcnt": 34283,
+          "target": 32601,
+          "moduloLead": 63854
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 144559,
+          "tcnt": 36154,
+          "target": 34476,
+          "moduloLead": 63858
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 152324,
+          "tcnt": 38095,
+          "target": 36351,
+          "moduloLead": 63792
+        },
+        {
+          "ch": 5,
+          "pc": 32426,
+          "end": 153150,
+          "tcnt": 38301,
+          "target": 38324,
+          "moduloLead": 23
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 159557,
+          "tcnt": 39903,
+          "target": 38270,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 167374,
+          "tcnt": 41857,
+          "target": 40145,
+          "moduloLead": 63824
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 174558,
+          "tcnt": 43653,
+          "target": 42020,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 182058,
+          "tcnt": 45528,
+          "target": 43895,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 189764,
+          "tcnt": 47455,
+          "target": 45770,
+          "moduloLead": 63851
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 197077,
+          "tcnt": 49283,
+          "target": 47645,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 204823,
+          "tcnt": 51220,
+          "target": 49520,
+          "moduloLead": 63836
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 212058,
+          "tcnt": 53028,
+          "target": 51395,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 219885,
+          "tcnt": 54985,
+          "target": 53270,
+          "moduloLead": 63821
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 227153,
+          "tcnt": 56802,
+          "target": 55145,
+          "moduloLead": 63879
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 234557,
+          "tcnt": 58653,
+          "target": 57020,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 242324,
+          "tcnt": 60595,
+          "target": 58895,
+          "moduloLead": 63836
+        }
+      ]
+    },
+    {
+      "name": "ckp",
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.33441666666667,
+      "adc": {
+        "conversions": 779,
+        "early": 0,
+        "aborts": 1
+      },
+      "nest": {
+        "ffe8>ffee": 35
+      },
+      "aborts": {
+        "ffe2>0:3>10": 1
+      },
+      "sites": {
+        "140f:ffe8:ADR1": {
+          "count": 195,
+          "sources": {
+            "0:1:ffe8": 195
+          },
+          "values": {
+            "81": 195
+          }
+        },
+        "7ce8:ffee:ADR1": {
+          "count": 160,
+          "sources": {
+            "0:1:ffee": 160
+          },
+          "values": {
+            "81": 160
+          }
+        },
+        "84d0:ffee:ADR1": {
+          "count": 159,
+          "sources": {
+            "0:1:ffee": 159
+          },
+          "values": {
+            "81": 159
+          }
+        },
+        "ae2e:ffe2:ADR1": {
+          "count": 127,
+          "sources": {
+            "3:1:ffe2": 127
+          },
+          "values": {
+            "56": 127
+          }
+        },
+        "1347:ffe8:ADR1": {
+          "count": 95,
+          "sources": {
+            "1:1:ffe8": 95
+          },
+          "values": {
+            "147": 95
+          }
+        },
+        "137c:ffe8:ADR2": {
+          "count": 95,
+          "sources": {
+            "1:1:ffe8": 95
+          },
+          "values": {
+            "147": 95
+          }
+        },
+        "e235:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "1:1:0": 3
+          },
+          "values": {
+            "147": 3
+          }
+        },
+        "e235:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "2:1:0": 3
+          },
+          "values": {
+            "112": 3
+          }
+        },
+        "e270:0:ADR1": {
+          "count": 3,
+          "sources": {
+            "4:1:0": 3
+          },
+          "values": {
+            "45": 3
+          }
+        },
+        "e270:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "5:1:0": 3
+          },
+          "values": {
+            "89": 3
+          }
+        },
+        "e275:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "6:1:0": 3
+          },
+          "values": {
+            "133": 3
+          }
+        },
+        "e275:0:ADR4": {
+          "count": 3,
+          "sources": {
+            "7:1:0": 3
+          },
+          "values": {
+            "177": 3
+          }
+        }
+      },
+      "stats": {
+        "starts": 780,
+        "reads": 849,
+        "unknown": 0,
+        "knownReadChecks": 849,
+        "knownReadMismatches": 0
+      },
+      "oc": {
+        "3": {
+          "enabledMatches": 72,
+          "entriesWithMatch": 60,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 12,
+          "minLatency": 611,
+          "maxLatency": 5391,
+          "maxProgramToReturn": 283,
+          "programWrites": 318,
+          "shortLead": 1,
+          "largeModuloLead": 80
+        },
+        "4": {
+          "enabledMatches": 159,
+          "entriesWithMatch": 127,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 32,
+          "minLatency": 991,
+          "maxLatency": 4075,
+          "maxProgramToReturn": 3381,
+          "programWrites": 159,
+          "shortLead": 0,
+          "largeModuloLead": 0
+        },
+        "5": {
+          "enabledMatches": 71,
+          "entriesWithMatch": 64,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 7,
+          "minLatency": 254,
+          "maxLatency": 5579,
+          "maxProgramToReturn": 325,
+          "programWrites": 317,
+          "shortLead": 2,
+          "largeModuloLead": 79
+        }
+      },
+      "samples": [
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 114756,
+          "tcnt": 28703,
+          "target": 26976,
+          "moduloLead": 63809
+        },
+        {
+          "ch": 3,
+          "pc": 32550,
+          "end": 115677,
+          "tcnt": 28933,
+          "target": 28949,
+          "moduloLead": 16
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 122059,
+          "tcnt": 30529,
+          "target": 28851,
+          "moduloLead": 63858
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 129915,
+          "tcnt": 32493,
+          "target": 30726,
+          "moduloLead": 63769
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 137077,
+          "tcnt": 34283,
+          "target": 32601,
+          "moduloLead": 63854
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 144559,
+          "tcnt": 36154,
+          "target": 34476,
+          "moduloLead": 63858
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 152324,
+          "tcnt": 38095,
+          "target": 36351,
+          "moduloLead": 63792
+        },
+        {
+          "ch": 5,
+          "pc": 32426,
+          "end": 153150,
+          "tcnt": 38301,
+          "target": 38324,
+          "moduloLead": 23
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 159557,
+          "tcnt": 39903,
+          "target": 38270,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 167374,
+          "tcnt": 41857,
+          "target": 40145,
+          "moduloLead": 63824
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 174558,
+          "tcnt": 43653,
+          "target": 42020,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 182058,
+          "tcnt": 45528,
+          "target": 43895,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 189764,
+          "tcnt": 47455,
+          "target": 45770,
+          "moduloLead": 63851
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 197077,
+          "tcnt": 49283,
+          "target": 47645,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 204823,
+          "tcnt": 51220,
+          "target": 49520,
+          "moduloLead": 63836
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 212058,
+          "tcnt": 53028,
+          "target": 51395,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 219885,
+          "tcnt": 54985,
+          "target": 53270,
+          "moduloLead": 63821
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 227153,
+          "tcnt": 56802,
+          "target": 55145,
+          "moduloLead": 63879
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 234557,
+          "tcnt": 58653,
+          "target": 57020,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 242324,
+          "tcnt": 60595,
+          "target": 58895,
+          "moduloLead": 63836
+        }
+      ]
+    },
+    {
+      "name": "ckpCmp",
+      "opt": {
+        "rpm": 8000,
+        "start": 500,
+        "cycles": 40,
+        "drain": 6000,
+        "nestedAllowed": [
+          65518,
+          65498
+        ]
+      },
+      "error": null,
+      "phase": 32,
+      "wrong": 0,
+      "drops": 0,
+      "loss": {},
+      "depth": 2,
+      "load": 96.33441666666667,
+      "adc": {
+        "conversions": 779,
+        "early": 0,
+        "aborts": 1
+      },
+      "nest": {
+        "ffe8>ffda": 2,
+        "ffe8>ffee": 35
+      },
+      "aborts": {
+        "ffe2>0:3>10": 1
+      },
+      "sites": {
+        "140f:ffe8:ADR1": {
+          "count": 195,
+          "sources": {
+            "0:1:ffe8": 195
+          },
+          "values": {
+            "81": 195
+          }
+        },
+        "7ce8:ffee:ADR1": {
+          "count": 160,
+          "sources": {
+            "0:1:ffee": 160
+          },
+          "values": {
+            "81": 160
+          }
+        },
+        "84d0:ffee:ADR1": {
+          "count": 159,
+          "sources": {
+            "0:1:ffee": 159
+          },
+          "values": {
+            "81": 159
+          }
+        },
+        "ae2e:ffe2:ADR1": {
+          "count": 127,
+          "sources": {
+            "3:1:ffe2": 127
+          },
+          "values": {
+            "56": 127
+          }
+        },
+        "1347:ffe8:ADR1": {
+          "count": 95,
+          "sources": {
+            "1:1:ffe8": 95
+          },
+          "values": {
+            "147": 95
+          }
+        },
+        "137c:ffe8:ADR2": {
+          "count": 95,
+          "sources": {
+            "1:1:ffe8": 95
+          },
+          "values": {
+            "147": 95
+          }
+        },
+        "e235:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "1:1:0": 3
+          },
+          "values": {
+            "147": 3
+          }
+        },
+        "e235:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "2:1:0": 3
+          },
+          "values": {
+            "112": 3
+          }
+        },
+        "e270:0:ADR1": {
+          "count": 3,
+          "sources": {
+            "4:1:0": 3
+          },
+          "values": {
+            "45": 3
+          }
+        },
+        "e270:0:ADR2": {
+          "count": 3,
+          "sources": {
+            "5:1:0": 3
+          },
+          "values": {
+            "89": 3
+          }
+        },
+        "e275:0:ADR3": {
+          "count": 3,
+          "sources": {
+            "6:1:0": 3
+          },
+          "values": {
+            "133": 3
+          }
+        },
+        "e275:0:ADR4": {
+          "count": 3,
+          "sources": {
+            "7:1:0": 3
+          },
+          "values": {
+            "177": 3
+          }
+        }
+      },
+      "stats": {
+        "starts": 780,
+        "reads": 849,
+        "unknown": 0,
+        "knownReadChecks": 849,
+        "knownReadMismatches": 0
+      },
+      "oc": {
+        "3": {
+          "enabledMatches": 72,
+          "entriesWithMatch": 60,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 12,
+          "minLatency": 611,
+          "maxLatency": 5391,
+          "maxProgramToReturn": 283,
+          "programWrites": 318,
+          "shortLead": 1,
+          "largeModuloLead": 80
+        },
+        "4": {
+          "enabledMatches": 159,
+          "entriesWithMatch": 127,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 32,
+          "minLatency": 991,
+          "maxLatency": 4075,
+          "maxProgramToReturn": 3381,
+          "programWrites": 159,
+          "shortLead": 0,
+          "largeModuloLead": 0
+        },
+        "5": {
+          "enabledMatches": 71,
+          "entriesWithMatch": 64,
+          "entriesWithoutMatch": 0,
+          "coalesced": 0,
+          "flagClearedBeforeEntry": 7,
+          "minLatency": 254,
+          "maxLatency": 5579,
+          "maxProgramToReturn": 325,
+          "programWrites": 317,
+          "shortLead": 2,
+          "largeModuloLead": 79
+        }
+      },
+      "samples": [
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 114756,
+          "tcnt": 28703,
+          "target": 26976,
+          "moduloLead": 63809
+        },
+        {
+          "ch": 3,
+          "pc": 32550,
+          "end": 115677,
+          "tcnt": 28933,
+          "target": 28949,
+          "moduloLead": 16
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 122059,
+          "tcnt": 30529,
+          "target": 28851,
+          "moduloLead": 63858
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 129915,
+          "tcnt": 32493,
+          "target": 30726,
+          "moduloLead": 63769
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 137077,
+          "tcnt": 34283,
+          "target": 32601,
+          "moduloLead": 63854
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 144559,
+          "tcnt": 36154,
+          "target": 34476,
+          "moduloLead": 63858
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 152324,
+          "tcnt": 38095,
+          "target": 36351,
+          "moduloLead": 63792
+        },
+        {
+          "ch": 5,
+          "pc": 32426,
+          "end": 153150,
+          "tcnt": 38301,
+          "target": 38324,
+          "moduloLead": 23
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 159557,
+          "tcnt": 39903,
+          "target": 38270,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 167374,
+          "tcnt": 41857,
+          "target": 40145,
+          "moduloLead": 63824
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 174558,
+          "tcnt": 43653,
+          "target": 42020,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 182058,
+          "tcnt": 45528,
+          "target": 43895,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 189764,
+          "tcnt": 47455,
+          "target": 45770,
+          "moduloLead": 63851
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 197077,
+          "tcnt": 49283,
+          "target": 47645,
+          "moduloLead": 63898
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 204823,
+          "tcnt": 51220,
+          "target": 49520,
+          "moduloLead": 63836
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 212058,
+          "tcnt": 53028,
+          "target": 51395,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 219885,
+          "tcnt": 54985,
+          "target": 53270,
+          "moduloLead": 63821
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 227153,
+          "tcnt": 56802,
+          "target": 55145,
+          "moduloLead": 63879
+        },
+        {
+          "ch": 3,
+          "pc": 31880,
+          "end": 234557,
+          "tcnt": 58653,
+          "target": 57020,
+          "moduloLead": 63903
+        },
+        {
+          "ch": 5,
+          "pc": 31764,
+          "end": 242324,
+          "tcnt": 60595,
+          "target": 58895,
+          "moduloLead": 63836
+        }
+      ]
+    }
+  ]
+}
