@@ -4,9 +4,10 @@
 
 - **Python 3.8 or newer.** The build script uses only the standard library.
 - **vasm**, built with the 6800-family backend and the Motorola syntax module. The executable is
-  called `vasm6800_mot`. vasm's home page is <http://sun.hasenbraten.de/vasm/>. The CI uses the
-  GitHub mirror `StarWolf3000/vasm-mirror`, pinned at commit
-  `a13e7e728a3dd5a9ba468bf479119e0bc23e70fd`.
+  called `vasm6800_mot`. vasm's home page is <http://sun.hasenbraten.de/vasm/>. The CI builds it from
+  [`tools/third-party/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd.zip`](../../tools/third-party/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd.zip) — the GitHub mirror `StarWolf3000/vasm-mirror` at commit
+  `a13e7e728a3dd5a9ba468bf479119e0bc23e70fd`, which the mirror no longer serves (SHA-256 and
+  provenance in [VASM_ARCHIVES.md](../../tools/third-party/VASM_ARCHIVES.md)).
 - To regenerate the source (optional): `pip install capstone` and the ROM dumps (see `roms/README.md`).
 
 ## Building vasm
@@ -14,8 +15,8 @@
 ### Linux / macOS
 
 ```sh
-git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
-cd vasm
+unzip tools/third-party/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd.zip -d vasm-source
+cd vasm-source/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
 make CPU=6800 SYNTAX=mot
 # result: ./vasm6800_mot
 ```
@@ -26,8 +27,8 @@ Open the "x64 Native Tools Command Prompt for VS" (it comes with any Visual Stud
 the C++ workload), then:
 
 ```bat
-git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
-cd vasm
+tar -xf tools\third-party\vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd.zip -C %TEMP%
+cd %TEMP%\vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
 nmake -f Makefile.Win32 CPU=6800 SYNTAX=mot
 rem result: vasm6800_mot.exe
 ```

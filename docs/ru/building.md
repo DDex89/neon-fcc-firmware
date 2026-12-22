@@ -4,9 +4,10 @@
 
 - **Python 3.8 или новее.** Скрипт сборки использует только стандартную библиотеку.
 - **vasm**, собранный с бэкендом семейства 6800 и модулем синтаксиса Motorola. Исполняемый файл
-  называется `vasm6800_mot`. Сайт vasm: <http://sun.hasenbraten.de/vasm/>. В CI используется
-  зеркало на GitHub `StarWolf3000/vasm-mirror`, закреплённое на коммите
-  `a13e7e728a3dd5a9ba468bf479119e0bc23e70fd`.
+  называется `vasm6800_mot`. Сайт vasm: <http://sun.hasenbraten.de/vasm/>. CI собирает его из
+  [`tools/third-party/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd.zip`](../../tools/third-party/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd.zip) — это зеркало на GitHub `StarWolf3000/vasm-mirror` на коммите
+  `a13e7e728a3dd5a9ba468bf479119e0bc23e70fd`, который зеркало больше не отдаёт (SHA-256 и
+  происхождение — в [VASM_ARCHIVES.md](../../tools/third-party/VASM_ARCHIVES.md)).
 - Для перегенерации исходника (необязательно): `pip install capstone` и дампы ПЗУ (см. `roms/README.md`).
 
 ## Сборка vasm
@@ -14,8 +15,8 @@
 ### Linux / macOS
 
 ```sh
-git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
-cd vasm
+unzip tools/third-party/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd.zip -d vasm-source
+cd vasm-source/vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
 make CPU=6800 SYNTAX=mot
 # результат: ./vasm6800_mot
 ```
@@ -26,8 +27,8 @@ make CPU=6800 SYNTAX=mot
 C++) и выполните:
 
 ```bat
-git clone https://github.com/StarWolf3000/vasm-mirror.git vasm
-cd vasm
+tar -xf tools\third-party\vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd.zip -C %TEMP%
+cd %TEMP%\vasm-mirror-a13e7e728a3dd5a9ba468bf479119e0bc23e70fd
 nmake -f Makefile.Win32 CPU=6800 SYNTAX=mot
 rem результат: vasm6800_mot.exe
 ```
