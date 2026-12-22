@@ -36,7 +36,7 @@ C++ tests, `measurement_evidence_*`) and `RESEARCH_REGISTER.md` (14 links in all
 
 The 297 scripts were run in both places (Node.js 22, 120 s limit each): see the last section.
 
-The originals stay in ECU-Test-Bench as historical copies; new work goes here.
+The owner accepted this transfer on 2026-12-22 and the branch was fast-forwarded into main. The originals stay in ECU-Test-Bench as historical copies; new work goes here.
 
 ### Check of the copy (2026-12-22, local)
 
@@ -88,7 +88,7 @@ ECU-Test-Bench, а не в этот репозиторий: документы �
 
 Все 297 скриптов прогнаны в обоих местах (Node.js 22, лимит 120 с на скрипт): см. последний раздел.
 
-Оригиналы остаются в ECU-Test-Bench как исторические копии; новая работа ведётся здесь.
+Владелец принял перенос 22.12.2026, ветка слита в main перемоткой. Оригиналы остаются в ECU-Test-Bench как исторические копии; новая работа ведётся здесь.
 
 ### Проверка копии (22.12.2026, локально)
 
