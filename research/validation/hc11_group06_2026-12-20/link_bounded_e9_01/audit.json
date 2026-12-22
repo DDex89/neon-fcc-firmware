@@ -1,0 +1,70 @@
+[
+  {
+    "part": "4874154",
+    "rom": "8dfb0f1f657c988a196d759ba21fe57384488498e60975c8a3534f99768bcdab",
+    "previous_e": 66156,
+    "driver_e": 78757,
+    "driver_pc": "0x5a37",
+    "pulses": 7,
+    "counter": "0xf9",
+    "branch_pc": "0x5a88",
+    "even_pc": "0x5ab9",
+    "odd_pc": "0x5a8a",
+    "second_endpoint_e": [
+      81500,
+      81500
+    ],
+    "third_mode_first_byte_sweep": 256
+  },
+  {
+    "part": "5007033",
+    "rom": "12182bc24d611152e1d17195b11808677e1e73f528f8f4b8c4f97b3018c3bdc6",
+    "previous_e": 66133,
+    "driver_e": 71616,
+    "driver_pc": "0x5a37",
+    "pulses": 5,
+    "counter": "0xfb",
+    "branch_pc": "0x5a88",
+    "even_pc": "0x5ab9",
+    "odd_pc": "0x5a8a",
+    "second_endpoint_e": [
+      73811,
+      73812
+    ],
+    "third_mode_first_byte_sweep": 256
+  },
+  {
+    "part": "5269646",
+    "rom": "c532ea723317afe6402a45cd7a392f1d760461361c26de6714fe5bfc15ee0caa",
+    "previous_e": 66142,
+    "driver_e": 79324,
+    "driver_pc": "0x5a06",
+    "pulses": 7,
+    "counter": "0xf9",
+    "branch_pc": "0x5a57",
+    "even_pc": "0x5a88",
+    "odd_pc": "0x5a59",
+    "second_endpoint_e": [
+      81486,
+      81486
+    ],
+    "third_mode_first_byte_sweep": 256
+  },
+  {
+    "part": "5269709",
+    "rom": "d4e9992a6d9a7e9bff33f8cf7bb882ea22d677deee0ebe80cb993d76838e9d98",
+    "previous_e": 66133,
+    "driver_e": 78725,
+    "driver_pc": "0x5a37",
+    "pulses": 7,
+    "counter": "0xf9",
+    "branch_pc": "0x5a88",
+    "even_pc": "0x5ab9",
+    "odd_pc": "0x5a8a",
+    "second_endpoint_e": [
+      81478,
+      81481
+    ],
+    "third_mode_first_byte_sweep": 256
+  }
+]

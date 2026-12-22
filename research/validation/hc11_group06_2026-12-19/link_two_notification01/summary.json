@@ -1,0 +1,182 @@
+{
+  "status": "SCOPED_TWO_NOTIFICATION_AND_STEADY_WITNESS_PASS",
+  "parent": "d3f640f103647ee2914a4ffa3347c861b3a0c514",
+  "date": "2026-12-19",
+  "source_syntax_pass": 56,
+  "prior_suites_exact": 18,
+  "prior_declared_checks_per_round": 8210470,
+  "new_suite": {
+    "status": "SCOPED_TWO_NOTIFICATION_PASS",
+    "cases": 25,
+    "checks": 768
+  },
+  "new_suite_repeats": 2,
+  "stock_audit": {
+    "status": "SCOPED_TWO_NOTIFICATION_MATRIX_PASS",
+    "roms": 4,
+    "unique_cases": 144,
+    "cpu_runs_ab": 288,
+    "prior_exact": 96,
+    "new_unadvanced_exact": 40,
+    "advanced_optin": 8,
+    "rows": [
+      {
+        "part": "4874154",
+        "rom_sha256": "8dfb0f1f657c988a196d759ba21fe57384488498e60975c8a3534f99768bcdab",
+        "second_strobe_e": 58480,
+        "third_strobe_e": 62321,
+        "advance_e": 3841,
+        "irq": 3,
+        "second_ready_high_polls": 10,
+        "eeprom_unchanged": true,
+        "raw_ab_sha256": "50da125d5312f14263a517c2265a82f52eec86731413f4c6f863a7fee1b9a8ad",
+        "prior_raw_sha256": "9653437ef4710048cbb25f88de71b16e88d5cbef8b307f96c9ee0ba379099c95"
+      },
+      {
+        "part": "5007033",
+        "rom_sha256": "12182bc24d611152e1d17195b11808677e1e73f528f8f4b8c4f97b3018c3bdc6",
+        "second_strobe_e": 58457,
+        "third_strobe_e": 62299,
+        "advance_e": 3842,
+        "irq": 3,
+        "second_ready_high_polls": 10,
+        "eeprom_unchanged": true,
+        "raw_ab_sha256": "69da87badf3ab007525fd65ec754dd70861047b813f371508b81a31aee8f31ae",
+        "prior_raw_sha256": "49d0b4e455a8554495146e75665a1c9b904b7d4e5749fe1ea0926fed00e84d60"
+      },
+      {
+        "part": "5269646",
+        "rom_sha256": "c532ea723317afe6402a45cd7a392f1d760461361c26de6714fe5bfc15ee0caa",
+        "second_strobe_e": 58471,
+        "third_strobe_e": 62310,
+        "advance_e": 3839,
+        "irq": 3,
+        "second_ready_high_polls": 10,
+        "eeprom_unchanged": true,
+        "raw_ab_sha256": "47cbd86e62e6d8fbee87b118af3ac44a41d522a827e977de6821d593fba80250",
+        "prior_raw_sha256": "83ae452ffc7fcccb2eb1d27033126cbec9227ec437b6682b5b512f056d6a3509"
+      },
+      {
+        "part": "5269709",
+        "rom_sha256": "d4e9992a6d9a7e9bff33f8cf7bb882ea22d677deee0ebe80cb993d76838e9d98",
+        "second_strobe_e": 58457,
+        "third_strobe_e": 62297,
+        "advance_e": 3840,
+        "irq": 3,
+        "second_ready_high_polls": 10,
+        "eeprom_unchanged": true,
+        "raw_ab_sha256": "3f88ba57467bf381419ae9286a1a0cfe81ff3b71b9d7755c513b25c8be396457",
+        "prior_raw_sha256": "87d29a987d765c4e9579fc3467aefa74e8acbdc0005df531d2537e5ddcb79c5a"
+      }
+    ]
+  },
+  "sweep_audit": {
+    "status": "FULL_FIRST_REPLY_DOMAIN_PASS",
+    "roms": 4,
+    "unique_cases": 1024,
+    "cpu_runs_ab": 2048,
+    "repeat_processes": 8,
+    "exact_full_memory_compare": true,
+    "rows": [
+      {
+        "part": "4874154",
+        "rom_sha256": "8dfb0f1f657c988a196d759ba21fe57384488498e60975c8a3534f99768bcdab",
+        "values": 256,
+        "third_guard_e": 62321,
+        "memory_sha256": "23335a35c21c86f99f4faebbd6323470ff8a033b30a9ff0118e50628d7fea04c",
+        "normalized_result_sha256": "24057f562e88dab2addc3f2801ae4c3b5dade3296c48295111021909c787cc95",
+        "raw_ab_sha256": "6f2b65dc5521f8fb8c05124de88b853a4c651aec07510a4f57f0812c6e8ac1cc"
+      },
+      {
+        "part": "5007033",
+        "rom_sha256": "12182bc24d611152e1d17195b11808677e1e73f528f8f4b8c4f97b3018c3bdc6",
+        "values": 256,
+        "third_guard_e": 62299,
+        "memory_sha256": "e8f411de85a681f716ecdcebfe83ca15d1d293407e6e4deadd7ed7a3fafd2f7d",
+        "normalized_result_sha256": "82e1919403927dfe657f574dbd5d280d834f5aa90994d051b28888a0ecbfe256",
+        "raw_ab_sha256": "a7aeceb1b6c121774d3e43888e9b39fc2bb70441397138a08583af24ff117e16"
+      },
+      {
+        "part": "5269646",
+        "rom_sha256": "c532ea723317afe6402a45cd7a392f1d760461361c26de6714fe5bfc15ee0caa",
+        "values": 256,
+        "third_guard_e": 62310,
+        "memory_sha256": "9bd3adc5587a009e01560243ba2a35d3e733d12dcb28e9cd812c83c5ba795ae1",
+        "normalized_result_sha256": "050b9b8c5b7bd40f8b09d0086f5f8c2b95a339d34fbd6642e8fcfef8af911e7a",
+        "raw_ab_sha256": "22601013d6da93a039e02c8fdb6951b24daa4849a3a794b92faede26fa6aa388"
+      },
+      {
+        "part": "5269709",
+        "rom_sha256": "d4e9992a6d9a7e9bff33f8cf7bb882ea22d677deee0ebe80cb993d76838e9d98",
+        "values": 256,
+        "third_guard_e": 62297,
+        "memory_sha256": "e9cf830d227cf2362bec40ce722d7a055d05605ed86b16c5fefd385592e4cb77",
+        "normalized_result_sha256": "933bfe0604801e32e3f006887a85709951178f8933c4e7d9069c3fa1aeb64462",
+        "raw_ab_sha256": "09e9e213ffd4ad93f132b75c8c4067d20b9bd35f0fb7c17250ee2e29a47e0f55"
+      }
+    ]
+  },
+  "steady_audit": {
+    "status": "STEADY_STATE_TRANSITION_WITNESS_PASS",
+    "roms": 4,
+    "unique_cases": 8,
+    "cpu_runs_ab": 16,
+    "exact_candidate_projection": true,
+    "rows": [
+      {
+        "part": "4874154",
+        "spsr_e": 59095,
+        "retained_spdr_e": 59099,
+        "release_e": 59126,
+        "third_strobe_e": 62321,
+        "spcr_rewrite": false,
+        "status_at_third_strobe": 59095,
+        "raw_ab_sha256": "4630bb6170710b59871eec88f8369eadb1f03220fee24189a85436505d203900"
+      },
+      {
+        "part": "5007033",
+        "spsr_e": 59072,
+        "retained_spdr_e": 59076,
+        "release_e": 59103,
+        "third_strobe_e": 62299,
+        "spcr_rewrite": false,
+        "status_at_third_strobe": 59072,
+        "raw_ab_sha256": "0c5d5c08c336e10692601afb6feaee28142b9778caf283f4fd64edc7074517b7"
+      },
+      {
+        "part": "5269646",
+        "spsr_e": 59086,
+        "retained_spdr_e": 59090,
+        "release_e": 59117,
+        "third_strobe_e": 62310,
+        "spcr_rewrite": false,
+        "status_at_third_strobe": 59086,
+        "raw_ab_sha256": "37fda2a9673773d3a50ee6bf60f91cddf5dc79015c12b0314cac34c2a09d3500"
+      },
+      {
+        "part": "5269709",
+        "spsr_e": 59072,
+        "retained_spdr_e": 59076,
+        "release_e": 59103,
+        "third_strobe_e": 62297,
+        "spcr_rewrite": false,
+        "status_at_third_strobe": 59072,
+        "raw_ab_sha256": "ce62ba5244e328cc06d590164c6363512d4472527f43a442ba818e05b4ce4d05"
+      }
+    ]
+  },
+  "total_cpu_runs": 2352,
+  "distinct_rom_policy_reply_combinations": 1160,
+  "environment": {
+    "node": "v24.24.0",
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "limitations": [
+    "strict and first-only unchanged",
+    "second attempt only after observed startup timeout and SPCR recovery; third denied",
+    "synthetic CONFIG, ADC and SPI reply, no real READY or physical Link proof",
+    "third guard now has stale statusAt after no-owner retained read; no SPCR rewrite after second timeout",
+    "Group02 all-ROM applicability open, S01 OPEN"
+  ]
+}

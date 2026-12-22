@@ -1,0 +1,105 @@
+{
+  "revision": "6369b04a89f2fc850cf6c8090e4b085355d5008a",
+  "status": "PASS",
+  "suites": {
+    "running": {
+      "status": "PASS",
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "71e434494ceaa6492e43ffd9d963232232c1ab700f800b2794f4a0e63e1c773f",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "71e434494ceaa6492e43ffd9d963232232c1ab700f800b2794f4a0e63e1c773f",
+          "exact_host_match": true
+        }
+      },
+      "ab_identical": true,
+      "cases": 6,
+      "resets": 6,
+      "instructions": 1835022,
+      "elapsed": 5505084,
+      "total": 5507551
+    },
+    "absent": {
+      "status": "PASS",
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "c5c78be92e59a4aa59130d1e14d3f1d1d380987775adad1dbbd9a02b212aef7c",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "c5c78be92e59a4aa59130d1e14d3f1d1d380987775adad1dbbd9a02b212aef7c",
+          "exact_host_match": true
+        }
+      },
+      "ab_identical": true,
+      "cases": 5,
+      "resets": 0,
+      "instructions": 10948,
+      "elapsed": 2883662,
+      "total": 35137
+    },
+    "tie0": {
+      "status": "PASS",
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "8be9fbf0c6d8274ea45cd0a8aba8c5c083405322ea6f48f901429498d39e920e",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "8be9fbf0c6d8274ea45cd0a8aba8c5c083405322ea6f48f901429498d39e920e",
+          "exact_host_match": true
+        }
+      },
+      "ab_identical": true,
+      "cases": 6,
+      "resets": 6,
+      "instructions": 98300,
+      "elapsed": 262202,
+      "total": 295144
+    },
+    "tie123": {
+      "status": "PASS",
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "07a69acdfad190c0a7ce36d5818a6d33111ce91d7927a96af65a168593813f04",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "07a69acdfad190c0a7ce36d5818a6d33111ce91d7927a96af65a168593813f04",
+          "exact_host_match": true
+        }
+      },
+      "ab_identical": true,
+      "cases": 9,
+      "resets": 9,
+      "instructions": 647815,
+      "elapsed": 11010129,
+      "total": 1943902
+    }
+  },
+  "totals_per_pass": {
+    "cases": 26,
+    "resets": 21,
+    "instructions": 2592085,
+    "elapsed": 19661077,
+    "total": 7781734
+  }
+}

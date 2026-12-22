@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "parityCases": 192,
+  "dynamicCases": 448,
+  "abortCases": 384,
+  "guardCases": 8,
+  "counts": {
+    "parity": 7872,
+    "dynamic": 3968,
+    "guards": 24
+  },
+  "total": 11864
+}

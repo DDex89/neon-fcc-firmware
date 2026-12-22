@@ -1,0 +1,49 @@
+{
+  "status": "STEADY_STATE_TRANSITION_WITNESS_PASS",
+  "roms": 4,
+  "unique_cases": 8,
+  "cpu_runs_ab": 16,
+  "exact_candidate_projection": true,
+  "rows": [
+    {
+      "part": "4874154",
+      "spsr_e": 59095,
+      "retained_spdr_e": 59099,
+      "release_e": 59126,
+      "third_strobe_e": 62321,
+      "spcr_rewrite": false,
+      "status_at_third_strobe": 59095,
+      "raw_ab_sha256": "4630bb6170710b59871eec88f8369eadb1f03220fee24189a85436505d203900"
+    },
+    {
+      "part": "5007033",
+      "spsr_e": 59072,
+      "retained_spdr_e": 59076,
+      "release_e": 59103,
+      "third_strobe_e": 62299,
+      "spcr_rewrite": false,
+      "status_at_third_strobe": 59072,
+      "raw_ab_sha256": "0c5d5c08c336e10692601afb6feaee28142b9778caf283f4fd64edc7074517b7"
+    },
+    {
+      "part": "5269646",
+      "spsr_e": 59086,
+      "retained_spdr_e": 59090,
+      "release_e": 59117,
+      "third_strobe_e": 62310,
+      "spcr_rewrite": false,
+      "status_at_third_strobe": 59086,
+      "raw_ab_sha256": "37fda2a9673773d3a50ee6bf60f91cddf5dc79015c12b0314cac34c2a09d3500"
+    },
+    {
+      "part": "5269709",
+      "spsr_e": 59072,
+      "retained_spdr_e": 59076,
+      "release_e": 59103,
+      "third_strobe_e": 62297,
+      "spcr_rewrite": false,
+      "status_at_third_strobe": 59072,
+      "raw_ab_sha256": "ce62ba5244e328cc06d590164c6363512d4472527f43a442ba818e05b4ce4d05"
+    }
+  ]
+}
