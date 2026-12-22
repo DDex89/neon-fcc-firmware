@@ -52,6 +52,8 @@ tools/
   fccdis.py               code/data separation (recursive descent disassembler core)
   import_lloyd.py         one-time import of Robert Lloyd's annotations
 docs/en, docs/ru          documentation (English / Russian)
+research/                 FCC stock research and the HC11 emulator moved from ECU-Test-Bench (core: research/tools/verify_fcc_binary_isr.mjs)
+docs/migration/           what was moved here, with source hashes
 ```
 
 ## Quick start
