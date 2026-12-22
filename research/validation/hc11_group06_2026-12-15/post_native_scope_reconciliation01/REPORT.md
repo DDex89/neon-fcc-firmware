@@ -1,0 +1,21 @@
+# HC11-G06-POST-NATIVE-SCOPE-RECONCILIATION01 — DOCUMENTARY PASS
+
+2026-12-15. Group06 only. Immutable preflight group06 a376c448cd586a46f9b39f73c05b3a5a628db1de, tree 42ae89de4ed46bed5e8874364fab4a32bfe32547; group02 71b4d8b481dafb768bba17add1cec5280596e052; main a4c99e614dd7d69fbaa5a2050acb9d56919884c7. Authorized GitHub API reads and group06 publication. No new emulator or firmware execution.
+
+## Native replay provenance — source SHA-256 gap closed
+
+NATIVE-COP-REPLAY-API01 NATIVE_RESULT.md blob 8fa4c329c3ecce5a9334c140b59afda792facaa9 and PUBLICATION.md blob 9c6a30ef259569d09b344cb4669484b207c0a244 establish four scoped native reproductions, 26 histories, 7781734 counted checks per pass, original archive publication complete. Prior report retained owner source SHA-256 without independent recomputation.
+
+Reopened the published owner source identity manifests, source-git-blobs.txt fbecf493613fda36a281e2a52189faa09ac98b8d and source-sha256.txt 796c2b57d66a006726614d3492cb53ec38116ae6. Retrieved the 24 previously verified source texts from the exact two API transport blobs and the remaining three test sources from the immutable group06 pin. Independently computed SHA-256 on UTF-8 source bytes, with empty-string and abc known-answer tests. All 27/27 source Git identities and SHA-256 digests match the owner manifest, 110627 bytes total, zero mismatches. First attempt exceeded connector call budget; batched retrieval using verified transport blobs completed the full inventory. Independently computed manifest is identical to the existing owner manifest and is referenced as verified-source-sha256.txt. This verifies source identity, not a local Node replay. No new assertion or unique functional credit.
+
+## Remaining IRQ / WAIT / STOP scope
+
+Reviewed HC11-100 (350ed5d51fa4280ea24173e5f7280d46e265f340), HC11-114 (dbd231ad0d0b2bbafa3fb09a3a02b2a6ee874a2d), HC11-126 (8b473b302afec0a84b13471715ffe957cbf10ee5), CORE-QUALIFICATION-13/14, prior timer-only IRQ/reset requalification and COP WAIT requalification. Distinguish existing finite CPU-level modeled WAIT/reset and selected timer-only IRQ lifecycle PASS from full unified arbitration. Masked WAIT and selected running COP cases now have native evidence. Unmasked WAIT, generalized concurrent IRQ arbitration, STOP/wake and physical clocks remain unqualified in the unified scheduler. No concrete new stock demand for these optional scheduler modes was established by the selected F02/F04 documents reviewed; do not treat absence of evidence as proof of absence in all variants. Under HC11-100 stop rule, retain as requirement-driven backlog instead of adding duplicate or speculative matrices. G2 scoped status preserved; G6/G7 PARTIAL, G8 OPEN, G9 DEFERRED.
+
+## Group02 common acceptance update
+
+New group02 report profiles/FCC_STOCK_F04_SYNTHETIC_INPUT_CONTRACT_RECOVERY_20261215.md blob 0d4a197588187ae57fbe9ee1262b2bf244a86dda explicitly accepts the earlier group06 B4F3/5269709 bounded unchanged-input ordinary ADC consumer comparison as next common candidate, conditional on original identity, exact reference observation and fixture applicability. This supersedes only the previous handoff acceptance-pending statement. Original synthetic contract and interface witness recovery remain documentary; integrated stock F04 OPEN. At group02 current pin the 23 shared-dependency inventory has 19 identical paths, 4 missing siblings and zero conflicting shared paths. The four missing paths are exactly those named in group06 handoff fc24524937c9c67004f3540b00076704f5fcff1a. No transfer, merge, or change to group02. Group02 retains responsibility for identifying the reference observation and stock input assumptions; group06 retains the generic finite ADC interface and timing evidence. Next concrete deliverable: coordinate exact reference observation and dependency intake, then review compatibility within the agreed scope; no stock execution requested in this report.
+
+## Disposition
+
+Source provenance gap CLOSED 27/27; cross-group candidate acceptance confirmed, integration OPEN; optional scheduler modes requirement-driven. Previous historical reports and raw failures retained unchanged. Group01 may register this documentary result once, no new runtime assertions. No changes to existing core/models, firmware, main, CI, central registry, or other groups.

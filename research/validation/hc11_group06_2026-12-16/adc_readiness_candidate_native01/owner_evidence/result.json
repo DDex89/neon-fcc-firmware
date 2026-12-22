@@ -1,0 +1,223 @@
+{
+  "revision": "5a53e85fdc8137ec5811a775b179fbf025be82ab",
+  "status": "PASS",
+  "scope": "eleven pinned synthetic regression suites for isolated ADC readiness candidate only",
+  "suites": {
+    "cpu": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "d55cc63f0b9b3953965b7ae4d540f3bc31129300ecb30e743b988aebde3e70ad",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "d55cc63f0b9b3953965b7ae4d540f3bc31129300ecb30e743b988aebde3e70ad",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "51024260d01436165742eb76a337b0f5090ae970"
+    },
+    "epoch": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "c8c2faadd6a73445c34721b274247fe99481737a50b3fea8c95365afc892b061",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "c8c2faadd6a73445c34721b274247fe99481737a50b3fea8c95365afc892b061",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "1df0c2fadb79f1a3156ba69d6996fd7d235e1ac6"
+    },
+    "input": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "0666d67ee0cc52e429d33b341d553de49cd48362efffa2106f84ac4c578a9120",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "0666d67ee0cc52e429d33b341d553de49cd48362efffa2106f84ac4c578a9120",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "bbfed0f6aad7bfa3edf52f435854f05a5b538752"
+    },
+    "option": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "e7f68f5873ba52f4651b6585d4a73657140833ffd46953e45e92931cf0c5b99c",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "e7f68f5873ba52f4651b6585d4a73657140833ffd46953e45e92931cf0c5b99c",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "c9ac30b91ef60c581cf849d2b53362f88c4eec20"
+    },
+    "unified": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "a7d9d00ce8d93a61d8f3071a76a2a74ff482663b8f092825217f87bd098a792f",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "a7d9d00ce8d93a61d8f3071a76a2a74ff482663b8f092825217f87bd098a792f",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "67d4109dfcc76ca5c35bb45eba83a769b70c6852"
+    },
+    "running": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "71e434494ceaa6492e43ffd9d963232232c1ab700f800b2794f4a0e63e1c773f",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "71e434494ceaa6492e43ffd9d963232232c1ab700f800b2794f4a0e63e1c773f",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "f03e9943592ea2dc1108b6d313d2516b9aede5f6"
+    },
+    "absent": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "c5c78be92e59a4aa59130d1e14d3f1d1d380987775adad1dbbd9a02b212aef7c",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "c5c78be92e59a4aa59130d1e14d3f1d1d380987775adad1dbbd9a02b212aef7c",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "0bc807c7a1357883e8fa58655a208b31448522f1"
+    },
+    "tie0": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "8be9fbf0c6d8274ea45cd0a8aba8c5c083405322ea6f48f901429498d39e920e",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "8be9fbf0c6d8274ea45cd0a8aba8c5c083405322ea6f48f901429498d39e920e",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "048be99e6ee35f9306773df32cd1a41ab1dc16c1"
+    },
+    "tie123": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "07a69acdfad190c0a7ce36d5818a6d33111ce91d7927a96af65a168593813f04",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "07a69acdfad190c0a7ce36d5818a6d33111ce91d7927a96af65a168593813f04",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "a3871198cbca3656dd562d02659fcffb5ffd361e"
+    },
+    "default": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "26e5450e3bb94c64bcff475dcc2ba804e1608eea657a2636382d3a4e829e591b",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "26e5450e3bb94c64bcff475dcc2ba804e1608eea657a2636382d3a4e829e591b",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "80683a276216284450611da52fdd3535438eccf4"
+    },
+    "optional": {
+      "status": "PASS",
+      "ab_identical": true,
+      "runs": {
+        "a": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "13c400b7714118fb3baf714507e5b1171d1549b2af6c034fbeeee78251820d03",
+          "exact_host_match": true
+        },
+        "b": {
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "13c400b7714118fb3baf714507e5b1171d1549b2af6c034fbeeee78251820d03",
+          "exact_host_match": true
+        }
+      },
+      "expected_blob": "be9c313e27fba7b70c0d9a4ada8701a823382d40"
+    }
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "python": "3.14.3"
+  },
+  "source_count": 39
+}
