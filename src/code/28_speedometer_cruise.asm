@@ -147,7 +147,7 @@ LB0C4:
 LB0CE:
         sba
         bcs     LB0DA
-        bset    <BitFlags73,#$08                     ; vehicle speed steady enough for speed control
+        bset    <BitFlags73,#$08                     ; vehicle speed jumped by 23 % or more since speed control was engaged
 LB0D4:
         ldab    >VssCamPulses
         stab    >VssCamPulses_Previous

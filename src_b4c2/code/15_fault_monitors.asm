@@ -1302,8 +1302,9 @@ POINTER5e8d:
 ;---------------------------------------------------------------------------------------------------
 ; VerifyOperationOfFuelInjectorDrivers_MM  ($5E64)
 ;
-; Checks the injector drivers after each pulse: reads the driver status, and reports the injector
-; named by InjectorFaultIndex. [reviewed]
+; Checks the injector drivers after each pulse: waits until all injectors are off ($0401 bits
+; 4-7), then expects the "turn-off seen" event ($0410 bit 2). Without it the injector named by
+; InjectorFaultIndex is reported. [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

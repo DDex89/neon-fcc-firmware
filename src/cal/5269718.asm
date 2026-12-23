@@ -576,7 +576,7 @@ SPKRT2_SparkAdvanceRetardedWhenRpmAboveControl2_FromDeltaRpm:
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 ADO2CL_AdvanceAddedFromO2FeedbackCounterLimitLow:
-        dc.b    $1A                         ; 26
+        dc.b    $1A                         ; 26 = 5.1 %
 
 ; ==================================================================================================
 ; ADO2CH - AdvanceAddedFromO2FeedbackCounterLimitHi
@@ -585,7 +585,7 @@ ADO2CL_AdvanceAddedFromO2FeedbackCounterLimitLow:
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 ADO2CH_AdvanceAddedFromO2FeedbackCounterLimitHi:
-        dc.b    $E6                         ; 230
+        dc.b    $E6                         ; 230 = -5.1 %
 
 ; ==================================================================================================
 ; ADO2C1 - AdvanceAddedFromO2FeedbackCounter1
@@ -2519,7 +2519,7 @@ CLTIME_ClosedLoopTimeFromEngTempAtStartup_FromTemp:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 O2LIMH_O2RangeLimitHigh:
-        dc.b    $7F                         ; 127
+        dc.b    $7F                         ; 127 = 24.8 %
 
 ; ==================================================================================================
 ; O2LIML - O2RangeLimitLow
@@ -2528,7 +2528,7 @@ O2LIMH_O2RangeLimitHigh:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 O2LIML_O2RangeLimitLow:
-        dc.b    $80                         ; 128
+        dc.b    $80                         ; 128 = -25.0 %
 
 ; ==================================================================================================
 ; BOOSTP - AdjustO2ResponseForPTEWhenMapAboveThis
@@ -2542,7 +2542,7 @@ BOOSTP_AdjustO2ResponseForPTEWhenMapAboveThis:
 
 ; Reset of the short-term trim on overrun: trim limit (signed)
 LC46E:
-        dc.b    $DC                         ; 220
+        dc.b    $DC                         ; 220 = -7.0 %
 
 ; Reset of the short-term trim: throttle change since the average
 LC46F:
@@ -2758,7 +2758,7 @@ AMUPDI_EPPsBetweenCalChangeUpdateClosedThrottle:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 CALTHP_O2ControllerDeadbandLimitForUpdatingCellsPos:
-        dc.b    $09                         ; 9
+        dc.b    $09                         ; 9 = 1.8 %
 
 ; ==================================================================================================
 ; CALTHN - O2ControllerDeadbandLimitForUpdatingCellsNeg
@@ -2767,7 +2767,7 @@ CALTHP_O2ControllerDeadbandLimitForUpdatingCellsPos:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 CALTHN_O2ControllerDeadbandLimitForUpdatingCellsNeg:
-        dc.b    $09                         ; 9
+        dc.b    $09                         ; 9 = 1.8 %
 
 ; ==================================================================================================
 ; MAPLIM - NoCellUpdateAboveThisMAP
@@ -2811,12 +2811,12 @@ RPMLIM_NoCellUpdateAboveThisRPMInRPMOver32:
 
 ; ==================================================================================================
 ; PWMIN - NoCellUpdateBelow_PWMIN_Pulsewidth
-;   Adaptive cells: shortest pulse width for learning (x 4 us)
+;   Adaptive cells: shortest pulse width for learning
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 scale | y = out_desc 0 255 out
 ; ==================================================================================================
 PWMIN_NoCellUpdateBelow_PWMIN_Pulsewidth:
-        dc.w    $0113                       ; 275
+        dc.w    $0113                       ; 275 = 1.10 ms
 
 ; ==================================================================================================
 ; AMLIMH - MaxMultiplierCannotBeAbove7F
@@ -2825,7 +2825,7 @@ PWMIN_NoCellUpdateBelow_PWMIN_Pulsewidth:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 AMLIMH_MaxMultiplierCannotBeAbove7F:
-        dc.b    $7F                         ; 127
+        dc.b    $7F                         ; 127 = 24.8 %
 
 ; ==================================================================================================
 ; AMLIML - MinMultiplierCannotBeBelow80
@@ -2834,7 +2834,7 @@ AMLIMH_MaxMultiplierCannotBeAbove7F:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 AMLIML_MinMultiplierCannotBeBelow80:
-        dc.b    $80                         ; 128
+        dc.b    $80                         ; 128 = -25.0 %
 
 ; Cylinder trim ramp after a start: coolant below which it is used
 LC4F6:
@@ -4570,7 +4570,7 @@ LC986:
 
 ; Purge learning up: lowest short-term trim (signed)
 LC987:
-        dc.b    $E6                         ; 230
+        dc.b    $E6                         ; 230 = -5.1 %
 
 ; Purge learning up: O2 switches per step after the settling time
 LC988:
@@ -4594,7 +4594,7 @@ LC98C:
 
 ; Purge learning down: trim below this value (signed)
 LC98D:
-        dc.b    $D6                         ; 214
+        dc.b    $D6                         ; 214 = -8.2 %
 
 ; Purge learning down: rate (main loop mask)
 LC98E:
@@ -4634,7 +4634,7 @@ CL3PTR_Cyl3AdaptiveMemoryPointer:
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CL2LMT_Cyl2TrimLimit:
-        dc.b    $2C                         ; 44
+        dc.b    $2C                         ; 44 = 8.6 %
 
 ; ==================================================================================================
 ; CL1LMT - Cyl1TrimLimit
@@ -4643,7 +4643,7 @@ CL2LMT_Cyl2TrimLimit:
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CL1LMT_Cyl1TrimLimit:
-        dc.b    $2C                         ; 44
+        dc.b    $2C                         ; 44 = 8.6 %
 
 ; ==================================================================================================
 ; CL3LMT - Cyl3TrimLimit
@@ -4652,7 +4652,7 @@ CL1LMT_Cyl1TrimLimit:
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CL3LMT_Cyl3TrimLimit:
-        dc.b    $2C                         ; 44
+        dc.b    $2C                         ; 44 = 8.6 %
 
 ; ==================================================================================================
 ; CL2INC - Cyl2TrimIncrement
@@ -5716,7 +5716,7 @@ LCB4D:
 
 ; EGR monitor: highest short-term trim at the start
 EgrMonO2CountMax:
-        dc.b    $35                         ; 53
+        dc.b    $35                         ; 53 = 10.4 %
 
 ; EGR monitor: filter weight of the trim
 EgrMonFilterWeight:
@@ -5796,11 +5796,11 @@ SCRMP1_SecondaryRampSubtractor1:
 
 ; EGR monitor: smallest trim change with EGR off that means flow
 EgrMonResultMin:
-        dc.b    $1A                         ; 26
+        dc.b    $1A                         ; 26 = 5.1 %
 
 ; EGR monitor: largest trim change that is accepted
 EgrMonResultMax:
-        dc.b    $4A                         ; 74
+        dc.b    $4A                         ; 74 = 14.5 %
 
 ; EGR monitor: failed tests before the fault
 EgrMonFaultCount:
@@ -6375,11 +6375,11 @@ LCCAE:
 
 ; O2 response monitor: highest long-term trim (signed)
 LCCAF:
-        dc.b    $7F                         ; 127
+        dc.b    $7F                         ; 127 = 24.8 %
 
 ; O2 response monitor: lowest long-term trim (signed)
 LCCB0:
-        dc.b    $80                         ; 128
+        dc.b    $80                         ; 128 = -25.0 %
 
 ; O2 response monitor: highest rpm
 LCCB1:
@@ -6427,15 +6427,15 @@ LCCC5:
 
 ; O2 response monitor: trim limit after the test
 LCCC6:
-        dc.b    $7F                         ; 127
+        dc.b    $7F                         ; 127 = 24.8 %
 
 ; O2 response monitor: trim value set after the test, lean side
 LCCC7:
-        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0 = 0.0 %
 
 ; O2 response monitor: trim value set after the test, rich side
 LCCC8:
-        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0 = 0.0 %
 
 ; O2 response monitor: wait after the A/C clutch changed
 LCCC9:
@@ -6505,7 +6505,7 @@ LCCDD:
 
 ; Secondary air test: offset of the first trim value
 LCCDF:
-        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0 = 0.0 %
 
 ; Secondary air test: ramp values
 LCCE0:
@@ -6529,11 +6529,11 @@ LCCE7:
 
 ; Secondary air test: highest trim
 LCCE8:
-        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0 = 0.0 %
 
 ; Secondary air test: trim step while the downstream sensor stays lean
 LCCE9:
-        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0 = 0.0 %
 
 ; Secondary air test: time per trim step
 DSO2NT_DS02DiagnosticCounterInit:
@@ -6654,7 +6654,7 @@ LCD32:
 
 ; Purge monitor: change of the trim that means flow
 LCD33:
-        dc.b    $16                         ; 22
+        dc.b    $16                         ; 22 = 4.3 %
 
 ; Purge monitor: rpm change that means flow
 LCD34:

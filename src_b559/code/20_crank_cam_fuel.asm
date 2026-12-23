@@ -2671,14 +2671,15 @@ TransitionFromStartToRunComplete:
 ; Final injector pulse width: fuel-pressure factor, injector latency, per-cylinder masks, hand-off
 ; to the injector driver. [reviewed - partially]
 ;
-; The injectors are not timed by the HC11 output compares. The final pulse width (in microseconds,
-; latency added as InjectorLatencyPW x 4) is written as a 16-bit value into the registers of the
-; external I/O device - $0424 (cylinder 1), $0428 (cylinder 2), $042C (cylinder 3), $0430
-; (cylinder 4) - for the cylinders selected in InjCylinderMask (bit 0 = cyl 4, bit 1 = cyl 2, bit
-; 2 = cyl 1, bit 3 = cyl 3, i.e. the 1-3-4-2 firing order). If the pulse is longer than $7D and
-; the device status bit $10 in $0400 is set, $04 is written to IODev_InjectorCommand ($0410). The
-; device then produces the injector pulses itself. The AIS-related enrichment/enleanment pulse is
-; handled here too.
+; The injectors are not timed by the HC11 output compares. The final pulse width (4 us per count,
+; latency added as InjectorLatencyPW x 4, so 16 us per count of latency) is written as a 16-bit
+; value into the registers of the external I/O device - $0424 (cylinder 1), $0428 (cylinder 2),
+; $042C (cylinder 3), $0430 (cylinder 4) - for the cylinders selected in InjCylinderMask (bit 0 =
+; cyl 4, bit 1 = cyl 2, bit 2 = cyl 1, bit 3 = cyl 3, i.e. the 1-3-4-2 firing order). The write
+; itself starts the pulse; the device ends it. If the pulse is longer than $7D (0.5 ms) and the
+; ASD voltage is present ($0400 bit 4), $04 is written to IODev_InjectorCommand ($0410): that
+; clears the "turn-off seen" event, which VerifyOperationOfFuelInjectorDrivers_MM checks when all
+; injectors are off again. The AIS-related enrichment/enleanment pulse is handled here too.
 ;---------------------------------------------------------------------------------------------------
 IncludeInjectorLatency:
         xgdy

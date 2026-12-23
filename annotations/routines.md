@@ -219,13 +219,14 @@ Crank event handler for event phase 3 (9 degree BTDC slot, probable): the main c
 ## 8B4D IncludeInjectorLatency
 Final injector pulse width: fuel-pressure factor, injector latency, per-cylinder masks, hand-off to the injector driver. [reviewed - partially]
 
-The injectors are not timed by the HC11 output compares. The final pulse width (in microseconds,
-latency added as InjectorLatencyPW x 4) is written as a 16-bit value into the registers of the
+The injectors are not timed by the HC11 output compares. The final pulse width (4 us per count,
+latency added as InjectorLatencyPW x 4, so 16 us per count of latency) is written as a 16-bit value into the registers of the
 external I/O device - $0424 (cylinder 1), $0428 (cylinder 2), $042C (cylinder 3), $0430
 (cylinder 4) - for the cylinders selected in InjCylinderMask (bit 0 = cyl 4, bit 1 = cyl 2,
-bit 2 = cyl 1, bit 3 = cyl 3, i.e. the 1-3-4-2 firing order). If the pulse is longer than $7D and the
-device status bit $10 in $0400 is set, $04 is written to IODev_InjectorCommand ($0410). The device
-then produces the injector pulses itself. The AIS-related enrichment/enleanment pulse is handled here too.
+bit 2 = cyl 1, bit 3 = cyl 3, i.e. the 1-3-4-2 firing order). The write itself starts the pulse; the
+device ends it. If the pulse is longer than $7D (0.5 ms) and the ASD voltage is present ($0400 bit 4),
+$04 is written to IODev_InjectorCommand ($0410): that clears the "turn-off seen" event, which
+VerifyOperationOfFuelInjectorDrivers_MM checks when all injectors are off again. The AIS-related enrichment/enleanment pulse is handled here too.
 
 ## 8A95 CalculateInjectorPulsewidthForEngineRunning
 Running fuel: base injector pulse width from MAP and RPM, then all multiplicative corrections. [reviewed]
@@ -2073,7 +2074,7 @@ Actuator test 5: injector with the pulse register at $042C. [reviewed]
 Actuator test 6: injector with the pulse register at $0428. [reviewed]
 
 ## 56D6 ATM_InjBank4
-Actuator test $1D: injector with the pulse register at $0424. The common part writes a 500 us pulse
+Actuator test $1D: injector with the pulse register at $0424. The common part writes a 2 ms pulse (500 counts)
 every 128 loops. [reviewed]
 
 ## 5741 FlashFaultCodes_MM
@@ -2171,8 +2172,9 @@ it reports ErrBytes_CODE15 and sets IPL2 storage bit 3. Runs every 32 loops afte
 2.75 s. [reviewed]
 
 ## 5E95 VerifyOperationOfFuelInjectorDrivers_MM
-Checks the injector drivers after each pulse: reads the driver status, and reports the injector
-named by InjectorFaultIndex. [reviewed]
+Checks the injector drivers after each pulse: waits until all injectors are off ($0401 bits 4-7), then
+expects the "turn-off seen" event ($0410 bit 2). Without it the injector named by InjectorFaultIndex is
+reported. [reviewed]
 
 ## 5F3B VerifyOperationOfMapSensor_MM
 MAP sensor checks: no change from barometric pressure while running (code 13), and voltage above
@@ -2587,11 +2589,12 @@ equal readings and jumps to the switch handler. [reviewed]
 ## F0B0 CruiseSwitch_Off
 Cruise switch: control switched off. [reviewed]
 
-## F0B8 CruiseSwitch_Released
-Cruise switch: nothing pressed. [reviewed]
+## F0B8 CruiseSwitch_SetCoast
+Cruise switch: set / coast (1.94 to 3.20 V). Clears CruiseSwitchFlags bits 1 to 3; bit 1 clear means
+that the button is held. [reviewed]
 
-## F0C1 CruiseSwitch_Bit2
-Cruise switch: sets CruiseSwitchFlags bits 1 and 2 (resume and accelerate). [reviewed]
+## F0C1 CruiseSwitch_ResumeAccel
+Cruise switch: resume / accelerate (3.20 to 4.14 V). Sets CruiseSwitchFlags bits 1 and 2. [reviewed]
 
 ## F0CD CruiseSwitch_Cancel
 Cruise switch: cancel. Sets CruiseSwitchFlags bits 1 and 3. [reviewed]

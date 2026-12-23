@@ -141,7 +141,7 @@ MainSubLoop:
         jsr     >VerifyOperationOfBatteryVoltage_MM  ; Battery charging check, entry.
         jsr     >CheckVehicleSpeedSensor_MM          ; Vehicle speed sensor check (code 15).
         jsr     >VerifyOperationOfASDRelayAndO2Sensor_MM ; ASD relay check (code 42, no supply sensed) and O2 sensor checks: signal in the middle too
-        jsr     >VerifyOperationOfFuelInjectorDrivers_MM ; Checks the injector drivers after each pulse: reads the driver status, and reports the inj
+        jsr     >VerifyOperationOfFuelInjectorDrivers_MM ; Checks the injector drivers after each pulse: waits until all injectors are off ($0401 bit
         jsr     >VerifyOperationOfMapSensor_MM       ; MAP sensor checks: no change from barometric pressure while running (code 13), and voltage
         jsr     >VerifyOperationOfThermostat_MM      ; Thermostat check: coolant stays below TDAGTP after HOTIME of driving, reports code 17.
         sei

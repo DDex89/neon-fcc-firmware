@@ -55,7 +55,7 @@ are listed in the [input / output map](io_map.md).
 |---|---|---|
 | `$01` | Ignition coil on OC5 (PA3), single spark | [code] |
 | `$02` | Ignition coil on OC3 (PA5), single spark | [code] |
-| `$04`, `$05`, `$06`, `$1D` | Injector cylinder 4, 3, 2, 1 (500 µs pulse) | [code] |
+| `$04`, `$05`, `$06`, `$1D` | Injector cylinder 4, 3, 2, 1 (2 ms pulse) | [code] |
 | `$07` | AIS motor, open / close | [code] |
 | `$08` | Radiator fan relay A | [code] |
 | `$09` | A/C clutch relay | [code] |
@@ -147,6 +147,11 @@ most have no MP Tune name yet.
 `HanldeISODiagnosticComs` ($1ABA) is a state machine of 20 steps (`DiagnosticRoutineTable`). At the
 start of a session it sets the SCI to 10.4 kbaud, forces OC4 (PA4) high and sends `$55`, the
 ISO 9141-2 sync byte. Requests are collected in a buffer at `$048E`. [code]
+
+Start of a session (checked in the [simulator](emulation_results.md)): the tester sends address `$33` at 5 baud, the
+controller answers `$55 $08 $08`, the tester returns `$F7`, the controller confirms with `$CC`. Without requests the
+session ends after about 5 s. While an ISO tester holds the K-line high (`$040E` bit 3 = 0), DRB commands are not
+received.
 
 `IsoValidateRequest` ($1E18) accepts a request only with the J1979 header `$68 $6A $Fx`, a correct
 sum checksum and the right length for the service. `IsoBuildResponse` ($1EEB) answers with the header

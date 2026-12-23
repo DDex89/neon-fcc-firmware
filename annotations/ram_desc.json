@@ -60,67 +60,67 @@
 "ru": "Импульсы датчика скорости при завышенном напряжении ASD"
 },
 "000D": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 0, signed; retained",
 "ru": "Долговременная коррекция ячейки 0, со знаком; сохраняется"
 },
 "000E": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 1, signed; retained",
 "ru": "Долговременная коррекция ячейки 1, со знаком; сохраняется"
 },
 "000F": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 2, signed; retained",
 "ru": "Долговременная коррекция ячейки 2, со знаком; сохраняется"
 },
 "0010": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 3, signed; retained",
 "ru": "Долговременная коррекция ячейки 3, со знаком; сохраняется"
 },
 "0011": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 4, signed; retained",
 "ru": "Долговременная коррекция ячейки 4, со знаком; сохраняется"
 },
 "0012": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 5, signed; retained",
 "ru": "Долговременная коррекция ячейки 5, со знаком; сохраняется"
 },
 "0013": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 6, signed; retained",
 "ru": "Долговременная коррекция ячейки 6, со знаком; сохраняется"
 },
 "0014": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 7, signed; retained",
 "ru": "Долговременная коррекция ячейки 7, со знаком; сохраняется"
 },
 "0015": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 8, signed; retained",
 "ru": "Долговременная коррекция ячейки 8, со знаком; сохраняется"
 },
 "0016": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 9, signed; retained",
 "ru": "Долговременная коррекция ячейки 9, со знаком; сохраняется"
 },
 "0017": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 10, signed; retained",
 "ru": "Долговременная коррекция ячейки 10, со знаком; сохраняется"
 },
 "0018": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of adaptive cell 11, signed; retained",
 "ru": "Долговременная коррекция ячейки 11, со знаком; сохраняется"
 },
 "0019": {
-"unit": "n",
+"unit": "trim",
 "en": "Long-term trim of the idle cell, signed",
 "ru": "Долговременная коррекция ячейки холостого хода, со знаком"
 },
@@ -185,17 +185,17 @@
 "ru": "То же, третий счётчик"
 },
 "0026": {
-"unit": "n",
+"unit": "trim",
 "en": "Pulse width trim of cylinder 2, signed",
 "ru": "Коррекция длительности впрыска цилиндра 2, со знаком"
 },
 "0027": {
-"unit": "n",
+"unit": "trim",
 "en": "Pulse width trim of cylinder 1, signed",
 "ru": "Коррекция длительности впрыска цилиндра 1, со знаком"
 },
 "0028": {
-"unit": "n",
+"unit": "trim",
 "en": "Pulse width trim of cylinder 3, signed",
 "ru": "Коррекция длительности впрыска цилиндра 3, со знаком"
 },
@@ -561,8 +561,8 @@
 },
 "007A": {
 "unit": "rpm16",
-"en": "Engine speed, 16 bit; the high byte alone is 32 rpm per count",
-"ru": "Обороты двигателя, 16 бит; один старший байт — 32 об/мин на единицу"
+"en": "Engine speed, 16 bit; the high byte alone is 32 rpm per count. Reads about 0.9 % high",
+"ru": "Обороты двигателя, 16 бит; один старший байт — 32 об/мин на единицу. Завышены примерно на 0,9 %"
 },
 "007B": {
 "unit": "n",
@@ -681,8 +681,8 @@
 },
 "0095": {
 "unit": "n",
-"en": "Injector dead time, 4 us per count",
-"ru": "Время срабатывания форсунки, 4 мкс на единицу"
+"en": "Injector dead time, 16 us per count",
+"ru": "Время срабатывания форсунки, 16 мкс на единицу"
 },
 "0096": {
 "unit": "n",
@@ -700,9 +700,9 @@
 "ru": "Произведение топливных поправок по температуре, высоте и обратной связи"
 },
 "009A": {
-"unit": "n16",
-"en": "Injector pulse width without dead time, 4 us per count",
-"ru": "Длительность впрыска без времени срабатывания, 4 мкс на единицу"
+"unit": "pw16",
+"en": "Injector pulse width without dead time",
+"ru": "Длительность впрыска без времени срабатывания"
 },
 "009B": {
 "unit": "n",
@@ -760,14 +760,14 @@
 "ru": "Время запрета обратной связи после богатого холостого хода или обеднения"
 },
 "00A8": {
-"unit": "n16",
-"en": "Extra fuel for a rise of MAP or throttle, 4 us per count",
-"ru": "Добавка топлива при росте MAP или дросселя, 4 мкс на единицу"
+"unit": "pw16",
+"en": "Extra fuel for a rise of MAP or throttle",
+"ru": "Добавка топлива при росте MAP или дросселя"
 },
 "00AA": {
-"unit": "n16",
-"en": "Extra fuel for an opening idle valve, 4 us per count",
-"ru": "Добавка топлива при открытии РХХ, 4 мкс на единицу"
+"unit": "pw16",
+"en": "Extra fuel for an opening idle valve",
+"ru": "Добавка топлива при открытии РХХ"
 },
 "00AC": {
 "unit": "n",
@@ -785,9 +785,9 @@
 "ru": "Целевое напряжение зарядки"
 },
 "00AF": {
-"unit": "n",
-"en": "Short-term fuel trim, signed; 128 = 100 %",
-"ru": "Кратковременная коррекция топлива, со знаком; 128 = 100 %"
+"unit": "trim",
+"en": "Short-term fuel trim, signed, -25 to +24.8 %",
+"ru": "Кратковременная коррекция топлива, со знаком, от -25 до +24,8 %"
 },
 "00B0": {
 "unit": "n",
@@ -840,9 +840,9 @@
 "ru": "Номер действующей ячейки адаптации, 0-12"
 },
 "00BA": {
-"unit": "n",
-"en": "Long-term fuel trim in use, signed; 128 = 100 %",
-"ru": "Действующая долговременная коррекция, со знаком; 128 = 100 %"
+"unit": "trim",
+"en": "Long-term fuel trim in use, signed, -25 to +24.8 %",
+"ru": "Действующая долговременная коррекция, со знаком, от -25 до +24,8 %"
 },
 "00BB": {
 "unit": "n",
@@ -1350,12 +1350,12 @@
 "ru": "Стоп-кадр: температура ОЖ"
 },
 "0122": {
-"unit": "n",
+"unit": "trim",
 "en": "Freeze frame: short-term trim",
 "ru": "Стоп-кадр: кратковременная коррекция"
 },
 "0123": {
-"unit": "n",
+"unit": "trim",
 "en": "Freeze frame: long-term trim",
 "ru": "Стоп-кадр: долговременная коррекция"
 },
@@ -2401,13 +2401,13 @@
 },
 "0400": {
 "unit": "mask",
-"en": "I/O device: output latch 1 and status, see io_map.md",
-"ru": "Устройство ввода-вывода: выходы 1 и состояние, см. io_map.md"
+"en": "I/O device: output latch 1; read: bit 3 link busy, bit 4 ASD voltage present, bit 6 key off, see io_map.md",
+"ru": "Устройство ввода-вывода: выходы 1; чтение: бит 3 занят обмен, бит 4 есть напряжение ASD, бит 6 ключ выключен, см. io_map.md"
 },
 "0401": {
 "unit": "mask",
-"en": "I/O device: output latch 2 and status",
-"ru": "Устройство ввода-вывода: выходы 2 и состояние"
+"en": "I/O device: output latch 2; read: bits 4-7 injectors on",
+"ru": "Устройство ввода-вывода: выходы 2; чтение: биты 4-7, форсунки включены"
 },
 "0403": {
 "unit": "mask",
@@ -2420,9 +2420,9 @@
 "ru": "Устройство ввода-вывода: «пульс», сброс вспомогательной микросхемы, входы"
 },
 "0410": {
-"unit": "n",
-"en": "I/O device: injector command",
-"ru": "Устройство ввода-вывода: команда форсунок"
+"unit": "mask",
+"en": "I/O device: events, write 1 to clear. Bit 1: ignition coil current reached, bit 2: injector turn-off seen",
+"ru": "Устройство ввода-вывода: события, сброс записью 1. Бит 1: ток катушки зажигания достигнут, бит 2: видно выключение форсунки"
 },
 "0418": {
 "unit": "n16",
@@ -2430,24 +2430,24 @@
 "ru": "Устройство ввода-вывода: длина импульса тахометра"
 },
 "0424": {
-"unit": "n16",
-"en": "I/O device: pulse width of cylinder 1, 1 us per count",
-"ru": "Устройство ввода-вывода: длительность цилиндра 1, 1 мкс на единицу"
+"unit": "pw16",
+"en": "I/O device: pulse width of cylinder 1; writing starts the injection",
+"ru": "Устройство ввода-вывода: длительность цилиндра 1; запись начинает впрыск"
 },
 "0428": {
-"unit": "n16",
-"en": "I/O device: pulse width of cylinder 2",
-"ru": "Устройство ввода-вывода: длительность цилиндра 2"
+"unit": "pw16",
+"en": "I/O device: pulse width of cylinder 2; writing starts the injection",
+"ru": "Устройство ввода-вывода: длительность цилиндра 2; запись начинает впрыск"
 },
 "042C": {
-"unit": "n16",
-"en": "I/O device: pulse width of cylinder 3",
-"ru": "Устройство ввода-вывода: длительность цилиндра 3"
+"unit": "pw16",
+"en": "I/O device: pulse width of cylinder 3; writing starts the injection",
+"ru": "Устройство ввода-вывода: длительность цилиндра 3; запись начинает впрыск"
 },
 "0430": {
-"unit": "n16",
-"en": "I/O device: pulse width of cylinder 4",
-"ru": "Устройство ввода-вывода: длительность цилиндра 4"
+"unit": "pw16",
+"en": "I/O device: pulse width of cylinder 4; writing starts the injection",
+"ru": "Устройство ввода-вывода: длительность цилиндра 4; запись начинает впрыск"
 },
 "0438": {
 "unit": "n",
@@ -2700,7 +2700,7 @@
 "ru": "Вентилятор: время в текущем состоянии"
 },
 "0474": {
-"unit": "n",
+"unit": "trim",
 "en": "Sum of short-term and long-term trim, signed",
 "ru": "Сумма кратковременной и долговременной коррекций, со знаком"
 },
@@ -2980,7 +2980,7 @@
 "ru": "Сравнивается, но не записывается, всегда 0"
 },
 "04B3": {
-"unit": "n",
+"unit": "trim",
 "en": "Trim from the downstream O2 sensor, signed",
 "ru": "Коррекция от заднего датчика O2, со знаком"
 },

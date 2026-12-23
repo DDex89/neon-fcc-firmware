@@ -113,8 +113,8 @@ The text says what the code does with the item, not what an old definition file 
 | `$BA0C` | `SPKRET` | Idle spark taken back when the engine speed is above the target, gear engaged (x = `EngineIdleIncrDecrBit7`) | 255→0 | 130→0, 133→1, 138→3, 148→18 | `CalculateSparkScatter` |
 | `$BA1F` | `SPKAD2` | Idle spark added when the engine speed is below the target, park or neutral (x = `EngineIdleIncrDecrBit7`) | 112→18, 115→8, 123→2, 126→0 | 108→18, 118→3, 123→1, 126→0 | `CalculateSparkScatter` |
 | `$BA32` | `SPKRT2` | Idle spark taken back when the engine speed is above the target, park or neutral (x = `EngineIdleIncrDecrBit7`) | 130→0, 133→2, 140→4, 148→18 | 130→0, 133→1, 138→3, 148→18 | `CalculateSparkScatter` |
-| `$BA45` | `ADO2CL` | Idle spark from O2 trim: upper trim limit of the correction | `$1A` (26) | same | `CalculateIdleAdvance` |
-| `$BA46` | `ADO2CH` | Idle spark from O2 trim: lower trim limit of the correction | `$E6` (230) | same | `CalculateIdleAdvance` |
+| `$BA45` | `ADO2CL` | Idle spark from O2 trim: upper trim limit of the correction | `$1A` = 5.1 % | same | `CalculateIdleAdvance` |
+| `$BA46` | `ADO2CH` | Idle spark from O2 trim: lower trim limit of the correction | `$E6` = -5.1 % | same | `CalculateIdleAdvance` |
 | `$BA47` | `ADO2C1` | Idle spark correction over the short-term fuel trim, no gear engaged (x = `Counter_O2SensorFeedbackCount_Signed + $80`) | 26→2, 113→2, 128→0, 143→254, 230→254 | same | `CalculateIdleAdvance` |
 | `$BA5E` | `ADO2C2` | Idle spark correction over the short-term fuel trim, gear engaged (x = `Counter_O2SensorFeedbackCount_Signed + $80`) | 26→2, 113→2, 128→0, 143→254, 230→254 | 26→4, 113→4, 128→0, 143→252, 230→252 | `CalculateIdleAdvance` |
 | `$BA75` | `ADVNGM` | Spark advance added while EGR flows, over manifold vacuum (x = vacuum, kPa) | 8.6→0, 13.1→8, 20.1→10, 33.2→12, 46.3→16 | same | `LookupNormalAdvance` |
@@ -350,10 +350,10 @@ The text says what the code does with the item, not what an old definition file 
 | `$C455` | `O2TIME` | Delay of the entry to closed loop | `$0C` = 33 s | same | `O2_InvalidSignal_InMiddleRange` |
 | `$C457` | `CLTEMP` | Coolant temperature at which the closed-loop delay starts to run | `$7A` = -6 °C | `$82` = 2 °C | `SecAirTest_CheckConditions`, `HandleO2Processing_MM` |
 | `$C458` | `CLTIME` | Time to closed loop over the coolant temperature at the start (x 2.75 s) (x = `CoolantTemp`, °C) | 2→15, 10→13, 19→8, 27→8, 75→4 | same | `HandleAmTimer_MM` |
-| `$C46B` | `O2LIMH` | Upper limit of the short-term trim (signed) | `$7F` (127) | same | `O2StoreFeedbackLimited` |
-| `$C46C` | `O2LIML` | Lower limit of the short-term trim (signed) | `$80` (128) | same | `O2StoreFeedbackLimited`, `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` |
+| `$C46B` | `O2LIMH` | Upper limit of the short-term trim (signed) | `$7F` = 24.8 % | same | `O2StoreFeedbackLimited` |
+| `$C46C` | `O2LIML` | Lower limit of the short-term trim (signed) | `$80` = -25.0 % | same | `O2StoreFeedbackLimited`, `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` |
 | `$C46D` | `BOOSTP` | MAP above which, without enrichment, the trim may not go lean | `$FF` = 104.6 kPa | same | `O2_UsingFeedback` |
-| `$C46E` | `LC46E` | Reset of the short-term trim on overrun: trim limit (signed) | `$DC` (220) | same | `ClearO2SensorFeedbackCounterSigned_MM` |
+| `$C46E` | `LC46E` | Reset of the short-term trim on overrun: trim limit (signed) | `$DC` = -7.0 % | same | `ClearO2SensorFeedbackCounterSigned_MM` |
 | `$C46F` | `LC46F` | Reset of the short-term trim: throttle change since the average | `$0A` (10) | same | `ClearO2SensorFeedbackCounterSigned_MM` |
 | `$C470` | `LC470` | Reset of the short-term trim: MAP within this distance of barometric pressure | `$19` = 10.3 kPa | same | `ClearO2SensorFeedbackCounterSigned_MM` |
 | `$C471` | `LC471` | Reset of the short-term trim: lowest coolant temperature | `$D2` = 82 °C | same | `ClearO2SensorFeedbackCounterSigned_MM` |
@@ -378,15 +378,15 @@ The text says what the code does with the item, not what an old definition file 
 | `$C4E9` | `CELCHG` | Adaptive cells: size of one change | `$01` (1) | same | `AdaptiveMemory_UpdateCellIfRequired` |
 | `$C4EA` | `AMUPDT` | Adaptive cells: crank events between changes, open throttle | `$09` (9) | same | `AdaptiveMemory_UpdateCellIfRequired` |
 | `$C4EB` | `AMUPDI` | Adaptive cells: crank events between changes, closed throttle | `$08` (8) | same | `AdaptiveMemory_UpdateCellIfRequired` |
-| `$C4EC` | `CALTHP` | Adaptive cells: smallest short-term trim that is learned, open throttle or moving | `$09` (9) | same | `O2_UsingFeedback` |
-| `$C4ED` | `CALTHN` | Adaptive cells: smallest short-term trim that is learned, idle | `$09` (9) | same | `O2_UsingFeedback` |
+| `$C4EC` | `CALTHP` | Adaptive cells: smallest short-term trim that is learned, open throttle or moving | `$09` = 1.8 % | same | `O2_UsingFeedback` |
+| `$C4ED` | `CALTHN` | Adaptive cells: smallest short-term trim that is learned, idle | `$09` = 1.8 % | same | `O2_UsingFeedback` |
 | `$C4EE` | `MAPLIM` | Adaptive cells: no learning above this MAP | `$FF` = 104.6 kPa | same | `O2_UsingFeedback` |
 | `$C4EF` | `MAPDEC` | MAP below which learning stops and the trim is held; $FF switches O2 control off | `$21` = 13.5 kPa | `$29` = 16.8 kPa | `HandleO2Processing_MM`, `O2_UsingFeedback` |
 | `$C4F0` | `RPMLM2` | Adaptive cells: engine speed above which learning stops | `$5E` = 3008 rpm | same | `O2_UsingFeedback` |
 | `$C4F1` | `RPMLIM` | Adaptive cells: engine speed below which learning may resume | `$59` = 2848 rpm | same | `O2_UsingFeedback` |
-| `$C4F2` | `PWMIN` | Adaptive cells: shortest pulse width for learning (x 4 us) | `$0113` (275) | same | `AdaptiveMemory_UpdateCellIfRequired` |
-| `$C4F4` | `AMLIMH` | Upper limit of the long-term trim (signed) | `$7F` (127) | same | `AdaptiveMemory_UpdateCellIfRequired` |
-| `$C4F5` | `AMLIML` | Lower limit of the long-term trim (signed) | `$80` (128) | same | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4F2` | `PWMIN` | Adaptive cells: shortest pulse width for learning | `$0113` = 1.10 ms | same | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4F4` | `AMLIMH` | Upper limit of the long-term trim (signed) | `$7F` = 24.8 % | same | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4F5` | `AMLIML` | Lower limit of the long-term trim (signed) | `$80` = -25.0 % | same | `AdaptiveMemory_UpdateCellIfRequired` |
 | `$C4F6` | `LC4F6` | Cylinder trim ramp after a start: coolant below which it is used | `$FF` = 127 °C | same | `IncludeCylTrimWithAdaptiveCells` |
 | `$C4F7` | `LC4F7` | Cylinder trim ramp: step | `$00` (0) | same | `IncludeCylTrimWithAdaptiveCells` |
 | `$C4F8` | `LC4F8` | Cylinder trim ramp: time per step | `$3F` (63) | same | `CalculateSumOfAllFuelModifiers_MM`, `IncludeCylTrimWithAdaptiveCells` |
@@ -674,13 +674,13 @@ The text says what the code does with the item, not what an old definition file 
 | `$C984` | `LC984` | Purge learning: highest air flow | `$96` (150) | same | `ControlPurgeSolenoid_MM` |
 | `$C985` | `LC985` | Purge learning: lowest air flow | `$02` (2) | same | `ControlPurgeSolenoid_MM` |
 | `$C986` | `LC986` | Purge learning: lowest vacuum | `$20` = 13.1 kPa | same | `ControlPurgeSolenoid_MM` |
-| `$C987` | `LC987` | Purge learning up: lowest short-term trim (signed) | `$E6` (230) | same | `ControlPurgeSolenoid_MM` |
+| `$C987` | `LC987` | Purge learning up: lowest short-term trim (signed) | `$E6` = -5.1 % | same | `ControlPurgeSolenoid_MM` |
 | `$C988` | `LC988` | Purge learning up: O2 switches per step after the settling time | `$06` (6) | same | `ControlPurgeSolenoid_MM` |
 | `$C989` | `LC989` | Purge learning up: O2 switches per step before that | `$0A` (10) | same | `ControlPurgeSolenoid_MM` |
 | `$C98A` | `LC98A` | Purge learning: settling time | `$30` = 132 s | same | `ControlPurgeSolenoid_MM` |
 | `$C98B` | `LC98B` | Purge learning: step after the settling time | `$0A` (10) | same | `ControlPurgeSolenoid_MM` |
 | `$C98C` | `LC98C` | Purge learning: step before that | `$05` (5) | same | `ControlPurgeSolenoid_MM` |
-| `$C98D` | `LC98D` | Purge learning down: trim below this value (signed) | `$D6` (214) | same | `ControlPurgeSolenoid_MM` |
+| `$C98D` | `LC98D` | Purge learning down: trim below this value (signed) | `$D6` = -8.2 % | same | `ControlPurgeSolenoid_MM` |
 | `$C98E` | `LC98E` | Purge learning down: rate (main loop mask) | `$00` | same | `ControlPurgeSolenoid_MM` |
 
 <a id="sC98F"></a>
@@ -692,9 +692,9 @@ The text says what the code does with the item, not what an old definition file 
 | `$C98F` | `CL2PTR` | Adaptive cell that belongs to the trim of cylinder 2 | `$0D` (13) | same | `AdaptiveMemory_UpdateCellIfRequired`, `AdaptiveCell_SelectNotIdle` … |
 | `$C990` | `CL1PTR` | Adaptive cell that belongs to the trim of cylinder 1 | `$02` (2) | same | `AdaptiveMemory_UpdateCellIfRequired`, `AdaptiveCell_SelectNotIdle` … |
 | `$C991` | `CL3PTR` | Adaptive cell that belongs to the trim of cylinder 3 | `$05` (5) | same | `AdaptiveMemory_UpdateCellIfRequired`, `AdaptiveCell_SelectNotIdle` … |
-| `$C992` | `CL2LMT` | Cylinder 2: trim difference above which the correction is active | `$2C` (44) | same | `DetermineIndividualInjectorTrims_MM` |
-| `$C993` | `CL1LMT` | Cylinder 1: trim difference above which the correction is active | `$2C` (44) | same | `FindCyl1Trim` |
-| `$C994` | `CL3LMT` | Cylinder 3: trim difference above which the correction is active | `$2C` (44) | same | `FindCyl3Trim` |
+| `$C992` | `CL2LMT` | Cylinder 2: trim difference above which the correction is active | `$2C` = 8.6 % | same | `DetermineIndividualInjectorTrims_MM` |
+| `$C993` | `CL1LMT` | Cylinder 1: trim difference above which the correction is active | `$2C` = 8.6 % | same | `FindCyl1Trim` |
+| `$C994` | `CL3LMT` | Cylinder 3: trim difference above which the correction is active | `$2C` = 8.6 % | same | `FindCyl3Trim` |
 | `$C995` | `CL2INC` | Cylinder 2: hysteresis of that limit | `$05` (5) | same | `DetermineIndividualInjectorTrims_MM` |
 | `$C996` | `CL1INC` | Cylinder 1: hysteresis of that limit | `$05` (5) | same | `FindCyl1Trim` |
 | `$C997` | `CL3INC` | Cylinder 3: hysteresis of that limit | `$05` (5) | same | `FindCyl3Trim` |
@@ -871,7 +871,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$CB4A` | `EGR9` | EGR monitor, first phase: throttle, lower limit (upper in $CB4B) | `$03` = 0.06 V | same | `MonitorEgrFlow` |
 | `$CB4B` | `LCB4B` | EGR monitor, first phase: throttle, high limit | `$4B` = 1.47 V | `$3F` = 1.24 V | indexed from `$CB4A` |
 | `$CB4C` | `LCB4C` | EGR monitor: number of samples with EGR on | `$0044` (68) | `$004C` (76) | `MonitorEgrFlow` |
-| `$CB4E` | `LCB4E` | EGR monitor: highest short-term trim at the start | `$35` (53) | `$29` (41) | `MonitorEgrFlow` |
+| `$CB4E` | `LCB4E` | EGR monitor: highest short-term trim at the start | `$35` = 10.4 % | `$29` = 8.0 % | `MonitorEgrFlow` |
 | `$CB4F` | `LCB4F` | EGR monitor: filter weight of the trim | `$0A` = 4 % | same | `MonitorEgrFlow`, `EgrMon_Accumulate` |
 | `$CB50` | `EGR16` | EGR monitor, second phase: MAP, lower limit | `$74` = 47.6 kPa | `$59` = 36.5 kPa | `EgrMon_Accumulate` |
 | `$CB51` | `EGR16A` | EGR monitor, second phase: MAP, upper limit | `$9D` = 64.4 kPa | `$96` = 61.5 kPa | indexed from `$CB50` |
@@ -895,8 +895,8 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$CB59` | `LCB59` | EGR monitor: smallest trim change with EGR off that means flow | `$1A` (26) | `$26` (38) | `EgrMon_Accumulate` |
-| `$CB5A` | `LCB5A` | EGR monitor: largest trim change that is accepted | `$4A` (74) | `$5C` (92) | `EgrMon_Accumulate` |
+| `$CB59` | `LCB59` | EGR monitor: smallest trim change with EGR off that means flow | `$1A` = 5.1 % | `$26` = 7.4 % | `EgrMon_Accumulate` |
+| `$CB5A` | `LCB5A` | EGR monitor: largest trim change that is accepted | `$4A` = 14.5 % | `$5C` = 18.0 % | `EgrMon_Accumulate` |
 | `$CB5B` | `LCB5B` | EGR monitor: failed tests before the fault | `$03` (3) | same | `EgrMon_FailedPass` |
 | `$CB5D` | `LCB5D` | EGR monitor: settling time of the trims after the test | `$C8` (200) | same | `EgrMon_Accumulate`, `EgrMon_FailedPass` |
 | `$CB5E` | `LCB5E` | EGR monitor: lowest coolant temperature | `$BE` = 62 °C | same | `MonitorEgrFlow` |
@@ -1048,8 +1048,8 @@ The text says what the code does with the item, not what an old definition file 
 | `$CCAC` | `LCCAC` | O2 response monitor and downstream check: lowest coolant temperature | `$CD` = 77 °C | same | `MonitorO2Response`, `VerifyOperationOfDownstreamO2Sensor_MM` |
 | `$CCAD` | `LCCAD` | O2 response monitor: speed that must be reached before | `$30` = 39 km/h | same | `MonitorO2Response` |
 | `$CCAE` | `LCCAE` | O2 response monitor: time at that speed | `$6D` (109) | same | `MonitorO2Response` |
-| `$CCAF` | `LCCAF` | O2 response monitor: highest long-term trim (signed) | `$7F` (127) | same | `MonitorO2Response` |
-| `$CCB0` | `LCCB0` | O2 response monitor: lowest long-term trim (signed) | `$80` (128) | same | `MonitorO2Response` |
+| `$CCAF` | `LCCAF` | O2 response monitor: highest long-term trim (signed) | `$7F` = 24.8 % | same | `MonitorO2Response` |
+| `$CCB0` | `LCCB0` | O2 response monitor: lowest long-term trim (signed) | `$80` = -25.0 % | same | `MonitorO2Response` |
 | `$CCB1` | `LCCB1` | O2 response monitor: highest rpm | `$1F` = 992 rpm | same | `MonitorO2Response` |
 | `$CCB2` | `LCCB2` | O2 response monitor: lowest rpm | `$18` = 768 rpm | `$13` = 608 rpm | `MonitorO2Response` |
 | `$CCB3` | `LCCB3` | O2 response monitor: wait after a condition was lost | `$02` (2) | same | `MonitorO2Response` |
@@ -1063,9 +1063,9 @@ The text says what the code does with the item, not what an old definition file 
 | `$CCC2` | `LCCC2` | O2 response monitor: sum of large steps that means a good sensor | `$001E` (30) | same | `MonitorO2Response` |
 | `$CCC4` | `LCCC4` | O2 response monitor: switches that mean a good sensor | `$50` (80) | `$30` (48) | `MonitorO2Response` |
 | `$CCC5` | `LCCC5` | O2 response monitor: longest test time; also the limit in OBD-II service $05 | `$B0` (176) | same | `IsoFinishResponse`, `MonitorO2Response` |
-| `$CCC6` | `LCCC6` | O2 response monitor: trim limit after the test | `$7F` (127) | same | `MonitorO2Response` |
-| `$CCC7` | `LCCC7` | O2 response monitor: trim value set after the test, lean side | `$00` (0) | same | `MonitorO2Response` |
-| `$CCC8` | `LCCC8` | O2 response monitor: trim value set after the test, rich side | `$00` (0) | same | indexed from `$CCC7` |
+| `$CCC6` | `LCCC6` | O2 response monitor: trim limit after the test | `$7F` = 24.8 % | same | `MonitorO2Response` |
+| `$CCC7` | `LCCC7` | O2 response monitor: trim value set after the test, lean side | `$00` = 0.0 % | same | `MonitorO2Response` |
+| `$CCC8` | `LCCC8` | O2 response monitor: trim value set after the test, rich side | `$00` = 0.0 % | same | indexed from `$CCC7` |
 | `$CCC9` | `LCCC9` | O2 response monitor: wait after the A/C clutch changed | `$04` (4) | same | `MonitorO2Response` |
 
 <a id="sCCCA"></a>
@@ -1096,11 +1096,11 @@ The text says what the code does with the item, not what an old definition file 
 | `$CCD9` | `LCCD9` | Secondary air test: longest time to a lean sensor with the pump on | `$0000` (0) | same | `SecAirTest13_PumpOnWaitLean` |
 | `$CCDB` | `LCCDB` | Secondary air test: time the sensor must stay rich | `$0000` (0) | same | `SecAirTest10_WaitRich` |
 | `$CCDD` | `LCCDD` | Secondary air test: time limit of the passive test | `$0000` (0) | same | `SecAirTest2_WaitLeanA`, `SecAirTest4_WaitLeanB` |
-| `$CCDF` | `LCCDF` | Secondary air test: offset of the first trim value | `$00` (0) | same | `SecAirTest8_SetTrim` |
+| `$CCDF` | `LCCDF` | Secondary air test: offset of the first trim value | `$00` = 0.0 % | same | `SecAirTest8_SetTrim` |
 | `$CCE0` | `LCCE0` | Secondary air test: ramp values | `00 00 00 00` | same | `O2HasNotToggled` |
 | `$CCE4` | `LCCE4` | Secondary air test: step values, rich and lean side | `00 00 01 01` | same | `ModifyO2FeedbackCountVarToMaintainStoich_MM` |
-| `$CCE8` | `LCCE8` | Secondary air test: highest trim | `$00` (0) | same | `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` |
-| `$CCE9` | `LCCE9` | Secondary air test: trim step while the downstream sensor stays lean | `$00` (0) | same | `DecrementDSO2SensorDiagnosticCounter_MM` |
+| `$CCE8` | `LCCE8` | Secondary air test: highest trim | `$00` = 0.0 % | same | `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` |
+| `$CCE9` | `LCCE9` | Secondary air test: trim step while the downstream sensor stays lean | `$00` = 0.0 % | same | `DecrementDSO2SensorDiagnosticCounter_MM` |
 | `$CCEA` | `LCCEA` | Secondary air test: time per trim step | `$00` (0) | same | `SecAirTest6_Begin`, `DecrementDSO2SensorDiagnosticCounter_MM` |
 | `$CCEB` | `LCCEB` | Secondary air test: upstream sensor voltage needed for the step | `$00` = 0.00 V | same | `DecrementDSO2SensorDiagnosticCounter_MM` |
 | `$CCEC` | `LCCEC` | Secondary air test: start of the step number | `$00` (0) | same | `SecAirTest8_SetTrim` |
@@ -1141,7 +1141,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$CD30` | `LCD30` | Purge monitor: length of the base measurement | `$01` = 3 s | same | `MonitorEvapPurgeFlow` |
 | `$CD31` | `LCD31` | Purge monitor: duty step up | `$01` (1) | same | `MonitorEvapPurgeFlow` |
 | `$CD32` | `LCD32` | Purge monitor: closing of the idle valve that means flow | `$01` = 1 steps | same | `MonitorEvapPurgeFlow` |
-| `$CD33` | `LCD33` | Purge monitor: change of the trim that means flow | `$16` (22) | same | `MonitorEvapPurgeFlow` |
+| `$CD33` | `LCD33` | Purge monitor: change of the trim that means flow | `$16` = 4.3 % | same | `MonitorEvapPurgeFlow` |
 | `$CD34` | `LCD34` | Purge monitor: rpm change that means flow | `$03` (3) | same | `MonitorEvapPurgeFlow` |
 | `$CD35` | `LCD35` | Purge monitor: duty at which the test ends as failed | `$FF` (255) | same | `MonitorEvapPurgeFlow` |
 | `$CD36` | `LCD36` | Purge monitor: duty step down after the test. The next two bytes are not read | `$01` (1) | same | `ControlPurgeSolenoid_MM` |
@@ -1361,8 +1361,8 @@ The text says what the code does with the item, not what an old definition file 
 
 | Unit | Bytes | Scale | Used |
 |---|---|---|---|
-| `n` | 1 | plain number | 333 |
-| `n16` | 2 | 16-bit number | 34 |
+| `n` | 1 | plain number | 307 |
+| `n16` | 2 | 16-bit number | 33 |
 | °C | 1 | raw - 128 | 73 |
 | kPa | 1 | raw x 0.410 | 72 |
 | rpm | 1 | raw x 32 | 70 |
@@ -1379,6 +1379,9 @@ The text says what the code does with the item, not what an old definition file 
 | V | 1 | raw / 16, approximate | 7 |
 | ° | 1 | signed raw / 2 | 4 |
 | % | 1 | raw / 256 | 18 |
+| % | 1 | signed raw / 512 | 17 |
+| % | 1 | raw / 512 | 9 |
+| ms | 2 | raw x 4 us | 1 |
 | s | 1 | raw x 2.75 s | 18 |
 | steps | 1 | idle valve steps | 23 |
 | `mask` | 1 | bit mask | 26 |

@@ -14,8 +14,8 @@ DiagStuff1:
         dc.b    $FF,$05,$FF,$FF
 LF00A:
         dc.w    CruiseSwitch_Off
-        dc.w    CruiseSwitch_Released
-        dc.w    CruiseSwitch_Bit2
+        dc.w    CruiseSwitch_SetCoast
+        dc.w    CruiseSwitch_ResumeAccel
         dc.w    CruiseSwitch_OnOffButton
         dc.w    CruiseSwitch_NoButton
         dc.w    CruiseSwitch_NoButton
@@ -26,8 +26,8 @@ CruiseSwitchAnalogValueTbl1:
 LF022:
         dc.w    CruiseSwitch_Off
         dc.w    CruiseSwitch_Cancel
-        dc.w    CruiseSwitch_Released
-        dc.w    CruiseSwitch_Bit2
+        dc.w    CruiseSwitch_SetCoast
+        dc.w    CruiseSwitch_ResumeAccel
         dc.w    CruiseSwitch_OnOffButton
         dc.w    CruiseSwitch_NoButton
         dc.b    $00,$01
@@ -39,8 +39,8 @@ LF03A:
         dc.w    CruiseSwitch_Off
         dc.w    CruiseSwitch_OnOffButton
         dc.w    CruiseSwitch_Cancel
-        dc.w    CruiseSwitch_Bit2
-        dc.w    CruiseSwitch_Released
+        dc.w    CruiseSwitch_ResumeAccel
+        dc.w    CruiseSwitch_SetCoast
         dc.w    CruiseSwitch_NoButton
 
 CruiseSwitchAnalogValueTbl2:
@@ -49,8 +49,8 @@ CruiseSwitchAnalogValueTbl2:
 LF052:
         dc.w    CruiseSwitch_Cancel
         dc.w    CruiseSwitch_OnOffButton
-        dc.w    CruiseSwitch_Released
-        dc.w    CruiseSwitch_Bit2
+        dc.w    CruiseSwitch_SetCoast
+        dc.w    CruiseSwitch_ResumeAccel
         dc.w    CruiseSwitch_NoButton
         dc.w    CruiseSwitch_NoButton
 
@@ -125,22 +125,24 @@ CruiseSwitch_Off:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CruiseSwitch_Released  ($F0B8)
+; CruiseSwitch_SetCoast  ($F0B8)
 ;
-; Cruise switch: nothing pressed. [reviewed]
+; Cruise switch: set / coast (1.94 to 3.20 V). Clears CruiseSwitchFlags bits 1 to 3; bit 1 clear
+; means that the button is held. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-CruiseSwitch_Released:
+CruiseSwitch_SetCoast:
         brclr   <CruiseSwitchFlags,#$01,LF10A        ; speed control switched on
         bclr    <CruiseSwitchFlags,#$0E              ; cancel pressed; resume/accelerate pressed; no set button, a request may start
         bra     LF10A
 
 
 ;---------------------------------------------------------------------------------------------------
-; CruiseSwitch_Bit2  ($F0C1)
+; CruiseSwitch_ResumeAccel  ($F0C1)
 ;
-; Cruise switch: sets CruiseSwitchFlags bits 1 and 2 (resume and accelerate). [reviewed]
+; Cruise switch: resume / accelerate (3.20 to 4.14 V). Sets CruiseSwitchFlags bits 1 and 2.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
-CruiseSwitch_Bit2:
+CruiseSwitch_ResumeAccel:
         brclr   <CruiseSwitchFlags,#$01,LF10A        ; speed control switched on
         bset    <CruiseSwitchFlags,#$06              ; resume/accelerate pressed; no set button, a request may start
         bclr    <CruiseSwitchFlags,#$08              ; cancel pressed
@@ -273,7 +275,7 @@ LF188:
 LF19C:
         inc     >CruiseOffReason
         brset   <CruiseStatus_1,#$80,LF1DB           ; speed control not active
-        brclr   <BitFlags73,#$08,LF1DB               ; vehicle speed steady enough for speed control
+        brclr   <BitFlags73,#$08,LF1DB               ; vehicle speed jumped by 23 % or more since speed control was engaged
 LF1A7:
         brclr   <CruiseStatus_1,#$18,LF1AF           ; coasting; accelerating
         ldaa    <VehicleSpeedScaled
@@ -510,7 +512,7 @@ LF33A:
 LF343:
         bclr    <CruiseStatus_1,#$91                 ; speed control not active; coasting; set/coast button held
         bclr    <CruiseStatus_2,#$08                 ; end of accelerating
-        bclr    <BitFlags73,#$08                     ; vehicle speed steady enough for speed control
+        bclr    <BitFlags73,#$08                     ; vehicle speed jumped by 23 % or more since speed control was engaged
         clra
         staa    <CruiseResumeHoldTime
         staa    <CruiseSetHoldTime
@@ -551,7 +553,7 @@ LF37F:
         brclr   <CruiseStatus_1,#$80,LF3C1           ; speed control not active
         bset    <CruiseStatus_1,#$20                 ; no resume allowed
         bclr    <CruiseStatus_1,#$80                 ; speed control not active
-        bclr    <BitFlags73,#$08                     ; vehicle speed steady enough for speed control
+        bclr    <BitFlags73,#$08                     ; vehicle speed jumped by 23 % or more since speed control was engaged
         jsr     >CruiseInitialDuty                   ; Cruise control: starting duty from the set speed (LCA0E), engine vacuum (LCA1D) and the le
         staa    <Temp2
         ldaa    <CruiseSpeedSetpoint

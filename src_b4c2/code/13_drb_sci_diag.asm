@@ -1677,8 +1677,8 @@ ATM_InjBank3:
 ;---------------------------------------------------------------------------------------------------
 ; ATM_InjBank4  ($56A5)
 ;
-; Actuator test $1D: injector with the pulse register at $0424. The common part writes a 500 us
-; pulse every 128 loops. [reviewed]
+; Actuator test $1D: injector with the pulse register at $0424. The common part writes a 2 ms
+; pulse (500 counts) every 128 loops. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_InjBank4:
         ldx     #$0424

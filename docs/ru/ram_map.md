@@ -23,19 +23,19 @@
 | `$000A` | `BitFlags_GearSwitches` | Передача, кондиционер и ГУР, см. биты | флаги | 38: AdaptiveMemory_DetermineWhichCellApplies_MM, AisDriveRoutine, AisState12_ThrottleOpen, AisState13_ClosedThrottle … | 16: AisDriveRoutine, CalculateIdleAdvance, DRB_ResetLearnedValues, DebounceAcAndPowerSteeringSwitches_SM … |
 | `$000B` | `AsdVoltsFiltered` | Сглаженное напряжение за реле ASD для проверки на завышенное напряжение | В = код / 16, приближённо | 4: DetectHighAsdVolts_SM, FilterAsdVolts_SM | 2: FilterAsdVolts_SM |
 | `$000C` | `VssPulsesWithHighAsdVolts` | Импульсы датчика скорости при завышенном напряжении ASD |  | 2: DetectHighAsdVolts_SM, Interrupt_SpeedometerSignal | 2: DetectHighAsdVolts_SM, Interrupt_SpeedometerSignal |
-| `$000D` | `AutoCalCell0` | Долговременная коррекция ячейки 0, со знаком; сохраняется |  | 0 | 0 |
-| `$000E` | `AutoCalCell1` | Долговременная коррекция ячейки 1, со знаком; сохраняется |  | 0 | 0 |
-| `$000F` | `AutoCalCell2` | Долговременная коррекция ячейки 2, со знаком; сохраняется |  | 0 | 0 |
-| `$0010` | `AutoCalCell3` | Долговременная коррекция ячейки 3, со знаком; сохраняется |  | 0 | 0 |
-| `$0011` | `AutoCalCell4` | Долговременная коррекция ячейки 4, со знаком; сохраняется |  | 1: CCD_SwitchState | 0 |
-| `$0012` | `AutoCalCell5` | Долговременная коррекция ячейки 5, со знаком; сохраняется |  | 0 | 0 |
-| `$0013` | `AutoCalCell6` | Долговременная коррекция ячейки 6, со знаком; сохраняется |  | 0 | 0 |
-| `$0014` | `AutoCalCell7` | Долговременная коррекция ячейки 7, со знаком; сохраняется |  | 0 | 0 |
-| `$0015` | `AutoCalCell8` | Долговременная коррекция ячейки 8, со знаком; сохраняется |  | 0 | 0 |
-| `$0016` | `AutoCalCell9` | Долговременная коррекция ячейки 9, со знаком; сохраняется |  | 0 | 0 |
-| `$0017` | `AutoCalCell10` | Долговременная коррекция ячейки 10, со знаком; сохраняется |  | 0 | 0 |
-| `$0018` | `AutoCalCell11` | Долговременная коррекция ячейки 11, со знаком; сохраняется |  | 0 | 0 |
-| `$0019` | `AutoCalCell12idle` | Долговременная коррекция ячейки холостого хода, со знаком |  | 2: IncludeCylTrimWithAdaptiveCells | 0 |
+| `$000D` | `AutoCalCell0` | Долговременная коррекция ячейки 0, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$000E` | `AutoCalCell1` | Долговременная коррекция ячейки 1, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$000F` | `AutoCalCell2` | Долговременная коррекция ячейки 2, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$0010` | `AutoCalCell3` | Долговременная коррекция ячейки 3, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$0011` | `AutoCalCell4` | Долговременная коррекция ячейки 4, со знаком; сохраняется | % = код со знаком / 512 | 1: CCD_SwitchState | 0 |
+| `$0012` | `AutoCalCell5` | Долговременная коррекция ячейки 5, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$0013` | `AutoCalCell6` | Долговременная коррекция ячейки 6, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$0014` | `AutoCalCell7` | Долговременная коррекция ячейки 7, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$0015` | `AutoCalCell8` | Долговременная коррекция ячейки 8, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$0016` | `AutoCalCell9` | Долговременная коррекция ячейки 9, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$0017` | `AutoCalCell10` | Долговременная коррекция ячейки 10, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$0018` | `AutoCalCell11` | Долговременная коррекция ячейки 11, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
+| `$0019` | `AutoCalCell12idle` | Долговременная коррекция ячейки холостого хода, со знаком | % = код со знаком / 512 | 2: IncludeCylTrimWithAdaptiveCells | 0 |
 | `$001A` | `AutoCalCellEnd` | Последний байт адаптивной памяти |  | 1: IncludeCylTrimWithAdaptiveCells | 1: IncludeCylTrimWithAdaptiveCells |
 | `$001B` | `FaultList0` | Сохранённая ошибка 1: смещение описателя (самая новая) |  | 0 | 1: EraseErrorCodes |
 | `$001C` | `FaultList1` | Сохранённая ошибка 2: смещение описателя |  | 0 | 1: EraseErrorCodes |
@@ -48,9 +48,9 @@
 | `$0023` | `ErrorCodeUpdateKeyOnCount` | Прогревы после последней ошибки, первый счётчик |  | 4: FlashFaultCodes_MM, StoreFlashCodeInList, ThrowNonCriticalError, UpdateErrorTimersAndPossiblyClearErrors_MM | 4: EraseErrorCodes, StoreFlashCodeInList, ThrowNonCriticalError, UpdateErrorTimersAndPossiblyClearErrors_MM |
 | `$0024` | `ErrorCodeUpdateKeyOnCount2` | То же, второй счётчик |  | 1: UpdateErrorTimersAndPossiblyClearErrors_MM | 3: EraseErrorCodes, ThrowNonCriticalError, UpdateErrorTimersAndPossiblyClearErrors_MM |
 | `$0025` | `ErrorCodeUpdateKeyOnCount3` | То же, третий счётчик |  | 1: UpdateErrorTimersAndPossiblyClearErrors_MM | 2: EraseErrorCodes, UpdateErrorTimersAndPossiblyClearErrors_MM |
-| `$0026` | `Cyl2_InjPWTrim` | Коррекция длительности впрыска цилиндра 2, со знаком |  | 11: AdaptiveMemory_UpdateCellIfRequired, DetermineIndividualInjectorTrims_MM, IncludeCylTrimWithAdaptiveCells, MonitorFuelSystemRich | 1: DRB_ResetLearnedValues |
-| `$0027` | `Cyl1_InjPWTrim` | Коррекция длительности впрыска цилиндра 1, со знаком |  | 10: AdaptiveMemory_UpdateCellIfRequired, FindCyl1Trim, IncludeCylTrimWithAdaptiveCells, MonitorFuelSystemRich | 1: DRB_ResetLearnedValues |
-| `$0028` | `Cyl3_InjPWTrim` | Коррекция длительности впрыска цилиндра 3, со знаком |  | 10: AdaptiveMemory_UpdateCellIfRequired, FindCyl3Trim, IncludeCylTrimWithAdaptiveCells, MonitorFuelSystemRich | 1: DRB_ResetLearnedValues |
+| `$0026` | `Cyl2_InjPWTrim` | Коррекция длительности впрыска цилиндра 2, со знаком | % = код со знаком / 512 | 11: AdaptiveMemory_UpdateCellIfRequired, DetermineIndividualInjectorTrims_MM, IncludeCylTrimWithAdaptiveCells, MonitorFuelSystemRich | 1: DRB_ResetLearnedValues |
+| `$0027` | `Cyl1_InjPWTrim` | Коррекция длительности впрыска цилиндра 1, со знаком | % = код со знаком / 512 | 10: AdaptiveMemory_UpdateCellIfRequired, FindCyl1Trim, IncludeCylTrimWithAdaptiveCells, MonitorFuelSystemRich | 1: DRB_ResetLearnedValues |
+| `$0028` | `Cyl3_InjPWTrim` | Коррекция длительности впрыска цилиндра 3, со знаком | % = код со знаком / 512 | 10: AdaptiveMemory_UpdateCellIfRequired, FindCyl3Trim, IncludeCylTrimWithAdaptiveCells, MonitorFuelSystemRich | 1: DRB_ResetLearnedValues |
 | `$0029` | `CylTrimFlags` | Состояние обучения коррекций по цилиндрам | флаги | 12: ControlPurgeSolenoid_MM, DetermineIndividualInjectorTrims_MM, FindCyl1Trim, FindCyl3Trim … | 14: ControlPurgeSolenoid_MM, DRB_ResetLearnedValues, DetermineIndividualInjectorTrims_MM, FindCyl1Trim … |
 | `$002E` | `Counter_SpeedSensorInterrupt` | Импульсы датчика скорости для одометра, 16 бит |  | 2: Interrupt_SpeedometerSignal | 2: Interrupt_SpeedometerSignal |
 | `$002F` |  | Младший байт `Counter_SpeedSensorInterrupt` |  | 2: Interrupt_SpeedometerSignal | 2: Interrupt_SpeedometerSignal |
@@ -71,7 +71,7 @@
 | `$003E` | `CruiseStatus_2` | Биты 0-3 флаги круиза; биты 4-7 шаг 0-10 цикла расчёта 118 мс | флаги | 9: CruiseErrorToDuty, CruiseScaleSaturate, CruiseSwitch_NoButton | 16: CruiseErrorToDuty, CruiseSwitch_NoButton |
 | `$003F` | `CruiseOffReason` | Номер проверки, которая последней выключила круиз, в обоих полубайтах |  | 1: CruiseSwitch_NoButton | 18: CruiseSwitch_NoButton, StoreMAPVoltsAndCalcMAPValue |
 | `$0040` | `CruiseSwitchDebounce` | Антидребезг кнопок круиза, биты 6-7 |  | 2: ControlCruiseServo0_MM | 1: ControlCruiseServo0_MM |
-| `$0041` | `CruiseSwitchFlags` | Кнопки круиза после антидребезга | флаги | 13: CCD_SwitchState, ControlCruiseServo0_MM, CruiseErrorToDuty, CruiseSwitch_Bit2 … | 17: CruiseSwitch_Bit2, CruiseSwitch_Cancel, CruiseSwitch_NoButton, CruiseSwitch_Off … |
+| `$0041` | `CruiseSwitchFlags` | Кнопки круиза после антидребезга | флаги | 13: CCD_SwitchState, ControlCruiseServo0_MM, CruiseErrorToDuty, CruiseSwitch_Cancel … | 17: CruiseSwitch_Cancel, CruiseSwitch_NoButton, CruiseSwitch_Off, CruiseSwitch_OnOffButton … |
 | `$0042` | `CruiseLearnTimer` | Время наблюдения для обучения после установки скорости |  | 2: CruiseSwitch_NoButton | 8: CruiseSwitch_NoButton |
 | `$0043` | `Counter_TimerRegHalfOverflowBetweenSpeedoPulses` | Половинные переполнения таймера после последнего импульса скорости |  | 4: DetermineNumberOfOverflowsBetweenSpeedoPulses_MM, Interrupt_SpeedometerSignal | 4: DetermineNumberOfOverflowsBetweenSpeedoPulses_MM, Interrupt_SpeedometerSignal, StoreMAPVoltsAndCalcMAPValue |
 | `$0044` | `PreviousVehicleSpeed_HB` | Время предыдущего импульса скорости по таймеру |  | 3: DetermineNumberOfOverflowsBetweenSpeedoPulses_MM, Interrupt_SpeedometerSignal | 1: Interrupt_SpeedometerSignal |
@@ -128,7 +128,7 @@
 | `$0077` | `BitFlags77` | Флаги повышения холостых оборотов и прочие | флаги | 17: AcState3_7_Off, CalculateAisPosition1, CalculateAisPosition2, CalculateDecelMapReference … | 14: AcState9_13_ClutchOn, CalculateTargetIdleSpeed_MM, UpdateAcTimer_SM |
 | `$0078` | `TargetIdleSpeedHB` | Целевые обороты холостого хода, 16 бит | об/мин = код / 8 | 18: AdaptiveMemory_DetermineWhichCellApplies_MM, CCD_EEPromData, CalculateTargetIdleSpeed_MM, ControlCruiseServo1_MM … | 2: CalculateTargetIdleSpeed_MM, ControlCruiseServo1_MM |
 | `$0079` | `TargetIdleSpeedLB` | Младший байт `TargetIdleSpeedHB` |  | 16: CCD_EEPromData, CalculateTargetIdleSpeed_MM, ControlCruiseServo1_MM, Cutout_SpeedIsBelow128Mph … | 2: CalculateTargetIdleSpeed_MM, ControlCruiseServo1_MM |
-| `$007A` | `EngineRpm_HB` | Обороты двигателя, 16 бит; один старший байт — 32 об/мин на единицу | об/мин = код / 8 | 147: AcSelectNextState, AcState10_14_SettleOn, AcState11_On_LowDemand, AcState15_On_HighDemand … | 2: CrankMapRpmUpdate, ResetAverageValues_MM |
+| `$007A` | `EngineRpm_HB` | Обороты двигателя, 16 бит; один старший байт — 32 об/мин на единицу. Завышены примерно на 0,9 % | об/мин = код / 8 | 147: AcSelectNextState, AcState10_14_SettleOn, AcState11_On_LowDemand, AcState15_On_HighDemand … | 2: CrankMapRpmUpdate, ResetAverageValues_MM |
 | `$007B` | `EngineRpm_LB` | Младший байт `EngineRpm_HB` |  | 39: AcState10_14_SettleOn, AcState11_On_LowDemand, AcState3_7_Off, AdjustAisToDecelMapReference … | 2: CrankMapRpmUpdate, ResetAverageValues_MM |
 | `$007C` | `SignedDeltaRPM` | Обороты x 2 минус сглаженное значение, со знаком, 16 об/мин на единицу |  | 9: CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT, CheckConditionsForDeltaRPMRetard, CrankMapRpmUpdate | 1: CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT |
 | `$007D` | `EngineRpmFilteredX2_HB` | Сглаженные обороты x 2; старший байт — 16 об/мин на единицу |  | 5: AdjustAisToDecelMapReference, CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT, CheckCamCrankAlignment_SM, ClearKnockVoltsAvgCounter | 1: CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT |
@@ -155,12 +155,12 @@
 | `$0092` | `AmbientAirTemp` | Наружная температура; без своего датчика — по датчику батареи | °C = код - 128 | 9: CCD_CoolantTemp, CalculateTargetIdleSpeed_MM, StoreMAPVoltsAndCalcMAPValue, UpdateBatteryAndAmbientTemp_SM … | 2: StoreMAPVoltsAndCalcMAPValue, UpdateBatteryAndAmbientTemp_SM |
 | `$0093` | `AfterStartEnrichmentTime` | Время после пуска для обогащения, останавливается на $FF |  | 2: CalculatePartThrottleEnrichmentAndLatency_MM, CalculateSumOfAllFuelModifiers_MM | 1: CalculatePartThrottleEnrichmentAndLatency_MM |
 | `$0094` | `Timer_RichIdle` | Время фазы богатого холостого хода; обратная связь его ждёт |  | 3: CalculateSumOfAllFuelModifiers_MM, DealWithSpecialIdle_SetBasicTiming_MM, O2_UsingFeedback | 1: LOAD_FUELENRICHVAR |
-| `$0095` | `InjectorLatencyPW` | Время срабатывания форсунки, 4 мкс на единицу |  | 3: CrankInterrupt_HandleCamSensorRisingEdgeA, IncludeInjectorLatency, PTELookupLatency | 1: PTELookupLatency |
+| `$0095` | `InjectorLatencyPW` | Время срабатывания форсунки, 16 мкс на единицу |  | 3: CrankInterrupt_HandleCamSensorRisingEdgeA, IncludeInjectorLatency, PTELookupLatency | 1: PTELookupLatency |
 | `$0096` | `MAPRescaledfor3D` | MAP как координата карты 0-255 |  | 3: CalculateIdleAdvance, CalculateInjectorPulsewidthForEngineRunning, LookupNormalAdvance | 1: CalculateInjectorPulsewidthForEngineRunning |
 | `$0097` | `RPMRescaledfor3D` | Обороты как координата карты 0-255 |  | 6: CalculateIdleAdvance, CalculateInjectorPulsewidthForEngineRunning, CalculatePartThrottleEnrichmentAndLatency_MM, LookupNormalAdvance | 1: RescaleEngineRPM_MM |
 | `$0098` | `SumOfFuelModifiers_HB` | Произведение топливных поправок по температуре, высоте и обратной связи |  | 1: CalculateInjectorPulsewidthForEngineRunning | 1: CalculateSumOfAllFuelModifiers_MM |
 | `$0099` |  | Младший байт `SumOfFuelModifiers_HB` |  | 1: CalculateInjectorPulsewidthForEngineRunning | 1: CalculateSumOfAllFuelModifiers_MM |
-| `$009A` | `InjectorPulsewidth_HB` | Длительность впрыска без времени срабатывания, 4 мкс на единицу |  | 10: AdaptiveMemory_UpdateCellIfRequired, CrankInterrupt_HandleCamSensorRisingEdgeA, DRB_SendWordValue, HandleTransitionFromStartToRun … | 5: CrankInterrupt_HandleCamSensorRisingEdgeA, IncludeInjectorLatency, StoreMAPVoltsAndCalcMAPValue, ThrottleFlooredWhileStarting_UnloadFuel |
+| `$009A` | `InjectorPulsewidth_HB` | Длительность впрыска без времени срабатывания | мс = код x 4 мкс | 10: AdaptiveMemory_UpdateCellIfRequired, CrankInterrupt_HandleCamSensorRisingEdgeA, DRB_SendWordValue, HandleTransitionFromStartToRun … | 5: CrankInterrupt_HandleCamSensorRisingEdgeA, IncludeInjectorLatency, StoreMAPVoltsAndCalcMAPValue, ThrottleFlooredWhileStarting_UnloadFuel |
 | `$009B` | `InjectorPulsewidth_LB` | Младший байт `InjectorPulsewidth_HB` |  | 10: AdaptiveMemory_UpdateCellIfRequired, CrankInterrupt_HandleCamSensorRisingEdgeA, DRB_SendWordValue, HandleTransitionFromStartToRun … | 5: CrankInterrupt_HandleCamSensorRisingEdgeA, IncludeInjectorLatency, StoreMAPVoltsAndCalcMAPValue, ThrottleFlooredWhileStarting_UnloadFuel |
 | `$009C` | `BaseFuelModifier` | Базовый топливный множитель из карты наполнения |  | 1: CalculateInjectorPulsewidthForEngineRunning | 1: CalculateSumOfAllFuelModifiers_MM |
 | `$009D` |  | Младший байт `BaseFuelModifier` |  | 1: CalculateInjectorPulsewidthForEngineRunning | 1: CalculateSumOfAllFuelModifiers_MM |
@@ -174,14 +174,14 @@
 | `$00A5` | `Unused_00A5` | Не используется |  | 0 | 0 |
 | `$00A6` | `ThrottleEnrichmentRamp` | Нарастание обогащения по дросселю, 0 = выключено |  | 9: CalculateInjectorPulsewidthForEngineRunning, CalculatePartThrottleEnrichmentAndLatency_MM, CalculateSumOfAllFuelModifiers_MM, HandleO2Processing_MM … | 1: CalculatePartThrottleEnrichmentAndLatency_MM |
 | `$00A7` | `Timer_O2InhibitSwitchingRichIdleToClosedLoop` | Время запрета обратной связи после богатого холостого хода или обеднения |  | 2: CalculatePartThrottleTransientFuel, HandleO2Processing_MM | 3: CalculatePartThrottleTransientFuel, DealWithSpecialIdle_SetBasicTiming_MM, TransFuel_CalculateDecreasingMAPTransientFuel |
-| `$00A8` | `Pulsewidth_PartThrottleEnrichment_HB` | Добавка топлива при росте MAP или дросселя, 4 мкс на единицу |  | 4: AcState2_MinimumOffTime, AcState3_7_Off, AdaptiveMemory_UpdateCellIfRequired, CalculateInjectorPulsewidthForEngineRunning | 2: CalculateInjectorPulsewidthForStarting_MM, TransFuel_StoreLeanOutFactor |
+| `$00A8` | `Pulsewidth_PartThrottleEnrichment_HB` | Добавка топлива при росте MAP или дросселя | мс = код x 4 мкс | 4: AcState2_MinimumOffTime, AcState3_7_Off, AdaptiveMemory_UpdateCellIfRequired, CalculateInjectorPulsewidthForEngineRunning | 2: CalculateInjectorPulsewidthForStarting_MM, TransFuel_StoreLeanOutFactor |
 | `$00A9` |  | Младший байт `Pulsewidth_PartThrottleEnrichment_HB` |  | 4: AcState2_MinimumOffTime, AcState3_7_Off, AdaptiveMemory_UpdateCellIfRequired, CalculateInjectorPulsewidthForEngineRunning | 2: CalculateInjectorPulsewidthForStarting_MM, TransFuel_StoreLeanOutFactor |
-| `$00AA` | `Pulsewidth_AISEnrichment_HB` | Добавка топлива при открытии РХХ, 4 мкс на единицу |  | 2: CalculateInjectorPulsewidthForEngineRunning, IncludeInjectorLatency | 2: IncludeInjectorLatency, TransFuel_StoreLeanOutFactor |
+| `$00AA` | `Pulsewidth_AISEnrichment_HB` | Добавка топлива при открытии РХХ | мс = код x 4 мкс | 2: CalculateInjectorPulsewidthForEngineRunning, IncludeInjectorLatency | 2: IncludeInjectorLatency, TransFuel_StoreLeanOutFactor |
 | `$00AB` |  | Младший байт `Pulsewidth_AISEnrichment_HB` |  | 2: CalculateInjectorPulsewidthForEngineRunning, IncludeInjectorLatency | 2: IncludeInjectorLatency, TransFuel_StoreLeanOutFactor |
 | `$00AC` | `Counter_FallingEdgeEPP_MaxFF` | События коленвала для нарастания обогащения |  | 2: CalculatePartThrottleEnrichmentAndLatency_MM, CrankInterrupt_CalculateFuel | 3: CalculatePartThrottleEnrichmentAndLatency_MM, CrankInterrupt_CalculateFuel |
 | `$00AD` | `Counter_EPP_MaxFF` | События коленвала после пуска, останавливается на $FF |  | 3: CalculateInjectorPulsewidthForStarting_MM, CrankInterrupt_CalculateFuel | 1: CrankInterrupt_CalculateFuel |
 | `$00AE` | `TargetBatteryVolts` | Целевое напряжение зарядки | В = код / 16, приближённо | 5: BatteryVoltage_LowChargeTest, CCD_BatVolts, CalculateTargetIdleSpeed_MM, CheckForErrorsAndSetCodes_MM … | 1: DetermineTargetBatteryVoltage_MM |
-| `$00AF` | `Counter_O2SensorFeedbackCount_Signed` | Кратковременная коррекция топлива, со знаком; 128 = 100 % |  | 23: AdaptiveMemory_UpdateCellIfRequired, CalculateIdleAdvance, CalculateSumOfAllFuelModifiers_MM, CaptureFreezeFrame … | 12: AdaptiveMemory_UpdateCellIfRequired, CalculatePartThrottleEnrichmentAndLatency_MM, ClearO2SensorFeedbackCounterSigned_MM, Cutout_CheckMPHLimitingValues … |
+| `$00AF` | `Counter_O2SensorFeedbackCount_Signed` | Кратковременная коррекция топлива, со знаком, от -25 до +24,8 % | % = код со знаком / 512 | 23: AdaptiveMemory_UpdateCellIfRequired, CalculateIdleAdvance, CalculateSumOfAllFuelModifiers_MM, CaptureFreezeFrame … | 12: AdaptiveMemory_UpdateCellIfRequired, CalculatePartThrottleEnrichmentAndLatency_MM, ClearO2SensorFeedbackCounterSigned_MM, Cutout_CheckMPHLimitingValues … |
 | `$00B0` | `Timer_CountdownFromStartRunForAisFeedback` | Время после пуска до включения регулирования оборотов |  | 9: AdjustAisToDecelMapReference, CheckThrottle_AtFullThrottle, CheckThrottle_VehicleSpeedStillAboveDecelIdle, ControlCruiseServo1_MM … | 3: CheckThrottle_VehicleSpeedStillAboveDecelIdle, ControlCruiseServo1_MM, CrankFuel_ToCommonEnd |
 | `$00B1` | `KeyOnOrEngineRunningTime` | Время работы или после включения зажигания; $B1 = 2,75 с на единицу, $B2 = счётчик главного цикла |  | 35: ActuatorTestMode_MM, CCD_SwitchState, CalculateAisOpenThrottlePosition, CalculateAisPosition2 … | 3: CrankFuel_ToCommonEnd, IncrementLoopCounters_MM, SetupATM |
 | `$00B2` | `Counter_MainLoop` | Проходы главного цикла, 10,75 мс на единицу |  | 109: AMTimer_EngineRunning, ATM_ACClutchRelay, ATM_AISMotorOpenClose, ATM_ASDRelay … | 2: CrankFuel_ToCommonEnd, IncrementLoopCounters_MM |
@@ -192,7 +192,7 @@
 | `$00B7` | `Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop` | Время, которое ОЖ должна быть тёплой до обратной связи |  | 5: AMTimer_EngineRunning, CalculateIdleAdvance, O2_UsingFeedback, ObdSaveConditions … | 3: AMTimer_EngineRunning, HandleAmTimer_MM |
 | `$00B8` | `AdaptiveCellEventCounter` | События коленвала после последнего обновления ячейки адаптации |  | 2: AdaptiveMemory_UpdateCellIfRequired | 5: AdaptiveCell_SelectNotIdle, AdaptiveMemory_UpdateCellIfRequired, CrankMapRpmUpdate, O2_UsingFeedback |
 | `$00B9` | `PointerIntoAdaptiveMemory` | Номер действующей ячейки адаптации, 0-12 |  | 13: AdaptiveCell_SelectNotIdle, AdaptiveMemory_DetermineWhichCellApplies_MM, AdaptiveMemory_UpdateCellIfRequired, CalculateSumOfAllFuelModifiers_MM … | 1: AdaptiveCell_SelectNotIdle |
-| `$00BA` | `ValueFromAdaptiveMemory` | Действующая долговременная коррекция, со знаком; 128 = 100 % |  | 5: CalculateSumOfAllFuelModifiers_MM, CaptureFreezeFrame, MonitorFuelSystemLean, MonitorFuelSystemRich … | 4: AdaptiveMemory_UpdateCellIfRequired, DRB_ResetLearnedValues |
+| `$00BA` | `ValueFromAdaptiveMemory` | Действующая долговременная коррекция, со знаком, от -25 до +24,8 % | % = код со знаком / 512 | 5: CalculateSumOfAllFuelModifiers_MM, CaptureFreezeFrame, MonitorFuelSystemLean, MonitorFuelSystemRich … | 4: AdaptiveMemory_UpdateCellIfRequired, DRB_ResetLearnedValues |
 | `$00BB` | `O2RampCounter` | Счётчик нарастания обратной связи после последнего переключения O2 |  | 4: O2HasNotToggled, SwitchOrStayOpenLoop, WorkWithPrimaryRamp | 5: HandleO2Processing_MM, O2_StopUsingFeedback, SwitchOrStayOpenLoop, WorkWithPrimaryRamp |
 | `$00BC` | `Timer_O2ToggleDuration` | Время между переключениями O2 |  | 1: WorkWithSecondaryRamp | 4: CrankMapRpmUpdate, ModifyO2FeedbackCountVarToMaintainStoich_MM, O2_SensorStuckOnOneSideTooLong, SwitchOrStayOpenLoop |
 | `$00BD` | `DesiredNewAisPosition` | Требуемое положение РХХ | шагов = шаги РХХ | 22: AdjustAISPosition_A, AdjustAISPosition_B, AdjustAisToDecelMapReference, AisDriveRoutine … | 18: ATM_AISMotorOpenClose, ATM_AllSolenoidsRelays, AdjustAISPosition_A, AdjustAISPosition_B … |
@@ -301,8 +301,8 @@
 | `$011F` | `FreezeFrame_FuelStatus` | Стоп-кадр: состояние топливной системы |  | 1: ObdFfPid03_FuelSystem | 0 |
 | `$0120` | `FreezeFrame_Load` | Стоп-кадр: нагрузка | % = код / 256 | 1: ObdFfPid04_Load | 0 |
 | `$0121` | `FreezeFrame_Coolant` | Стоп-кадр: температура ОЖ | °C = код - 128 | 1: ObdFfPid05_Coolant | 0 |
-| `$0122` | `FreezeFrame_ShortTrim` | Стоп-кадр: кратковременная коррекция |  | 1: ObdFfPid06_ShortTermTrim | 0 |
-| `$0123` | `FreezeFrame_LongTrim` | Стоп-кадр: долговременная коррекция |  | 1: ObdFfPid07_LongTermTrim | 0 |
+| `$0122` | `FreezeFrame_ShortTrim` | Стоп-кадр: кратковременная коррекция | % = код со знаком / 512 | 1: ObdFfPid06_ShortTermTrim | 0 |
+| `$0123` | `FreezeFrame_LongTrim` | Стоп-кадр: долговременная коррекция | % = код со знаком / 512 | 1: ObdFfPid07_LongTermTrim | 0 |
 | `$0124` | `FreezeFrame_Map` | Стоп-кадр: MAP | кПа = код x 0,410 | 1: ObdFfPid0B_Map | 0 |
 | `$0125` | `FreezeFrame_Rpm` | Стоп-кадр: обороты | об/мин = код x 32 | 1: ObdFfPid0C_Rpm | 0 |
 | `$0126` | `FreezeFrame_Speed` | Стоп-кадр: скорость | км/ч = код x 4 мили/ч | 1: ObdFfPid0D_Speed | 0 |
@@ -530,20 +530,20 @@
 
 | Адрес | Имя | Смысл | Шкала | Читают | Пишут |
 |---|---|---|---|---|---|
-| `$0400` | `SwitchPortAccessReg1` | Устройство ввода-вывода: выходы 1 и состояние, см. io_map.md | флаги | 12: CheckGeneratorFieldFeedback_SM, CrankInterrupt_HandleCamSensorRisingEdgeA, DebounceAcAndPowerSteeringSwitches_SM, GetControlFeedback_DetermineIfShutdownRequired_MM … | 0 |
-| `$0401` | `SwitchPortAccessReg2` | Устройство ввода-вывода: выходы 2 и состояние | флаги | 6: ATM_Tachometer, PTELookupLatency, VerifyOperationOfFuelInjectorDrivers_MM | 0 |
+| `$0400` | `SwitchPortAccessReg1` | Устройство ввода-вывода: выходы 1; чтение: бит 3 занят обмен, бит 4 есть напряжение ASD, бит 6 ключ выключен, см. io_map.md | флаги | 12: CheckGeneratorFieldFeedback_SM, CrankInterrupt_HandleCamSensorRisingEdgeA, DebounceAcAndPowerSteeringSwitches_SM, GetControlFeedback_DetermineIfShutdownRequired_MM … | 0 |
+| `$0401` | `SwitchPortAccessReg2` | Устройство ввода-вывода: выходы 2; чтение: биты 4-7, форсунки включены | флаги | 6: ATM_Tachometer, PTELookupLatency, VerifyOperationOfFuelInjectorDrivers_MM | 0 |
 | `$0403` | `IODev_TachOut` | Устройство ввода-вывода: выбор микросхем и тахометр | флаги | 0 | 1: ATM_Tachometer |
 | `$0409` | `IODev_SwitchesAndWatchdog` | Устройство ввода-вывода: «пульс», сброс вспомогательной микросхемы, входы | флаги | 4: ControlCruiseServo0_MM, IncrementOrClearDiagFaultCounter_SM, MainSubLoop, ResetCOPTimer | 3: MainSubLoop, ResetCOPTimer |
-| `$0410` | `IODev_InjectorCommand` | Устройство ввода-вывода: команда форсунок |  | 1: VerifyOperationOfFuelInjectorDrivers_MM | 4: CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT, CrankInterrupt_HandleCamSensorRisingEdgeA, IncludeInjectorLatency, VerifyOperationOfFuelInjectorDrivers_MM |
+| `$0410` | `IODev_InjectorCommand` | Устройство ввода-вывода: события, сброс записью 1. Бит 1: ток катушки зажигания достигнут, бит 2: видно выключение форсунки | флаги | 1: VerifyOperationOfFuelInjectorDrivers_MM | 4: CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT, CrankInterrupt_HandleCamSensorRisingEdgeA, IncludeInjectorLatency, VerifyOperationOfFuelInjectorDrivers_MM |
 | `$0418` | `IODev_TachPulse` | Устройство ввода-вывода: длина импульса тахометра |  | 0 | 1: CrankMapRpmUpdate |
 | `$0419` |  | Младший байт `IODev_TachPulse` |  | 0 | 1: CrankMapRpmUpdate |
-| `$0424` | `InjectorPulsewidth_HB_Cyl1` | Устройство ввода-вывода: длительность цилиндра 1, 1 мкс на единицу |  | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
+| `$0424` | `InjectorPulsewidth_HB_Cyl1` | Устройство ввода-вывода: длительность цилиндра 1; запись начинает впрыск | мс = код x 4 мкс | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
 | `$0425` |  | Младший байт `InjectorPulsewidth_HB_Cyl1` |  | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
-| `$0428` | `InjectorPulsewidth_HB_Cyl2` | Устройство ввода-вывода: длительность цилиндра 2 |  | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
+| `$0428` | `InjectorPulsewidth_HB_Cyl2` | Устройство ввода-вывода: длительность цилиндра 2; запись начинает впрыск | мс = код x 4 мкс | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
 | `$0429` |  | Младший байт `InjectorPulsewidth_HB_Cyl2` |  | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
-| `$042C` | `InjectorPulsewidth_HB_Cyl3` | Устройство ввода-вывода: длительность цилиндра 3 |  | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
+| `$042C` | `InjectorPulsewidth_HB_Cyl3` | Устройство ввода-вывода: длительность цилиндра 3; запись начинает впрыск | мс = код x 4 мкс | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
 | `$042D` |  | Младший байт `InjectorPulsewidth_HB_Cyl3` |  | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
-| `$0430` | `InjectorPulsewidth_HB_Cyl4` | Устройство ввода-вывода: длительность цилиндра 4 |  | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
+| `$0430` | `InjectorPulsewidth_HB_Cyl4` | Устройство ввода-вывода: длительность цилиндра 4; запись начинает впрыск | мс = код x 4 мкс | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
 | `$0431` |  | Младший байт `InjectorPulsewidth_HB_Cyl4` |  | 1: PTELookupLatency | 2: IncludeInjectorLatency, PTELookupLatency |
 
 ## Внешнее ОЗУ (от $0438)
@@ -602,7 +602,7 @@
 | `$0471` | `CylTrimRampA` | Коррекции цилиндров: нарастание долговременной коррекции |  | 2: CalculateSumOfAllFuelModifiers_MM | 2: CalculateSumOfAllFuelModifiers_MM, IncludeCylTrimWithAdaptiveCells |
 | `$0472` | `CylTrimRampB` | Коррекции цилиндров: второе нарастание |  | 2: CalculateSumOfAllFuelModifiers_MM | 2: CalculateSumOfAllFuelModifiers_MM, IncludeCylTrimWithAdaptiveCells |
 | `$0473` | `FanDelayTimer` | Вентилятор: время в текущем состоянии |  | 1: FanState19_OffRunning | 5: FanState19_OffRunning, FanState23_RelayA_Running, FanState27_RelayAB_Running |
-| `$0474` | `FuelTrimSum` | Сумма кратковременной и долговременной коррекций, со знаком |  | 2: CalculateSumOfAllFuelModifiers_MM | 1: CalculateSumOfAllFuelModifiers_MM |
+| `$0474` | `FuelTrimSum` | Сумма кратковременной и долговременной коррекций, со знаком | % = код со знаком / 512 | 2: CalculateSumOfAllFuelModifiers_MM | 1: CalculateSumOfAllFuelModifiers_MM |
 | `$0475` | `MisfireRecheckEvents` | Пропуски: события до следующей проверки |  | 1: CrankMapRpmUpdate | 2: CrankMapRpmUpdate |
 | `$0476` | `MisfireRpmDropLimit` | Пропуски: предел падения оборотов |  | 3: CrankMapRpmUpdate | 1: LookupValueFor0476_SM |
 | `$0477` | `CamCrankAngle` | Угол фронта распредвала после события коленвала |  | 5: CheckCamCrankAlignment_SM | 1: CheckCamCrankAlignment_SM |
@@ -663,7 +663,7 @@
 | `$04B0` | `FuelSysHealCounter` | Монитор топливной системы: счётчик снятия ошибки |  | 2: MonitorFuelSystemLean, MonitorFuelSystemRich | 9: FuelSysLean_FailedPass, MonitorFuelSystemLean, MonitorFuelSystemRich |
 | `$04B1` | `PteRampHighMap` | Нарастание обогащения при высоком MAP |  | 4: CalculatePartThrottleEnrichmentAndLatency_MM | 2: CalculatePartThrottleEnrichmentAndLatency_MM |
 | `$04B2` | `SecAirTrimStep_NeverWritten` | Сравнивается, но не записывается, всегда 0 |  | 2: DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1 | 0 |
-| `$04B3` | `DiagCounter_DSO2SensorSigned` | Коррекция от заднего датчика O2, со знаком |  | 4: DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1, DecrementDSO2SensorDiagnosticCounter_MM, SecAirTest10_WaitRich, SecAirTest12_HoldRich | 2: DecrementDSO2SensorDiagnosticCounter_MM, SecAirTest8_SetTrim |
+| `$04B3` | `DiagCounter_DSO2SensorSigned` | Коррекция от заднего датчика O2, со знаком | % = код со знаком / 512 | 4: DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1, DecrementDSO2SensorDiagnosticCounter_MM, SecAirTest10_WaitRich, SecAirTest12_HoldRich | 2: DecrementDSO2SensorDiagnosticCounter_MM, SecAirTest8_SetTrim |
 | `$04B4` | `DiagCounter_DSO2SensorDiagnostics` | Время между шагами этой коррекции |  | 1: DecrementDSO2SensorDiagnosticCounter_MM | 3: DecrementDSO2SensorDiagnosticCounter_MM, SecAirTest6_Begin |
 | `$04B5` | `DiagCounter_KnockSensorActive` | Проверка датчика детонации: время вне пределов |  | 1: IncrementOrClearKnockDiagCounter_SM | 2: IncrementOrClearKnockDiagCounter_SM |
 | `$04B6` | `SystemStatusFlags` | Флаги состояния системы, см. биты | флаги | 27: CalculateTargetIdleSpeed_MM, CalculateVariableRevLimit_MM, CheckAnalog0170Limits2_SM, CheckAnalog0170Limits_SM … | 15: CalculateTargetIdleSpeed_MM, CheckAnalog0170Limits2_SM, CheckAnalog0170Limits_SM, CheckThrottle_AtFullThrottle … |
@@ -985,7 +985,7 @@
 | Бит | Значение |
 |---|---|
 | 4 | малая скорость (ниже примерно 30 км/ч, пока стоит — 40): другой расчёт скорости |
-| 3 | скорость достаточно ровная для круиза |
+| 3 | скачок скорости на 23 % и больше после включения круиза |
 | 2 | неисправность ДК уже доложена |
 | 1 | нужна новая запись одометра |
 | 0 | наступил срок напоминания об обслуживании |

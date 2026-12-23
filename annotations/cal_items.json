@@ -281,12 +281,12 @@
 "x": "EngineIdleIncrDecrBit7"
 },
 "BA45": {
-"unit": "n",
+"unit": "trim",
 "ru": "УОЗ холостого хода от коррекции по ДК: верхний предел коррекции",
 "en": "Idle spark from O2 trim: upper trim limit of the correction"
 },
 "BA46": {
-"unit": "n",
+"unit": "trim",
 "ru": "УОЗ холостого хода от коррекции по ДК: нижний предел коррекции",
 "en": "Idle spark from O2 trim: lower trim limit of the correction"
 },
@@ -1281,12 +1281,12 @@
 "en": "Time to closed loop over the coolant temperature at the start (x 2.75 s)"
 },
 "C46B": {
-"unit": "n",
+"unit": "trim",
 "ru": "Верхний предел кратковременной коррекции (со знаком)",
 "en": "Upper limit of the short-term trim (signed)"
 },
 "C46C": {
-"unit": "n",
+"unit": "trim",
 "ru": "Нижний предел кратковременной коррекции (со знаком)",
 "en": "Lower limit of the short-term trim (signed)"
 },
@@ -1296,7 +1296,7 @@
 "en": "MAP above which, without enrichment, the trim may not go lean"
 },
 "C46E": {
-"unit": "n",
+"unit": "trim",
 "ru": "Сброс кратковременной коррекции: предел коррекции (со знаком)",
 "en": "Reset of the short-term trim on overrun: trim limit (signed)"
 },
@@ -1421,12 +1421,12 @@
 "en": "Adaptive cells: crank events between changes, closed throttle"
 },
 "C4EC": {
-"unit": "n",
+"unit": "trimd",
 "ru": "Ячейки адаптации: наименьшая кратковременная коррекция для обучения, открытый дроссель или движение",
 "en": "Adaptive cells: smallest short-term trim that is learned, open throttle or moving"
 },
 "C4ED": {
-"unit": "n",
+"unit": "trimd",
 "ru": "Ячейки адаптации: наименьшая кратковременная коррекция для обучения, холостой ход",
 "en": "Adaptive cells: smallest short-term trim that is learned, idle"
 },
@@ -1451,17 +1451,17 @@
 "en": "Adaptive cells: engine speed below which learning may resume"
 },
 "C4F2": {
-"unit": "n16",
-"ru": "Ячейки адаптации: наименьшая длительность впрыска для обучения (x 4 мкс)",
-"en": "Adaptive cells: shortest pulse width for learning (x 4 us)"
+"unit": "pw16",
+"ru": "Ячейки адаптации: наименьшая длительность впрыска для обучения",
+"en": "Adaptive cells: shortest pulse width for learning"
 },
 "C4F4": {
-"unit": "n",
+"unit": "trim",
 "ru": "Верхний предел долговременной коррекции (со знаком)",
 "en": "Upper limit of the long-term trim (signed)"
 },
 "C4F5": {
-"unit": "n",
+"unit": "trim",
 "ru": "Нижний предел долговременной коррекции (со знаком)",
 "en": "Lower limit of the long-term trim (signed)"
 },
@@ -2751,7 +2751,7 @@
 "en": "Purge learning: lowest vacuum"
 },
 "C987": {
-"unit": "n",
+"unit": "trim",
 "ru": "Обучение продувки вверх: наименьшая кратковременная коррекция (со знаком)",
 "en": "Purge learning up: lowest short-term trim (signed)"
 },
@@ -2781,7 +2781,7 @@
 "en": "Purge learning: step before that"
 },
 "C98D": {
-"unit": "n",
+"unit": "trim",
 "ru": "Обучение продувки вниз: коррекция ниже этого значения (со знаком)",
 "en": "Purge learning down: trim below this value (signed)"
 },
@@ -2806,17 +2806,17 @@
 "en": "Adaptive cell that belongs to the trim of cylinder 3"
 },
 "C992": {
-"unit": "n",
+"unit": "trimd",
 "ru": "Цилиндр 2: разница коррекций, выше которой поправка действует",
 "en": "Cylinder 2: trim difference above which the correction is active"
 },
 "C993": {
-"unit": "n",
+"unit": "trimd",
 "ru": "Цилиндр 1: разница коррекций, выше которой поправка действует",
 "en": "Cylinder 1: trim difference above which the correction is active"
 },
 "C994": {
-"unit": "n",
+"unit": "trimd",
 "ru": "Цилиндр 3: разница коррекций, выше которой поправка действует",
 "en": "Cylinder 3: trim difference above which the correction is active"
 },
@@ -3510,7 +3510,7 @@
 "en": "EGR monitor: number of samples with EGR on"
 },
 "CB4E": {
-"unit": "n",
+"unit": "trim",
 "ru": "Монитор EGR: наибольшая кратковременная коррекция в начале",
 "en": "EGR monitor: highest short-term trim at the start"
 },
@@ -3560,12 +3560,12 @@
 "en": "Second O2 loop step: subtracted from the time on one side"
 },
 "CB59": {
-"unit": "n",
+"unit": "trimd",
 "ru": "Монитор EGR: наименьшее изменение коррекции, означающее поток",
 "en": "EGR monitor: smallest trim change with EGR off that means flow"
 },
 "CB5A": {
-"unit": "n",
+"unit": "trimd",
 "ru": "Монитор EGR: наибольшее допустимое изменение коррекции",
 "en": "EGR monitor: largest trim change that is accepted"
 },
@@ -4156,12 +4156,12 @@
 "en": "O2 response monitor: time at that speed"
 },
 "CCAF": {
-"unit": "n",
+"unit": "trim",
 "ru": "Монитор отклика ДК: наибольшая долговременная коррекция (со знаком)",
 "en": "O2 response monitor: highest long-term trim (signed)"
 },
 "CCB0": {
-"unit": "n",
+"unit": "trim",
 "ru": "Монитор отклика ДК: наименьшая долговременная коррекция (со знаком)",
 "en": "O2 response monitor: lowest long-term trim (signed)"
 },
@@ -4231,17 +4231,17 @@
 "en": "O2 response monitor: longest test time; also the limit in OBD-II service $05"
 },
 "CCC6": {
-"unit": "n",
+"unit": "trim",
 "ru": "Монитор отклика ДК: предел коррекции после теста",
 "en": "O2 response monitor: trim limit after the test"
 },
 "CCC7": {
-"unit": "n",
+"unit": "trim",
 "ru": "Монитор отклика ДК: значение коррекции после теста, бедная сторона",
 "en": "O2 response monitor: trim value set after the test, lean side"
 },
 "CCC8": {
-"unit": "n",
+"unit": "trim",
 "ru": "Монитор отклика ДК: значение коррекции после теста, богатая сторона",
 "en": "O2 response monitor: trim value set after the test, rich side"
 },
@@ -4326,7 +4326,7 @@
 "en": "Secondary air test: time limit of the passive test"
 },
 "CCDF": {
-"unit": "n",
+"unit": "trim",
 "ru": "Тест вторичного воздуха: смещение первого значения коррекции",
 "en": "Secondary air test: offset of the first trim value"
 },
@@ -4341,12 +4341,12 @@
 "en": "Secondary air test: step values, rich and lean side"
 },
 "CCE8": {
-"unit": "n",
+"unit": "trim",
 "ru": "Тест вторичного воздуха: наибольшая коррекция",
 "en": "Secondary air test: highest trim"
 },
 "CCE9": {
-"unit": "n",
+"unit": "trimd",
 "ru": "Тест вторичного воздуха: шаг коррекции, пока ДК после катализатора бедный",
 "en": "Secondary air test: trim step while the downstream sensor stays lean"
 },
@@ -4484,7 +4484,7 @@
 "en": "Purge monitor: closing of the idle valve that means flow"
 },
 "CD33": {
-"unit": "n",
+"unit": "trimd",
 "ru": "Монитор продувки: изменение коррекции, означающее поток",
 "en": "Purge monitor: change of the trim that means flow"
 },

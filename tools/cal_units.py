@@ -22,6 +22,9 @@ UNITS = {   # code: (bytes, factor, offset, decimals, text en, text ru, note en,
     "V":    (1, 1 / 16.0, 0, 1, "V", "В", "raw / 16, approximate", "код / 16, приближённо"),
     "deg":  (1, 0.5, 0, 1, "°", "°", "signed raw / 2", "код со знаком / 2"),
     "pct":  (1, 100 / 256.0, 0, 0, "%", "%", "raw / 256", "код / 256"),
+    "trim": (1, 100 / 512.0, 0, 1, "%", "%", "signed raw / 512", "код со знаком / 512"),
+    "trimd": (1, 100 / 512.0, 0, 1, "%", "%", "raw / 512", "код / 512"),
+    "pw16": (2, 0.004, 0, 2, "ms", "мс", "raw x 4 us", "код x 4 мкс"),
     "t275": (1, 2.752, 0, 0, "s", "с", "raw x 2.75 s", "код x 2,75 с"),
     "steps": (1, 1, 0, 0, "steps", "шагов", "idle valve steps", "шаги РХХ"),
     "mask": (1, None, 0, 0, "", "", "bit mask", "битовая маска"),
@@ -37,7 +40,7 @@ def convert(unit, raw, lang="en"):
     _, k, off, dec, en, ru, _, _ = UNITS[unit]
     if k is None:
         return ""
-    if unit == "deg" and raw > 127:
+    if unit in ("deg", "trim") and raw > 127:
         raw -= 256
     s = "%.*f" % (dec, raw * k + off)
     if lang == "ru":

@@ -700,8 +700,8 @@
    "неисправность ДК уже доложена"
   ],
   "3": [
-   "vehicle speed steady enough for speed control",
-   "скорость достаточно ровная для круиза"
+   "vehicle speed jumped by 23 % or more since speed control was engaged",
+   "скачок скорости на 23 % и больше после включения круиза"
   ],
   "4": [
    "low vehicle speed (below about 30 km/h, 40 while set): other speed calculation",

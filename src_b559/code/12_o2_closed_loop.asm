@@ -707,7 +707,7 @@ L4CEA:
         stab    <Temp0
         ldd     <InjectorPulsewidth_HB
         addd    <Pulsewidth_PartThrottleEnrichment_HB
-        subd    >PWMIN_NoCellUpdateBelow_PWMIN_Pulsewidth ; PWMIN: Adaptive cells: shortest pulse width for learning (x 4 us)
+        subd    >PWMIN_NoCellUpdateBelow_PWMIN_Pulsewidth ; PWMIN: Adaptive cells: shortest pulse width for learning
         ldab    <Temp0
         bcs     L4D3E
         sei

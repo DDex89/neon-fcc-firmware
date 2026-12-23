@@ -119,7 +119,7 @@ BitFlags76                                   equ $0076  ; Idle speed control fla
 BitFlags77                                   equ $0077  ; Idle speed-up and miscellaneous flags
 TargetIdleSpeedHB                            equ $0078  ; Target idle speed, 16 bit
 TargetIdleSpeedLB                            equ $0079  ; Low byte of TargetIdleSpeedHB
-EngineRpm_HB                                 equ $007A  ; Engine speed, 16 bit; the high byte alone is 32 rpm per count
+EngineRpm_HB                                 equ $007A  ; Engine speed, 16 bit; the high byte alone is 32 rpm per count. Reads about 0.9 % high
 EngineRpm_LB                                 equ $007B  ; Low byte of EngineRpm_HB
 SignedDeltaRPM                               equ $007C  ; Engine speed x 2 minus its filtered value, signed, 16 rpm per count
 EngineRpmFilteredX2_HB                       equ $007D  ; Filtered engine speed x 2; the high byte is 16 rpm per count
@@ -143,11 +143,11 @@ ChargeTemp                                   equ $0091  ; Intake air temperature
 AmbientAirTemp                               equ $0092  ; Ambient temperature; from the battery sensor when there is no ambient sensor
 AfterStartEnrichmentTime                     equ $0093  ; Time since the start for the after-start enrichment, stops at $FF
 Timer_RichIdle                               equ $0094  ; Time of the rich idle phase; closed loop waits for it
-InjectorLatencyPW                            equ $0095  ; Injector dead time, 4 us per count
+InjectorLatencyPW                            equ $0095  ; Injector dead time, 16 us per count
 MAPRescaledfor3D                             equ $0096  ; MAP as a map coordinate 0-255
 RPMRescaledfor3D                             equ $0097  ; Engine speed as a map coordinate 0-255
 SumOfFuelModifiers_HB                        equ $0098  ; Product of the temperature, altitude and closed-loop fuel factors
-InjectorPulsewidth_HB                        equ $009A  ; Injector pulse width without dead time, 4 us per count
+InjectorPulsewidth_HB                        equ $009A  ; Injector pulse width without dead time
 InjectorPulsewidth_LB                        equ $009B  ; Low byte of InjectorPulsewidth_HB
 BaseFuelModifier                             equ $009C  ; Base fuel factor from the speed-density map
 ThrottleEnrichmentFactor                     equ $009E  ; Throttle enrichment in use, x (1 + n/128)
@@ -159,12 +159,12 @@ TransientLeanoutFactor                       equ $00A4  ; Lean-out factor in use
 Unused_00A5                                  equ $00A5  ; Not used
 ThrottleEnrichmentRamp                       equ $00A6  ; Ramp of the throttle enrichment, 0 = off
 Timer_O2InhibitSwitchingRichIdleToClosedLoop equ $00A7  ; Time that closed loop is held off after rich idle or lean-out
-Pulsewidth_PartThrottleEnrichment_HB         equ $00A8  ; Extra fuel for a rise of MAP or throttle, 4 us per count
-Pulsewidth_AISEnrichment_HB                  equ $00AA  ; Extra fuel for an opening idle valve, 4 us per count
+Pulsewidth_PartThrottleEnrichment_HB         equ $00A8  ; Extra fuel for a rise of MAP or throttle
+Pulsewidth_AISEnrichment_HB                  equ $00AA  ; Extra fuel for an opening idle valve
 Counter_FallingEdgeEPP_MaxFF                 equ $00AC  ; Crank events for the throttle enrichment ramp
 Counter_EPP_MaxFF                            equ $00AD  ; Crank events since the start, stops at $FF
 TargetBatteryVolts                           equ $00AE  ; Target charging voltage
-Counter_O2SensorFeedbackCount_Signed         equ $00AF  ; Short-term fuel trim, signed; 128 = 100 %
+Counter_O2SensorFeedbackCount_Signed         equ $00AF  ; Short-term fuel trim, signed, -25 to +24.8 %
 Timer_CountdownFromStartRunForAisFeedback    equ $00B0  ; Time after the start until the idle speed is controlled
 KeyOnOrEngineRunningTime                     equ $00B1  ; Run time or key-on time; $B1 = 2.75 s per count, $B2 = main loop counter
 Counter_MainLoop                             equ $00B2  ; Main loop passes, 10.75 ms per count
@@ -175,7 +175,7 @@ Timer_CLTIME_ClosedLoopTimer                 equ $00B6  ; Time until closed loop
 Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop equ $00B7  ; Time that the coolant must stay warm before closed loop
 AdaptiveCellEventCounter                     equ $00B8  ; Crank events since the last update of the adaptive cell
 PointerIntoAdaptiveMemory                    equ $00B9  ; Number of the adaptive cell in use, 0-12
-ValueFromAdaptiveMemory                      equ $00BA  ; Long-term fuel trim in use, signed; 128 = 100 %
+ValueFromAdaptiveMemory                      equ $00BA  ; Long-term fuel trim in use, signed, -25 to +24.8 %
 O2RampCounter                                equ $00BB  ; Counter of the O2 ramp since the last switch
 Timer_O2ToggleDuration                       equ $00BC  ; Time between two O2 switches
 DesiredNewAisPosition                        equ $00BD  ; Wanted idle valve position
@@ -487,16 +487,16 @@ CoolantTempUnfiltered                        equ $021A  ; Coolant temperature be
 ChargeTempUnfiltered                         equ $021B  ; Intake air temperature before filtering
 DrbRamBuffer                                 equ $021C  ; Scan tool: buffer for a RAM program, up to $0437
 DrbRamProgramEntry                           equ $021E  ; Start address of the RAM program
-SwitchPortAccessReg1                         equ $0400  ; I/O device: output latch 1 and status, see io_map.md
-SwitchPortAccessReg2                         equ $0401  ; I/O device: output latch 2 and status
+SwitchPortAccessReg1                         equ $0400  ; I/O device: output latch 1; read: bit 3 link busy, bit 4 ASD voltage present, bit 6 key off, see io_map.md
+SwitchPortAccessReg2                         equ $0401  ; I/O device: output latch 2; read: bits 4-7 injectors on
 IODev_TachOut                                equ $0403  ; I/O device: chip selects and tachometer
 IODev_SwitchesAndWatchdog                    equ $0409  ; I/O device: heartbeat, reset of the companion chip, inputs
-IODev_InjectorCommand                        equ $0410  ; I/O device: injector command
+IODev_InjectorCommand                        equ $0410  ; I/O device: events, write 1 to clear. Bit 1: ignition coil current reached, bit 2: injector turn-off seen
 IODev_TachPulse                              equ $0418  ; I/O device: tachometer pulse length
-InjectorPulsewidth_HB_Cyl1                   equ $0424  ; I/O device: pulse width of cylinder 1, 1 us per count
-InjectorPulsewidth_HB_Cyl2                   equ $0428  ; I/O device: pulse width of cylinder 2
-InjectorPulsewidth_HB_Cyl3                   equ $042C  ; I/O device: pulse width of cylinder 3
-InjectorPulsewidth_HB_Cyl4                   equ $0430  ; I/O device: pulse width of cylinder 4
+InjectorPulsewidth_HB_Cyl1                   equ $0424  ; I/O device: pulse width of cylinder 1; writing starts the injection
+InjectorPulsewidth_HB_Cyl2                   equ $0428  ; I/O device: pulse width of cylinder 2; writing starts the injection
+InjectorPulsewidth_HB_Cyl3                   equ $042C  ; I/O device: pulse width of cylinder 3; writing starts the injection
+InjectorPulsewidth_HB_Cyl4                   equ $0430  ; I/O device: pulse width of cylinder 4; writing starts the injection
 MisfireMilFlasher                            equ $0438  ; Misfire lamp: blink pattern
 MisfireMilHoldCount                          equ $0439  ; Misfire lamp: hold time
 FuelSystemStatus                             equ $043B  ; Fuel system state for OBD-II: 1 open loop, 2 closed loop, 4 open loop by load, 8 fault

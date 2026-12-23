@@ -62,7 +62,8 @@ the likely places are the two AN4 inputs that are read but never used.
 | `$0409` bit 1 | Alternate speed control switch input, used when CONFIG2 bit 5 is set | ? | [code] |
 | `$0409` bit 2 | A/C request switch, debounced in `DebounceAcAndPowerSteeringSwitches_SM` (polarity set by CONFIG2 bit 5); without a request `BitFlags67` bit 2 is set and the clutch opens | 33 | [code], pin [inferred] |
 | `$040E` bit 0 | Copied to `BitFlags67` bit 1, which nothing reads | ? | [code] |
-| `$0400` bit 6 | Read by the shutdown routine (`GetControlFeedback_DetermineIfShutdownRequired_MM`) | ? | [code] |
+| `$040E` bit 3 | Diagnostic line comparator: 0 = an ISO 9141 tester holds the K-line high. Then the DRB commands are not received (`GearLeanBankFlags049E` bit 0) and the ISO start is watched | 9 | [code], meaning confirmed in the simulator |
+| `$0400` bit 6 | Ignition switch: 1 = key off, starts the shutdown (`GetControlFeedback_DetermineIfShutdownRequired_MM`) | ? | [code] |
 
 Bits 0-4 of `SwitchInputs` are never read, so the reverse lamp sense (pin 55) has no use in this code.
 
@@ -81,9 +82,9 @@ Bits 0-4 of `SwitchInputs` are never read, so the reverse lamp sense (pin 55) ha
 | | 2 | Generator field driver (`TurnAlternatorOn` / `TurnAlternatorOff`, ATM test `$0D`), latched by a pulse on `$0402` bit 2. The same bit reads back the state: `CheckGeneratorFieldFeedback_SM` compares it (code 41) | [code] |
 | | 7 | Coolant sensor pull-up range: set selects the cold range (`TMPTL1`), clear the hot range (`TMPTL2`); switched after four readings beyond $40 / $DC | [code] |
 | `$0400` (read) | 3 | Companion chip ready: every link byte waits for this bit to clear | [code] |
-| | 4 | Injector driver status, checked before each injection command | [code] |
-| | 6 | Read by the shutdown routine | [code] |
-| `$0401` (read) | | Status read by the tachometer test and the injector driver check | [code] |
+| | 4 | 1 = voltage behind the ASD relay (supply of coils and injectors). 0 with the engine running stores the ASD relay fault; without it no injector check is made | [code] |
+| | 6 | 1 = key off | [code] |
+| `$0401` (read) | 4-7 | Injector outputs that are on; the driver check waits for all to be off | [code] |
 | `$0402` | 2 | Strobe for `$0400` bit 2 | [code] |
 | | 3 | Clock pulse for each companion chip byte | [code] |
 | `$0403` | 0 | Set at reset and after each link frame | [code] |
@@ -93,9 +94,10 @@ Bits 0-4 of `SwitchInputs` are never read, so the reverse lamp sense (pin 55) ha
 | `$0409` | 3 | Companion chip reset: pulsed low after ten failed link frames | [inferred] |
 | | 4 | Heartbeat, toggled every main-loop pass (external watchdog) | [code] |
 | | 1, 2 (read) | Inputs, see above | [code] |
-| `$040E` (read) | 0, 3 | Status bits read by the ISO 9141 routines | [code] |
-| `$0410` | | Injector command: `$04` hands the latest pulse widths to the injector timers | [code] |
-| `$0424`, `$0428`, `$042C`, `$0430` | 16 bit | Injector pulse width, cylinders 1, 2, 3, 4 (microseconds); pins 4, 23, 3, 24 | [code] |
+| `$040E` (read) | 0, 3 | Inputs, see above | [code] |
+| `$0410` | 1 | Event "ignition coil current reached", cleared by writing 1 after each spark. If it is missing (above 8.1 V, below 4480 rpm, steady speed), a coil fault of that pair is counted | [code] |
+| | 2 | Event "injector turn-off seen" (flyback), cleared by writing 1 when a pulse longer than 0.5 ms starts. If it is missing once all injectors are off, the injector driver fault (code 27) is counted | [code] |
+| `$0424`, `$0428`, `$042C`, `$0430` | 16 bit | Injector pulse width, cylinders 1, 2, 3, 4; pins 4, 23, 3, 24. Writing starts the pulse, reading returns the time that is left | [code], unit 4 us [inferred] |
 | `$0404`-`$0408`, `$040A`-`$040D`, `$040F` | | Set once by `InitPeripheralRegisters` ($0407 = $1B, $040D = $33, …); meaning not known without the device's documentation | |
 
 ## SPI output driver: `OutputDriverBits` ($003A, `PIA2_Buffer` in the original disassembly)

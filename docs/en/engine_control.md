@@ -21,10 +21,11 @@ checked against the code.
   `ScheduleIgnitionCoils` writes the compare times and the TCTL1 pin actions (dwell start, then fire);
   `Interrupt_DwellTimerA/B` chain the next action.
 - **Injectors:** sequential, but **not** timed by the HC11. `IncludeInjectorLatency` writes the final
-  pulse width (microseconds, latency included) into the external I/O device: `$0424` cylinder 1,
+  pulse width (4 us per count, latency included) into the external I/O device: `$0424` cylinder 1,
   `$0428` cylinder 2, `$042C` cylinder 3, `$0430` cylinder 4. `InjCylinderMask` selects the
   cylinders (bit 0 = cyl 4, bit 1 = cyl 2, bit 2 = cyl 1, bit 3 = cyl 3, firing order 1-3-4-2), and
-  writing `$04` to `$0410` hands the pulse over to the device.
+  the write itself starts the pulse. Writing `$04` to `$0410` clears the "turn-off seen" event that the
+  driver check looks at once the injectors are off again.
 - **The four crank event handlers** run in a fixed sequence (event phase = low two bits of `SyncFlags75`):
 
   | Phase | Handler | Main jobs |
@@ -140,8 +141,12 @@ base_pw  = min(65535, floor(T/2) + round(T x PRTTBL(rpm, map) / 256))
 pw       = base_pw x throttle_enrichment x SumOfFuelModifiers  (+ knock enrichment)
          + pump-shot pulse
 pw       = start-to-run selection (see Cranking below)
-pw_total = pw x fuel-pressure factor + InjectorLatencyPW x 4      (microseconds)
+pw_total = pw x fuel-pressure factor + InjectorLatencyPW x 4      (counts of 4 us)
 ```
+
+The unit is not written anywhere in the code. 4 us per count (16 us per count of `InjectorLatencyPW`, table
+`BATOFF`) is *[inferred]*: only with it the dead time at 14 V becomes a normal 0.72 ms, and the engine model of
+the [simulator](../../emulator/README.md) needs that amount of fuel in all driving conditions.
 
 - `PRTTBL` is the main fuel map: a correction over the MAP-proportional base, similar to a
   volumetric-efficiency table.
@@ -155,7 +160,8 @@ pw_total = pw x fuel-pressure factor + InjectorLatencyPW x 4      (microseconds)
     short stall (`RUNTMP`, `RUNLMT`);
   - barometric compensation `BAROCP` and enrichment `BARENR x BARMAP x BARRPM`;
   - charge-air temperature enrichment `AIRTMP x AIRMAP x AIRRPM`;
-  - the O2 closed-loop and adaptive memory factor.
+  - the O2 closed-loop and adaptive memory factor: `1 + (short + long term trim) / 512`, so each trim covers
+    -25 to +24.8 %.
 - `KNNRCH` / `MAXKNR` add fuel in proportion to the total knock retard.
 - `DebugMode_InjectorOverride` lets the diagnostic link override the pulse width (enabled by calibration byte
   `$D03E`). The byte is `$00` in 5269718 and in the other factory images with this layout, but `$01` in 5007033:
@@ -320,7 +326,34 @@ Fuel is cut for whole engine revolutions:
 - **ASD relay** (`ControlAsdRelay_MM`): fuel pump, injectors and coils power.
 - **Alternator field** (`ControlAlternator`): the controller regulates the charging voltage itself.
 - **Torque converter lock-up** (`ControlPTU_MM`): automatic transmission only.
-- **Cruise control servo** (`ControlCruiseServo0_MM`, `ControlCruiseServo1_MM`).
+- **Speed control** (`ControlCruiseServo0_MM` reads the buttons, `CruiseSwitch_NoButton` and the code after it hold
+  the speed). The five buttons share one analog input (AN7, pin 31), each button gives its own voltage:
+
+  | Voltage (5007033) | Meaning | Handler |
+  |---|---|---|
+  | up to 0.61 V | switched off | `CruiseSwitch_Off` |
+  | 0.61-1.94 V | cancel | `CruiseSwitch_Cancel` |
+  | 1.94-3.20 V | set / coast | `CruiseSwitch_SetCoast` |
+  | 3.20-4.14 V | resume / accelerate | `CruiseSwitch_ResumeAccel` |
+  | 4.14-4.73 V | on / off | `CruiseSwitch_OnOffButton` |
+  | above 4.73 V | no button | `CruiseSwitch_NoButton` |
+
+  A reading counts after four equal passes. The servo has a vacuum and a vent solenoid (`OutputDriverBits` bits 6
+  and 7: both 0 = vacuum, both 1 = vent, `$80` = hold). `CruiseOffReason` ($3F) holds in the low nibble the condition
+  that is checked last, in the high nibble the one that switched the control off:
+
+  | Code | Condition |
+  |---|---|
+  | 0 | switched off with the button |
+  | 1 | speed below `CRUZ21` (40 km/h) |
+  | 2 | engine speed above `CRUZ22` (6016 rpm) |
+  | 3 | brake pressed |
+  | 4 | automatic: no gear engaged |
+  | 5 | manual: speed / rpm ratio outside `SCNVLO`-`SCNVHI` (clutch open or gear too low) |
+  | 6 | vehicle speed jumped by 23 % or more between two measurements |
+  | 7 | output driver fault |
+  | 8, 9, $A | no reason: ready, holding, button held |
+  | $D | cancel pressed |
 
 ## Diagnostics and communication
 

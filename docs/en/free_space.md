@@ -27,7 +27,7 @@ taken for code pointers. It holds the injector clear masks FE FD FB F7 FE FD
 | Region | Size | Use | Notes |
 |---|---|---|---|
 | $0220-$03FF | 480 bytes | No direct access in normal running | `DrbRamBuffer` ($021C) is the DRB RAM-program download buffer; a download may fill it up to $0437. So this RAM is free while no DRB RAM program is loaded. In B559 the buffer starts at $021E, so the free part is $0222-$03FF. [code] |
-| $04C4-$04FF | 60 bytes | Stack | The reset code sets the stack pointer to $04FF; the deepest stack use is not measured yet. Not free. [code] |
+| $04C4-$04FF | 60 bytes | Stack | The reset code sets the stack pointer to $04FF; the deepest use seen in the [simulator](emulation_results.md) is 46 bytes ($04D2). Not free. [code] |
 | $0464-$0467 | 4 bytes | No direct access | |
 
 $000D-$0010, $0012-$0018 and $002A-$002D also have no direct access, but they are in use: the first two are cells of the

@@ -521,7 +521,7 @@
 | `$5DB7` | `CheckIfCheckEngineLightShouldBeOn_B_MM` | 57 | **никогда** | Charge-warning lamp control when CONFIG2 bit 5 is set (OutputBits2 bit 4). |
 | `$5DF0` | `UpdateErrorTimersAndPossiblyClearErrors_MM` | 84 | loop | Counts the maturing faults and the fault clear timer every 256 loops. |
 | `$5E44` | `CheckVehicleSpeedSensor_MM` | 73 | loop | Vehicle speed sensor check (code 15). |
-| `$5E95` | `VerifyOperationOfFuelInjectorDrivers_MM` | 109 | loop | Checks the injector drivers after each pulse: reads the driver status, and reports the injector named by InjectorFaultIndex. |
+| `$5E95` | `VerifyOperationOfFuelInjectorDrivers_MM` | 109 | loop | Checks the injector drivers after each pulse: waits until all injectors are off ($0401 bits 4-7), then expects the "turn-off seen" event ($0410 bit 2). |
 | `$5F02` | `VerifyOperationOfAmbientTempSensor_MM` | 57 | **никогда** | Plausibility check of the air temperature sensors at key-on (fault code 23, descriptor ErrBytes_CODE23_b). |
 | `$5F3B` | `VerifyOperationOfMapSensor_MM` | 136 | loop | MAP sensor checks: no change from barometric pressure while running (code 13), and voltage above MAPHIG or below MAPLOW (code 14). |
 | `$5FC3` | `ResetErrorCodeIfTimerExpired` | 20 | loop, D, TIC1 | Counts FaultClearTimer for the fault number in A. |
@@ -882,8 +882,8 @@
 |---|---|---|---|---|
 | `$F05E` | `ControlCruiseServo0_MM` | 82 | loop | Cruise control switches: chooses the voltage table for the switch ladder by CONFIG2, needs four equal readings and jumps to the switch handler. |
 | `$F0B0` | `CruiseSwitch_Off` | 8 | loop | Cruise switch: control switched off. |
-| `$F0B8` | `CruiseSwitch_Released` | 9 | loop | Cruise switch: nothing pressed. |
-| `$F0C1` | `CruiseSwitch_Bit2` | 12 | loop | Cruise switch: sets CruiseSwitchFlags bits 1 and 2 (resume and accelerate). |
+| `$F0B8` | `CruiseSwitch_SetCoast` | 9 | loop | Cruise switch: set / coast (1.94 to 3.20 V). |
+| `$F0C1` | `CruiseSwitch_ResumeAccel` | 12 | loop | Cruise switch: resume / accelerate (3.20 to 4.14 V). |
 | `$F0CD` | `CruiseSwitch_Cancel` | 12 | loop | Cruise switch: cancel. Sets CruiseSwitchFlags bits 1 and 3. |
 | `$F0D9` | `CruiseSwitch_OnOffButton` | 40 | loop | Cruise switch: on/off button, changes the state at each press. |
 | `$F101` | `CruiseSwitch_NoButton` | 1325 | loop | Cruise switch: no button. Then the main cruise control: SpeedToRpmRatio, the reasons to switch off (CruiseOffReason holds the reason), driver faults, set, resume, coast and accelerate. |
