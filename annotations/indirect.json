@@ -1,0 +1,281 @@
+{
+ "_comment": "Indexed JSR/JMP sites of code base B4CC and the pointer tables they use: table address, number of entries, stride in bytes. Used by tools/isr_races.py and enhanced/tools/check_overlay_targets.py. 'targets' lists direct targets where the pointer is an address constant.",
+ "1AC4": [
+  {
+   "table": "1AC6",
+   "count": 18,
+   "stride": 2
+  }
+ ],
+ "1F46": [
+  {
+   "table": "1AEA",
+   "count": 22,
+   "stride": 2
+  }
+ ],
+ "1F60": [
+  {
+   "table": "1B16",
+   "count": 14,
+   "stride": 2
+  }
+ ],
+ "253A": [
+  {
+   "table": "2420",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "25C2": [
+  {
+   "table": "25C5",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "2768": [
+  {
+   "table": "276B",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "2840": [
+  {
+   "table": "2843",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "2A22": [
+  {
+   "table": "2A25",
+   "count": 32,
+   "stride": 2
+  }
+ ],
+ "2B91": [
+  {
+   "table": "2B94",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "2C78": [
+  {
+   "table": "2C7B",
+   "count": 16,
+   "stride": 2
+  },
+  {
+   "table": "2C9B",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "2D2E": [
+  {
+   "table": "2D31",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "2DB3": [
+  {
+   "table": "2DB6",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "2FAE": [
+  {
+   "table": "2F3A",
+   "count": 15,
+   "stride": 2
+  }
+ ],
+ "3570": [
+  {
+   "table": "3573",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "4215": [
+  {
+   "table": "37E2",
+   "count": 8,
+   "stride": 10
+  },
+  {
+   "table": "3DAD",
+   "count": 12,
+   "stride": 10
+  }
+ ],
+ "4260": [
+  {
+   "table": "37E2",
+   "count": 8,
+   "stride": 10
+  },
+  {
+   "table": "3DAD",
+   "count": 12,
+   "stride": 10
+  }
+ ],
+ "45F9": [
+  {
+   "table": "44BF",
+   "count": 128,
+   "stride": 2
+  }
+ ],
+ "4615": [
+  {
+   "table": "449F",
+   "count": 16,
+   "stride": 2
+  }
+ ],
+ "5078": [
+  {
+   "table": "4E7C",
+   "count": 22,
+   "stride": 2
+  }
+ ],
+ "5144": [
+  {
+   "table": "4FC5",
+   "count": 11,
+   "stride": 2
+  }
+ ],
+ "52A5": [
+  {
+   "table": "4FB9",
+   "count": 6,
+   "stride": 2
+  }
+ ],
+ "554D": [
+  {
+   "table": "4EBB",
+   "count": 64,
+   "stride": 2
+  }
+ ],
+ "5943": [
+  {
+   "table": "5841",
+   "count": 8,
+   "stride": 2
+  }
+ ],
+ "597C": [
+  {
+   "table": "5861",
+   "count": 8,
+   "stride": 2
+  }
+ ],
+ "59B5": [
+  {
+   "table": "5881",
+   "count": 8,
+   "stride": 2
+  }
+ ],
+ "5A84": [
+  {
+   "table": "5811",
+   "count": 8,
+   "stride": 2
+  }
+ ],
+ "6CBD": [
+  {
+   "targets": [
+    "6CC4"
+   ]
+  }
+ ],
+ "7AC4": [
+  {
+   "table": "78E4",
+   "count": 4,
+   "stride": 2
+  }
+ ],
+ "929F": [
+  {
+   "table": "92C9",
+   "count": 8,
+   "stride": 2
+  }
+ ],
+ "B47A": [
+  {
+   "targets": [
+    "B4A8",
+    "B4AC"
+   ]
+  }
+ ],
+ "B490": [
+  {
+   "targets": [
+    "B4A8",
+    "B4AC"
+   ]
+  }
+ ],
+ "B4A1": [
+  {
+   "targets": [
+    "B4A8",
+    "B4AC"
+   ]
+  }
+ ],
+ "EA36": [
+  {
+   "table": "E939",
+   "count": 10,
+   "stride": 14
+  }
+ ],
+ "EA84": [
+  {
+   "table": "EA94",
+   "count": 4,
+   "stride": 2
+  }
+ ],
+ "F0AE": [
+  {
+   "table": "F00A",
+   "count": 6,
+   "stride": 2
+  },
+  {
+   "table": "F022",
+   "count": 6,
+   "stride": 2
+  },
+  {
+   "table": "F03A",
+   "count": 6,
+   "stride": 2
+  },
+  {
+   "table": "F052",
+   "count": 6,
+   "stride": 2
+  }
+ ]
+}

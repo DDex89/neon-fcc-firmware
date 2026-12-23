@@ -3,6 +3,8 @@
 
     python3 tools/isr_races.py                      # 5007033 code base, report to stdout
     python3 tools/isr_races.py --json out.json
+    python3 tools/isr_races.py --docs               # also rewrite docs/en|ru/isr_races.md with the review
+                                                    # verdicts from annotations/isr_races.json
 
 Static analysis of the code found by tools/gen_source.py (same entry points and seeds):
 
@@ -11,14 +13,13 @@ Static analysis of the code found by tools/gen_source.py (same entry points and 
   both. On the 68HC11 all maskable interrupts share one level and the I bit is set on entry, so an
   interrupt handler is not preempted by another maskable interrupt unless it executes CLI.
 * I bit in main context: forward data flow from RESET (I set after reset). SEI sets it, CLI clears
-  it, TAP restores it from A (unknown), RTI does not occur in main context; a call passes its state
-  to the callee; after a callee that cannot change the I bit (no SEI, CLI or TAP in it or its
-  callees) the state is unchanged, after any other callee it is the states at the callee's RTS. An instruction where I can be
-  clear is preemptible.
+  it, TAP restores it from A (unknown), RTI does not occur in main context; a call passes its state to
+  the callee and continues with the states the callee can return for it. An instruction where I can
+  be clear is preemptible.
 * Shared RAM: direct and extended addresses written by interrupt-context code (stores, CLR and
   single-instruction read-modify-write), byte by byte (a 16-bit access covers two bytes). Indexed
-  accesses are not resolved (counted only). Indexed calls and jumps through a pointer table loaded
-  just before the call (LDX/LDY #table) are followed into every annotated pointer of the table.
+  accesses are not resolved (counted only). Indexed calls and jumps are followed into every entry of
+  their pointer tables (annotations/indirect.json).
 
 Reported classes, each in main context with I possibly clear between the two accesses:
 
@@ -74,6 +75,25 @@ INDIRECT = {}      # indexed JSR/JMP site -> targets from its pointer table
 
 
 def resolve_indirect(an, rom, pwords):
+    """Targets of indexed calls and jumps: the reviewed list in annotations/indirect.json for code base B4CC,
+    otherwise a search for the table load. The search alone misses most dispatchers (the sub-loops
+    at $929F among them), so results for another code base cover only part of its main program."""
+    path = os.path.join(ROOT, "annotations", "indirect.json")
+    known = {int(k, 16): v for k, v in json.load(open(path, encoding="utf-8")).items() if k[0] != "_"}
+    if all(k in an.insn and an.insn[k].mn in ("jsr", "jmp") and any(op[0] == "idx" for op in an.insn[k].ops)
+           for k in known):
+        out = {}
+        for a, tables in known.items():
+            ts = []
+            for t in tables:
+                ts += [int(x, 16) for x in t.get("targets", [])] or \
+                      [rom.word(int(t["table"], 16) + n * t["stride"]) for n in range(t["count"])]
+            out[a] = sorted({x for x in ts if x in an.insn})
+        return out
+    return search_indirect(an, rom, pwords)
+
+
+def search_indirect(an, rom, pwords):
     """Indexed calls and jumps through a pointer table: LDX/LDY #table shortly before the site
     (ldy #T / aby / ldy 0,y / jsr 0,y and similar). The table runs over consecutive annotated
     pointer words (annotations/pointer_words.json) that point to decoded code."""
@@ -117,133 +137,55 @@ def reach(an, roots):
     return seen
 
 
-def returns_of(an, entry):
-    """RTS instructions reachable from a subroutine entry without leaving through another RTS."""
-    seen, work, rts = set(), [entry], set()
-    while work:
-        a = work.pop()
-        if a in seen or a not in an.insn:
-            continue
-        seen.add(a)
-        i = an.insn[a]
-        if i.mn == "rts":
-            rts.add(a)
-            continue
-        if i.mn in CALLS:
-            if a + i.size in an.insn:
-                work.append(a + i.size)
-            continue
-        work.extend(successors(an, a))
-    return rts
+def ibit(an, reset):
+    """Possible I-bit states {'set', 'clear'} before each main-context instruction.
 
-
-def body_of(an, entry):
-    """Instructions of a subroutine up to its RTS (calls not entered) and the callees it calls."""
-    seen, work, calls = set(), [entry], set()
-    while work:
-        a = work.pop()
-        if a in seen or a not in an.insn:
-            continue
-        seen.add(a)
-        i = an.insn[a]
-        if i.mn == "rts":
-            continue
-        if i.mn in CALLS:
-            calls.update([i.target] if i.target in an.insn else [])
-            calls.update(INDIRECT.get(a, ()))
-            work.append(a + i.size)
-            continue
-        work.extend(successors(an, a))
-    return seen, calls
-
-
-def modifiers(an):
-    """Subroutines that can change the I bit (SEI, CLI, TAP, also in their callees)."""
-    direct, calls = {}, {}
-    entries = {i.target for i in an.insn.values() if i.mn in CALLS and i.target in an.insn}
-    for t in INDIRECT.values():
-        entries.update(t)
-    for e in entries:
-        body, cs = body_of(an, e)
-        direct[e] = any(an.insn[x].mn in ("sei", "cli", "tap") for x in body)
-        calls[e] = cs
-    mod = {e for e, d in direct.items() if d}
-    changed = True
-    while changed:
-        changed = False
-        for e, cs in calls.items():
-            if e not in mod and cs & mod:
-                mod.add(e); changed = True
-    return mod
-
-
-def ibit(an, reset, isr_roots):
-    """Possible I-bit states {'set', 'clear'} before each main-context instruction."""
+    Interprocedural: every subroutine is analysed once per incoming state, its outgoing states are what
+    its RTS instructions can return, and a call continues with those. Repeated until nothing changes."""
+    exits = collections.defaultdict(set)         # (entry, incoming state) -> outgoing states
+    users = collections.defaultdict(set)         # (entry, incoming state) -> contexts that call it
     state = collections.defaultdict(set)
-    rts_cache = {}
-    mod = modifiers(an)
-    work = [(reset, "set")]
-    while work:
-        a, s = work.pop()
-        if a not in an.insn or s in state[a]:
-            continue
-        state[a].add(s)
-        i = an.insn[a]
-        n = s
-        if i.mn == "sei":
-            n = "set"
-        elif i.mn == "cli":
-            n = "clear"
-        elif i.mn == "tap":
-            for v in ("set", "clear"):
-                work.extend((x, v) for x in successors(an, a))
-            continue
-        if i.mn in CALLS and i.target in an.insn:
-            work.append((i.target, n))
-            if i.target not in mod:          # the callee leaves the I bit as it is
-                work.append((a + i.size, n))
+    pending, queued = [(reset, "set")], {(reset, "set")}
+
+    def enqueue(c):
+        if c not in queued:
+            queued.add(c)
+            pending.append(c)
+
+    known = set(pending)
+    while pending:
+        ctx = pending.pop()
+        queued.discard(ctx)
+        seen, work, out = set(), [ctx], set()
+        while work:
+            a, s = work.pop()
+            if (a, s) in seen or a not in an.insn:
                 continue
-            # continue after the call with the states the callee returns with
-            if i.target not in rts_cache:
-                rts_cache[i.target] = returns_of(an, i.target)
-            after = set()
-            for r in rts_cache[i.target]:
-                after |= state.get(r, set())
-            after = after or {n}
-            for v in after:
-                work.append((a + i.size, v))
-            # re-run the continuation once the callee's return states are known
-            for r in rts_cache[i.target]:
-                work.append((r, n))
-            continue
-        for x in successors(an, a):
-            work.append((x, n))
-    # propagate RTS states to call continuations until stable
-    for _ in range(6):
-        changed = False
-        for a, i in an.insn.items():
-            if i.mn in CALLS and i.target in rts_cache and i.target in mod and a in state:
-                after = set()
-                for r in rts_cache[i.target]:
-                    after |= state.get(r, set())
-                nxt = a + i.size
-                if nxt in an.insn and not after <= state[nxt]:
-                    stack = [(nxt, v) for v in after - state[nxt]]
-                    while stack:
-                        b, v = stack.pop()
-                        if b not in an.insn or v in state[b]:
-                            continue
-                        state[b].add(v)
-                        changed = True
-                        j = an.insn[b]
-                        w = "set" if j.mn == "sei" else "clear" if j.mn == "cli" else v
-                        if j.mn in CALLS:
-                            if b + j.size in an.insn:
-                                stack.append((b + j.size, w))
-                            continue
-                        stack.extend((x, w) for x in successors(an, b))
-        if not changed:
-            break
+            seen.add((a, s))
+            state[a].add(s)
+            i = an.insn[a]
+            nxt = a + i.size
+            if i.mn == "rts":
+                out.add(s)
+            elif i.mn in CALLS:
+                for t in ([i.target] if i.target is not None else INDIRECT.get(a, ())):
+                    if t not in an.insn:
+                        work.append((nxt, s))
+                        continue
+                    users[(t, s)].add(ctx)
+                    if (t, s) not in known:
+                        known.add((t, s))
+                        enqueue((t, s))
+                    work.extend((nxt, v) for v in exits[(t, s)])
+            elif i.mn == "tap":
+                work.extend((nxt, v) for v in ("set", "clear"))
+            else:
+                n = {"sei": "set", "cli": "clear"}.get(i.mn, s)
+                work.extend((x, n) for x in successors(an, a))
+        if not out <= exits[ctx]:
+            exits[ctx] |= out
+            for c in users[ctx]:
+                enqueue(c)
     return state
 
 
@@ -263,10 +205,117 @@ def window(an, a, state):
     return out
 
 
+DOC = {
+"en": """# Main program against interrupt handlers: race candidates (5007033)
+
+Generated by `tools/isr_races.py --docs`; the verdicts are written by hand in `annotations/isr_races.json`. `src/` stays the exact
+reference: findings are recorded here, fixes go into `enhanced/`.
+
+## Result
+
+%(n)d candidates, all reviewed: **%(real)d on two variables can act on driving**, %(minor)d are possible but have a negligible or
+self-repairing effect, %(none)d are not races, and %(excluded)d cannot happen because a mode or the reset sequence keeps the two sides apart.
+
+| Variable | Effect | Fix |
+|---|---|---|
+| `KnockRetardSum_AllCyls` $00C9 | A step of knock retard is lost | in the C4 experiment |
+| `Timer_CountdownFromStartRunForAisFeedback` $00B0 | The delay before closed-loop idle control after a start is lost | separate AIS layer of C4 |
+
+The lost updates marked "confirmed by execution" were reproduced with the original instructions of both sides:
+`node research/tools/probe_fcc_stock_race_candidates.mjs build/5007033.bin`. That proves the instruction sequence; how often a running
+engine reaches it was not measured.
+
+## Method
+
+- The call graph starts at RESET and at the interrupt vectors and follows all %(ind)d indexed calls and jumps through their pointer tables
+  (`annotations/indirect.json`), including the sub-loop dispatcher at $929F.
+- %(isr)d instructions run in interrupt context and %(main)d in the main program; some run in both. The other %(dead)d of %(all)d are never reached in
+  B4CC: mostly the OBD-II monitors, see [architecture](architecture.md).
+- The I bit is followed through every subroutine separately for each incoming state. %(pre)d main-program instructions can be interrupted.
+- Reported are a read and a later write back by separate instructions (lost update), and 16-bit values read or written in two halves (torn read,
+  torn write). Single instructions such as INC, BSET or STD cannot be interrupted.
+- Not covered: RAM reached through an index register (%(idx)d such writes in handlers) and ownership of I/O registers such as ADCTL.
+
+The first version of this list missed the sub-loops and lost the I bit after some calls. It had 58 candidates.
+
+## Candidates
+
+| Class | Variable | First access | Second access | Handlers | Verdict | Review |
+|---|---|---|---|---|---|---|
+""",
+"ru": """# Основная программа против обработчиков прерываний: кандидаты в гонки (5007033)
+
+Собирается командой `tools/isr_races.py --docs`; вердикты пишутся вручную в `annotations/isr_races.json`. `src/` остаётся точным
+эталоном: находки записываются здесь, исправления делаются в `enhanced/`.
+
+## Результат
+
+Кандидатов %(n)d, разобраны все: **%(real)d по двум переменным могут влиять на езду**, %(minor)d возможны, но последствия ничтожны или
+исправляются сами, %(none)d не являются гонками, %(excluded)d невозможны, потому что стороны разведены режимом или порядком сброса.
+
+| Переменная | Последствие | Исправление |
+|---|---|---|
+| `KnockRetardSum_AllCyls` $00C9 | Пропадает шаг отката зажигания по детонации | в эксперименте C4 |
+| `Timer_CountdownFromStartRunForAisFeedback` $00B0 | Пропадает задержка перед регулированием холостого хода после пуска | отдельный слой AIS в C4 |
+
+Потерянные обновления с пометкой «подтверждено исполнением» воспроизведены на настоящих командах обеих сторон:
+`node research/tools/probe_fcc_stock_race_candidates.mjs build/5007033.bin`. Это доказывает последовательность команд; как часто до неё
+доходит работающий двигатель, не измерялось.
+
+## Метод
+
+- Граф вызовов начинается с RESET и векторов прерываний и проходит через все %(ind)d косвенных переходов по их таблицам указателей
+  (`annotations/indirect.json`), включая диспетчер подциклов на $929F.
+- В прерываниях выполняется %(isr)d команд, в основной программе %(main)d, часть — и там и там. Остальные %(dead)d из %(all)d в B4CC не
+  выполняются никогда: в основном это мониторы OBD-II, см. [архитектуру](architecture.md).
+- Бит I прослеживается через каждую подпрограмму отдельно для каждого входного состояния. Прервать можно %(pre)d команд основной программы.
+- Ищутся чтение и последующая запись отдельными командами (потерянное обновление) и 16-битные значения, которые читаются или пишутся
+  половинами (разорванное чтение или запись). Одиночные команды, например INC, BSET или STD, прервать нельзя.
+- Не охвачены: ОЗУ, доступное через индексный регистр (%(idx)d таких записей в обработчиках), и владение регистрами ввода-вывода, например ADCTL.
+
+Первая версия списка не видела подциклов и теряла бит I после части вызовов. В ней было 58 кандидатов.
+
+## Кандидаты
+
+| Класс | Переменная | Первое обращение | Второе обращение | Обработчики | Вердикт | Разбор |
+|---|---|---|---|---|---|---|
+"""}
+WORD = {"en": {"real": "**real**", "minor": "minor", "none": "no race", "excluded": "cannot happen",
+               "lost update": "lost update", "torn read": "torn read", "torn write": "torn write"},
+        "ru": {"real": "**реальная**", "minor": "незначительная", "none": "не гонка", "excluded": "невозможна",
+               "lost update": "потерянное обновление", "torn read": "разорванное чтение", "torn write": "разорванная запись"}}
+
+
+def write_docs(rep):
+    notes = json.load(open(os.path.join(ROOT, "annotations", "isr_races.json"), encoding="utf-8"))
+    order = {"real": 0, "minor": 1, "excluded": 2, "none": 3}
+    rows = []
+    for f in rep["candidates"]:
+        a = f["addr"][1:]
+        n = notes.get(a + "|" + f["first"][1:5]) or notes.get(a)
+        if n is None:
+            sys.exit("no review in annotations/isr_races.json for %s at %s" % (f["addr"], f["first"]))
+        rows.append((order[n["verdict"]], int(a, 16), f, n))
+    rows.sort(key=lambda r: (r[0], r[1], r[2]["first"]))
+    count = collections.Counter(n["verdict"] for _, _, _, n in rows)
+    v = dict(n=len(rows), ind=len(rep["indirect_resolved"]), isr=rep["interrupt_context"], main=rep["main_context"],
+             all=rep["instructions"], dead=rep["never_reached"], pre=rep["preemptible"], idx=rep["indexed_handler_writes"],
+             **{k: count[k] for k in order})
+    for lang in ("en", "ru"):
+        w = WORD[lang]
+        out = [DOC[lang] % v]
+        for _, _, f, n in rows:
+            out.append("| %s | %s `%s` | %s | %s | %s | %s | %s |\n" % (w[f["kind"]], f["var"], f["addr"], f["first"],
+                       f["second"], ", ".join(f["handlers"]), w[n["verdict"]], n[lang]))
+        with open(os.path.join(ROOT, "docs", lang, "isr_races.md"), "w", encoding="utf-8", newline="\n") as h:
+            h.write("".join(out))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rom", default=os.path.join(ROOT, "roms", "5007033.bin"))
     ap.add_argument("--json")
+    ap.add_argument("--docs", action="store_true")
     a = ap.parse_args()
     rom = Rom(a.rom)
     g = gs.Gen(rom)
@@ -284,7 +333,7 @@ def main():
         for x in reach(an, [t]):
             isr.setdefault(x, set()).add(name)
     main_ctx = reach(an, [reset])
-    state = ibit(an, reset, handlers.values())
+    state = ibit(an, reset)
     cli_in_isr = sorted(x for x in isr if an.insn[x].mn == "cli")
     written = collections.defaultdict(set)      # byte -> handler instruction addresses
     read16 = collections.defaultdict(set)
@@ -350,7 +399,8 @@ def main():
     uniq = {(f["kind"], f["addr"], f["first"], f["second"]): f for f in found}
     found = sorted(uniq.values(), key=lambda f: (f["kind"], f["first"]))
     rep = dict(rom=os.path.basename(a.rom), instructions=len(an.insn), interrupt_context=len(isr),
-               main_context=len(main_ctx), preemptible=sum(1 for x in main_ctx if "clear" in state.get(x, ())),
+               main_context=len(main_ctx), never_reached=len(set(an.insn) - main_ctx - set(isr)),
+               preemptible=sum(1 for x in main_ctx if "clear" in state.get(x, ())),
                handlers={n: "$%04X" % t for n, t in handlers.items()}, restart_traps=sorted(restart), cli_in_interrupt_context=["$%04X" % x for x in cli_in_isr],
                handler_written_bytes=len(written), indexed_handler_writes=indexed, candidates=found)
     print("%s: %d instructions; %d in interrupt context, %d in main context (%d with I possibly clear)" % (
@@ -370,6 +420,8 @@ def main():
     for f in found:
         print("  %-11s %-26s %s  %s -> %s   handlers %s" % (f["kind"], f["var"], f["addr"], f["first"], f["second"],
                                                          ",".join(f["handlers"])))
+    if a.docs:
+        write_docs(rep)
     if a.json:
         json.dump(rep, open(a.json, "w"), indent=1)
         open(a.json, "a").write("\n")

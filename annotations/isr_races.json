@@ -1,0 +1,233 @@
+{
+ "_comment": "Review of the candidates found by tools/isr_races.py on 5007033. Key: address, or address|first access. Verdicts: real, minor, excluded, none.",
+ "0009": {
+  "verdict": "minor",
+  "en": "Confirmed by execution. When the idle stepper is re-zeroed ($3B03) TOC1 can move it one step between the stores to $00BD and $0009; the position is then one step off until the next learning. Possible in three cycles once per 128 main loops, and only with the target at zero.",
+  "ru": "Подтверждено исполнением. При повторном обнулении шагового мотора ($3B03) TOC1 может сдвинуть его на шаг между записями в $00BD и $0009; положение ошибается на один шаг до следующего обучения. Окно три такта раз в 128 проходов и только при нулевом задании."
+ },
+ "0021|5B40": {
+  "verdict": "none",
+  "en": "Two separate list entries compared one after the other, not a 16-bit value.",
+  "ru": "Две отдельные записи списка сравниваются по очереди, это не 16-битное значение."
+ },
+ "0021|5B48": {
+  "verdict": "minor",
+  "en": "Same condition as $010D: a scan tool erase during the few microseconds in which the stored fault list is shifted. An erased entry can return to the DRB fault list; a second erase clears it.",
+  "ru": "То же условие, что у $010D: стирание сканером в микросекунды сдвига списка ошибок. Стёртая запись может вернуться в список DRB; повторное стирание её убирает."
+ },
+ "0021|5E22": {
+  "verdict": "none",
+  "en": "Two separate list entries tested one after the other, not a 16-bit value.",
+  "ru": "Две отдельные записи списка проверяются по очереди, это не 16-битное значение."
+ },
+ "0022|5B48": {
+  "verdict": "minor",
+  "en": "Same condition as $010D: a scan tool erase during the few microseconds in which the stored fault list is shifted. An erased entry can return to the DRB fault list; a second erase clears it.",
+  "ru": "То же условие, что у $010D: стирание сканером в микросекунды сдвига списка ошибок. Стёртая запись может вернуться в список DRB; повторное стирание её убирает."
+ },
+ "0023|5B4E": {
+  "verdict": "none",
+  "en": "Not a read-modify-write: $0023 is copied to $0024, then cleared. The erase handler clears both.",
+  "ru": "Это не чтение с обратной записью: $0023 копируется в $0024, затем обнуляется. Обработчик стирания обнуляет оба."
+ },
+ "0023|5C1A": {
+  "verdict": "none",
+  "en": "Not a read-modify-write: the counter is tested, then cleared.",
+  "ru": "Это не чтение с обратной записью: счётчик проверяется, затем обнуляется."
+ },
+ "0023|5E3C": {
+  "verdict": "minor",
+  "en": "Same condition as $010D. The key-on age counter of a stored fault restarts from the old value instead of zero.",
+  "ru": "То же условие, что у $010D. Счётчик возраста ошибки продолжает со старого значения, а не с нуля."
+ },
+ "0024|5E35": {
+  "verdict": "minor",
+  "en": "Same condition as $010D. The key-on age counter of a stored fault restarts from the old value instead of zero.",
+  "ru": "То же условие, что у $010D. Счётчик возраста ошибки продолжает со старого значения, а не с нуля."
+ },
+ "0025|5E2A": {
+  "verdict": "minor",
+  "en": "Same condition as $010D. The key-on age counter of a stored fault restarts from the old value instead of zero.",
+  "ru": "То же условие, что у $010D. Счётчик возраста ошибки продолжает со старого значения, а не с нуля."
+ },
+ "0039": {
+  "verdict": "excluded",
+  "en": "Reset path before the first main loop. The handler needs crank synchronisation, which takes many crank events after reset.",
+  "ru": "Участок сброса до первого основного цикла. Обработчику нужна синхронизация по коленвалу, а она занимает много событий после сброса."
+ },
+ "0049": {
+  "verdict": "excluded",
+  "en": "Two speed methods selected by $0073 bit 4: with it clear the main loop computes speed from the pulse period ($F521), with it set TIC2 adds and TOC1 decays. Not a read-modify-write: the old value is only saved for the acceleration.",
+  "ru": "Два способа расчёта скорости, выбор по биту 4 в $0073: при сброшенном основной цикл считает по периоду импульса ($F521), при установленном TIC2 прибавляет, а TOC1 убавляет. Это не чтение с обратной записью: старое значение нужно только для ускорения."
+ },
+ "004A": {
+  "verdict": "excluded",
+  "en": "Two speed methods selected by $0073 bit 4: with it clear the main loop computes speed from the pulse period ($F521), with it set TIC2 adds and TOC1 decays. Not a read-modify-write: the old value is only saved for the acceleration.",
+  "ru": "Два способа расчёта скорости, выбор по биту 4 в $0073: при сброшенном основной цикл считает по периоду импульса ($F521), при установленном TIC2 прибавляет, а TOC1 убавляет. Это не чтение с обратной записью: старое значение нужно только для ускорения."
+ },
+ "005C": {
+  "verdict": "minor",
+  "en": "Confirmed by execution. Shared by the main loop and TIC1 (code 8). One step of the timer that clears a recovered fault is lost, so the fault clears one step later or earlier.",
+  "ru": "Подтверждено исполнением. Общий для основного цикла и TIC1 (код 8). Теряется один шаг таймера, который снимает исчезнувшую ошибку, и она снимается на шаг позже или раньше."
+ },
+ "0061": {
+  "verdict": "minor",
+  "en": "Engine-off use of the byte: state of the lamp that flashes the fault codes. The first crank event ends this mode ($793C, $7A93); at worst the first cam period while cranking is wrong.",
+  "ru": "Использование байта при заглушенном двигателе: состояние лампы, мигающей кодами ошибок. Первое событие коленвала прекращает этот режим ($793C, $7A93); в худшем случае неверен первый период распредвала при прокрутке."
+ },
+ "0062": {
+  "verdict": "excluded",
+  "en": "Engine-off use of the byte: DRB erase waits here only with no cam pulses for $50 timer overflows. While cranking the byte is the low half of the cam edge time.",
+  "ru": "Использование байта при заглушенном двигателе: стирание по DRB ждёт здесь, только если импульсов распредвала нет $50 переполнений таймера. При прокрутке байт — младшая половина времени фронта распредвала."
+ },
+ "00B0": {
+  "verdict": "real",
+  "en": "Confirmed by execution. If the start-to-run transition ($83C8) falls inside the countdown, the delay before closed-loop idle control is lost and the stepper starts correcting at once. One chance per engine start, a window of a few microseconds. Repair prepared as the opt-in AIS layer of C4.",
+  "ru": "Подтверждено исполнением. Если переход от пуска к работе ($83C8) попадает внутрь отсчёта, пропадает задержка перед регулированием холостого хода, и шаговый мотор начинает поправку сразу. Один шанс на пуск, окно в несколько микросекунд. Исправление готово отдельным слоем AIS в C4."
+ },
+ "00B1": {
+  "verdict": "none",
+  "en": "Two separate counters: $00B2 counts main loops, $00B1 its overflows. Here one is compared with a time and the other only selects every n-th pass; the pair is never combined. The place that needs both reads them with one LDD ($5D65).",
+  "ru": "Два отдельных счётчика: $00B2 считает проходы, $00B1 — его переполнения. Здесь один сравнивается со временем, а другой лишь выбирает каждый n-й проход; вместе они не складываются. Там, где нужны оба, их читает одна LDD ($5D65)."
+ },
+ "00B8": {
+  "verdict": "minor",
+  "en": "The clamp to 8 or 9 overwrites an increment only when the timer is already at or above the limit, so the result is the limit either way. A difference appears only at the $FF rollover, which normal running does not reach.",
+  "ru": "Ограничение до 8 или 9 затирает инкремент, только когда таймер уже достиг предела, так что результат тот же. Разница возможна лишь при переходе через $FF, до которого нормальная работа не доходит."
+ },
+ "00C9": {
+  "verdict": "real",
+  "en": "Confirmed by execution. The main loop takes one step of knock retard back while TIC1 adds a step ($897C); the added retard is lost. The only confirmed race that acts on spark. Fixed in the C4 experiment ($B516).",
+  "ru": "Подтверждено исполнением. Основной цикл снимает шаг отката по детонации, а TIC1 в это время добавляет шаг ($897C); добавленный откат пропадает. Единственная подтверждённая гонка, влияющая на зажигание. Исправлено в эксперименте C4 ($B516)."
+ },
+ "00D1": {
+  "verdict": "none",
+  "en": "Both sides store zero.",
+  "ru": "Обе стороны записывают ноль."
+ },
+ "00D2": {
+  "verdict": "excluded",
+  "en": "The handler clears $00D2 only when it holds $0A; this countdown runs from $52 to $20.",
+  "ru": "Обработчик обнуляет $00D2, только когда там $0A; этот отсчёт идёт от $52 до $20."
+ },
+ "00D5": {
+  "verdict": "excluded",
+  "en": "The main loop gets here only with bits 6-7 clear ($4FE3); the handler writes only with bit 7 set ($144B).",
+  "ru": "Основной цикл попадает сюда только при сброшенных битах 6-7 ($4FE3); обработчик пишет только при установленном бите 7 ($144B)."
+ },
+ "00EE": {
+  "verdict": "minor",
+  "en": "Key on, engine off, codes being flashed, and a scan tool erase at the same moment: the charge lamp bit set at $54E0 is lost until the lamp logic writes it again.",
+  "ru": "Зажигание включено, двигатель стоит, лампа мигает кодами, и в тот же момент сканер стирает ошибки: теряется бит лампы заряда, поставленный на $54E0, до следующей записи логикой ламп."
+ },
+ "00F3": {
+  "verdict": "minor",
+  "en": "Confirmed by execution for the sync-loss mark (bit 7, $7A55). The store happens only when the cam/crank balance is already out of range and a cam or crank fault is being counted; one mark towards P1391 is lost.",
+  "ru": "Подтверждено исполнением для отметки потери синхронизации (бит 7, $7A55). Запись идёт, только когда баланс распредвала и коленвала уже вышел за пределы и ошибка датчика уже накапливается; теряется одна отметка для P1391."
+ },
+ "010D": {
+  "verdict": "minor",
+  "en": "Confirmed by execution. A scan tool erase (ISO Mode 04, $20AC) between read and write brings the old count back, and at $5BA9 the old bits of one bitmap byte. Needs an erase in the same few microseconds in which a new fault is stored; a second erase clears it.",
+  "ru": "Подтверждено исполнением. Стирание сканером (ISO Mode 04, $20AC) между чтением и записью возвращает старый счётчик, а на $5BA9 — старые биты одного байта карты ошибок. Нужно стирание в те же микросекунды, когда записывается новая ошибка; повторное стирание всё очищает."
+ },
+ "010E": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0111": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0112": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0113": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0114": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0115": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0116": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0117": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0118": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0119": {
+  "verdict": "none",
+  "en": "The same routine in both contexts (DRB erase in the main loop, ISO Mode 04 in TOC1): both store the value ANDed with $80, so the order does not matter.",
+  "ru": "Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен."
+ },
+ "0127": {
+  "verdict": "excluded",
+  "en": "Reset path before the first main loop. The handler needs a complete ISO request, which starts seconds later.",
+  "ru": "Участок сброса до первого основного цикла. Обработчику нужен полный запрос ISO, а он начинается через секунды."
+ },
+ "0128": {
+  "verdict": "excluded",
+  "en": "Reset path before the first main loop. The handler needs a complete ISO request, which starts seconds later.",
+  "ru": "Участок сброса до первого основного цикла. Обработчику нужен полный запрос ISO, а он начинается через секунды."
+ },
+ "014E": {
+  "verdict": "minor",
+  "en": "Confirmed by execution. A reload to $FF by PAI or TIC1 is lost until the next crank event. No effect while the engine turns. Fixed in C4.",
+  "ru": "Подтверждено исполнением. Перезагрузка $FF из PAI или TIC1 теряется до следующего события коленвала. Пока двигатель вращается, последствий нет. Исправлено в C4."
+ },
+ "0409": {
+  "verdict": "none",
+  "en": "Watchdog heartbeat on bit 4 only; TIC1 leaves it set. At worst one edge of the heartbeat is skipped or doubled, and the next pass makes another.",
+  "ru": "Только бит 4, импульс внешнего сторожевого таймера; TIC1 оставляет его установленным. В худшем случае один фронт пропущен или удвоен, следующий проход сделает новый."
+ },
+ "047B": {
+  "verdict": "none",
+  "en": "Not a read-modify-write: the measured time is read with one LDD and the byte is then set to $FF, 'nothing measured'.",
+  "ru": "Это не чтение с обратной записью: измеренное время читается одной LDD, затем байт получает $FF, «измерения нет»."
+ },
+ "048D": {
+  "verdict": "minor",
+  "en": "Confirmed by execution. A reload of the ISO session timer (227 passes of sub-loop A, about 4.9 s) is lost and the old countdown goes on; the next message reloads it. The session can only drop if the reload was lost during the last step.",
+  "ru": "Подтверждено исполнением. Теряется перезагрузка таймера сеанса ISO (227 проходов подцикла A, около 4,9 с), и продолжается старый отсчёт; следующее сообщение перезагрузит его. Сеанс оборвётся, только если потеря пришлась на последний шаг."
+ },
+ "049E": {
+  "verdict": "minor",
+  "en": "Confirmed by execution. The byte mixes main-loop bits 1-3 with the ISO session bit 0 owned by TOC1. A lost start of session lets the DRB code set 7812 baud ($22) under an ISO request, so the scan tool has to connect again; a lost end repairs itself on the next TOC1 pass ($1B52). The main loop writes only when the RPM limit for O2 learning is crossed or once per key cycle at a fault.",
+  "ru": "Подтверждено исполнением. В байте смешаны биты 1-3 основного цикла и бит 0 сеанса ISO, которым владеет TOC1. При потере начала сеанса код DRB ставит скорость 7812 бод ($22) посреди запроса ISO, и сканеру приходится подключаться заново; потерянный конец сеанса восстанавливается на следующем проходе TOC1 ($1B52). Основной цикл пишет сюда только при пересечении предела оборотов для обучения лямбды или один раз за цикл ключа при ошибке."
+ },
+ "1020": {
+  "verdict": "minor",
+  "en": "Actuator test over the DRB link with the engine off, and an ISO tool starting its handshake at the same moment. The ISO line level (OC4 bits) is lost and the tool has to repeat the handshake.",
+  "ru": "Тест исполнительных механизмов по DRB при заглушенном двигателе, и в тот же момент сканер ISO начинает подключение. Теряется уровень линии ISO (биты OC4), и сканеру нужно повторить подключение."
+ },
+ "102B": {
+  "verdict": "none",
+  "en": "The ISO start sets $049E bit 0 many milliseconds before it changes the baud rate ($1C67), and the main loop tests that bit first ($4FE7).",
+  "ru": "Начало сеанса ISO ставит бит 0 в $049E за много миллисекунд до смены скорости ($1C67), а основной цикл сначала проверяет этот бит ($4FE7)."
+ },
+ "102F": {
+  "verdict": "none",
+  "en": "Reading SCDR takes the received byte and writing it sends one: two different registers. DRB and ISO are kept apart by $00D5 bit 7 and $049E bit 0.",
+  "ru": "Чтение SCDR забирает принятый байт, запись отправляет новый: это разные регистры. DRB и ISO разведены битом 7 в $00D5 и битом 0 в $049E."
+ }
+}

@@ -141,11 +141,10 @@ LACD8:
 ; Knock detection: compares the knock sample with the background average (main loop). [reviewed -
 ; data flow]
 ;
-; Knock is declared when KnockVolts exceeds the running average (CalculateAverageKnockVolts_SM) by
-; DLTKNK (vs RPM, MAP above KNKMAP and RPM above KNKRPM). The total retard is limited by RETMAX
-; (vs MAP). The per-cylinder retard itself is updated in the crank interrupt
-; (CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT: rate RTRDRT, recovery INCSRT, limit MAXRTD per cylinder)
-; and its sum also drives the knock enrichment of the fuel (KNNRCH).
+; Builds KnockSensorThreshold from DLTKNK(RPM) plus AverageKnockVolts, saturated at $FF. Sets
+; $00CA to the applied-retard ceiling (RETMAX or KNKLIM, or zero at low RPM). Decrements the
+; shared accumulator $00C9 on the INCSRT counter mask. Crank code performs the actual
+; threshold/gate test.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

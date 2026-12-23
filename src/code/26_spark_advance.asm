@@ -270,13 +270,15 @@ LA8C5:
 ; 1. MaxAdvanceLookup = WOTMRP(RPM, MAPWOT(MAP)).
 ; 2. Wide open throttle (BitFlags65 bit 0): advance = WOTMRP + Temp0. Part throttle: advance =
 ;    HOTMRP + ADOTFN(off-throttle enrichment timer) + Temp0; when MAP is at or above the RPMMAP
-;    switch point, MaxAdvanceLookup is lowered to this value if it is smaller.
+;    switch point, MaxAdvanceLookup is lowered if the unsigned comparison allows it. No separate
+;    reader enforces this variable as a final ignition ceiling.
 ; 3. ADVNGM adds advance from manifold vacuum relative to baro (when BitFlags66 bit 0 is set).
 ; 4. Adaptive retard: (ARRPM + ARMAP) scaled by AdaptiveRetardIndex -> AdaptiveRetardValue_A.
 ; 5. Falls into CheckForOtherRetardFactors: TPS retard (TPSRT1 without / TPSRT2 with adaptive
 ;    retard, inside the MAPLMx / RPMRTx / TPSLMx windows), retard from vehicle speed (RETSPD) and
-;    the delta-RPM (surge) retard, then the minimum-advance clamp (CheckAndSetMinSparkAdvance).
-;    Each addition saturates to a signed byte ($7F / $80).
+;    the delta-RPM (surge) retard, then signed-byte saturation (CheckAndSetMinSparkAdvance). The
+;    actual scheduler clamp follows at $7B7A. Each addition saturates to a signed byte ($7F /
+;    $80).
 ;---------------------------------------------------------------------------------------------------
 LookupNormalAdvance:
         bclr    <BitFlags_AIS,#$04

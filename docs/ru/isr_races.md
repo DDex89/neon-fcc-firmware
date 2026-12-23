@@ -1,98 +1,102 @@
 # Основная программа против обработчиков прерываний: кандидаты в гонки (5007033)
 
-`tools/isr_races.py` ищет неатомарные обращения основной программы к RAM, в которую пишут
-обработчики прерываний. Исходник оригинала в `src/` остаётся точным эталоном: находки записываются
-здесь, исправления делаются в `enhanced/` (OEM Bugfix для ошибок оригинального кода).
+Собирается командой `tools/isr_races.py --docs`; вердикты пишутся вручную в `annotations/isr_races.json`. `src/` остаётся точным
+эталоном: находки записываются здесь, исправления делаются в `enhanced/`.
+
+## Результат
+
+Кандидатов 66, разобраны все: **3 по двум переменным могут влиять на езду**, 25 возможны, но последствия ничтожны или
+исправляются сами, 30 не являются гонками, 8 невозможны, потому что стороны разведены режимом или порядком сброса.
+
+| Переменная | Последствие | Исправление |
+|---|---|---|
+| `KnockRetardSum_AllCyls` $00C9 | Пропадает шаг отката зажигания по детонации | в эксперименте C4 |
+| `Timer_CountdownFromStartRunForAisFeedback` $00B0 | Пропадает задержка перед регулированием холостого хода после пуска | отдельный слой AIS в C4 |
+
+Потерянные обновления с пометкой «подтверждено исполнением» воспроизведены на настоящих командах обеих сторон:
+`node research/tools/probe_fcc_stock_race_candidates.mjs build/5007033.bin`. Это доказывает последовательность команд; как часто до неё
+доходит работающий двигатель, не измерялось.
 
 ## Метод
 
-- Код и точки входа — те же, что находит `tools/gen_source.py`; косвенные вызовы через таблицу
-  указателей, загруженную прямо перед вызовом (например, диспетчер коленвала `ldy
-  #CrankPickupIntrAddressTable / aby / ldy 0,y / jsr 0,y` в Isr_TIC1_CrankEvent), прослеживаются во
-  все размеченные указатели таблицы.
-- Контекст прерывания: код, достижимый из векторов PAI, PAOV, TIC1-3, TOC1, TOC3-5 и TOF. Ловушки,
-  код которых доходит до RESET (SCI, SPI, RTI, IRQ, XIRQ, SWI, ILLOP, COP, CMF, TOC2), перезапускают
-  программу и не учитываются. 68HC11 устанавливает бит I при входе в прерывание и имеет один
-  маскируемый уровень, поэтому обработчики не вытесняются, если сами не выполняют CLI.
-- Бит I в основной программе: поток данных от RESET; SEI и CLI устанавливают и сбрасывают его, TAP
-  делает неизвестным, подпрограмма без SEI, CLI и TAP оставляет его как был.
-- Классы: потерянное обновление (чтение и последующая обратная запись разными инструкциями
-  основной программы, когда прерывание возможно), разорванное чтение (раздельное чтение байтов пары,
-  которую обработчик пишет одной 16-битной записью), разорванная запись (раздельная запись байтов
-  пары, которую обработчик читает как 16 бит). Одиночные инструкции (INC, DEC, BSET, BCLR, 16-битные
-  загрузки и записи) атомарны и не учитываются.
-- Ограничения: индексные обращения к RAM не разрешаются (215 индексных записей в обработчиках), не
-  моделируется владение регистрами ввода-вывода (например, ADCTL) и то, может ли путь обработчика
-  выполниться в этот момент. Каждая строка — кандидат для разбора.
+- Граф вызовов начинается с RESET и векторов прерываний и проходит через все 35 косвенных переходов по их таблицам указателей
+  (`annotations/indirect.json`), включая диспетчер подциклов на $929F.
+- В прерываниях выполняется 4429 команд, в основной программе 12288, часть — и там и там. Остальные 3611 из 20018 в B4CC не
+  выполняются никогда: в основном это мониторы OBD-II, см. [архитектуру](architecture.md).
+- Бит I прослеживается через каждую подпрограмму отдельно для каждого входного состояния. Прервать можно 11280 команд основной программы.
+- Ищутся чтение и последующая запись отдельными командами (потерянное обновление) и 16-битные значения, которые читаются или пишутся
+  половинами (разорванное чтение или запись). Одиночные команды, например INC, BSET или STD, прервать нельзя.
+- Не охвачены: ОЗУ, доступное через индексный регистр (215 таких записей в обработчиках), и владение регистрами ввода-вывода, например ADCTL.
 
-Проверка: утилита находит известное потерянное обновление KnockRetardSum_AllCyls ($00C9) между
-$AD20 и $AD25 против записи в TIC1 на $897C, найденное ранее вручную (эксперимент enhanced C4).
+Первая версия списка не видела подциклов и теряла бит I после части вызовов. В ней было 58 кандидатов.
 
-## Результат на 5007033
+## Кандидаты
 
-20018 instructions; 4212 in interrupt context, 10422 in main context; 58 candidates (5 on I/O registers). Состояние разбора — в последнем столбце; строки без примечания ещё не разобраны.
-
-| Класс | Переменная | Первое обращение | Второе обращение | Обработчики | Разбор |
-|---|---|---|---|---|---|
-| lost update | CurrentAisPosition `$0009` | $3B0B (AIS_Subroutine_12) | $3B13 (AIS_Subroutine_12) | TOC1 | — |
-| lost update | BitFlags049E `$049E` | $4A16 (O2_UsingFeedback) | $4A27 (O2_UsingFeedback) | TOC1 | — |
-| lost update | BitFlags049E `$049E` | $4A22 (O2_UsingFeedback) | $4A27 (O2_UsingFeedback) | TOC1 | — |
-| lost update | BitFlags049E `$049E` | $4A31 (O2_UsingFeedback) | $4A36 (O2_UsingFeedback) | TOC1 | — |
-| lost update | AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge `$00B8` | $4D83 (AdaptiveMemory_UpdateCellIfRequired) | $4D88 (AdaptiveMemory_UpdateCellIfRequired) | TIC1 | Ограничение в основном цикле (LDAA, CBA, STAB при превышении) против увеличения на $88B8: инкремент между ними теряется, только когда ограничение срабатывает. |
-| lost update | DRBSerialMode `$00D5` | $504A (DRBIISerialCommunications_MM) | $504C (DRBIISerialCommunications_MM) | TOC1 | — |
-| lost update | BitFlags62 `$0062` | $5275 (ClearErrorCodes) | $5287 (ClearErrorCodes) | TIC1 | — |
-| lost update | ObdMonStatus_O2Response `$010E` | $5478 (EraseErrorCodes) | $547D (EraseErrorCodes) | TOC1 | — |
-| lost update | ObdMonStatus_Catalyst `$0111` | $5480 (EraseErrorCodes) | $5485 (EraseErrorCodes) | TOC1 | — |
-| lost update | ObdMonStatus_SecondaryAir `$0112` | $5488 (EraseErrorCodes) | $548D (EraseErrorCodes) | TOC1 | — |
-| lost update | ObdMonStatus_O2HeaterUp `$0113` | $5490 (EraseErrorCodes) | $5495 (EraseErrorCodes) | TOC1 | — |
-| lost update | ObdMonStatus_O2HeaterDown `$0114` | $5498 (EraseErrorCodes) | $549D (EraseErrorCodes) | TOC1 | — |
-| lost update | ObdMonStatus_Egr `$0115` | $54A0 (EraseErrorCodes) | $54A5 (EraseErrorCodes) | TOC1 | — |
-| lost update | ObdMonStatus_EvapPurge `$0116` | $54A8 (EraseErrorCodes) | $54AD (EraseErrorCodes) | TOC1 | — |
-| lost update | ObdMonStatus_FuelRich `$0117` | $54B0 (EraseErrorCodes) | $54B5 (EraseErrorCodes) | TOC1 | — |
-| lost update | ObdMonStatus_FuelLean `$0118` | $54B8 (EraseErrorCodes) | $54BD (EraseErrorCodes) | TOC1 | — |
-| lost update | ObdMonStatus_Misfire `$0119` | $54C0 (EraseErrorCodes) | $54C5 (EraseErrorCodes) | TOC1 | — |
-| lost update | ATMOffset `$00D1` | $552D (ActuatorTestMode_MM) | $5538 (ActuatorTestMode_MM) | PAI, TIC1 | — |
-| lost update | LastCamFallingEdgeTime `$0061` | $5747 (MUCK_WITH_CEL) | $579E (MUCK_WITH_CEL) | TIC1 | — |
-| lost update | OutputBits2 `$00EE` | $5753 (MUCK_WITH_CEL) | $5757 (MUCK_WITH_CEL) | TOC1 | — |
-| lost update | FaultList6 `$0021` | $5B48 (ThrowNonCriticalError) | $5B4C (ThrowNonCriticalError) | TOC1 | — |
-| lost update | FaultList7 `$0022` | $5B48 (ThrowNonCriticalError) | $5B4A (ThrowNonCriticalError) | TOC1 | — |
-| lost update | ErrorCodeUpdateKeyOnCount `$0023` | $5B4E (ThrowNonCriticalError) | $5B53 (ThrowNonCriticalError) | TOC1 | — |
-| lost update | ObdDtcCount `$010D` | $5B9C (ThrowNonCriticalError) | $5BA4 (ThrowNonCriticalError) | TOC1 | — |
-| lost update | ErrorCodeUpdateKeyOnCount `$0023` | $5C1A (ThrowNonCriticalError) | $5C2B (ThrowNonCriticalError) | TOC1 | — |
-| lost update | ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR `$005C` | $5E0C (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E17 (UpdateErrorTimersAndPossiblyClearErrors_MM) | TIC1 | — |
-| lost update | ErrorCodeUpdateKeyOnCount3 `$0025` | $5E2A (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E2F (UpdateErrorTimersAndPossiblyClearErrors_MM) | TOC1 | — |
-| lost update | ErrorCodeUpdateKeyOnCount2 `$0024` | $5E35 (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E3A (UpdateErrorTimersAndPossiblyClearErrors_MM) | TOC1 | — |
-| lost update | ErrorCodeUpdateKeyOnCount `$0023` | $5E3C (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E41 (UpdateErrorTimersAndPossiblyClearErrors_MM) | TOC1 | — |
-| lost update | ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR `$005C` | $5FC5 (ResetErrorCodeIfTimerExpired) | $5FD4 (ResetErrorCodeIfTimerExpired) | TIC1 | — |
-| lost update | ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR `$005C` | $5FCE (ResetErrorCodeIfTimerExpired) | $5FD4 (ResetErrorCodeIfTimerExpired) | TIC1 | — |
-| lost update | DRBPointer1 `$00D2` | $67FA (AltSerialComsRoutine) | $6802 (AltSerialComsRoutine) | PAI, TIC1 | — |
-| lost update | Var_0039 `$0039` | $9225 (StoreMAPVoltsAndCalcMAPValue) | $9229 (StoreMAPVoltsAndCalcMAPValue) | TIC1 | В основном цикле LDAA/ADDA #2/STAA против записей в прерывании коленвала на $7DCD и $8CA9. |
-| lost update | ISO_ErrorBitRegisterStored4 `$0127` | $9238 (StoreMAPVoltsAndCalcMAPValue) | $923D (StoreMAPVoltsAndCalcMAPValue) | TOC1 | — |
-| lost update | Var_0128 `$0128` | $9240 (StoreMAPVoltsAndCalcMAPValue) | $9245 (StoreMAPVoltsAndCalcMAPValue) | TOC1 | — |
-| lost update | IODev_0409 `$0409` | $92E6 (MainSubLoop) | $92EB (MainSubLoop) | TIC1 | — |
-| lost update | KnockRetardSum_AllCyls `$00C9` | $AD20 (CalculateKnockRetard_MM) | $AD25 (CalculateKnockRetard_MM) | TIC1 | Подтверждено (известно): уменьшение в основном цикле против увеличения в TIC1 на $897C; исправлено в эксперименте C4 ($B516, OEM bugfix). |
-| lost update | Timer_CountdownFromStartRunForAisFeedback `$00B0` | $B14A (ControlCruiseServo1_MM) | $B16C (ControlCruiseServo1_MM) | TIC1 | Тот же шаблон: обратный отсчёт в основном цикле (LDAA ... DECA, STAA) против записи в прерывании коленвала на $83C8. |
-| lost update | Timer_CountdownFromStartRunForAisFeedback `$00B0` | $B169 (ControlCruiseServo1_MM) | $B16C (ControlCruiseServo1_MM) | TIC1 | Тот же шаблон: обратный отсчёт в основном цикле (LDAA ... DECA, STAA) против записи в прерывании коленвала на $83C8. |
-| lost update | BitFlags049E `$049E` | $E2F6 (SomethingWithAmbientSensor_SM) | $E2FB (SomethingWithAmbientSensor_SM) | TOC1 | — |
-| lost update | VehicleSpeed_HB `$0049` | $F560 (CODEf101) | $F564 (CODEf101) | TIC2, TOC1 | Два писателя: основной цикл записывает отфильтрованное значение через STD, TIC2 ($B07F) и TOC1 ($130A) тоже пишут; прежде чем называть это гонкой, нужно выяснить, чья это переменная. |
-| lost update | VehicleSpeed_LB `$004A` | $F560 (CODEf101) | $F564 (CODEf101) | TIC2, TOC1 | См. VehicleSpeed_HB. |
-| lost update | CrankActivityTimer `$014E` | $F88C (IncrementLoopCounters_MM) | $F892 (IncrementLoopCounters_MM) | PAI, TIC1 | Тот же шаблон, что у $C9: в основном цикле LDAA/DECA/STAA против перезагрузки $FF в Isr_PAI_CamPhase ($7930) и Isr_TIC1_CrankEvent ($7A87). Перезагрузка между ними теряется до следующего события; пока двигатель вращается, следующее событие перезагружает таймер снова. |
-| lost update | IODev_0409 `$0409` | $FBD5 (ResetCOPTimer) | $FBDA (ResetCOPTimer) | TIC1 | — |
-| torn read | KeyOnOrEngineRunningTime `$00B1` | $1A48 (ControlAsdRelay_MM) | $1AB0 (ControlAsdRelay_MM) | TIC1 | Разорванное чтение возможно, только если $00B1/$00B2 — одно 16-битное значение: обработчик пишет их одной STD на $83C3, а основной цикл может читать две независимые байтовые переменные. Не разобрано. |
-| torn read | KeyOnOrEngineRunningTime `$00B1` | $347D (CalculateTargetIdleSpeed_MM) | $34BE (CalculateTargetIdleSpeed_MM) | TIC1 | Разорванное чтение возможно, только если $00B1/$00B2 — одно 16-битное значение: обработчик пишет их одной STD на $83C3, а основной цикл может читать две независимые байтовые переменные. Не разобрано. |
-| torn read | KeyOnOrEngineRunningTime `$00B1` | $3795 (CalculateAISPosition3) | $37CE (MultiplyTempvar1ByA_Unsign_A) | TIC1 | Разорванное чтение возможно, только если $00B1/$00B2 — одно 16-битное значение: обработчик пишет их одной STD на $83C3, а основной цикл может читать две независимые байтовые переменные. Не разобрано. |
-| torn read | KeyOnOrEngineRunningTime `$00B1` | $3A33 (AIS_Subroutine_12) | $3A5E (AIS_Subroutine_12) | TIC1 | Разорванное чтение возможно, только если $00B1/$00B2 — одно 16-битное значение: обработчик пишет их одной STD на $83C3, а основной цикл может читать две независимые байтовые переменные. Не разобрано. |
-| torn read | FaultList6 `$0021` | $5B40 (ThrowNonCriticalError) | $5B44 (ThrowNonCriticalError) | TOC1 | — |
-| torn read | FaultList6 `$0021` | $5E22 (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E31 (UpdateErrorTimersAndPossiblyClearErrors_MM) | TOC1 | — |
-| torn read | KeyOnOrEngineRunningTime `$00B1` | $6608 (VerifyOperationOfThermostat_MM) | $6613 (VerifyOperationOfThermostat_MM) | TIC1 | Разорванное чтение возможно, только если $00B1/$00B2 — одно 16-битное значение: обработчик пишет их одной STD на $83C3, а основной цикл может читать две независимые байтовые переменные. Не разобрано. |
-| torn read | KeyOnOrEngineRunningTime `$00B1` | $6636 (VerifyOperationOfASDRelayAndO2Sensor_MM) | $6658 (VerifyOperationOfASDRelayAndO2Sensor_MM) | TIC1 | Разорванное чтение возможно, только если $00B1/$00B2 — одно 16-битное значение: обработчик пишет их одной STD на $83C3, а основной цикл может читать две независимые байтовые переменные. Не разобрано. |
-| torn read | KeyOnOrEngineRunningTime `$00B1` | $6DF6 (TransFuel_CalculateDecreasingMAPTransientFuel) | $6E30 (TransFuel_CalculateDecreasingMAPTransientFuel) | TIC1 | Разорванное чтение возможно, только если $00B1/$00B2 — одно 16-битное значение: обработчик пишет их одной STD на $83C3, а основной цикл может читать две независимые байтовые переменные. Не разобрано. |
-| lost update | BAUD `$102B` | $4FEE (DRBIISerialCommunications_MM) | $4FF9 (DRBIISerialCommunications_MM) | TOC1 | I/O register |
-| lost update | SCDR `$102F` | $501F (DRBIISerialCommunications_MM) | $5022 (DRBIISerialCommunications_MM) | TOC1 | I/O register |
-| lost update | SCDR `$102F` | $67D8 (AltSerialComsRoutine) | $67E0 (AltSerialComsRoutine) | TOC1 | I/O register |
-| lost update | SCDR `$102F` | $6D24 (CODE6cc4) | $6D29 (CODE6cc4) | TOC1 | I/O register |
-| lost update | SCDR `$102F` | $6D5F (EchoSerialData) | $6D62 (EchoSerialData) | TOC1 | I/O register |
-
-```sh
-python3 tools/isr_races.py [--rom roms/5007033.bin] [--json out.json]
-```
+| Класс | Переменная | Первое обращение | Второе обращение | Обработчики | Вердикт | Разбор |
+|---|---|---|---|---|---|---|
+| потерянное обновление | Timer_CountdownFromStartRunForAisFeedback `$00B0` | $B14A (ControlCruiseServo1_MM) | $B16C (ControlCruiseServo1_MM) | TIC1 | **реальная** | Подтверждено исполнением. Если переход от пуска к работе ($83C8) попадает внутрь отсчёта, пропадает задержка перед регулированием холостого хода, и шаговый мотор начинает поправку сразу. Один шанс на пуск, окно в несколько микросекунд. Исправление готово отдельным слоем AIS в C4. |
+| потерянное обновление | Timer_CountdownFromStartRunForAisFeedback `$00B0` | $B169 (ControlCruiseServo1_MM) | $B16C (ControlCruiseServo1_MM) | TIC1 | **реальная** | Подтверждено исполнением. Если переход от пуска к работе ($83C8) попадает внутрь отсчёта, пропадает задержка перед регулированием холостого хода, и шаговый мотор начинает поправку сразу. Один шанс на пуск, окно в несколько микросекунд. Исправление готово отдельным слоем AIS в C4. |
+| потерянное обновление | KnockRetardSum_AllCyls `$00C9` | $AD20 (CalculateKnockRetard_MM) | $AD25 (CalculateKnockRetard_MM) | TIC1 | **реальная** | Подтверждено исполнением. Основной цикл снимает шаг отката по детонации, а TIC1 в это время добавляет шаг ($897C); добавленный откат пропадает. Единственная подтверждённая гонка, влияющая на зажигание. Исправлено в эксперименте C4 ($B516). |
+| потерянное обновление | CurrentAisPosition `$0009` | $3B0B (AIS_Subroutine_12) | $3B13 (AIS_Subroutine_12) | TOC1 | незначительная | Подтверждено исполнением. При повторном обнулении шагового мотора ($3B03) TOC1 может сдвинуть его на шаг между записями в $00BD и $0009; положение ошибается на один шаг до следующего обучения. Окно три такта раз в 128 проходов и только при нулевом задании. |
+| потерянное обновление | FaultList6 `$0021` | $5B48 (ThrowNonCriticalError) | $5B4C (ThrowNonCriticalError) | TOC1 | незначительная | То же условие, что у $010D: стирание сканером в микросекунды сдвига списка ошибок. Стёртая запись может вернуться в список DRB; повторное стирание её убирает. |
+| потерянное обновление | FaultList7 `$0022` | $5B48 (ThrowNonCriticalError) | $5B4A (ThrowNonCriticalError) | TOC1 | незначительная | То же условие, что у $010D: стирание сканером в микросекунды сдвига списка ошибок. Стёртая запись может вернуться в список DRB; повторное стирание её убирает. |
+| потерянное обновление | ErrorCodeUpdateKeyOnCount `$0023` | $5E3C (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E41 (UpdateErrorTimersAndPossiblyClearErrors_MM) | TOC1 | незначительная | То же условие, что у $010D. Счётчик возраста ошибки продолжает со старого значения, а не с нуля. |
+| потерянное обновление | ErrorCodeUpdateKeyOnCount2 `$0024` | $5E35 (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E3A (UpdateErrorTimersAndPossiblyClearErrors_MM) | TOC1 | незначительная | То же условие, что у $010D. Счётчик возраста ошибки продолжает со старого значения, а не с нуля. |
+| потерянное обновление | ErrorCodeUpdateKeyOnCount3 `$0025` | $5E2A (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E2F (UpdateErrorTimersAndPossiblyClearErrors_MM) | TOC1 | незначительная | То же условие, что у $010D. Счётчик возраста ошибки продолжает со старого значения, а не с нуля. |
+| потерянное обновление | ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR `$005C` | $5E0C (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E17 (UpdateErrorTimersAndPossiblyClearErrors_MM) | TIC1 | незначительная | Подтверждено исполнением. Общий для основного цикла и TIC1 (код 8). Теряется один шаг таймера, который снимает исчезнувшую ошибку, и она снимается на шаг позже или раньше. |
+| потерянное обновление | ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR `$005C` | $5FC5 (ResetErrorCodeIfTimerExpired) | $5FD4 (ResetErrorCodeIfTimerExpired) | TIC1 | незначительная | Подтверждено исполнением. Общий для основного цикла и TIC1 (код 8). Теряется один шаг таймера, который снимает исчезнувшую ошибку, и она снимается на шаг позже или раньше. |
+| потерянное обновление | ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR `$005C` | $5FCE (ResetErrorCodeIfTimerExpired) | $5FD4 (ResetErrorCodeIfTimerExpired) | TIC1 | незначительная | Подтверждено исполнением. Общий для основного цикла и TIC1 (код 8). Теряется один шаг таймера, который снимает исчезнувшую ошибку, и она снимается на шаг позже или раньше. |
+| потерянное обновление | LastCamFallingEdgeTime `$0061` | $5747 (MUCK_WITH_CEL) | $579E (MUCK_WITH_CEL) | TIC1 | незначительная | Использование байта при заглушенном двигателе: состояние лампы, мигающей кодами ошибок. Первое событие коленвала прекращает этот режим ($793C, $7A93); в худшем случае неверен первый период распредвала при прокрутке. |
+| потерянное обновление | AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge `$00B8` | $4D83 (AdaptiveMemory_UpdateCellIfRequired) | $4D88 (AdaptiveMemory_UpdateCellIfRequired) | TIC1 | незначительная | Ограничение до 8 или 9 затирает инкремент, только когда таймер уже достиг предела, так что результат тот же. Разница возможна лишь при переходе через $FF, до которого нормальная работа не доходит. |
+| потерянное обновление | OutputBits2 `$00EE` | $5753 (MUCK_WITH_CEL) | $5757 (MUCK_WITH_CEL) | TOC1 | незначительная | Зажигание включено, двигатель стоит, лампа мигает кодами, и в тот же момент сканер стирает ошибки: теряется бит лампы заряда, поставленный на $54E0, до следующей записи логикой ламп. |
+| потерянное обновление | Var_00F3 `$00F3` | $81ED (CODE8059_MM) | $81FA (CODE8059_MM) | PAI, TIC1 | незначительная | Подтверждено исполнением для отметки потери синхронизации (бит 7, $7A55). Запись идёт, только когда баланс распредвала и коленвала уже вышел за пределы и ошибка датчика уже накапливается; теряется одна отметка для P1391. |
+| потерянное обновление | ObdDtcCount `$010D` | $5B9C (ThrowNonCriticalError) | $5BA4 (ThrowNonCriticalError) | TOC1 | незначительная | Подтверждено исполнением. Стирание сканером (ISO Mode 04, $20AC) между чтением и записью возвращает старый счётчик, а на $5BA9 — старые биты одного байта карты ошибок. Нужно стирание в те же микросекунды, когда записывается новая ошибка; повторное стирание всё очищает. |
+| потерянное обновление | CrankActivityTimer `$014E` | $F88C (IncrementLoopCounters_MM) | $F892 (IncrementLoopCounters_MM) | PAI, TIC1 | незначительная | Подтверждено исполнением. Перезагрузка $FF из PAI или TIC1 теряется до следующего события коленвала. Пока двигатель вращается, последствий нет. Исправлено в C4. |
+| потерянное обновление | IsoTimer `$048D` | $1E0E (DecrementCounter048D_SM) | $1E14 (DecrementCounter048D_SM) | TOC1 | незначительная | Подтверждено исполнением. Теряется перезагрузка таймера сеанса ISO (227 проходов подцикла A, около 4,9 с), и продолжается старый отсчёт; следующее сообщение перезагрузит его. Сеанс оборвётся, только если потеря пришлась на последний шаг. |
+| потерянное обновление | BitFlags049E `$049E` | $4A16 (O2_UsingFeedback) | $4A27 (O2_UsingFeedback) | TOC1 | незначительная | Подтверждено исполнением. В байте смешаны биты 1-3 основного цикла и бит 0 сеанса ISO, которым владеет TOC1. При потере начала сеанса код DRB ставит скорость 7812 бод ($22) посреди запроса ISO, и сканеру приходится подключаться заново; потерянный конец сеанса восстанавливается на следующем проходе TOC1 ($1B52). Основной цикл пишет сюда только при пересечении предела оборотов для обучения лямбды или один раз за цикл ключа при ошибке. |
+| потерянное обновление | BitFlags049E `$049E` | $4A22 (O2_UsingFeedback) | $4A27 (O2_UsingFeedback) | TOC1 | незначительная | Подтверждено исполнением. В байте смешаны биты 1-3 основного цикла и бит 0 сеанса ISO, которым владеет TOC1. При потере начала сеанса код DRB ставит скорость 7812 бод ($22) посреди запроса ISO, и сканеру приходится подключаться заново; потерянный конец сеанса восстанавливается на следующем проходе TOC1 ($1B52). Основной цикл пишет сюда только при пересечении предела оборотов для обучения лямбды или один раз за цикл ключа при ошибке. |
+| потерянное обновление | BitFlags049E `$049E` | $4A31 (O2_UsingFeedback) | $4A36 (O2_UsingFeedback) | TOC1 | незначительная | Подтверждено исполнением. В байте смешаны биты 1-3 основного цикла и бит 0 сеанса ISO, которым владеет TOC1. При потере начала сеанса код DRB ставит скорость 7812 бод ($22) посреди запроса ISO, и сканеру приходится подключаться заново; потерянный конец сеанса восстанавливается на следующем проходе TOC1 ($1B52). Основной цикл пишет сюда только при пересечении предела оборотов для обучения лямбды или один раз за цикл ключа при ошибке. |
+| потерянное обновление | BitFlags049E `$049E` | $65CD (CheckSpeedAndSomething_SM) | $65F7 (CheckSpeedAndSomething_SM) | TOC1 | незначительная | Подтверждено исполнением. В байте смешаны биты 1-3 основного цикла и бит 0 сеанса ISO, которым владеет TOC1. При потере начала сеанса код DRB ставит скорость 7812 бод ($22) посреди запроса ISO, и сканеру приходится подключаться заново; потерянный конец сеанса восстанавливается на следующем проходе TOC1 ($1B52). Основной цикл пишет сюда только при пересечении предела оборотов для обучения лямбды или один раз за цикл ключа при ошибке. |
+| потерянное обновление | BitFlags049E `$049E` | $65F2 (CheckSpeedAndSomething_SM) | $65F7 (CheckSpeedAndSomething_SM) | TOC1 | незначительная | Подтверждено исполнением. В байте смешаны биты 1-3 основного цикла и бит 0 сеанса ISO, которым владеет TOC1. При потере начала сеанса код DRB ставит скорость 7812 бод ($22) посреди запроса ISO, и сканеру приходится подключаться заново; потерянный конец сеанса восстанавливается на следующем проходе TOC1 ($1B52). Основной цикл пишет сюда только при пересечении предела оборотов для обучения лямбды или один раз за цикл ключа при ошибке. |
+| потерянное обновление | BitFlags049E `$049E` | $E2F6 (SomethingWithAmbientSensor_SM) | $E2FB (SomethingWithAmbientSensor_SM) | TOC1 | незначительная | Подтверждено исполнением. В байте смешаны биты 1-3 основного цикла и бит 0 сеанса ISO, которым владеет TOC1. При потере начала сеанса код DRB ставит скорость 7812 бод ($22) посреди запроса ISO, и сканеру приходится подключаться заново; потерянный конец сеанса восстанавливается на следующем проходе TOC1 ($1B52). Основной цикл пишет сюда только при пересечении предела оборотов для обучения лямбды или один раз за цикл ключа при ошибке. |
+| потерянное обновление | TCTL1 `$1020` | $558B (ATM_ASDRelay) | $5592 (ATM_ASDRelay) | TOC1 | незначительная | Тест исполнительных механизмов по DRB при заглушенном двигателе, и в тот же момент сканер ISO начинает подключение. Теряется уровень линии ISO (биты OC4), и сканеру нужно повторить подключение. |
+| потерянное обновление | TCTL1 `$1020` | $55A5 (ATM_ASDRelay) | $55AC (ATM_ASDRelay) | TOC1 | незначительная | Тест исполнительных механизмов по DRB при заглушенном двигателе, и в тот же момент сканер ISO начинает подключение. Теряется уровень линии ISO (биты OC4), и сканеру нужно повторить подключение. |
+| потерянное обновление | TCTL1 `$1020` | $561A (ATM_AllSolenoidsRelays) | $5621 (ATM_AllSolenoidsRelays) | TOC1 | незначительная | Тест исполнительных механизмов по DRB при заглушенном двигателе, и в тот же момент сканер ISO начинает подключение. Теряется уровень линии ISO (биты OC4), и сканеру нужно повторить подключение. |
+| потерянное обновление | Var_0039 `$0039` | $9225 (StoreMAPVoltsAndCalcMAPValue) | $9229 (StoreMAPVoltsAndCalcMAPValue) | TIC1 | невозможна | Участок сброса до первого основного цикла. Обработчику нужна синхронизация по коленвалу, а она занимает много событий после сброса. |
+| потерянное обновление | VehicleSpeed_HB `$0049` | $F560 (CODEf101) | $F564 (CODEf101) | TIC2, TOC1 | невозможна | Два способа расчёта скорости, выбор по биту 4 в $0073: при сброшенном основной цикл считает по периоду импульса ($F521), при установленном TIC2 прибавляет, а TOC1 убавляет. Это не чтение с обратной записью: старое значение нужно только для ускорения. |
+| потерянное обновление | VehicleSpeed_LB `$004A` | $F560 (CODEf101) | $F564 (CODEf101) | TIC2, TOC1 | невозможна | Два способа расчёта скорости, выбор по биту 4 в $0073: при сброшенном основной цикл считает по периоду импульса ($F521), при установленном TIC2 прибавляет, а TOC1 убавляет. Это не чтение с обратной записью: старое значение нужно только для ускорения. |
+| потерянное обновление | BitFlags62 `$0062` | $5275 (ClearErrorCodes) | $5287 (ClearErrorCodes) | TIC1 | невозможна | Использование байта при заглушенном двигателе: стирание по DRB ждёт здесь, только если импульсов распредвала нет $50 переполнений таймера. При прокрутке байт — младшая половина времени фронта распредвала. |
+| потерянное обновление | DRBPointer1 `$00D2` | $67FA (AltSerialComsRoutine) | $6802 (AltSerialComsRoutine) | PAI, TIC1 | невозможна | Обработчик обнуляет $00D2, только когда там $0A; этот отсчёт идёт от $52 до $20. |
+| потерянное обновление | DRBSerialMode `$00D5` | $504A (DRBIISerialCommunications_MM) | $504C (DRBIISerialCommunications_MM) | TOC1 | невозможна | Основной цикл попадает сюда только при сброшенных битах 6-7 ($4FE3); обработчик пишет только при установленном бите 7 ($144B). |
+| потерянное обновление | ISO_ErrorBitRegisterStored4 `$0127` | $9238 (StoreMAPVoltsAndCalcMAPValue) | $923D (StoreMAPVoltsAndCalcMAPValue) | TOC1 | невозможна | Участок сброса до первого основного цикла. Обработчику нужен полный запрос ISO, а он начинается через секунды. |
+| потерянное обновление | Var_0128 `$0128` | $9240 (StoreMAPVoltsAndCalcMAPValue) | $9245 (StoreMAPVoltsAndCalcMAPValue) | TOC1 | невозможна | Участок сброса до первого основного цикла. Обработчику нужен полный запрос ISO, а он начинается через секунды. |
+| разорванное чтение | FaultList6 `$0021` | $5B40 (ThrowNonCriticalError) | $5B44 (ThrowNonCriticalError) | TOC1 | не гонка | Две отдельные записи списка сравниваются по очереди, это не 16-битное значение. |
+| разорванное чтение | FaultList6 `$0021` | $5E22 (UpdateErrorTimersAndPossiblyClearErrors_MM) | $5E31 (UpdateErrorTimersAndPossiblyClearErrors_MM) | TOC1 | не гонка | Две отдельные записи списка проверяются по очереди, это не 16-битное значение. |
+| потерянное обновление | ErrorCodeUpdateKeyOnCount `$0023` | $5B4E (ThrowNonCriticalError) | $5B53 (ThrowNonCriticalError) | TOC1 | не гонка | Это не чтение с обратной записью: $0023 копируется в $0024, затем обнуляется. Обработчик стирания обнуляет оба. |
+| потерянное обновление | ErrorCodeUpdateKeyOnCount `$0023` | $5C1A (ThrowNonCriticalError) | $5C2B (ThrowNonCriticalError) | TOC1 | не гонка | Это не чтение с обратной записью: счётчик проверяется, затем обнуляется. |
+| разорванное чтение | KeyOnOrEngineRunningTime `$00B1` | $1A48 (ControlAsdRelay_MM) | $1AB0 (ControlAsdRelay_MM) | TIC1 | не гонка | Два отдельных счётчика: $00B2 считает проходы, $00B1 — его переполнения. Здесь один сравнивается со временем, а другой лишь выбирает каждый n-й проход; вместе они не складываются. Там, где нужны оба, их читает одна LDD ($5D65). |
+| разорванное чтение | KeyOnOrEngineRunningTime `$00B1` | $347D (CalculateTargetIdleSpeed_MM) | $34BE (CalculateTargetIdleSpeed_MM) | TIC1 | не гонка | Два отдельных счётчика: $00B2 считает проходы, $00B1 — его переполнения. Здесь один сравнивается со временем, а другой лишь выбирает каждый n-й проход; вместе они не складываются. Там, где нужны оба, их читает одна LDD ($5D65). |
+| разорванное чтение | KeyOnOrEngineRunningTime `$00B1` | $3795 (CalculateAISPosition3) | $37CE (MultiplyTempvar1ByA_Unsign_A) | TIC1 | не гонка | Два отдельных счётчика: $00B2 считает проходы, $00B1 — его переполнения. Здесь один сравнивается со временем, а другой лишь выбирает каждый n-й проход; вместе они не складываются. Там, где нужны оба, их читает одна LDD ($5D65). |
+| разорванное чтение | KeyOnOrEngineRunningTime `$00B1` | $3A33 (AIS_Subroutine_12) | $3A5E (AIS_Subroutine_12) | TIC1 | не гонка | Два отдельных счётчика: $00B2 считает проходы, $00B1 — его переполнения. Здесь один сравнивается со временем, а другой лишь выбирает каждый n-й проход; вместе они не складываются. Там, где нужны оба, их читает одна LDD ($5D65). |
+| разорванное чтение | KeyOnOrEngineRunningTime `$00B1` | $6608 (VerifyOperationOfThermostat_MM) | $6613 (VerifyOperationOfThermostat_MM) | TIC1 | не гонка | Два отдельных счётчика: $00B2 считает проходы, $00B1 — его переполнения. Здесь один сравнивается со временем, а другой лишь выбирает каждый n-й проход; вместе они не складываются. Там, где нужны оба, их читает одна LDD ($5D65). |
+| разорванное чтение | KeyOnOrEngineRunningTime `$00B1` | $6636 (VerifyOperationOfASDRelayAndO2Sensor_MM) | $6658 (VerifyOperationOfASDRelayAndO2Sensor_MM) | TIC1 | не гонка | Два отдельных счётчика: $00B2 считает проходы, $00B1 — его переполнения. Здесь один сравнивается со временем, а другой лишь выбирает каждый n-й проход; вместе они не складываются. Там, где нужны оба, их читает одна LDD ($5D65). |
+| разорванное чтение | KeyOnOrEngineRunningTime `$00B1` | $6DF6 (TransFuel_CalculateDecreasingMAPTransientFuel) | $6E30 (TransFuel_CalculateDecreasingMAPTransientFuel) | TIC1 | не гонка | Два отдельных счётчика: $00B2 считает проходы, $00B1 — его переполнения. Здесь один сравнивается со временем, а другой лишь выбирает каждый n-й проход; вместе они не складываются. Там, где нужны оба, их читает одна LDD ($5D65). |
+| потерянное обновление | ATMOffset `$00D1` | $552D (ActuatorTestMode_MM) | $5538 (ActuatorTestMode_MM) | PAI, TIC1 | не гонка | Обе стороны записывают ноль. |
+| потерянное обновление | ObdMonStatus_O2Response `$010E` | $5478 (EraseErrorCodes) | $547D (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | ObdMonStatus_Catalyst `$0111` | $5480 (EraseErrorCodes) | $5485 (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | ObdMonStatus_SecondaryAir `$0112` | $5488 (EraseErrorCodes) | $548D (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | ObdMonStatus_O2HeaterUp `$0113` | $5490 (EraseErrorCodes) | $5495 (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | ObdMonStatus_O2HeaterDown `$0114` | $5498 (EraseErrorCodes) | $549D (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | ObdMonStatus_Egr `$0115` | $54A0 (EraseErrorCodes) | $54A5 (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | ObdMonStatus_EvapPurge `$0116` | $54A8 (EraseErrorCodes) | $54AD (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | ObdMonStatus_FuelRich `$0117` | $54B0 (EraseErrorCodes) | $54B5 (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | ObdMonStatus_FuelLean `$0118` | $54B8 (EraseErrorCodes) | $54BD (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | ObdMonStatus_Misfire `$0119` | $54C0 (EraseErrorCodes) | $54C5 (EraseErrorCodes) | TOC1 | не гонка | Одна и та же подпрограмма в обоих контекстах (стирание по DRB в основном цикле, ISO Mode 04 в TOC1): обе записывают значение с маской $80, поэтому порядок не важен. |
+| потерянное обновление | IODev_0409 `$0409` | $92E6 (MainSubLoop) | $92EB (MainSubLoop) | TIC1 | не гонка | Только бит 4, импульс внешнего сторожевого таймера; TIC1 оставляет его установленным. В худшем случае один фронт пропущен или удвоен, следующий проход сделает новый. |
+| потерянное обновление | IODev_0409 `$0409` | $FBD5 (ResetCOPTimer) | $FBDA (ResetCOPTimer) | TIC1 | не гонка | Только бит 4, импульс внешнего сторожевого таймера; TIC1 оставляет его установленным. В худшем случае один фронт пропущен или удвоен, следующий проход сделает новый. |
+| потерянное обновление | Crank_047B `$047B` | $8127 (CODE8059_MM) | $81C7 (CODE8059_MM) | PAOV, TIC1 | не гонка | Это не чтение с обратной записью: измеренное время читается одной LDD, затем байт получает $FF, «измерения нет». |
+| потерянное обновление | BAUD `$102B` | $4FEE (DRBIISerialCommunications_MM) | $4FF9 (DRBIISerialCommunications_MM) | TOC1 | не гонка | Начало сеанса ISO ставит бит 0 в $049E за много миллисекунд до смены скорости ($1C67), а основной цикл сначала проверяет этот бит ($4FE7). |
+| потерянное обновление | SCDR `$102F` | $501F (DRBIISerialCommunications_MM) | $5022 (DRBIISerialCommunications_MM) | TOC1 | не гонка | Чтение SCDR забирает принятый байт, запись отправляет новый: это разные регистры. DRB и ISO разведены битом 7 в $00D5 и битом 0 в $049E. |
+| потерянное обновление | SCDR `$102F` | $67D8 (AltSerialComsRoutine) | $67E0 (AltSerialComsRoutine) | TOC1 | не гонка | Чтение SCDR забирает принятый байт, запись отправляет новый: это разные регистры. DRB и ISO разведены битом 7 в $00D5 и битом 0 в $049E. |
+| потерянное обновление | SCDR `$102F` | $6D24 (CODE6cc4) | $6D29 (CODE6cc4) | TOC1 | не гонка | Чтение SCDR забирает принятый байт, запись отправляет новый: это разные регистры. DRB и ISO разведены битом 7 в $00D5 и битом 0 в $049E. |
+| потерянное обновление | SCDR `$102F` | $6D5F (EchoSerialData) | $6D62 (EchoSerialData) | TOC1 | не гонка | Чтение SCDR забирает принятый байт, запись отправляет новый: это разные регистры. DRB и ISO разведены битом 7 в $00D5 и битом 0 в $049E. |

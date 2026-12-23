@@ -89,12 +89,11 @@ Trap_TOC2:
 ;
 ; Common trap handler; the IRQ pin itself enters here with cause code $80. [reviewed]
 ;
-; ORs the cause bit into BYTE00 and copies a word from the interrupt stack frame (intended as the
-; interrupted program counter) to BYTE01/BYTE02, so the fault can be read out later. It then
-; resets the stack and repeats the hardware initialisation of ResetInterrupt; because RAM is not
-; cleared on this path, the warm-start check keeps adaptive memory and fault codes. (The original
-; disassembly called this routine "Interrupt_CrankSensor_Signal"; the crank sensor is handled by
-; Isr_TIC1_CrankEvent.)
+; ORs the cause into BYTE00. TSX sets X=SP+1; LDD 08,X reads the saved PCL and adjacent byte, not
+; full PC, for a standard 9-byte interrupt frame. COP/clock reset entries have no ordinary
+; interrupt frame. Resets SP and enters common init; warm retention requires existing
+; BYTE03=$AAA5, without computing the checksum. The crank sensor is handled by
+; Isr_TIC1_CrankEvent.
 ;---------------------------------------------------------------------------------------------------
 Trap_IRQ:
         ldab    #$80

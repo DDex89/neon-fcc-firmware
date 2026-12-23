@@ -1578,8 +1578,8 @@ L83E1:
 ;   Isr_TOC4_KnockSample reads the sensor when it expires.
 ; - Forces the coil output of the active pair through CFORC (FOC3 or FOC5, chosen by SyncFlags74
 ;   bit 0) when BitFlags71 bit 1 requests it.
-; - Calculates the running fuel (MAPHI, PRTTBL, modifiers, transient factors), the per-cylinder
-;   knock retard (KNKMAP, KNKRPM, MAXRTD, RTRDRT) and writes the injector pulse-width registers.
+; - Calculates the running fuel (MAPHI, PRTTBL, modifiers, transient factors), the shared knock
+;   retard (KNKMAP, KNKRPM, MAXRTD, RTRDRT) and writes the injector pulse-width registers.
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_CalculateFuel:
         bclr    <SyncFlags75,#$08
@@ -2298,12 +2298,13 @@ L891A:
 ;---------------------------------------------------------------------------------------------------
 ; CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT  ($8926)
 ;
-; Per-cylinder knock retard update in the crank interrupt (part of the phase-3 code path).
-; [reviewed - data flow]
+; Shared knock-retard accumulator update in the crank interrupt (phase 3). [reviewed - data flow]
 ;
-; Increases the retard of the cylinder that knocked at RTRDRT, lets it recover otherwise (INCSRT,
-; INNBNK / INNBSK factors) and limits it per cylinder with MAXRTD (vs MAP). This code shares the
-; crank-synchronous path with the running fuel calculation.
+; Tests KNKMAP, KNKRPM, throttle and sensor voltage excess. RTRDRT uses the excess voltage;
+; INNBNK/INNBSK scale the increment. MAXRTD caps $00C9, and the scheduler subtracts
+; min($00C9,$00CA). No independent cylinder accumulator is demonstrated. Recovery occurs in the
+; main loop via INCSRT. This code shares the crank-synchronous path with the running fuel
+; calculation.
 ;---------------------------------------------------------------------------------------------------
 CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT:
         bset    <Var_005B,#$01
@@ -2521,9 +2522,9 @@ L8A93:
 ;
 ; Speed-density calculation:
 ; 1. MAP is rescaled through MAPHI to the row coordinate of the 3D tables (MAPRescaledfor3D).
-; 2. Temp5 = (MAP - MAPMIN) x DFPART / 2: air mass proportional to manifold pressure.
-; 3. PRTTBL (RPM x MAP, 3D) adds a volumetric-efficiency style correction: base = Temp5 + Temp5 x
-;    PRTTBL / 256 (saturated at $FFFF) -> BaseInjectorPulsewidthX.
+; 2. T = max(MAP - MAPMIN, 0) x DFPART; Temp5 = floor(T/2). The full T is saved on the stack.
+; 3. PRTTBL (RPM x MAP, 3D) adds a correction to the half-product: base = min(65535, Temp5 +
+;    round(T x PRTTBL / 256)) -> BaseInjectorPulsewidthX.
 ; 4. The throttle-enrichment factor (part throttle / WOT blend, scaled by WOTMUL) is combined with
 ;    BaseFuelModifier, then multiplied by SumOfFuelModifiers (temperature, barometric, charge-air,
 ;    closed-loop and adaptive corrections) and by the base pulse width.
@@ -2569,7 +2570,7 @@ L8AD1:
 L8AD3:
         std     <BaseInjectorPulsewidthX
         ldaa    <ThrottleEnrichmentFactor
-        ldab    >WOTMUL_MultiplierForWOTENR          ; WOTMUL: WOT Factor multiplier
+        ldab    >WOTMUL_MultiplierForWOTENR          ; WOTMUL: Subtracts round(ThrottleEnrichmentFactor x WOTMUL / 256) from BaseFuel
         mul
         adca    #$00
         tab

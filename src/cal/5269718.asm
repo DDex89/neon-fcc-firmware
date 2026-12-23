@@ -1468,7 +1468,8 @@ MAPMIN_MinimumMAPForFuelCalculation:
 
 ; ==================================================================================================
 ; MAPFAC - FuelPressureFactor
-;   Compensates for MAP pressure effect on differential fuel pressure.
+;   Unsigned Q8 injector pressure factor from max(BARO minus MAP, 0); applied to pulse width
+;   before latency. Cannot exceed 255/256.
 ;   group: 1 - Fuel / Running
 ;   axes: x = MAP -14.7 0 psi | y = Factor 0 100 %
 ;   value scale (MP Tune display, approximate): raw x 0.3906 %
@@ -1711,7 +1712,8 @@ CLDLDI_ColdLoad3DTableIdle:
 
 ; ==================================================================================================
 ; WOTMUL - MultiplierForWOTENR
-;   WOT Factor multiplier
+;   Subtracts round(ThrottleEnrichmentFactor x WOTMUL / 256) from BaseFuelModifier before the
+;   enrichment multiplication; zero removes this subtractive term.
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = in 0 255 in | y = factor 0 1 out
 ; ==================================================================================================
@@ -2595,8 +2597,7 @@ LC521:
 
 ; ==================================================================================================
 ; MPSHFT - OverboostFuelShutoffEnablePointFromMap_Timer
-;   If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM. Overboost - $ff to
-;   disable
+;   Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown is reloaded.
 ;   group: 4 - OB, Speed, and Rev Limiter / Overboost
 ;   axes: x = in_desc 0 255 in | y = Boost 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2606,8 +2607,8 @@ MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer:
 
 ; ==================================================================================================
 ; MPSHFA - OverboostFuelShutoffEnablePointFromMap_Absolute
-;   If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM. Overboost - $ff to
-;   disable
+;   Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP minus BARO minus MPSHFT
+;   is strictly greater than this byte.
 ;   group: 4 - OB, Speed, and Rev Limiter / Overboost
 ;   axes: x = in_desc 0 255 in | y = Boost 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2617,7 +2618,8 @@ MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute:
 
 ; ==================================================================================================
 ; TRNTIM - OverboostFuelShutoffDuration
-;   Overboost shutoff duration - $ff to disable - stock $5a
+;   Countdown reload value for timed overboost cut; decremented on qualifying checks. $FF is not
+;   an explicit disable in the code.
 ;   group: 4 - OB, Speed, and Rev Limiter / Overboost
 ;   axes: x = in_desc 0 255 in | y = Time 0 2.8 Sec
 ;   value scale (MP Tune display, approximate): raw x 0.01094 Sec

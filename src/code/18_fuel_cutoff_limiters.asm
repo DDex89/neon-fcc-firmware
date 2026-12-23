@@ -83,14 +83,14 @@ L7095:
 ; Cutout_BeginOverboostTimerCountdown  ($709C)
 ;---------------------------------------------------------------------------------------------------
 Cutout_BeginOverboostTimerCountdown:
-        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Overboost shutoff duration - $ff to disable - stock $5a
+        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Countdown reload value for timed overboost cut; decremented on qualify
         staa    <Timer_OverboostCountdown
         bra     L70BF
 
 L70A3:
-        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM.
+        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown
         bcs     Cutout_BeginOverboostTimerCountdown
-        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM.
+        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP
         bhi     Cutout_SetOBCodeAndShutdown
         ldaa    <Timer_OverboostCountdown
         beq     Cutout_SetOBCodeAndShutdown
@@ -278,14 +278,14 @@ L71C3:
 ; Cutout_BeginOverboostTimerCountdownAgain  ($71CB)
 ;---------------------------------------------------------------------------------------------------
 Cutout_BeginOverboostTimerCountdownAgain:
-        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Overboost shutoff duration - $ff to disable - stock $5a
+        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Countdown reload value for timed overboost cut; decremented on qualify
         staa    <Timer_OverboostCountdown
         bra     Cutout_DetermineLimpModeCutoutRPM
 
 L71D2:
-        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM.
+        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown
         bcs     Cutout_BeginOverboostTimerCountdownAgain
-        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM.
+        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP
         bhi     L71E5
         ldaa    <Timer_OverboostCountdown
         beq     L71E5

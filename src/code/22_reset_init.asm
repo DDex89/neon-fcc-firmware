@@ -19,11 +19,9 @@
 ; interrupt enable, timer prescaler /4), BPROT (EEPROM unprotected), PACTL, HPRIO, OC1M,
 ; TCTL1/TCTL2 (output-compare pin actions and input capture edges) and CFORC.
 ;
-; It then decides between a cold and a warm start. CountRamValuesFrom05to38 sums the RAM that
-; holds adaptive memory, fault codes and learned values; if that sum matches the stored copy and
-; the signature $AAA5 is present, the RAM is kept (warm start after a trap). Otherwise RAM is
-; cleared and defaults are loaded (MINTHR from MTHRMX, default knock average, AIS position, fault
-; codes erased).
+; RESET sums retained RAM with CountRamValuesFrom05to38 and compares BYTE03/04. A match generates
+; marker $AAA5 and selects warm retention; otherwise cold defaults are loaded. $AAA5 is not a
+; valid sum (maximum $7F80). Trap recovery tests the existing marker separately.
 ;
 ; Next it initialises the external I/O device at $0400 from the (offset, value) table that follows
 ; the code, sets up the SCI/SPI pins on port D, kicks the COP watchdog, starts the first A/D

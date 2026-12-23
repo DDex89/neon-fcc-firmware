@@ -768,7 +768,7 @@ L781B:
         bcc     L7822
         clra
 L7822:
-        ldx     #MAPFAC_FuelPressureFactor           ; MAPFAC: Compensates for MAP pressure effect on differential fuel pressure.
+        ldx     #MAPFAC_FuelPressureFactor           ; MAPFAC: Unsigned Q8 injector pressure factor from max(BARO minus MAP, 0); appl
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >FuelPressureFactor
         ldy     <Temp0
