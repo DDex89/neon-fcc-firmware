@@ -200,8 +200,8 @@ ResetAverageValues_MM:
         std     >RpmHistory1
         ldd     <EngineRpm_HB
         std     >RpmHistory0
-        ldd     >LCB98
-        ldy     >LCB9A
+        ldd     >LCB98                               ; Engine speed constant for a stalling engine: whole part
+        ldy     >LCB9A                               ; Engine speed constant for a stalling engine: fraction
         ldx     <TimerOverflowsBetweenCamPulses
         pshx
         fdiv
@@ -246,7 +246,7 @@ LF9F9:
         ldaa    >MisfireRoadFilterDelay
         bne     LFA05
         ldaa    <MapValue
-        cmpa    >LCBA2
+        cmpa    >LCBA2                               ; Crank wheel learning: highest MAP, second check
         bcs     LFA08
 LFA05:
         jmp     >LFA86
@@ -269,9 +269,9 @@ LFA08:
         ldab    #$FF
 LFA1C:
         tba
-        ldx     #TABLEcbaf
+        ldx     #TABLEcbaf                           ; Crank wheel learning: step over the difference between cylinders
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        ldaa    >LCBA8
+        ldaa    >LCBA8                               ; Crank wheel learning: step weight
         mul
         addd    >RpmScaleB
         std     >RpmScaleB
@@ -283,7 +283,7 @@ LFA1C:
 LFA3A:
         std     >RpmScaleA
 LFA3D:
-        ldd     >LCB9C
+        ldd     >LCB9C                               ; Crank wheel correction: upper limit
         cpd     >RpmScaleA
         bcc     LFA49
         std     >RpmScaleA
@@ -299,9 +299,9 @@ LFA4B:
         ldab    #$FF
 LFA55:
         tba
-        ldx     #TABLEcbaf
+        ldx     #TABLEcbaf                           ; Crank wheel learning: step over the difference between cylinders
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        ldaa    >LCBA8
+        ldaa    >LCBA8                               ; Crank wheel learning: step weight
         mul
         std     <Temp2
         ldd     >RpmScaleB
@@ -315,7 +315,7 @@ LFA55:
 LFA77:
         std     >RpmScaleA
 LFA7A:
-        ldd     >LCB9E
+        ldd     >LCB9E                               ; Crank wheel correction: lower limit
         cpd     >RpmScaleA
         bls     LFA86
         std     >RpmScaleA

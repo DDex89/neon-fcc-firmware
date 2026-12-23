@@ -195,7 +195,7 @@ LAD17:
 LAD27:
         brset   <BitFlags71,#$80,LAD7E               ; engine not running (stopped or cranking)
         ldaa    <CoolantTemp
-        cmpa    >ARMINT_AdaptiveRetardMinimumTemp    ; ARMINT (AdaptiveRetardMinimumTemp)
+        cmpa    >ARMINT_AdaptiveRetardMinimumTemp    ; ARMINT: Lowest coolant temperature for knock retard learning
         bls     LAD6D
         ldaa    <MapValue
         cmpa    >ARMPIC_AdaptiveRetard_MinMAPForAdjustment ; ARMPIC: ff disables the Adaptive Knock Retard
@@ -211,18 +211,18 @@ LAD43:
         tstb
         beq     LAD6D
         ldaa    <Counter_MainLoop
-        anda    >ARCMSK_AdaptiveRetardCounterMask    ; ARCMSK (AdaptiveRetardCounterMask)
+        anda    >ARCMSK_AdaptiveRetardCounterMask    ; ARCMSK: Learning rate of the knock retard index (main loop mask)
         bne     LAD7E
         ldaa    <Timer_Over5PsiBoostMaxFF
         inca
-        cmpa    >ARTM5P_AdaptiveRetardTimeOver5psiBoost ; ARTM5P (AdaptiveRetardTimeOver5psiBoost)
+        cmpa    >ARTM5P_AdaptiveRetardTimeOver5psiBoost ; ARTM5P: Time in boost before the index may grow
         bcs     LAD7C
-        cmpb    >TOTKRT_TotalKnockRetardRef          ; TOTKRT (TotalKnockRetardRef)
+        cmpb    >TOTKRT_TotalKnockRetardRef          ; TOTKRT: Knock retard above which the index grows
         bls     LAD7C
         sei
         brset   <b59_IPL2,#$01,LAD66
         ldab    <AdaptiveRetardIndex
-        addb    >ARINDX_AdaptiveRetardIndexBase_80   ; ARINDX (AdaptiveRetardIndexBase_80)
+        addb    >ARINDX_AdaptiveRetardIndexBase_80   ; ARINDX: Step by which the learned knock retard index grows
         bcc     LAD68
 LAD66:
         ldab    #$FF
@@ -233,10 +233,10 @@ LAD68:
 
 LAD6D:
         ldaa    <Counter_MainLoop
-        bita    >ARCMS2_AdaptiveRetardCounterMask2_00 ; ARCMS2 (AdaptiveRetardCounterMask2_00)
+        bita    >ARCMS2_AdaptiveRetardCounterMask2_00 ; ARCMS2: Rate of the boost timer, counting up
         bne     LAD7E
         ldaa    <Timer_Over5PsiBoostMaxFF
-        suba    >ARCMS3_AdaptiveRetardCounterMask3_FF ; ARCMS3 (AdaptiveRetardCounterMask3_FF)
+        suba    >ARCMS3_AdaptiveRetardCounterMask3_FF ; ARCMS3: Step of the boost timer, counting down
         bcc     LAD7C
 LAD7B:
         clra
@@ -256,22 +256,22 @@ LAD7E:
 ;---------------------------------------------------------------------------------------------------
 CalculateAverageKnockVolts_SM:
         ldaa    <MapValue
-        cmpa    >KNAMAP_MinMAPForAverageKnockVoltCalc ; KNAMAP (MinMAPForAverageKnockVoltCalc)
+        cmpa    >KNAMAP_MinMAPForAverageKnockVoltCalc ; KNAMAP: Average knock voltage: updated below this MAP
         bcc     LADCC
         ldaa    <EngineRpm_HB
-        cmpa    >KNARPM_MinRPMForAverageKnockVoltCalc ; KNARPM (MinRPMForAverageKnockVoltCalc)
+        cmpa    >KNARPM_MinRPMForAverageKnockVoltCalc ; KNARPM: Average knock voltage: lowest rpm
         bls     LADCC
-        cmpa    >KNARPX_MaxRPMForAverageKnockVoltCalc ; KNARPX (MaxRPMForAverageKnockVoltCalc)
+        cmpa    >KNARPX_MaxRPMForAverageKnockVoltCalc ; KNARPX: Average knock voltage: highest rpm
         bcc     LAE0C
         ldaa    <CoolantTemp
-        cmpa    >KNACLT_MinCoolantTempForAverageKnockVoltCalc ; KNACLT (MinCoolantTempForAverageKnockVoltCalc)
+        cmpa    >KNACLT_MinCoolantTempForAverageKnockVoltCalc ; KNACLT: Average knock voltage: lowest coolant temperature
         bls     LAE0C
         ldaa    <ChargeTemp
-        cmpa    >KNAIAT_MinChargeTempForAverageKnockVoltCalc ; KNAIAT (MinChargeTempForAverageKnockVoltCalc)
+        cmpa    >KNAIAT_MinChargeTempForAverageKnockVoltCalc ; KNAIAT: Average knock voltage: highest intake air temperature
         bcc     LAE0C
         brset   <BitFlags71,#$02,LAE0C               ; crank pulse seen since the last coil scheduling
         ldaa    <KeyOnOrEngineRunningTime
-        cmpa    >KNAERT_MinEngRunTImeForAverageKnockVoltCalc ; KNAERT (MinEngRunTImeForAverageKnockVoltCalc)
+        cmpa    >KNAERT_MinEngRunTImeForAverageKnockVoltCalc ; KNAERT: Average knock voltage: lowest run time
         bls     LAE0C
         ldaa    <Counter_KnockVoltsAvg
         bne     LAE0C
@@ -281,13 +281,13 @@ CalculateAverageKnockVolts_SM:
         bpl     LADB8
         nega
 LADB8:
-        cmpa    >KNATPS_MinThrotPosForAverageKnockVoltCalc ; KNATPS (MinThrotPosForAverageKnockVoltCalc)
+        cmpa    >KNATPS_MinThrotPosForAverageKnockVoltCalc ; KNATPS: Average knock voltage: largest throttle movement
         bcc     LAE0C
         subb    >TpsFilteredForRetard2_HB
         bpl     LADC3
         negb
 LADC3:
-        cmpb    >KNATPS_MinThrotPosForAverageKnockVoltCalc ; KNATPS (MinThrotPosForAverageKnockVoltCalc)
+        cmpb    >KNATPS_MinThrotPosForAverageKnockVoltCalc ; KNATPS: Average knock voltage: largest throttle movement
         bcc     LAE0C
         brclr   <b58_IPL1,#$A0,LADCE
 LADCC:
@@ -295,7 +295,7 @@ LADCC:
 
 LADCE:
         bset    <IPL1,#$04
-        ldaa    >KNADFT_DefaultKnockVoltsAverage     ; KNADFT (DefaultKnockVoltsAverage)
+        ldaa    >KNADFT_DefaultKnockVoltsAverage     ; KNADFT: Filter weight of the average knock voltage
         bne     LADDB
         ldaa    <KnockVolts
         clrb
@@ -306,7 +306,7 @@ LADDB:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
         ldaa    <KnockVolts
-        ldab    >KNADFT_DefaultKnockVoltsAverage     ; KNADFT (DefaultKnockVoltsAverage)
+        ldab    >KNADFT_DefaultKnockVoltsAverage     ; KNADFT: Filter weight of the average knock voltage
         mul
         tsy
         subd    $00,y
@@ -314,16 +314,16 @@ LADDB:
         addd    <AverageKnockVolts
 LADF2:
         std     <AverageKnockVolts
-        cmpa    >KNAMAX_MaxAverageKnockVolts         ; KNAMAX (MaxAverageKnockVolts)
+        cmpa    >KNAMAX_MaxAverageKnockVolts         ; KNAMAX: Upper limit of the average knock voltage
         bls     LADFF
-        ldaa    >KNAMAX_MaxAverageKnockVolts         ; KNAMAX (MaxAverageKnockVolts)
+        ldaa    >KNAMAX_MaxAverageKnockVolts         ; KNAMAX: Upper limit of the average knock voltage
         clrb
         bra     LAE08
 
 LADFF:
-        cmpa    >KNAMIN_MinAverageKnockVolts         ; KNAMIN (MinAverageKnockVolts)
+        cmpa    >KNAMIN_MinAverageKnockVolts         ; KNAMIN: Lower limit of the average knock voltage
         bcc     LAE08
-        ldaa    >KNAMIN_MinAverageKnockVolts         ; KNAMIN (MinAverageKnockVolts)
+        ldaa    >KNAMIN_MinAverageKnockVolts         ; KNAMIN: Lower limit of the average knock voltage
         clrb
 LAE08:
         std     <AverageKnockVolts
@@ -346,7 +346,7 @@ LAE0F:
 DecrementAdaptiveRetardFactor:
         sei
         ldaa    <AdaptiveRetardIndex
-        suba    >ARSUBC_AdaptiveRetardFactorSubtract ; ARSUBC (AdaptiveRetardFactorSubtract)
+        suba    >ARSUBC_AdaptiveRetardFactorSubtract ; ARSUBC: Step by which the learned knock retard decays
         bcc     LAE19
         clra
 LAE19:
@@ -416,11 +416,11 @@ LAE50:
         bclr    <BitFlagsE5,#$20
 LAE5A:
         ldaa    >StartCoolantTemp
-        cmpa    >LCBE0
+        cmpa    >LCBE0                               ; Misfire monitor: coolant at start that counts as warm
         bcc     LAE65
         bset    <BitFlagsE5,#$04
 LAE65:
-        adda    >LCBDF
+        adda    >LCBDF                               ; Misfire monitor: coolant rise after a cold start before the test
         bcc     LAE6C
         ldaa    #$FF
 LAE6C:
@@ -435,7 +435,7 @@ LAE73:
 
 LAE7D:
         ldaa    >MisfireCount100
-        cmpa    >LCBD2
+        cmpa    >LCBD2                               ; Misfire monitor: misfires per 100 events that count
         bls     LAEBB
         bset    <BitFlagsE5,#$01
         sei
@@ -473,7 +473,7 @@ LAEC8:
         stab    >MisfireBlockCount
         cmpb    #$05
         bcs     LAF1A
-        cmpa    >LCBD3
+        cmpa    >LCBD3                               ; Misfire monitor: misfires per 500 events that count
         bls     LAF11
         sei
         ldaa    <MisfireCylBits
@@ -524,7 +524,7 @@ LAF35:
         cmpa    #$64
         bcs     LAF95
         ldaa    >MisfireHealCount
-        cmpa    >LCBD2
+        cmpa    >LCBD2                               ; Misfire monitor: misfires per 100 events that count
         bls     LAF49
         ldab    #$80
         stab    >MisfireCondCount
@@ -543,7 +543,7 @@ LAF57:
         bcs     LAF8E
         ldab    >MisfireCondCount
         ldaa    >MisfireHealSum
-        cmpa    >LCBD3
+        cmpa    >LCBD3                               ; Misfire monitor: misfires per 500 events that count
         bls     LAF71
         andb    #$80
         bra     LAF82
@@ -595,32 +595,32 @@ LAFAA:
 ;---------------------------------------------------------------------------------------------------
 LookupValueFor0476_SM:
         ldd     <VehicleSpeed_HB
-        cpd     >LCC6F
+        cpd     >LCC6F                               ; Misfire monitor, light-load window: speed below
         bcc     LAFD2
         ldab    <EngineRpm_HB
-        cmpb    >LCC6C
+        cmpb    >LCC6C                               ; Misfire monitor, light-load window: rpm above
         bls     LAFD2
-        cmpb    >LCC6D
+        cmpb    >LCC6D                               ; Misfire monitor, light-load window: rpm below
         bcc     LAFD2
         ldab    <MapValue
-        cmpb    >LCC6E
+        cmpb    >LCC6E                               ; Misfire monitor, light-load window: MAP below
         bcc     LAFD2
         ldab    <CoolantTemp
-        cmpb    >LCC72
+        cmpb    >LCC72                               ; Misfire monitor, light-load window: coolant above
         bls     LAFD2
-        ldaa    >LCC71
+        ldaa    >LCC71                               ; Misfire monitor: rpm drop limit in that window
         bra     LAFEC
 
 LAFD2:
         ldaa    <EngineRpm_HB
-        ldx     #TABLEcc5f
+        ldx     #TABLEcc5f                           ; Misfire monitor: rpm coordinate of the table LCC12
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldaa    <MapValue
-        ldx     #TABLEcc4c
+        ldx     #TABLEcc4c                           ; Misfire monitor: MAP coordinate of the table LCC12
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp0
-        ldx     #TABLEcc18
+        ldx     #TABLEcc18                           ; Misfire monitor: rpm drop limit over rpm and MAP
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
 LAFEC:
         staa    >MisfireRpmDropLimit

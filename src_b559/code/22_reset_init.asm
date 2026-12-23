@@ -105,12 +105,12 @@ L8E7B:
         staa    <TrapCause
         ldd     <Temp1
         std     <TrapStackWord_HB
-        ldaa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX (ValueOf_MINTHR_WhenBatteryDisconnected)
+        ldaa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX: Lowest throttle value: start value after a battery disconnect, also its upper
         staa    <MINTHR_LowestSessionTPS
         ldaa    >SystemStatusFlags
         oraa    #$02
         staa    >SystemStatusFlags
-        ldaa    >LB820
+        ldaa    >LB820                               ; OBD-II PID $01, third byte: other monitors reported as supported; also the start value
         staa    >ObdMonitorsComplete
         bclr    <BitFlags_GearSwitches,#$40
         bset    <BitFlags_GearSwitches,#$20
@@ -119,7 +119,7 @@ L8E7B:
         ldaa    #$80
         staa    <Timer_DacalCountdown
         jsr     >EraseErrorCodes                     ; Clears all stored fault codes.
-        ldaa    >KNADF2_DefaultKnockVoltsAverage2    ; KNADF2 (DefaultKnockVoltsAverage2)
+        ldaa    >KNADF2_DefaultKnockVoltsAverage2    ; KNADF2: Start value of the average knock voltage
         clrb
         std     <AverageKnockVolts
         ldaa    #$FF
@@ -139,7 +139,7 @@ L8EDF:
         iny
         cpy     #$02FF
         bls     L8EDF
-        ldaa    >LCB90
+        ldaa    >LCB90                               ; Crank wheel correction: start value, whole part, cylinders A
         inca
         cmpa    >RpmScaleA
         bcs     L8EFA
@@ -148,9 +148,9 @@ L8EDF:
         cmpa    >RpmScaleA
         bls     L8F06
 L8EFA:
-        ldd     >LCB90
+        ldd     >LCB90                               ; Crank wheel correction: start value, whole part, cylinders A
         std     >RpmScaleA
-        ldd     >LCB92
+        ldd     >LCB92                               ; Crank wheel correction: start value, fraction
         std     >RpmScaleB
 L8F06:
         ldy     #$0400
@@ -170,9 +170,9 @@ L8F1D:
         std     <O2SensorVolts
         ldd     >ADR1
         stab    <BatteryVolts
-        cmpa    >MinMAPVolts
+        cmpa    >MinMAPVolts                         ; MAP sensor at key-on: lowest reading that is accepted
         bhi     StoreMAPVoltsAndCalcMAPValue
-        ldaa    >DefaultVoltsForBadMAP
+        ldaa    >DefaultVoltsForBadMAP               ; MAP sensor: substitute reading at start
         staa    <MapVolts
         staa    >MAPTemp_A
         staa    >MAPTemp_B
@@ -209,7 +209,7 @@ StoreMAPVoltsAndCalcMAPValue:
 L8F6A:
         ldab    <BaroPressure
         beq     L8F73
-        ldaa    >BARDFT_BaroReadDefaultValue         ; BARDFT (BaroReadDefaultValue)
+        ldaa    >BARDFT_BaroReadDefaultValue         ; BARDFT: Barometric pressure: default after a battery disconnect
         bra     L8F75
 
 L8F73:
@@ -245,7 +245,7 @@ L8FAB:
         oraa    #$08
         staa    <CamCrankBalance
         ldaa    >CamAlignConfirmCount
-        cmpa    >LCC88
+        cmpa    >LCC88                               ; Camshaft alignment: abnormal readings before the check acts
         bcc     L8FC1
         clr     >CamAlignConfirmCount
 L8FC1:
@@ -321,20 +321,20 @@ L9019:
         bset    $00,y,#$01
         ldab    #$14
         stab    $30,x                                ; ADCTL: A/D control and status
-        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1 (TempForColdScaleFromA2D)
+        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1: Coolant and intake air temperature over the sensor reading, cold range
         brset   $00,y,#$80,L9065
-        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2 (TempForHotScaleA2D)
+        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2: Coolant and intake air temperature over the sensor reading, hot range
 L9065:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <CoolantTemp
         staa    >StartCoolantTemp
         staa    >CoolantTempUnfiltered
         ldaa    >LastChargeTempVolts
-        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1 (TempForColdScaleFromA2D)
+        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1: Coolant and intake air temperature over the sensor reading, cold range
         ldab    >PORTA
         andb    #$40
         bne     L9080
-        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2 (TempForHotScaleA2D)
+        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2: Coolant and intake air temperature over the sensor reading, hot range
 L9080:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <ChargeTemp
@@ -359,7 +359,7 @@ L90AB:
         ldd     $31,x                                ; ADR1: A/D result 1
         staa    >AsdOutputVolts
         stab    >AmbientAirTempVolts
-        ldaa    >LCEA9
+        ldaa    >LCEA9                               ; ASD voltage check: delay at key-on, 0 = none
         bne     L90C3
         inca
 L90C3:
@@ -376,11 +376,11 @@ L90D5:
         ldy     #$0400
         jsr     >CheckAndFilterAmbientTempSensor_SM  ; A/D of multiplexer input 11: the ambient / battery temperature sensor.
         ldaa    >BatteryTempVolts
-        ldx     #TMPAMB_TempForScaleAmbientA2D       ; TMPAMB (TempForScaleAmbientA2D)
+        ldx     #TMPAMB_TempForScaleAmbientA2D       ; TMPAMB: Battery and ambient temperature over the sensor reading
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <BatteryTemp
         ldaa    >AmbientAirTempVolts
-        ldx     #TMPAMB_TempForScaleAmbientA2D       ; TMPAMB (TempForScaleAmbientA2D)
+        ldx     #TMPAMB_TempForScaleAmbientA2D       ; TMPAMB: Battery and ambient temperature over the sensor reading
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <AmbientAirTemp
         ldx     #REGS
@@ -405,29 +405,29 @@ L9120:
 L9125:
         jsr     >FanRelays_Off                       ; Fan relays: both off (OutputDriverBits bit 3 set, relay B output off).
         ldaa    <CoolantTemp
-        ldx     #LCB37
+        ldx     #LCB37                               ; EGR: delay after a start over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >EgrStartDelay
-        cmpa    >TTEMPL_TstatDiagnosticsMinTempToArmDiagnosticsAtStartup ; TTEMPL (TstatDiagnosticsMinTempToArmDiagnosticsAtStartup)
+        cmpa    >TTEMPL_TstatDiagnosticsMinTempToArmDiagnosticsAtStartup ; TTEMPL: Thermostat check: lowest coolant temperature at start
         bcs     L9140
-        cmpa    >TTEMPH_TstatDiagnosticsMaxTempToArmDiagnosticsAtStartup ; TTEMPH (TstatDiagnosticsMaxTempToArmDiagnosticsAtStartup)
+        cmpa    >TTEMPH_TstatDiagnosticsMaxTempToArmDiagnosticsAtStartup ; TTEMPH: Thermostat check: highest coolant temperature at start
         bcc     L9140
         inc     >Timer_ThermostatDiagnostics
 L9140:
         bclr    <SwitchInputs,#$80
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L914D
         bset    <SwitchInputs,#$80
 L914D:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         cmpa    #$80
         ldaa    #$FF
         staa    >TcmGearMessageTimer
-        ldaa    >LCBA0
+        ldaa    >LCBA0                               ; Misfire monitor: delay after a start before the crank wheel is learned
         staa    >MisfireRoadFilterDelay
         ldaa    <AmbientAirTemp
-        ldx     #AMBAIS_AmbientTempAISCompensation   ; AMBAIS (AmbientTempAISCompensation)
+        ldx     #AMBAIS_AmbientTempAISCompensation   ; AMBAIS: Learned A/C step value at key-on over ambient temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldaa    <BaroPressure
@@ -446,7 +446,7 @@ L9175:
 L917E:
         staa    <AISACCompensation
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        ldaa    >LBD76                               ; RETSPD: Retard from Speed.
+        ldaa    >LBD76                               ; Injection timing code at start
         staa    >InjTimingCode
         ldx     #PRSHOT_KeyOnPrimePW                 ; PRSHOT: Prime Fuel Shot before cranking
         ldaa    <CoolantTemp
@@ -496,14 +496,14 @@ L91DD:
         stab    <TpsAverageValue_HB
         jsr     >UpdateAcCoolantBand_SM              ; A/C control: coolant temperature band for the compressor, with hysteresis LC8A5-LC8AA, kep
         bset    <BitFlags67,#$04
-        ldaa    >LC8BF
+        ldaa    >LC8BF                               ; A/C lock-out after an engine start
         staa    >AcTimer
         jsr     >IncludeCylTrimWithAdaptiveCells     ; Key-on: combines the cylinder trims with the adaptive cells, limits the cells, and prepare
         clra
-        suba    >LCD2F
+        suba    >LCD2F                               ; Purge monitor: filter weight of trim and rpm
         staa    >EvapFilterWeight
         ldaa    <BatteryTemp                         ; B559 only: start temperature for the purge delay (battery, or ambient when CONFIG2 bit 5 is set)
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L920D
         ldaa    <AmbientAirTemp
@@ -522,17 +522,17 @@ L921A:
 L9225:
         ldx     #REGS
         ldaa    <CoolantTemp
-        cmpa    >LBDAA
+        cmpa    >LBDAA                               ; Restart: coolant at key-on above which the hot-start correction is used
         bhi     L922E
         ldab    >CoolantTempCopy1
-        addb    >LBDAB
+        addb    >LBDAB                               ; Restart: allowed rise of coolant against the value at key-off
         bcc     L9216
         ldab    #$FF
 L9216:
         cba
         bcc     L922E
         ldab    >CoolantTempCopy1
-        subb    >LBDAC
+        subb    >LBDAC                               ; Restart: allowed fall of coolant against the value at key-off
         bcc     L9222
         clrb
 L9222:
@@ -554,7 +554,7 @@ L9238:
         ldaa    >ObdO2Test1Result
         anda    #$7F
         staa    >ObdO2Test1Result
-        ldaa    >MAXCNT_ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR ; MAXCNT (ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR)
+        ldaa    >MAXCNT_ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR ; MAXCNT: Lowest throttle value: delay between two corrections
         staa    >Timer_DelayBeforeUpdating_MINTHR
         ldaa    #$07
         staa    >MinthrStartDelay
@@ -564,12 +564,12 @@ L9238:
 L925D:
         ldaa    #$FF
         staa    >VariableRevLimit
-        ldaa    >LCE74
+        ldaa    >LCE74                               ; Stuck throttle check options: bit 7 only with the brake applied, bit 6 start condition
         bita    #$40
         bne     L926C
         bclr    <BitFlags36,#$80
 L926C:
-        ldd     >LC0B9
+        ldd     >LC0B9                               ; Hold time of the hot high-load timer
         std     >HotHighRpmHoldTime_HB
         ldx     #REGS
         ldd     $0E,x                                ; TCNT: Free-running timer counter (16 bit)

@@ -39,12 +39,12 @@ L6D93:
         subb    <MapPrevious
         stab    <Temp0
         bcs     TransFuel_CalculateDecreasingMAPTransientFuel
-        ldx     #AETIME_EnrichmentTime_FromTemp
+        ldx     #AETIME_EnrichmentTime_FromTemp      ; MAP rising: weight with which the filtered MAP follows, over coolant (length of the en
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Factor_LeanoutOrEnrichTime_MAP
         clra
         staa    >Factor_DecelLeanoutWhenMAPDecreasing_Temp
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$02
         beq     TransFuel_CalculateIncreasingMAPTransientFuel
         brset   <BitFlags65,#$80,TransFuel_CalculateIncreasingMAPTransientFuel ; throttle open (off idle)
@@ -90,7 +90,7 @@ TransFuel_CalculateDecreasingMAPTransientFuel:
         ldaa    <EngineRpm_HB
         cmpa    >LOTRPM_MinRpmForMapLeanout          ; LOTRPM: No map leanout if below this RPM
         bcs     L6E2C
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L6DF6
         brclr   <BitFlags_GearSwitches,#$08,L6E2C
@@ -112,7 +112,7 @@ L6E0D:
         ldaa    >DCELTM_O2CNTRInhibitAfterLeanoutDone ; DCELTM: O2CNTR inhibit after MAP/THR leanout is done (times 11 ms)
         staa    <Timer_O2InhibitSwitchingRichIdleToClosedLoop
         ldaa    <CoolantTemp
-        ldx     #NEGSL2_DeltaMAPLeanout_FromTemp     ; DECEL (DecelLeanoutFactorMAP_FromTemp)
+        ldx     #NEGSL2_DeltaMAPLeanout_FromTemp     ; DECEL: Deceleration, MAP falling: lean-out factor over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         bra     L6E2D
 
@@ -165,7 +165,7 @@ TransFuel_IncludeTPSTransients:
         stab    >Temp1_X
         stab    <Temp0
         bcs     TransFuel_CalculateDecreasingTPSTransientFuel
-        ldx     #THRTCN_EnrichmentTime_FromTemp
+        ldx     #THRTCN_EnrichmentTime_FromTemp      ; Throttle opening: weight with which the throttle average follows, over coolant (length
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Factor_LeanoutOrEnrichTime_TPS
         clra
@@ -308,7 +308,7 @@ L6F3F:
         bcs     L6F70
         clr     >AISEnleanmentPW
         ldaa    >DeltaToDesiredAISPos
-        ldx     #AISPL1_AISEnrichmentFactorFromAISPulse
+        ldx     #AISPL1_AISEnrichmentFactorFromAISPulse ; Extra fuel for idle valve moves: factor over the number of steps
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <CoolantTemp
@@ -374,7 +374,7 @@ L6F89:
         bcc     L6F9D
         suba    <MINTHR_LowestSessionTPS
         bls     L6FA0
-        cmpa    >UNLOAD_DeltaThrottleFrom_MINTHR_ToUnloadCrankingFuel ; UNLOAD (DeltaThrottleFrom_MINTHR_ToUnloadCrankingFuel)
+        cmpa    >UNLOAD_DeltaThrottleFrom_MINTHR_ToUnloadCrankingFuel ; UNLOAD: Clear flood: throttle above the closed value at which no fuel is injected whil
         bcs     L6FA0
 L6F9D:
         jmp     >ThrottleFlooredWhileStarting_UnloadFuel
@@ -390,9 +390,9 @@ L6FAF:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         mul
         std     <Temp0
-        ldx     #STFLID_StartFuelIdleFactor_fromRPM  ; STFLID (StartFuelIdleFactor_fromRPM)
+        ldx     #STFLID_StartFuelIdleFactor_fromRPM  ; STFLID: Starting fuel factor over rpm, throttle open
         brset   <BitFlags65,#$80,L6FC2               ; throttle open (off idle)
-        ldx     #STFLOI_StartFuelOffIdleFactor_fromRPM ; STFLOI (StartFuelOffIdleFactor_fromRPM)
+        ldx     #STFLOI_StartFuelOffIdleFactor_fromRPM ; STFLOI: Starting fuel factor over rpm, throttle closed
 L6FC2:
         ldd     <EngineRpm_HB
         asld

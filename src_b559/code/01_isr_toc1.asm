@@ -130,7 +130,7 @@ L12E2:
         ldaa    >SpeedDecayDivider
         bne     L1314
         ldd     <VehicleSpeed_HB
-        ldx     #CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldx     #CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         brclr   $00,x,#$20,L12F8
         lsrd
 L12F8:

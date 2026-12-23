@@ -419,7 +419,7 @@ L59D8:
 ; Link reply check: fan relay B, only with CONFIG2 bit 6. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckLinkReply_FanRelayB:
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$40
         beq     CheckLinkReply_LowByte
         anda    #$10
@@ -547,12 +547,12 @@ CheckOutputDriver_AcClutch:
         bcs     CheckOutputDriver_Return
         brset   <BitFlags71,#$80,CheckOutputDriver_Return ; engine not running (stopped or cranking)
         ldx     #$0400
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$40
         beq     L5AA2
         brset   <BitFlags6D,#$08,L5AFA
 L5AA2:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L5AAF
         brclr   $09,x,#$04,L5AB5
@@ -634,7 +634,7 @@ L5AE2:
 CheckOutputDriver_FanRelayA:
         anda    #$08
         beq     CheckOutputDriver_Return
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L5AF5
         ldy     #ErrBytes_CODE35_c
@@ -920,14 +920,14 @@ L5C8B:
         adca    <MINTHR_LowestSessionTPS
         tab
         ldaa    <TpsVolts
-        adda    >THROFF_OffsetAddedToCalcThrottle    ; THROFF (OffsetAddedToCalcThrottle)
+        adda    >THROFF_OffsetAddedToCalcThrottle    ; THROFF: Substitute MAP: throttle offset
         sba
         bcc     L5C9A
         clra
 L5C9A:
-        ldx     #LMPINN_LimpinTableForMapFromThrottle ; LMPINN (LimpinTableForMapFromThrottle)
+        ldx     #LMPINN_LimpinTableForMapFromThrottle ; LMPINN: Substitute MAP over throttle and rpm when the MAP sensor has failed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        adda    >LCD61
+        adda    >LCD61                               ; Substitute MAP: offset that is added
 L5CA3:
         rts
 
@@ -944,12 +944,12 @@ CheckForBadMAP:
         psha
         brset   <BitFlags71,#$80,L5CBE               ; engine not running (stopped or cranking)
         ldaa    >BadMAPCOunter
-        cmpa    >BadMAPCounterThreshold
+        cmpa    >BadMAPCounterThreshold              ; MAP sensor: passes with the substitute reading, x 16 loops. $FE or more ends it
         bcc     L5CBE
         pula
         brset   <b58_IPL1,#$80,L5CBF
         brset   <b58_IPL1,#$20,L5CBF
-        ldaa    >DefaultVoltsForBadMAP
+        ldaa    >DefaultVoltsForBadMAP               ; MAP sensor: substitute reading at start
         rts
 
 L5CBE:
@@ -973,7 +973,7 @@ IncrementBadMAPCounter_MM:
         cmpa    #$0F
         bne     L5CD8
         ldab    >BadMAPCOunter
-        cmpb    >BadMAPCounterThreshold
+        cmpb    >BadMAPCounterThreshold              ; MAP sensor: passes with the substitute reading, x 16 loops. $FE or more ends it
         bcc     L5CD9
         incb
         stab    >BadMAPCOunter
@@ -1028,15 +1028,15 @@ L5D0D:
 IncrementBatteryVoltsOKCounter_MM:
         ldx     #$04B6
         ldaa    <EngineRunningTimeMaxFF
-        cmpa    >MinTimerForBatteryVoltsCounterOKUpdate
+        cmpa    >MinTimerForBatteryVoltsCounterOKUpdate ; Charge lamp: lowest run time
         bls     L5D44
         ldaa    <BatteryVolts
-        cmpa    >BatVoltsLowLimitForCounterUpdate
+        cmpa    >BatVoltsLowLimitForCounterUpdate    ; Charge lamp: voltage at which it goes out
         bcc     L5D3E
-        cmpa    >BatVoltsInMiddleForCounterUpdate
+        cmpa    >BatVoltsInMiddleForCounterUpdate    ; Charge lamp: voltage below which the time counts
         bhi     L5D36
         ldaa    >Counter_BatteryVoltsOK
-        cmpa    >BatVoltsHighLimitForCounterUpdate
+        cmpa    >BatVoltsHighLimitForCounterUpdate   ; Charge lamp: time with a low voltage
         bcc     L5D31
         inc     >Counter_BatteryVoltsOK
         bra     L5D44
@@ -1047,7 +1047,7 @@ L5D31:
 
 L5D36:
         ldaa    >Counter_BatteryVoltsOK
-        cmpa    >BatVoltsHighLimitForCounterUpdate
+        cmpa    >BatVoltsHighLimitForCounterUpdate   ; Charge lamp: time with a low voltage
         bcc     L5D44
 L5D3E:
         bclr    $00,x,#$01
@@ -1116,7 +1116,7 @@ L5D86:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 CheckIfCheckEngineLightShouldBeOn_A_MM:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L5DB6
         brclr   <BitFlags71,#$80,L5D98               ; engine not running (stopped or cranking)
@@ -1159,7 +1159,7 @@ L5DB6:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 CheckIfCheckEngineLightShouldBeOn_B_MM:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     L5DEF
         brset   <BitFlags6D,#$02,L5DD9
@@ -1262,9 +1262,9 @@ CheckVehicleSpeedSensor_MM:
         brset   <BitFlags71,#$80,L5E8C               ; engine not running (stopped or cranking)
         brset   <b59_IPL2,#$08,L5E8C
         ldaa    <CoolantTemp
-        cmpa    >ERRTMP_CoolantTempLimitforErrorCodeSetting ; ERRTMP (CoolantTempLimitforErrorCodeSetting)
+        cmpa    >ERRTMP_CoolantTempLimitforErrorCodeSetting ; ERRTMP: Vehicle speed sensor check: lowest coolant temperature
         bcs     L5E8C
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L5E5E
         brclr   <BitFlags_GearSwitches,#$08,L5E8C
@@ -1276,7 +1276,7 @@ L5E5E:
         bne     L5E8C
         brclr   <BitFlags65,#$80,L5E8C               ; throttle open (off idle)
         ldaa    <MapValue
-        ldx     #TABLEcd9a
+        ldx     #TABLEcd9a                           ; Vehicle speed sensor check: lowest rpm over MAP at which the car must move
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    <EngineRpm_HB
         bcc     L5E8C
@@ -1388,14 +1388,14 @@ VerifyOperationOfAmbientTempSensor_MM:
         bcc     L5F1D
         nega
 L5F1D:
-        cmpa    >LE019
+        cmpa    >LE019                               ; Ambient sensor check: allowed difference between the sensors at a cold start
         bhi     L5F3A
         ldaa    <AmbientAirTemp
         suba    <ChargeTemp
         bcc     L5F29
         nega
 L5F29:
-        cmpa    >LE019
+        cmpa    >LE019                               ; Ambient sensor check: allowed difference between the sensors at a cold start
         bls     L5F3A
         ldy     #ErrBytes_CODE23_b
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -1430,15 +1430,15 @@ VerifyOperationOfMapSensor_MM:
         coma
         comb
 L5F5C:
-        cpd     >MPRMPD_CheckMapAtZeroSpeedAndThisDeltaRpm ; MPRMPD: MP Tune definition lists it at $CECF; the code reads it at $CED1.
+        cpd     >MPRMPD_CheckMapAtZeroSpeedAndThisDeltaRpm ; MPRMPD: MAP sensor check at a standstill: largest rpm above target
         bcc     L5F86
         brset   <BitFlags71,#$80,L5F86               ; engine not running (stopped or cranking)
         ldaa    <BaroPressure
         tab
         suba    <MapValue
         bcs     L5F7A
-        ldx     #MPVACD_AllowMapToTestGoodThisNearBaro ; MPVACD: MP Tune definition lists it at $CED1; the code reads it at $CED4.
-        cmpb    >BAROSW_CheckMapAtZeroSpeedAndThisBaroSwitch ; BAROSW: MP Tune definition lists it at $CED0; the code reads it at $CED3.
+        ldx     #MPVACD_AllowMapToTestGoodThisNearBaro ; MPVACD: MAP sensor check at a standstill: lowest vacuum
+        cmpb    >BAROSW_CheckMapAtZeroSpeedAndThisBaroSwitch ; BAROSW: MAP sensor check at a standstill: barometric pressure that separates the two v
         bcc     L5F76
         inx
 L5F76:
@@ -1456,12 +1456,12 @@ L5F86:
         cpx     #$2EE0
         bcc     L5FBC
         ldab    <TPSOverMINTHR
-        cmpb    >MPLTHR_ThrottleLevelAbove_MINTHR_ToMatureMapLimpin ; MPLTHR (ThrottleLevelAbove_MINTHR_ToMatureMapLimpin)
+        cmpb    >MPLTHR_ThrottleLevelAbove_MINTHR_ToMatureMapLimpin ; MPLTHR: MAP sensor check: throttle opening below
         bcc     L5FBC
         ldaa    >ADR1
-        cmpa    >MAPHIG_MapSensorUpperLimit          ; MAPHIG (MapSensorUpperLimit)
+        cmpa    >MAPHIG_MapSensorUpperLimit          ; MAPHIG: MAP sensor: highest valid reading
         bcc     L5FAC
-        cmpa    >MAPLOW_MapSensorLowerLimit          ; MAPLOW (MapSensorLowerLimit)
+        cmpa    >MAPLOW_MapSensorLowerLimit          ; MAPLOW: MAP sensor: lowest valid reading
         bcc     L5FBD
         ldy     #ErrBytes_CODE15_a
         bra     L5FB0
@@ -1603,7 +1603,7 @@ L6046:
         brclr   $00,x,#$04,L607A
         ldaa    $00,x
         anda    #$03
-        cmpa    >LCEA8
+        cmpa    >LCEA8                               ; ASD voltage check: speed pulses before the monitor data are cleared
         bcs     L607A
         bclr    $00,x,#$04
         bclr    $00,x,#$03
@@ -1637,7 +1637,7 @@ DetectHighAsdVolts_SM:
         ldaa    <AsdVoltsFiltered
         suba    >AsdVoltsCorrected_AtStart
         bcs     L6090
-        cmpa    >LCEA7
+        cmpa    >LCEA7                               ; ASD voltage check: largest change since the start
         bhi     L60A5
 L6090:
         ldaa    >AsdVoltsCorrected_Previous
@@ -1645,16 +1645,16 @@ L6090:
         bpl     L6099
         nega
 L6099:
-        cmpa    >LCEA6
+        cmpa    >LCEA6                               ; ASD voltage check: largest change between two readings
         bhi     L60A5
         ldaa    <AsdVoltsFiltered
-        cmpa    >LCEA4
+        cmpa    >LCEA4                               ; ASD output voltage: normal below
         bcc     L60A8
 L60A5:
         clr     >VssPulsesWithHighAsdVolts
 L60A8:
         ldaa    <VssPulsesWithHighAsdVolts
-        cmpa    >LCEA5
+        cmpa    >LCEA5                               ; ASD voltage check: speed sensor pulses with a high value before the fault
         bcs     L60D1
         ldaa    >SystemStatusFlags
         bita    #$08
@@ -1690,11 +1690,11 @@ L60D9:
 CheckAnalog0170Limits_SM:
         brset   <IPL2,#$40,L6121
         brset   <BitFlags71,#$80,L6121               ; engine not running (stopped or cranking)
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L60F8
         ldaa    <BatteryVolts
-        ldx     #TABLEceb0
+        ldx     #TABLEceb0                           ; ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    >AsdOutputVolts
         bcs     L6121
@@ -1702,7 +1702,7 @@ CheckAnalog0170Limits_SM:
 
 L60F8:
         ldaa    <BatteryVolts
-        ldx     #TABLEcebe
+        ldx     #TABLEcebe                           ; ASD output voltage: lowest valid value, CONFIG2 bit 5 set
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    >AsdOutputVolts
         bcs     L6121
@@ -1732,11 +1732,11 @@ L6121:
 CheckAnalog0170Limits2_SM:
         brset   <IPL2,#$20,L6161
         brset   <BitFlags71,#$80,L6161               ; engine not running (stopped or cranking)
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L6140
         ldaa    <BatteryVolts
-        ldx     #TABLEceb7
+        ldx     #TABLEceb7                           ; ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    >AsdOutputVolts
         bhi     L6161
@@ -1744,7 +1744,7 @@ CheckAnalog0170Limits2_SM:
 
 L6140:
         ldaa    <BatteryVolts
-        ldx     #TABLEcec5
+        ldx     #TABLEcec5                           ; ASD output voltage: highest valid value, CONFIG2 bit 5 set
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    >AsdOutputVolts
         bhi     L6161
@@ -1769,7 +1769,7 @@ L6161:
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
 CalculateMaxRPMxMaxMAPFraction_MM:
-        ldaa    >REVLMT6_RPMLimiterNormalOffRPM      ; REVLMT6 (RPMLimiterNormalOffRPM)
+        ldaa    >REVLMT6_RPMLimiterNormalOffRPM      ; REVLMT6: Normal rev limit: fuel cut
         clrb
         xgdx
         ldd     <EngineRpm_HB
@@ -1807,7 +1807,7 @@ CalculateMaxRPMxMaxMAPFraction_MM:
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------
 CheckErrorMaskingAndSetCodes_MM:
-        ldaa    >LCDB5
+        ldaa    >LCDB5                               ; Lock-up slip check: filter weight of the ratio, 0 = none
         bne     L618B
         ldaa    >SpeedToRpmRatio
         clrb
@@ -1818,7 +1818,7 @@ L618B:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
         ldaa    >SpeedToRpmRatio
-        ldab    >LCDB5
+        ldab    >LCDB5                               ; Lock-up slip check: filter weight of the ratio, 0 = none
         mul
         tsy
         subd    $00,y
@@ -1826,7 +1826,7 @@ L618B:
         addd    >TccRatioFiltered_HB
 L61A5:
         std     >TccRatioFiltered_HB
-        ldaa    >LCDB6
+        ldaa    >LCDB6                               ; Lock-up slip check: filter weight of the throttle, 0 = none
         bne     L61B2
         ldaa    <TpsVolts
         clrb
@@ -1837,7 +1837,7 @@ L61B2:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
         ldaa    <TpsVolts
-        ldab    >LCDB6
+        ldab    >LCDB6                               ; Lock-up slip check: filter weight of the throttle, 0 = none
         mul
         tsy
         subd    $00,y
@@ -1845,10 +1845,10 @@ L61B2:
         addd    >TccTpsFiltered_HB
 L61CB:
         std     >TccTpsFiltered_HB
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L61DC
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         bne     L61DF
 L61DC:
@@ -1900,13 +1900,13 @@ L61FA:
         brset   <b59_IPL2,#$08,L6270
         brset   <b58_IPL1,#$40,L6270
         ldaa    <BatteryVolts
-        cmpa    >LCDBD
+        cmpa    >LCDBD                               ; Lock-up slip check: lowest battery voltage
         bls     L6270
         ldx     #$04B6
         brclr   <OutputBits2,#$20,L62A9              ; TCC / PTU solenoid
         bset    $00,x,#$04
         ldaa    <VehicleSpeedScaled
-        cmpa    >LCDB9
+        cmpa    >LCDB9                               ; Lock-up slip check: lowest speed
         bhi     L62DB
         tst     >TccSlipPasses
         beq     L6273
@@ -1918,7 +1918,7 @@ L6270:
 
 L6273:
         ldaa    >TccSteadyPasses
-        cmpa    >LCDB2
+        cmpa    >LCDB2                               ; Lock-up slip check: steady passes needed before
         bcc     L627E
         inc     >TccSteadyPasses
 L627E:
@@ -1930,7 +1930,7 @@ L627E:
         comb
         addd    #$0001
 L628E:
-        cpd     >LCDBA
+        cpd     >LCDBA                               ; Lock-up slip check: change that restarts the steady count
         bcs     L6297
         clr     >TccSteadyPasses
 L6297:
@@ -1962,7 +1962,7 @@ L62CC:
         bclr    $00,x,#$04
 L62D2:
         ldd     >TccRatioFiltered_HB
-        cpd     >LCDB7
+        cpd     >LCDB7                               ; Lock-up slip check: lowest ratio
         bcc     L62E1
 L62DB:
         clr     >TccSlipPasses
@@ -1970,10 +1970,10 @@ L62DB:
 
 L62E1:
         ldaa    >TccSteadyPasses
-        cmpa    >LCDB2
+        cmpa    >LCDB2                               ; Lock-up slip check: steady passes needed before
         bcs     L634B
         ldaa    <MINTHR_LowestSessionTPS
-        adda    >LCDB3
+        adda    >LCDB3                               ; Lock-up slip check: lowest throttle opening
         bcc     L62F2
         ldaa    #$FF
 L62F2:
@@ -1989,7 +1989,7 @@ L6304:
         staa    <Temp0
         suba    >TccReference_HB
         bcs     L6315
-        cmpa    >LCDB4
+        cmpa    >LCDB4                               ; Lock-up slip check: change of the speed/rpm ratio that counts
         bcs     L631A
         clr     >TccSlipEvents
         bra     L634B
@@ -2004,10 +2004,10 @@ L631A:
         inca
         staa    >TccSlipPasses
 L6325:
-        cmpa    >LCDB1
+        cmpa    >LCDB1                               ; Lock-up slip check: passes with a changing ratio
         bcs     L634E
         ldaa    >TccSlipEvents
-        cmpa    >LCDBC
+        cmpa    >LCDBC                               ; Lock-up slip check: events before the fault
         bcs     L6340
         ldy     #ErrBytes_CODE
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -2042,10 +2042,10 @@ Set_ErrorBits_16_MM:
         brset   <BitFlags71,#$80,L6384               ; engine not running (stopped or cranking)
         brset   <b58_IPL1,#$02,L6384
         ldaa    <KeyOnOrEngineRunningTime
-        cmpa    >LC475
+        cmpa    >LC475                               ; Closed-loop temperature check: time allowed
         bcs     L6384
         ldaa    <CoolantTemp
-        cmpa    >LC474
+        cmpa    >LC474                               ; Closed-loop temperature check: coolant that must be reached
         bcc     L637E
         ldy     #ErrBytes_CODE17_a
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -2083,7 +2083,7 @@ IncrementOrClearDiagFaultCounter_SM:
         cmpa    #$25
         beq     L640C
         ldaa    <CoolantTemp
-        cmpa    >LE01E+1
+        cmpa    >LE01E+1                             ; Idle valve check: lowest coolant temperature
         bls     L640C
         ldd     >VehicleSpeed_HB
         bne     L640C
@@ -2091,9 +2091,9 @@ IncrementOrClearDiagFaultCounter_SM:
         subb    <MapValue
         bcs     L640C
         ldaa    <BaroPressure
-        cmpa    >BAROSW_CheckMapAtZeroSpeedAndThisBaroSwitch ; BAROSW: MP Tune definition lists it at $CED0; the code reads it at $CED3.
+        cmpa    >BAROSW_CheckMapAtZeroSpeedAndThisBaroSwitch ; BAROSW: MAP sensor check at a standstill: barometric pressure that separates the two v
         bls     L63D0
-        cmpb    >MPVACD_AllowMapToTestGoodThisNearBaro ; MPVACD: MP Tune definition lists it at $CED1; the code reads it at $CED4.
+        cmpb    >MPVACD_AllowMapToTestGoodThisNearBaro ; MPVACD: MAP sensor check at a standstill: lowest vacuum
         bls     L640C
         bra     L63E0
 
@@ -2104,7 +2104,7 @@ L63CE:
         bra     L6410
 
 L63D0:
-        cmpb    >LCED5
+        cmpb    >LCED5                               ; Idle valve check: lowest vacuum at low barometric pressure
         bls     L640C
         ldaa    >IODev_SwitchesAndWatchdog
         bita    #$04
@@ -2119,12 +2119,12 @@ L63E0:
         subd    <Temp0
         addd    #$0001
 L63F0:
-        cpd     >LE000
+        cpd     >LE000                               ; Idle valve check: rpm error that counts
         bls     L640C
         ldaa    >DiagCounter_FaultCondition
         inca
         staa    >DiagCounter_FaultCondition
-        cmpa    >LE002
+        cmpa    >LE002                               ; Idle valve check: passes before the fault
         bcs     L6410
         ldy     #ErrBytes_CODE25_b
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -2160,51 +2160,51 @@ L6420:
 
 L6423:
         ldaa    <EngineRpm_HB
-        cmpa    >LE003
+        cmpa    >LE003                               ; MAP against throttle check: rpm limit between the two cases
         bcc     L645B
         ldaa    <VehicleSpeedScaled
-        cmpa    >LE006
+        cmpa    >LE006                               ; MAP against throttle check, low rpm: speed below
         bcc     L645B
         ldaa    <BaroPressure
-        cmpa    >BAROSW_CheckMapAtZeroSpeedAndThisBaroSwitch ; BAROSW: MP Tune definition lists it at $CED0; the code reads it at $CED3.
+        cmpa    >BAROSW_CheckMapAtZeroSpeedAndThisBaroSwitch ; BAROSW: MAP sensor check at a standstill: barometric pressure that separates the two v
         bcs     L6443
         suba    <MapValue
         bcs     L645B
-        cmpa    >LCED5
+        cmpa    >LCED5                               ; Idle valve check: lowest vacuum at low barometric pressure
         bls     L645B
         bra     L644C
 
 L6443:
         suba    <MapValue
         bcs     L645B
-        cmpa    >MPVACD_AllowMapToTestGoodThisNearBaro ; MPVACD: MP Tune definition lists it at $CED1; the code reads it at $CED4.
+        cmpa    >MPVACD_AllowMapToTestGoodThisNearBaro ; MPVACD: MAP sensor check at a standstill: lowest vacuum
         bls     L645B
 L644C:
         ldaa    >LastTpsVolts
-        cmpa    >LE004
+        cmpa    >LE004                               ; MAP against throttle check, low rpm: throttle above
         bls     L64A2
-        cmpa    >THRHIG_ThrottleUpperLimit           ; THRHIG (ThrottleUpperLimit)
+        cmpa    >THRHIG_ThrottleUpperLimit           ; THRHIG: Throttle sensor: highest valid reading
         bcc     L64A2
         bra     L6482
 
 L645B:
         ldaa    <EngineRpm_HB
-        cmpa    >LE003
+        cmpa    >LE003                               ; MAP against throttle check: rpm limit between the two cases
         bls     L64B8
         ldaa    <VehicleSpeedScaled
-        cmpa    >LE004+1
+        cmpa    >LE004+1                             ; MAP against throttle check, high rpm: speed above
         bls     L64B8
         ldaa    <BaroPressure
         suba    <MapValue
         bcc     L6470
         clra
 L6470:
-        cmpa    >LE006+1
+        cmpa    >LE006+1                             ; MAP against throttle check, high rpm: vacuum below
         bcc     L64B8
         ldaa    >LastTpsVolts
-        cmpa    >LE008
+        cmpa    >LE008                               ; MAP against throttle check, high rpm: throttle below
         bcc     L64A2
-        cmpa    >THRLOW_ThrottleLowerLimit           ; THRLOW (ThrottleLowerLimit)
+        cmpa    >THRLOW_ThrottleLowerLimit           ; THRLOW: Throttle sensor: lowest valid reading
         bls     L64A2
 L6482:
         brset   <b58_IPL1,#$40,L64B8
@@ -2215,7 +2215,7 @@ L6482:
         ldaa    >BitFlags049E
         oraa    #$20
         staa    >BitFlags049E
-        ldaa    >LE008+1
+        ldaa    >LE008+1                             ; MAP against throttle check: good passes that clear the fault
         staa    >BaroFaultHealTimer
         bra     L64B8
 
@@ -2249,16 +2249,16 @@ IncrementOrClearKnockDiagCounter_SM:
         beq     L64E9
         brclr   <IPL1,#$04,L64E9
         ldaa    <KnockVolts
-        cmpa    >LE020
+        cmpa    >LE020                               ; Knock sensor check: valid signal above
         bhi     L64CA
         bra     L64CF
 
 L64CA:
-        cmpa    >LE020+1
+        cmpa    >LE020+1                             ; Knock sensor check: valid signal below
         bcs     L64E6
 L64CF:
         ldaa    >DiagCounter_KnockSensorActive
-        cmpa    >LE022
+        cmpa    >LE022                               ; Knock sensor check: passes outside before the fault
         bcc     L64DD
         inca
         staa    >DiagCounter_KnockSensorActive
@@ -2348,7 +2348,7 @@ CheckParkNeutralSwitch_MM:
         brset   <IPL2,#$04,L6578
         brset   <b5a_IPL3,#$02,L6578
         ldaa    >EventsOutOfGear
-        cmpa    >LE00B
+        cmpa    >LE00B                               ; Gear switch check: events out of gear that prove the switch works
         bcc     L6575
         brclr   <IPL1,#$08,L6578
         ldy     #ErrBytes_CODE37_d
@@ -2371,25 +2371,25 @@ L6578:
 ;---------------------------------------------------------------------------------------------------
 IncrementOrClearNormalOpCounter_SM:
         brset   <b5a_IPL3,#$02,L65CC
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L65C6
         ldaa    >VehicleSpeed_HB
         asla
         asla
         asla
-        cmpa    >LCDA9
+        cmpa    >LCDA9                               ; Gear switch check: lowest speed
         bcs     L65C9
         ldaa    <EngineRpm_HB
-        cmpa    >LCDA9+1
+        cmpa    >LCDA9+1                             ; Gear switch check: lowest rpm
         bcs     L65C9
-        cmpa    >LCDAB
+        cmpa    >LCDAB                               ; Gear switch check: highest rpm
         bhi     L65C9
         ldaa    <TPSOverMINTHR
-        cmpa    >LCDAB+1
+        cmpa    >LCDAB+1                             ; Gear switch check: lowest throttle opening
         bcs     L65C9
         ldaa    <BaroPressure
-        ldab    >LCDAD
+        ldab    >LCDAD                               ; Gear switch check: lowest MAP as a part of the barometric pressure
         mul
         adca    #$00
         cmpa    <MapValue
@@ -2397,7 +2397,7 @@ IncrementOrClearNormalOpCounter_SM:
         brset   <BitFlags_GearSwitches,#$08,L65CC
         inc     >CounterOperatingNormal
         ldaa    >CounterOperatingNormal
-        cmpa    >LCDAD+1
+        cmpa    >LCDAD+1                             ; Gear switch check: passes before the fault
         bne     L65CC
         ldy     #ErrBytes_CODE37_d
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -2454,7 +2454,7 @@ VerifyOperationOfThermostat_MM:
         ldab    <Counter_MainLoop
         bne     L6631
         ldab    <CoolantTemp
-        cmpb    >TDAGTP_TstatDiagnosticsTemperatureGoalWithin_HOTIME ; TDAGTP (TstatDiagnosticsTemperatureGoalWithin_HOTIME)
+        cmpb    >TDAGTP_TstatDiagnosticsTemperatureGoalWithin_HOTIME ; TDAGTP: Thermostat check: temperature that must be reached
         bcc     L662D
         ldab    <KeyOnOrEngineRunningTime
         incb
@@ -2464,7 +2464,7 @@ VerifyOperationOfThermostat_MM:
         bcs     L6631
         inca
         beq     L6626
-        cmpa    >HOTIME_TstatDiagnosticsTimeToAchieveTemperatureGoal ; HOTIME (TstatDiagnosticsTimeToAchieveTemperatureGoal)
+        cmpa    >HOTIME_TstatDiagnosticsTimeToAchieveTemperatureGoal ; HOTIME: Thermostat check: driving time allowed
         bcs     L662E
 L6626:
         ldy     #ErrBytes_CODE17
@@ -2507,14 +2507,14 @@ L6654:
         cmpa    #$2C
         bcs     L669D
         ldaa    <CoolantTemp
-        cmpa    >CTLRPM_LowBatteryVoltageAtThisCoolantTemp ; CTLRPM (LowBatteryVoltageAtThisCoolantTemp)
+        cmpa    >CTLRPM_LowBatteryVoltageAtThisCoolantTemp ; CTLRPM: O2 sensor checks: lowest coolant temperature
         bcs     L669D
         brclr   <BitFlags66,#$20,L66B9
         ldaa    >O2DiagCounter
-        cmpa    >O2DIAG_CounterLimitForO2SensorDiag  ; O2DIAG (CounterLimitForO2SensorDiag)
+        cmpa    >O2DIAG_CounterLimitForO2SensorDiag  ; O2DIAG: O2 sensor check: passes before the heater circuit test decides
         bcs     L6696
         ldaa    <O2SensorVolts
-        cmpa    >O2MID_LimitForO2SensorBatteryDiag   ; O2MID (LimitForO2SensorBatteryDiag)
+        cmpa    >O2MID_LimitForO2SensorBatteryDiag   ; O2MID: O2 sensor check: voltage above which the sensor counts as open with the test lo
         bcs     L66B0
         ldaa    <Timer_O2MiddleDiagnostics
         cmpa    #$16
@@ -2584,7 +2584,7 @@ L66E3:
 L66E5:
         bclr    <OutputBits2,#$01                    ; key-off power hold (O2 heater test)
         ldaa    >O2DiagCounter
-        cmpa    >O2DIAG_CounterLimitForO2SensorDiag  ; O2DIAG (CounterLimitForO2SensorDiag)
+        cmpa    >O2DIAG_CounterLimitForO2SensorDiag  ; O2DIAG: O2 sensor check: passes before the heater circuit test decides
         bcc     L66F5
         inca
         staa    >O2DiagCounter
@@ -2596,7 +2596,7 @@ L66F5:
         bne     L672A
         brset   <BitFlags73,#$04,L6712
         ldaa    <O2SensorVolts
-        cmpa    >O2MIDX_HighLimitForInMiddleDeterminationX ; O2MIDX (HighLimitForInMiddleDeterminationX)
+        cmpa    >O2MIDX_HighLimitForInMiddleDeterminationX ; O2MIDX: O2 sensor: voltage above which it is shorted high
         bls     L6712
         ldy     #ErrBytes_CODE21_a
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -2605,7 +2605,7 @@ L66F5:
 L6712:
         brset   <BitFlags67,#$08,L672A
         ldaa    >DownstreamO2Volts
-        cmpa    >LCCCF
+        cmpa    >LCCCF                               ; Downstream O2 sensor: voltage above which it is shorted high
         bls     L672A
         ldy     #ErrBytes_CODE21_m
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature

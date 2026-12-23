@@ -41,7 +41,7 @@ L5700:
         bne     L570E
         inc     >Temp0
         inc     >Temp0
-        ldx     #IDENT1_IDCode_1                     ; IDCODE_1 (IDCODE_1)
+        ldx     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, not read by the code
 L570E:
         adda    $00,x
         adda    $01,x
@@ -64,7 +64,7 @@ L570E:
         bra     L56F0
 
 L5734:
-        cmpa    >PARTNO0_                            ; PARTNO0: Part Number prefix. The 1st 4 digits of the Mopar PN for this ECU.
+        cmpa    >PARTNO0_                            ; PARTNO0: Part number of this unit, digits 7-8 (BCD). Also the check value: the ROM sum
         beq     L5740
         ldy     #ErrBytes_CODE53
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature

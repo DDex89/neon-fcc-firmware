@@ -503,9 +503,9 @@ L5173:
 SCI_DSO2SensorVolts:
         ldab    >DownstreamO2Volts
         ldaa    #$FF
-        cmpb    >LCCD0
+        cmpb    >LCCD0                               ; Downstream O2 sensor: rich above
         bhi     L5188
-        cmpb    >LCCD1
+        cmpb    >LCCD1                               ; Downstream O2 sensor: lean below
         bhi     L5160
         anda    #$A0
 L5188:
@@ -566,7 +566,7 @@ SendECUIDToSCI:
         xgdx
         cpx     #EEPROM1
         bcs     L51C3
-        cpx     #IDENT1_IDCode_1                     ; IDCODE_1 (IDCODE_1)
+        cpx     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, not read by the code
         bcc     L51C3
         ldaa    >PPROG
         bita    #$02
@@ -1038,7 +1038,7 @@ L53B7:
         jmp     >SerialOutput1a
 
 L53D2:
-        ldaa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX (ValueOf_MINTHR_WhenBatteryDisconnected)
+        ldaa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX: Lowest throttle value: start value after a battery disconnect, also its upper
         staa    <MINTHR_LowestSessionTPS
         bra     L5422
 
@@ -1168,7 +1168,7 @@ L5470:
         ldaa    >ObdMonStatus_Misfire
         anda    #$80
         staa    >ObdMonStatus_Misfire
-        ldaa    >LB820
+        ldaa    >LB820                               ; OBD-II PID $01, third byte: other monitors reported as supported; also the start value
         staa    >ObdMonitorsComplete
         ldx     #$012D
         bclr    $02,x,#$F2
@@ -1428,7 +1428,7 @@ L55D2:
 ; Actuator test 9: A/C clutch relay. With CONFIG bit 7 the radiator fan runs as well. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_ACClutchRelay:
-        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bitb    #$80
         beq     L55DF
         bclr    <OutputDriverBits,#$08               ; radiator fan relay

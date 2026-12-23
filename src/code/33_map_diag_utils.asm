@@ -765,7 +765,7 @@ LED51:
         brclr   $00,x,#$10,LED68
         bclr    $00,x,#$10
         ldaa    <EngineRpm_HB
-        ldx     #TABLEcc79
+        ldx     #TABLEcc79                           ; Misfire lamp flash: number of repeats over rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpb    >MisfireMilHoldCount
         bls     LED68

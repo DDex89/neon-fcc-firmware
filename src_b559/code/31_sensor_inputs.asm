@@ -152,13 +152,13 @@ LE2AB:
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 UpdateBatteryAndAmbientTemp_SM:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     LE2E0
         ldaa    >BatteryTempVolts
-        cmpa    >BATTMH_BatteryTempVoltsHigh
+        cmpa    >BATTMH_BatteryTempVoltsHigh         ; Battery temperature sensor: highest valid reading
         bcc     LE2CD
-        cmpa    >BATTML_BatteryTempVoltsLow
+        cmpa    >BATTML_BatteryTempVoltsLow          ; Battery temperature sensor: lowest valid reading
         bls     LE2CD
         bra     LE2E0
 
@@ -174,9 +174,9 @@ LE2E0:
         bita    #$08
         bne     LE311
         ldaa    >AmbientAirTempVolts
-        cmpa    >LE01D
+        cmpa    >LE01D                               ; Ambient temperature sensor: highest valid reading
         bcc     LE2F6
-        cmpa    >LE01C
+        cmpa    >LE01C                               ; Ambient temperature sensor: lowest valid reading
         bls     LE2F6
         bra     LE311
 
@@ -191,7 +191,7 @@ LE2F6:
         bset    <b59_IPL2,#$02
         bset    <IPL2,#$80
 LE311:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     LE31F
         ldaa    >BatteryTempVolts
@@ -205,7 +205,7 @@ LE31F:
         bra     LE34D
 
 LE32D:
-        ldx     #TMPAMB_TempForScaleAmbientA2D       ; TMPAMB (TempForScaleAmbientA2D)
+        ldx     #TMPAMB_TempForScaleAmbientA2D       ; TMPAMB: Battery and ambient temperature over the sensor reading
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         brclr   <BatteryTemp,#$FF,LE34D
         suba    <BatteryTemp
@@ -230,7 +230,7 @@ LE34D:
         bita    #$08
         bne     LE37B
         ldaa    >AmbientAirTempVolts
-        ldx     #TMPAMB_TempForScaleAmbientA2D       ; TMPAMB (TempForScaleAmbientA2D)
+        ldx     #TMPAMB_TempForScaleAmbientA2D       ; TMPAMB: Battery and ambient temperature over the sensor reading
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         brclr   <AmbientAirTemp,#$FF,LE37B
         suba    <AmbientAirTemp
@@ -268,13 +268,13 @@ LE37B:
 UseDefaultCoolantTempLimpIn_MM:
         ldy     #$D5D9
         ldab    >LastCoolantTempVolts
-        cmpb    >TMPHIG_OutOfRangeColdTooHighA2D     ; TMPHIG (OutOfRangeColdTooHighA2D)
+        cmpb    >TMPHIG_OutOfRangeColdTooHighA2D     ; TMPHIG: Coolant sensor: highest valid reading (open circuit)
         bls     LE390
         ldy     #$D5E1
         bra     LE395
 
 LE390:
-        cmpb    >TMPLOW_OutOfRangeHotTooLowA2D       ; TMPLOW (OutOfRangeHotTooLowA2D)
+        cmpb    >TMPLOW_OutOfRangeHotTooLowA2D       ; TMPLOW: Coolant sensor: lowest valid reading (short to ground)
         bcc     LE3B4
 LE395:
         brset   <b58_IPL1,#$02,LE3BD
@@ -294,7 +294,7 @@ LE3B4:
         ldaa    #$02
         jsr     >ResetErrorCodeIfTimerExpired        ; Counts FaultClearTimer for the fault number in A.
 LE3BD:
-        ldaa    >DEFTMP_DefaultEngineTemp            ; DEFTMP (DefaultEngineTemp)
+        ldaa    >DEFTMP_DefaultEngineTemp            ; DEFTMP: Coolant sensor failed: substitute temperature
         staa    <CoolantTemp
 LE3C2:
         rts
@@ -316,21 +316,21 @@ LE3C2:
 CheckAndFilterCoolantTempSensor_SM:
         ldaa    >LastCoolantTempVolts
         ldy     #$0400
-        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1 (TempForColdScaleFromA2D)
+        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1: Coolant and intake air temperature over the sensor reading, cold range
         brset   $00,y,#$80,LE3D5
-        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2 (TempForHotScaleA2D)
+        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2: Coolant and intake air temperature over the sensor reading, hot range
 LE3D5:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >CoolantTempUnfiltered
         ldaa    >LastCoolantTempVolts
-        cmpa    >TMPHIG_OutOfRangeColdTooHighA2D     ; TMPHIG (OutOfRangeColdTooHighA2D)
+        cmpa    >TMPHIG_OutOfRangeColdTooHighA2D     ; TMPHIG: Coolant sensor: highest valid reading (open circuit)
         bhi     LE434
-        cmpa    >TMPLOW_OutOfRangeHotTooLowA2D       ; TMPLOW (OutOfRangeHotTooLowA2D)
+        cmpa    >TMPLOW_OutOfRangeHotTooLowA2D       ; TMPLOW: Coolant sensor: lowest valid reading (short to ground)
         bcs     LE434
         brset   <b58_IPL1,#$02,LE434
         ldy     #$0400
         brclr   $00,y,#$80,LE40A
-        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1 (TempForColdScaleFromA2D)
+        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1: Coolant and intake air temperature over the sensor reading, cold range
         cmpa    #$40
         bcc     LE41F
         ldab    <BitFlags68
@@ -341,7 +341,7 @@ LE3D5:
         bra     LE434
 
 LE40A:
-        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2 (TempForHotScaleA2D)
+        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2: Coolant and intake air temperature over the sensor reading, hot range
         cmpa    #$DC
         bls     LE41F
         ldab    <BitFlags68
@@ -392,13 +392,13 @@ LE434:
 UseDefaultChargeTempLimpIn_MM:
         ldy     #ErrBytes_CODE23
         ldab    >LastChargeTempVolts
-        cmpb    >CHGHIG_ChargeTempOutOfRangeHigh     ; CHGHIG (ChargeTempOutOfRangeHigh)
+        cmpb    >CHGHIG_ChargeTempOutOfRangeHigh     ; CHGHIG: Intake air sensor: highest valid reading
         bls     LE447
         ldy     #ErrBytes_CODE23_a
         bra     LE44C
 
 LE447:
-        cmpb    >CHGLOW_ChargeTempOutOfRangeLow      ; CHGLOW (ChargeTempOutOfRangeLow)
+        cmpb    >CHGLOW_ChargeTempOutOfRangeLow      ; CHGLOW: Intake air sensor: lowest valid reading
         bcc     LE460
 LE44C:
         brset   <b58_IPL1,#$01,LE469
@@ -415,7 +415,7 @@ LE460:
         jsr     >ResetErrorCodeIfTimerExpired        ; Counts FaultClearTimer for the fault number in A.
 LE469:
         brclr   <b58_IPL1,#$02,LE472
-        ldaa    >DEFCHG_DefaultChargeTemp_Limpin     ; DEFCHG (DefaultChargeTemp_Limpin)
+        ldaa    >DEFCHG_DefaultChargeTemp_Limpin     ; DEFCHG: Intake air and coolant sensors failed: substitute temperature
         bra     LE474
 
 LE472:
@@ -439,23 +439,23 @@ LE476:
 ;---------------------------------------------------------------------------------------------------
 CheckAndFilterChargeTempSensor_SM:
         ldaa    >LastChargeTempVolts
-        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1 (TempForColdScaleFromA2D)
+        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1: Coolant and intake air temperature over the sensor reading, cold range
         ldab    >PORTA
         andb    #$40
         bne     LE487
-        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2 (TempForHotScaleA2D)
+        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2: Coolant and intake air temperature over the sensor reading, hot range
 LE487:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >ChargeTempUnfiltered
         ldaa    >LastChargeTempVolts
-        cmpa    >CHGHIG_ChargeTempOutOfRangeHigh     ; CHGHIG (ChargeTempOutOfRangeHigh)
+        cmpa    >CHGHIG_ChargeTempOutOfRangeHigh     ; CHGHIG: Intake air sensor: highest valid reading
         bhi     LE4F6
-        cmpa    >CHGLOW_ChargeTempOutOfRangeLow      ; CHGLOW (ChargeTempOutOfRangeLow)
+        cmpa    >CHGLOW_ChargeTempOutOfRangeLow      ; CHGLOW: Intake air sensor: lowest valid reading
         bcs     LE4F6
         brset   <b58_IPL1,#$01,LE4F6
         ldy     #REGS
         brclr   $00,y,#$40,LE4C4                     ; PORTA: Port A data (timer pins: IC1-IC3, OC2-OC5, PAI)
-        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1 (TempForColdScaleFromA2D)
+        ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1: Coolant and intake air temperature over the sensor reading, cold range
         cmpa    #$40
         bcc     LE4E1
         ldab    <BitFlags6a
@@ -472,7 +472,7 @@ LE4BA:
         bra     LE4F6
 
 LE4C4:
-        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2 (TempForHotScaleA2D)
+        ldx     #TMPTL2_TempForHotScaleA2D           ; TMPTL2: Coolant and intake air temperature over the sensor reading, hot range
         cmpa    #$DC
         bls     LE4E1
         ldab    <BitFlags6a

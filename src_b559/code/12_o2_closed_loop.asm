@@ -42,7 +42,7 @@ L4902:
 L4907:
         brclr   <BitFlags65,#$10,L4922               ; closed loop (O2 feedback in use)
         brset   <BitFlags65,#$01,L491B               ; wide-open throttle
-        ldaa    >LC5D6
+        ldaa    >LC5D6                               ; Options: bit 2 O2 processing at idle, bit 3 no A/C clutch cut on deceleration
         anda    #$04
 L4914:
         beq     O2_UsingFeedback
@@ -134,7 +134,7 @@ O2_StopUsingFeedback:
 ;---------------------------------------------------------------------------------------------------
 O2_UsingFeedback:
         ldab    <O2SensorVolts
-        cmpb    >O2MIDX_HighLimitForInMiddleDeterminationX ; O2MIDX (HighLimitForInMiddleDeterminationX)
+        cmpb    >O2MIDX_HighLimitForInMiddleDeterminationX ; O2MIDX: O2 sensor: voltage above which it is shorted high
         bcc     L4993
         cmpb    >O2MIDH_HighLimitForInMiddleDetermination ; O2MIDH: HighLimitForInMiddleDetermination
         bcc     L49B3
@@ -170,10 +170,10 @@ L49B4:
         staa    <Timer_CLTIME_ClosedLoopTimer
 L49B6:
         clra
-        ldx     #LC44D
+        ldx     #LC44D                               ; O2 sensor switching point: two bytes, upper and lower limit
         ldy     #$010E
         brclr   $00,y,#$04,L49C8
-        ldx     #LCCB6
+        ldx     #LCCB6                               ; O2 response monitor: switching limits, upper and lower
         bra     L49DD
 
 L49C8:
@@ -181,7 +181,7 @@ L49C8:
         brclr   $00,y,#$04,L49DD
         ldy     #$043D
         brclr   $00,y,#$08,L49DD
-        ldx     #LCB84
+        ldx     #LCB84                               ; Catalyst monitor: O2 switching limits, upper and lower
 L49DD:
         ldy     #$0112
         brclr   $00,y,#$04,L49E9
@@ -251,7 +251,7 @@ L4A3B:
         beq     L4A6C
         brclr   <BitFlags37,#$40,L4A6C
         brset   <BitFlags37,#$08,L4A6C
-        cmpb    >CLTRMN_MinimumCylinderTrim          ; CLTRMN (MinimumCylinderTrim)
+        cmpb    >CLTRMN_MinimumCylinderTrim          ; CLTRMN: Shortest settling count before trims are learned
         bcs     SwitchOrStayOpenLoop
 L4A6C:
         ldab    >CALTHP_O2ControllerDeadbandLimitForUpdatingCellsPos ; CALTHP: O2 Controller Deadband Limit For Updating Cells
@@ -296,7 +296,7 @@ L4AA3:
         ldy     #$043D
         ldaa    #$FF
         ldab    >DownstreamO2Volts
-        ldx     #LCB8E
+        ldx     #LCB8E                               ; Downstream O2 sensor: switching limits, upper and lower
         cmpb    $00,x
         bcc     L4ABD
         inca
@@ -362,7 +362,7 @@ L4B2F:
         staa    <Temp0
         ldy     #$010E
         brclr   $00,y,#$04,L4B46
-        ldx     #$CCBE
+        ldx     #$CCBE                               ; O2 response monitor: ramp values
         brclr   <BitFlags65,#$04,L4B42               ; O2 rich/lean state, flips on each O2 switch
         inx
 L4B42:
@@ -374,7 +374,7 @@ L4B46:
         brclr   $00,y,#$04,L4B64
         ldy     #$043D
         brclr   $00,y,#$08,L4B64
-        ldx     #LCB86
+        ldx     #LCB86                               ; Catalyst monitor: O2 ramp values
         brclr   <BitFlags65,#$04,L4B60               ; O2 rich/lean state, flips on each O2 switch
         inx
 L4B60:
@@ -386,7 +386,7 @@ L4B64:
         bita    #$04
         beq     WorkWithPrimaryRamp
         brclr   <IPL2,#$10,WorkWithPrimaryRamp
-        ldx     #LCCE0
+        ldx     #LCCE0                               ; Secondary air test: ramp values
         brclr   <BitFlags65,#$04,L4B77               ; O2 rich/lean state, flips on each O2 switch
         inx
 L4B77:
@@ -459,7 +459,7 @@ L4BB6:
 L4BB7:
         ldy     #$010E
         brclr   $00,y,#$04,L4BCD
-        ldx     #$CCC2
+        ldx     #$CCC2                               ; O2 response monitor: step values, rich and lean side (signed)
         brclr   <BitFlags65,#$04,L4BC8               ; O2 rich/lean state, flips on each O2 switch
         inx
 L4BC8:
@@ -472,7 +472,7 @@ L4BCD:
         brclr   $00,y,#$04,L4BEC
         ldy     #$043D
         brclr   $00,y,#$08,L4BEC
-        ldx     #LCB8A
+        ldx     #LCB8A                               ; Catalyst monitor: O2 step values, rich and lean side (signed)
         brclr   <BitFlags65,#$04,L4BE7               ; O2 rich/lean state, flips on each O2 switch
         inx
 L4BE7:
@@ -485,7 +485,7 @@ L4BEC:
         bita    #$04
         beq     WorkWithSecondaryRamp
         brclr   <IPL2,#$10,WorkWithSecondaryRamp
-        ldx     #LCCE4
+        ldx     #LCCE4                               ; Secondary air test: step values, rich and lean side
         brclr   <BitFlags65,#$04,L4BFF               ; O2 rich/lean state, flips on each O2 switch
         inx
 L4BFF:
@@ -583,7 +583,7 @@ L4C51:
         cmpb    >SecAirTrimStep_NeverWritten
         blt     L4C66
         subb    >SecAirTrimStep_NeverWritten
-        cmpb    >LCCE8
+        cmpb    >LCCE8                               ; Secondary air test: highest trim
         bhi     DontUpdateO2FeedbackCount
 L4C66:
         staa    <Counter_O2SensorFeedbackCount_Signed
@@ -681,13 +681,13 @@ AdaptiveMemory_UpdateCellIfRequired:
 L4CB8:
         brset   <BitFlags37,#$08,L4CE0
         ldy     #$0026
-        cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
+        cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         beq     L4CD3
         iny
-        cmpb    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
+        cmpb    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR: Adaptive cell that belongs to the trim of cylinder 1
         beq     L4CD3
         iny
-        cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
+        cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR: Adaptive cell that belongs to the trim of cylinder 3
         bne     L4CE0
 L4CD3:
         xgdy
@@ -757,13 +757,13 @@ L4D3E:
         pshb
         ldaa    <Cyl2_InjPWTrim
         ldab    <PointerIntoAdaptiveMemory
-        cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
+        cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         beq     L4D75
         ldaa    <Cyl1_InjPWTrim
-        cmpb    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
+        cmpb    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR: Adaptive cell that belongs to the trim of cylinder 1
         beq     L4D75
         ldaa    <Cyl3_InjPWTrim
-        cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
+        cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR: Adaptive cell that belongs to the trim of cylinder 3
         beq     L4D75
         ldaa    $00,x
         cmpa    <Cyl2_InjPWTrim
@@ -812,7 +812,7 @@ L4D8A:
 AdaptiveMemory_DetermineWhichCellApplies_MM:
         clra
         staa    <Temp0
-        ldx     #MP1_AutoCalMapCellBoundary1         ; MP1: AutoCalMapCellBoundary1
+        ldx     #MP1_AutoCalMapCellBoundary1         ; MP1: Adaptive fuel cells: MAP limit 1
         ldab    <PointerIntoAdaptiveMemory
         brset   <BitFlags65,#$80,AdaptiveCell_SelectNotIdle ; throttle open (off idle)
         ldaa    <TargetIdleSpeedHB
@@ -849,7 +849,7 @@ AdaptiveCell_SelectNotIdle:
         ldaa    <Temp0
         adda    #$02
         staa    <Temp0
-        cpx     #MP5_AutoCalMapCellBoundary5         ; MP5: AutoCalMapCellBoundary1
+        cpx     #MP5_AutoCalMapCellBoundary5         ; MP5: Adaptive fuel cells: MAP limit 5
         bls     L4DB0
 L4DC9:
         ldaa    >R1_RPMCellBoundaryInRPMover32       ; R1: RPM Cell Boundary
@@ -872,13 +872,13 @@ L4DDA:
         staa    <AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
         staa    <CylTrim_Adaptive_Var1
         ldaa    #$20
-        cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
+        cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         beq     L4DFC
         lsra
-        cmpb    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
+        cmpb    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR: Adaptive cell that belongs to the trim of cylinder 1
         beq     L4DFC
         lsra
-        cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
+        cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR: Adaptive cell that belongs to the trim of cylinder 3
         bne     L4E00
 L4DFC:
         eora    <CylTrim_Flags_1
@@ -901,27 +901,27 @@ L4E00:
 ;---------------------------------------------------------------------------------------------------
 ClearO2SensorFeedbackCounterSigned_MM:
         ldaa    <Counter_O2SensorFeedbackCount_Signed
-        cmpa    >LC46E
+        cmpa    >LC46E                               ; Reset of the short-term trim on overrun: trim limit (signed)
         bcc     L4E3B
         ldaa    >Temp1_X
-        cmpa    >LC46F
+        cmpa    >LC46F                               ; Reset of the short-term trim: throttle change since the average
         ble     L4E3B
         ldaa    <MapValue
         ldab    <BaroPressure
-        subb    >LC470
+        subb    >LC470                               ; Reset of the short-term trim: MAP within this distance of barometric pressure
         bcc     L4E1C
         clrb
 L4E1C:
         cba
         bls     L4E3B
         ldaa    <CoolantTemp
-        cmpa    >LC471
+        cmpa    >LC471                               ; Reset of the short-term trim: lowest coolant temperature
         bls     L4E3B
         ldaa    <VehicleSpeed_HB
-        cmpa    >LC472
+        cmpa    >LC472                               ; Reset of the short-term trim: speed below
         bcc     L4E3B
         ldaa    <EngineRunningTimeMaxFF
-        cmpa    >LC473
+        cmpa    >LC473                               ; Reset of the short-term trim: lowest run time
         bls     L4E3B
         brclr   <BitFlags37,#$80,L4E3B
         clr     >Counter_O2SensorFeedbackCount_Signed

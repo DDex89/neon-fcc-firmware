@@ -12,6 +12,7 @@ Requires: Python 3.8+, capstone (pip install capstone).
 import argparse, bisect, json, os, re, sys, textwrap
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fccdis import Rom, Analysis, VECTORS, BASE, TOP, STOP, CALLS
+from cal_units import UNITS, convert, curve
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANN = os.path.join(ROOT, "annotations")
@@ -201,6 +202,7 @@ class Gen:
         self.rom_labels = {int(k, 16): v for k, v in load_json("rom_labels.json", {}).items()}
         self.ram = {int(k, 16): v for k, v in load_json("ram_symbols.json", {}).items()}
         self.tables = {int(k, 16): v for k, v in load_json("tables.json", {}).items()}
+        self.items = {int(k, 16): v for k, v in load_json("cal_items.json", {}).items()}
         self.seeds = {int(k, 16): v for k, v in load_json("code_seeds.json", {}).items()}
         self.pwords = {int(a, 16) for a in load_json("pointer_words.json", [])}
         self.routines = load_routines()
@@ -218,6 +220,7 @@ class Gen:
         """Move every reference-addressed annotation to the other code base, then add its extras."""
         self.rom_labels, self.lost["labels"] = _xlat(self.rom_labels, base, base.addr)
         self.tables, self.lost["tables"] = _xlat(self.tables, base, base.rom)
+        self.items = _xlat(self.items, base, base.rom)[0]
         self.seeds, self.lost["seeds"] = _xlat(self.seeds, base, base.rom)
         pw, self.lost["pointer words"] = _xlat({a: 1 for a in self.pwords}, base, base.rom)
         self.pwords = set(pw)
@@ -237,6 +240,8 @@ class Gen:
             self.pwords.add(int(a, 16))
         for k, v in base.extra_json("tables.json", {}).items():
             self.tables[int(k, 16)] = v
+        for k, v in base.extra_json("cal_items.json", {}).items():
+            self.items[int(k, 16)] = v
         self.bits = {base.ram(a): v for a, v in self.bits.items() if base.ram(a) is not None}
         p = os.path.join(base.dir, "routines.md")
         if os.path.exists(p):
@@ -379,6 +384,9 @@ class Gen:
                     return "%s: %s" % (rn, desc)
         for op in ins.ops:
             if op[0] in ("ext", "imm") and op[1] >= 0xB800 and not self.an.in_code(op[1]):
+                if op[1] in self.items and "en" in self.items[op[1]]:
+                    n = self.tables[op[1]]["cname"] + ": " if op[1] in self.tables else ""
+                    return (n + self.items[op[1]]["en"])[:86]
                 t = self.table_of(op[1])
                 if t is not None:
                     d = self.tables[t].get("desc", "")
@@ -462,6 +470,8 @@ class Gen:
                     out += self.routine_header(a)
                 elif cal and a in self.tables:
                     out += self.table_header(a)
+                elif cal and a in self.items:
+                    out += ["", "; " + self.items[a].get("en", "")]
                 elif not in_code and not cal and self.names[a] and not self.names[a].startswith("L"):
                     out.append("")
                 out.append("%s:" % self.names[a])
@@ -520,7 +530,7 @@ class Gen:
         t = self.tables[a]
         lines = ["", "; " + "=" * 98]
         lines.append("; %s - %s" % (t["cname"], t.get("lname", "")))
-        d = t.get("desc", "")
+        d = self.items.get(a, {}).get("en") or t.get("desc", "")
         if d and d.lower() not in ("desc", "description", "detailed description", "desc."):
             for w in textwrap.wrap(d, 94):
                 lines.append(";   " + w)
@@ -547,13 +557,18 @@ class Gen:
 
     def cal_object(self, rom, a, hi, out, flush, pend):
         """Format a known calibration table; return number of bytes consumed (0 = not handled)."""
-        if a not in self.tables or pend:
+        if (a not in self.tables and a not in self.items) or pend:
             return 0
-        t = self.tables[a]
-        typ = t.get("type", "")
+        unit = self.items.get(a, {}).get("unit", "")
+        typ = self.tables[a].get("type", "") if a in self.tables else {1: "3", 2: "4"}.get(
+            UNITS[unit][0] if unit else 0, "")
         end = self.next_label(a, hi)
         size = end - a
         b = [rom.byte(a + k) for k in range(size)]
+        if unit == "2d" and typ not in ("0", "7") and curve(b):
+            typ = "0"
+        if unit == "3d" and typ == "":
+            typ = "7"
         if typ == "7" and size >= 3:
             rows, cols, sign = b[0], b[1], b[2]
             if rows and cols and 3 + rows * cols <= size:
@@ -592,10 +607,13 @@ class Gen:
                 return size
         if typ in ("3", "5") and size >= 1:
             v = b[0]
-            out.append("        dc.b    %s%s; %d" % (hx(v, 1), " " * 25, v))
+            c = convert(unit, v) if unit else ""
+            out.append("        dc.b    %s%s; %d%s" % (hx(v, 1), " " * 25, v, " = " + c if c else ""))
             return 1
         if typ == "4" and size >= 2:
-            out.append("        dc.w    %s%s; %d" % (hx((b[0] << 8) | b[1], 2), " " * 23, (b[0] << 8) | b[1]))
+            v = (b[0] << 8) | b[1]
+            c = convert(unit, v) if unit and UNITS[unit][0] == 2 else ""
+            out.append("        dc.w    %s%s; %d%s" % (hx(v, 2), " " * 23, v, " = " + c if c else ""))
             return 2
         return 0
 

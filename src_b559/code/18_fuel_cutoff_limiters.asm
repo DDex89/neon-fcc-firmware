@@ -133,17 +133,17 @@ L70BF:
 ; REVLMT6). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_CheckRevLimiters:
-        ldx     #REVLMT2_MapLimpinAndThrAbove25PercentUpper2000 ; REVLMT2: Fuel On RPM for bad MAP
+        ldx     #REVLMT2_MapLimpinAndThrAbove25PercentUpper2000 ; REVLMT2: Rev limit with a failed MAP sensor and open throttle: fuel cut
         brclr   <b58_IPL1,#$A0,L70E0
-        ldab    >THRTHR_25PctThrValueFromShutoff     ; THRTHR (25PctThrValueFromShutoff)
+        ldab    >THRTHR_25PctThrValueFromShutoff     ; THRTHR: Throttle opening above which the limp-in rev limit applies with a failed MAP s
         addb    <MINTHR_LowestSessionTPS
         cmpb    <TpsVolts
         bcs     Cutout_CheckRevLimitingValues
 L70E0:
-        ldx     #REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4 (MapAbove75PctAndThrLimpin2000)
+        ldx     #REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit at high load or with a failed throttle sensor: fuel cut
         brclr   <b58_IPL1,#$40,Cutout_ThrottleSensorOK
         ldaa    <Temp0
-        cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD (CarSpeedForRevLimitWithTBOff)
+        cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD: Speed below which the high-load rev limit applies with a failed throttle senso
         bcc     L70FE
         bra     L70F4
 
@@ -166,7 +166,7 @@ L70F4:
         cmpa    <MapValue
         bcs     Cutout_CheckRevLimitingValues
 L70FE:
-        ldx     #REVLMT6_RPMLimiterNormalOffRPM      ; REVLMT6 (RPMLimiterNormalOffRPM)
+        ldx     #REVLMT6_RPMLimiterNormalOffRPM      ; REVLMT6: Normal rev limit: fuel cut
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_CheckRevLimitingValues  ($7101)
@@ -177,10 +177,10 @@ Cutout_CheckRevLimitingValues:
         ldaa    <EngineRpm_HB
         cmpa    $00,x
         bcc     ShutOffEngineForThisRotation
-        cmpa    >SPDRPM_EngineSpeedHighLimitToEnableOverspeed ; SPDRPM (EngineSpeedHighLimitToEnableOverspeed)
+        cmpa    >SPDRPM_EngineSpeedHighLimitToEnableOverspeed ; SPDRPM: Speed limiter works above this rpm
         bcs     L7116
         ldab    <Temp1
-        cmpb    >SPDLMH_SpeedLimitFuelShutoff254mph  ; SPDLMH (SpeedLimitFuelShutoff254mph)
+        cmpb    >SPDLMH_SpeedLimitFuelShutoff254mph  ; SPDLMH: Speed limiter: speed at which fuel is cut
         bcs     L7116
         jmp     >ShutOffEngineForThisRotation
 
@@ -201,24 +201,24 @@ L7127:
 ; MAP and no sensor fault. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_CheckMPHLimitingValues:
-        cmpa    >DFRPM2_2560RPM_DecelFuelShutoffUpperRpmLimit ; DFRPM2 (2550RPM_DecelFuelShutoffUpperRpmLimit)
+        cmpa    >DFRPM2_2560RPM_DecelFuelShutoffUpperRpmLimit ; DFRPM2: Deceleration fuel cut: rpm above
         bcs     L7164
         ldaa    <Temp0
-        cmpa    >DFS20M_20MPHDecelFuelShutoffSpeedLimitOFF ; DFS20M (20MPHDecelFuelShutoffSpeedLimitOFF)
+        cmpa    >DFS20M_20MPHDecelFuelShutoffSpeedLimitOFF ; DFS20M: Deceleration fuel cut: speed above
         bcs     L7164
         ldaa    <CoolantTemp
-        cmpa    >DFSTMH_60DegCDecelFuelShutoffTempLimitOff ; DFSTMH (60DegCDecelFuelShutoffTempLimitOff)
+        cmpa    >DFSTMH_60DegCDecelFuelShutoffTempLimitOff ; DFSTMH: Deceleration fuel cut: coolant above
         bcs     L7164
         ldaa    <KeyOnOrEngineRunningTime
-        cmpa    >DFSTMRH_3minuteDecelFuelShutoffTimeLimitOFF ; DFSTMRH (3minuteDecelFuelShutoffTimeLimitOFF)
+        cmpa    >DFSTMRH_3minuteDecelFuelShutoffTimeLimitOFF ; DFSTMRH: Deceleration fuel cut: lowest run time
         bcs     L7164
         ldaa    <MapValue
-        cmpa    >DFSMPH_MAPDecelFuelShutoffTimeLimitOFF ; DFSMPH (MAPDecelFuelShutoffTimeLimitOFF)
+        cmpa    >DFSMPH_MAPDecelFuelShutoffTimeLimitOFF ; DFSMPH: Deceleration fuel cut: MAP at or below
         bhi     L7164
         ldaa    <b58_IPL1
         bita    #$E2
         bne     L7164
-        ldaa    >LC8F3
+        ldaa    >LC8F3                               ; Options: bit 5 A/C state for the deceleration cut, bits 6-7 purge curve at idle
         bita    #$20
         bne     L715A
         brclr   <OutputDriverBits,#$01,L7164         ; A/C clutch relay
@@ -244,7 +244,7 @@ Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn:
         bcc     L7170
         clra
 L7170:
-        cmpa    >DFRPM1_2050RPM_DecelFuelShutoffTurnonLimit ; DFRPM1 (2050RPM_DecelFuelShutoffTurnonLimit)
+        cmpa    >DFRPM1_2050RPM_DecelFuelShutoffTurnonLimit ; DFRPM1: Closed-throttle cut ends: rpm above target
         bls     Cutout_TurnFuelBackOn
         rts
 
@@ -266,18 +266,18 @@ L7195:
         cmpa    <EngineRpm_HB
         bcc     Cutout_TurnFuelBackOn
         ldaa    <Temp0
-        cmpa    >DFS20L_20MPHDecelFuelShutoffSpeedLimitON ; DFS20L (20MPHDecelFuelShutoffSpeedLimitON)
+        cmpa    >DFS20L_20MPHDecelFuelShutoffSpeedLimitON ; DFS20L: Deceleration fuel cut ends: speed below
         bcs     Cutout_TurnFuelBackOn
         ldaa    <CoolantTemp
-        cmpa    >DFSTML_60DegCDecelFuelShutoffTempLimitON ; DFSTML (60DegCDecelFuelShutoffTempLimitOn)
+        cmpa    >DFSTML_60DegCDecelFuelShutoffTempLimitON ; DFSTML: Deceleration fuel cut ends: coolant below
         bcs     Cutout_TurnFuelBackOn
         ldaa    <MapValue
-        cmpa    >DFSMPL_MAPDecelFuelShutoffTimeLimitON ; DFSMPL (MAPDecelFuelShutoffTimeLimitON)
+        cmpa    >DFSMPL_MAPDecelFuelShutoffTimeLimitON ; DFSMPL: Deceleration fuel cut ends: MAP above
         bhi     Cutout_TurnFuelBackOn
         ldaa    <b58_IPL1
         bita    #$E2
         bne     Cutout_TurnFuelBackOn
-        ldaa    >LC8F3
+        ldaa    >LC8F3                               ; Options: bit 5 A/C state for the deceleration cut, bits 6-7 purge curve at idle
         bita    #$20
         bne     L7161
         brset   <OutputDriverBits,#$01,L7161         ; A/C clutch relay
@@ -337,17 +337,17 @@ Cutout_DetermineLimpModeCutoutRPM:
         ldaa    >SystemStatusFlags
         anda    #$BF
         staa    >SystemStatusFlags
-        ldx     #REVLMT_MapLimpinAndThrAbove25PercentLower1850 ; REVLMT: Fuel Off RPM for bad MAP
+        ldx     #REVLMT_MapLimpinAndThrAbove25PercentLower1850 ; REVLMT: Rev limit with a failed MAP sensor and open throttle: fuel returns
         brclr   <b58_IPL1,#$A0,L720B
-        ldab    >THRTHR_25PctThrValueFromShutoff     ; THRTHR (25PctThrValueFromShutoff)
+        ldab    >THRTHR_25PctThrValueFromShutoff     ; THRTHR: Throttle opening above which the limp-in rev limit applies with a failed MAP s
         addb    <MINTHR_LowestSessionTPS
         cmpb    <TpsVolts
         bcs     L722C
 L720B:
-        ldx     #REVLMT3_MapAbove75PctAndIdleSwitchClosed2000 ; REVLMT3 (MapAbove75PctAndIdleSwitchClosed2000)
+        ldx     #REVLMT3_MapAbove75PctAndIdleSwitchClosed2000 ; REVLMT3: Rev limit at high load or with a failed throttle sensor: fuel returns
         brclr   <b58_IPL1,#$40,L721B
         ldaa    <Temp0
-        cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD (CarSpeedForRevLimitWithTBOff)
+        cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD: Speed below which the high-load rev limit applies with a failed throttle senso
         bcc     L7229
         bra     L721F
 
@@ -362,19 +362,19 @@ L721F:
         cmpa    <MapValue
         bcs     L722C
 L7229:
-        ldx     #REVLMT5_RPMLimiterNormalOnRPM       ; REVLMT5 (RPMLimiterNormalOnRPM)
+        ldx     #REVLMT5_RPMLimiterNormalOnRPM       ; REVLMT5: Normal rev limit: fuel returns
 L722C:
         ldaa    <EngineRpm_HB
         cmpa    $00,x
         bcc     L7241
-        cmpa    >SPDRPM2_EngineSpeedLowLimitToDisableOverspeed ; SPDRPM2 (EngineSpeedLowLimitToDisableOverspeed)
+        cmpa    >SPDRPM2_EngineSpeedLowLimitToDisableOverspeed ; SPDRPM2: Speed limiter released below this rpm
         bhi     L723A
 L7237:
         jmp     >Cutout_TurnFuelBackOn
 
 L723A:
         ldaa    <Temp1
-        cmpa    >SPDLML_SpeedLimitFuelShutoffRestore253mph ; SPDLML (SpeedLimitFuelShutoffRestore253mph)
+        cmpa    >SPDLML_SpeedLimitFuelShutoffRestore253mph ; SPDLML: Speed limiter: speed at which fuel returns
         bls     L7237
 L7241:
         rts
@@ -402,11 +402,11 @@ FilterAsdVolts_SM:
 
 L7250:
         ldaa    >AsdOutputVolts
-        ldx     #TABLEce82
+        ldx     #TABLEce82                           ; ASD output voltage: conversion of the reading
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <BatteryVolts
-        ldx     #TABLEce95
+        ldx     #TABLEce95                           ; ASD output voltage: correction over battery voltage
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         tstb
@@ -433,11 +433,11 @@ L7284:
         ldaa    >AsdVoltsCorrected
         staa    >AsdVoltsCorrected_Previous
         ldaa    >AsdOutputVolts
-        ldx     #TABLEce82
+        ldx     #TABLEce82                           ; ASD output voltage: conversion of the reading
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >AsdVoltsCorrected
         ldaa    <BatteryVolts
-        ldx     #TABLEce95
+        ldx     #TABLEce95                           ; ASD output voltage: correction over battery voltage
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldaa    >AsdVoltsCorrected
@@ -456,12 +456,12 @@ L72AE:
 L72B3:
         staa    >AsdVoltsCorrected
         ldaa    #$FF
-        suba    >LCE94
+        suba    >LCE94                               ; ASD output voltage: filter weight
         ldab    <AsdVoltsFiltered
         mul
         adca    #$00
         psha
-        ldaa    >LCE94
+        ldaa    >LCE94                               ; ASD output voltage: filter weight
         ldab    >AsdVoltsCorrected
         mul
         adca    #$00
@@ -475,7 +475,7 @@ L72D0:
         bita    #$08
         bne     L72F7
         ldaa    <AsdVoltsFiltered
-        cmpa    >LCEA3
+        cmpa    >LCEA3                               ; ASD output voltage: high above
         bls     L72EA
         ldaa    >SystemStatusFlags
         oraa    #$20
@@ -483,7 +483,7 @@ L72D0:
         bra     L72F7
 
 L72EA:
-        cmpa    >LCEA4
+        cmpa    >LCEA4                               ; ASD output voltage: normal below
         bcc     L72F7
         ldaa    >SystemStatusFlags
         anda    #$DF

@@ -33,7 +33,7 @@ Interrupt_SpeedometerSignal:
         jmp     >LB093
 
 LB010:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     LB025
         ldd     <Counter_SpeedSensorInterrupt
@@ -112,7 +112,7 @@ LB095:
         bita    #$10
         bne     LB115
 LB099:
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     LB0A4
         adda    #$40
@@ -197,7 +197,7 @@ LB115:
         staa    <BitFlags73
         ldaa    #$01
         staa    <TimerOverflowsBetweenSpeedoPulses
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     LB129
         ldd     #$1264
@@ -251,7 +251,7 @@ ControlCruiseServo1_MM:
         brclr   <BitFlags71,#$20,LB169
         brclr   <BitFlags68,#$20,LB169
         clra
-        ldab    >LC83C
+        ldab    >LC83C                               ; Idle feedback delay starts to count when rpm is within this distance of the target
         addd    <TargetIdleSpeedHB
         bcc     LB161
         ldd     #$FFFF
@@ -283,18 +283,18 @@ LB17B:
 LB188:
         cmpa    <VehicleSpeedScaled
         bcc     LB177
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         bne     LB1C0
-        ldaa    >AISMPH_RollingAisMaxSpeed           ; AISMPH (RollingAisMaxSpeed)
+        ldaa    >AISMPH_RollingAisMaxSpeed           ; AISMPH: Rolling idle, manual gearbox: highest speed
         brclr   <BitFlags66,#$08,LB19C
         adda    #$03
 LB19C:
         cmpa    <VehicleSpeedScaled
         bcs     LB1C0
-        ldd     >RPMDLT_RollingAisMinRpm             ; RPMDLT (RollingAisMinRpm)
+        ldd     >RPMDLT_RollingAisMinRpm             ; RPMDLT: Rolling idle: rpm above target, high idle
         brset   <BitFlags77,#$80,LB1AA
-        ldd     >LC880
+        ldd     >LC880                               ; Rolling idle: rpm above target, normal idle
 LB1AA:
         addd    <TargetIdleSpeedHB
         cpd     <EngineRpm_HB

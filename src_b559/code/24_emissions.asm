@@ -24,7 +24,7 @@
 VerifyOperationOfDownstreamO2Sensor_MM:
         brset   <BitFlags6E,#$80,L9BC2
         ldaa    >CoolantTemp
-        cmpa    >LCCAC
+        cmpa    >LCCAC                               ; O2 response monitor and downstream check: lowest coolant temperature
         bcs     L9BC2
         brclr   <BitFlags6E,#$40,L9BC5
         brclr   <BitFlags6E,#$20,L9C19
@@ -38,7 +38,7 @@ L9BC5:
         cmpa    >O2HIGH_HighLimitForImmediateSwitchToClosedLoop ; O2HIGH: HighLimitForImmediateSwitchToClosedLoop $26 = 0.73v
         bcs     L9C0F
         ldaa    >DownstreamO2Volts
-        cmpa    >LCCD0
+        cmpa    >LCCD0                               ; Downstream O2 sensor: rich above
         bcc     L9C0C
         bset    <BitFlags6E,#$10
         ldaa    <Counter_MainLoop
@@ -46,12 +46,12 @@ L9BC5:
         bne     L9BC2
         inc     >DsO2FaultTimer
         ldaa    >DsO2FaultTimer
-        cmpa    >LCCCB
+        cmpa    >LCCCB                               ; Downstream O2 check: time the sensor may stay low while the upstream one is rich
         bcs     L9BC2
         inc     >DsO2FaultCount
         clr     >DsO2FaultTimer
         ldab    >DsO2FaultCount
-        cmpb    >LCCCA
+        cmpb    >LCCCA                               ; Downstream O2 check: number of failures before the fault
         bcs     L9BC2
         ldy     #ErrBytes_CODE21_f
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -70,26 +70,26 @@ L9C0F:
 L9C19:
         brset   <BitFlags6E,#$20,L9C69
         ldaa    <EngineRpm_HB
-        cmpa    >LCCCD
+        cmpa    >LCCCD                               ; Downstream O2 check: lowest rpm for the lean side
         bcs     L9C69
         brclr   <BitFlags69,#$04,L9C66
         ldaa    >O2SensorVolts
         cmpa    >O2LOW_LowLimitForImmediateSwitchToClosedLoop ; O2LOW: LowLimitForImmediateSwitchToClosedLoop
         bcc     L9C66
         ldaa    >DownstreamO2Volts
-        cmpa    >LCCD1
+        cmpa    >LCCD1                               ; Downstream O2 sensor: lean below
         bcs     L9C63
         ldaa    <Counter_MainLoop
         bita    #$07
         bne     L9C69
         inc     >DsO2FaultTimer
         ldaa    >DsO2FaultTimer
-        cmpa    >LCCCC
+        cmpa    >LCCCC                               ; Downstream O2 check: time the sensor may stay high while the upstream one is lean
         bcs     L9C69
         inc     >DsO2FaultCount
         clr     >DsO2FaultTimer
         ldab    >DsO2FaultCount
-        cmpb    >LCCCA
+        cmpb    >LCCCA                               ; Downstream O2 check: number of failures before the fault
         bcs     L9C69
         ldy     #ErrBytes_CODE21_f
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -175,7 +175,7 @@ L9CAF:
         ldaa    >ObdMonStatus_SecondaryAir
         bita    #$04
         bne     L9CEA
-        ldaa    >LCCA9
+        ldaa    >LCCA9                               ; O2 response monitor options: bit 7 no A/C condition, bit 6 purge stays on
         bita    #$40
         beq     L9CCB
         ldaa    >ObdMonStatus_O2Response
@@ -184,7 +184,7 @@ L9CAF:
 L9CCB:
         brset   <BitFlags71,#$80,L9CEA               ; engine not running (stopped or cranking)
         ldaa    <CoolantTemp
-        cmpa    >LC8ED
+        cmpa    >LC8ED                               ; Purge: lowest coolant temperature
         bcs     L9CEA
         bclr    <CylTrimFlags,#$80
         brset   <BitFlagsE3,#$08,L9CF0
@@ -204,15 +204,15 @@ L9CED:
 L9CF0:
         ldab    #$20
         ldaa    <PointerIntoAdaptiveMemory
-        ldx     #CLTRP2_Cyl2TrimValueForPurgeVolume  ; CLTRP2 (Cyl2TrimValueForPurgeVolume)
-        cmpa    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
+        ldx     #CLTRP2_Cyl2TrimValueForPurgeVolume  ; CLTRP2: Purge/trim alternation in the cell of cylinder 2: length of a phase
+        cmpa    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         beq     L9D09
         inx
         lsrb
-        cmpa    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
+        cmpa    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR: Adaptive cell that belongs to the trim of cylinder 1
         beq     L9D09
         lsrb
-        cmpa    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
+        cmpa    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR: Adaptive cell that belongs to the trim of cylinder 3
         bne     L9D60
 L9D09:
         brset   <BitFlags66,#$10,L9D60
@@ -314,7 +314,7 @@ L9D97:
         eora    <CylTrim_Flags_1
         staa    <CylTrim_Flags_1
         ldab    <PointerIntoAdaptiveMemory
-        cmpb    >LCD39
+        cmpb    >LCD39                               ; Purge monitor: adaptive cell in which it runs (idle, park or neutral)
         bne     L9DAD
         bset    <BitFlags37,#$10
 L9DAD:
@@ -330,13 +330,13 @@ L9DBB:
         jsr     >CalculatePurgeFlowFactors           ; Purge: air flow index from pulse width and rpm (PurgeAirFlow), base duty from LC8F4 and a
         brset   <BitFlagsE3,#$04,L9E15
         brset   <BitFlagsE3,#$10,L9DE1
-        ldaa    >LC8EA
+        ldaa    >LC8EA                               ; Purge without learning: highest settling count
         ldab    <Counter_MainLoop
         cmpb    #$DC
         bne     L9DF6
         ldab    >CylTrimSettleTime
         incb
-        cmpb    >LC8EB
+        cmpb    >LC8EB                               ; Purge: settling count from which the slow phase is used
         bcs     L9DDC
         bset    <BitFlagsE3,#$10
         tab
@@ -348,7 +348,7 @@ L9DE1:
         ldaa    >CylTrimSettleTime
         beq     L9DF3
         ldab    <Counter_MainLoop
-        andb    >LC8EC
+        andb    >LC8EC                               ; Purge: rate in the slow phase (main loop mask)
         bne     L9DF6
         inca
         staa    >CylTrimSettleTime
@@ -385,44 +385,44 @@ L9E25:
         bclr    <BitFlagsE3,#$01
 L9E28:
         ldaa    <Temp0
-        cmpa    >LC984
+        cmpa    >LC984                               ; Purge learning: highest air flow
         bcc     L9E3F
-        cmpa    >LC985
+        cmpa    >LC985                               ; Purge learning: lowest air flow
         bcs     L9E3F
         ldaa    <BaroPressure
         suba    <MapValue
         bcs     L9E3F
-        cmpa    >LC986
+        cmpa    >LC986                               ; Purge learning: lowest vacuum
         bcc     L9E45
 L9E3F:
         clr     >PurgeO2SwitchCount
         jmp     >L9E8F
 
 L9E45:
-        ldaa    >LC989
-        ldab    >LC98C
+        ldaa    >LC989                               ; Purge learning up: O2 switches per step before that
+        ldab    >LC98C                               ; Purge learning: step before that
         brset   <BitFlagsE3,#$40,L9E6A
-        ldab    >LC98B
+        ldab    >LC98B                               ; Purge learning: step after the settling time
         ldaa    <Counter_MainLoop
         cmpa    #$DC
         bne     L9E67
         ldaa    >CylTrimSettleTime
         inca
         staa    >CylTrimSettleTime
-        cmpa    >LC98A
+        cmpa    >LC98A                               ; Purge learning: settling time
         bcs     L9E67
         bset    <BitFlagsE3,#$40
 L9E67:
-        ldaa    >LC988
+        ldaa    >LC988                               ; Purge learning up: O2 switches per step after the settling time
 L9E6A:
         cmpa    >PurgeO2SwitchCount
         bhi     L9E8F
         clr     >PurgeO2SwitchCount
         ldaa    <Counter_O2SensorFeedbackCount_Signed
-        cmpa    >LC987
+        cmpa    >LC987                               ; Purge learning up: lowest short-term trim (signed)
         blt     L9E8F
         brset   <BitFlags65,#$80,L9E82               ; throttle open (off idle)
-        tst     >LC983
+        tst     >LC983                               ; Purge learning also at closed throttle when not zero
         beq     L9EAF
 L9E82:
         ldaa    >PurgeLearnFactor
@@ -435,13 +435,13 @@ L9E8A:
 
 L9E8F:
         ldaa    <Counter_O2SensorFeedbackCount_Signed
-        cmpa    >LC98D
+        cmpa    >LC98D                               ; Purge learning down: trim below this value (signed)
         bge     L9EAF
         ldaa    <Counter_MainLoop
-        anda    >LC98E
+        anda    >LC98E                               ; Purge learning down: rate (main loop mask)
         bne     L9EAF
         brset   <BitFlags65,#$80,L9EA6               ; throttle open (off idle)
-        tst     >LC983
+        tst     >LC983                               ; Purge learning also at closed throttle when not zero
         beq     L9EAF
 L9EA6:
         ldaa    >PurgeLearnFactor
@@ -456,7 +456,7 @@ L9EAF:
         adda    <Temp1
         bcs     L9ECF
         brset   <BitFlags65,#$80,L9EC3               ; throttle open (off idle)
-        tst     >LC983
+        tst     >LC983                               ; Purge learning also at closed throttle when not zero
         beq     L9ED1
 L9EC3:
         staa    <Temp1
@@ -469,7 +469,7 @@ L9ECF:
         ldaa    #$FF
 L9ED1:
         brset   <BitFlags65,#$80,L9EF6               ; throttle open (off idle)
-        ldab    >LC8F3
+        ldab    >LC8F3                               ; Options: bit 5 A/C state for the deceleration cut, bits 6-7 purge curve at idle
         brclr   <BitFlags66,#$40,L9EE2
         bitb    #$40
         bne     L9EEE
@@ -479,17 +479,17 @@ L9EE2:
         bitb    #$80
         bne     L9EEE
 L9EE6:
-        ldx     #PurgeTable1_IdleNotPurging
+        ldx     #PurgeTable1_IdleNotPurging          ; Purge: valve duty over the calculated value, idle, no purge learning
         bclr    <BitFlagsE3,#$02
         bra     L9EFC
 
 L9EEE:
-        ldx     #PurgeTable3_IdlePurging
+        ldx     #PurgeTable3_IdlePurging             ; Purge: valve duty over the calculated value, idle
         bset    <BitFlagsE3,#$02
         bra     L9EFC
 
 L9EF6:
-        ldx     #PurgeTable2_OffIdle
+        ldx     #PurgeTable2_OffIdle                 ; Purge: valve duty over the calculated value, off idle
         bset    <BitFlagsE3,#$02
 L9EFC:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -503,7 +503,7 @@ L9EFF:
         ldaa    <Counter_MainLoop
         bita    #$03
         bne     L9F21
-        subb    >LCD36
+        subb    >LCD36                               ; Purge monitor: duty step down after the test. The next two bytes are not read
         bcc     L9F1E
         clrb
 L9F1E:
@@ -570,15 +570,15 @@ DetermineIndividualInjectorTrims_MM:
         brset   <CylTrim_Flags_1,#$40,L9FDA
         brclr   <CylTrimFlags,#$04,FindCyl1Trim
         ldx     #$000D
-        ldab    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
+        ldab    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         abx
         ldaa    <Cyl2_InjPWTrim
         suba    $00,x
         blt     FindCyl1Trim
         brclr   <CylTrimFlags,#$20,L9F84
-        adda    >CL2INC_Cyl2TrimIncrement            ; CL2INC (Cyl2TrimIncrement)
+        adda    >CL2INC_Cyl2TrimIncrement            ; CL2INC: Cylinder 2: hysteresis of that limit
 L9F84:
-        cmpa    >CL2LMT_Cyl2TrimLimit                ; CL2LMT (Cyl2TrimLimit)
+        cmpa    >CL2LMT_Cyl2TrimLimit                ; CL2LMT: Cylinder 2: trim difference above which the correction is active
         bcs     FindCyl1Trim
         bset    <CylTrimFlags,#$20
         bra     L9F91
@@ -595,15 +595,15 @@ FindCyl1Trim:
 L9F91:
         brclr   <CylTrimFlags,#$02,FindCyl3Trim
         ldx     #$000D
-        ldab    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
+        ldab    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR: Adaptive cell that belongs to the trim of cylinder 1
         abx
         ldaa    <Cyl1_InjPWTrim
         suba    $00,x
         blt     FindCyl3Trim
         brclr   <CylTrimFlags,#$10,L9FA9
-        adda    >CL1INC_Cyl1TrimIncrement            ; CL1INC (Cyl1TrimIncrement)
+        adda    >CL1INC_Cyl1TrimIncrement            ; CL1INC: Cylinder 1: hysteresis of that limit
 L9FA9:
-        cmpa    >CL1LMT_Cyl1TrimLimit                ; CL1LMT (Cyl1TrimLimit)
+        cmpa    >CL1LMT_Cyl1TrimLimit                ; CL1LMT: Cylinder 1: trim difference above which the correction is active
         bcs     FindCyl3Trim
         bset    <CylTrimFlags,#$10
         bra     L9FB6
@@ -620,15 +620,15 @@ FindCyl3Trim:
 L9FB6:
         brclr   <CylTrimFlags,#$01,L9FD7
         ldx     #$000D
-        ldab    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
+        ldab    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR: Adaptive cell that belongs to the trim of cylinder 3
         abx
         ldaa    <Cyl3_InjPWTrim
         suba    $00,x
         blt     L9FD7
         brclr   <CylTrimFlags,#$08,L9FCE
-        adda    >CL3INC_Cyl3TrimIncrement            ; CL3INC (Cyl3TrimIncrement)
+        adda    >CL3INC_Cyl3TrimIncrement            ; CL3INC: Cylinder 3: hysteresis of that limit
 L9FCE:
-        cmpa    >CL3LMT_Cyl3TrimLimit                ; CL3LMT (Cyl3TrimLimit)
+        cmpa    >CL3LMT_Cyl3TrimLimit                ; CL3LMT: Cylinder 3: trim difference above which the correction is active
         bcs     L9FD7
         bset    <CylTrimFlags,#$08
         rts
@@ -652,15 +652,15 @@ IncludeCylTrimWithAdaptiveCells:
         bset    <CylTrim_Flags_1,#$80
         bclr    <BitFlagsE3,#$08
         ldaa    <CoolantTemp
-        cmpa    >LC8ED
+        cmpa    >LC8ED                               ; Purge: lowest coolant temperature
         bcs     L9FF5
-        cmpa    >LC8EE
+        cmpa    >LC8EE                               ; Purge delay after a start: coolant limit between the short and the long time
         bcs     L9FF5
-        ldaa    >LC8F0
+        ldaa    >LC8F0                               ; Purge delay after a start, hot engine
         bra     L9FF8
 
 L9FF5:
-        ldaa    >LC8EF
+        ldaa    >LC8EF                               ; Purge delay after a start, normal
 L9FF8:
         staa    >CylTrimSettleTime
         bne     LA000
@@ -670,7 +670,7 @@ LA000:
         andb    #$38
         beq     LA048
         ldaa    <CoolantTemp
-        cmpa    >CLTRP3_Cyl3TrimValueForPurgeVolume  ; CLTRP3 (Cyl3TrimValueForPurgeVolume)
+        cmpa    >CLTRP3_Cyl3TrimValueForPurgeVolume  ; CLTRP3: Key-on: coolant below which the adaptive cells are limited by the cylinder tri
         bcc     LA052
         ldaa    <Cyl1_InjPWTrim
         ldab    <Cyl3_InjPWTrim
@@ -680,11 +680,11 @@ LA000:
 LA015:
         clrb
 LA016:
-        cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
+        cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         beq     LA028
-        cmpb    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
+        cmpb    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR: Adaptive cell that belongs to the trim of cylinder 1
         beq     LA028
-        cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
+        cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR: Adaptive cell that belongs to the trim of cylinder 3
         beq     LA028
         jsr     >LimitAdaptiveCell                   ; Limits one adaptive cell (index B) to at most A.
 LA028:
@@ -692,28 +692,28 @@ LA028:
         cmpb    #$0E
         bcs     LA016
         ldaa    <Cyl2_InjPWTrim
-        ldab    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
+        ldab    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         jsr     >LimitAdaptiveCell                   ; Limits one adaptive cell (index B) to at most A.
         ldaa    <Cyl1_InjPWTrim
-        ldab    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
+        ldab    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR: Adaptive cell that belongs to the trim of cylinder 1
         jsr     >LimitAdaptiveCell                   ; Limits one adaptive cell (index B) to at most A.
         ldaa    <Cyl3_InjPWTrim
-        ldab    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
+        ldab    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR: Adaptive cell that belongs to the trim of cylinder 3
         jsr     >LimitAdaptiveCell                   ; Limits one adaptive cell (index B) to at most A.
         bclr    <CylTrimFlags,#$38
 LA048:
         ldaa    <CoolantTemp
-        cmpa    >CLTRP4_Cyl4TrimValueForPurgeVolume  ; CLTRP4 (Cyl4TrimValueForPurgeVolume)
+        cmpa    >CLTRP4_Cyl4TrimValueForPurgeVolume  ; CLTRP4: Key-on: coolant below which the cylinder trim learning is off for this start
         bcc     LA052
         bset    <CylTrim_Flags_1,#$40
 LA052:
-        ldx     #CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldx     #CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         brclr   $00,x,#$20,LA070
         ldaa    <AutoCalCell12idle
         cmpa    <AutoCalCellEnd
         blt     LA070
         ldaa    <CoolantTemp
-        cmpa    >LC99D
+        cmpa    >LC99D                               ; Key-on: coolant above which the idle cell is copied to the park/neutral cell
         bls     LA070
         ldaa    <CylTrimFlags
         anda    #$38
@@ -722,19 +722,19 @@ LA052:
         staa    <AutoCalCellEnd
 LA070:
         ldaa    <CoolantTemp
-        cmpa    >LC4F6
+        cmpa    >LC4F6                               ; Cylinder trim ramp after a start: coolant below which it is used
         bcc     LA0CC
         ldaa    <CylTrimFlags
         bita    #$38
         bne     LA0CC
         ldaa    <Cyl2_InjPWTrim
         ldx     #$000D
-        ldab    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
+        ldab    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         abx
         ldab    $00,x
         sba
         blt     LA090
-        suba    >LC4F7
+        suba    >LC4F7                               ; Cylinder trim ramp: step
         bcc     LA091
 LA090:
         clra
@@ -742,7 +742,7 @@ LA091:
         staa    >CylTrimRampA
         ldaa    <Cyl1_InjPWTrim
         ldx     #$000D
-        ldab    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
+        ldab    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR: Adaptive cell that belongs to the trim of cylinder 1
         abx
         ldab    $00,x
         sba
@@ -752,7 +752,7 @@ LA0A3:
         psha
         ldaa    <Cyl3_InjPWTrim
         ldx     #$000D
-        ldab    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
+        ldab    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR: Adaptive cell that belongs to the trim of cylinder 3
         abx
         ldab    $00,x
         sba
@@ -764,13 +764,13 @@ LA0B3:
         bcc     LA0B8
         tba
 LA0B8:
-        suba    >LC4F7
+        suba    >LC4F7                               ; Cylinder trim ramp: step
         bcc     LA0BE
         clra
 LA0BE:
         staa    >CylTrimRampB
         bset    <BitFlagsE3,#$80
-        ldaa    >LC4F8
+        ldaa    >LC4F8                               ; Cylinder trim ramp: time per step
         staa    >CylTrimRampTimer
         bra     LA0CF
 
@@ -817,7 +817,7 @@ LA0E5:
         tba
         ldy     <EngineRpm_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
-        ldd     >LC8F1
+        ldd     >LC8F1                               ; Purge: factor that turns pulse width x rpm into air flow
         jsr     >ScaleYbyD_resultD                   ; D = Y x D / 256 (16 x 16 bit fractional multiply), saturating at $FFFF.
         cmpa    #$FF
         beq     LA0F9
@@ -826,13 +826,13 @@ LA0E5:
 LA0F9:
         staa    <Temp0
         staa    >PurgeAirFlow
-        ldx     #CylTrimTable1
+        ldx     #CylTrimTable1                       ; Purge: base duty over air flow
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
         ldaa    <BaroPressure
         suba    <MapValue
         bcs     LA114
-        ldx     #CylTrimTable2
+        ldx     #CylTrimTable2                       ; Purge: factor over manifold vacuum
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         bra     LA115
 
@@ -878,7 +878,7 @@ LA139:
         brclr   <BitFlags37,#$04,LA136
         brclr   <CylTrim_Flags_1,#$04,LA136
         ldaa    <PointerIntoAdaptiveMemory
-        cmpa    >LCD39
+        cmpa    >LCD39                               ; Purge monitor: adaptive cell in which it runs (idle, park or neutral)
         bne     LA136
         brset   <BitFlags68,#$04,LA136
         ldaa    >EvapTestFlags
@@ -899,9 +899,9 @@ LA15E:
         bne     LA193
         oraa    #$10
         staa    >EvapTestFlags
-        ldaa    >LCD3A
+        ldaa    >LCD3A                               ; Purge monitor: start delay. The next five bytes are not read
         staa    >EvapStartDelay
-        ldaa    >LCD30
+        ldaa    >LCD30                               ; Purge monitor: length of the base measurement
         staa    >EvapBaselineTime
         ldaa    >EvapO2TrimNow
         staa    >EvapBaseO2Trim
@@ -923,14 +923,14 @@ LA19D:
         bcc     LA1A6
         nega
 LA1A6:
-        cmpa    >LCD41
+        cmpa    >LCD41                               ; Purge monitor: largest change of the alternator duty. The next seven bytes are not rea
         bhi     LA1C0
         ldaa    <BatteryVolts
         suba    >EvapStartBattVolts
         bcc     LA1B3
         nega
 LA1B3:
-        cmpa    >LCD40
+        cmpa    >LCD40                               ; Purge monitor: largest change of the battery voltage
         bhi     LA1C0
         ldaa    <AisLoadFlagsRequested
         eora    <AisLoadFlagsApplied
@@ -956,7 +956,7 @@ LA1D6:
         staa    >ObdMonStatus_EvapPurge
         ldaa    >EvapBaselineTime
         beq     LA249
-        ldaa    >LCD2F
+        ldaa    >LCD2F                               ; Purge monitor: filter weight of trim and rpm
         ldab    >EvapO2TrimNow
         mul
         adca    #$00
@@ -971,7 +971,7 @@ LA1D6:
         ldaa    #$FF
 LA1FC:
         staa    >EvapBaseO2Trim
-        ldaa    >LCD2F
+        ldaa    >LCD2F                               ; Purge monitor: filter weight of trim and rpm
         ldy     <EngineRpm_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
@@ -1011,19 +1011,19 @@ LA249:
         bita    #$03
         bne     LA264
         ldaa    >EvapPurgeDuty
-        adda    >LCD31
+        adda    >LCD31                               ; Purge monitor: duty step up
         bcc     LA261
         ldaa    #$FF
 LA261:
         staa    >EvapPurgeDuty
 LA264:
         ldaa    >EvapPurgeDuty
-        cmpa    >LCD35
+        cmpa    >LCD35                               ; Purge monitor: duty at which the test ends as failed
         bcs     LA26F
         jmp     >EvapMon_FailedPass
 
 LA26F:
-        ldaa    >LCD2F
+        ldaa    >LCD2F                               ; Purge monitor: filter weight of trim and rpm
         ldab    >EvapO2TrimNow
         mul
         adca    #$00
@@ -1038,7 +1038,7 @@ LA26F:
         ldaa    #$FF
 LA288:
         staa    >EvapTestO2Trim
-        ldaa    >LCD2F
+        ldaa    >LCD2F                               ; Purge monitor: filter weight of trim and rpm
         ldy     <EngineRpm_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
@@ -1053,19 +1053,19 @@ LA288:
         ldaa    >EvapBaseAisPos
         suba    <CurrentAisPosition
         bcs     LA2B6
-        cmpa    >LCD32
+        cmpa    >LCD32                               ; Purge monitor: closing of the idle valve that means flow
         bhi     LA2EA
 LA2B6:
         ldaa    >EvapBaseO2Trim
         suba    >EvapTestO2Trim
         bcs     LA2C3
-        cmpa    >LCD33
+        cmpa    >LCD33                               ; Purge monitor: change of the trim that means flow
         bhi     LA2EA
 LA2C3:
         ldaa    >EvapBaseRpm
         suba    >EvapTestRpm
         bcs     LA2D0
-        cmpa    >LCD34
+        cmpa    >LCD34                               ; Purge monitor: rpm change that means flow
         bhi     LA2EA
 LA2D0:
         jmp     >LA335
@@ -1110,7 +1110,7 @@ EvapMon_FailedPass:
         ldaa    >EvapFailCount
         inca
         staa    >EvapFailCount
-        cmpa    >LCD49
+        cmpa    >LCD49                               ; Purge monitor: failed tests before the fault
         bcs     EvapMon_Abort
         ldx     #$0463
         bset    $00,x,#$40
@@ -1211,12 +1211,12 @@ LA399:
         jsr     >ScaleXbyB_addingA_intoD             ; D = W x B / 256 where W is the 16-bit word at X; with A non-zero, D = W + W x B / 256 inst
         std     >FuelSysTrimSum
         ldaa    <CoolantTemp
-        ldx     #TABLEcd00
+        ldx     #TABLEcd00                           ; Fuel system monitor, rich: limit of the summed trims over coolant
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    >FuelSysMonFlags
         anda    #$08
         bne     LA3B5
-        addb    >LCD29
+        addb    >LCD29                               ; Fuel system monitor, rich: hysteresis of the limit
 LA3B5:
         clra
         asld
@@ -1265,7 +1265,7 @@ LA40E:
         staa    >FuelSysMonFlags
         inc     >FuelSysRichCount
         ldaa    >FuelSysRichCount
-        cmpa    >LCD2A
+        cmpa    >LCD2A                               ; Fuel system monitor, rich: time beyond the limit before purge is switched off
         bcs     LA42F
         ldaa    >ObdMonStatus_FuelRich
         oraa    #$04
@@ -1284,13 +1284,13 @@ LA432:
 LA43B:
         ldab    <Cyl2_InjPWTrim
         ldaa    <PointerIntoAdaptiveMemory
-        cmpa    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
+        cmpa    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         beq     LA46C
         ldab    <Cyl1_InjPWTrim
-        cmpa    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
+        cmpa    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR: Adaptive cell that belongs to the trim of cylinder 1
         beq     LA46C
         ldab    <Cyl3_InjPWTrim
-        cmpa    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
+        cmpa    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR: Adaptive cell that belongs to the trim of cylinder 3
         beq     LA46C
         ldab    <PointerIntoAdaptiveMemory
         ldx     #$000D
@@ -1326,7 +1326,7 @@ LA480:
         jsr     >ScaleXbyB_addingA_intoD             ; D = W x B / 256 where W is the 16-bit word at X; with A non-zero, D = W + W x B / 256 inst
         std     >FuelSysTrimSum
         ldaa    <CoolantTemp
-        ldx     #CylTrimTable3
+        ldx     #CylTrimTable3                       ; Fuel system monitor, rich, with purge off: limit over coolant
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         clra
         asld
@@ -1338,11 +1338,11 @@ LA480:
         beq     LA4A2
         staa    >FuelSysHighTrimCount
 LA4A2:
-        cmpa    >LCD2C
+        cmpa    >LCD2C                               ; Fuel system monitor, rich: readings beyond the limit with purge off before the fault
         bcc     LA4E8
 LA4A7:
         ldaa    >FuelSysRichCount
-        cmpa    >LCD2B
+        cmpa    >LCD2B                               ; Fuel system monitor, rich: length of the test with purge off
         bcc     LA4B2
         jmp     >LA55E
 
@@ -1410,7 +1410,7 @@ LA538:
         ldaa    >FuelSysMonFlags
         oraa    #$40
         staa    >FuelSysMonFlags
-        ldaa    >LCD2D
+        ldaa    >LCD2D                               ; Fuel system monitor, rich: pause after a test without a fault. The next byte is not re
         staa    >FuelSysMonHoldTimer
 LA546:
         ldaa    >ObdMonStatus_FuelRich
@@ -1474,12 +1474,12 @@ LA591:
         jsr     >ScaleXbyB_addingA_intoD             ; D = W x B / 256 where W is the 16-bit word at X; with A non-zero, D = W + W x B / 256 inst
         std     >FuelSysTrimSum
         ldaa    <CoolantTemp
-        ldx     #TABLEcd1e
+        ldx     #TABLEcd1e                           ; Fuel system monitor, lean: limit of the summed trims over coolant
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldx     #$0187
         brclr   $00,x,#$02,LA5AE
         clc
-        sbcb    >LCD27
+        sbcb    >LCD27                               ; Fuel system monitor, lean: hysteresis of the limit
 LA5AE:
         clra
         asld
@@ -1529,7 +1529,7 @@ LA606:
 LA60E:
         inc     >FuelSysLeanCount
         ldaa    >FuelSysLeanCount
-        cmpa    >LCD28
+        cmpa    >LCD28                               ; Fuel system monitor, lean: time beyond the limit before the fault
         bcs     LA676
         ldaa    >ObdMonStatus_FuelLean
 

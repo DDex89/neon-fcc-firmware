@@ -35,24 +35,24 @@ CalculateSparkAdvance_MM:
 LA75A:
         brclr   <BitFlags65,#$80,CalculateIdleAdvance ; throttle open (off idle)
         ldaa    <MapValue
-        ldx     #MAPMOD_ModifiedMAPFor3DTable_nonfuelspark ; MAPMOD (ModifiedMAPFor3DTable_nonfuelspark)
+        ldx     #MAPMOD_ModifiedMAPFor3DTable_nonfuelspark ; MAPMOD: MAP coordinate of the coolant spark table BASADV
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <CoolantTemp
-        ldx     #BASADV_BaseAdvanceFromMAPandCoolant3D ; BASADV (BaseAdvanceFromMAPandCoolant3D)
+        ldx     #BASADV_BaseAdvanceFromMAPandCoolant3D ; BASADV: Spark advance correction over coolant and MAP, open throttle
         jsr     >Lookup3DTableRoutine                ; 3D table lookup with bilinear interpolation, variant with the column axis stored in the ta
         staa    <Temp0
         ldaa    <MapValue
-        ldx     #BASMAP_BaseAdvanceProductFromMAP    ; BASMAP: Product is added to the coolant temp base advance.
+        ldx     #BASMAP_BaseAdvanceProductFromMAP    ; BASMAP: Factor over MAP for the intake air spark correction
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
         ldaa    <EngineRpm_HB
-        ldx     #BASRPM_BaseAdvanceProductFromRPM    ; BASRPM: Product is added to the coolant temp base advance.
+        ldx     #BASRPM_BaseAdvanceProductFromRPM    ; BASRPM: Factor over rpm for the intake air spark correction
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp1
         mul
         staa    <Temp1
         ldaa    <ChargeTemp
-        ldx     #BASCHG_BaseAdvanceProductFromChargeTemp ; BASCHG: Product is added to the coolant temp base advance.
+        ldx     #BASCHG_BaseAdvanceProductFromChargeTemp ; BASCHG: Spark correction over intake air temperature, multiplied by BASMAP and BASRPM
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp1
         tstb
@@ -92,15 +92,15 @@ LA7A7:
 CalculateIdleAdvance:
         ldab    <RPMRescaledfor3D
         ldaa    <MAPRescaledfor3D
-        ldx     #HOTMRP_AdvanceFromMAPAndRPMWarmIdlePart ; HOTMRP (AdvanceFromMAPAndRPMWarmIdlePart)
+        ldx     #HOTMRP_AdvanceFromMAPAndRPMWarmIdlePart ; HOTMRP: Base spark advance over rpm and MAP, warm engine, idle and part throttle
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    <Temp0
         ldaa    <ChargeTemp
-        ldx     #IDLIAT_IdlePWFactorFromChargeTemp   ; IDLIAT (IdlePWFactorFromChargeTemp)
+        ldx     #IDLIAT_IdlePWFactorFromChargeTemp   ; IDLIAT: Idle spark correction over intake air temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <MapValue
-        ldx     #ILDMAP_IdlePWFactorFromMAP          ; ILDMAP (IdlePWFactorFromMAP)
+        ldx     #ILDMAP_IdlePWFactorFromMAP          ; ILDMAP: Factor over MAP for the intake air correction of the idle spark
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         tsta
@@ -137,12 +137,12 @@ LA7F0:
         bne     LA812
         ldab    >ModifiedDeltaRPMFractionReducing
         brset   <BitFlags_GearSwitches,#$08,LA807
-        cmpb    >MDRPMB_ModifiedDeltaRPMFractionReducing_ThresholdB ; MDRPMB (ModifiedDeltaRPMFractionReducing_ThresholdB)
+        cmpb    >MDRPMB_ModifiedDeltaRPMFractionReducing_ThresholdB ; MDRPMB: Gear change: rpm trend above which the spark change ends, park or neutral
         bcs     LA819
         bra     LA80C
 
 LA807:
-        cmpb    >MDRPMA_ModifiedDeltaRPMFractionReducing_ThresholdA ; MDRPMA (ModifiedDeltaRPMFractionReducing_ThresholdA)
+        cmpb    >MDRPMA_ModifiedDeltaRPMFractionReducing_ThresholdA ; MDRPMA: Gear change: rpm trend below which the spark change ends, gear engaged
         bhi     LA812
 LA80C:
         clr     >GearChangeHoldTimer
@@ -150,14 +150,14 @@ LA80F:
         bclr    <BitFlags_GearSwitches,#$04
 LA812:
         ldaa    <EngineRpm_HB
-        cmpa    >IDLADR_RPMBreakPointForIdleAdvanceTable ; IDLADR (RPMBreakPointForIdleAdvanceTable)
+        cmpa    >IDLADR_RPMBreakPointForIdleAdvanceTable ; IDLADR: Idle spark: rpm that separates the two coolant curves IDLADV and IDLAD2
         bls     LA81E
 LA819:
-        ldx     #IDLAD2_IdleAdvanceFromCoolantTemp2  ; IDLAD2 (IdleAdvanceFromCoolantTemp2)
+        ldx     #IDLAD2_IdleAdvanceFromCoolantTemp2  ; IDLAD2: Idle spark correction over coolant, low rpm or just after a gear change
         bra     LA821
 
 LA81E:
-        ldx     #IDLADV_IdleAdvanceFromCoolantTemp   ; IDLADV (IdleAdvanceFromCoolantTemp)
+        ldx     #IDLADV_IdleAdvanceFromCoolantTemp   ; IDLADV: Idle spark correction over coolant, normal case
 LA821:
         ldaa    <CoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -177,13 +177,13 @@ LA833:
         ldaa    <Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop
         bne     SparkAdvance_BadO2
         ldaa    <Counter_O2SensorFeedbackCount_Signed
-        cmpa    >ADO2CL_AdvanceAddedFromO2FeedbackCounterLimitLow ; ADO2CL (AdvanceAddedFromO2FeedbackCounterLimitLow)
+        cmpa    >ADO2CL_AdvanceAddedFromO2FeedbackCounterLimitLow ; ADO2CL: Idle spark from O2 trim: upper trim limit of the correction
         bge     SparkAdvance_BadO2
-        cmpa    >ADO2CH_AdvanceAddedFromO2FeedbackCounterLimitHi ; ADO2CH (AdvanceAddedFromO2FeedbackCounterLimitHi)
+        cmpa    >ADO2CH_AdvanceAddedFromO2FeedbackCounterLimitHi ; ADO2CH: Idle spark from O2 trim: lower trim limit of the correction
         ble     SparkAdvance_BadO2
-        ldx     #ADO2C2_AdvanceAddedFromO2FeedbackCounter2 ; ADO2C2 (AdvanceAddedFromO2FeedbackCounter2)
+        ldx     #ADO2C2_AdvanceAddedFromO2FeedbackCounter2 ; ADO2C2: Idle spark correction over the short-term fuel trim, gear engaged
         brset   <BitFlags_GearSwitches,#$08,LA857
-        ldx     #ADO2C1_AdvanceAddedFromO2FeedbackCounter1 ; ADO2C1 (AdvanceAddedFromO2FeedbackCounter1)
+        ldx     #ADO2C1_AdvanceAddedFromO2FeedbackCounter1 ; ADO2C1: Idle spark correction over the short-term fuel trim, no gear engaged
 LA857:
         adda    #$80
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -220,19 +220,19 @@ LA874:
         clr     >DeltaRpmRetardHeld
         bclr    <IPL2,#$03
         ldab    >Counter_DeltaEngineRPM_1
-        cmpb    >MNCNRP_Minimum_CounterForDeltaRPMRetard ; MNCNRP (Minimum_CounterForDeltaRPMRetard)
+        cmpb    >MNCNRP_Minimum_CounterForDeltaRPMRetard ; MNCNRP: Driveline shock retard: longest time since the throttle was opened
         bcc     ClearKnockVoltsAvgCounter
         ldab    <VehicleSpeed_HB
-        cmpb    >MSPDRE_MinimumMPHForDeltaRPMEvaluation ; MSPDRE (MinimumMPHForDeltaRPMEvaluation)
+        cmpb    >MSPDRE_MinimumMPHForDeltaRPMEvaluation ; MSPDRE: Driveline shock retard: lowest vehicle speed
         bcs     ClearKnockVoltsAvgCounter
         ldab    <MapValue
-        cmpb    >MMPDRE_MinimumMAPForDeltaRPMEvaluation ; MMPDRE (MinimumMAPForDeltaRPMEvaluation)
+        cmpb    >MMPDRE_MinimumMAPForDeltaRPMEvaluation ; MMPDRE: Driveline shock retard: lowest MAP
         bls     ClearKnockVoltsAvgCounter
         ldab    <CoolantTemp
-        cmpb    >MCTDRE_MinimumCoolantTempForDeltaRPMEvaluation ; MCTDRE: MP Tune definition lists it at $BC34; the code reads it at $BC32. The
+        cmpb    >MCTDRE_MinimumCoolantTempForDeltaRPMEvaluation ; MCTDRE: Driveline shock retard: lowest coolant temperature
         bls     ClearKnockVoltsAvgCounter
         ldd     <EngineRpm_HB
-        cmpa    >MRPDRE_MinimumRPMForDeltaRPMEvaluation
+        cmpa    >MRPDRE_MinimumRPMForDeltaRPMEvaluation ; Driveline shock retard: lowest rpm. $FE switches the function off
         bhi     LA8A2
 
 ;---------------------------------------------------------------------------------------------------
@@ -251,18 +251,18 @@ LA8A2:
 LA8A7:
         suba    <EngineRpmDouble_HB
         bcs     LA8B9
-        cmpa    >LBD3E
+        cmpa    >LBD3E                               ; Idle spark from rpm change: dead zone for rising rpm
         bcs     ClearKnockVoltsAvgCounter
-        ldx     #KVCINH_KnockVoltsAvgCounterInitHighRPM
+        ldx     #KVCINH_KnockVoltsAvgCounterInitHighRPM ; Idle spark taken back for rising rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         negb
         bra     LA8C5
 
 LA8B9:
         nega
-        cmpa    >LBD3F
+        cmpa    >LBD3F                               ; Idle spark from rpm change: dead zone for falling rpm, $FF = off
         bcs     ClearKnockVoltsAvgCounter
-        ldx     #KVCINL_KnockVoltsAvgCounterInitLowRPM
+        ldx     #KVCINL_KnockVoltsAvgCounterInitLowRPM ; Idle spark added for falling rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
 LA8C5:
         jmp     >StoreKnockVoltsAvgCounter
@@ -292,17 +292,17 @@ LookupNormalAdvance:
         ldx     #MAPWOT_ModifiedMAPforWOTEnrichment  ; MAPWOT: Output is used as the input to the WOT Enrich 3D table
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <RPMRescaledfor3D
-        ldx     #WOTMRP_AdvanceFromMAPAndRPMWarmFull ; WOTMRP (AdvanceFromMAPAndRPMWarmFull)
+        ldx     #WOTMRP_AdvanceFromMAPAndRPMWarmFull ; WOTMRP: Largest spark advance over rpm and MAP (knock limit)
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    >MaxAdvanceLookup
         brset   <BitFlags65,#$01,LA91B               ; wide-open throttle
         ldab    <RPMRescaledfor3D
         ldaa    <MAPRescaledfor3D
-        ldx     #HOTMRP_AdvanceFromMAPAndRPMWarmIdlePart ; HOTMRP (AdvanceFromMAPAndRPMWarmIdlePart)
+        ldx     #HOTMRP_AdvanceFromMAPAndRPMWarmIdlePart ; HOTMRP: Base spark advance over rpm and MAP, warm engine, idle and part throttle
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    <Temp1
         ldaa    <Timer_OffThrottleFuelEnrich
-        ldx     #ADOTFN_AdvanceAddedFromOffThrotFuelEnrichTimer ; ADOTFN: Added to the total advance.
+        ldx     #ADOTFN_AdvanceAddedFromOffThrotFuelEnrichTimer ; ADOTFN: Spark advance added over the part throttle enrichment timer
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp1
         bvc     LA903
@@ -316,7 +316,7 @@ LA901:
 LA903:
         staa    <Temp1
         ldaa    <EngineRpm_HB
-        ldx     #RPMMAP_SwitchPointForDownUp_FromRpm ; RPMMAP: EPP Control toggle
+        ldx     #RPMMAP_SwitchPointForDownUp_FromRpm ; RPMMAP: MAP limit over rpm between normal running and high-load enrichment
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp1
         cmpb    <MapValue
@@ -342,7 +342,7 @@ LA928:
         bcc     LA935
         clra
 LA935:
-        ldx     #ADVNGM_AdvanceAddedFromNegMAP       ; ADVNGM: Added to the total advance.
+        ldx     #ADVNGM_AdvanceAddedFromNegMAP       ; ADVNGM: Spark advance added while EGR flows, over manifold vacuum
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bvc     LA948
@@ -357,11 +357,11 @@ LA948:
         staa    <Temp0
 LA94A:
         ldaa    <EngineRpm_HB
-        ldx     #ARRPM_AdaptiveRetardFromRPM         ; ARRPM: The result of this table is multiplied by #002b (0, 1/4, 1/2, 3/4, or
+        ldx     #ARRPM_AdaptiveRetardFromRPM         ; ARRPM: Learned knock retard over rpm, scaled with AdaptiveRetardIndex
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
         ldaa    <MapValue
-        ldx     #ARMAP_AdaptiveRetardFromMAP         ; ARMAP: This table is reduced by the value in #002b (0, 1/4, 1/2, 3/4, or 1) d
+        ldx     #ARMAP_AdaptiveRetardFromMAP         ; ARMAP: Learned knock retard over MAP, scaled with AdaptiveRetardIndex
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp1
         bvc     LA969
@@ -397,13 +397,13 @@ CheckForOtherRetardFactors:
         ldaa    <AdaptiveRetardIndex
         bne     CheckForTPSRetard_NoAR
         ldaa    <MapValue
-        cmpa    >MAPLM1_MAPLimitForTPSRetard_NoAR    ; MAPLM1 (MAPLimitForTPSRetard_NoAR)
+        cmpa    >MAPLM1_MAPLimitForTPSRetard_NoAR    ; MAPLM1: Throttle-opening retard without learned knock: lowest MAP
         bcs     CheckRetardFromSpeed
         ldaa    <EngineRpm_HB
-        cmpa    >RPMRT1_RPMLimitForTPSRetard_NoAR    ; RPMRT1 (RPMLimitForTPSRetard_NoAR)
+        cmpa    >RPMRT1_RPMLimitForTPSRetard_NoAR    ; RPMRT1: Throttle-opening retard without learned knock: lowest rpm
         bcs     CheckRetardFromSpeed
         ldaa    <TpsVolts
-        cmpa    >TPSLM1_TPSLimitForTPSRetard_NoAR    ; TPSLM1 (TPSLimitForTPSRetard_NoAR)
+        cmpa    >TPSLM1_TPSLimitForTPSRetard_NoAR    ; TPSLM1: Throttle-opening retard without learned knock: lowest throttle
         bcs     CheckRetardFromSpeed
         suba    >TpsFilteredForRetard1_HB
         bcc     LA99B
@@ -433,13 +433,13 @@ LA9AE:
 ;---------------------------------------------------------------------------------------------------
 CheckForTPSRetard_NoAR:
         ldaa    <MapValue
-        cmpa    >MAPLM2_MAPLimitForTPSRetard_WithAR  ; MAPLM2 (MAPLimitForTPSRetard_WithAR)
+        cmpa    >MAPLM2_MAPLimitForTPSRetard_WithAR  ; MAPLM2: Throttle-opening retard with learned knock: lowest MAP
         bcs     CheckRetardFromSpeed
         ldaa    <EngineRpm_HB
-        cmpa    >RPMRT2_RPMLimitForTPSRetard_WithAR  ; RPMRT2 (RPMLimitForTPSRetard_WithAR)
+        cmpa    >RPMRT2_RPMLimitForTPSRetard_WithAR  ; RPMRT2: Throttle-opening retard with learned knock: lowest rpm
         bcs     CheckRetardFromSpeed
         ldaa    <TpsVolts
-        cmpa    >TPSLM2_TPSLimitForTPSRetard_WithAR  ; TPSLM2 (TPSLimitForTPSRetard_WithAR)
+        cmpa    >TPSLM2_TPSLimitForTPSRetard_WithAR  ; TPSLM2: Throttle-opening retard with learned knock: lowest throttle
         bcs     CheckRetardFromSpeed
         suba    >TpsFilteredForRetard2_HB
         bcc     LA9CD
@@ -473,7 +473,7 @@ StoreRetardValue:
 ;---------------------------------------------------------------------------------------------------
 CheckRetardFromSpeed:
         ldaa    <MapValue
-        cmpa    >RTSPMP_MinimumMAPForRetardFromSpeed ; RTSPMP (MinimumMAPForRetardFromSpeed)
+        cmpa    >RTSPMP_MinimumMAPForRetardFromSpeed ; RTSPMP: Retard over vehicle speed only above this MAP, $FF = off
         bls     LAA06
         ldd     <VehicleSpeed_HB
         asld
@@ -518,16 +518,16 @@ CheckConditionsForDeltaRPMRetard:
         clr     >Counter_DeltaEngineRPM_1
         brset   <BitFlags71,#$02,LAA3A               ; crank pulse seen since the last coil scheduling
         ldab    <VehicleSpeed_HB
-        cmpb    >MSPDRE_MinimumMPHForDeltaRPMEvaluation ; MSPDRE (MinimumMPHForDeltaRPMEvaluation)
+        cmpb    >MSPDRE_MinimumMPHForDeltaRPMEvaluation ; MSPDRE: Driveline shock retard: lowest vehicle speed
         bls     LAA3A
         ldab    <EngineRpm_HB
-        cmpb    >MRPDRE_MinimumRPMForDeltaRPMEvaluation
+        cmpb    >MRPDRE_MinimumRPMForDeltaRPMEvaluation ; Driveline shock retard: lowest rpm. $FE switches the function off
         bls     LAA3A
         ldab    <CoolantTemp
-        cmpb    >MCTDRE_MinimumCoolantTempForDeltaRPMEvaluation ; MCTDRE: MP Tune definition lists it at $BC34; the code reads it at $BC32. The
+        cmpb    >MCTDRE_MinimumCoolantTempForDeltaRPMEvaluation ; MCTDRE: Driveline shock retard: lowest coolant temperature
         bls     LAA3A
         ldab    <MapValue
-        cmpb    >MMPDRE_MinimumMAPForDeltaRPMEvaluation ; MMPDRE (MinimumMAPForDeltaRPMEvaluation)
+        cmpb    >MMPDRE_MinimumMAPForDeltaRPMEvaluation ; MMPDRE: Driveline shock retard: lowest MAP
         bhi     LAA3D
 LAA3A:
         jmp     >LAB5D
@@ -536,16 +536,16 @@ LAA3D:
         ldaa    <SignedDeltaRPM
         bmi     LAA94
         ldaa    >SpeedToRpmRatio
-        ldx     #TABLEbcef
+        ldx     #TABLEbcef                           ; Retard from a steady rpm rise: lowest rpm change over the speed/rpm ratio
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpb    <SignedDeltaRPM
         bhi     LAA94
         ldaa    <EngineRpm_HB
-        ldx     #RPMPOS_AisPosition_FromRpm          ; RPMPOS: AIS Position from RPMs
+        ldx     #RPMPOS_AisPosition_FromRpm          ; RPMPOS: Rpm coordinate of the open-throttle idle valve table and the driveline shock t
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         stab    <Temp2
         ldaa    <MapValue
-        ldx     #TABLEbd22
+        ldx     #TABLEbd22                           ; Retard from a steady rpm rise: gain over rpm and MAP
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    <Temp1
         ldab    <SignedDeltaRPM
@@ -561,14 +561,14 @@ LAA6C:
         staa    <Temp1
         ldab    <Temp2
         ldaa    <MapValue
-        ldx     #TABLEbd06
+        ldx     #TABLEbd06                           ; Retard from a steady rpm rise: upper limit over rpm and MAP
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         cmpa    <Temp1
         bcc     LAA83
         staa    <Temp1
 LAA83:
         ldaa    <CoolantTemp
-        ldx     #TABLEbce0
+        ldx     #TABLEbce0                           ; Retard from a steady rpm rise: factor over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp1
         mul
@@ -585,7 +585,7 @@ LAA97:
         anda    #$03
         bne     LAAB5
         ldaa    >SpeedToRpmRatio
-        ldx     #TABLEbc46                           ; ICCNT2 (IdleControlCounterInit2)
+        ldx     #TABLEbc46                           ; Driveline shock retard: rpm change that starts it, over the speed/rpm ratio (gear)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    <SignedDeltaRPM
         bgt     LAAB5
@@ -597,28 +597,28 @@ LAAB5:
         cmpa    #$01
         bne     LAB1D
         ldaa    <SignedDeltaRPM
-        ldx     #TABLEd003
+        ldx     #TABLEd003                           ; Rpm change coordinate of the table LBC9E
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <MapValue
-        ldx     #TABLEbc9e
+        ldx     #TABLEbc9e                           ; Driveline shock retard: first retard over rpm change and MAP
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    <Temp1
         ldaa    >SpeedToRpmRatio
-        ldx     #TABLEbc5d                           ; ICCNT2 (IdleControlCounterInit2)
+        ldx     #TABLEbc5d                           ; Driveline shock retard: factor over the speed/rpm ratio
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp1
         mul
         adca    #$00
         staa    <Temp1
         ldaa    <CoolantTemp
-        ldx     #TABLEbc74                           ; ICCNT2 (IdleControlCounterInit2)
+        ldx     #TABLEbc74                           ; Driveline shock retard: factor over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp1
         mul
         adca    #$00
         staa    <Temp1
         ldaa    <EngineRpm_HB
-        ldx     #TABLEbc8b
+        ldx     #TABLEbc8b                           ; Driveline shock retard: factor over rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp1
         mul
@@ -630,11 +630,11 @@ LAAB5:
         beq     LAB09
         staa    >DeltaRpmRetardTime
 LAB09:
-        cmpa    >LBC3A
+        cmpa    >LBC3A                               ; Driveline shock retard: longest hold time
         bcc     LAB17
         ldab    <SignedDeltaRPM
         subb    <AverageRPMIncremental
-        cmpb    >LBC39
+        cmpb    >LBC39                               ; Driveline shock retard: rpm change that ends the hold phase
         bgt     LAB1D
 LAB17:
         clr     >DeltaRpmRetardTime
@@ -650,14 +650,14 @@ LAB1D:
         inca
         beq     LAB5E
         staa    >DeltaRpmRetardTime
-        ldx     #TABLEd029
+        ldx     #TABLEd029                           ; Time coordinate of the table LBCBA
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
         ldaa    >SpeedToRpmRatio
-        ldx     #TABLEd016
+        ldx     #TABLEd016                           ; Speed/rpm ratio coordinate of the table LBCBA
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp1
-        ldx     #TABLEbcba
+        ldx     #TABLEbcba                           ; Driveline shock retard: fade-out over time and gear
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         ldaa    >DeltaRpmRetardHeld
         mul
@@ -692,7 +692,7 @@ StoreKnockVoltsAvgCounter:
         ldaa    <VehicleSpeed_HB
         bne     CheckAndSetMinSparkAdvance
         ldaa    <CoolantTemp
-        cmpa    >LB9D2
+        cmpa    >LB9D2                               ; Idle: coolant above which the valve step rest is given to the spark
         bls     CheckAndSetMinSparkAdvance
         ldaa    >IdleStepResidue
         aba
@@ -791,9 +791,9 @@ CalculateSparkScatter:
         brset   <BitFlags6a,#$02,LAC17
         ldaa    >EngineIdleIncrDecrBit7
         bpl     LAC03
-        ldx     #SPKRET_SparkAdvanceRetardedWhenRpmAboveControl_FromDeltaRpm ; SPKRET: This is how much advance is added to increase engine speed.
+        ldx     #SPKRET_SparkAdvanceRetardedWhenRpmAboveControl_FromDeltaRpm ; SPKRET: Idle spark taken back when the engine speed is above the target, gear engaged
         brset   <BitFlags_GearSwitches,#$08,LABED
-        ldx     #SPKRT2_SparkAdvanceRetardedWhenRpmAboveControl2_FromDeltaRpm ; SPKRT2: This is how much advance is added to increase engine speed.
+        ldx     #SPKRT2_SparkAdvanceRetardedWhenRpmAboveControl2_FromDeltaRpm ; SPKRT2: Idle spark taken back when the engine speed is above the target, park or neutr
 LABED:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >SparkScatter
@@ -811,9 +811,9 @@ LAC01:
         bra     LAC15
 
 LAC03:
-        ldx     #SPKADD_SparkAdvanceAddedWhenRpmBelowControl_FromDeltaRpm ; SPKADD: This is how much advance is added to increase engine speed.
+        ldx     #SPKADD_SparkAdvanceAddedWhenRpmBelowControl_FromDeltaRpm ; SPKADD: Idle spark added when the engine speed is below the target, gear engaged
         brset   <BitFlags_GearSwitches,#$08,LAC0D
-        ldx     #SPKAD2_SparkAdvanceAddedWhenRpmBelowControl2_FromDeltaRpm ; SPKAD2: This is how much advance is added to increase engine speed.
+        ldx     #SPKAD2_SparkAdvanceAddedWhenRpmBelowControl2_FromDeltaRpm ; SPKAD2: Idle spark added when the engine speed is below the target, park or neutral
 LAC0D:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >SparkScatter

@@ -127,7 +127,7 @@ L2A95:
 ;---------------------------------------------------------------------------------------------------
 FanState1_17_Off:
         jsr     >FanRelays_Off                       ; Fan relays: both off (OutputDriverBits bit 3 set, relay B output off).
-        ldab    >LC8A2
+        ldab    >LC8A2                               ; Fan settling time, both relays off
         stab    >FanStateTimer
         inc     >FanState
         rts
@@ -157,7 +157,7 @@ L2AAE:
 ; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState3_OffStopped:
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         brclr   <b58_IPL1,#$02,L2AD0
         bitb    #$20
         beq     L2AC2
@@ -220,7 +220,7 @@ L2AFF:
 ; and A/C state (CoolingDemandFlags). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState19_OffRunning:
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         brclr   <b58_IPL1,#$02,L2B1E
         bitb    #$20
         beq     L2B10
@@ -242,7 +242,7 @@ L2B1E:
         anda    #$0C
         cmpa    #$08
         bne     L2B3C
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L2B37
         ldab    >CoolingDemandFlags
@@ -272,19 +272,19 @@ L2B4B:
 L2B50:
         ldx     #POINTER2b94
         ldd     <VehicleSpeed_HB
-        cpd     >LC8B9
+        cpd     >LC8B9                               ; Fan start delayed: speed limit
         bhi     FanSelectByDemandFlags
         ldab    >FanDelayTimer
-        cmpb    >LC8B6
+        cmpb    >LC8B6                               ; Fan start delayed at low speed: idle time limit
         bhi     FanSelectByDemandFlags
         ldab    <EngineRpm_HB
-        cmpb    >LC8B7
+        cmpb    >LC8B7                               ; Fan start delayed: rpm limit
         bhi     FanSelectByDemandFlags
         ldab    <CoolantTemp
-        cmpb    >FanTempA
+        cmpb    >FanTempA                            ; Fan with the A/C off: coolant above which the fan ignores the load conditions
         bhi     FanSelectByDemandFlags
         ldab    <TPSOverMINTHR
-        cmpb    >LC8B8
+        cmpb    >LC8B8                               ; Fan start delayed: throttle limit
         bcs     FanSelectByDemandFlags
         ldaa    <Counter_MainLoop
         bita    #$3F
@@ -358,7 +358,7 @@ L2BC9:
 ;---------------------------------------------------------------------------------------------------
 FanState5_21_RelayA:
         jsr     >FanRelays_A                         ; Fan relays: A on, B off.
-        ldab    >LC8A1
+        ldab    >LC8A1                               ; Fan settling time, relay A alone (x 43 ms)
         stab    >FanStateTimer
         inc     >FanState
         rts
@@ -370,7 +370,7 @@ FanState5_21_RelayA:
 ; Fan state 7: relay A on, engine stopped. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState7_RelayA_Stopped:
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         brclr   <b58_IPL1,#$02,L2BEB
         bitb    #$20
         bne     L2BE6
@@ -410,7 +410,7 @@ L2C0C:
 ;---------------------------------------------------------------------------------------------------
 FanState23_RelayA_Running:
         brclr   <b58_IPL1,#$02,L2C26
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L2C1D
         jsr     >FanGoTo24_RunningB                  ; Fan request, engine running, from relay B: go to state 24 (relays A and B).
@@ -430,26 +430,26 @@ L2C26:
         jsr     >FanGoTo24_RunningB                  ; Fan request, engine running, from relay B: go to state 24 (relays A and B).
 L2C32:
         ldx     #POINTER2c7b
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     L2C3F
         ldx     #$2C9B
 L2C3F:
         ldd     <VehicleSpeed_HB
-        cpd     >LC8B9
+        cpd     >LC8B9                               ; Fan start delayed: speed limit
         bls     L2C4A
         clr     >FanDelayTimer
 L2C4A:
-        cpd     >LC8B4
+        cpd     >LC8B4                               ; Fan off at wide open throttle: speed below
         bcc     L2C6F
         ldab    <CoolantTemp
-        cmpb    >FanTempA
+        cmpb    >FanTempA                            ; Fan with the A/C off: coolant above which the fan ignores the load conditions
         bhi     L2C6F
         ldab    <TPSOverMINTHR
-        cmpb    >LC8B3
+        cmpb    >LC8B3                               ; Fan stays off at wide open throttle above this opening
         bcs     L2C6F
         ldab    <EngineRpm_HB
-        cmpb    >LC8B7
+        cmpb    >LC8B7                               ; Fan start delayed: rpm limit
         bhi     L2C6F
         ldab    >CoolingDemandFlags
         andb    #$00
@@ -509,7 +509,7 @@ POINTER2c7b:
 ;---------------------------------------------------------------------------------------------------
 FanState9_25_RelayAB:
         jsr     >FanRelays_AB                        ; Fan relays: A and B on.
-        ldab    >LC8A3
+        ldab    >LC8A3                               ; Fan settling time, both relays on
         stab    >FanStateTimer
         inc     >FanState
         rts
@@ -551,20 +551,20 @@ FanState27_RelayAB_Running:
         beq     L2D30
         ldx     #POINTER2d31
         ldd     <VehicleSpeed_HB
-        cpd     >LC8B9
+        cpd     >LC8B9                               ; Fan start delayed: speed limit
         bls     L2D00
         clr     >FanDelayTimer
 L2D00:
-        cpd     >LC8B4
+        cpd     >LC8B4                               ; Fan off at wide open throttle: speed below
         bcc     L2D25
         ldab    <CoolantTemp
-        cmpb    >FanTempA
+        cmpb    >FanTempA                            ; Fan with the A/C off: coolant above which the fan ignores the load conditions
         bhi     L2D25
         ldab    <TPSOverMINTHR
-        cmpb    >LC8B3
+        cmpb    >LC8B3                               ; Fan stays off at wide open throttle above this opening
         bcs     L2D25
         ldab    <EngineRpm_HB
-        cmpb    >LC8B7
+        cmpb    >LC8B7                               ; Fan start delayed: rpm limit
         bhi     L2D25
         ldab    >CoolingDemandFlags
         andb    #$00
@@ -608,7 +608,7 @@ POINTER2d31:
 ;---------------------------------------------------------------------------------------------------
 FanState13_29_RelayB:
         jsr     >FanRelays_B                         ; Fan relays: B on, A off.
-        ldab    >LC8A4
+        ldab    >LC8A4                               ; Fan settling time, relay B alone
         stab    >FanStateTimer
         inc     >FanState
         rts
@@ -650,14 +650,14 @@ FanState31_RelayB_Running:
         beq     L2DB5
         ldx     #POINTER2db6
         ldab    <CoolantTemp
-        cmpb    >FanTempA
+        cmpb    >FanTempA                            ; Fan with the A/C off: coolant above which the fan ignores the load conditions
         bhi     L2DAA
         ldab    <TpsVolts
         subb    <MINTHR_LowestSessionTPS
-        cmpb    >LC8B3
+        cmpb    >LC8B3                               ; Fan stays off at wide open throttle above this opening
         bcs     L2DAA
         ldd     <VehicleSpeed_HB
-        cpd     >LC8B4
+        cpd     >LC8B4                               ; Fan off at wide open throttle: speed below
         bcc     L2DAA
         ldab    >CoolingDemandFlags
         andb    #$00
@@ -705,7 +705,7 @@ FanState10_26_Settle:
         bne     L2DEE
 L2DDE:
         inc     >FanState
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$40
         beq     L2DEE
         inc     >FanState
@@ -757,7 +757,7 @@ FanRelays_Off:
 FanRelays_A:
         bclr    <OutputDriverBits,#$08               ; radiator fan relay
 L2E10:
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L2E1C
         bclr    <OutputBits2Lo,#$80
@@ -780,7 +780,7 @@ L2E23:
 ;---------------------------------------------------------------------------------------------------
 FanRelays_AB:
         bclr    <OutputDriverBits,#$08               ; radiator fan relay
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L2E33
         bset    <OutputBits2Lo,#$80
@@ -803,7 +803,7 @@ L2E3A:
 ;---------------------------------------------------------------------------------------------------
 FanRelays_B:
         bset    <OutputDriverBits,#$08               ; radiator fan relay
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$40
         beq     L2E48
         bclr    <OutputBits2,#$10                    ; charge lamp
@@ -1021,7 +1021,7 @@ L2EF0:
 ; (state 24). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanDemand_High:
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$40
         beq     L2EFD
         jsr     >FanGoTo28_Running                   ; Fan request, engine running: go to state 28 (relay B).

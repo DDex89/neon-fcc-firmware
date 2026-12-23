@@ -1,755 +1,1352 @@
-# Справочник калибровочных таблиц
-
-Сгенерировано `tools/gen_cal_docs.py` из описаний таблиц (взятых из файлов определений MP Tune). Адреса одинаковы для всех калибровок на коде B4CC. Описания оставлены в оригинале на английском (многие из них пока заглушки), кроме мест, где адрес или полное имя из MP Tune не совпадает с кодом: там описание говорит, что делает код, и приводит адрес или имя из MP Tune.
-
-Коды типов: 0 = 2D-кривая «точка-наклон», 2 = 2D-кривая (другой формат), 3 = байтовая константа, 4 = 16-битная константа, 5 = битовые флаги, 7 = 3D-карта (строки x столбцы), 9 = список адресов, 11 = таблица шагов лямбда-регулятора, 17 = 3D-карта со своей осью.
-
-## 0 - Setup / Cal Configuration
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$B806` | `PARTREV` | Revision Level | 3 |  |
-| `$B807` | `RFINO3` | RFINO3 | 3 |  |
-| `$B808` | `RFINO2` | RFINO2 | 3 |  |
-| `$B809` | `RFINO1` | RFINO1 | 3 |  |
-| `$B80A` | `RFINO0` | RFINO0 | 3 |  |
-| `$B80B` | `RFIREV` | RFIRevision | 3 |  |
-| `$B80C` | `BITSUM` | ChecksumValue | 3 |  |
-| `$B80D` | `CODE13` | CODE13 | 3 |  |
-| `$B80E` | `CODE12` | CODE12 | 3 |  |
-| `$B80F` | `CODE11_` | CODE11  | 3 |  |
-| `$B810` | `CODE10_` | CODE10  | 3 |  |
-| `$B811` | `CONFIG` | ConfigurationFlags | 5 | These are the factory configuration options. |
-| `$B812` | `CONFIG2` | ConfigurationFlags2 | 5 | These are the factory configuration options. |
-| `$B813` | `CCDCFG` | CCDConfigConstant | 5 | CCD Bus configuration constant. Not sure of usage. |
-| `$B814` | `CCDCF2` | CCDConfigConstant2 | 5 | CCD Bus configuration constant. Not sure of usage. |
-| `$B815` | `CCDCF3` | CCDConfigConstant3 | 5 | CCD Bus configuration constant. Not sure of usage. |
-| `$B816` | `CCDCF4` | CCDConfigConstant4 | 5 | CCD Bus configuration constant. Not sure of usage. |
-| `$B817` | `IPLMSK1` | PowerLossLightMask | 5 | Illuminate PowerLoss Light Mask1. These errors alert the driver. |
-| `$B818` | `IPLMSK2` | PowerLossLightMask2 | 5 | Illuminate PowerLoss Light Mask2. These errors alert the driver. |
-
-## 0 - Setup / Cal ID
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$B800` | `IDCODE_1` | IDCODE 1 | 3 |  |
-| `$B801` | `IDCODE_2` | IDENT2 | 3 |  |
-| `$B802` | `PARTNO3` | PARTNO3 | 3 | Part Number prefix. The 1st 4 digits of the Mopar PN for this ECU. |
-| `$B803` | `PARTNO2` | PARTNO2 | 3 | Part Number prefix. The 1st 4 digits of the Mopar PN for this ECU. |
-| `$B804` | `PARTNO1` | PARTNO1 | 3 | Part Number prefix. The 1st 4 digits of the Mopar PN for this ECU. |
-| `$B805` | `PARTNO0` | PARTNO0 | 3 | Part Number prefix. The 1st 4 digits of the Mopar PN for this ECU. |
-
-## 0 - Setup / Transfer Functions
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CEE6` | `O2MIDX` | HighLimitForInMiddleDeterminationX | 3 |  |
-| `$CEEB` | `MAPHI` | HiMAP3DInputModifierFromMAP | 0 |  |
-| `$CEFE` | `MAPWOT` | ModifiedMAPforWOTEnrichment | 0 | Output is used as the input to the WOT Enrich 3D table |
-| `$CF11` | `MAPPTE` | ModifiedMAPforPTEEnrich Others | 0 | Output is used as the input to the PTE Enrich 3D table |
-| `$CF24` | `MAPHIP` | HiMAP3DInputModifierFromMAPPart | 0 | HiMAP3DInputModifierFromMAPPart |
-| `$CF37` | `MAPHII` | HiMAP3DInputModifierFromMAPIdle | 0 | HiMAP3DInputModifierFromMAPIdle |
-| `$CF4A` | `MAPMOD` | ModifiedMAPFor3DTable nonfuelspark | 0 |  |
-| `$CF5D` | `RPMSCL` | RPM3DInputModifierFromRPM | 0 | Output is used as the input to the 3D tables |
-| `$D423` | `FASTDA` | FastDataOutputAddressTable | 9 |  |
-| `$E026` | `FASTDAX` | FastDataOutputAddressTableX | 9 |  |
-| `$E1E4` | `TMPAMB` | TempForScaleAmbientA2D | 0 |  |
-| `$E1FF` | `TMPTL1` | TempForColdScaleFromA2D | 0 |  |
-
-## 0 - Setup / Transfer Functions / RPMAverage
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BC36` | `MNCNRP` | Minimum CounterForDeltaRPMRetard | 3 |  |
-| `$BC37` | `RPMFC1` | RPMAveragingFactor1 | 3 |  |
-
-## 1 - Fuel / Decel Fuel Shutoff
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C574` | `RVLSPD` | CarSpeedForRevLimitWithTBOff | 3 |  |
-| `$C575` | `DCLMER` | MinTimeEngineRunningForDecelFuelShutoff | 3 |  |
-| `$C576` | `DCLMCT` | MinCoolantTempForDecelFuelShutoff | 3 |  |
-
-## 1 - Fuel / Individual Cylinder Trim
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C898` | `FANTMP6` | FanTurnOffTempXXSpeed | 3 | Detailed Description3 |
-| `$C98F` | `CL2PTR` | Cyl2AdaptiveMemoryPointer | 3 |  |
-| `$C990` | `CL1PTR` | Cyl1AdaptiveMemoryPointer | 3 |  |
-| `$C991` | `CL3PTR` | Cyl3AdaptiveMemoryPointer | 3 |  |
-| `$C992` | `CL2LMT` | Cyl2TrimLimit | 3 |  |
-| `$C993` | `CL1LMT` | Cyl1TrimLimit | 3 |  |
-| `$C994` | `CL3LMT` | Cyl3TrimLimit | 3 |  |
-| `$C995` | `CL2INC` | Cyl2TrimIncrement | 3 |  |
-| `$C996` | `CL1INC` | Cyl1TrimIncrement | 3 |  |
-| `$C997` | `CL3INC` | Cyl3TrimIncrement | 3 |  |
-| `$C998` | `CLTRMN` | MinimumCylinderTrim | 3 |  |
-| `$C999` | `CLTRP2` | Cyl2TrimValueForPurgeVolume | 3 |  |
-| `$C99A` | `CLTRP1` | Cyl1TrimValueForPurgeVolume | 3 |  |
-| `$C99B` | `CLTRP3` | Cyl3TrimValueForPurgeVolume | 3 |  |
-
-## 1 - Fuel / Modifiers
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BE63` | `STFBAR` | FuelStartReductionFromBaro | 0 | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4. This decreases fuel slightly at higher altitudes to account for thinner air. |
-| `$BE8A` | `RUNTMP` | ModifierOf ENGTMP FromStalltime | 0 | Delta modifier added to engine temp after a stall before key on. This is to approximate heat soak |
-| `$C0CA` | `WOTENR` | WOTEnrichmentFromRPMAndMAP | 7 |  |
-| `$C166` | `CURV3D` | CurveABC 3DTable | 17 | Fuel Modifier from coolant temp and time. |
-| `$C1C3` | `CLDLDP` | ColdLoad3DTableOffIdle | 17 | Base Fuel Modifier for Off-Idle |
-| `$C220` | `CLDLDI` | ColdLoad3DTableIdle | 17 | Base Fuel Modifier for Idle |
-| `$C27D` | `WOTMUL` | MultiplierForWOTENR | 3 | Subtracts round(ThrottleEnrichmentFactor x WOTMUL / 256) from BaseFuelModifier before the enrichment multiplication; zero removes this subtractive term. |
-| `$C4F5` | `AMLIML` | MinMultiplierCannotBeBelow80 | 3 | AutoCal Range Of Authority where MinMultiplier=.5+AMLIML/512 (cannot be below $80) |
-| `$C4F9` | `PEFMUL` | PumpingEfficiencyMAPMultiplier | 0 | Pumping Efficiency multiplier from MAP |
-| `$C510` | `PEFTBL` | PumpingEfficiency FromRpm | 0 | Pumping Efficiency |
-| `$C51F` | `KNNRCH` | EnrichmentFromTotalKnock | 3 | Multiplied by total knock to calculate knock enrich factor. |
-| `$C52E` | `DFSMPL` | MAPDecelFuelShutoffTimeLimitON | 3 |  |
-| `$C52F` | `DFRPM1` | DecelFuelShutoffTurnonLimitFromCoolantTemp | 0 | DecelFuelShutoffTurnonLimitFromCoolantTemp |
-
-## 1 - Fuel / Modifiers / Baro Enrichment
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C27E` | `BAROCP` | BaroCompensationOfWarmupFactor FromBaro | 0 | Baro compensation of Warmup Factor |
-| `$C28D` | `BARENR` | FuelEnrichmentFromBaro | 0 | Baro enrichment factor |
-| `$C29C` | `BARMAP` | MAPMultiplierForBARENR | 0 | Baro enrichment factor multiplier from MAP |
-
-## 1 - Fuel / Modifiers / ChargeTemp Enrichment
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C2AB` | `BARRPM` | RPMMultiplierForBARENR | 0 | Baro enrichment factor multiplier from RPM |
-| `$C2CA` | `AIRTMP` | FuelEnrichmentFromChargeTemp | 0 | Charge Temp Factor. Note that this is an unfiltered charge temp voltage, so higher numbers are lower temps |
-| `$C2DD` | `AIRMAP` | MAPMultiplierForAIRTMP | 0 | Charge temp enrichment factor multiplier from MAP |
-
-## 1 - Fuel / O2 Feedback Control / Adaptive Memory Timer
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C455` | `O2TIME` | DelayTimeToClosedLoop | 3 | DelayTimeWhenGoingClosedLoop. o2 voltage must trigger timer, ie must gt O2TLMH or lt O2TLML.Each 1 is 2.8 sec, cannot exceed $7f |
-| `$C457` | `CLTEMP` | TempToStartCLTIMETimer | 3 | Temperature to start CLTIME Timer - $94 = 70degreesF |
-| `$C4A3` | `SECRMP` | SecondaryRamp | 11 | Lower RPM Boundary - RPM/32 |
-| `$C4CF` | `AMTEMP` | StartTempToSelectHotOrColdAMTimer | 3 | Starting Temp to select hot or cold AM timer |
-
-## 1 - Fuel / O2 Feedback Control / Adaptive memory
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C4D0` | `AMTPSW` | TempPointToEnableSelectedAMTimer | 0 | AM temp inhibit time from coolant temp |
-| `$C4DF` | `MP1` | AutoCalMapCellBoundary1 | 3 | AutoCalMapCellBoundary1 |
-| `$C4E0` | `MP2` | AutoCalMapCellBoundary2 | 3 | AutoCalMapCellBoundary1 |
-| `$C4E1` | `MP3` | AutoCalMapCellBoundary3 | 3 | AutoCalMapCellBoundary1 |
-| `$C4E2` | `MP4` | AutoCalMapCellBoundary4 | 3 | AutoCalMapCellBoundary1 |
-| `$C4E3` | `MP5` | AutoCalMapCellBoundary5 | 3 | AutoCalMapCellBoundary1 |
-| `$C4E4` | `DLTMAP` | MapHysteresisAtMapCellBoundaries | 3 | Map Hysteresis At Map Cell Boundaries |
-| `$C4E5` | `R1` | RPMCellBoundaryInRPMover32 | 3 | RPM Cell Boundary |
-| `$C4E6` | `DLTRPM` | DeltaRPMAtRPMBoundariesInRPMOver32 | 3 | Delta RPM at RPM Boundaries |
-| `$C4E7` | `IDLOFS` | DeltaForIdleRPMForClosedThrottleCell | 3 | RPM Delta for Idle RPM For Closed Throttle Cell |
-| `$C4E8` | `HYTRPM` | HysteresisFor IDLOFS | 3 | Hysteresis for IDLOFS |
-| `$C4E9` | `CELCHG` | BitsChangePerUpdateWithinACell | 3 | Number of Bits Change Per Update Within A Cell |
-| `$C4EA` | `AMUPDT` | EPPsBetweenCalChangeUpdateOpenThrottle | 3 | EPPs Between Cal Change Update (Open Throttle) |
-| `$C4EB` | `AMUPDI` | EPPsBetweenCalChangeUpdateClosedThrottle | 3 | EPPs Between Cal Change Update (Closed Throttle) |
-| `$C4EC` | `CALTHP` | O2ControllerDeadbandLimitForUpdatingCellsPos | 3 | O2 Controller Deadband Limit For Updating Cells |
-| `$C4ED` | `CALTHN` | O2ControllerDeadbandLimitForUpdatingCellsNeg | 3 | O2 Controller Deadband Limit For Updating Cells |
-| `$C4EE` | `MAPLIM` | NoCellUpdateAboveThisMAP | 3 | No Cell Update Above This MAP |
-| `$C4EF` | `MAPDEC` | NoCellUpdateAndO2CNTRHeldBelowThisMap | 3 | No Cell Update And O2CNTR Held Below This Map. Set to 0xff to disable O2 feedback. |
-| `$C4F0` | `RPMLM2` | NoCellUpdateAboveThisRPMInRPMOver32 2 | 3 | No Cell Update Above This RPM - in rpms/32 |
-| `$C4F1` | `RPMLIM` | NoCellUpdateAboveThisRPMInRPMOver32 | 3 | No Cell Update Above This RPM - in rpms/32 |
-| `$C4F2` | `PWMIN` | NoCellUpdateBelow PWMIN Pulsewidth | 4 | No Cell Update below PWMIN - this value times 4 uSec |
-| `$C4F4` | `AMLIMH` | MaxMultiplierCannotBeAbove7F | 3 | AutoCal Range Of Authority where MaxMultiplier=1+AMLIMH/512 (cannot exceed $7f) |
-
-## 1 - Fuel / O2 Feedback Control / O2 Controller
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C44C` | `RIDLST` | OpenLoopEnrichFactorWhenSettingMinThrottleOpening | 3 | Open loop enrich factor when setting min throttle blade opening (actuator test #70) |
-| `$C44F` | `O2TLMH` | HighLimitForDelayedSwitchToClosedLoop | 3 | HighLimitForDelayedSwitchToClosedLoop |
-| `$C450` | `O2TLML` | LowLimitForDelayedSwitchToClosedLoop | 3 | LowLimitForDelayedSwitchToClosedLoop |
-| `$C451` | `O2HIGH` | HighLimitForImmediateSwitchToClosedLoop | 3 | HighLimitForImmediateSwitchToClosedLoop $26 = 0.73v |
-| `$C452` | `O2LOW` | LowLimitForImmediateSwitchToClosedLoop | 3 | LowLimitForImmediateSwitchToClosedLoop |
-| `$C453` | `O2MIDH` | HighLimitForInMiddleDetermination | 3 | HighLimitForInMiddleDetermination |
-| `$C454` | `O2MIDL` | LowLimitForInMiddleDetermination | 3 | LowLimitForInMiddleDetermination. Used for Reverting to openLoop, Setting fault21, outputting O2 level to miller tool |
-| `$C458` | `CLTIME` | ClosedLoopTimeFromEngTempAtStartup FromTemp | 0 | Leave at one - 2.8 sec |
-| `$C46B` | `O2LIMH` | O2RangeLimitHigh | 3 | O2 Range Of Authority MaxMultiplier=1+O2LIMH/512 (cannot be above $7f) |
-| `$C46C` | `O2LIML` | O2RangeLimitLow | 3 | O2 Range Of Authority MinMultiplier=.5+O2LIML/512 (cannot be below $80) |
-
-## 1 - Fuel / O2 Feedback Control / O2 Controller Ramps
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C46D` | `BOOSTP` | AdjustO2ResponseForPTEWhenMapAboveThis | 3 | Zero percent limit on lean O2CNTR if MAP gt BOOSTP and no PTE |
-| `$C477` | `PRIRMP` | PrimaryRamp | 11 | Lower RPM Boundary - RPM/32 |
-
-## 1 - Fuel / Running
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BE96` | `SFDCAY` | FuelStartDecayIntoRun | 0 | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4. This allows fuel to decay gradually after the start-run transition. |
-| `$BEA5` | `BATOFF` | FuelBatteryOffset | 0 | Compensates for slower opening times of injectors with lower voltage. |
-| `$BEB8` | `DFPART` | DensityFactorPartThrottle | 3 | DensityFactor for part throttle. Multiplied by MAP and the 3D table value. |
-| `$BEB9` | `MAPMIN` | MinimumMAPForFuelCalculation | 3 |  |
-| `$BEBA` | `MAPFAC` | FuelPressureFactor | 0 | Unsigned Q8 injector pressure factor from max(BARO minus MAP, 0); applied to pulse width before latency. Cannot exceed 255/256. |
-| `$BEC9` | `PRTTBL` | FuelFromRPMAndMAP | 7 |  |
-| `$C0B4` | `UNLOAD` | DeltaThrottleFrom MINTHR ToUnloadCrankingFuel | 3 |  |
-
-## 1 - Fuel / Starting
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BD6A` | `RETSPD` | RetardFromSpeed | 2 | Retard from Speed. |
-| `$BDAD` | `PRSHOT` | KeyOnPrimePW | 0 | Prime Fuel Shot before cranking |
-| `$BDBC` | `STRTFL` | StartFuel FromTemp | 0 | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4 |
-| `$BDE3` | `STRLMT` | ColdestTempAllowedAtClosedThrottle | 3 | Coldest temperature accepted as input to STRTFL table - anything below this value will be replaced with this value |
-| `$BDE4` | `STFLOI` | StartFuelOffIdleFactor fromRPM | 0 |  |
-| `$BE0B` | `STFLID` | StartFuelIdleFactor fromRPM | 0 |  |
-| `$BE32` | `STFTMP` | FuelStartFuelFromCoolant | 0 | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4 |
-| `$BE41` | `EPPMUL` | FuelStartFuelPerEPP | 0 | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4. This table decreases fuel for each engine rotation while starting |
-| `$BE5C` | `STFTM2` | FuelStartFuelFromCoolant2 | 0 | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4 |
-| `$BE95` | `RUNLMT` | MaxAllowableTempFor RUNTMP | 3 | Max allowable temp for RUNTMP (heat soak approximation) |
-
-## 1 - Fuel / Transient Enrichment
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BFED` | `PTEADJ` | EnrichAdjust FromMap | 7 |  |
-| `$C089` | `PTENRP` | EppPerAmountForIncreasingMultiplier | 4 | EPP per amount for increasing multiplier |
-| `$C08B` | `PTENRN` | EppPerAmountForDecreasingMultiplier | 3 | EPP per amount for decreasing multiplier |
-| `$C08C` | `PTENRD` | AmountForDecreasingMultiplier Negative | 3 | Amount for decreasing multiplier (neg number) |
-
-## 1 - Fuel / Transient Enrichment / Decel LO / Decreasing MAP LO
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C328` | `DECEL` | DecelLeanoutFactorMAP FromTemp | 0 |  |
-| `$C337` | `DECTRG` | DeltaMapTriggerForNoIncrementalLeanout | 3 | delta map trigger level for no incremental leanout |
-| `$C338` | `DTRG2` | DeltaMapTriggerForMaxLeanout | 3 | delta map trigger level for max leanout on decel |
-| `$C339` | `DECHYS` | DeltaMapHysteresisonTriggerLevels | 3 | delta map hysteresis on trigger levels |
-| `$C33B` | `LOTRPM` | MinRpmForMapLeanout | 3 | No map leanout if below this RPM |
-| `$C33C` | `DCELTM` | O2CNTRInhibitAfterLeanoutDone | 3 | O2CNTR inhibit after MAP/THR leanout is done (times 11 ms) |
-
-## 1 - Fuel / Transient Enrichment / Decel LO / Decreasing TPS LO
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C307` | `AESLOP` | DeltaMAPEnrichment FromTemp | 0 | Transient Enrichment PW Addition |
-| `$C316` | `LOTTHR` | DecelLeanoutFactor FromTemp | 0 | Decel leanout factor - THR based. When Y is zero, factor is 1.00 |
-| `$C325` | `LOTTRG` | DeltaTriggerForDecelLeanout | 3 | Main trigger (Delta trigger level for THR leanout) - Delta THR. MP Tune definition lists it at $186B; the code reads it at $C325. |
-| `$C326` | `LOTRG2` | SecondDecelLeanoutTrigger | 3 | Second trigger - leanout inc toward 1 when between triggers |
-| `$C353` | `LMAPTC` | TimeConstant | 0 | lean out time constant based on MAP |
-
-## 1 - Fuel / Transient Enrichment / Decel Lean-out / Decreasing MAP LO
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C327` | `LOTHYS` | LeanoutDeltaThrottleHysteresis | 3 | hysteresis about delta THR trigger levels |
-
-## 1 - Fuel / Transient Enrichment / Part Throttle Enrichment
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C08D` | `PTENUM` | NumberToReturnToHOTMAP | 3 | No of PTENRD below PTELMT that PT enrich must be to return to HOTMAP spark advance after maxed out |
-
-## 1 - Fuel / Transient Enrichment / PumpShot Calculation / AIS PumpShot
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C35A` | `LOTIME` | DecelLeanoutTimeConstant FromTemp | 0 | Leanout Time Constant based on Delta THR - uses average throttle |
-
-## 1 - Fuel / Transient Enrichment / PumpShot Calculation / MAP PumpShot
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C2F5` | `POSSLP` | DeltaTPSEnrichmentFactor | 0 | Throttle Transient Enrich PW Addition |
-| `$C304` | `MAPTRG` | DeltaMapTriggerLevel | 3 | MAP Delta required to trigger transient enrichment |
-| `$C306` | `OCTAE` | FakeDeltaMapIncrease | 3 | Fake Delta Map Increase. AVMAP is set to (MAP-OCTAE) any time throttle is just opened. |
-
-## 1 - Fuel / Transient Enrichment / PumpShot Calculation / TPS PumpShot
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C2E8` | `AIRRPM` | RPMMultiplierForAIRTMP | 0 | Charge temp enrichment factor multiplier from RPM |
-| `$C2F3` | `POSTRG` | PositiveTransientTriggerLevel | 3 | Positive Transient Enrich Trigger Level in volts times 0.02 |
-| `$C2F4` | `THRMAX` | MaxDeltaTHR | 3 | Max Delta THR (THR-AVTHR-POSTRG) - value of $26 is .51 volts |
-
-## 2 - Spark / Knock Retard / Adaptive Retard
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BB86` | `KNKMAP` | MinimumMAPforKnockRetard | 3 |  |
-| `$BBC9` | `RETMAX` | MaxKnockRetardFromMap | 0 | Maximum Knock Retard from Map |
-| `$BBD4` | `ARMAP` | AdaptiveRetardFromMAP | 0 | This table is reduced by the value in #002b (0, 1/4, 1/2, 3/4, or 1) depending on the boost control routine. And the result is subtracted from the advance calculated by 8010 or 805b |
-| `$BBEF` | `ARRPM` | AdaptiveRetardFromRPM | 0 | The result of this table is multiplied by #002b (0, 1/4, 1/2, 3/4, or 1) and subtracted from the table at #8098 |
-| `$BC0A` | `ARMPIC` | AdaptiveRetard MinMAPForAdjustment | 3 | ff disables the Adaptive Knock Retard |
-| `$BC0B` | `ARINDX` | AdaptiveRetardIndexBase 80 | 3 |  |
-| `$BC0C` | `ARSUB2` | AdaptiveRetardFactorSubtract2 | 3 |  |
-| `$BC0D` | `ARCMSK` | AdaptiveRetardCounterMask | 3 |  |
-| `$BC0E` | `ARTM5P` | AdaptiveRetardTimeOver5psiBoost | 3 |  |
-| `$BC0F` | `TOTKRT` | TotalKnockRetardRef | 3 |  |
-| `$BC10` | `ARMINT` | AdaptiveRetardMinimumTemp | 3 |  |
-| `$BC11` | `ARCMS2` | AdaptiveRetardCounterMask2 00 | 3 |  |
-
-## 2 - Spark / Knock Retard / Normal Knock
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BAE6` | `WOTMRP` | AdvanceFromMAPAndRPMWarmFull | 7 |  |
-| `$BB87` | `ARSUBC` | AdaptiveRetardFactorSubtract | 3 |  |
-| `$BB88` | `KNAMAP` | MinMAPForAverageKnockVoltCalc | 3 |  |
-| `$BB89` | `KNARPM` | MinRPMForAverageKnockVoltCalc | 3 |  |
-| `$BB8A` | `KNARPX` | MaxRPMForAverageKnockVoltCalc | 3 |  |
-| `$BB8B` | `KNACLT` | MinCoolantTempForAverageKnockVoltCalc | 3 |  |
-| `$BB8C` | `KNAIAT` | MinChargeTempForAverageKnockVoltCalc | 3 |  |
-| `$BB8D` | `KNAERT` | MinEngRunTImeForAverageKnockVoltCalc | 3 |  |
-| `$BB8E` | `KNADFT` | DefaultKnockVoltsAverage | 3 |  |
-| `$BB8F` | `KNAMAX` | MaxAverageKnockVolts | 3 |  |
-| `$BB90` | `KNAMIN` | MinAverageKnockVolts | 3 |  |
-| `$BB91` | `KNADF2` | DefaultKnockVoltsAverage2 | 3 |  |
-| `$BB92` | `KNATPS` | MinThrotPosForAverageKnockVoltCalc | 3 |  |
-| `$BB93` | `DLTKNK` | KnockSensorVoltageForKnock FromRpm | 0 | Input from the knock sensor that is above this voltage is considered Knock. |
-| `$BBAA` | `RTRDRT` | KnockRetardRateNoBoost | 0 | Retard rate from Knock, no boost. In half degreesn. MP Tune definition lists it at $1BB9; the code reads it at $BBAA. |
-| `$BBB1` | `KNKLIM` | MaxKnockRetard | 3 | Knock Limit in 1/2 degrees. MaxRetard = KNKLIM if throttle is above THRKNK and RPM is below KLMRPM |
-| `$BBB2` | `THRKNK` | DeltaAbove MINTHR | 3 | Delta above MINTHR for knock detect |
-| `$BBB3` | `KLMRPM` | MinKnockDetectRpm | 3 | RPMS for Knock |
-| `$BBB4` | `KNKRPM` | MinRpmforKnockRetard | 3 | Minimum RPM for Knock Retard |
-| `$BBB6` | `INNBNK` | KnockRetardIncrProduct NoBoostNoKnock | 3 |  |
-| `$BBB7` | `INNBSK` | KnockRetardIncrProduct NoBoostSomeKnock | 3 |  |
-| `$BBBC` | `INCSRT` | KnockRetardIncreaseRate | 3 | Increase Rate. Recovery from Knock Retard. Rate is 1/2 engine degree every INCSRT+1 * 11ms. Use ONLY 0,1,3,7,f,1f,3f,7f or ff |
-| `$BBBD` | `INCSR2` | KnockRetardIncreaseRate2 | 3 | Increase Rate. Recovery from Knock Retard. Rate is 1/2 engine degree every INCSRT+1 * 11ms. Use ONLY 0,1,3,7,f,1f,3f,7f or ff |
-| `$BBBE` | `MAXRTD` | MaximumKnockRetardPerCylinder | 0 |  |
-
-## 2 - Spark / Normal Advance
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$B828` | `IDLSET` | ConstantSparkAdvanceWhenSettingMinThrottleOpening | 3 | Constant spark advance setting when setting min throttle blade opening (actuator test #70) |
-| `$B829` | `HOTMRP` | AdvanceFromMAPAndRPMWarmIdlePart | 7 |  |
-| `$B94D` | `BASADV` | BaseAdvanceFromMAPandCoolant3D | 17 |  |
-| `$B9D3` | `IDLADR` | RPMBreakPointForIdleAdvanceTable | 3 |  |
-| `$B9D4` | `MDRPMA` | ModifiedDeltaRPMFractionReducing ThresholdA | 3 |  |
-| `$B9D5` | `MDRPMB` | ModifiedDeltaRPMFractionReducing ThresholdB | 3 |  |
-| `$B9D6` | `IDLADV` | IdleAdvanceFromCoolantTemp | 2 |  |
-| `$BA32` | `SPKRT2` | SparkAdvanceRetardedWhenRpmAboveControl2 | 2 | This is how much advance is added to increase engine speed. |
-| `$BA45` | `ADO2CL` | AdvanceAddedFromO2FeedbackCounterLimitLow | 3 |  |
-| `$BA46` | `ADO2CH` | AdvanceAddedFromO2FeedbackCounterLimitHi | 3 |  |
-| `$BA47` | `ADO2C1` | AdvanceAddedFromO2FeedbackCounter1 | 2 |  |
-| `$BA5E` | `ADO2C2` | AdvanceAddedFromO2FeedbackCounter2 | 2 |  |
-| `$BA75` | `ADVNGM` | AdvanceAddedFromNegMAP | 2 | Added to the total advance. |
-| `$BA8C` | `BASCHG` | BaseAdvanceProductFromChargeTemp | 2 | Product is added to the coolant temp base advance. |
-| `$BA9B` | `BASMAP` | BaseAdvanceProductFromMAP | 2 | Product is added to the coolant temp base advance. |
-| `$BAAA` | `BASRPM` | BaseAdvanceProductFromRPM | 2 | Product is added to the coolant temp base advance. |
-| `$BAC1` | `IDLIAT` | IdlePWFactorFromChargeTemp | 2 |  |
-| `$BAC8` | `ILDMAP` | IdlePWFactorFromMAP | 2 |  |
-| `$BACF` | `ADOTFN` | AdvanceAddedFromOffThrotFuelEnrichTimer | 2 | Added to the total advance. |
-
-## 2 - Spark / Normal Advance / DeltaRPMRetard
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BC27` | `TPSRT2` | RetardFromDeltaTPSOverMINTHR WithAR2 | 2 | Retard from deltaTPS. |
-| `$BC32` | `MCTDRE` | MinimumCoolantTempForDeltaRPMEvaluation | 3 | MP Tune definition lists it at $BC34; the code reads it at $BC32. The byte at $BC34 is the rpm limit MRPDRE. |
-| `$BC33` | `MMPDRE` | MinimumMAPForDeltaRPMEvaluation | 3 |  |
-| `$BC35` | `MSPDRE` | MinimumMPHForDeltaRPMEvaluation | 3 |  |
-| `$BD69` | `RTSPMP` | MinimumMAPForRetardFromSpeed | 3 |  |
-
-## 2 - Spark / Normal Advance / RetardFromSpeed
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BC3B` | `ICCNT2` | IdleControlCounterInit2 | 2 |  |
-
-## 2 - Spark / Normal Advance / TPSRetard
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$BC12` | `ARCMS3` | AdaptiveRetardCounterMask3 FF | 3 |  |
-| `$BC14` | `MAPLM1` | MAPLimitForTPSRetard NoAR | 3 |  |
-| `$BC15` | `RPMRT1` | RPMLimitForTPSRetard NoAR | 3 |  |
-| `$BC16` | `TPSLM1` | TPSLimitForTPSRetard NoAR | 3 |  |
-| `$BC17` | `TPSFL1` | TPSFilterForTPSRetard NoAR | 3 |  |
-| `$BC18` | `TPSRT1` | RetardFromDeltaTPSOverMINTHR NoAR | 2 | Retard from deltaTPS. |
-| `$BC23` | `MAPLM2` | MAPLimitForTPSRetard WithAR | 3 |  |
-| `$BC24` | `RPMRT2` | RPMLimitForTPSRetard WithAR | 3 |  |
-| `$BC25` | `TPSLM2` | TPSLimitForTPSRetard WithAR | 3 |  |
-| `$BC26` | `TPSFL2` | TPSFilterForTPSRetard WithAR | 3 |  |
-
-## 2 - Spark / Scatter Control
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$B9E5` | `IDLAD2` | IdleAdvanceFromCoolantTemp2 | 2 |  |
-| `$B9F4` | `SSTEMP` | TempAboveWhichSparkScatterIsActive | 3 | Temperature above which spark scatter is active. For road racing, the MP cal has this set to 0xfe. This keeps the revs higher during shifts. |
-| `$B9F5` | `SSITIM` | ScatterInhibitTime | 4 | Spark Scatter Inhibit Time in 11ms per bit |
-| `$B9F7` | `SSIPRD` | ScatterInhibitBelowThisSpeed | 4 | Spark Scatter inhibited below this speed. The MP MTX cal has this value set to 0xfe33 to keep the revs high during shifts. |
-| `$B9F9` | `SPKADD` | SparkAdvanceAddedWhenRpmBelowControl FromDeltaRpm | 2 | This is how much advance is added to increase engine speed. |
-| `$BA0C` | `SPKRET` | SparkAdvanceRetardedWhenRpmAboveControl | 2 | This is how much advance is added to increase engine speed. |
-| `$BA1F` | `SPKAD2` | SparkAdvanceAddedWhenRpmBelowControl2 FromDeltaRpm | 2 | This is how much advance is added to increase engine speed. |
-
-## 3 - Idle / AIS ACControl
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C5FB` | `ICCNT5` | IdleControlCounterInit5 | 2 |  |
-| `$C769` | `DCALRT` | DacalUpdateRate01 03 07 0f 1f 3f 7f ff | 3 |  |
-| `$C779` | `AISINC` | AISPOSIncrementForSW2b7 | 3 |  |
-
-## 3 - Idle / AIS Control
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C57E` | `DLYRPM` | RpmTriggerForAisDelay | 3 | Decel AIS RPM trigger (third AIS delay) |
-| `$C583` | `AISTRT` | AisStartupPosition FromTemp | 0 | AIS motor startup position from engine temp |
-| `$C59A` | `TIMED2` | DecelAisBaseAirflowCurveOffset FromTime2 | 0 |  |
-| `$C5A5` | `AISPN` | IdleSpeedParkNeutral FromTemp | 0 | Idle Speed From Temp in park/neutral or manual trans |
-| `$C5B0` | `AISCLD` | IdleSpeedDrive FromTemp | 0 | Idle Speed From temp in Drive, auto trans only |
-| `$C5EC` | `ICCNT1` | IdleControlCounterInit1 | 2 |  |
-| `$C637` | `ACTMP` | Use ACCTBL WhenTempAboveThisElseUse ACPOS | 3 |  |
-| `$C638` | `DLYOF1` | UpdateRateOffIdleWhenAisClosing | 3 |  |
-| `$C639` | `ADDAIS` | AISAddedFromTimeEngRunning | 0 |  |
-| `$C64C` | `CLDPOS` | AisColdPosition FromTemp | 0 | Cold OffIdle AIS Positioning, Increases instantly, decreases after DLYOFI |
-| `$C663` | `THRPOS` | AisPosition FromThrottle | 0 | AIS Position from throttle |
-| `$C6C0` | `OFFPER2` | AisInstantlyClosesWhenAcDisengages2 | 3 |  |
-| `$C88A` | `AISHLM` | AisHighLimitMaxOpenSteps | 3 |  |
-| `$C88B` | `CALPOS` | PositionAisMotorIsAtIdle | 3 | AIS: Position electronics thinks motor is (at idle) |
-| `$CF80` | `TIMESC` | TimeEngineRunningRescaledFor3D | 0 | Output is used as the input to the 3D tables |
-| `$CFB9` | `RPMPOS` | AisPosition FromRpm | 0 | AIS Position from RPMs |
-| `$CFCC` | `MPHPOS` | AisPosition FromSpeed | 0 | AisPosition FromSpeed |
-
-## 3 - Idle / AIS Decel
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C57B` | `DFRPM1` | 2050RPM DecelFuelShutoffTurnonLimit | 3 |  |
-| `$C57D` | `DLYTM3` | AisDelayAfterThrottleClosesWhenRpmAbove DLYRPM | 3 | Decel AIS Delay after throttle closes when MAP is below DCLMN2 |
-| `$C60A` | `ADCINT` | AdvanceDownCoutnerInitial | 2 |  |
-| `$C672` | `BARAIS` | BaroCompensation FromBaro | 0 | Barometric compensation factor for AIS control |
-| `$C6AC` | `ACCTBL` | ACOffIdleDelta FromSpeed | 0 |  |
-| `$C6BF` | `PERKCK` | AcClutchAisAdjustmentConstant | 3 |  |
-| `$C6C1` | `AMBAIS` | AmbientTempAISCompensation | 2 |  |
-| `$C7CB` | `DAACF` | ACFactorDeltaFromBase | 2 |  |
-| `$C7DB` | `DANOM2` | Base nominalCal2 | 3 |  |
-| `$C7DD` | `DANOM` | Base nominalCal | 3 |  |
-| `$C7DE` | `TIMEDC` | DecelAisBaseAirflowCurveOffset FromTime | 0 |  |
-| `$C7ED` | `TEMPDC` | DecelAis FromTemp | 0 |  |
-| `$C808` | `MAPFLR` | AdditionToControlMap FromRpm | 0 | AIS Decel Addition to control MAP vs. RPM |
-| `$C81B` | `MPTEMP` | TempTermForMapOffset FromTemp | 0 | AIS Decel Temperature Term |
-| `$C82A` | `BARFLR` | OffsetCorrectionTo MAPFLR FromBaro | 0 | AIS Decel Offset correction due to baro effect |
-| `$C839` | `DCLMIN` | MinLimitOnDecelAisControlledMap | 3 |  |
-| `$C83B` | `DLYTIM` | AisDelayAfterThrottleClosesWhenMoving | 3 | Decel AIS Delay after throttle closes when moving |
-| `$C87D` | `AISMPH` | RollingAisMaxSpeed | 3 |  |
-| `$C87E` | `RPMDLT` | RollingAisMinRpm | 4 |  |
-| `$C882` | `ISPDCY` | RollingAisDecay | 3 |  |
-| `$C883` | `DECAIS` | RollingAisUpdateRate 01 03 07 0f 1f 3f 7f ff | 3 |  |
-| `$C888` | `MPHREF` | SwitchPointForDecelIdleAisControl | 3 | Switch point between Decel or Idle AIS control. Note there is also a 1.5 mph hysteresis |
-| `$C88E` | `CALRAT` | AisAdjustRate | 3 | AIS update rate when calibrating - rate=(CALRAT+1)*11ms (can be 0,1,3,7,f,1f,3f,7f,ff) |
-| `$C88F` | `DATHOT` | EngineTempToStartCalibratingDacal | 3 |  |
-| `$C890` | `DADRPM` | DeltaRpmFromIdleSpeedForDacalUpdate | 3 |  |
-
-## 3 - Idle / Special setup
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$B819` | `IPLMSK3` | PowerLossLightMask3 | 5 | Illuminate PowerLoss Light Mask3. These errors alert the driver. |
-| `$B827` | `SPKSET` | ConstantSparkAdvanceWhenSettingBasicTiming | 3 | Constant spark advance setting when setting basic timing (stock 12 degrees) |
-| `$C449` | `O2ITIM` | TimeO2InhibitedSwitchingRichIdleToClosedLoop | 3 | O2 is inhibited for this time when switching from rich idle to closed loop idle. MP Tune definition lists it at $802C; the code reads it at $C449. |
-| `$C44A` | `IDLDEF` | TargetIdleSpeedDefault | 3 | MP Tune definition lists it at $802D; the code reads it at $C44A. |
-| `$C44B` | `RICHSA` | OpenLoopEnrichFactorWhenSettingBasicTiming | 3 | Open loop enrich factor when setting mechanical basic timing |
-
-## 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C525` | `LMPSHF` | OverboostFuelShutoffDisablePointFromMap Limp | 3 | Overboost Shutoff when Wastegate problem has been detected (should not disable this) |
-| `$C527` | `DFRPM2` | 2550RPM DecelFuelShutoffUpperRpmLimit | 3 |  |
-| `$C528` | `DFS20M` | 20MPHDecelFuelShutoffSpeedLimitOFF | 3 |  |
-| `$C529` | `DFS20L` | 20MPHDecelFuelShutoffSpeedLimitON | 3 |  |
-| `$C52A` | `DFSTMH` | 60DegCDecelFuelShutoffTempLimitOff | 3 |  |
-| `$C52B` | `DFSTML` | 60DegCDecelFuelShutoffTempLimitOn | 3 |  |
-| `$C52C` | `DFSTMRH` | 3minuteDecelFuelShutoffTimeLimitOFF | 3 |  |
-| `$C52D` | `DFSMPH` | MAPDecelFuelShutoffTimeLimitOFF | 3 |  |
-| `$C577` | `DCLRPH` | EngineRPMLimitForDecelFuelShutoffHigh | 3 | High RPM to activate decel fuel shutoff. Should be lower than shutoff RPM Off point. |
-| `$C578` | `DCLRPL` | EngineRPMLimitForDecelFuelShutoffLow | 3 | Low RPM to activate decel fuel shutoff. Should be lower than shutoff RPM On point. |
-| `$C57A` | `COMNRP` | MinimumRPMOverIdleForCutoutCalculation | 3 | MinimumRPMOverIdleForCutoutCalculation |
-
-## 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C56A` | `SPDLML` | SpeedLimitFuelShutoffRestore253mph | 3 |  |
-| `$C56B` | `SPDRPM` | EngineSpeedHighLimitToEnableOverspeed | 3 |  |
-| `$C56C` | `SPDRPM2` | EngineSpeedLowLimitToDisableOverspeed | 3 |  |
-| `$C56D` | `REVLMT` | MapLimpinAndThrAbove25PercentLower1850 | 3 | Fuel Off RPM for bad MAP |
-| `$C56E` | `REVLMT2` | MapLimpinAndThrAbove25PercentUpper2000 | 3 | Fuel On RPM for bad MAP |
-| `$C56F` | `REVLMT3` | MapAbove75PctAndIdleSwitchClosed2000 | 3 |  |
-| `$C572` | `REVLMT6` | RPMLimiterNormalOffRPM | 3 |  |
-| `$C573` | `THRTHR` | 25PctThrValueFromShutoff | 3 |  |
-
-## 4 - OB, Speed, and Rev Limiter / Overboost
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C520` | `MAXKNR` | MaximumKnockEnrichment | 3 | Maximum knock enrich factor. |
-| `$C522` | `MPSHFT` | OverboostFuelShutoffEnablePointFromMap Timer | 3 | Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown is reloaded. |
-| `$C523` | `MPSHFA` | OverboostFuelShutoffEnablePointFromMap Absolute | 3 | Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP minus BARO minus MPSHFT is strictly greater than this byte. |
-| `$C524` | `TRNTIM` | OverboostFuelShutoffDuration | 3 | Countdown reload value for timed overboost cut; decremented on qualifying checks. $FF is not an explicit disable in the code. |
-
-## 4 - OB, Speed, and Rev Limiter / Rev Limiter
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C570` | `REVLMT4` | MapAbove75PctAndThrLimpin2000 | 3 |  |
-| `$C571` | `REVLMT5` | RPMLimiterNormalOnRPM | 3 |  |
-
-## 4 - OB, Speed, and Rev Limiter / Speed Limiter
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C53E` | `DFRPMX` | DecelFuelShutoffTurnonLimitFrom0x046f | 0 | DecelFuelShutoffTurnonLimitFrom0x046f |
-| `$C569` | `SPDLMH` | SpeedLimitFuelShutoff254mph | 3 |  |
-
-## 5 - Aux Functions / Baro Read
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CAB5` | `CRMASK` | CruiseMask | 3 |  |
-| `$CADE` | `BAROHI` | BaroReadValidHighLimit | 3 |  |
-| `$CADF` | `BAROLO` | BaroReadValidLowLimit | 3 |  |
-
-## 5 - Aux Functions / Cruise Control
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C99C` | `CLTRP4` | Cyl4TrimValueForPurgeVolume | 3 |  |
-| `$C99E` | `VACREG` | CruiseControlVacRegularGainGurve FromDeltaSpeed | 0 |  |
-| `$C9B5` | `VACACC` | CruiseControlVacAcceleratedGainCurve FromDeltaSpeed | 0 |  |
-| `$C9C4` | `VENTRG` | CruiseControlVentRegularGainCurve FromDeltaSpeed | 0 |  |
-| `$C9D3` | `CRUZ1` | UnknownTableForCruiseControl1 | 0 |  |
-| `$C9E2` | `CRUZ2` | UnknownTableForCruiseControl2 | 0 |  |
-| `$C9ED` | `CRUZ3` | UnknownTableForCruiseControl3 | 0 |  |
-| `$C9F8` | `CRUZ4` | UnknownTableForCruiseControl4 | 0 |  |
-| `$CA03` | `CRUZ5` | UnknownTableForCruiseControl5 | 0 |  |
-| `$CA0E` | `SETPW` | CruiseControlSetupPulseForSet FromSpeed | 0 |  |
-| `$CA1D` | `RESTBL` | CruiseControlAdditionalSetupPulseForResume FromSpeedDifference | 0 |  |
-| `$CA34` | `RESTBL2` | CruiseControlAdditionalSetupPulseForResume FromSpeedDifference2 | 0 |  |
-| `$CA53` | `THGAIN` | CruiseControlThrottleGainFactor FromThrottle | 0 |  |
-| `$CA5E` | `SPGAIN` | CruiseControlSpeedGainFactor FromSpeed | 0 |  |
-| `$CA69` | `VNTAB1` | CruiseControlLimitToAMaxVent | 3 |  |
-| `$CA6A` | `VNTAB2` | CruiseControlLimitToHalfMaxVent | 3 |  |
-| `$CA6B` | `ACLRST` | CruiseControlDeltaSpeedToResetAccFlag | 3 |  |
-| `$CA6C` | `CLOTHR` | CruiseControlDontVentIfThrottleBelowThis | 3 |  |
-| `$CA6D` | `MAXSET` | CruiseControlMaxSetSpeedTimesTwo | 3 |  |
-| `$CA6E` | `MINSET` | CruiseControlMinSetSpeedTimesTwo | 3 |  |
-| `$CA6F` | `SCNVHI` | CruiseControlForBrakeFlagManualTransmissionClutchDisableHi | 3 |  |
-| `$CA70` | `SCNVLO` | CruiseControlForBrakeFlagManualTransmissionClutchDisableLo | 3 |  |
-| `$CA71` | `CRUZ21` | UnknownConstForCruiseControl21 | 3 |  |
-| `$CA72` | `CRUZ22` | UnknownConstForCruiseControl22 | 3 |  |
-| `$CA73` | `CRUZ24` | UnknownConstForCruiseControl24 | 3 |  |
-| `$CA74` | `CRUZ25` | UnknownConstForCruiseControl25 | 3 |  |
-| `$CA75` | `CRUZ26` | UnknownConstForCruiseControl26 | 3 |  |
-| `$CA76` | `MAXTHR` | CruiseControlDontVacIfThrottleAboveThis | 0 |  |
-| `$CA8D` | `CRUZ23` | UnknownConstForCruiseControl23 | 3 |  |
-| `$CA8E` | `CRUZ99` | CruiseControlConstWas0x04 | 3 |  |
-| `$CA90` | `CRUZ47` | UnknownConstForCruiseControl47 | 3 |  |
-| `$CA91` | `CRUZ34` | UnknownConstForCruiseControl34 | 3 |  |
-| `$CA92` | `CRUZ35` | UnknownConstForCruiseControl35 | 3 |  |
-| `$CA93` | `CRUZ33` | UnknownConstForCruiseControl33 | 3 |  |
-| `$CA94` | `CRUZ27` | UnknownConstForCruiseControl27 | 3 |  |
-| `$CA95` | `CRUZ28` | UnknownConstForCruiseControl28 | 3 |  |
-| `$CA96` | `CRUZ29` | UnknownConstForCruiseControl29 | 3 |  |
-| `$CA98` | `CRUZ6` | UnknownTableForCruiseControl6 | 0 |  |
-| `$CAA3` | `CRUZ7` | UnknownTableForCruiseControl7 | 3 |  |
-| `$CAA8` | `CRUZ46` | UnknownConstForCruiseControl46 | 3 |  |
-| `$CAA9` | `CRUZ32` | UnknownConstForCruiseControl32 | 3 |  |
-| `$CAAB` | `CRUZ36` | UnknownConstForCruiseControl36 | 3 |  |
-| `$CAAC` | `SETDLT` | CruiseControlSetDeltaControlPointForCableAdaptive | 3 |  |
-| `$CAAD` | `CRSCN2` | CruiseComapreConstant2 | 3 |  |
-| `$CAAE` | `CRMSK2` | CruiseMask2 | 3 |  |
-| `$CAAF` | `CRMSK7` | CruiseMask7 | 3 |  |
-| `$CAB1` | `CRMSK4` | CruiseMask4 | 3 |  |
-| `$CAB2` | `CRMSK6` | CruiseMask6 | 3 |  |
-| `$CAB3` | `CRMSK3` | CruiseMask3 | 3 |  |
-| `$CAB4` | `CRSCN1` | CruiseComapreConstant1 | 3 |  |
-
-## 5 - Aux Functions / DRB Datalogging
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CFDF` | `RPMTHS` | RPMThresholdForIdleControl | 0 | AISPos from RPM |
-| `$D422` | `FASTDT` | FastDataOutputCommandByte | 3 |  |
-| `$E00E` | `BATVLT` | BatteryVoltsTable | 0 |  |
-
-## 5 - Aux Functions / EGR
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CB2E` | `MAXCNT` | ProgramLoopsWithThrottleBelow MINTHR ToDecrement MINTHR | 3 |  |
-| `$CB2F` | `EGR21` | ExhGasRecircConstFromRPM1 | 3 |  |
-| `$CB30` | `EGR22` | ExhGasRecircConstFromRPM2 | 3 |  |
-| `$CB31` | `EGR23` | ExhGasRecircConstFromMAP1 | 3 |  |
-| `$CB32` | `EGR24` | ExhGasRecircConstFromMAP2 | 3 |  |
-| `$CB33` | `EGR25` | ExhGasRecircConstFromBaro1 | 3 |  |
-| `$CB34` | `EGR26` | ExhGasRecircConstFromBaro2 | 3 |  |
-| `$CB35` | `EGR27` | ExhGasRecircConstFromCoolantTemp | 3 |  |
-| `$CB46` | `EGR18` | EgrMonMapLow1 | 3 | EGR flow monitor (MonitorEgrFlow), first phase: MAP window low limit (high limit at $CB47). MP Tune long name: ExhGasRecircConstLoLimit18. |
-| `$CB48` | `EGR15` | ExhGasRecircConstFromRPMLoLimit15 | 3 | EGR flow monitor, first phase: engine rpm window low limit (high limit at $CB49). |
-| `$CB4A` | `EGR9` | EgrMonTpsLow1 | 3 | EGR flow monitor, first phase: throttle above MINTHR, window low limit (high limit at $CB4B). MP Tune long name: ExhGasRecircConstFromTimeEngRunning9. |
-| `$CB50` | `EGR16` | ExhGasRecircConstLoLimit16 | 3 | EGR flow monitor, second phase (EGR switched): MAP window low limit. |
-| `$CB51` | `EGR16A` | ExhGasRecircConstHiLimit16a | 3 | EGR flow monitor, second phase: MAP window high limit. |
-| `$CB52` | `EGR17A` | EgrMonRpmLow2 | 3 | EGR flow monitor, second phase: engine rpm window low limit. MP Tune long name: ExhGasRecircConstHiLimit17a. |
-| `$CB53` | `EGR19` | EgrMonRpmHigh2 | 3 | EGR flow monitor, second phase: engine rpm window high limit. MP Tune long name: ExhGasRecircConstLoLimit19. |
-| `$CB54` | `EGR19A` | EgrMonTpsLow2 | 3 | EGR flow monitor, second phase: throttle above MINTHR, window low limit. MP Tune long name: ExhGasRecircConstHiLimit19a. |
-| `$CB55` | `EGR6` | EgrMonTpsHigh2 | 3 | EGR flow monitor, second phase: throttle above MINTHR, window high limit. MP Tune long name: ExhGasRecircConst6. |
-| `$CB56` | `EGR15A` | EgrMonSampleCount2 | 4 | EGR flow monitor: samples (EgrMonSampleCount, word) before the result is judged. MP Tune long name: ExhGasRecircConstFromRPMHiLimit15a. |
-
-## 5 - Aux Functions / On-Board Diagnostics
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C0A8` | `TPSOFS` | TPSOffset | 3 | Throttle self calibration |
-| `$CD93` | `DEFCHG` | DefaultChargeTemp Limpin | 3 |  |
-
-## 5 - Aux Functions / On-Board Diagnostics / Alternator Diagnostics
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CEDE` | `HOTIME` | TstatDiagnosticsTimeToAchieveTemperatureGoal | 3 |  |
-| `$CEDF` | `BTVHYS` | BatteryVoltsHysteresisForAlternatorControl | 3 |  |
-| `$CEE0` | `BTVLMT` | BatteryVoltsDiagLimitOverTarget | 3 |  |
-| `$CEE1` | `BTVCNT` | BatteryVoltsDiagCounterMax | 3 |  |
-| `$CEE2` | `BTVCN3` | BatteryVoltsDiagCounterMin | 3 |  |
-
-## 5 - Aux Functions / On-Board Diagnostics / Battery Diagnostics
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CD8B` | `DEFTMP` | DefaultEngineTemp | 3 |  |
-| `$CD8C` | `BTLRPM` | LowBatteryVoltageAtThisRpm1500 | 3 |  |
-| `$CD8D` | `CTLRPM` | LowBatteryVoltageAtThisCoolantTemp | 3 |  |
-| `$CD8E` | `BTLRPM2` | LowBatteryVoltageAtThisRpm1500 2 | 3 |  |
-| `$CD8F` | `AMBLOW` | BattTempLowWhenHot | 3 |  |
-
-## 5 - Aux Functions / On-Board Diagnostics / Coil Diagnosis
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CDA6` | `MPTHR` | MapSwitchPointForFullThrottleOrIdle | 3 |  |
-| `$CDA7` | `COILLO` | LoLimitBatteryVoltsForCoilVerify | 3 |  |
-
-## 5 - Aux Functions / On-Board Diagnostics / Coolant Temp Sensor
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CD63` | `OFSMID` | OffsetForMAPOverIdle | 3 |  |
-| `$CD89` | `TMPLOW` | OutOfRangeHotTooLowA2D | 3 |  |
-| `$CD8A` | `TMPHIG` | OutOfRangeColdTooHighA2D | 3 |  |
-
-## 5 - Aux Functions / On-Board Diagnostics / Intake Air Temp Sensor
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CD90` | `AMBHIG` | BattTempHighWhenCold | 3 |  |
-| `$CD91` | `CHGLOW` | ChargeTempOutOfRangeLow | 3 |  |
-| `$CD92` | `CHGHIG` | ChargeTempOutOfRangeHigh | 3 |  |
-
-## 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CB58` | `SCRMP1` | SecondaryRampSubtractor1 | 3 | Subtracted from the O2 toggle time in the secondary ramp (WorkWithSecondaryRamp). MP Tune definition lists it at $CB57; the code reads it at $CB58. |
-| `$CD62` | `THROFF` | OffsetAddedToCalcThrottle | 3 |  |
-| `$CDA5` | `THRHIG` | ThrottleUpperLimit | 3 |  |
-| `$CDA8` | `COILHI` | HiLimitBatteryVoltsForCoilVerify | 3 |  |
-| `$CEC6` | `MAPLOW` | MapSensorLowerLimit | 3 |  |
-| `$CEC8` | `MPLTHR` | ThrottleLevelAbove MINTHR ToMatureMapLimpin | 3 |  |
-| `$CEC9` | `MPDELT` | DeltaMapThatChecksGood | 3 |  |
-| `$CECA` | `MPDELA` | MatureMapLimpinWhenDeltaAbove MPDELT plus MPDELA | 3 |  |
-| `$CECB` | `MPRPML` | DisableMapCheckUnderThisRpm 600 | 4 |  |
-| `$CECD` | `MPRPMH` | DisableMapCheckAboveThisRpm 1500 | 4 | MP Tune definition lists it at $CECC; the code reads it at $CECD. |
-| `$CECF` | `MPDAGL` | DisableMapCheckBelowThisMap | 3 | MP Tune definition lists it at $CECD; the code reads it at $CECF. |
-| `$CED0` | `MPDAGH` | DisableMapCheckAboveThisMap | 3 | MP Tune definition lists it at $CECE; the code reads it at $CED0. |
-| `$CED1` | `MPRMPD` | CheckMapAtZeroSpeedAndThisDeltaRpm | 4 | MP Tune definition lists it at $CECF; the code reads it at $CED1. |
-| `$CED3` | `BAROSW` | CheckMapAtZeroSpeedAndThisBaroSwitch | 3 | MP Tune definition lists it at $CED0; the code reads it at $CED3. |
-| `$CED4` | `MPVACD` | AllowMapToTestGoodThisNearBaro | 3 | MP Tune definition lists it at $CED1; the code reads it at $CED4. |
-
-## 5 - Aux Functions / On-Board Diagnostics / O2 Sensor Diagnostics
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CEE3` | `BTVCN2` | BatteryVoltsDiagCounterMax2 | 3 |  |
-| `$CEE4` | `O2DIAG` | CounterLimitForO2SensorDiag | 3 |  |
-| `$CEE5` | `O2MID` | LimitForO2SensorBatteryDiag | 3 |  |
-
-## 5 - Aux Functions / On-Board Diagnostics / T-Stat Diagnostics
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CEDB` | `TTEMPL` | TstatDiagnosticsMinTempToArmDiagnosticsAtStartup | 3 |  |
-| `$CEDC` | `TTEMPH` | TstatDiagnosticsMaxTempToArmDiagnosticsAtStartup | 3 |  |
-| `$CEDD` | `TDAGTP` | TstatDiagnosticsTemperatureGoalWithin HOTIME | 3 |  |
-
-## 5 - Aux Functions / On-Board Diagnostics / TPS Diagnosis
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C091` | `RPMMAP` | SwitchPointForDownUp FromRpm | 0 | EPP Control toggle |
-| `$CD4A` | `LMPINN` | LimpinTableForMapFromThrottle | 0 |  |
-| `$CDA3` | `ERRTMP` | CoolantTempLimitforErrorCodeSetting | 3 |  |
-| `$CDA4` | `THRLOW` | ThrottleLowerLimit | 3 |  |
-| `$CEC7` | `MAPHIG` | MapSensorUpperLimit | 3 |  |
-
-## 5 - Aux Functions / PTU Control (LU Solenoid)
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$CAE0` | `BARDFT` | BaroReadDefaultValue | 3 |  |
-| `$CAE1` | `PTUMTP` | PTUMinLockTemperature | 3 | Min temp for PTU lock |
-| `$CAE2` | `PTUMSP` | PTUMinLockSpeed | 3 | Min Speed for PTU lock |
-| `$CAE3` | `PTUCNL` | PTUCounterLoSpeed | 3 |  |
-| `$CAE4` | `PTUCNH` | PTUCounterHiSpeed | 3 |  |
-| `$CAE5` | `PTUDTP` | PTUDeltaTPSForUnlock | 3 | Min TPS for PTU unlock |
-| `$CAE6` | `PTUMP1` | PTUMAPThresholdForLock1 | 3 | Delta MAP for PTU unlock |
-| `$CAE8` | `PTUMP3` | PTUMAPThresholdForLock3 | 3 | Delta MAP for PTU unlock |
-| `$CAE9` | `PTUCNI` | PTUCounterTimerIntervalForLoop | 3 |  |
-| `$CAEA` | `PTUUUL` | UpperLimitForPTUUnlock | 0 | Primary engagnement point for PTU |
-| `$CAFD` | `PTUULL` | LowerLimitForPTUUnlock | 0 | Primary disengagnement point for PTU |
-| `$CB08` | `PTULUL` | UpperLimitForPTULock | 0 | Secondary engagnement point for PTU |
-
-## 5 - Aux Functions / Throttle Calibration
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C0A9` | `DLTPRP` | DeltaTPSFromRPM | 0 | Throttle self calibration |
-| `$C305` | `MAPMAX` | MaxDeltaMapAllowed | 3 | Maximum Delta MAP allowed |
-| `$CB1B` | `PTULLL` | LowerLimitForPTULock | 0 | Secondary disengagnement point for PTU |
-| `$CB26` | `MININC` | Amount MINTHR IsIncreasedAtKeyOnOnly | 3 |  |
-| `$CB27` | `MAPTHR` | ThrottleSelfCalibrationMapDeltaThreshold | 3 |  |
-| `$CB28` | `RPMTHR` | ThrottleSelfCalibrationRpmThreshold | 3 |  |
-| `$CB29` | `MTHRMX` | ValueOf MINTHR WhenBatteryDisconnected | 3 |  |
-| `$CB2B` | `MTHRCL` | NumberOfBitsAbove MINTHR ToDetermineOnThrottleTransition | 3 |  |
-| `$CB2C` | `MTHROP` | NumberOfBitsAbove MINTHR ToDetermineOffThrottleTransition | 3 |  |
-
-## Fan
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C891` | `DCALTM` | DacalInhibitTimeAfterStartup | 3 |  |
-| `$C893` | `FANTMP1` | FanTurnOnTempHiSpeed | 3 | Detailed Description3 |
-| `$C894` | `FANTMP2` | FanTurnOffTempHiSpeed | 3 | Detailed Description3 |
-| `$C895` | `FANTMP3` | FanTurnOnTempLoSpeed | 3 | Detailed Description3 |
-| `$C896` | `FANTMP4` | FanTurnOffTempLoSpeed | 3 | Detailed Description3 |
-| `$C897` | `FANTMP5` | FanTurnOnTempXXSpeed | 3 | Detailed Description3 |
-
-## Fuel / Transient Enrichment / PumpShot Calculation / AIS PumpShot
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$C41B` | `POSTIG` | MinAisPulseRequireToTriggerEnrichment | 3 | Min AIS pulse required to trigger enrichment (steps) |
-| `$C41C` | `AISPL2` | AISEnrichmentFactorFromCoolantTemp | 0 | AISEnrichmentFactorFromCoolantTemp |
-| `$C42B` | `AISNLC` | AISEnleanmentPWFromCoolantTemp | 0 | AISEnleanmentPWFromCoolantTemp |
-
-## Other
-
-| Адрес | Имя | Полное имя | Тип | Описание |
-|---|---|---|---|---|
-| `$E21A` | `TMPTL2` | TempForHotScaleA2D | 0 |  |
+# Справочник калибровок
+
+Сгенерировано `tools/gen_cal_docs.py`. Все данные калибровки, которые читает код базы B4CC, по порядку адресов, со значениями 5269718 (заводская) и 5007033 (Mopar Performance). Адреса одинаковы для всех калибровок этой базы; в других базах те же данные лежат по сдвинутым адресам (см. `src_b559/` и остальные).
+
+Текст говорит, что с этими данными делает код, а не как их называет старый файл определений. Имена заглавными буквами взяты из файлов MP Tune. Если в исходнике данные называются `LCxxx`, имени там нет. Масштаб значений — в таблице в конце. Кривые даны точками x→y: x в указанной единице или исходным числом, y всегда исходным числом (для УОЗ и коррекций значения больше 127 отрицательные: значение - 256). Между точками ЭБУ интерполирует, за краями держит крайнее значение. «Где читается» — первые процедуры, которые используют данные; `-` означает, что ни одна инструкция ПЗУ их не читает.
+
+- [Идентификация и конфигурация автомобиля](#sB800)
+- [Зажигание: базовый УОЗ, холостой ход](#sB821)
+- [Зажигание: детонация и отскоки](#sBB86)
+- [Фаза впрыска и повторный пуск](#sBD71)
+- [Пусковое топливо](#sBDAD)
+- [Рабочее топливо и поправки](#sBE95)
+- [Переходное топливо, асинхронный впрыск](#sC2F3)
+- [Замкнутый контур и адаптация топлива](#sC449)
+- [Поправка наполнения, обогащение при детонации](#sC4F9)
+- [Отсечка топлива и ограничители](#sC522)
+- [Холостой ход и клапан РХХ](#sC580)
+- [Вентилятор радиатора и кондиционер](#sC893)
+- [Продувка адсорбера](#sC8EA)
+- [Коррекции по цилиндрам](#sC98F)
+- [Круиз-контроль](#sC99E)
+- [Насос вторичного воздуха](#sCAB6)
+- [Атмосферное давление](#sCAC6)
+- [Блокировка гидротрансформатора](#sCAE1)
+- [Закрытое положение дросселя](#sCB26)
+- [EGR и его монитор](#sCB2F)
+- [Второй шаг по ДК](#sCB58)
+- [Монитор EGR, результат](#sCB59)
+- [Монитор катализатора](#sCB61)
+- [Обороты, задающий диск, монитор пропусков](#sCB90)
+- [Положение распредвала](#sCC86)
+- [Тест подогрева ДК при выключении](#sCC95)
+- [Монитор отклика ДК](#sCCA9)
+- [Проверка ДК после катализатора](#sCCCA)
+- [Монитор вторичного воздуха](#sCCD2)
+- [Монитор топливной системы](#sCCFA)
+- [Монитор продувки](#sCD2F)
+- [Пределы датчиков, аварийные значения, проверки](#sCD4A)
+- [Проверка дросселя, переменный ограничитель](#sCDBE)
+- [Напряжение на выходе ASD](#sCE7C)
+- [Проверки MAP, термостата, зарядки, ДК](#sCEC6)
+- [Координаты 3D-таблиц](#sCEEB)
+- [Режим разработки, быстрые данные](#sD03E)
+- [Прочие проверки и значения](#sE000)
+- [Характеристики датчиков температуры](#sE1E4)
+
+
+<a id="sB800"></a>
+
+## Идентификация и конфигурация автомобиля
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$B800` | `IDCODE_1` | Идентификационный код, программой не читается | `$33` (51) | то же | `CaculateChecksum` |
+| `$B801` | `IDCODE_2` | Идентификационный код 2, программой не читается | `$00` (0) | то же | - |
+| `$B802` | `PARTNO3` | Номер этого блока, цифры 1-2 (BCD) | `$05` (5) | то же | - |
+| `$B803` | `PARTNO2` | Номер этого блока, цифры 3-4 (BCD) | `$26` (38) | `$00` (0) | - |
+| `$B804` | `PARTNO1` | Номер этого блока, цифры 5-6 (BCD) | `$97` (151) | `$70` (112) | - |
+| `$B805` | `PARTNO0` | Номер этого блока, цифры 7-8 (BCD). Он же контрольное значение: сумма ПЗУ должна заканчиваться этим байтом | `$18` (24) | `$33` (51) | `CaculateChecksum` |
+| `$B806` | `PARTREV` | Буква ревизии номера детали, только для сканера | `$A0` (160) | `$45` (69) | - |
+| `$B807` | `RFINO3` | Номер заменяемого блока, цифры 1-2 (BCD), только для сканера | `$05` (5) | то же | - |
+| `$B808` | `RFINO2` | Номер заменяемого блока, цифры 3-4 | `$26` (38) | `$00` (0) | - |
+| `$B809` | `RFINO1` | Номер заменяемого блока, цифры 5-6 | `$97` (151) | `$70` (112) | - |
+| `$B80A` | `RFINO0` | Номер заменяемого блока, цифры 7-8 | `$18` (24) | `$33` (51) | - |
+| `$B80B` | `RFIREV` | Буква ревизии заменяемого блока | `$A0` (160) | `$45` (69) | - |
+| `$B80C` | `BITSUM` | Балансировочный байт: доводит сумму ПЗУ до контрольного значения $B805 | `$C3` (195) | `$D1` (209) | - |
+| `$B80D` | `CODE13` | Идентификационный байт, программой не читается | `$44` (68) | `$86` (134) | - |
+| `$B80E` | `CODE12` | Идентификационный байт, программой не читается | `$18` (24) | то же | - |
+| `$B80F` | `CODE11_` | Идентификационный байт, программой не читается | `$D5` (213) | `$95` (149) | - |
+| `$B810` | `CODE10_` | Идентификационный байт, программой не читается | `$01` (1) | то же | - |
+| `$B811` | `CONFIG` | Конфигурация автомобиля: бит 5 автомат, бит 7 вентилятор вместе с кондиционером, бит 1 переходное топливо по MAP и дросселю, бит 2 одометр по CCD | `$86` | `$C7` | `IdleAirLearning_ClosedThrottle`, `PrepareCCDDataForXmit_MM_2` … |
+| `$B812` | `CONFIG2` | Конфигурация автомобиля 2: бит 5 второй вариант аппаратуры (полярность входов, датчики, выход блокировки), бит 6 датчик давления кондиционера и второе реле вентилятора, бит 7 без монитора вторичного воздуха | `$80` | то же | `LinkSendInitFrame`, `IsoValidateRequest` … |
+| `$B813` | `CCDCFG` | CCD: два байта данных сообщения о конфигурации | `$0BD0` (3024) | то же | `CCD_ConfigConst1` |
+| `$B814` | `CCDCF2` | CCD: второй байт этого сообщения | `$D0` (208) | то же | - |
+| `$B815` | `CCDCF3` | CCD: опции сообщения о лампах, биты 0-1 отбрасываются | `$04` | то же | `CCD_ToggleFlags` |
+| `$B816` | `CCDCF4` | Код форсунок: 1 выбирает другой пересчёт в сообщении о расходе топлива | `$01` (1) | то же | `CrankInterrupt_CalculateFuel` |
+| `$B817` | `IPLMSK1` | Маска 1 лампы неисправности. Программой не читается | `$FF` | `$05` | - |
+| `$B818` | `IPLMSK2` | Маска 2 лампы неисправности. Программой не читается | `$0D` | `$13` | - |
+| `$B819` | `IPLMSK3` | Маска 3 лампы неисправности. Программой не читается | `$07` | `$05` | - |
+| `$B81F` | `LB81F` | OBD-II PID $01, второй байт: какие непрерывные мониторы объявлены поддерживаемыми | `$07` | `$00` | `ObdPid01_MonitorStatus` |
+| `$B820` | `LB820` | OBD-II PID $01, третий байт: прочие поддерживаемые мониторы; также начальное значение ObdMonitorsComplete | `$61` | `$E1` | `ObdPid01_MonitorStatus`, `EraseErrorCodes` … |
+
+<a id="sB821"></a>
+
+## Зажигание: базовый УОЗ, холостой ход
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$B821` | `LB821` | Расчёт катушек: старший байт периода распредвала, средний порог. Ниже него включается расчёт по таймеру после задержки | `$62` (98) | то же | `ScheduleIgnitionCoils` |
+| `$B822` | `LB822` | Расчёт катушек: период, выше которого возвращается прямой режим (медленное вращение) | `$8E` (142) | то же | `ScheduleIgnitionCoils` |
+| `$B823` | `LB823` | Расчёт катушек: период, ниже которого расчёт по таймеру включается сразу | `$48` (72) | то же | `ScheduleIgnitionCoils` |
+| `$B824` | `LB824` | Число событий до перехода на расчёт по таймеру, прогретый двигатель | `$04` (4) | то же | `ScheduleIgnitionCoils` |
+| `$B825` | `LB825` | Число событий до перехода на расчёт по таймеру, холодный двигатель | `$04` (4) | то же | `ScheduleIgnitionCoils` |
+| `$B826` | `LB826` | Порог температуры между счётчиками для прогретого и холодного двигателя | `$B0` = 48 °C | то же | `ScheduleIgnitionCoils` |
+| `$B827` | `SPKSET` | Постоянный УОЗ при установке базового угла | `$18` = 12,0° | то же | `HandleSparkScatter` |
+| `$B828` | `IDLSET` | Постоянный УОЗ при установке минимального открытия дросселя (тест #70) | `$30` = 24,0° | то же | `CalculateSparkScatter` |
+| `$B829` | `HOTMRP` | Базовый УОЗ по оборотам и MAP, прогретый двигатель, холостой ход и частичная нагрузка | 17 x 17 | 17 x 17 | `CalculateIdleAdvance`, `LookupNormalAdvance` |
+| `$B94D` | `BASADV` | Поправка УОЗ по температуре ОЖ и MAP при открытой дроссельной заслонке | 9 x 9 | 9 x 9 | `CalculateSparkAdvance_MM` |
+| `$B9AA` | `LB9AA` | Холостой ход: уменьшение УОЗ при ошибке вниз, кривая по остатку шага РХХ (x = `IdleStepResidue`) | 255→255 | то же | `UpdateIdleRpmDelta` |
+| `$B9BD` | `LB9BD` | Холостой ход: увеличение УОЗ при ошибке вверх, кривая по остатку шага РХХ (x = `IdleStepResidue`) | 255→1 | то же | `UpdateIdleRpmDelta` |
+| `$B9D0` | `LB9D0` | Холостой ход: наибольшее изменение УОЗ за одно событие от остатка шага РХХ | `$06` (6) | то же | `UpdateIdleRpmDelta` |
+| `$B9D1` | `LB9D1` | Холостой ход: шаги РХХ, когда поправка УОЗ упёрлась в предел | `$01` (1) | то же | `UpdateIdleRpmDelta` |
+| `$B9D2` | `LB9D2` | Холостой ход: температура ОЖ, выше которой остаток шага РХХ отдаётся зажиганию | `$C2` = 66 °C | то же | `UpdateIdleRpmDelta`, `StoreKnockVoltsAvgCounter` |
+| `$B9D3` | `IDLADR` | УОЗ холостого хода: обороты, разделяющие кривые IDLADV и IDLAD2 | `$7D` = 4000 об/мин | то же | `CalculateIdleAdvance` |
+| `$B9D4` | `MDRPMA` | Включение передачи: тренд оборотов, ниже которого поправка УОЗ заканчивается, передача включена | `$78` (120) | то же | `CalculateIdleAdvance` |
+| `$B9D5` | `MDRPMB` | Выключение передачи: тренд оборотов, выше которого поправка УОЗ заканчивается, P/N | `$88` (136) | то же | `CalculateIdleAdvance` |
+| `$B9D6` | `IDLADV` | Поправка УОЗ холостого хода по температуре ОЖ, обычный случай (x = `CoolantTemp`, °C) | -18→4, 49→242 | -18→12, 49→238 | `CalculateIdleAdvance` |
+| `$B9E5` | `IDLAD2` | Поправка УОЗ холостого хода по температуре ОЖ, низкие обороты или сразу после смены передачи (x = `CoolantTemp`, °C) | 127→0 | -18→12, 49→234 | `CalculateIdleAdvance` |
+| `$B9F4` | `SSTEMP` | Температура ОЖ, выше которой работает стабилизация холостого хода углом зажигания | `$58` = -40 °C | то же | `CalculateSparkScatter` |
+| `$B9F5` | `SSITIM` | Время после пуска, в течение которого стабилизация углом выключена | `$0088` (136) | то же | `CalculateSparkScatter` |
+| `$B9F7` | `SSIPRD` | Период вращения, выше которого стабилизация углом выключена (слишком низкие обороты) | `$0082` (130) | то же | `CalculateSparkScatter` |
+| `$B9F9` | `SPKADD` | Добавка УОЗ, когда обороты ниже целевых, передача включена (x = `EngineIdleIncrDecrBit7`) | 255→0 | 108→18, 118→3, 123→1, 126→0 | `CalculateSparkScatter` |
+| `$BA0C` | `SPKRET` | Уменьшение УОЗ, когда обороты выше целевых, передача включена (x = `EngineIdleIncrDecrBit7`) | 255→0 | 130→0, 133→1, 138→3, 148→18 | `CalculateSparkScatter` |
+| `$BA1F` | `SPKAD2` | Добавка УОЗ, когда обороты ниже целевых, P/N (x = `EngineIdleIncrDecrBit7`) | 112→18, 115→8, 123→2, 126→0 | 108→18, 118→3, 123→1, 126→0 | `CalculateSparkScatter` |
+| `$BA32` | `SPKRT2` | Уменьшение УОЗ, когда обороты выше целевых, P/N (x = `EngineIdleIncrDecrBit7`) | 130→0, 133→2, 140→4, 148→18 | 130→0, 133→1, 138→3, 148→18 | `CalculateSparkScatter` |
+| `$BA45` | `ADO2CL` | УОЗ холостого хода от коррекции по ДК: верхний предел коррекции | `$1A` (26) | то же | `CalculateIdleAdvance` |
+| `$BA46` | `ADO2CH` | УОЗ холостого хода от коррекции по ДК: нижний предел коррекции | `$E6` (230) | то же | `CalculateIdleAdvance` |
+| `$BA47` | `ADO2C1` | Поправка УОЗ холостого хода по кратковременной коррекции топлива, передача выключена (x = `Counter_O2SensorFeedbackCount_Signed + $80`) | 26→2, 113→2, 128→0, 143→254, 230→254 | то же | `CalculateIdleAdvance` |
+| `$BA5E` | `ADO2C2` | Поправка УОЗ холостого хода по кратковременной коррекции топлива, передача включена (x = `Counter_O2SensorFeedbackCount_Signed + $80`) | 26→2, 113→2, 128→0, 143→254, 230→254 | 26→4, 113→4, 128→0, 143→252, 230→252 | `CalculateIdleAdvance` |
+| `$BA75` | `ADVNGM` | Добавка УОЗ при работающем EGR, по разрежению (x = разрежение, кПа) | 8,6→0, 13,1→8, 20,1→10, 33,2→12, 46,3→16 | то же | `LookupNormalAdvance` |
+| `$BA8C` | `BASCHG` | Поправка УОЗ по температуре впуска, умножается на BASMAP и BASRPM (x = `ChargeTemp`, °C) | -18→4, 32→0, 60→252, 82→246 | 32→0, 82→249 | `CalculateSparkAdvance_MM` |
+| `$BA9B` | `BASMAP` | Множитель по MAP для поправки УОЗ по температуре впуска (x = `EngineRpm_HB`, об/мин) | 4672→128, 5696→0 | 5184→128, 6208→255 | `CalculateSparkAdvance_MM` |
+| `$BAAA` | `BASRPM` | Множитель по оборотам для поправки УОЗ по температуре впуска (x = `EngineRpm_HB`, об/мин) | 1504→205, 2496→255 | 544→255, 608→102, 896→102, 1216→182, 4992→255, 6016→182 | `CalculateSparkAdvance_MM` |
+| `$BAC1` | `IDLIAT` | Поправка УОЗ холостого хода по температуре впуска (x = `ChargeTemp`, °C) | 127→0 | то же | `CalculateIdleAdvance` |
+| `$BAC8` | `ILDMAP` | Множитель по MAP для поправки УОЗ холостого хода по температуре впуска (x = `MapValue`, кПа) | 66,4→96, 73,0→255 | 104,6→255 | `CalculateIdleAdvance` |
+| `$BACF` | `ADOTFN` | Добавка УОЗ по таймеру обогащения на частичной нагрузке (x = `Timer_OffThrottleFuelEnrich`) | 0→0, 21→6, 48→8 | 21→2, 48→8 | `LookupNormalAdvance` |
+| `$BAE6` | `WOTMRP` | Наибольший УОЗ по оборотам и MAP (предел по детонации) | 9 x 17 | 9 x 17 | `LookupNormalAdvance` |
+
+<a id="sBB86"></a>
+
+## Зажигание: детонация и отскоки
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$BB86` | `KNKMAP` | Отскок УОЗ по детонации только выше этого MAP | `$FE` = 104,2 кПа | то же | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BB87` | `ARSUBC` | Шаг, на который убывает выученный отскок УОЗ | `$01` (1) | то же | `DecrementAdaptiveRetardFactor` |
+| `$BB88` | `KNAMAP` | Среднее напряжение датчика детонации: обновляется ниже этого MAP | `$71` = 46,3 кПа | то же | `CalculateAverageKnockVolts_SM` |
+| `$BB89` | `KNARPM` | Среднее напряжение датчика детонации: минимальные обороты | `$12` = 576 об/мин | `$FD` = 8096 об/мин | `CalculateAverageKnockVolts_SM` |
+| `$BB8A` | `KNARPX` | Среднее напряжение датчика детонации: максимальные обороты | `$45` = 2208 об/мин | `$FE` = 8128 об/мин | `CalculateAverageKnockVolts_SM` |
+| `$BB8B` | `KNACLT` | Среднее напряжение датчика детонации: минимальная температура ОЖ | `$9B` = 27 °C | `$FD` = 125 °C | `CalculateAverageKnockVolts_SM` |
+| `$BB8C` | `KNAIAT` | Среднее напряжение датчика детонации: максимальная температура впуска | `$C7` = 71 °C | `$FE` = 126 °C | `CalculateAverageKnockVolts_SM` |
+| `$BB8D` | `KNAERT` | Среднее напряжение датчика детонации: минимальное время работы | `$16` = 61 с | то же | `CalculateAverageKnockVolts_SM` |
+| `$BB8E` | `KNADFT` | Вес фильтра среднего напряжения датчика детонации | `$08` (8) | то же | `CalculateAverageKnockVolts_SM` |
+| `$BB8F` | `KNAMAX` | Верхний предел среднего напряжения датчика детонации | `$42` (66) | то же | `CalculateAverageKnockVolts_SM` |
+| `$BB90` | `KNAMIN` | Нижний предел среднего напряжения датчика детонации | `$14` (20) | то же | `CalculateAverageKnockVolts_SM` |
+| `$BB91` | `KNADF2` | Начальное значение среднего напряжения датчика детонации | `$33` (51) | то же | `ResetInterrupt` |
+| `$BB92` | `KNATPS` | Среднее напряжение датчика детонации: наибольшее движение дросселя | `$02` = 0,04 В | то же | `CalculateAverageKnockVolts_SM` |
+| `$BB93` | `DLTKNK` | Порог напряжения датчика детонации по оборотам (x = `EngineRpm_HB`, об/мин) | 992→20, 2016→31, 3008→47, 4512→91, 5600→138, 6208→178 | 992→254 | `CalculateKnockRetard_MM` |
+| `$BBAA` | `RTRDRT` | Скорость отскока УОЗ по напряжению датчика детонации, без наддува (x = `KnockVolts`, В) | 5,00→255 | то же | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BBB1` | `KNKLIM` | Наибольший отскок УОЗ при открытом дросселе ниже KLMRPM | `$00` = 0,0° | то же | `CalculateKnockRetard_MM` |
+| `$BBB2` | `THRKNK` | Открытие дросселя для учёта детонации | `$53` = 1,63 В | то же | `CalculateKnockRetard_MM` |
+| `$BBB3` | `KLMRPM` | Граница оборотов для предела KNKLIM | `$20` = 1024 об/мин | то же | `CalculateKnockRetard_MM` |
+| `$BBB4` | `KNKRPM` | Минимальные обороты для отскока УОЗ | `$26` = 1216 об/мин | то же | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT`, `CalculateKnockRetard_MM` |
+| `$BBB6` | `INNBNK` | Усиление отскока УОЗ без наддува, отскока ещё нет | `$0A` (10) | `$06` (6) | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BBB7` | `INNBSK` | Усиление отскока УОЗ без наддува, отскок уже есть | `$06` (6) | то же | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BBBC` | `INCSRT` | Скорость возврата УОЗ после детонации (маска счётчика цикла) | `$1F` | то же | `CalculateKnockRetard_MM` |
+| `$BBBD` | `INCSR2` | Скорость возврата УОЗ, второй вариант. Программой не читается | `$1F` | то же | - |
+| `$BBBE` | `MAXRTD` | Наибольший отскок УОЗ по MAP (x = `MapValue`, кПа) | 104,6→0 | 66,4→6, 73,0→12 | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BBC9` | `RETMAX` | Наибольший отскок УОЗ по MAP (x = `EngineRpm_HB`, об/мин) | 4160→0 | 5184→6, 5696→12 | `CalculateKnockRetard_MM` |
+| `$BBD4` | `ARMAP` | Выученный отскок УОЗ по MAP, масштабируется AdaptiveRetardIndex (x = `MapValue`, кПа) | 104,6→0 | 66,4→0, 73,0→4 | `LookupNormalAdvance` |
+| `$BBEF` | `ARRPM` | Выученный отскок УОЗ по оборотам, масштабируется AdaptiveRetardIndex (x = `MapValue`, кПа) | 104,6→0 | 20,5→10, 25,4→4 | `LookupNormalAdvance` |
+| `$BC0A` | `ARMPIC` | Минимальный MAP для обучения отскока; $FF выключает обучение | `$00` = 0,0 кПа | `$FE` = 104,2 кПа | `CalculateKnockRetard_MM` |
+| `$BC0B` | `ARINDX` | Шаг роста индекса выученного отскока | `$C0` (192) | `$FF` (255) | `CalculateKnockRetard_MM` |
+| `$BC0C` | `ARSUB2` | На сколько уменьшается индекс выученного отскока при остановке двигателя | `$40` (64) | то же | `CrankFuel_ToCommonEnd` |
+| `$BC0D` | `ARCMSK` | Темп обучения индекса отскока (маска счётчика главного цикла) | `$3F` | то же | `CalculateKnockRetard_MM` |
+| `$BC0E` | `ARTM5P` | Время под наддувом, после которого индекс может расти | `$06` (6) | `$0A` (10) | `CalculateKnockRetard_MM` |
+| `$BC0F` | `TOTKRT` | Отскок УОЗ, выше которого индекс растёт | `$00` = 0,0° | `$0C` = 6,0° | `CalculateKnockRetard_MM` |
+| `$BC10` | `ARMINT` | Минимальная температура ОЖ для обучения отскока | `$A6` = 38 °C | `$FE` = 126 °C | `CalculateKnockRetard_MM` |
+| `$BC11` | `ARCMS2` | Темп счётчика времени под наддувом, вверх | `$00` | то же | `CalculateKnockRetard_MM` |
+| `$BC12` | `ARCMS3` | Шаг счётчика времени под наддувом, вниз | `$FF` (255) | то же | `CalculateKnockRetard_MM` |
+| `$BC13` | `LBC13` | Перевод времени в угол зажигания | `$AA` (170) | то же | `CrankInterrupt_CalculateFuel` |
+| `$BC14` | `MAPLM1` | Отскок при открытии дросселя без выученной детонации: минимальный MAP | `$FF` = 104,6 кПа | то же | `CheckForOtherRetardFactors` |
+| `$BC15` | `RPMRT1` | Отскок при открытии дросселя без выученной детонации: минимальные обороты | `$FF` = 8160 об/мин | то же | `CheckForOtherRetardFactors` |
+| `$BC16` | `TPSLM1` | Отскок при открытии дросселя без выученной детонации: минимальный дроссель | `$FF` = 5,00 В | то же | `CheckForOtherRetardFactors` |
+| `$BC17` | `TPSFL1` | Вес фильтра дросселя для этого отскока, 0 = без фильтра | `$00` = 0 % | то же | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BC18` | `TPSRT1` | Отскок УОЗ по скорости открытия дросселя, без выученной детонации (x = `TpsVolts`, В) | 5,00→0 | то же | `CheckForOtherRetardFactors` |
+| `$BC23` | `MAPLM2` | Отскок при открытии дросселя с выученной детонацией: минимальный MAP | `$20` = 13,1 кПа | то же | `CheckForTPSRetard_NoAR` |
+| `$BC24` | `RPMRT2` | Отскок при открытии дросселя с выученной детонацией: минимальные обороты | `$FF` = 8160 об/мин | `$13` = 608 об/мин | `CheckForTPSRetard_NoAR` |
+| `$BC25` | `TPSLM2` | Отскок при открытии дросселя с выученной детонацией: минимальный дроссель | `$03` = 0,06 В | то же | `CheckForTPSRetard_NoAR` |
+| `$BC26` | `TPSFL2` | Вес фильтра дросселя для этого отскока | `$63` = 39 % | то же | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BC27` | `TPSRT2` | Отскок УОЗ по скорости открытия дросселя, с выученной детонацией (x = `TpsVolts`, В) | 5,00→0 | 0,04→0, 0,31→24 | `CheckForTPSRetard_NoAR` |
+| `$BC32` | `MCTDRE` | Отскок при рывке трансмиссии: минимальная температура ОЖ | `$FE` = 126 °C | то же | `SparkAdvance_BadO2`, `CheckConditionsForDeltaRPMRetard` |
+| `$BC33` | `MMPDRE` | Отскок при рывке трансмиссии: минимальный MAP | `$FE` = 104,2 кПа | `$20` = 13,1 кПа | `SparkAdvance_BadO2`, `CheckConditionsForDeltaRPMRetard` |
+| `$BC34` | `LBC34` | Отскок при рывке трансмиссии: минимальные обороты. $FE выключает функцию | `$FE` = 8128 об/мин | то же | `SparkAdvance_BadO2`, `CheckConditionsForDeltaRPMRetard` |
+| `$BC35` | `MSPDRE` | Отскок при рывке трансмиссии: минимальная скорость | `$FE` = 1635 км/ч | `$00` = 0 км/ч | `SparkAdvance_BadO2`, `CheckConditionsForDeltaRPMRetard` |
+| `$BC36` | `MNCNRP` | Отскок при рывке трансмиссии: наибольшее время после открытия дросселя | `$2E` (46) | то же | `SparkAdvance_BadO2` |
+| `$BC37` | `RPMFC1` | Вес первого фильтра оборотов для скорости их изменения | `$38` = 22 % | то же | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BC38` | `LBC38` | Вес второго фильтра изменения оборотов | `$58` = 34 % | то же | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BC39` | `LBC39` | Отскок при рывке трансмиссии: изменение оборотов, при котором заканчивается удержание | `$FE` (254) | то же | `CheckConditionsForDeltaRPMRetard` |
+| `$BC3A` | `LBC3A` | Отскок при рывке трансмиссии: наибольшее время удержания | `$12` (18) | то же | `CheckConditionsForDeltaRPMRetard` |
+| `$BC3B` | `ICCNT2` | Наибольшее ожидание сообщения коробки о передаче, по температуре ОЖ (x = `CoolantTemp`, °C) | 127→0 | то же | `UpdateGearSwitch_MM` |
+| `$BC46` | `LBC46` | Отскок при рывке трансмиссии: порог изменения оборотов по отношению скорость/обороты (передаче) (x = `SpeedToRpmRatio`) | 255→0, 255→255 | 0→127, 5→0 | `CheckConditionsForDeltaRPMRetard` |
+| `$BC5D` | `LBC5D` | Отскок при рывке трансмиссии: множитель по отношению скорость/обороты (x = `SpeedToRpmRatio`) | 0→255 | 193→255, 195→0 | `CheckConditionsForDeltaRPMRetard` |
+| `$BC74` | `LBC74` | Отскок при рывке трансмиссии: множитель по температуре ОЖ (x = `CoolantTemp`, °C) | -1→215, 15→255 | то же | `CheckConditionsForDeltaRPMRetard` |
+| `$BC8B` | `LBC8B` | Отскок при рывке трансмиссии: множитель по оборотам (x = `EngineRpm_HB`, об/мин) | 1216→79, 1504→178, 2496→245, 3456→255, 6368→224 | 896→153, 1472→179, 1984→255, 3968→255, 4032→0 | `CheckConditionsForDeltaRPMRetard` |
+| `$BC9E` | `LBC9E` | Отскок при рывке трансмиссии: начальный отскок по изменению оборотов и MAP | 5 x 5 | 5 x 5 | `CheckConditionsForDeltaRPMRetard` |
+| `$BCBA` | `LBCBA` | Отскок при рывке трансмиссии: затухание по времени и передаче | 5 x 7 | 5 x 7 | `CheckConditionsForDeltaRPMRetard` |
+| `$BCE0` | `LBCE0` | Отскок от плавного роста оборотов: множитель по температуре ОЖ (x = `CoolantTemp`, °C) | -1→43, 15→255 | то же | `CheckConditionsForDeltaRPMRetard` |
+| `$BCEF` | `LBCEF` | Отскок от плавного роста оборотов: порог изменения оборотов по отношению скорость/обороты (x = `SpeedToRpmRatio`) | 28→9, 51→5, 88→4 | 30→9, 65→6, 135→4 | `CheckConditionsForDeltaRPMRetard` |
+| `$BD06` | `LBD06` | Отскок от плавного роста оборотов: верхний предел по оборотам и MAP | 5 x 5 | 5 x 5 | `CheckConditionsForDeltaRPMRetard` |
+| `$BD22` | `LBD22` | Отскок от плавного роста оборотов: усиление по оборотам и MAP | 5 x 5 | то же | `CheckConditionsForDeltaRPMRetard` |
+| `$BD3E` | `LBD3E` | УОЗ холостого хода от изменения оборотов: мёртвая зона при росте | `$01` (1) | `$02` (2) | `ClearKnockVoltsAvgCounter` |
+| `$BD3F` | `LBD3F` | УОЗ холостого хода от изменения оборотов: мёртвая зона при падении, $FF = выключено | `$FF` (255) | то же | `ClearKnockVoltsAvgCounter` |
+| `$BD40` | `LBD40` | Добавка УОЗ холостого хода при падении оборотов (x = изменение оборотов) | 2→0, 4→56 | 0→0, 3→38 | `ClearKnockVoltsAvgCounter` |
+| `$BD4B` | `LBD4B` | Уменьшение УОЗ холостого хода при росте оборотов (x = изменение оборотов) | 2→0, 4→56 | 0→0, 3→38 | `ClearKnockVoltsAvgCounter` |
+| `$BD69` | `RTSPMP` | Отскок по скорости автомобиля только выше этого MAP, $FF = выключено | `$FF` = 104,6 кПа | то же | `CheckRetardFromSpeed` |
+| `$BD6A` | `RETSPD` | Отскок УОЗ по скорости автомобиля | 255→0 | то же | `CheckRetardFromSpeed` |
+
+<a id="sBD71"></a>
+
+## Фаза впрыска и повторный пуск
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$BD71` | `LBD71` | Фаза впрыска: температура ОЖ, ниже которой берётся постоянная фаза | `$58` = -40 °C | то же | `PTELookupLatency` |
+| `$BD72` | `LBD72` | Пусковой впрыск: порог периода распредвала для первых впрысков | `$60` (96) | то же | `CrankFuel_ToCommonEnd` |
+| `$BD73` | `LBD73` | Пусковой впрыск: наибольший допустимый период коленвала | `$9AC2` (39618) | то же | `CrankFuel_ToCommonEnd` |
+| `$BD75` | `LBD75` | Фаза впрыска на холостом ходу: превышение целевых оборотов, при котором она заканчивается | `$7D` (125) | то же | `PTELookupLatency` |
+| `$BD76` | `LBD76` | Код фазы впрыска при пуске | `$04` (4) | `$06` (6) | `PTELookupLatency`, `StoreMAPVoltsAndCalcMAPValue` |
+| `$BD77` | `LBD77` | Код фазы впрыска на холостом ходу | `$06` (6) | то же | `PTELookupLatency` |
+| `$BD8B` | `LBD8B` | Фаза впрыска: гистерезис зон по оборотам | `$02` = 64 об/мин | то же | `PTELookupLatency` |
+| `$BD8C` | `LBD8C` | Фаза впрыска: граница между зонами оборотов 1 и 2 | `$1D` = 928 об/мин | то же | `PTELookupLatency` |
+| `$BD8D` | `LBD8D` | Фаза впрыска: граница между зонами оборотов 2 и 3 | `$3F` = 2016 об/мин | то же | `PTELookupLatency` |
+| `$BD8E` | `LBD8E` | Фаза впрыска: гистерезис зон по MAP | `$04` = 1,6 кПа | то же | `PTELookupLatency` |
+| `$BD8F` | `LBD8F` | Фаза впрыска: граница между зонами MAP 1 и 2 | `$61` = 39,8 кПа | то же | `PTELookupLatency` |
+| `$BD90` | `LBD90` | Фаза впрыска: граница между зонами MAP 2 и 3 | `$E9` = 95,6 кПа | то же | `PTELookupLatency` |
+| `$BD91` | `LBD91` | Коды фазы впрыска, 3 зоны оборотов x 3 зоны MAP | `06 06 06 06 06 06 06 06 06 04` | то же | `PTELookupLatency` |
+| `$BD9B` | `LBD9B` | Самый поздний конец впрыска по оборотам (x = `EngineRpm_HB`, об/мин) | 704→1, 800→205 | то же | `IncludeInjectorLatency` |
+| `$BDAA` | `LBDAA` | Повторный пуск: температура ОЖ при включении, выше которой берётся поправка горячего пуска | `$90` = 16 °C | то же | `StoreMAPVoltsAndCalcMAPValue` |
+| `$BDAB` | `LBDAB` | Повторный пуск: допустимый рост температуры ОЖ относительно выключения | `$08` (8) | то же | `StoreMAPVoltsAndCalcMAPValue` |
+| `$BDAC` | `LBDAC` | Повторный пуск: допустимое падение температуры ОЖ относительно выключения | `$02` (2) | то же | `StoreMAPVoltsAndCalcMAPValue` |
+
+<a id="sBDAD"></a>
+
+## Пусковое топливо
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$BDAD` | `PRSHOT` | Подготовительный впрыск при включении зажигания, по температуре ОЖ (x = `CoolantTemp`, °C) | 127→0 | то же | `StoreMAPVoltsAndCalcMAPValue` |
+| `$BDBC` | `STRTFL` | Пусковое топливо по температуре ОЖ. Длительность, мкс = [STRTFL² × (1 − STFBAR − STFTMP) × EPPMUL + BATOFF × 4] × 4 | 94→121, 99→106, 110→90, 132→61, 144→49, 155→42, 194→30, 205→28, 216→28, 227→30 | 94→116, 99→109, 110→79, 132→55, 144→49, 155→42, 194→30, 205→28, 216→28, 227→30 | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BDE3` | `STRLMT` | Самая низкая температура, принимаемая таблицей STRTFL при закрытом дросселе | `$6A` = -22 °C | `$69` = -23 °C | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BDE4` | `STFLOI` | Множитель пускового топлива по оборотам, дроссель закрыт | 35→255, 92→205 | 35→255, 125→205, 162→179 | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE0B` | `STFLID` | Множитель пускового топлива по оборотам, дроссель открыт | 35→255, 92→205 | 35→255, 125→205, 162→179 | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE32` | `STFTMP` | Уменьшение пускового топлива за время прокрутки: множитель по температуре ОЖ (x = `CoolantTemp`, °C) | -29→255, 32→69 | то же | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE41` | `EPPMUL` | Уменьшение пускового топлива по числу импульсов при прокрутке (x = `CoolantTemp`, °C) | -118→0, -116→77, -78→118 | -118→0, -98→77, -78→115 | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE5C` | `STFTM2` | Высотная поправка пускового топлива: множитель по температуре ОЖ (x = `CoolantTemp`, °C) | 127→255 | то же | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE63` | `STFBAR` | Уменьшение пускового топлива по атмосферному давлению (x = `CoolantTemp`, °C) | 55→77, 105→0 | то же | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE8A` | `RUNTMP` | Поправка к температуре ОЖ после короткой остановки (нагрев от горячего двигателя), по времени работы до остановки (x = `EngineRunningTimeBeforeStall`) | 0→0, 6→22, 11→67 | то же | `ColdStartTempCompensation` |
+
+<a id="sBE95"></a>
+
+## Рабочее топливо и поправки
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$BE95` | `RUNLMT` | Верхний предел температуры с этой поправкой | `$A0` = 32 °C | то же | `AllowForHeatSoakAfterStall`, `ColdStartTempCompensation` |
+| `$BE96` | `SFDCAY` | Скорость перехода от пускового топлива к рабочему, по температуре ОЖ (x = `CoolantTemp`, °C) | 16→2, 76→2 | 16→7, 76→2 | `ThrottleFlooredWhileStarting_UnloadFuel` |
+| `$BEA5` | `BATOFF` | Время открытия форсунки по напряжению батареи (x = `BatteryVolts`, В) | 6,1→188, 9,1→108, 12,1→61, 14,2→45, 15,9→35 | 6,1→201, 8,9→94, 12,1→54, 14,1→40, 15,9→30 | `PTELookupLatency`, `StoreMAPVoltsAndCalcMAPValue` |
+| `$BEB8` | `DFPART` | Общий множитель топлива на частичной нагрузке | `$0A` (10) | то же | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$BEB9` | `MAPMIN` | Смещение MAP, вычитаемое перед расчётом топлива | `$0D` = 5,3 кПа | то же | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$BEBA` | `MAPFAC` | Поправка длительности впрыска по перепаду давления на форсунке (атмосферное минус MAP) (x = разрежение, кПа) | 0,0→254, 26,7→245, 53,3→235, 104,6→222 | то же | `CalculateSumOfAllFuelModifiers_MM` |
+| `$BEC9` | `PRTTBL` | Множитель наполнения для рабочего топлива по оборотам и MAP | 17 x 17 | 17 x 17 | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$BFED` | `PTEADJ` | Обогащение на частичной нагрузке по оборотам и MAP | 9 x 17 | 9 x 17 | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C089` | `PTENRP` | Обогащение на частичной нагрузке: событий на шаг нарастания | `$01` (1) | `$01` (1) | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C08B` | `PTENRN` | Обогащение на частичной нагрузке: событий на шаг убывания | `$3D` (61) | то же | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C08C` | `PTENRD` | Обогащение на частичной нагрузке: величина шага убывания (отрицательная) | `$FF` (255) | то же | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C08D` | `PTENUM` | Насколько ниже предела должно быть обогащение для возврата к таблице HOTMRP | `$0F` (15) | то же | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C08E` | `LC08E` | Обогащение на большой нагрузке: обороты, выше которых оно включается сразу | `$2F` = 1504 об/мин | `$1A` = 832 об/мин | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C08F` | `LC08F` | Обогащение на большой нагрузке: предел счётчика задержки ниже этих оборотов | `$23` (35) | то же | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C090` | `LC090` | Обогащение на большой нагрузке: верхний конец плавного нарастания | `$30` (48) | то же | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C091` | `RPMMAP` | Граница MAP по оборотам между обычным режимом и обогащением на большой нагрузке (x = `EngineRpm_HB`, об/мин) | 1952→227, 1984→227, 2496→188, 3584→188, 4992→146, 5984→105 | 1952→188, 1984→188, 2496→188, 3584→188, 4992→146, 5984→105 | `CalculatePartThrottleEnrichmentAndLatency_MM`, `HotHighRpmTimer_Update` … |
+| `$C0A8` | `TPSOFS` | Полный дроссель: гистерезис | `$03` = 0,06 В | то же | `CheckThrottle_ErrorAlreadyFlagged` |
+| `$C0A9` | `DLTPRP` | Полный дроссель: открытие по оборотам, при котором он распознаётся (x = `EngineRpm_HB`, об/мин) | 8160→117 | 8160→120 | `CheckThrottleRoutine_MM` |
+| `$C0B4` | `UNLOAD` | Продувка: открытие дросселя, при котором при прокрутке нет впрыска | `$85` = 2,61 В | то же | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$C0B5` | `LC0B5` | Счётчик горячей работы под нагрузкой: минимальная температура ОЖ, $FF = выключено | `$FE` = 126 °C | `$FF` = 127 °C | `HotHighRpmTimer_Update` |
+| `$C0B6` | `LC0B6` | Счётчик горячей работы под нагрузкой: минимальные обороты | `$FE` = 8128 об/мин | `$FA` = 8000 об/мин | `HotHighRpmTimer_Update` |
+| `$C0B7` | `LC0B7` | Значение счётчика горячей работы, выше которого добавляется топливо | `$000B` (11) | `$0000` (0) | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C0B9` | `LC0B9` | Время удержания счётчика горячей работы | `$0004` (4) | `$0000` (0) | `HotHighRpmTimer_Update`, `StoreMAPVoltsAndCalcMAPValue` |
+| `$C0BB` | `LC0BB` | Дополнительное топливо на полном дросселе горячего двигателя, по оборотам (x = `EngineRpm_HB`, об/мин) | 4992→0 | 8160→0 | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C0CA` | `WOTENR` | Обогащение на полном дросселе по оборотам и MAP | 9 x 17 | 9 x 17 | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C166` | `CURV3D` | Топливо при прогреве по температуре ОЖ и времени работы | 9 x 9 | 9 x 9 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C1C3` | `CLDLDP` | Топливо холодного двигателя по температуре ОЖ и MAP, не холостой ход | 9 x 9 | 9 x 9 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C220` | `CLDLDI` | Топливо холодного двигателя по температуре ОЖ и MAP, холостой ход | 9 x 9 | 9 x 9 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C27D` | `WOTMUL` | Доля, на которую обогащение полного дросселя уменьшает базовый множитель | `$00` = 0 % | то же | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$C27E` | `BAROCP` | Высотная поправка топлива при прогреве (x = `BaroPressure`, кПа) | 104,6→128 | то же | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C28D` | `BARENR` | Поправка топлива по атмосферному давлению (x = `MapValue`, кПа) | 63,2→32, 69,7→28, 96,8→1, 100,1→0 | 63,2→40, 69,7→35, 82,9→25, 96,0→0 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C29C` | `BARMAP` | Множитель по MAP для поправки BARENR (x = `MapValue`, кПа) | 33,2→255, 43,1→192, 53,3→141, 66,4→127 | 33,2→255, 43,1→141, 53,3→141, 66,4→127 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C2AB` | `BARRPM` | Множитель по оборотам для поправки BARENR (x = `EngineRpm_HB`, об/мин) | 8160→255 | то же | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C2CA` | `AIRTMP` | Поправка топлива по температуре впуска (x = `ChargeTemp`, °C) | -29→73, 32→51, 60→32, 82→25, 104→22 | -29→95, 32→51, 60→41, 82→33, 104→26 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C2DD` | `AIRMAP` | Множитель по MAP для поправки AIRTMP (x = `MapValue`, кПа) | 104,6→255 | 39,8→166, 66,4→187, 93,1→255 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C2E8` | `AIRRPM` | Множитель по оборотам для поправки AIRTMP (x = `EngineRpm_HB`, об/мин) | 8160→255 | 896→192, 1216→255 | `CalculateSumOfAllFuelModifiers_MM` |
+
+<a id="sC2F3"></a>
+
+## Переходное топливо, асинхронный впрыск
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$C2F3` | `POSTRG` | Открытие дросселя, с которого добавляется топливо | `$03` = 0,06 В | то же | `TransFuel_IncludeTPSTransients` |
+| `$C2F4` | `THRMAX` | Наибольшее учитываемое открытие дросселя | `$40` = 1,25 В | то же | `TransFuel_IncludeTPSTransients` |
+| `$C2F5` | `POSSLP` | Добавка топлива на открытие дросселя, по температуре ОЖ (x = `CoolantTemp`, °C) | -12→21, 32→11, 82→1 | -12→49, 32→29, 82→1 | `TransFuel_IncludeTPSTransients` |
+| `$C304` | `MAPTRG` | Рост MAP, с которого добавляется топливо | `$13` = 7,8 кПа | то же | `TransFuel_CalculateIncreasingMAPTransientFuel` |
+| `$C305` | `MAPMAX` | Наибольший учитываемый рост MAP | `$35` = 21,7 кПа | то же | `TransFuel_CalculateIncreasingMAPTransientFuel` |
+| `$C306` | `OCTAE` | Условный рост MAP в момент открытия дросселя | `$40` = 26,2 кПа | то же | `CheckThrottle_AtFullThrottle` |
+| `$C307` | `AESLOP` | Добавка топлива на рост MAP, по температуре ОЖ (x = `CoolantTemp`, °C) | -40→26, 16→16, 49→4 | -40→35, 16→11, 49→4 | `TransFuel_CalculateIncreasingMAPTransientFuel` |
+| `$C316` | `LOTTHR` | Обеднение при закрытии дросселя, по температуре ОЖ (0 = без обеднения) (x = `CoolantTemp`, °C) | -7→0, -1→200, 18→224, 66→224 | -7→0, -1→200, 18→234, 66→245 | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C325` | `LOTTRG` | Закрытие дросселя, с которого начинается обеднение | `$15` = 0,41 В | то же | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C326` | `LOTRG2` | Второй порог закрытия дросселя: между порогами обеднение плавно снимается | `$19` = 0,49 В | то же | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C327` | `LOTHYS` | Гистерезис порогов закрытия дросселя | `$03` = 0,06 В | то же | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C328` | `DECEL` | Замедление, MAP падает: множитель обеднения по температуре ОЖ (x = `CoolantTemp`, °C) | -7→1, -1→96, 18→214, 66→224 | -7→0, -1→192, 18→214, 66→245 | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C337` | `DECTRG` | Падение MAP, с которого начинается обеднение | `$15` = 8,6 кПа | то же | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C338` | `DTRG2` | Падение MAP для полного обеднения | `$19` = 10,3 кПа | то же | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C339` | `DECHYS` | Гистерезис порогов падения MAP | `$04` = 1,6 кПа | то же | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C33B` | `LOTRPM` | Минимальные обороты для обеднения по MAP | `$27` = 1248 об/мин | то же | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C33C` | `DCELTM` | Сколько проходов после обеднения не работает регулирование по ДК | `$02` (2) | то же | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C33D` | `LC33D` | MAP растёт: вес, с которым сглаженный MAP догоняет текущий, по температуре ОЖ (длительность обогащения) (x = `CoolantTemp`, °C) | -1→8, 32→11 | то же | `CalculatePartThrottleTransientFuel` |
+| `$C348` | `LC348` | Дроссель открывается: вес, с которым среднее дросселя догоняет текущее, по температуре ОЖ (длительность обогащения) (x = `CoolantTemp`, °C) | 38→16, 46→20 | то же | `TransFuel_IncludeTPSTransients` |
+| `$C353` | `LMAPTC` | Вес, с которым сглаженный MAP догоняет падение, по температуре ОЖ (x = `CoolantTemp`, °C) | 49→58, 71→90 | то же | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C35A` | `LOTIME` | Вес, с которым среднее дросселя догоняет закрытие, по температуре ОЖ (x = `CoolantTemp`, °C) | 49→144, 71→167 | то же | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C361` | `LC361` | Асинхронный впрыск: предел оборотов (старший байт x 2) | `$55` (85) | то же | `PTELookupLatency` |
+| `$C362` | `LC362` | Асинхронный впрыск: изменение дросселя за проход, при котором он включается | `$03` = 0,06 В | то же | `PTELookupLatency` |
+| `$C363` | `LC363` | Асинхронный впрыск: множитель по температуре ОЖ (x = `CoolantTemp`, °C) | -18→32, 18→6, 66→0 | то же | `PTELookupLatency` |
+| `$C372` | `LC372` | Асинхронный впрыск: множитель по температуре впуска (x = `ChargeTemp`, °C) | 66→32, 93→96 | то же | `PTELookupLatency` |
+| `$C381` | `LC381` | Асинхронный впрыск: номер столбца по открытию дросселя (старшие четыре бита) (x = `TPSOverMINTHR`, В) | 0,00→16, 0,18→32, 0,35→48, 0,51→64, 0,67→80, 0,82→96, 1,31→112, 1,80→128, 2,20→144 | то же | `PTELookupLatency` |
+| `$C3A4` | `LC3A4` | Асинхронный впрыск: номер строки по изменению дросселя (старшие четыре бита) (x = `AsyncFuel_TpsRise`) | 2→16, 3→32, 4→48, 5→64, 6→80, 7→96, 14→112, 20→128, 30→144 | то же | `PTELookupLatency` |
+| `$C3C7` | `LC3C7` | Асинхронный впрыск: карта 9 x 9 базовой длительности; первые три байта относятся к нулевой строке | `09 09 00 09 0A 0B 0C 0D 0E 0E 0E 0F 09 09 0A 0B 0C 0D 0D 0E 0F 08 09 0A` … | то же | `PTELookupLatency` |
+| `$C41B` | `POSTIG` | Наименьшее движение РХХ, на которое добавляется топливо | `$05` = 5 шагов | то же | `TransFuel_StoreLeanOutFactor` |
+| `$C41C` | `AISPL2` | Топливо на открытие РХХ: множитель по температуре ОЖ (x = `CoolantTemp`, °C) | 27→32, 49→15 | то же | `TransFuel_StoreLeanOutFactor` |
+| `$C42B` | `AISNLC` | Уменьшение топлива при закрытии РХХ, по температуре ОЖ (x = `CoolantTemp`, °C) | 127→16 | то же | `TransFuel_StoreLeanOutFactor` |
+| `$C43A` | `LC43A` | Топливо на движение РХХ: множитель по числу шагов (x = `CoolantTemp`, °C) | -121→1, -98→6 | то же | `TransFuel_StoreLeanOutFactor` |
+
+<a id="sC449"></a>
+
+## Замкнутый контур и адаптация топлива
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$C449` | `O2ITIM` | Задержка регулирования по ДК после режима настройки холостого хода | `$FF` (255) | то же | `DealWithSpecialIdle_SetBasicTiming_MM` |
+| `$C44A` | `IDLDEF` | Целевые обороты при установке базового угла или отказе датчика ОЖ | `$7D` = 1000 об/мин | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C44B` | `RICHSA` | Обогащение при установке базового угла | `$20` (32) | то же | `DealWithSpecialIdle_SetBasicTiming_MM` |
+| `$C44C` | `RIDLST` | Обогащение при установке минимального открытия дросселя | `$40` (64) | то же | `DealWithSpecialIdle_SetBasicTiming_MM` |
+| `$C44D` | `LC44D` | Точка переключения ДК: два байта, верхний и нижний предел | `$19` = 0,49 В | то же | `O2_UsingFeedback` |
+| `$C44F` | `O2TLMH` | Отложенный выход на замкнутый контур: верхний предел сигнала ДК | `$25` = 0,73 В | то же | `O2_InvalidSignal_InMiddleRange` |
+| `$C450` | `O2TLML` | Отложенный выход на замкнутый контур: нижний предел сигнала ДК | `$0F` = 0,29 В | то же | `O2_InvalidSignal_InMiddleRange` |
+| `$C451` | `O2HIGH` | Немедленный выход на замкнутый контур: сигнал ДК выше | `$26` = 0,75 В | то же | `HandleO2Processing_MM`, `SCI_O2SensorVolts` … |
+| `$C452` | `O2LOW` | Немедленный выход на замкнутый контур: сигнал ДК ниже | `$0F` = 0,29 В | то же | `HandleO2Processing_MM`, `SCI_O2SensorVolts` … |
+| `$C453` | `O2MIDH` | Средняя зона сигнала ДК: верхний предел | `$1C` = 0,55 В | то же | `O2_UsingFeedback` |
+| `$C454` | `O2MIDL` | Средняя зона сигнала ДК: нижний предел | `$12` = 0,35 В | то же | `O2_UsingFeedback` |
+| `$C455` | `O2TIME` | Задержка выхода на замкнутый контур | `$0C` = 33 с | то же | `O2_InvalidSignal_InMiddleRange` |
+| `$C457` | `CLTEMP` | Температура ОЖ, с которой начинается отсчёт замкнутого контура | `$7A` = -6 °C | `$82` = 2 °C | `SecAirTest_CheckConditions`, `HandleO2Processing_MM` |
+| `$C458` | `CLTIME` | Время до замкнутого контура по температуре ОЖ при пуске (x 2,75 с) (x = `CoolantTemp`, °C) | 2→15, 10→13, 19→8, 27→8, 75→4 | то же | `HandleAmTimer_MM` |
+| `$C46B` | `O2LIMH` | Верхний предел кратковременной коррекции (со знаком) | `$7F` (127) | то же | `O2StoreFeedbackLimited` |
+| `$C46C` | `O2LIML` | Нижний предел кратковременной коррекции (со знаком) | `$80` (128) | то же | `O2StoreFeedbackLimited`, `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` |
+| `$C46D` | `BOOSTP` | MAP, выше которого без обогащения коррекция не уходит в обеднение | `$FF` = 104,6 кПа | то же | `O2_UsingFeedback` |
+| `$C46E` | `LC46E` | Сброс кратковременной коррекции: предел коррекции (со знаком) | `$DC` (220) | то же | `ClearO2SensorFeedbackCounterSigned_MM` |
+| `$C46F` | `LC46F` | Сброс кратковременной коррекции: изменение дросселя относительно среднего | `$0A` (10) | то же | `ClearO2SensorFeedbackCounterSigned_MM` |
+| `$C470` | `LC470` | Сброс кратковременной коррекции: MAP ближе этого к атмосферному давлению | `$19` = 10,3 кПа | то же | `ClearO2SensorFeedbackCounterSigned_MM` |
+| `$C471` | `LC471` | Сброс кратковременной коррекции: минимальная температура ОЖ | `$D2` = 82 °C | то же | `ClearO2SensorFeedbackCounterSigned_MM` |
+| `$C472` | `LC472` | Сброс кратковременной коррекции: скорость ниже | `$04` = 26 км/ч | то же | `ClearO2SensorFeedbackCounterSigned_MM` |
+| `$C473` | `LC473` | Сброс кратковременной коррекции: минимальное время работы | `$12` = 50 с | то же | `ClearO2SensorFeedbackCounterSigned_MM` |
+| `$C474` | `LC474` | Проверка выхода на замкнутый контур: температура ОЖ, которой надо достичь | `$90` = 16 °C | то же | `Set_ErrorBits_16_MM` |
+| `$C475` | `LC475` | Проверка выхода на замкнутый контур: отведённое время | `$DB` = 603 с | то же | `Set_ErrorBits_16_MM` |
+| `$C477` | `PRIRMP` | Первый шаг регулирования по ДК: ячейки по оборотам и MAP | `32 40 53 69 09 09 09 09 10 10 16 16 16 13 16 13 16 16 16 13 14 13 05 05` … | `2F 49 71 A8 02 05 02 05 05 0F 08 16 08 16 16 16 16 16 16 16 16 16 09 09` … | `WorkWithPrimaryRamp` |
+| `$C4A3` | `SECRMP` | Второй шаг регулирования по ДК (датчик долго на одной стороне): ячейки по оборотам и MAP | `32 40 53 69 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 02 FE` … | `2F 49 71 A8 03 FD 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 03 FD` … | `WorkWithSecondaryRamp` |
+| `$C4CF` | `AMTEMP` | Температура ОЖ, с которой начинается отсчёт до обучения | `$CD` = 77 °C | то же | `AMTimer_EngineRunning` |
+| `$C4D0` | `AMTPSW` | Время до обучения долговременной коррекции по температуре ОЖ (x 2,75 с) (x = `CoolantTemp`, °C) | 61→12, 77→22 | то же | `HandleAmTimer_MM`, `AMTimer_EngineRunning` |
+| `$C4DF` | `MP1` | Ячейки адаптации топлива: граница MAP 1 | `$59` = 36,5 кПа | то же | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
+| `$C4E0` | `MP2` | Ячейки адаптации топлива: граница MAP 2 | `$73` = 47,2 кПа | `$77` = 48,8 кПа | - |
+| `$C4E1` | `MP3` | Ячейки адаптации топлива: граница MAP 3 | `$A0` = 65,6 кПа | `$96` = 61,5 кПа | - |
+| `$C4E2` | `MP4` | Ячейки адаптации топлива: граница MAP 4 | `$B4` = 73,8 кПа | то же | - |
+| `$C4E3` | `MP5` | Ячейки адаптации топлива: граница MAP 5 | `$DC` = 90,2 кПа | `$DD` = 90,6 кПа | - |
+| `$C4E4` | `DLTMAP` | Ячейки адаптации: гистерезис границ MAP | `$04` = 1,6 кПа | `$06` = 2,5 кПа | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
+| `$C4E5` | `R1` | Ячейки адаптации: граница по оборотам | `$40` = 2048 об/мин | то же | `AdaptiveCell_SelectNotIdle` |
+| `$C4E6` | `DLTRPM` | Ячейки адаптации: гистерезис границы по оборотам | `$03` = 96 об/мин | то же | `AdaptiveCell_SelectNotIdle` |
+| `$C4E7` | `IDLOFS` | Ячейка холостого хода: допустимое превышение целевых оборотов | `$03` = 96 об/мин | то же | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
+| `$C4E8` | `HYTRPM` | Ячейка холостого хода: гистерезис | `$16` = 704 об/мин | то же | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
+| `$C4E9` | `CELCHG` | Ячейки адаптации: шаг изменения | `$01` (1) | то же | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4EA` | `AMUPDT` | Ячейки адаптации: событий между изменениями, дроссель открыт | `$09` (9) | то же | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4EB` | `AMUPDI` | Ячейки адаптации: событий между изменениями, дроссель закрыт | `$08` (8) | то же | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4EC` | `CALTHP` | Ячейки адаптации: наименьшая кратковременная коррекция для обучения, открытый дроссель или движение | `$09` (9) | то же | `O2_UsingFeedback` |
+| `$C4ED` | `CALTHN` | Ячейки адаптации: наименьшая кратковременная коррекция для обучения, холостой ход | `$09` (9) | то же | `O2_UsingFeedback` |
+| `$C4EE` | `MAPLIM` | Ячейки адаптации: MAP, выше которого обучения нет | `$FF` = 104,6 кПа | то же | `O2_UsingFeedback` |
+| `$C4EF` | `MAPDEC` | MAP, ниже которого нет обучения и коррекция удерживается; $FF выключает регулирование по ДК | `$21` = 13,5 кПа | `$29` = 16,8 кПа | `HandleO2Processing_MM`, `O2_UsingFeedback` |
+| `$C4F0` | `RPMLM2` | Ячейки адаптации: обороты, выше которых обучение прекращается | `$5E` = 3008 об/мин | то же | `O2_UsingFeedback` |
+| `$C4F1` | `RPMLIM` | Ячейки адаптации: обороты, выше которых обучение не возобновляется | `$59` = 2848 об/мин | то же | `O2_UsingFeedback` |
+| `$C4F2` | `PWMIN` | Ячейки адаптации: наименьшая длительность впрыска для обучения (x 4 мкс) | `$0113` (275) | то же | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4F4` | `AMLIMH` | Верхний предел долговременной коррекции (со знаком) | `$7F` (127) | то же | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4F5` | `AMLIML` | Нижний предел долговременной коррекции (со знаком) | `$80` (128) | то же | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4F6` | `LC4F6` | Плавный ввод коррекций цилиндров после пуска: температура ОЖ, ниже которой он работает | `$FF` = 127 °C | то же | `IncludeCylTrimWithAdaptiveCells` |
+| `$C4F7` | `LC4F7` | Плавный ввод коррекций цилиндров: шаг | `$00` (0) | то же | `IncludeCylTrimWithAdaptiveCells` |
+| `$C4F8` | `LC4F8` | Плавный ввод коррекций цилиндров: время шага | `$3F` (63) | то же | `CalculateSumOfAllFuelModifiers_MM`, `IncludeCylTrimWithAdaptiveCells` |
+
+<a id="sC4F9"></a>
+
+## Поправка наполнения, обогащение при детонации
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$C4F9` | `PEFMUL` | Поправка наполнения по MAP (x = `EngineRpm_HB`, об/мин) | 512→0, 672→12, 1568→16, 2592→18, 3616→20 | 608→0, 672→8, 768→18, 3616→18, 5184→29 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C510` | `PEFTBL` | Поправка наполнения по оборотам (x = `EngineRpm_HB`, об/мин) | 8160→255 | то же | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C51F` | `KNNRCH` | Обогащение при детонации: множитель на отскок УОЗ | `$4D` (77) | `$00` (0) | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$C520` | `MAXKNR` | Обогащение при детонации: наибольшее значение | `$33` (51) | `$80` (128) | `CalculateInjectorPulsewidthForEngineRunning` |
+
+<a id="sC522"></a>
+
+## Отсечка топлива и ограничители
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$C522` | `MPSHFT` | Отсечка по наддуву с задержкой: избыточное давление | `$FF` = 104,6 кПа | то же | `Cutout_BeginOverboostTimerCountdown`, `Cutout_BeginOverboostTimerCountdownAgain` |
+| `$C523` | `MPSHFA` | Немедленная отсечка по наддуву: прибавка к MPSHFT | `$09` = 3,7 кПа | то же | `Cutout_BeginOverboostTimerCountdown`, `Cutout_BeginOverboostTimerCountdownAgain` |
+| `$C524` | `TRNTIM` | Задержка отсечки по наддуву | `$2E` (46) | то же | `Cutout_BeginOverboostTimerCountdown`, `Cutout_BeginOverboostTimerCountdownAgain` |
+| `$C525` | `LMPSHF` | Отсечка по наддуву при неисправном вестгейте. Программой не читается | `$4F` = 32,4 кПа | то же | - |
+| `$C527` | `DFRPM2` | Отсечка при замедлении: обороты выше | `$35` = 1696 об/мин | то же | `Cutout_CheckMPHLimitingValues` |
+| `$C528` | `DFS20M` | Отсечка при замедлении: скорость выше | `$14` = 16 км/ч | `$28` = 32 км/ч | `Cutout_CheckMPHLimitingValues` |
+| `$C529` | `DFS20L` | Конец отсечки при замедлении: скорость ниже | `$07` = 6 км/ч | `$0A` = 8 км/ч | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
+| `$C52A` | `DFSTMH` | Отсечка при замедлении: температура ОЖ выше | `$84` = 4 °C | то же | `Cutout_CheckMPHLimitingValues` |
+| `$C52B` | `DFSTML` | Конец отсечки при замедлении: температура ОЖ ниже | `$82` = 2 °C | то же | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
+| `$C52C` | `DFSTMRH` | Отсечка при замедлении: минимальное время работы | `$0C` = 33 с | то же | `Cutout_CheckMPHLimitingValues` |
+| `$C52D` | `DFSMPH` | Отсечка при замедлении: MAP не выше | `$A2` = 66,4 кПа | то же | `Cutout_CheckMPHLimitingValues` |
+| `$C52E` | `DFSMPL` | Конец отсечки при замедлении: MAP выше | `$A8` = 68,9 кПа | то же | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
+| `$C52F` | `DFRPM1` | Конец отсечки при замедлении: обороты по температуре ОЖ (x = `CoolantTemp`, °C) | -1→31, 38→28 | то же | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
+| `$C53E` | `DFRPMX` | Конец отсечки при замедлении: обороты по нагрузке генератора (x = `AlternatorLoadFiltered`) | 80→28, 255→31 | то же | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
+| `$C549` | `LC549` | Возврат топлива после отсечки: номер рисунка цилиндров по превышению оборотов | 26→0, 22→1, 17→2, 13→4, 8→5 | 27→0, 22→1, 17→2, 13→4 | `CrankInterrupt_HandleCamSensorRisingEdgeA`, `CylinderCutPattern` |
+| `$C554` | `LC554` | Возврат топлива после отсечки: номер рисунка цилиндров по числу событий после возврата | 120→0, 100→1, 70→2, 43→4, 12→5 | 76→0, 64→1, 52→3, 44→4, 12→5 | `CrankInterrupt_HandleCamSensorRisingEdgeA`, `CylinderCutPattern` |
+| `$C55F` | `LC55F` | Возврат топлива после отсечки: число пропусков для каждого рисунка | `01 13 11 32 31 10 01 00 00 00` | то же | `CrankInterrupt_HandleCamSensorRisingEdgeA`, `CylinderCutPattern` |
+| `$C569` | `SPDLMH` | Ограничитель скорости: скорость отсечки | `$FE` = 409 км/ч | `$94` = 238 км/ч | `Cutout_CheckRevLimitingValues` |
+| `$C56A` | `SPDLML` | Ограничитель скорости: скорость возврата топлива | `$FC` = 405 км/ч | `$93` = 237 км/ч | `Cutout_DetermineLimpModeCutoutRPM` |
+| `$C56B` | `SPDRPM` | Ограничитель скорости работает выше этих оборотов | `$FE` = 8128 об/мин | `$BB` = 5984 об/мин | `Cutout_CheckRevLimitingValues` |
+| `$C56C` | `SPDRPM2` | Ограничитель скорости снимается ниже этих оборотов | `$FD` = 8096 об/мин | `$BA` = 5952 об/мин | `Cutout_DetermineLimpModeCutoutRPM` |
+| `$C56D` | `REVLMT` | Ограничитель оборотов при отказе MAP и открытом дросселе: возврат топлива | `$FE` = 8128 об/мин | то же | `Cutout_DetermineLimpModeCutoutRPM` |
+| `$C56E` | `REVLMT2` | Ограничитель оборотов при отказе MAP и открытом дросселе: отсечка | `$FF` = 8160 об/мин | то же | `Cutout_CheckRevLimiters` |
+| `$C56F` | `REVLMT3` | Ограничитель оборотов при большой нагрузке или отказе ДПДЗ: возврат топлива | `$FF` = 8160 об/мин | `$E1` = 7200 об/мин | `Cutout_DetermineLimpModeCutoutRPM` |
+| `$C570` | `REVLMT4` | Ограничитель оборотов при большой нагрузке или отказе ДПДЗ: отсечка | `$FF` = 8160 об/мин | `$E0` = 7168 об/мин | `Cutout_CheckRevLimiters`, `TPSandMAP_OK` … |
+| `$C571` | `REVLMT5` | Обычный ограничитель оборотов: возврат топлива | `$EF` = 7648 об/мин | `$E1` = 7200 об/мин | `Cutout_DetermineLimpModeCutoutRPM` |
+| `$C572` | `REVLMT6` | Обычный ограничитель оборотов: отсечка | `$F0` = 7680 об/мин | `$E0` = 7168 об/мин | `CalculateMaxRPMxMaxMAPFraction_MM`, `Cutout_ThrottleSensorOK` … |
+| `$C573` | `THRTHR` | Открытие дросселя, выше которого при отказе MAP действует аварийный ограничитель | `$21` = 0,65 В | то же | `Cutout_CheckRevLimiters`, `Cutout_DetermineLimpModeCutoutRPM` |
+| `$C574` | `RVLSPD` | Скорость, ниже которой при отказе ДПДЗ действует ограничитель большой нагрузки | `$02` = 2 км/ч | `$00` = 0 км/ч | `Cutout_CheckRevLimiters`, `Cutout_DetermineLimpModeCutoutRPM` … |
+| `$C575` | `DCLMER` | Отсечка на закрытом дросселе: минимальное время работы | `$02` = 6 с | то же | `DecideToUseDecelFuelCut` |
+| `$C576` | `DCLMCT` | Отсечка на закрытом дросселе: минимальная температура ОЖ | `$D2` = 82 °C | то же | `DecideToUseDecelFuelCut` |
+| `$C577` | `DCLRPH` | Отсечка на закрытом дросселе: обороты включения | `$2C` = 1408 об/мин | то же | `DecideToUseDecelFuelCut` |
+| `$C578` | `DCLRPL` | Отсечка на закрытом дросселе: обороты выключения | `$0B` = 352 об/мин | `$15` = 672 об/мин | `DecideToUseDecelFuelCut` |
+| `$C57A` | `COMNRP` | Отсечка на закрытом дросселе: наименьшее превышение целевых оборотов | `$2C` = 1408 об/мин | то же | `Cutout_SpeedIsBelow128Mph` |
+| `$C57B` | `DFRPM1` | Конец отсечки на закрытом дросселе: превышение целевых оборотов | `$0D` = 416 об/мин | `$17` = 736 об/мин | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
+| `$C57C` | `LC57C` | Задержка регулятора холостого хода после закрытия дросселя, низкие обороты | `$48` (72) | `$18` (24) | `CheckThrottle_AtIdle` |
+| `$C57D` | `DLYTM3` | Задержка регулятора холостого хода после закрытия дросселя, обороты выше DLYRPM | `$20` (32) | то же | `CheckThrottle_AtIdle` |
+| `$C57E` | `DLYRPM` | Порог оборотов для задержки DLYTM3 | `$5E` = 3008 об/мин | то же | `CheckThrottle_AtIdle` |
+| `$C57F` | `LC57F` | Задержка муфты кондиционера после отсечки | `$00` (0) | то же | `DecideToUseDecelFuelCut` |
+
+<a id="sC580"></a>
+
+## Холостой ход и клапан РХХ
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$C580` | `LC580` | Положение РХХ при включении зажигания, двигатель стоит | `$80` = 128 шагов | то же | `AisState0_EngineStopped` |
+| `$C581` | `LC581` | РХХ: обороты, ниже которых считается, что идёт прокрутка | `$00` = 0 об/мин | то же | `ControlAIS_MM`, `AisState0_EngineStopped` |
+| `$C582` | `LC582` | Задержка регулятора холостого хода, загружаемая при прокрутке | `$4A` (74) | `$44` (68) | `CrankFuel_ToCommonEnd` |
+| `$C583` | `AISTRT` | Положение РХХ при пуске по температуре ОЖ (x = `CoolantTemp`, °C) | -23→150, -9→99, 18→55, 38→40 | то же | `AisState1_Cranking` |
+| `$C59A` | `TIMED2` | Целевые обороты: добавка по времени после пуска (x = `KeyOnOrEngineRunningTime`, с) | 30→13, 61→0 | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5A5` | `AISPN` | Целевые обороты холостого хода по температуре ОЖ, P/N или механика (x 8 об/мин) (x = `CoolantTemp`, °C) | -18→138, -1→113, 26→105 | -18→125, -1→113, 29→105 | `CalculateTargetIdleSpeed_MM` |
+| `$C5B0` | `AISCLD` | Целевые обороты холостого хода по температуре ОЖ, передача включена (x 8 об/мин) (x = `CoolantTemp`, °C) | 127→105 | -18→137, -1→125, 77→76 | `CalculateTargetIdleSpeed_MM` |
+| `$C5BB` | `LC5BB` | Целевые обороты по температуре впуска, P/N, повышенный холостой ход (x = `ChargeTemp`, °C) | 4→119, 16→105 | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5C6` | `LC5C6` | Целевые обороты по температуре впуска, передача включена, повышенный холостой ход (x = `ChargeTemp`, °C) | 4→119, 16→105 | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5D1` | `LC5D1` | Обычный (пониженный) холостой ход: температура впуска ниже | `$D2` = 82 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5D2` | `LC5D2` | Обычный холостой ход в движении: температура впуска ниже | `$A6` = 38 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5D3` | `LC5D3` | Обычный холостой ход: минимальное время работы | `$16` = 61 с | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5D4` | `LC5D4` | Обычный холостой ход: время после выключения кондиционера | `$16` (22) | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5D5` | `LC5D5` | Обычный холостой ход: время после нагрузки ГУР | `$16` (22) | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5D6` | `LC5D6` | Опции: бит 2 обработка ДК на холостом ходу, бит 3 не отключать муфту кондиционера при замедлении | `$07` | то же | `DecideToUseDecelFuelCut`, `HandleO2Processing_MM` |
+| `$C5D7` | `LC5D7` | Повышение холостого хода при слабой батарее: время | `$41` (65) | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5D8` | `LC5D8` | Обычный холостой ход: минимальное напряжение батареи | `$CA` = 12,6 В | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5D9` | `LC5D9` | Обычный холостой ход: наибольшая скважность генератора | `$99` = 60 % | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5DA` | `LC5DA` | Повышенный холостой ход: температура воздуха выше, включение | `$8A` = 10 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5DB` | `LC5DB` | Повышенный холостой ход: температура воздуха выше, выключение | `$90` = 16 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5DC` | `LC5DC` | Повышенный холостой ход: температура воздуха ниже, включение | `$B1` = 49 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5DD` | `LC5DD` | Повышенный холостой ход: температура воздуха ниже, выключение | `$A6` = 38 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5DE` | `LC5DE` | Повышенный холостой ход: порог ОЖ A, включение | `$C2` = 66 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5DF` | `LC5DF` | Повышенный холостой ход: порог ОЖ A, выключение | `$C6` = 70 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5E0` | `LC5E0` | Повышенный холостой ход: порог ОЖ B, включение | `$EE` = 110 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5E1` | `LC5E1` | Повышенный холостой ход: порог ОЖ B, выключение | `$E0` = 96 °C | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5E2` | `LC5E2` | Кондиционер: минимальные обороты для включения | `$18` = 768 об/мин | то же | `AcState3_7_Off` |
+| `$C5E3` | `LC5E3` | Обычный холостой ход: скорость, ниже которой температура впуска не проверяется | `$26` = 245 км/ч | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5E4` | `LC5E4` | Обычный холостой ход только после этого пробега (запись одометра в EEPROM, 8,192 мили на единицу). $FF00 = никогда | `$FF00` (65280) | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5E6` | `LC5E6` | Обычный холостой ход: допустимое отставание напряжения батареи от целевого | `$05` = 0,3 В | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5E7` | `LC5E7` | Обычный холостой ход: минимальное атмосферное давление. $FF = никогда | `$FF` = 104,6 кПа | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5E8` | `LC5E8` | Минимум целевых оборотов повышенного холостого хода, передача включена | `$69` = 840 об/мин | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5E9` | `LC5E9` | Минимум целевых оборотов повышенного холостого хода, P/N | `$69` = 840 об/мин | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5EA` | `LC5EA` | Минимум целевых оборотов, когда коробка сообщает состояние 2 | `$69` = 840 об/мин | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5EB` | `LC5EB` | Минимум целевых оборотов по запросу коробки | `$69` = 840 об/мин | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C5EC` | `ICCNT1` | Переход в P/N: время удержания холостого хода по температуре ОЖ (x = `CoolantTemp`, °C) | -7→47, 4→23, 13→10 | то же | `UpdateGearSwitch_MM` |
+| `$C5FB` | `ICCNT5` | Включение передачи: время удержания холостого хода по температуре ОЖ (x = `CoolantTemp`, °C) | -29→16, -7→12, 13→5 | то же | `UpdateGearSwitch_MM` |
+| `$C60A` | `ADCINT` | Смена передачи: время удержания шага РХХ и УОЗ по температуре ОЖ (x = `CoolantTemp`, °C) | -29→23, -7→12, 13→6 | то же | `UpdateGearSwitch_MM` |
+| `$C619` | `LC619` | Уменьшение шагов РХХ в P/N, по температуре ОЖ (x = `CoolantTemp`, °C) | -12→236, 13→240, 72→0 | то же | `AisLoadStep_GearOff` |
+| `$C628` | `LC628` | Добавка шагов РХХ при включённой передаче, по температуре ОЖ (x = `CoolantTemp`, °C) | -29→70, -1→40, 13→28, 72→4 | то же | `AisLoadStep_GearOn` |
+| `$C637` | `ACTMP` | Открытый дроссель: температура ОЖ, выше которой шаги на кондиционер берутся из кривой LC6AC | `$A6` = 38 °C | то же | `CalculateAisOpenThrottlePosition` |
+| `$C638` | `DLYOF1` | Открытый дроссель: темп закрытия РХХ (маска счётчика цикла) | `$07` | то же | `AisOpenThrottle_ScaleAndStore` |
+| `$C639` | `ADDAIS` | Открытый дроссель: шаги РХХ по времени после пуска (x = `KeyOnOrEngineRunningTime`, с) | 702→0 | то же | `CalculateAisOpenThrottlePosition` |
+| `$C64C` | `CLDPOS` | Открытый дроссель: наименьшее положение РХХ по температуре ОЖ (x = `CoolantTemp`, °C) | -29→80, -23→63, -12→55, -1→52, 27→37, 71→5 | -29→80, -23→57, -12→44, 4→28, 49→10, 71→2 | `CalculateAisOpenThrottlePosition`, `UpdateIdleRpmDelta` |
+| `$C663` | `THRPOS` | Открытый дроссель: положение РХХ по открытию дросселя (x = `TPSOverMINTHR`, В) | 0,04→0, 0,08→4 | то же | `CalculateAisOpenThrottlePosition` |
+| `$C672` | `BARAIS` | Высотная поправка положения РХХ (x = `EngineRpm_HB`, об/мин) | 5728→38, 6400→0 | то же | `ControlAIS_MM`, `StoreMAPVoltsAndCalcMAPValue` |
+| `$C681` | `LC681` | Кривая порога открытия дросселя для смены состояния РХХ (x = `TPSOverMINTHR`, В) | 5,00→255 | то же | `SelectAisStateA`, `SelectAisStateB` |
+| `$C690` | `LC690` | Открытый дроссель: положение РХХ по скорости и оборотам | 5 x 5 | 5 x 5 | `CalculateAisOpenThrottlePosition` |
+| `$C6AC` | `ACCTBL` | Открытый дроссель: шаги РХХ на кондиционер по скорости (x = `VehicleSpeedScaled`, км/ч) | 32→26, 48→31, 80→40, 113→47 | 0→47, 48→37, 80→55, 97→72, 113→55 | `CalculateAisOpenThrottlePosition`, `AisLoadStep_BySpeed` |
+| `$C6BF` | `PERKCK` | Открытый дроссель: доля шагов на кондиционер, пока муфта ещё не включена | `$FF` = 100 % | `$C0` = 75 % | `CalculateAisOpenThrottlePosition` |
+| `$C6C0` | `OFFPER2` | Доля шагов, снимаемая сразу при отключении муфты | `$6F` = 43 % | `$70` = 44 % | `AisLoadStep_BySpeed` |
+| `$C6C1` | `AMBAIS` | Начальное выученное значение шага кондиционера по температуре воздуха (x = `AmbientAirTemp`, °C) | 0→16, 41→24, 66→38 | 26→16, 35→30, 71→35 | `StoreMAPVoltsAndCalcMAPValue` |
+| `$C6CC` | `LC6CC` | Регулятор холостого хода: вес фильтра изменения оборотов, 0 = без фильтра | `$40` = 25 % | `$26` = 15 % | `UpdateIdleRpmDelta` |
+| `$C6CD` | `LC6CD` | Регулятор холостого хода: член ошибки по отклонению оборотов, P/N (x = `IdleRpmErrorIndex`) | 54→157, 64→128, 80→90, 92→77, 111→65, 219→23, 255→0 | 54→178, 64→128, 74→78, 92→65, 111→23 | `UpdateIdleRpmDelta` |
+| `$C6EC` | `LC6EC` | Регулятор холостого хода: член ошибки по отклонению оборотов, передача включена (x = `IdleRpmErrorIndex`) | 48→159, 64→128, 80→97, 87→25, 89→0 | 36→206, 48→180, 64→128, 80→116, 92→81, 111→63, 189→26, 205→11 | `UpdateIdleRpmDelta` |
+| `$C70B` | `LC70B` | Регулятор холостого хода: порог накопленной ошибки по температуре ОЖ (x = `CoolantTemp`, °C) | 21→39, 49→34, 77→0 | 49→31, 77→0 | `UpdateIdleRpmDelta` |
+| `$C71A` | `LC71A` | Регулятор холостого хода: порог накопленной ошибки по MAP (x = `CoolantTemp`, °C) | -80→127, -63→94, 2→94, 34→63 | -63→127, 2→94, 34→63 | `UpdateIdleRpmDelta` |
+| `$C729` | `LC729` | Регулятор холостого хода, открытие: шаги по управляющему значению (x = `EngineIdleIncrDecrBit7`) | 96→7, 97→1, 126→1, 127→0 | `04 60 05 00 00 61 01 00 00 7E 01 00 00 78 00` | `UpdateIdleRpmDelta` |
+| `$C738` | `LC738` | Регулятор холостого хода, открытие: множитель по отклонению оборотов (x = `IdleRpmErrorIndex`) | 88→255, 100→128 | то же | `UpdateIdleRpmDelta` |
+| `$C747` | `LC747` | Регулятор холостого хода, закрытие: шаги по управляющему значению (x = `EngineIdleIncrDecrBit7`) | 128→0, 130→1, 160→1, 240→1 | 128→0, 136→1 | `UpdateIdleRpmDelta` |
+| `$C756` | `LC756` | Регулятор холостого хода, закрытие: множитель по отклонению оборотов (x = `IdleRpmErrorIndex`) | 51→128, 58→255, 139→255, 189→128 | то же | `UpdateIdleRpmDelta` |
+| `$C765` | `LC765` | Обучение шага кондиционера: сколько должен работать компрессор (x 32 прохода) | `$01` (1) | `$01` (1) | `IdleAirLearning_ClosedThrottle` |
+| `$C769` | `DCALRT` | Темп обучения шага кондиционера (маска счётчика цикла) | `$7F` | то же | `IdleAirLearning_ClosedThrottle` |
+| `$C76D` | `LC76D` | Дроссель закрыт: шаги при включении реле вентилятора A | `$08` = 8 шагов | `$0A` = 10 шагов | `AisLoadStep_FanA_On_Closed` |
+| `$C76E` | `LC76E` | Дроссель закрыт: шаги при включении реле вентилятора B | `$08` = 8 шагов | `$0A` = 10 шагов | `AisLoadStep_FanB_On_Closed` |
+| `$C76F` | `LC76F` | Дроссель закрыт: шаги при включении обоих реле | `$08` = 8 шагов | `$00` = 0 шагов | `AisLoadStep_FanAB_On_Closed` |
+| `$C770` | `LC770` | Дроссель закрыт: шаги при переходе с высокой ступени на низкую | `$08` = 8 шагов | `$00` = 0 шагов | `AisLoadStep_FanDown_C770` |
+| `$C771` | `LC771` | Дроссель закрыт: шаги при выключении вентилятора, вторая ступень | `$07` = 7 шагов | `$05` = 5 шагов | `AisLoadStep_FanOff_C771` |
+| `$C772` | `LC772` | Дроссель закрыт: шаги при выключении вентилятора, первая ступень | `$07` = 7 шагов | `$05` = 5 шагов | `AisLoadStep_FanOff_C772` |
+| `$C773` | `LC773` | Дроссель открыт: шаги при включении реле вентилятора A | `$08` = 8 шагов | `$03` = 3 шагов | `AisLoadStep_FanA_On` |
+| `$C774` | `LC774` | Дроссель открыт: шаги при включении реле вентилятора B | `$08` = 8 шагов | `$03` = 3 шагов | `AisLoadStep_FanB_On` |
+| `$C775` | `LC775` | Дроссель открыт: шаги при включении обоих реле | `$08` = 8 шагов | `$03` = 3 шагов | `AisLoadStep_FanAB_On` |
+| `$C776` | `LC776` | Дроссель открыт: шаги при переходе с высокой ступени на низкую | `$08` = 8 шагов | `$03` = 3 шагов | `AisLoadStep_FanDown_C776` |
+| `$C777` | `LC777` | Дроссель открыт: шаги при выключении вентилятора, вторая ступень | `$07` = 7 шагов | `$03` = 3 шагов | `AisLoadStep_FanOff_C777` |
+| `$C778` | `LC778` | Дроссель открыт: шаги при выключении вентилятора, первая ступень | `$07` = 7 шагов | `$03` = 3 шагов | `AisLoadStep_FanOff_C778` |
+| `$C779` | `AISINC` | Нагрузка ГУР: добавка к опорному положению РХХ при обучении | `$02` = 2 шагов | то же | `IdleAirLearning_ClosedThrottle` |
+| `$C77A` | `LC77A` | Дроссель закрыт: шаги при появлении нагрузки ГУР | `$0D` = 13 шагов | `$0B` = 11 шагов | `UpdateIdleRpmDelta`, `AisLoadStep_PowerSteeringOn` |
+| `$C77B` | `LC77B` | Дроссель закрыт: шаги при снятии нагрузки ГУР | `$09` = 9 шагов | `$07` = 7 шагов | `AisLoadStep_PowerSteeringOff` |
+| `$C77C` | `LC77C` | Шаги нагрузки даются сразу ниже этих оборотов | `$1E` = 960 об/мин | то же | `AisState13_ClosedThrottle`, `AisState14_SpeedControl` |
+| `$C77D` | `LC77D` | Дроссель закрыт: шаги кондиционера по выученному значению AISACCompensation (x = `AISACCompensation`) | 10→26, 33→37, 49→47 | 10→15, 33→37, 49→47 | `UpdateIdleRpmDelta`, `AisLoadStep_AcOn` … |
+| `$C78C` | `LC78C` | Дроссель закрыт: шаги при выключении кондиционера по выученному значению (x = `AISACCompensation`) | 16→16, 33→27, 49→37 | 10→14, 33→21, 49→33 | `AisLoadStep_AcOff` |
+| `$C79F` | `LC79F` | Вес фильтра нагрузки генератора | `$40` = 25 % | то же | `TurnAlternatorOff` |
+| `$C7A0` | `LC7A0` | Шаги РХХ по нагрузке генератора (x = `AisAlternatorLoadSteps`) | 24→0, 36→22, 44→31 | то же | `CalculateAisOpenThrottlePosition`, `IdleAirLearning_ClosedThrottle` |
+| `$C7AF` | `LC7AF` | Нагрузка генератора в шагах по скважности и оборотам | 5 x 5 | 5 x 5 | `ControlAIS_MM` |
+| `$C7CB` | `DAACF` | Опорный MAP при замедлении: добавка на кондиционер (x = `AISACCompensation`) | 21→18, 42→24 | то же | `CalculateDecelMapReference` |
+| `$C7DA` | `LC7DA` | Опорный MAP при замедлении: добавка на ГУР | `$00` (0) | то же | `CalculateDecelMapReference` |
+| `$C7DB` | `DANOM2` | Базовое значение воздуха холостого хода, обычный холостой ход | `$2B` (43) | `$14` (20) | `CalculateAisPosition1`, `CalculateDecelMapReference` … |
+| `$C7DC` | `LC7DC` | Базовое значение воздуха холостого хода, когда коробка сообщает нагрузку | `$2B` (43) | `$14` (20) | `CalculateDecelMapReference`, `CalculateAisPosition2` |
+| `$C7DD` | `DANOM` | Базовое значение воздуха холостого хода, повышенный холостой ход | `$2B` (43) | `$18` (24) | `CalculateAisPosition1`, `CalculateDecelMapReference` … |
+| `$C7DE` | `TIMEDC` | Опорный MAP при замедлении: добавка по времени после пуска (x = `KeyOnOrEngineRunningTime`, с) | 30→4, 61→0 | то же | `CalculateDecelMapReference`, `CalculateAisPosition2` |
+| `$C7ED` | `TEMPDC` | Опорный MAP при замедлении: добавка по температуре ОЖ (x = `CoolantTemp`, °C) | -29→80, -23→54, -12→27, 16→19, 32→11, 60→4, 79→0 | -29→80, -23→54, -12→26, 16→18, 32→9, 60→4, 79→0 | `CalculateDecelMapReference`, `CalculateAisPosition2` |
+| `$C808` | `MAPFLR` | Опорный MAP при замедлении: добавка по оборотам (x = `CoolantTemp`, °C) | -97→1, -90→3 | то же | `CalculateDecelMapReference` |
+| `$C81B` | `MPTEMP` | Опорный MAP при замедлении: множитель по температуре ОЖ (x = `CoolantTemp`, °C) | 127→255 | то же | `CalculateDecelMapReference` |
+| `$C82A` | `BARFLR` | Опорный MAP при замедлении: поправка по атмосферному давлению (x = `BaroPressure`, кПа) | 104,6→0 | то же | `CalculateDecelMapReference` |
+| `$C839` | `DCLMIN` | Наименьший опорный MAP при замедлении | `$1A` = 10,7 кПа | `$1E` = 12,3 кПа | `CalculateDecelMapReference`, `CalculateAisPosition2` |
+| `$C83A` | `LC83A` | MAP, ниже которого регулирование при замедлении останавливается | `$1A` = 10,7 кПа | `$1E` = 12,3 кПа | `AisLoadStep_AcOff`, `AdjustAisToDecelMapReference` |
+| `$C83B` | `DLYTIM` | Задержка регулятора холостого хода после закрытия дросселя в движении | `$15` (21) | `$20` (32) | `CheckThrottle_AtIdle` |
+| `$C83C` | `LC83C` | Задержка регулятора холостого хода начинает считаться, когда обороты близки к целевым на это значение | `$06` (6) | то же | `ControlCruiseServo1_MM` |
+| `$C83D` | `LC83D` | Задержка перед слежением РХХ за MAP при замедлении | `$10` (16) | то же | `AIS_Init00DF` |
+| `$C83E` | `LC83E` | Замедление: наименьшее время между движениями РХХ, быстрая фаза | `$15` (21) | `$10` (16) | `AdjustAisToDecelMapReference` |
+| `$C83F` | `LC83F` | Замедление: наименьшее время между движениями РХХ, медленная фаза | `$09` (9) | то же | `AdjustAisToDecelMapReference` |
+| `$C840` | `LC840` | Замедление, быстрая фаза: шаги закрытия по превышению MAP (x = разность MAP) | 4→0, 16→254 | 4→0, 16→255 | `AdjustAisToDecelMapReference` |
+| `$C84F` | `LC84F` | Замедление, быстрая фаза: шаги открытия по недостатку MAP (x = разность MAP) | 2→0, 23→5 | то же | `AdjustAisToDecelMapReference` |
+| `$C85E` | `LC85E` | Замедление, медленная фаза: шаги закрытия по превышению MAP (x = разность MAP) | 6→0, 8→255, 16→252, 32→248 | 6→0, 8→250 | `AdjustAisToDecelMapReference` |
+| `$C86D` | `LC86D` | Замедление, медленная фаза: шаги открытия по недостатку MAP (x = разность MAP) | 4→0, 12→5, 32→7 | 2→0, 12→5, 32→7 | `AdjustAisToDecelMapReference` |
+| `$C87C` | `LC87C` | Замедление: падение оборотов, включающее быструю фазу | `$7F` (127) | то же | `AdjustAisToDecelMapReference` |
+| `$C87D` | `AISMPH` | Холостой ход в движении, механика: наибольшая скорость | `$EC` = 190 км/ч | то же | `ControlCruiseServo1_MM` |
+| `$C87E` | `RPMDLT` | Холостой ход в движении: превышение целевых оборотов, повышенный холостой ход | `$0820` = 260 об/мин | `$0960` = 300 об/мин | `ControlCruiseServo1_MM` |
+| `$C880` | `LC880` | Холостой ход в движении: превышение целевых оборотов, обычный холостой ход | `$0820` = 260 об/мин | `$0C80` = 400 об/мин | `ControlCruiseServo1_MM` |
+| `$C882` | `ISPDCY` | Холостой ход в движении: шаг снижения целевых оборотов | `$08` (8) | `$01` (1) | `CalculateTargetIdleSpeed_MM` |
+| `$C883` | `DECAIS` | Холостой ход в движении: темп этого шага (маска счётчика цикла) | `$07` | `$03` | `CalculateTargetIdleSpeed_MM` |
+| `$C884` | `LC884` | Холостой ход в движении: наибольшее положение РХХ выше опорного | `$2A` = 42 шагов | то же | `UpdateIdleRpmDelta` |
+| `$C885` | `LC885` | Холостой ход в движении: наименьшее положение РХХ ниже опорного | `$00` = 0 шагов | то же | `UpdateIdleRpmDelta` |
+| `$C886` | `LC886` | Холостой ход в движении: добавка к целевым оборотам, повышенный холостой ход | `$07` = 56 об/мин | то же | `CalculateTargetIdleSpeed_MM` |
+| `$C887` | `LC887` | Холостой ход в движении: добавка к целевым оборотам, обычный холостой ход | `$07` = 56 об/мин | `$1A` = 208 об/мин | `CalculateTargetIdleSpeed_MM` |
+| `$C888` | `MPHREF` | Скорость, разделяющая режимы замедления и холостого хода | `$07` = 6 км/ч | то же | `SecAirTest_CheckConditions`, `ControlCruiseServo1_MM` … |
+| `$C889` | `LC889` | Минимальное напряжение батареи для движения РХХ | `$71` = 7,1 В | то же | `AisDriveRoutine` |
+| `$C88A` | `AISHLM` | Наибольшее положение РХХ | `$96` = 150 шагов | то же | `AisPosition_ScaleAndStore`, `AisOpenThrottle_ScaleAndStore` … |
+| `$C88B` | `CALPOS` | Опорное положение РХХ на холостом ходу | `$1A` = 26 шагов | то же | `AisState1_Cranking`, `CalculateAisOpenThrottlePosition` … |
+| `$C88D` | `LC88D` | Опорное положение РХХ для обучения, повышенный холостой ход | `$20` = 32 шагов | то же | `IdleAirLearning_ClosedThrottle` |
+| `$C88E` | `CALRAT` | Темп подстройки положения РХХ при обучении (маска счётчика цикла) | `$07` | то же | `IdleAirLearning_ClosedThrottle` |
+| `$C88F` | `DATHOT` | Обучение воздуха холостого хода: минимальная температура ОЖ | `$CA` = 74 °C | то же | `IdleAirLearning_ClosedThrottle` |
+| `$C890` | `DADRPM` | Обучение воздуха холостого хода: наибольшее отклонение оборотов | `$02` (2) | то же | `IdleAirLearning_ClosedThrottle` |
+| `$C891` | `DCALTM` | Обучение воздуха холостого хода: минимальное время работы | `$16` = 61 с | то же | `IdleAirLearning_ClosedThrottle` |
+| `$C892` | `LC892` | Темп обучения воздуха холостого хода (маска счётчика цикла) | `$3F` | то же | `IdleAirLearning_ClosedThrottle` |
+
+<a id="sC893"></a>
+
+## Вентилятор радиатора и кондиционер
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$C893` | `FANTMP1` | Зона 3 вентилятора по ОЖ (высокая ступень): включение | `$D7` = 87 °C | `$E8` = 104 °C | - |
+| `$C894` | `FANTMP2` | Зона 3 вентилятора по ОЖ (высокая ступень): выключение | `$D3` = 83 °C | `$E3` = 99 °C | - |
+| `$C895` | `FANTMP3` | Зона 2 вентилятора по ОЖ: включение | `$D7` = 87 °C | `$E3` = 99 °C | - |
+| `$C896` | `FANTMP4` | Зона 2 вентилятора по ОЖ: выключение | `$D3` = 83 °C | `$DD` = 93 °C | - |
+| `$C897` | `FANTMP5` | Зона 1 вентилятора по ОЖ: включение | `$DD` = 93 °C | `$E3` = 99 °C | - |
+| `$C898` | `FANTMP6` | Зона 1 вентилятора по ОЖ: выключение | `$D7` = 87 °C | `$DD` = 93 °C | - |
+| `$C8A1` | `LC8A1` | Время установления вентилятора, только реле A (x 43 мс) | `$10` (16) | то же | `FanState5_21_RelayA` |
+| `$C8A2` | `LC8A2` | Время установления вентилятора, оба реле выключены | `$10` (16) | то же | `FanState1_17_Off` |
+| `$C8A3` | `LC8A3` | Время установления вентилятора, оба реле включены | `$10` (16) | то же | `FanState9_25_RelayAB` |
+| `$C8A4` | `LC8A4` | Время установления вентилятора, только реле B | `$10` (16) | то же | `FanState13_29_RelayB` |
+| `$C8B1` | `LC8B1` | Время установления после включения муфты кондиционера | `$10` (16) | то же | `AcState9_13_ClutchOn` |
+| `$C8B2` | `LC8B2` | Вентилятор: температура ОЖ, выше которой нагрузка двигателя не учитывается | `$F1` = 113 °C | то же | `FanState19_OffRunning`, `FanState23_RelayA_Running` … |
+| `$C8B3` | `LC8B3` | Вентилятор не включается при открытии дросселя больше этого | `$4D` = 1,51 В | то же | `FanState23_RelayA_Running`, `FanState27_RelayAB_Running` … |
+| `$C8B4` | `LC8B4` | Отключение вентилятора на полном дросселе: скорость ниже | `$0300` = 19 км/ч | то же | `FanState23_RelayA_Running`, `FanState27_RelayAB_Running` … |
+| `$C8B6` | `LC8B6` | Задержка вентилятора на малой скорости: предел времени | `$06` (6) | то же | `FanState19_OffRunning` |
+| `$C8B7` | `LC8B7` | Задержка вентилятора: предел оборотов | `$6D` = 3488 об/мин | то же | `FanState19_OffRunning`, `FanState23_RelayA_Running` … |
+| `$C8B8` | `LC8B8` | Задержка вентилятора: предел дросселя | `$38` = 1,10 В | то же | `FanState19_OffRunning` |
+| `$C8B9` | `LC8B9` | Задержка вентилятора: предел скорости | `$0500` = 32 км/ч | то же | `FanState19_OffRunning`, `FanState23_RelayA_Running` … |
+| `$C8BB` | `LC8BB` | Муфта кондиционера: минимальные обороты для включения | `$0FA0` = 500 об/мин | то же | `AcState3_7_Off`, `AcState10_14_SettleOn` … |
+| `$C8BD` | `LC8BD` | Муфта кондиционера: максимальные обороты для включения | `$CC` = 6528 об/мин | то же | `AcState3_7_Off` |
+| `$C8BF` | `LC8BF` | Запрет кондиционера после пуска двигателя | `$04` (4) | то же | `StoreMAPVoltsAndCalcMAPValue` |
+| `$C8C0` | `LC8C0` | Муфта кондиционера: наименьшее время в выключенном состоянии | `$06` (6) | то же | `AcState1_ClutchOff` |
+| `$C8C1` | `LC8C1` | Значение таймера кондиционера в выключенных состояниях | `$2D` (45) | то же | `AcState2_MinimumOffTime`, `AcState3_7_Off` |
+| `$C8C2` | `LC8C2` | Отключение кондиционера при разгоне с места: температура ОЖ выше | `$90` = 16 °C | то же | `AcState10_14_SettleOn`, `AcSelectNextState` … |
+| `$C8C3` | `LC8C3` | Отключение при разгоне с места: дроссель больше | `$29` = 0,80 В | то же | `AcState10_14_SettleOn`, `AcSelectNextState` … |
+| `$C8C4` | `LC8C4` | Отключение при разгоне с места: скорость ниже | `$0300` = 19 км/ч | то же | `AcState10_14_SettleOn`, `AcSelectNextState` … |
+| `$C8C6` | `LC8C6` | Отключение на полном дросселе: дроссель не меньше | `$85` = 2,61 В | то же | `AcState6_CutoutTimeout`, `AcState10_14_SettleOn` … |
+| `$C8C7` | `LC8C7` | Отключение снимается сразу ниже этого открытия дросселя | `$2E` = 0,90 В | то же | `AcState6_ThrottleCutoutHold`, `AcState11_On_LowDemand` |
+| `$C8C8` | `LC8C8` | Отключение кондиционера: время, первый предел | `$0E` (14) | то же | `AcState6_CutoutTimeout`, `AcState11_On_LowDemand` … |
+| `$C8C9` | `LC8C9` | Отключение кондиционера: время, второй предел | `$06` (6) | то же | `AcState6_CutoutTimeout` |
+| `$C8CA` | `LC8CA` | Отключение при разгоне: обороты ниже; на этих оборотах заканчивается | `$FF` = 8160 об/мин | то же | `AcState6_CutoutTimeout`, `AcSelectNextState` … |
+| `$C8CB` | `LC8CB` | Отключение кондиционера: гистерезис по дросселю | `$14` = 0,39 В | то же | `AcState6_CutoutTimeout`, `AcSelectNextState` … |
+| `$C8CC` | `LC8CC` | Отключение при разгоне заканчивается: скорость. Дальше идут данные варианта с датчиком давления | `$0640` = 40 км/ч | то же | `AcState6_CutoutTimeout` |
+| `$C8E1` | `LC8E1` | Отключение по давлению, низкая сторона: выключение | `$00` (0) | то же | `DebounceAcAndPowerSteeringSwitches_SM` |
+| `$C8E2` | `LC8E2` | Отключение по давлению, низкая сторона: включение | `$00` (0) | то же | `DebounceAcAndPowerSteeringSwitches_SM` |
+| `$C8E3` | `LC8E3` | Отключение по давлению, высокая сторона: выключение | `$00` (0) | то же | `DebounceAcAndPowerSteeringSwitches_SM` |
+| `$C8E4` | `LC8E4` | Отключение по давлению, высокая сторона: включение | `$00` (0) | то же | `DebounceAcAndPowerSteeringSwitches_SM` |
+
+<a id="sC8EA"></a>
+
+## Продувка адсорбера
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$C8EA` | `LC8EA` | Продувка без обучения: наибольший счётчик установления | `$69` (105) | то же | `ControlPurgeSolenoid_MM` |
+| `$C8EB` | `LC8EB` | Продувка: счётчик, с которого идёт медленная фаза | `$16` (22) | то же | `ControlPurgeSolenoid_MM` |
+| `$C8EC` | `LC8EC` | Продувка: темп в медленной фазе (маска счётчика цикла) | `$0F` | то же | `ControlPurgeSolenoid_MM` |
+| `$C8ED` | `LC8ED` | Продувка: минимальная температура ОЖ | `$90` = 16 °C | то же | `ControlPurgeSolenoid_MM`, `IncludeCylTrimWithAdaptiveCells` |
+| `$C8EE` | `LC8EE` | Задержка продувки после пуска: граница температуры между коротким и длинным временем | `$CD` = 77 °C | то же | `IncludeCylTrimWithAdaptiveCells` |
+| `$C8EF` | `LC8EF` | Задержка продувки после пуска, обычная | `$36` = 149 с | то же | `IncludeCylTrimWithAdaptiveCells` |
+| `$C8F0` | `LC8F0` | Задержка продувки после пуска, горячий двигатель | `$16` = 61 с | то же | `IncludeCylTrimWithAdaptiveCells` |
+| `$C8F1` | `LC8F1` | Продувка: множитель, переводящий длительность x обороты в расход воздуха | `$0184` (388) | то же | `CalculatePurgeFlowFactors` |
+| `$C8F3` | `LC8F3` | Опции: бит 5 состояние кондиционера для отсечки, биты 6-7 кривая продувки на холостом ходу | `$60` | `$40` | `Cutout_CheckMPHLimitingValues`, `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` … |
+| `$C8F4` | `LC8F4` | Продувка: базовая скважность по расходу воздуха (x = `PurgeAirFlow`) | 5→12, 32→46, 64→63, 80→77, 200→108 | то же | `CalculatePurgeFlowFactors` |
+| `$C907` | `LC907` | Продувка: множитель по разрежению во впуске (x = разрежение, кПа) | 6,6→196, 13,5→104, 20,1→44, 27,1→11, 33,6→0 | то же | `CalculatePurgeFlowFactors` |
+| `$C926` | `LC926` | Продувка: скважность клапана по расчётному значению, холостой ход, без обучения (x = расчётное значение) | 0→0, 2→18, 24→32, 30→40, 37→43, 42→45, 48→48, 53→50 | то же | `ControlPurgeSolenoid_MM` |
+| `$C945` | `LC945` | Продувка: скважность клапана по расчётному значению, не холостой ход (x = расчётное значение) | 0→0, 2→20, 16→38, 63→102, 77→128, 91→153, 121→204, 162→255 | то же | `ControlPurgeSolenoid_MM` |
+| `$C964` | `LC964` | Продувка: скважность клапана по расчётному значению, холостой ход (x = расчётное значение) | 0→0, 2→18, 24→32, 30→40, 37→43, 42→65, 48→80, 53→96 | то же | `ControlPurgeSolenoid_MM` |
+| `$C983` | `LC983` | Обучение продувки и при закрытом дросселе, если не ноль | `$00` (0) | то же | `ControlPurgeSolenoid_MM` |
+| `$C984` | `LC984` | Обучение продувки: наибольший расход воздуха | `$96` (150) | то же | `ControlPurgeSolenoid_MM` |
+| `$C985` | `LC985` | Обучение продувки: наименьший расход воздуха | `$02` (2) | то же | `ControlPurgeSolenoid_MM` |
+| `$C986` | `LC986` | Обучение продувки: наименьшее разрежение | `$20` = 13,1 кПа | то же | `ControlPurgeSolenoid_MM` |
+| `$C987` | `LC987` | Обучение продувки вверх: наименьшая кратковременная коррекция (со знаком) | `$E6` (230) | то же | `ControlPurgeSolenoid_MM` |
+| `$C988` | `LC988` | Обучение продувки вверх: переключений ДК на шаг после установления | `$06` (6) | то же | `ControlPurgeSolenoid_MM` |
+| `$C989` | `LC989` | Обучение продувки вверх: переключений ДК на шаг до установления | `$0A` (10) | то же | `ControlPurgeSolenoid_MM` |
+| `$C98A` | `LC98A` | Обучение продувки: время установления | `$30` = 132 с | то же | `ControlPurgeSolenoid_MM` |
+| `$C98B` | `LC98B` | Обучение продувки: шаг после установления | `$0A` (10) | то же | `ControlPurgeSolenoid_MM` |
+| `$C98C` | `LC98C` | Обучение продувки: шаг до установления | `$05` (5) | то же | `ControlPurgeSolenoid_MM` |
+| `$C98D` | `LC98D` | Обучение продувки вниз: коррекция ниже этого значения (со знаком) | `$D6` (214) | то же | `ControlPurgeSolenoid_MM` |
+| `$C98E` | `LC98E` | Обучение продувки вниз: темп (маска счётчика цикла) | `$00` | то же | `ControlPurgeSolenoid_MM` |
+
+<a id="sC98F"></a>
+
+## Коррекции по цилиндрам
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$C98F` | `CL2PTR` | Ячейка адаптации, к которой относится коррекция цилиндра 2 | `$0D` (13) | то же | `AdaptiveMemory_UpdateCellIfRequired`, `AdaptiveCell_SelectNotIdle` … |
+| `$C990` | `CL1PTR` | Ячейка адаптации, к которой относится коррекция цилиндра 1 | `$02` (2) | то же | `AdaptiveMemory_UpdateCellIfRequired`, `AdaptiveCell_SelectNotIdle` … |
+| `$C991` | `CL3PTR` | Ячейка адаптации, к которой относится коррекция цилиндра 3 | `$05` (5) | то же | `AdaptiveMemory_UpdateCellIfRequired`, `AdaptiveCell_SelectNotIdle` … |
+| `$C992` | `CL2LMT` | Цилиндр 2: разница коррекций, выше которой поправка действует | `$2C` (44) | то же | `DetermineIndividualInjectorTrims_MM` |
+| `$C993` | `CL1LMT` | Цилиндр 1: разница коррекций, выше которой поправка действует | `$2C` (44) | то же | `FindCyl1Trim` |
+| `$C994` | `CL3LMT` | Цилиндр 3: разница коррекций, выше которой поправка действует | `$2C` (44) | то же | `FindCyl3Trim` |
+| `$C995` | `CL2INC` | Цилиндр 2: гистерезис этого порога | `$05` (5) | то же | `DetermineIndividualInjectorTrims_MM` |
+| `$C996` | `CL1INC` | Цилиндр 1: гистерезис этого порога | `$05` (5) | то же | `FindCyl1Trim` |
+| `$C997` | `CL3INC` | Цилиндр 3: гистерезис этого порога | `$05` (5) | то же | `FindCyl3Trim` |
+| `$C998` | `CLTRMN` | Наименьший счётчик установления перед обучением коррекций | `$05` (5) | `$07` (7) | `O2_UsingFeedback` |
+| `$C999` | `CLTRP2` | Чередование продувки и обучения в ячейке цилиндра 2: длина фазы | `$20` (32) | то же | `ControlPurgeSolenoid_MM` |
+| `$C99A` | `CLTRP1` | Чередование продувки и обучения в ячейке цилиндра 1: длина фазы | `$12` (18) | то же | - |
+| `$C99B` | `CLTRP3` | Включение зажигания: температура ОЖ, ниже которой ячейки ограничиваются коррекциями цилиндров; также длина фазы для цилиндра 3 | `$FF` = 127 °C | то же | `IncludeCylTrimWithAdaptiveCells` |
+| `$C99C` | `CLTRP4` | Включение зажигания: температура ОЖ, ниже которой обучение коррекций цилиндров в этом цикле выключено | `$84` = 4 °C | то же | `IncludeCylTrimWithAdaptiveCells` |
+| `$C99D` | `LC99D` | Включение зажигания: температура ОЖ, выше которой ячейка холостого хода копируется в ячейку P/N | `$80` = 0 °C | то же | `IncludeCylTrimWithAdaptiveCells` |
+
+<a id="sC99E"></a>
+
+## Круиз-контроль
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$C99E` | `VACREG` | Круиз: время вакуума по недостатку скорости, обычный режим (x = ошибка скорости) | 0→1, 8→2, 44→5, 77→16, 255→64 | то же | `CruiseScaleSaturate` |
+| `$C9B5` | `VACACC` | Круиз: время вакуума по недостатку скорости, возобновление или разгон (x = ошибка скорости) | 0→0, 16→8, 144→80 | то же | `CruiseScaleSaturate` |
+| `$C9C4` | `VENTRG` | Круиз: время сброса по превышению скорости, обычный режим (x = ошибка скорости) | 0→1, 51→0, 128→242 | то же | `CruiseScaleSaturate` |
+| `$C9D3` | `CRUZ1` | Круиз: время сброса по превышению скорости, накат (x = ошибка скорости) | 0→254, 64→208, 255→128 | то же | `CruiseScaleSaturate` |
+| `$C9E2` | `CRUZ2` | Круиз: предел вакуума по ошибке скорости (x = ошибка скорости) | 147→1, 158→3 | то же | `CruiseScaleSaturate` |
+| `$C9ED` | `CRUZ3` | Круиз: множитель предела вакуума по изменению ошибки (x = ошибка скорости) | 120→128, 128→255 | то же | `CruiseScaleSaturate` |
+| `$C9F8` | `CRUZ4` | Круиз: предел сброса по ошибке скорости (x = ошибка скорости) | 77→3, 96→1 | то же | `CruiseScaleSaturate` |
+| `$CA03` | `CRUZ5` | Круиз: множитель предела сброса по изменению ошибки (x = ошибка скорости) | 104→255, 136→64 | то же | `CruiseScaleSaturate` |
+| `$CA0E` | `SETPW` | Круиз: первый импульс вакуума по заданной скорости (x = `CruiseSpeedSetpoint`, км/ч) | 56→25, 72→31, 105→36, 137→41 | то же | `CruiseInitialDuty` |
+| `$CA1D` | `RESTBL` | Круиз: множитель первого импульса по разрежению (x = разрежение, кПа) | 13,1→140, 18,5→128 | то же | `CruiseInitialDuty` |
+| `$CA34` | `RESTBL2` | Круиз: добавка к первому импульсу при возобновлении, по разности скоростей (x = ошибка скорости) | 112→119, 128→128, 144→160 | то же | `CruiseSwitch_NoButton` |
+| `$CA53` | `THGAIN` | Круиз: часть зоны нечувствительности по открытию дросселя (x = `TPSOverMINTHR`, В) | 5,00→20 | то же | `CruiseScaleSaturate` |
+| `$CA5E` | `SPGAIN` | Круиз: часть зоны нечувствительности по скорости (x = скорость, км/ч) | 48→32, 105→27 | то же | `CruiseScaleSaturate` |
+| `$CA69` | `VNTAB1` | Круиз: превышение скорости, при котором даётся полный сброс | `$80` (128) | то же | `CruiseScaleSaturate` |
+| `$CA6A` | `VNTAB2` | Круиз: превышение скорости, при котором даётся короткий сброс | `$30` (48) | то же | `CruiseScaleSaturate` |
+| `$CA6B` | `ACLRST` | Круиз: недостаток скорости, ниже которого возобновление заканчивается | `$09` (9) | то же | `CruiseScaleSaturate` |
+| `$CA6C` | `CLOTHR` | Круиз: нет сброса при дросселе меньше этого | `$05` = 0,10 В | то же | `CruiseScaleSaturate` |
+| `$CA6D` | `MAXSET` | Круиз: наибольшая заданная скорость | `$AA` = 137 км/ч | то же | `CruiseSwitch_NoButton` |
+| `$CA6E` | `MINSET` | Круиз: наименьшая заданная скорость | `$3C` = 48 км/ч | то же | `CruiseSwitch_NoButton` |
+| `$CA6F` | `SCNVHI` | Круиз, механика: верхний предел отношения скорость/обороты. Вне диапазона считается, что сцепление выжато | `$F1` (241) | то же | `CruiseSwitch_NoButton` |
+| `$CA70` | `SCNVLO` | Круиз, механика: нижний предел отношения скорость/обороты | `$70` (112) | `$80` (128) | `CruiseSwitch_NoButton` |
+| `$CA71` | `CRUZ21` | Круиз: минимальная скорость автомобиля | `$32` = 40 км/ч | то же | `CruiseSwitch_NoButton` |
+| `$CA72` | `CRUZ22` | Круиз: максимальные обороты | `$BC` = 6016 об/мин | то же | `CruiseSwitch_NoButton` |
+| `$CA73` | `CRUZ24` | Круиз: малая ошибка, предел для сброса интеграла | `$00` (0) | то же | `CruiseScaleSaturate` |
+| `$CA74` | `CRUZ25` | Круиз: отклонение от заданной скорости, при котором импульс не нужен | `$0C` (12) | то же | `CruiseScaleSaturate` |
+| `$CA75` | `CRUZ26` | Круиз: время, после которого возобновление заканчивается | `$04` (4) | то же | `CruiseSwitch_NoButton` |
+| `$CA76` | `MAXTHR` | Круиз: наибольшее открытие дросселя для импульсов вакуума, по скорости (x = скорость, км/ч) | 205→128 | то же | `CruiseScaleSaturate`, `CruiseErrorToDuty` |
+| `$CA8D` | `CRUZ23` | Круиз, короткое нажатие «разгон»: наибольшая ошибка скорости для шага | `$FF` (255) | то же | `CruiseSwitch_NoButton` |
+| `$CA8E` | `CRUZ99` | Круиз, короткое нажатие «разгон»: шаг скорости | `$04` = 3 км/ч | то же | `CruiseSwitch_NoButton` |
+| `$CA8F` | `LCA8F` | Круиз, короткое нажатие «разгон»: дополнительный импульс вакуума | `$08` (8) | то же | `CruiseSwitch_NoButton` |
+| `$CA90` | `CRUZ47` | Круиз: сколько держать кнопку, чтобы начался разгон | `$00` (0) | то же | `CruiseSwitch_NoButton` |
+| `$CA91` | `CRUZ34` | Круиз, разгон: начальное опережение цели над скоростью | `$12` = 14 км/ч | то же | `CruiseSwitch_NoButton` |
+| `$CA92` | `CRUZ35` | Круиз, разгон: наибольшее опережение цели | `$12` = 14 км/ч | то же | `CruiseSwitch_NoButton` |
+| `$CA93` | `CRUZ33` | Круиз, разгон: изменение цели за шаг | `$01` (1) | то же | `CruiseSwitch_NoButton` |
+| `$CA94` | `CRUZ27` | Круиз: биты наименьшего импульса вакуума | `$01` (1) | то же | `CruiseScaleSaturate` |
+| `$CA95` | `CRUZ28` | Круиз: биты наименьшего импульса сброса | `$01` (1) | то же | `CruiseScaleSaturate` |
+| `$CA96` | `CRUZ29` | Круиз, разгон: удлинение импульса вакуума | `$03` (3) | то же | `CruiseScaleSaturate` |
+| `$CA97` | `LCA97` | Круиз, накат: удлинение импульса сброса | `$0C` (12) | то же | `CruiseScaleSaturate` |
+| `$CA98` | `CRUZ6` | Круиз: импульс сброса в конце разгона, по разности скоростей (x = ошибка скорости) | 255→17 | то же | `CruiseSwitch_NoButton` |
+| `$CAA3` | `CRUZ7` | Опции круиза: бит 0 тип набора кнопок, бит 6 без шага скорости, бит 7 без изменения сервопривода при малой уставке | `$01` | то же | `ControlCruiseServo0_MM`, `CruiseSwitch_NoButton` |
+| `$CAA4` | `LCAA4` | Круиз, короткое нажатие «накат»: наибольшая ошибка скорости | `$23` (35) | то же | `CruiseSwitch_NoButton` |
+| `$CAA5` | `LCAA5` | Круиз, короткое нажатие «накат»: шаг скорости | `$00` = 0 км/ч | то же | `CruiseSwitch_NoButton` |
+| `$CAA6` | `LCAA6` | Круиз, короткое нажатие «накат»: импульс сброса | `$08` (8) | то же | `CruiseSwitch_NoButton` |
+| `$CAA7` | `LCAA7` | Круиз: время, отличающее короткое нажатие от длинного | `$00` (0) | то же | `CruiseSwitch_NoButton` |
+| `$CAA8` | `CRUZ46` | Круиз: сколько держать кнопку, чтобы начался накат | `$00` (0) | то же | `CruiseSwitch_NoButton` |
+| `$CAA9` | `CRUZ32` | Круиз, накат: изменение цели за шаг | `$08` (8) | то же | `CruiseSwitch_NoButton` |
+| `$CAAA` | `LCAAA` | Круиз: вакуум после наката, множитель по времени наката | `$40` (64) | то же | `CruiseSwitch_NoButton` |
+| `$CAAB` | `CRUZ36` | Обучение круиза: скорость, разделяющая две выученные поправки ($2A, $2B) | `$64` = 80 км/ч | то же | `CruiseSwitch_NoButton`, `CruiseInitialDuty` |
+| `$CAAC` | `SETDLT` | Обучение круиза: смещение точки регулирования | `$00` (0) | то же | `CruiseSwitch_NoButton` |
+| `$CAAD` | `CRSCN2` | Обучение круиза: наименьшее перерегулирование, которое учитывается | `$06` (6) | то же | `CruiseSwitch_NoButton` |
+| `$CAAE` | `CRMSK2` | Обучение круиза: накопленная ошибка, выше которой поправка растёт | `$07` (7) | то же | `CruiseSwitch_NoButton` |
+| `$CAAF` | `CRMSK7` | Обучение круиза: накопленная ошибка, ниже которой поправка уменьшается (со знаком) | `$F9` (249) | то же | `CruiseSwitch_NoButton` |
+| `$CAB0` | `LCAB0` | Обучение круиза: шаг вверх | `$01` (1) | то же | `CruiseSwitch_NoButton` |
+| `$CAB1` | `CRMSK4` | Обучение круиза: шаг вниз | `$02` (2) | то же | `CruiseSwitch_NoButton` |
+| `$CAB2` | `CRMSK6` | Обучение круиза: наибольшая поправка | `$1F` (31) | то же | `CruiseSwitch_NoButton` |
+| `$CAB3` | `CRMSK3` | Обучение круиза: наименьшая поправка (со знаком) | `$E1` (225) | то же | `CruiseSwitch_NoButton` |
+| `$CAB4` | `CRSCN1` | Обучение круиза: время наблюдения | `$16` (22) | то же | `CruiseSwitch_NoButton` |
+| `$CAB5` | `CRMASK` | Обучение круиза: ожидание перед наблюдением | `$08` (8) | то же | `CruiseSwitch_NoButton` |
+
+<a id="sCAB6"></a>
+
+## Насос вторичного воздуха
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CAB6` | `LCAB6` | Вторичный воздух: температура ОЖ, разделяющая два времени работы | `$9A` = 26 °C | то же | `ControlSecondaryAir_MM` |
+| `$CAB7` | `LCAB7` | Вторичный воздух: температура ОЖ ниже, насос выключен | `$80` = 0 °C | то же | `ControlSecondaryAir_MM` |
+| `$CAB8` | `LCAB8` | Вторичный воздух: конец этого условия | `$85` = 5 °C | то же | `ControlSecondaryAir_MM` |
+| `$CAB9` | `LCAB9` | Вторичный воздух: температура ОЖ выше, насос выключен | `$EE` = 110 °C | то же | `ControlSecondaryAir_MM` |
+| `$CABA` | `LCABA` | Вторичный воздух: конец этого условия | `$DD` = 93 °C | то же | `ControlSecondaryAir_MM` |
+| `$CABB` | `LCABB` | Вторичный воздух: время работы, тёплый пуск | `$00` (0) | то же | `ControlSecondaryAir_MM` |
+| `$CABC` | `LCABC` | Вторичный воздух: время работы, холодный пуск | `$00` (0) | то же | `ControlSecondaryAir_MM` |
+| `$CABD` | `LCABD` | Вторичный воздух: время работы после повторного включения | `$00` (0) | то же | `ControlSecondaryAir_MM` |
+| `$CABE` | `LCABE` | Вторичный воздух: MAP ниже, насос выключен | `$20` = 13,1 кПа | то же | `ControlSecondaryAir_MM` |
+| `$CABF` | `LCABF` | Вторичный воздух: конец этого условия | `$28` = 16,4 кПа | то же | `ControlSecondaryAir_MM` |
+| `$CAC0` | `LCAC0` | Вторичный воздух: MAP выше, насос выключен | `$C0` = 78,8 кПа | то же | `ControlSecondaryAir_MM` |
+| `$CAC1` | `LCAC1` | Вторичный воздух: конец этого условия | `$B8` = 75,5 кПа | то же | `ControlSecondaryAir_MM` |
+| `$CAC2` | `LCAC2` | Вторичный воздух: обороты ниже, насос выключен | `$1C` = 896 об/мин | то же | `ControlSecondaryAir_MM` |
+| `$CAC3` | `LCAC3` | Вторичный воздух: конец этого условия | `$1F` = 992 об/мин | то же | `ControlSecondaryAir_MM` |
+| `$CAC4` | `LCAC4` | Вторичный воздух: обороты выше, насос выключен | `$64` = 3200 об/мин | то же | `ControlSecondaryAir_MM` |
+| `$CAC5` | `LCAC5` | Вторичный воздух: конец этого условия | `$5C` = 2944 об/мин | то же | `ControlSecondaryAir_MM` |
+
+<a id="sCAC6"></a>
+
+## Атмосферное давление
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CAC6` | `LCAC6` | Атмосферное давление, двигатель стоит: время между чтениями | `$01` (1) | то же | `HandleBaroReadRequirement_MM` |
+| `$CAC7` | `LCAC7` | Атмосферное давление, двигатель стоит: наибольшее изменение MAP при чтении | `$01` = 0,4 кПа | то же | `HandleBaroReadRequirement_MM` |
+| `$CAC8` | `LCAC8` | Атмосферное давление, двигатель работает: минимальный дроссель для уменьшения значения | `$5C` = 1,80 В | то же | `HandleBaroReadRequirement_MM` |
+| `$CAC9` | `LCAC9` | Атмосферное давление, двигатель работает: время на шаг вверх | `$01` (1) | то же | `HandleBaroReadRequirement_MM` |
+| `$CACA` | `LCACA` | Атмосферное давление, двигатель работает: время на шаг вниз | `$01` (1) | то же | `HandleBaroReadRequirement_MM` |
+| `$CACB` | `LCACB` | Атмосферное давление, двигатель работает: потеря давления во впуске по оборотам (x = `EngineRpm_HB`, об/мин) | 992→0, 2016→5, 3008→8, 4992→12 | то же | `HandleBaroReadRequirement_MM` |
+| `$CADE` | `BAROHI` | Атмосферное давление: наибольшее допустимое значение | `$FF` = 104,6 кПа | то же | `SaveBaroPressure` |
+| `$CADF` | `BAROLO` | Атмосферное давление: наименьшее допустимое значение | `$82` = 53,3 кПа | то же | `SaveBaroPressure` |
+| `$CAE0` | `BARDFT` | Атмосферное давление: значение по умолчанию после снятия батареи | `$D3` = 86,5 кПа | то же | `StoreMAPVoltsAndCalcMAPValue` |
+
+<a id="sCAE1"></a>
+
+## Блокировка гидротрансформатора
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CAE1` | `PTUMTP` | Блокировка ГТ: минимальная температура ОЖ | `$B9` = 57 °C | то же | `PTU_CheckThrottleForLock` |
+| `$CAE2` | `PTUMSP` | Блокировка ГТ: минимальная скорость | `$5B` = 73 км/ч | то же | `PTU_CheckThrottleForLock`, `PTU_LookupPTUParam` |
+| `$CAE3` | `PTUCNL` | Блокировка ГТ: время удержания после выключения, малая скорость | `$5B` (91) | то же | `PTU_LookupPTUParam` |
+| `$CAE4` | `PTUCNH` | Блокировка ГТ: время удержания после выключения, большая скорость | `$5B` (91) | то же | `PTU_LookupPTUParam` |
+| `$CAE5` | `PTUDTP` | Блокировка ГТ: дроссель, разделяющий два порога падения MAP | `$34` = 1,02 В | то же | `PTU_CheckMAPThresholdsForLock` |
+| `$CAE6` | `PTUMP1` | Блокировка ГТ: падение MAP, при котором она выключается (два порога) | `$E5` = 93,9 кПа | то же | `PTU_CheckMAPThresholdsForLock` |
+| `$CAE8` | `PTUMP3` | Блокировка ГТ: рост MAP, при котором она выключается | `$E5` = 93,9 кПа | то же | `PTU_CheckThrottleForLock` |
+| `$CAE9` | `PTUCNI` | Блокировка ГТ: интервал проверки изменения MAP (маска счётчика цикла) | `$07` | то же | `PTU_Main` |
+| `$CAEA` | `PTUUUL` | Блокировка включена: верхний предел дросселя по скорости (x = скорость, км/ч) | 43→4, 47→33, 72→53, 89→92, 97→138 | то же | `PTU_SetPTUBits` |
+| `$CAFD` | `PTUULL` | Блокировка включена: нижний предел дросселя по скорости (x = скорость, км/ч) | 205→4 | то же | `PTU_SetPTUBits` |
+| `$CB08` | `PTULUL` | Блокировка выключена: верхний предел дросселя по скорости (x = скорость, км/ч) | 47→6, 50→20, 89→49, 97→128 | то же | `PTU_SetPTUBits` |
+| `$CB1B` | `PTULLL` | Блокировка выключена: нижний предел дросселя по скорости (x = скорость, км/ч) | 205→6 | то же | `PTU_SetPTUBits` |
+
+<a id="sCB26"></a>
+
+## Закрытое положение дросселя
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CB26` | `MININC` | Минимум дросселя: увеличение при включении зажигания | `$03` = 0,06 В | `$02` = 0,04 В | `CheckThrottle_AtFullThrottle` |
+| `$CB27` | `MAPTHR` | Минимум дросселя, самокалибровка при торможении: MAP ниже | `$5D` = 38,1 кПа | `$3F` = 25,8 кПа | `CheckThrottle_VehicleSpeedStillAboveDecelIdle` |
+| `$CB28` | `RPMTHR` | Минимум дросселя, самокалибровка при торможении: обороты выше | `$30` = 1536 об/мин | `$64` = 3200 об/мин | `CheckThrottle_VehicleSpeedStillAboveDecelIdle` |
+| `$CB29` | `MTHRMX` | Минимум дросселя: начальное значение после снятия батареи, также верхний предел | `$35` = 1,04 В | то же | `DRB_ResetLearnedValues`, `ResetInterrupt` … |
+| `$CB2A` | `LCB2A` | Минимум дросселя: число чтений ниже него до уменьшения | `$09` (9) | то же | `CheckThrottle_AtFullThrottle` |
+| `$CB2B` | `MTHRCL` | Дроссель считается закрытым при таком превышении минимума | `$02` = 0,04 В | то же | `CheckThrottle_AtFullThrottle` |
+| `$CB2C` | `MTHROP` | Дроссель считается открытым при таком превышении минимума | `$01` = 0,02 В | то же | `CheckThrottle_AtFullThrottle` |
+| `$CB2D` | `LCB2D` | Минимум дросселя: наибольшее превышение текущего значения при включении | `$05` = 0,10 В | то же | `CheckThrottle_AtFullThrottle` |
+| `$CB2E` | `MAXCNT` | Минимум дросселя: задержка между двумя поправками | `$03` (3) | то же | `StoreMAPVoltsAndCalcMAPValue`, `CheckThrottle_AtFullThrottle` |
+
+<a id="sCB2F"></a>
+
+## EGR и его монитор
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CB2F` | `EGR21` | EGR: минимальные обороты | `$FD` = 8096 об/мин | то же | `ExhGasRecirc_MM` |
+| `$CB30` | `EGR22` | EGR: гистерезис по оборотам | `$01` = 32 об/мин | то же | `ExhGasRecirc_MM` |
+| `$CB31` | `EGR23` | EGR: минимальный MAP | `$FD` = 103,8 кПа | `$FE` = 104,2 кПа | `ExhGasRecirc_MM` |
+| `$CB32` | `EGR24` | EGR: гистерезис по MAP | `$01` = 0,4 кПа | `$14` = 8,2 кПа | `ExhGasRecirc_MM` |
+| `$CB33` | `EGR25` | EGR: минимальное разрежение | `$14` = 8,2 кПа | то же | `ExhGasRecirc_MM` |
+| `$CB34` | `EGR26` | EGR: гистерезис по разрежению | `$06` = 2,5 кПа | то же | `ExhGasRecirc_MM` |
+| `$CB35` | `EGR27` | EGR: температура ОЖ при пуске, ниже которой ждёт обучения замкнутого контура | `$FD` = 125 °C | то же | `ExhGasRecirc_MM` |
+| `$CB36` | `LCB36` | EGR: температура ОЖ при пуске, выше которой нужен только замкнутый контур | `$FE` = 126 °C | то же | `ExhGasRecirc_MM` |
+| `$CB37` | `LCB37` | EGR: задержка после пуска по температуре ОЖ (x = `CoolantTemp`, °C) | 127→11 | 27→40, 49→22 | `StoreMAPVoltsAndCalcMAPValue` |
+| `$CB42` | `LCB42` | Плавное включение EGR: длина в событиях распредвала | `$10` (16) | то же | `ExhGasRecirc_MM` |
+| `$CB43` | `LCB43` | EGR: число событий, с которого действует поправка УОЗ | `$08` (8) | то же | `ExhGasRecirc_MM` |
+| `$CB44` | `LCB44` | Монитор EGR: минимальное время работы | `$26` = 105 с | `$2F` = 129 с | `MonitorEgrFlow` |
+| `$CB45` | `LCB45` | Монитор EGR: минимальное разрежение | `$31` = 20,1 кПа | то же | `MonitorEgrFlow` |
+| `$CB46` | `EGR18` | Монитор EGR, первая фаза: MAP, нижний предел (верхний в $CB47) | `$7D` = 51,3 кПа | `$71` = 46,3 кПа | `MonitorEgrFlow` |
+| `$CB48` | `EGR15` | Монитор EGR, первая фаза: обороты, нижний предел (верхний в $CB49) | `$44` = 2176 об/мин | `$3D` = 1952 об/мин | `MonitorEgrFlow` |
+| `$CB4A` | `EGR9` | Монитор EGR, первая фаза: дроссель, нижний предел (верхний в $CB4B) | `$03` = 0,06 В | `$03` = 0,06 В | `MonitorEgrFlow` |
+| `$CB4C` | `LCB4C` | Монитор EGR: число отсчётов при включённом EGR | `$0044` (68) | `$004C` (76) | `MonitorEgrFlow` |
+| `$CB4E` | `LCB4E` | Монитор EGR: наибольшая кратковременная коррекция в начале | `$35` (53) | `$29` (41) | `MonitorEgrFlow` |
+| `$CB4F` | `LCB4F` | Монитор EGR: вес фильтра коррекции | `$0A` = 4 % | то же | `MonitorEgrFlow`, `EgrMon_Accumulate` |
+| `$CB50` | `EGR16` | Монитор EGR, вторая фаза: MAP, нижний предел | `$74` = 47,6 кПа | `$59` = 36,5 кПа | `EgrMon_Accumulate` |
+| `$CB51` | `EGR16A` | Монитор EGR, вторая фаза: MAP, верхний предел | `$9D` = 64,4 кПа | `$96` = 61,5 кПа | - |
+| `$CB52` | `EGR17A` | Монитор EGR, вторая фаза: обороты, нижний предел | `$40` = 2048 об/мин | `$3C` = 1920 об/мин | `EgrMon_Accumulate` |
+| `$CB53` | `EGR19` | Монитор EGR, вторая фаза: обороты, верхний предел | `$58` = 2816 об/мин | `$4D` = 2464 об/мин | - |
+| `$CB54` | `EGR19A` | Монитор EGR, вторая фаза: дроссель, нижний предел | `$03` = 0,06 В | то же | `EgrMon_Accumulate` |
+| `$CB55` | `EGR6` | Монитор EGR, вторая фаза: дроссель, верхний предел | `$4B` = 1,47 В | `$3F` = 1,24 В | - |
+| `$CB56` | `EGR15A` | Монитор EGR: число отсчётов до оценки | `$0070` (112) | `$0099` (153) | `EgrMon_Accumulate` |
+
+<a id="sCB58"></a>
+
+## Второй шаг по ДК
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CB58` | `SCRMP1` | Второй шаг регулирования по ДК: вычитается из времени на одной стороне | `$02` (2) | то же | `WorkWithSecondaryRamp` |
+
+<a id="sCB59"></a>
+
+## Монитор EGR, результат
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CB59` | `LCB59` | Монитор EGR: наименьшее изменение коррекции, означающее поток | `$1A` (26) | `$26` (38) | `EgrMon_Accumulate` |
+| `$CB5A` | `LCB5A` | Монитор EGR: наибольшее допустимое изменение коррекции | `$4A` (74) | `$5C` (92) | `EgrMon_Accumulate` |
+| `$CB5B` | `LCB5B` | Монитор EGR: число неудачных тестов до неисправности | `$03` (3) | то же | `EgrMon_FailedPass` |
+| `$CB5D` | `LCB5D` | Монитор EGR: время установления коррекций после теста | `$C8` (200) | то же | `EgrMon_Accumulate`, `EgrMon_FailedPass` |
+| `$CB5E` | `LCB5E` | Монитор EGR: минимальная температура ОЖ | `$BE` = 62 °C | то же | `MonitorEgrFlow` |
+| `$CB5F` | `LCB5F` | Монитор EGR: минимальная скорость, начало | `$0A` = 64 км/ч | то же | `MonitorEgrFlow` |
+| `$CB60` | `LCB60` | Монитор EGR: минимальная скорость, конец | `$09` = 58 км/ч | то же | `MonitorEgrFlow` |
+
+<a id="sCB61"></a>
+
+## Монитор катализатора
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CB61` | `LCB61` | Монитор катализатора: минимальная температура ОЖ | `$CD` = 77 °C | то же | `MonitorCatalyst` |
+| `$CB64` | `LCB64` | Монитор катализатора, окно начала: MAP верх, MAP низ, обороты верх, обороты низ | `9D 4D 3E 27` | `9C 61 4B 27` | `MonitorCatalyst` |
+| `$CB68` | `LCB68` | Монитор катализатора, окно во время теста: MAP верх, MAP низ, обороты верх, обороты низ | `A0 49 40 26` | `9E 5E 4E 26` | `MonitorCatalyst` |
+| `$CB6C` | `LCB6C` | Монитор катализатора: время установления перед счётом (в проходах цикла) | `$0174` (372) | то же | `MonitorCatalyst` |
+| `$CB6E` | `LCB6E` | Оценка прогрева катализатора: скорость, выше которой она растёт | `$28` = 32 км/ч | то же | `MonitorCatalyst` |
+| `$CB6F` | `LCB6F` | Оценка прогрева катализатора: наибольшее значение | `$FF` (255) | то же | `MonitorCatalyst` |
+| `$CB70` | `LCB70` | Оценка прогрева катализатора: шаг вверх за 2,75 с | `$09` (9) | то же | `MonitorCatalyst` |
+| `$CB71` | `LCB71` | Оценка прогрева катализатора: значение, означающее прогрев | `$F0` (240) | то же | `MonitorCatalyst` |
+| `$CB72` | `LCB72` | Оценка прогрева катализатора: шаг вниз за 2,75 с | `$01` (1) | то же | `MonitorCatalyst` |
+| `$CB73` | `LCB73` | Оценка прогрева катализатора: значение, означающее остывание | `$10` (16) | то же | `MonitorCatalyst` |
+| `$CB74` | `LCB74` | Монитор катализатора: длительность теста (в проходах цикла) | `$0644` (1604) | то же | `MonitorCatalyst` |
+| `$CB76` | `LCB76` | Монитор катализатора: наибольшее отношение переключений после/до катализатора (/256) для 0, 1, 2 неудач | `00 F3 00 F3 00 F3` | то же | `MonitorCatalyst` |
+| `$CB7C` | `LCB7C` | Монитор катализатора: меньшее отношение, снимающее неисправность, для 0, 1, 2 удачных тестов | `00 DA 00 DA 00 DA` | то же | `MonitorCatalyst` |
+| `$CB82` | `LCB82` | Монитор катализатора: число неудачных поездок до неисправности | `$02` (2) | то же | `MonitorCatalyst` |
+| `$CB83` | `LCB83` | Монитор катализатора: число неудач, с которого тест идёт со своими шагами ДК | `$00` (0) | то же | `MonitorCatalyst` |
+| `$CB84` | `LCB84` | Монитор катализатора: пороги переключения ДК, верхний и нижний | `$27` = 0,76 В | то же | `O2_UsingFeedback` |
+| `$CB86` | `LCB86` | Монитор катализатора: шаги регулирования по ДК | `09 09 16 16` | `15 15 15 15` | `O2HasNotToggled` |
+| `$CB8A` | `LCB8A` | Монитор катализатора: скачки регулирования по ДК, богатая и бедная стороны (со знаком) | `04 FC 07 07` | `04 FC 06 08` | `ModifyO2FeedbackCountVarToMaintainStoich_MM` |
+| `$CB8E` | `LCB8E` | ДК после катализатора: пороги переключения, верхний и нижний | `$19` = 0,49 В | `$24` = 0,71 В | `SwitchOrStayOpenLoop` |
+
+<a id="sCB90"></a>
+
+## Обороты, задающий диск, монитор пропусков
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CB90` | `LCB90` | Поправка задающего диска: начальное значение, целая часть, цилиндры A | `$0749` (1865) | то же | `ResetInterrupt` |
+| `$CB92` | `LCB92` | Поправка задающего диска: начальное значение, дробная часть | `$817C` (33148) | то же | `ResetInterrupt` |
+| `$CB94` | `LCB94` | Константа расчёта оборотов: целая часть, цилиндры B | `$0727` (1831) | то же | `CrankMapRpmUpdate` |
+| `$CB96` | `LCB96` | Константа расчёта оборотов: дробная часть | `$0E00` (3584) | то же | `CrankMapRpmUpdate` |
+| `$CB98` | `LCB98` | Константа расчёта оборотов при остановке: целая часть | `$0007` (7) | то же | `ResetAverageValues_MM` |
+| `$CB9A` | `LCB9A` | Константа расчёта оборотов при остановке: дробная часть | `$270E` (9998) | то же | `ResetAverageValues_MM` |
+| `$CB9C` | `LCB9C` | Поправка задающего диска: верхний предел | `$0775` (1909) | то же | `ResetAverageValues_MM` |
+| `$CB9E` | `LCB9E` | Поправка задающего диска: нижний предел | `$071D` (1821) | то же | `ResetAverageValues_MM` |
+| `$CBA0` | `LCBA0` | Монитор пропусков: задержка после пуска до обучения задающего диска | `$30` (48) | то же | `StoreMAPVoltsAndCalcMAPValue` |
+| `$CBA1` | `LCBA1` | Обучение задающего диска: наибольший MAP | `$FF` = 104,6 кПа | то же | `CrankMapRpmUpdate` |
+| `$CBA2` | `LCBA2` | Обучение задающего диска: наибольший MAP, вторая проверка | `$A2` = 66,4 кПа | то же | `ResetAverageValues_MM` |
+| `$CBA3` | `LCBA3` | Обучение задающего диска: минимальные обороты | `$26` = 1216 об/мин | то же | `CrankMapRpmUpdate` |
+| `$CBA4` | `LCBA4` | Монитор пропусков: наибольшее значение неровности дороги | `$0500` (1280) | то же | `CrankMapRpmUpdate` |
+| `$CBA6` | `LCBA6` | Монитор пропусков: насколько порог неровной дороги ниже порога падения оборотов | `$03` (3) | то же | `CrankMapRpmUpdate` |
+| `$CBA7` | `LCBA7` | Монитор пропусков: пауза после неровной дороги (событий) | `$05` (5) | то же | `CrankMapRpmUpdate` |
+| `$CBA8` | `LCBA8` | Обучение задающего диска: вес шага | `$04` = 2 % | то же | `ResetAverageValues_MM` |
+| `$CBA9` | `LCBA9` | Обучение задающего диска: шаг по разнице между цилиндрами (x = изменение оборотов) | 0→0, 5→10, 16→255 | то же | `ResetAverageValues_MM` |
+| `$CBBC` | `LCBBC` | Монитор пропусков: падение оборотов за три события, прекращающее тест, по оборотам (x = `EngineRpm_HB`, об/мин) | 800→160, 1024→104, 2016→72, 3008→58, 5024→48 | то же | `CrankMapRpmUpdate` |
+| `$CBCF` | `LCBCF` | Монитор пропусков: число падений подряд, принимаемое за замедление | `$06` (6) | `$04` (4) | `CrankMapRpmUpdate` |
+| `$CBD0` | `LCBD0` | Монитор пропусков: падение оборотов за событие, которое учитывается | `$0010` = 2 об/мин | то же | `CrankMapRpmUpdate` |
+| `$CBD2` | `LCBD2` | Монитор пропусков: число пропусков на 100 событий, которое учитывается | `$30` (48) | то же | `MonitorMisfire` |
+| `$CBD3` | `LCBD3` | Монитор пропусков: число пропусков на 500 событий, которое учитывается | `$FF` (255) | `$FE` (254) | `MonitorMisfire` |
+| `$CBD4` | `LCBD4` | Монитор пропусков: пауза после замедления | `$06` (6) | `$04` (4) | `CrankMapRpmUpdate` |
+| `$CBD5` | `LCBD5` | Монитор пропусков: пауза после отсечки или обеднения | `$06` (6) | то же | `CrankMapRpmUpdate` |
+| `$CBD6` | `LCBD6` | Монитор пропусков: пауза при MAP ниже предела замедления | `$01` (1) | то же | `CrankMapRpmUpdate` |
+| `$CBD7` | `LCBD7` | Монитор пропусков: пауза после падения MAP | `$0A` (10) | то же | `CrankMapRpmUpdate` |
+| `$CBD8` | `LCBD8` | Монитор пропусков: пауза после роста MAP | `$0A` (10) | то же | `CrankMapRpmUpdate` |
+| `$CBD9` | `LCBD9` | Монитор пропусков: пауза на высоких оборотах | `$04` (4) | то же | `CrankMapRpmUpdate` |
+| `$CBDA` | `LCBDA` | Монитор пропусков: пауза на очень низких оборотах | `$80` (128) | то же | `CrankMapRpmUpdate` |
+| `$CBDB` | `LCBDB` | Монитор пропусков: удержание запроса лампы (событий) | `$80` (128) | то же | `CrankMapRpmUpdate` |
+| `$CBDC` | `LCBDC` | Монитор пропусков: пауза после закрытия дросселя | `$16` (22) | то же | `CrankMapRpmUpdate` |
+| `$CBDD` | `LCBDD` | Монитор пропусков: число событий до повторной проверки цилиндра | `$08` (8) | то же | `CrankMapRpmUpdate` |
+| `$CBDE` | `LCBDE` | Монитор пропусков: пауза после восстановления | `$00` (0) | то же | `CrankMapRpmUpdate` |
+| `$CBDF` | `LCBDF` | Монитор пропусков: рост температуры ОЖ после холодного пуска до теста | `$21` (33) | то же | `MonitorMisfire` |
+| `$CBE0` | `LCBE0` | Монитор пропусков: температура ОЖ при пуске, считающаяся тёплой | `$A6` = 38 °C | то же | `MonitorMisfire` |
+| `$CBE1` | `LCBE1` | Монитор пропусков: падение MAP за событие | `$12` = 7,4 кПа | `$05` = 2,1 кПа | `CrankMapRpmUpdate` |
+| `$CBE2` | `LCBE2` | Монитор пропусков: рост MAP за событие | `$12` = 7,4 кПа | `$05` = 2,1 кПа | `CrankMapRpmUpdate` |
+| `$CBE3` | `LCBE3` | Монитор пропусков: обороты, выше которых действует пауза LCBD9 | `$77` = 3808 об/мин | `$6D` = 3488 об/мин | `CrankMapRpmUpdate` |
+| `$CBE4` | `LCBE4` | Монитор пропусков: число событий после пропуска с укороченной паузой | `$04` (4) | то же | `CrankMapRpmUpdate` |
+| `$CBE5` | `LCBE5` | Предел MAP при замедлении: смещение ниже таблицы LCBE8 | `$10` = 6,6 кПа | `$00` = 0,0 кПа | `CalculateAisPosition2` |
+| `$CBE6` | `LCBE6` | Монитор пропусков: рост после падения, отменяющий пропуск, смещение (со знаком) | `$7F` (127) | то же | `CrankMapRpmUpdate` |
+| `$CBE7` | `LCBE7` | Монитор пропусков: сколько пропусков снимается при отмене | `$00` (0) | то же | `CrankMapRpmUpdate` |
+| `$CBE8` | `LCBE8` | Наименьший MAP при замедлении по оборотам (x = `EngineRpm_HB`, об/мин) | 608→16, 800→19, 1792→76, 2496→88, 3488→96 | 800→16, 1088→96, 1792→113, 2496→96, 3488→103 | `CalculateAisPosition2` |
+| `$CBFB` | `LCBFB` | Монитор пропусков: пауза после пропуска по оборотам (x = `EngineRpm_HB`, об/мин) | 992→3, 1504→2, 2240→1, 2496→0 | то же | `CrankMapRpmUpdate` |
+| `$CC12` | `LCC12` | Монитор пропусков: порог падения оборотов по оборотам и MAP | 7 x 7 | 7 x 7 | `LookupValueFor0476_SM` |
+| `$CC46` | `LCC46` | Монитор пропусков: координата MAP для таблицы LCC12 (x = `MapValue`, кПа) | 26,7→0, 39,8→42, 52,9→126, 93,1→255 | 26,7→0, 39,8→84, 93,1→255 | `LookupValueFor0476_SM` |
+| `$CC59` | `LCC59` | Монитор пропусков: координата оборотов для таблицы LCC12 (x = `EngineRpm_HB`, об/мин) | 512→0, 3488→255 | то же | `LookupValueFor0476_SM` |
+| `$CC6C` | `LCC6C` | Монитор пропусков, окно малой нагрузки: обороты выше | `$01` = 32 об/мин | то же | `CrankMapRpmUpdate`, `LookupValueFor0476_SM` |
+| `$CC6D` | `LCC6D` | Монитор пропусков, окно малой нагрузки: обороты ниже | `$02` = 64 об/мин | то же | `CrankMapRpmUpdate`, `LookupValueFor0476_SM` |
+| `$CC6E` | `LCC6E` | Монитор пропусков, окно малой нагрузки: MAP ниже | `$01` = 0,4 кПа | то же | `CrankMapRpmUpdate`, `LookupValueFor0476_SM` |
+| `$CC6F` | `LCC6F` | Монитор пропусков, окно малой нагрузки: скорость ниже | `$00C0` = 5 км/ч | то же | `CrankMapRpmUpdate`, `LookupValueFor0476_SM` |
+| `$CC71` | `LCC71` | Монитор пропусков: порог падения оборотов в этом окне | `$FE` (254) | то же | `LookupValueFor0476_SM` |
+| `$CC72` | `LCC72` | Монитор пропусков, окно малой нагрузки: температура ОЖ выше | `$FE` = 126 °C | то же | `CrankMapRpmUpdate`, `LookupValueFor0476_SM` |
+| `$CC73` | `LCC73` | Мигание лампы при пропусках: число повторов по оборотам (x = `EngineRpm_HB`, об/мин) | 608→80, 1504→24, 2240→11, 2304→6 | то же | `ObdMisfireMilLogic` |
+
+<a id="sCC86"></a>
+
+## Положение распредвала
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CC86` | `LCC86` | Положение распредвала: наименьший нормальный угол | `$20` (32) | то же | `CheckCamCrankAlignment_SM` |
+| `$CC87` | `LCC87` | Положение распредвала: наибольший нормальный угол | `$E0` (224) | то же | `CheckCamCrankAlignment_SM` |
+| `$CC88` | `LCC88` | Положение распредвала: число ненормальных чтений до реакции | `$6A` (106) | то же | `CheckCamCrankAlignment_SM`, `StoreMAPVoltsAndCalcMAPValue` |
+| `$CC89` | `LCC89` | Положение распредвала: наибольшее изменение MAP при измерении | `$02` = 0,8 кПа | то же | `CheckCamCrankAlignment_SM` |
+| `$CC8A` | `LCC8A` | Положение распредвала: наибольшее изменение оборотов | `$02` (2) | то же | `CheckCamCrankAlignment_SM` |
+| `$CC8B` | `LCC8B` | Положение распредвала: наибольшее изменение дросселя | `$02` = 0,04 В | то же | `CheckCamCrankAlignment_SM` |
+| `$CC8C` | `LCC8C` | Положение распредвала: минимальная температура ОЖ | `$CD` = 77 °C | то же | `CheckCamCrankAlignment_SM` |
+| `$CC8D` | `LCC8D` | Положение распредвала: минимальное время работы | `$16` = 61 с | то же | `CheckCamCrankAlignment_SM` |
+| `$CC8E` | `LCC8E` | Положение распредвала, первое окно: минимальные обороты | `$12` = 576 об/мин | то же | `CheckCamCrankAlignment_SM` |
+| `$CC8F` | `LCC8F` | Положение распредвала, первое окно: максимальные обороты | `$1E` = 960 об/мин | то же | `CheckCamCrankAlignment_SM` |
+| `$CC90` | `LCC90` | Положение распредвала, второе окно: минимальные обороты | `$21` = 1056 об/мин | то же | `CheckCamCrankAlignment_SM` |
+| `$CC91` | `LCC91` | Положение распредвала, второе окно: максимальные обороты | `$7D` = 4000 об/мин | то же | `CheckCamCrankAlignment_SM` |
+| `$CC92` | `LCC92` | Положение распредвала: максимальная скорость | `$19` = 161 км/ч | то же | `CheckCamCrankAlignment_SM` |
+| `$CC93` | `LCC93` | Положение распредвала: отклонение от выученного значения, при котором оно поправляется | `$04` (4) | то же | `CheckCamCrankAlignment_SM` |
+| `$CC94` | `LCC94` | Положение распредвала: отклонение, означающее перескок ремня | `$34` (52) | то же | `CheckCamCrankAlignment_SM` |
+
+<a id="sCC95"></a>
+
+## Тест подогрева ДК при выключении
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CC95` | `LCC95` | Тест подогрева ДК: минимальное напряжение батареи | `$A2` = 10,1 В | то же | `KeyOffO2HeaterTest` |
+| `$CC96` | `LCC96` | Тест подогрева ДК при выключении: минимальное время работы перед ним | `$70` = 308 с | то же | `KeyOffO2HeaterTest` |
+| `$CC97` | `LCC97` | Тест подогрева ДК: длительность первого шага (x 100 мс) | `$0032` (50) | то же | `KeyOffO2HeaterTest` |
+| `$CC99` | `LCC99` | Тест подогрева ДК: общее время (x 100 мс) | `$0AC8` (2760) | то же | `KeyOffO2HeaterTest` |
+| `$CC9B` | `LCC9B` | Тест подогрева ДК: наибольшее время остывания | `$0898` (2200) | то же | `KeyOffO2HeaterTest` |
+| `$CC9D` | `LCC9D` | Тест подогрева ДК: число отсчётов на шаге нагрева | `$1E` (30) | то же | `KeyOffO2HeaterTest` |
+| `$CC9E` | `LCC9E` | Тест подогрева ДК: наибольшее начальное значение, ДК до катализатора | `$4D` (77) | то же | `KeyOffO2HeaterTest` |
+| `$CC9F` | `LCC9F` | Тест подогрева ДК: наибольшее начальное значение, ДК после катализатора | `$4D` (77) | то же | `KeyOffO2HeaterTest` |
+| `$CCA0` | `LCCA0` | Тест подогрева ДК: рост, означающий остывание, до катализатора | `$19` (25) | то же | `KeyOffO2HeaterTest` |
+| `$CCA1` | `LCCA1` | Тест подогрева ДК: рост, означающий остывание, после катализатора | `$19` (25) | то же | `KeyOffO2HeaterTest` |
+| `$CCA4` | `LCCA4` | Тест подогрева ДК: падение, означающее исправный подогрев, до катализатора | `$08` (8) | то же | `KeyOffO2HeaterTest` |
+| `$CCA5` | `LCCA5` | Тест подогрева ДК: падение, означающее исправный подогрев, после катализатора | `$08` (8) | то же | `KeyOffO2HeaterTest` |
+| `$CCA6` | `LCCA6` | Тест подогрева ДК: число падающих отсчётов, до катализатора | `$0A` (10) | то же | `KeyOffO2HeaterTest` |
+| `$CCA7` | `LCCA7` | Тест подогрева ДК: число падающих отсчётов, после катализатора | `$0A` (10) | то же | `KeyOffO2HeaterTest` |
+| `$CCA8` | `LCCA8` | Тест подогрева ДК: значение, выше которого датчик исключается | `$E6` (230) | то же | `KeyOffO2HeaterTest` |
+
+<a id="sCCA9"></a>
+
+## Монитор отклика ДК
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CCA9` | `LCCA9` | Опции монитора отклика ДК: бит 7 без условия по кондиционеру, бит 6 продувка остаётся включённой | `$80` | то же | `MonitorO2Response`, `ControlPurgeSolenoid_MM` |
+| `$CCAA` | `LCCAA` | Монитор отклика ДК: напряжение, которое датчик должен хотя бы раз превысить | `$26` = 0,75 В | то же | `MonitorO2Response` |
+| `$CCAB` | `LCCAB` | Монитор отклика ДК: минимальное время работы | `$2F` = 129 с | то же | `MonitorO2Response` |
+| `$CCAC` | `LCCAC` | Монитор отклика и проверка ДК после катализатора: минимальная температура ОЖ | `$CD` = 77 °C | то же | `MonitorO2Response`, `VerifyOperationOfDownstreamO2Sensor_MM` |
+| `$CCAD` | `LCCAD` | Монитор отклика ДК: скорость, которой надо достичь перед тестом | `$30` = 39 км/ч | то же | `MonitorO2Response` |
+| `$CCAE` | `LCCAE` | Монитор отклика ДК: время на этой скорости | `$6D` (109) | то же | `MonitorO2Response` |
+| `$CCAF` | `LCCAF` | Монитор отклика ДК: наибольшая долговременная коррекция (со знаком) | `$7F` (127) | то же | `MonitorO2Response` |
+| `$CCB0` | `LCCB0` | Монитор отклика ДК: наименьшая долговременная коррекция (со знаком) | `$80` (128) | то же | `MonitorO2Response` |
+| `$CCB1` | `LCCB1` | Монитор отклика ДК: максимальные обороты | `$1F` = 992 об/мин | то же | `MonitorO2Response` |
+| `$CCB2` | `LCCB2` | Монитор отклика ДК: минимальные обороты | `$18` = 768 об/мин | `$13` = 608 об/мин | `MonitorO2Response` |
+| `$CCB3` | `LCCB3` | Монитор отклика ДК: ожидание после потери условия | `$02` (2) | то же | `MonitorO2Response` |
+| `$CCB4` | `LCCB4` | Монитор отклика ДК: ячейка адаптации, в которой он идёт (холостой ход на передаче) | `$0D` (13) | то же | `MonitorO2Response` |
+| `$CCB6` | `LCCB6` | Монитор отклика ДК: пороги переключения, верхний и нижний | `$1F` = 0,61 В | то же | `O2_UsingFeedback` |
+| `$CCB8` | `LCCB8` | Монитор отклика ДК: шаги регулирования | `05 05 05 05` | `06 06 06 06` | `O2HasNotToggled` |
+| `$CCBC` | `LCCBC` | Монитор отклика ДК: скачки регулирования, богатая и бедная стороны (со знаком) | `02 FE 06 06` | `03 FD 06 06` | `ModifyO2FeedbackCountVarToMaintainStoich_MM` |
+| `$CCC0` | `LCCC0` | Монитор отклика ДК: число отсчётов в блоке | `$0A` (10) | `$0D` (13) | `MonitorO2Response` |
+| `$CCC1` | `LCCC1` | Монитор отклика ДК: учитываемый шаг напряжения | `$04` (4) | то же | `MonitorO2Response` |
+| `$CCC2` | `LCCC2` | Монитор отклика ДК: сумма больших шагов, означающая исправный датчик | `$001E` (30) | то же | `MonitorO2Response` |
+| `$CCC4` | `LCCC4` | Монитор отклика ДК: число переключений, означающее исправный датчик | `$50` (80) | `$30` (48) | `MonitorO2Response` |
+| `$CCC5` | `LCCC5` | Монитор отклика ДК: наибольшее время теста; также предел в службе $05 | `$B0` (176) | то же | `IsoFinishResponse`, `MonitorO2Response` |
+| `$CCC6` | `LCCC6` | Монитор отклика ДК: предел коррекции после теста | `$7F` (127) | то же | `MonitorO2Response` |
+| `$CCC7` | `LCCC7` | Монитор отклика ДК: значение коррекции после теста, богатая и бедная стороны | `$00` (0) | то же | `MonitorO2Response` |
+| `$CCC9` | `LCCC9` | Монитор отклика ДК: ожидание после переключения муфты кондиционера | `$04` (4) | то же | `MonitorO2Response` |
+
+<a id="sCCCA"></a>
+
+## Проверка ДК после катализатора
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CCCA` | `LCCCA` | Проверка ДК после катализатора: число неудач до неисправности | `$03` (3) | то же | `IsoFinishResponse`, `VerifyOperationOfDownstreamO2Sensor_MM` |
+| `$CCCB` | `LCCCB` | Проверка ДК после катализатора: сколько он может оставаться низким при богатой смеси | `$39` (57) | то же | `VerifyOperationOfDownstreamO2Sensor_MM` |
+| `$CCCC` | `LCCCC` | Проверка ДК после катализатора: сколько он может оставаться высоким при бедной смеси | `$39` (57) | то же | `VerifyOperationOfDownstreamO2Sensor_MM` |
+| `$CCCD` | `LCCCD` | Проверка ДК после катализатора: минимальные обороты для бедной стороны | `$32` = 1600 об/мин | то же | `VerifyOperationOfDownstreamO2Sensor_MM` |
+| `$CCCF` | `LCCCF` | ДК после катализатора: напряжение, означающее замыкание на плюс | `$3E` = 1,22 В | то же | `VerifyOperationOfASDRelayAndO2Sensor_MM` |
+| `$CCD0` | `LCCD0` | ДК после катализатора: богатая смесь выше | `$1F` = 0,61 В | то же | `SCI_DSO2SensorVolts`, `VerifyOperationOfDownstreamO2Sensor_MM` |
+| `$CCD1` | `LCCD1` | ДК после катализатора: бедная смесь ниже | `$0F` = 0,29 В | то же | `SCI_DSO2SensorVolts`, `VerifyOperationOfDownstreamO2Sensor_MM` |
+
+<a id="sCCD2"></a>
+
+## Монитор вторичного воздуха
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CCD2` | `LCCD2` | Тест вторичного воздуха: ДК после катализатора богатый выше | `$00` = 0,00 В | то же | `SecAirTest10_WaitRich`, `SecAirTest12_HoldRich` |
+| `$CCD3` | `LCCD3` | Тест вторичного воздуха: ДК после катализатора бедный ниже | `$00` = 0,00 В | то же | `SecAirTest2_WaitLeanA`, `SecAirTest4_WaitLeanB` … |
+| `$CCD4` | `LCCD4` | Тест вторичного воздуха: минимальные обороты | `$00` = 0 об/мин | то же | `SecAirTest_CheckConditions` |
+| `$CCD5` | `LCCD5` | Тест вторичного воздуха: задержка перед первым шагом коррекции | `$0000` (0) | то же | `SecAirTest7_Delay` |
+| `$CCD7` | `LCCD7` | Тест вторичного воздуха: задержка после шага коррекции | `$0000` (0) | то же | `SecAirTest9_Delay`, `SecAirTest12_HoldRich` |
+| `$CCD9` | `LCCD9` | Тест вторичного воздуха: наибольшее время до бедного сигнала при включённом насосе | `$0000` (0) | то же | `SecAirTest13_PumpOnWaitLean` |
+| `$CCDB` | `LCCDB` | Тест вторичного воздуха: сколько датчик должен оставаться богатым | `$0000` (0) | то же | `SecAirTest10_WaitRich` |
+| `$CCDD` | `LCCDD` | Тест вторичного воздуха: предел времени пассивного теста | `$0000` (0) | то же | `SecAirTest2_WaitLeanA`, `SecAirTest4_WaitLeanB` |
+| `$CCDF` | `LCCDF` | Тест вторичного воздуха: смещение первого значения коррекции | `$00` (0) | то же | `SecAirTest8_SetTrim` |
+| `$CCE0` | `LCCE0` | Тест вторичного воздуха: шаги регулирования | `00 00 00 00` | то же | `O2HasNotToggled` |
+| `$CCE4` | `LCCE4` | Тест вторичного воздуха: скачки регулирования, богатая и бедная стороны | `00 00 01 01` | то же | `ModifyO2FeedbackCountVarToMaintainStoich_MM` |
+| `$CCE8` | `LCCE8` | Тест вторичного воздуха: наибольшая коррекция | `$00` (0) | то же | `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` |
+| `$CCE9` | `LCCE9` | Тест вторичного воздуха: шаг коррекции, пока ДК после катализатора бедный | `$00` (0) | то же | `DecrementDSO2SensorDiagnosticCounter_MM` |
+| `$CCEA` | `LCCEA` | Тест вторичного воздуха: время на шаг коррекции | `$00` (0) | то же | `SecAirTest6_Begin`, `DecrementDSO2SensorDiagnosticCounter_MM` |
+| `$CCEB` | `LCCEB` | Тест вторичного воздуха: напряжение ДК до катализатора, нужное для шага | `$00` = 0,00 В | то же | `DecrementDSO2SensorDiagnosticCounter_MM` |
+| `$CCEC` | `LCCEC` | Тест вторичного воздуха: начальный номер шага | `$00` (0) | то же | `SecAirTest8_SetTrim` |
+| `$CCED` | `LCCED` | Тест вторичного воздуха: начальный номер попытки | `$00` (0) | то же | `SecAirTest8_SetTrim` |
+| `$CCEE` | `LCCEE` | Тест вторичного воздуха: оставшееся время насоса, при котором начинается пассивный тест | `$00` (0) | то же | `SecAirTest1_WaitPumpOn` |
+| `$CCEF` | `LCCEF` | Тест вторичного воздуха: наибольшее число шагов | `$00` (0) | то же | `SecAirTest11_NextStep` |
+| `$CCF0` | `LCCF0` | Тест вторичного воздуха: бит 0 включает монитор | `$00` | то же | `MonitorSecondaryAir` |
+| `$CCF1` | `LCCF1` | Тест вторичного воздуха: задержка после пуска (события распредвала) | `$00` (0) | то же | `MonitorSecondaryAir` |
+| `$CCF2` | `LCCF2` | Тест вторичного воздуха: число неудачных попыток до неудачного теста | `$00` (0) | то же | `SecAirTest14_Pass` |
+| `$CCF3` | `LCCF3` | Тест вторичного воздуха: число неудачных тестов до неисправности | `$00` (0) | то же | `SecAirTest14_Pass` |
+| `$CCF4` | `LCCF4` | Тест вторичного воздуха: наибольший рост длительности впрыска (старший байт). Следующие три байта не читаются | `$00` (0) | то же | `SecAirTest_CheckFuelSteady` |
+| `$CCF8` | `LCCF8` | Тест вторичного воздуха: сколько датчик должен быть богатым на шаге коррекции | `$3118` (12568) | то же | `SecAirTest12_HoldRich` |
+
+<a id="sCCFA"></a>
+
+## Монитор топливной системы
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CCFA` | `LCCFA` | Монитор топливной системы, богатая: предел суммы коррекций по температуре ОЖ (x = `CoolantTemp`, °C) | 76→72, 77→87 | 76→72, 77→91 | `MonitorFuelSystemRich` |
+| `$CD09` | `LCD09` | Монитор топливной системы, богатая, продувка выключена: предел по температуре ОЖ (x = `CoolantTemp`, °C) | 76→72, 77→87 | 76→72, 77→96 | `MonitorFuelSystemRich` |
+| `$CD18` | `LCD18` | Монитор топливной системы, бедная: предел суммы коррекций по температуре ОЖ (x = `CoolantTemp`, °C) | 76→199, 77→181 | 76→199, 77→179 | `MonitorFuelSystemLean` |
+| `$CD27` | `LCD27` | Монитор топливной системы, бедная: гистерезис предела | `$00` (0) | то же | `MonitorFuelSystemLean` |
+| `$CD28` | `LCD28` | Монитор топливной системы, бедная: время за пределом до неисправности | `$2B` (43) | то же | `MonitorFuelSystemLean` |
+| `$CD29` | `LCD29` | Монитор топливной системы, богатая: гистерезис предела | `$00` (0) | то же | `MonitorFuelSystemRich` |
+| `$CD2A` | `LCD2A` | Монитор топливной системы, богатая: время за пределом до выключения продувки | `$1F` (31) | то же | `MonitorFuelSystemRich` |
+| `$CD2B` | `LCD2B` | Монитор топливной системы, богатая: длительность теста без продувки | `$57` (87) | то же | `MonitorFuelSystemRich` |
+| `$CD2C` | `LCD2C` | Монитор топливной системы, богатая: число превышений без продувки до неисправности | `$0A` (10) | то же | `MonitorFuelSystemRich` |
+| `$CD2D` | `LCD2D` | Монитор топливной системы, богатая: пауза после теста без неисправности. Следующий байт не читается | `$DE` (222) | `$4A` (74) | `MonitorFuelSystemRich` |
+
+<a id="sCD2F"></a>
+
+## Монитор продувки
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CD2F` | `LCD2F` | Монитор продувки: вес фильтра коррекции и оборотов | `$40` = 25 % | то же | `StoreMAPVoltsAndCalcMAPValue`, `MonitorEvapPurgeFlow` |
+| `$CD30` | `LCD30` | Монитор продувки: длительность базового измерения | `$01` = 3 с | то же | `MonitorEvapPurgeFlow` |
+| `$CD31` | `LCD31` | Монитор продувки: шаг увеличения скважности | `$01` (1) | то же | `MonitorEvapPurgeFlow` |
+| `$CD32` | `LCD32` | Монитор продувки: закрытие РХХ, означающее поток | `$01` = 1 шагов | то же | `MonitorEvapPurgeFlow` |
+| `$CD33` | `LCD33` | Монитор продувки: изменение коррекции, означающее поток | `$16` (22) | то же | `MonitorEvapPurgeFlow` |
+| `$CD34` | `LCD34` | Монитор продувки: изменение оборотов, означающее поток | `$03` (3) | то же | `MonitorEvapPurgeFlow` |
+| `$CD35` | `LCD35` | Монитор продувки: скважность, при которой тест завершается неудачей | `$FF` (255) | то же | `MonitorEvapPurgeFlow` |
+| `$CD36` | `LCD36` | Монитор продувки: шаг уменьшения скважности после теста. Следующие два байта не читаются | `$01` (1) | то же | `ControlPurgeSolenoid_MM` |
+| `$CD39` | `LCD39` | Монитор продувки: ячейка адаптации, в которой он идёт (холостой ход, P/N) | `$0D` (13) | то же | `ControlPurgeSolenoid_MM`, `MonitorEvapPurgeFlow` |
+| `$CD3A` | `LCD3A` | Монитор продувки: задержка начала. Следующие пять байт не читаются | `$02` = 6 с | то же | `MonitorEvapPurgeFlow` |
+| `$CD40` | `LCD40` | Монитор продувки: наибольшее изменение напряжения батареи | `$10` (16) | то же | `MonitorEvapPurgeFlow` |
+| `$CD41` | `LCD41` | Монитор продувки: наибольшее изменение скважности генератора. Следующие семь байт не читаются | `$23` (35) | то же | `MonitorEvapPurgeFlow` |
+| `$CD49` | `LCD49` | Монитор продувки: число неудачных тестов до неисправности | `$01` (1) | то же | `EvapMon_FailedPass` |
+
+<a id="sCD4A"></a>
+
+## Пределы датчиков, аварийные значения, проверки
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CD4A` | `LMPINN` | Замещающий MAP по дросселю и оборотам при отказе датчика MAP (x = `TpsVolts`, В) | 0,00→0, 0,31→70, 0,45→96, 0,67→123, 1,35→189 | то же | `SimulateMapReadingFromTps` |
+| `$CD61` | `LCD61` | Замещающий MAP: прибавляемое смещение | `$3E` = 25,4 кПа | то же | `SimulateMapReadingFromTps` |
+| `$CD62` | `THROFF` | Замещающий MAP: смещение дросселя | `$0B` = 0,22 В | то же | `SimulateMapReadingFromTps` |
+| `$CD63` | `OFSMID` | Программой не читается | `$FE` (254) | то же | - |
+| `$CD89` | `TMPLOW` | Датчик ОЖ: наименьшее допустимое показание (замыкание на массу) | `$1A` = 0,51 В | то же | `UseDefaultCoolantTempLimpIn_MM`, `CheckAndFilterCoolantTempSensor_SM` |
+| `$CD8A` | `TMPHIG` | Датчик ОЖ: наибольшее допустимое показание (обрыв) | `$FD` = 4,96 В | то же | `UseDefaultCoolantTempLimpIn_MM`, `CheckAndFilterCoolantTempSensor_SM` |
+| `$CD8B` | `DEFTMP` | Отказ датчика ОЖ: замещающая температура | `$95` = 21 °C | то же | `UseDefaultCoolantTempLimpIn_MM` |
+| `$CD8C` | `BTLRPM` | Программой не читается. Проверка зарядки берёт свою копию по адресам $198A-$198F | `$2E` (46) | то же | - |
+| `$CD8D` | `CTLRPM` | Проверки ДК: минимальная температура ОЖ | `$CD` = 77 °C | то же | `VerifyOperationOfASDRelayAndO2Sensor_MM` |
+| `$CD8E` | `BTLRPM2` | Программой не читается | `$2E` (46) | то же | - |
+| `$CD8F` | `AMBLOW` | Программой не читается | `$05` (5) | то же | - |
+| `$CD90` | `AMBHIG` | Программой не читается | `$F9` (249) | то же | - |
+| `$CD91` | `CHGLOW` | Датчик температуры впуска: наименьшее допустимое показание | `$1A` = 0,51 В | то же | `UseDefaultChargeTempLimpIn_MM`, `CheckAndFilterChargeTempSensor_SM` |
+| `$CD92` | `CHGHIG` | Датчик температуры впуска: наибольшее допустимое показание | `$FD` = 4,96 В | то же | `UseDefaultChargeTempLimpIn_MM`, `CheckAndFilterChargeTempSensor_SM` |
+| `$CD93` | `DEFCHG` | Отказ датчиков впуска и ОЖ: замещающая температура | `$95` = 21 °C | то же | `UseDefaultChargeTempLimpIn_MM` |
+| `$CD94` | `LCD94` | Проверка датчика скорости: обороты по MAP, при которых автомобиль должен ехать (x = `MapValue`, кПа) | 39,8→255, 46,3→56, 59,5→56, 66,4→255 | то же | `CheckVehicleSpeedSensor_MM` |
+| `$CDA3` | `ERRTMP` | Проверка датчика скорости: минимальная температура ОЖ | `$C1` = 65 °C | то же | `CheckVehicleSpeedSensor_MM` |
+| `$CDA4` | `THRLOW` | ДПДЗ: наименьшее допустимое показание | `$08` = 0,16 В | то же | `FurtherMAPAndBaroDiagnostics2_SM`, `CheckThrottleRoutine_MM` |
+| `$CDA5` | `THRHIG` | ДПДЗ: наибольшее допустимое показание | `$F0` = 4,71 В | то же | `FurtherMAPAndBaroDiagnostics2_SM`, `CheckThrottleRoutine_MM` |
+| `$CDA6` | `MPTHR` | Отказ ДПДЗ: граница разрежения между холостым ходом и открытым дросселем | `$C6` = 81,2 кПа | то же | `CheckThrottle_ErrorAlreadyFlagged` |
+| `$CDA7` | `COILLO` | Программой не читается | `$09` (9) | то же | - |
+| `$CDA8` | `COILHI` | Программой не читается | `$BA` (186) | то же | - |
+| `$CDA9` | `LCDA9` | Проверка датчика передачи: минимальная скорость | `$64` = 80 км/ч | то же | `IncrementOrClearNormalOpCounter_SM` |
+| `$CDAA` | `LCDAA` | Проверка датчика передачи: минимальные обороты | `$FA` = 8000 об/мин | то же | `IncrementOrClearNormalOpCounter_SM` |
+| `$CDAB` | `LCDAB` | Проверка датчика передачи: максимальные обороты | `$FD` = 8096 об/мин | то же | `IncrementOrClearNormalOpCounter_SM` |
+| `$CDAC` | `LCDAC` | Проверка датчика передачи: минимальный дроссель | `$19` = 0,49 В | то же | `IncrementOrClearNormalOpCounter_SM` |
+| `$CDAD` | `LCDAD` | Проверка датчика передачи: минимальный MAP в долях атмосферного давления | `$A9` = 66 % | то же | `IncrementOrClearNormalOpCounter_SM` |
+| `$CDAE` | `LCDAE` | Проверка датчика передачи: число проходов до неисправности | `$10` (16) | то же | `IncrementOrClearNormalOpCounter_SM` |
+| `$CDB0` | `LCDB0` | Датчик давления ГУР: время антидребезга | `$0A` (10) | то же | `DebounceAcAndPowerSteeringSwitches_SM` |
+| `$CDB1` | `LCDB1` | Проверка проскальзывания блокировки: число проходов с меняющимся отношением | `$50` (80) | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDB2` | `LCDB2` | Проверка проскальзывания: сколько нужно ровных проходов перед ней | `$88` (136) | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDB3` | `LCDB3` | Проверка проскальзывания: минимальный дроссель | `$21` = 0,65 В | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDB4` | `LCDB4` | Проверка проскальзывания: учитываемое изменение отношения скорость/обороты | `$0C` (12) | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDB5` | `LCDB5` | Проверка проскальзывания: вес фильтра отношения, 0 = нет | `$15` = 8 % | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDB6` | `LCDB6` | Проверка проскальзывания: вес фильтра дросселя, 0 = нет | `$0B` = 4 % | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDB7` | `LCDB7` | Проверка проскальзывания: наименьшее отношение | `$0004` (4) | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDB9` | `LCDB9` | Проверка проскальзывания: минимальная скорость | `$78` = 97 км/ч | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDBA` | `LCDBA` | Проверка проскальзывания: изменение, сбрасывающее счёт ровных проходов | `$0180` (384) | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDBC` | `LCDBC` | Проверка проскальзывания: число событий до неисправности | `$02` (2) | то же | `CheckErrorMaskingAndSetCodes_MM` |
+| `$CDBD` | `LCDBD` | Проверка проскальзывания: минимальное напряжение батареи | `$B2` = 11,1 В | то же | `CheckErrorMaskingAndSetCodes_MM` |
+
+<a id="sCDBE"></a>
+
+## Проверка дросселя, переменный ограничитель
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CDBE` | `LCDBE` | Проверка заклинившего дросселя: доля атмосферного давления, считающаяся большой нагрузкой | `$CF` = 81 % | то же | `CalculateVariableRevLimit_MM` |
+| `$CDC0` | `LCDC0` | Ограничитель оборотов по скорости при отказе ДПДЗ (x = скорость, км/ч) | 19→94, 48→187 | то же | `TurnOnVariableRevLimitNow` |
+| `$CDCF` | `LCDCF` | Ограничитель оборотов по дросселю, когда воздуха больше, чем должно быть (x = `TPSOverMINTHR`, В) | 0,00→63, 0,20→94, 0,51→124, 2,51→141 | то же | `CalculateVariableRevLimit_MM`, `TPSandMAP_OK` … |
+| `$CDDE` | `LCDDE` | Рисунок отключения цилиндров по оборотам | 15→0, 6→2, 3→4, 0→5 | то же | `CrankInterrupt_HandleCamSensorRisingEdgeA`, `CylinderCutPattern` |
+| `$CDEB` | `LCDEB` | Проверка дросселя: координата оборотов для таблицы LCE21 (x = `EngineRpm_HB`, об/мин) | 992→0, 4000→255 | то же | `StoreVariableRevLimit` |
+| `$CE06` | `LCE06` | Проверка дросселя: координата дросселя для таблицы LCE21 (x = `TPSOverMINTHR`, В) | 0,20→0, 1,20→212, 1,51→255 | то же | `StoreVariableRevLimit` |
+| `$CE21` | `LCE21` | Проверка дросселя: наибольший ожидаемый MAP по оборотам и дросселю | 7 x 7 | 7 x 7 | `StoreVariableRevLimit` |
+| `$CE55` | `LCE55` | Проверка дросселя: добавка MAP по температуре ОЖ (x = `CoolantTemp`, °C) | 127→0 | 38→16, 77→0 | `StoreVariableRevLimit` |
+| `$CE64` | `LCE64` | Проверка дросселя: добавка MAP по скважности генератора (x = `AlternatorDutyFiltered`) | 255→0 | 85→0, 255→32 | `StoreVariableRevLimit` |
+| `$CE73` | `LCE73` | Проверка дросселя: добавка MAP на кондиционер | `$00` = 0,0 кПа | `$24` = 14,8 кПа | `StoreVariableRevLimit` |
+| `$CE74` | `LCE74` | Опции проверки дросселя: бит 7 только при нажатом тормозе, бит 6 условие при пуске | `$00` | `$C0` | `StoreMAPVoltsAndCalcMAPValue`, `StoreVariableRevLimit` … |
+| `$CE75` | `LCE75` | Проверка дросселя: добавка MAP на ГУР | `$00` = 0,0 кПа | `$10` = 6,6 кПа | `StoreVariableRevLimit` |
+| `$CE76` | `LCE76` | Проверка дросселя: число проходов до срабатывания | `$FF` (255) | `$60` (96) | `StoreVariableRevLimit` |
+| `$CE77` | `LCE77` | Проверка дросселя, дроссель закрыт: максимальная скорость | `$08` = 6 км/ч | то же | `StoreVariableRevLimit` |
+| `$CE78` | `LCE78` | Проверка дросселя, дроссель закрыт: минимальные обороты | `$3E` = 1984 об/мин | `$4E` = 2496 об/мин | `StoreVariableRevLimit` |
+| `$CE79` | `LCE79` | Проверка дросселя: минимальные обороты | `$1F` = 992 об/мин | то же | `TPSandMAP_OK` |
+| `$CE7A` | `LCE7A` | Конец ограничения: дроссель закрыт и обороты ниже | `$1F` = 992 об/мин | то же | `StoreVariableRevLimit` |
+| `$CE7B` | `LCE7B` | Конец ограничения: число проходов в этом состоянии | `$01` (1) | `$70` (112) | `StoreVariableRevLimit` |
+
+<a id="sCE7C"></a>
+
+## Напряжение на выходе ASD
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CE7C` | `LCE7C` | Напряжение на выходе ASD: пересчёт показания (x = `AsdOutputVolts`) | 128→0, 179→255 | то же | `FilterAsdVolts_SM` |
+| `$CE8F` | `LCE8F` | Напряжение на выходе ASD: поправка по напряжению батареи (x = `BatteryVolts`, В) | 12,2→111, 14,1→0, 14,5→210 | то же | `FilterAsdVolts_SM` |
+| `$CEA2` | `LCEA2` | Напряжение на выходе ASD: вес фильтра | `$18` = 9 % | то же | `FilterAsdVolts_SM` |
+| `$CEA3` | `LCEA3` | Напряжение на выходе ASD: высокое выше | `$A0` (160) | то же | `FilterAsdVolts_SM` |
+| `$CEA4` | `LCEA4` | Напряжение на выходе ASD: нормальное ниже | `$9A` (154) | то же | `DetectHighAsdVolts_SM`, `FilterAsdVolts_SM` |
+| `$CEA5` | `LCEA5` | Проверка напряжения ASD: число импульсов скорости при высоком значении до неисправности | `$0C` (12) | то же | `DetectHighAsdVolts_SM` |
+| `$CEA6` | `LCEA6` | Проверка напряжения ASD: наибольшее изменение между чтениями | `$16` (22) | то же | `DetectHighAsdVolts_SM` |
+| `$CEA7` | `LCEA7` | Проверка напряжения ASD: наибольшее изменение с начала | `$1A` (26) | то же | `DetectHighAsdVolts_SM` |
+| `$CEA8` | `LCEA8` | Проверка напряжения ASD: число импульсов скорости до сброса данных мониторов | `$02` (2) | то же | `CheckHighAsdVoltsCondition_SM` |
+| `$CEA9` | `LCEA9` | Проверка напряжения ASD: задержка при включении, 0 = нет | `$02` (2) | то же | `StoreMAPVoltsAndCalcMAPValue` |
+| `$CEAA` | `LCEAA` | Напряжение ASD: наименьшее допустимое по напряжению батареи, бит 5 CONFIG2 сброшен (x = `BatteryVolts`, В) | 5,1→5, 15,2→18 | то же | `CheckAnalog0170Limits_SM` |
+| `$CEB1` | `LCEB1` | Напряжение ASD: наибольшее допустимое по напряжению батареи, бит 5 CONFIG2 сброшен (x = `BatteryVolts`, В) | 5,1→53, 15,2→183 | то же | `CheckAnalog0170Limits2_SM` |
+| `$CEB8` | `LCEB8` | Напряжение ASD: наименьшее допустимое, бит 5 CONFIG2 установлен (x = `BatteryVolts`, В) | 5,1→11, 15,2→33 | то же | `CheckAnalog0170Limits_SM` |
+| `$CEBF` | `LCEBF` | Напряжение ASD: наибольшее допустимое, бит 5 CONFIG2 установлен (x = `BatteryVolts`, В) | 5,1→71, 15,2→212 | то же | `CheckAnalog0170Limits2_SM` |
+
+<a id="sCEC6"></a>
+
+## Проверки MAP, термостата, зарядки, ДК
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CEC6` | `MAPLOW` | Датчик MAP: наименьшее допустимое показание | `$01` = 0,02 В | то же | `VerifyOperationOfMapSensor_MM`, `CrankInterrupt_CalculateFuel` |
+| `$CEC7` | `MAPHIG` | Датчик MAP: наибольшее допустимое показание | `$EE` = 4,67 В | то же | `VerifyOperationOfMapSensor_MM`, `CrankInterrupt_CalculateFuel` |
+| `$CEC8` | `MPLTHR` | Проверка датчика MAP: дроссель меньше | `$02` = 0,04 В | то же | `VerifyOperationOfMapSensor_MM`, `CrankInterrupt_CalculateFuel` |
+| `$CEC9` | `MPDELT` | Проверка датчика MAP: изменение между событиями, означающее живой сигнал | `$02` (2) | то же | `ScheduleIgnitionCoils` |
+| `$CECA` | `MPDELA` | Проверка датчика MAP: большее изменение, снимающее неисправность | `$02` (2) | то же | `ScheduleIgnitionCoils` |
+| `$CECB` | `MPRPML` | Проверка живого сигнала MAP: минимальные обороты | `$0C80` = 400 об/мин | то же | `ScheduleIgnitionCoils` |
+| `$CECD` | `MPRPMH` | Проверка живого сигнала MAP: максимальные обороты | `$2EE0` = 1500 об/мин | то же | `ScheduleIgnitionCoils` |
+| `$CECF` | `MPDAGL` | Проверка живого сигнала MAP: наименьшее показание | `$1E` = 0,59 В | то же | `ScheduleIgnitionCoils` |
+| `$CED0` | `MPDAGH` | Проверка живого сигнала MAP: наибольшее показание | `$F6` = 4,82 В | то же | `ScheduleIgnitionCoils` |
+| `$CED1` | `MPRMPD` | Проверка MAP на стоящем автомобиле: наибольшее превышение целевых оборотов | `$0200` = 64 об/мин | то же | `VerifyOperationOfMapSensor_MM`, `ScheduleIgnitionCoils` |
+| `$CED3` | `BAROSW` | Проверка MAP на стоящем автомобиле: атмосферное давление, разделяющее два порога разрежения | `$E3` = 93,1 кПа | то же | `VerifyOperationOfMapSensor_MM`, `IncrementOrClearDiagFaultCounter_SM` … |
+| `$CED4` | `MPVACD` | Проверка MAP на стоящем автомобиле: наименьшее разрежение | `$20` = 13,1 кПа | то же | `VerifyOperationOfMapSensor_MM`, `IncrementOrClearDiagFaultCounter_SM` … |
+| `$CED5` | `LCED5` | Проверка РХХ: наименьшее разрежение при низком атмосферном давлении | `$01` = 0,4 кПа | то же | `IncrementOrClearDiagFaultCounter_SM`, `FurtherMAPAndBaroDiagnostics2_SM` |
+| `$CED6` | `LCED6` | Проверка датчика MAP: число событий без изменения до неисправности | `$02` (2) | то же | `ScheduleIgnitionCoils` |
+| `$CEDB` | `TTEMPL` | Проверка термостата: минимальная температура ОЖ при пуске | `$63` = -29 °C | то же | `StoreMAPVoltsAndCalcMAPValue` |
+| `$CEDC` | `TTEMPH` | Проверка термостата: максимальная температура ОЖ при пуске | `$E4` = 100 °C | то же | `StoreMAPVoltsAndCalcMAPValue` |
+| `$CEDD` | `TDAGTP` | Проверка термостата: температура, которой надо достичь | `$C7` = 71 °C | то же | `VerifyOperationOfThermostat_MM` |
+| `$CEDE` | `HOTIME` | Проверка термостата: отведённое время движения | `$AE` (174) | то же | `VerifyOperationOfThermostat_MM` |
+| `$CEDF` | `BTVHYS` | Здесь не читается. Управление генератором берёт свою копию по адресу $198A | `$04` (4) | то же | - |
+| `$CEE0` | `BTVLMT` | Здесь не читается. Рабочая копия по адресу $198B | `$10` (16) | то же | - |
+| `$CEE1` | `BTVCNT` | Здесь не читается. Рабочая копия по адресу $198C | `$8E` (142) | то же | - |
+| `$CEE2` | `BTVCN3` | Здесь не читается. Рабочая копия по адресу $198D | `$06` (6) | то же | - |
+| `$CEE3` | `BTVCN2` | Здесь не читается. Рабочая копия по адресу $198E | `$7F` (127) | то же | - |
+| `$CEE4` | `O2DIAG` | Проверка ДК: число проходов до решения теста цепи | `$13` (19) | то же | `VerifyOperationOfASDRelayAndO2Sensor_MM` |
+| `$CEE5` | `O2MID` | Проверка ДК: напряжение, выше которого при тестовой нагрузке датчик считается оборванным | `$4D` = 1,51 В | то же | `VerifyOperationOfASDRelayAndO2Sensor_MM` |
+| `$CEE6` | `O2MIDX` | ДК: напряжение, означающее замыкание на плюс | `$3E` = 1,22 В | то же | `O2_UsingFeedback`, `VerifyOperationOfASDRelayAndO2Sensor_MM` |
+| `$CEE7` | `LCEE7` | Лампа зарядки: минимальное время работы | `$0B` = 30 с | то же | `IncrementBatteryVoltsOKCounter_MM` |
+| `$CEE8` | `LCEE8` | Лампа зарядки: время при низком напряжении | `$1D` (29) | то же | `IncrementBatteryVoltsOKCounter_MM` |
+| `$CEE9` | `LCEE9` | Лампа зарядки: напряжение, при котором она гаснет | `$BA` = 11,6 В | то же | `IncrementBatteryVoltsOKCounter_MM` |
+| `$CEEA` | `LCEEA` | Лампа зарядки: напряжение, ниже которого считается время | `$B7` = 11,4 В | то же | `IncrementBatteryVoltsOKCounter_MM` |
+
+<a id="sCEEB"></a>
+
+## Координаты 3D-таблиц
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$CEEB` | `MAPHI` | Координата MAP для таблиц топлива и УОЗ (x = `MapValue`, кПа) | 13,1→0, 45,9→128, 98,4→255 | то же | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$CEFE` | `MAPWOT` | Координата MAP для таблиц полного дросселя (x = `MapValue`, кПа) | 52,5→0, 98,4→224, 104,6→255 | то же | `CalculatePartThrottleEnrichmentAndLatency_MM`, `LookupNormalAdvance` |
+| `$CF11` | `MAPPTE` | Координата MAP для таблицы обогащения на частичной нагрузке (x = `MapValue`, кПа) | 45,9→0, 98,4→255 | то же | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$CF24` | `MAPHIP` | Координата MAP для таблицы холодного двигателя, не холостой ход (x = `MapValue`, кПа) | 20,1→0, 98,8→255 | то же | `CalculateSumOfAllFuelModifiers_MM` |
+| `$CF37` | `MAPHII` | Координата MAP для таблицы холодного двигателя, холостой ход (x = `MapValue`, кПа) | 20,1→0, 72,6→255 | то же | `CalculateSumOfAllFuelModifiers_MM` |
+| `$CF4A` | `MAPMOD` | Координата MAP для таблицы УОЗ по температуре BASADV (x = `MapValue`, кПа) | 26,7→0, 66,4→192, 93,1→255 | то же | `CalculateSparkAdvance_MM` |
+| `$CF5D` | `RPMSCL` | Координата оборотов для 3D-таблиц | 22→0, 28→32, 47→64, 78→128, 123→176, 218→255 | 17→0, 26→48, 47→80, 63→112, 203→255 | `RescaleEngineRPM_MM` |
+| `$CF80` | `TIMESC` | Координата времени для таблицы прогрева CURV3D (x = `TimeEngineRunningAlt`, с) | 0→0, 17→64, 113→160, 239→224, 702→255 | то же | `CalculateSumOfAllFuelModifiers_MM` |
+| `$CFB9` | `RPMPOS` | Координата оборотов для таблицы РХХ на открытом дросселе и таблиц рывка трансмиссии (x = `EngineRpm_HB`, об/мин) | 512→0, 1472→63, 1984→127, 2976→191, 4000→255 | то же | `CalculateAisOpenThrottlePosition`, `CheckConditionsForDeltaRPMRetard` |
+| `$CFCC` | `MPHPOS` | Координата скорости для таблицы РХХ на открытом дросселе (x = `EngineRpm_HB`, об/мин) | 0→0, 96→64, 544→255 | то же | `CalculateAisOpenThrottlePosition` |
+| `$CFDF` | `RPMTHS` | Координата оборотов для таблицы нагрузки генератора LC7AF (x = `EngineRpm_HB`, об/мин) | 800→0, 1472→255 | 608→0, 800→128, 992→192, 1504→255 | `ControlAIS_MM` |
+| `$CFEE` | `LCFEE` | Координата скважности генератора для таблицы LC7AF (x = `AlternatorLoadFiltered`) | 51→0, 255→255 | то же | `ControlAIS_MM` |
+| `$CFFD` | `LCFFD` | Координата изменения оборотов для таблицы LBC9E (x = изменение оборотов) | 3→0, 6→64, 9→128, 12→192, 15→255 | то же | `CheckConditionsForDeltaRPMRetard` |
+| `$D010` | `LD010` | Координата отношения скорость/обороты для таблицы LBCBA (x = `SpeedToRpmRatio`) | 28→0, 51→64, 88→128, 122→192, 157→255 | 30→0, 65→64, 97→128, 135→192, 195→255 | `CheckConditionsForDeltaRPMRetard` |
+| `$D023` | `LD023` | Координата времени для таблицы LBCBA (x = `DeltaRpmRetardTime`) | 2→0, 10→42, 15→85, 20→127, 25→170, 30→212, 35→255 | 2→0, 4→42, 6→85, 8→127, 10→170, 12→212, 14→255 | `CheckConditionsForDeltaRPMRetard` |
+
+<a id="sD03E"></a>
+
+## Режим разработки, быстрые данные
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$D03E` | `LD03E` | Режим разработки, включён при ненулевом значении: другая скорость обмена и подмена УОЗ и впрыска по последовательной линии. В 5007033 стоит $01, в остальных образах с этой раскладкой $00 | `$00` (0) | `$01` (1) | `AltSerialComsRoutine`, `DebugMode_EnterFastSerial` … |
+| `$D422` | `FASTDT` | Быстрые данные DRB II: командный байт | `$5F` (95) | то же | `XmitRequestedRamLocation_DRBII` |
+| `$D423` | `FASTDA` | Быстрые данные DRB II: адрес ОЗУ для каждой команды | `01 8E 01 18 01 17 01 87 01 88 01 89 01 8A 01 8B 01 97 01 78 01 79 01 7A` … | `01 8E 01 18 01 17 01 87 01 88 01 89 01 8A 01 8B 01 97 01 78 01 79 01 7A` … | `XmitRequestedRamLocation_DRBII` |
+
+<a id="sE000"></a>
+
+## Прочие проверки и значения
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$E000` | `LE000` | Проверка РХХ: учитываемое отклонение оборотов | `$0640` = 200 об/мин | то же | `IncrementOrClearDiagFaultCounter_SM` |
+| `$E002` | `LE002` | Проверка РХХ: число проходов до неисправности | `$8B` (139) | то же | `IncrementOrClearDiagFaultCounter_SM` |
+| `$E003` | `LE003` | Проверка MAP по дросселю: граница оборотов между двумя случаями | `$2F` = 1504 об/мин | то же | `FurtherMAPAndBaroDiagnostics2_SM` |
+| `$E004` | `LE004` | Проверка MAP по дросселю, низкие обороты: дроссель больше | `$C0` = 3,76 В | то же | `FurtherMAPAndBaroDiagnostics2_SM` |
+| `$E005` | `LE005` | Проверка MAP по дросселю, высокие обороты: скорость выше | `$0D` = 10 км/ч | то же | `FurtherMAPAndBaroDiagnostics2_SM` |
+| `$E006` | `LE006` | Проверка MAP по дросселю, низкие обороты: скорость ниже | `$02` = 2 км/ч | то же | `FurtherMAPAndBaroDiagnostics2_SM` |
+| `$E007` | `LE007` | Проверка MAP по дросселю, высокие обороты: разрежение меньше | `$20` = 13,1 кПа | то же | `FurtherMAPAndBaroDiagnostics2_SM` |
+| `$E008` | `LE008` | Проверка MAP по дросселю, высокие обороты: дроссель меньше | `$24` = 0,71 В | то же | `FurtherMAPAndBaroDiagnostics2_SM` |
+| `$E009` | `LE009` | Проверка MAP по дросселю: число хороших проходов, снимающее неисправность | `$20` (32) | то же | `FurtherMAPAndBaroDiagnostics2_SM` |
+| `$E00A` | `LE00A` | Счёт событий передачи: число событий после пуска до начала счёта | `$0F` (15) | то же | `CrankInterrupt_CalculateFuel` |
+| `$E00B` | `LE00B` | Проверка датчика передачи: число событий без передачи, доказывающее исправность | `$0A` (10) | то же | `CheckParkNeutralSwitch_MM` |
+| `$E00C` | `LE00C` | Счёт событий передачи: обороты ниже | `$44C0` = 2200 об/мин | то же | `CrankInterrupt_CalculateFuel` |
+| `$E00E` | `BATVLT` | Целевое напряжение зарядки по температуре батареи (около 1/16 В на единицу) (x = `BatteryTemp`, °C) | -18→235, 43→215 | то же | `DetermineTargetBatteryVoltage_MM` |
+| `$E019` | `LE019` | Проверка датчика воздуха: допустимая разница между датчиками при холодном пуске | `$10` (16) | то же | `VerifyOperationOfAmbientTempSensor_MM` |
+| `$E01A` | `LE01A` | Датчик температуры батареи: наименьшее допустимое показание | `$02` = 0,04 В | то же | `UpdateBatteryAndAmbientTemp_SM` |
+| `$E01B` | `LE01B` | Датчик температуры батареи: наибольшее допустимое показание | `$FE` = 4,98 В | то же | `UpdateBatteryAndAmbientTemp_SM` |
+| `$E01C` | `LE01C` | Датчик температуры воздуха: наименьшее допустимое показание | `$02` = 0,04 В | то же | `UpdateBatteryAndAmbientTemp_SM` |
+| `$E01D` | `LE01D` | Датчик температуры воздуха: наибольшее допустимое показание | `$FE` = 4,98 В | то же | `UpdateBatteryAndAmbientTemp_SM` |
+| `$E01E` | `LE01E` | Монитор катализатора: число неудачных тестов до неудачной поездки | `$03` (3) | то же | `MonitorCatalyst` |
+| `$E01F` | `LE01F` | Проверка РХХ: минимальная температура ОЖ | `$D2` = 82 °C | то же | `IncrementOrClearDiagFaultCounter_SM` |
+| `$E020` | `LE020` | Проверка датчика детонации: допустимый сигнал выше | `$04` = 0,08 В | то же | `IncrementOrClearKnockDiagCounter_SM` |
+| `$E021` | `LE021` | Проверка датчика детонации: допустимый сигнал ниже | `$CC` = 4,00 В | то же | `IncrementOrClearKnockDiagCounter_SM` |
+| `$E022` | `LE022` | Проверка датчика детонации: число проходов вне окна до неисправности | `$74` (116) | то же | `IncrementOrClearKnockDiagCounter_SM` |
+| `$E023` | `LE023` | Датчик MAP: замещающее показание при пуске | `$D4` = 4,16 В | то же | `CheckForBadMAP`, `ResetInterrupt` |
+| `$E024` | `LE024` | Датчик MAP: число проходов с замещающим показанием, x 16 циклов | `$FE` (254) | то же | `CheckForBadMAP`, `IncrementBadMAPCounter_MM` |
+| `$E025` | `LE025` | Датчик MAP при включении: наименьшее принимаемое показание | `$72` = 2,24 В | то же | `ResetInterrupt` |
+| `$E026` | `FASTDAX` | Быстрые данные DRB III: адрес ОЗУ для каждого номера | `FF FF 00 22 00 1B 00 23 00 24 00 25 00 54 00 56 00 55 00 57 00 7A 00 7B` … | то же | `XmitRequestedRamLocation_DRBII`, `XmitRequestedRamLocation_DRBIII` |
+
+<a id="sE1E4"></a>
+
+## Характеристики датчиков температуры
+
+| Адрес | Имя | Для чего | 5269718 | 5007033 | Где читается |
+|---|---|---|---|---|---|
+| `$E1E4` | `TMPAMB` | Температура батареи и воздуха по показанию датчика (x = `AmbientAirTempVolts`) | 23→228, 40→208, 69→188, 112→168, 211→128, 238→108, 249→88 | то же | `StoreMAPVoltsAndCalcMAPValue`, `UpdateBatteryAndAmbientTemp_SM` |
+| `$E1FF` | `TMPTL1` | Температура ОЖ и впуска по показанию датчика, холодный диапазон (x = `LastChargeTempVolts`) | 0→211, 83→171, 215→120, 230→110, 241→100, 246→94, 255→73 | то же | `StoreMAPVoltsAndCalcMAPValue`, `CheckAndFilterCoolantTempSensor_SM` … |
+| `$E21A` | `TMPTL2` | Температура ОЖ и впуска по показанию датчика, горячий диапазон (x = `LastChargeTempVolts`) | 66→255, 87→241, 197→181, 255→141 | то же | `StoreMAPVoltsAndCalcMAPValue`, `CheckAndFilterCoolantTempSensor_SM` … |
+
+## Единицы и масштабы
+
+| Единица | Байт | Масштаб | Где |
+|---|---|---|---|
+| `n` | 1 | число без единиц | 320 |
+| `n16` | 2 | 16-битное число | 34 |
+| °C | 1 | код - 128 | 67 |
+| кПа | 1 | код x 0,410 | 70 |
+| об/мин | 1 | код x 32 | 69 |
+| об/мин | 1 | код x 8 | 7 |
+| об/мин | 2 | код / 8 | 9 |
+| км/ч | 1 | код x 0,5 мили/ч | 21 |
+| км/ч | 1 | код x 4 мили/ч | 6 |
+| км/ч | 1 | код x 1 миля/ч | 2 |
+| км/ч | 2 | код / 64 мили/ч | 5 |
+| В | 1 | код x 5/255 В | 35 |
+| В | 1 | код x 5/255 В | 19 |
+| В | 1 | код x 5/255 В | 20 |
+| В | 1 | код / 16, приближённо | 7 |
+| ° | 1 | код со знаком / 2 | 4 |
+| % | 1 | код / 256 | 18 |
+| с | 1 | код x 2,75 с | 18 |
+| шагов | 1 | шаги РХХ | 23 |
+| `mask` | 1 | битовая маска | 26 |
+| `list` |  | список байт | 17 |
+| `step` |  | ступенчатая таблица: число строк, затем (граница, значение) | 3 |
+| `2d` |  | кривая | 187 |
+| `3d` |  | карта | 17 |

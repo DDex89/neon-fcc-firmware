@@ -140,13 +140,13 @@ L13DE:
         staa    >AlternatorDutyFiltered
         clr     >AlternatorOnCount
         ldaa    #$FF
-        suba    >LC79F
+        suba    >LC79F                               ; Filter weight of the alternator load
         ldab    >AlternatorLoadFiltered
         mul
         adca    #$00
         psha
         ldaa    >AlternatorDutyFiltered
-        ldab    >LC79F
+        ldab    >LC79F                               ; Filter weight of the alternator load
         mul
         adca    #$00
         pulb
@@ -249,18 +249,18 @@ L1493:
         bra     L14CC
 
 L14A1:
-        ldx     #FastDataOutputAddressTableX         ; FASTDAX (FastDataOutputAddressTableX)
+        ldx     #FastDataOutputAddressTableX         ; FASTDAX: DRB III fast data: RAM address for each number
         bra     L14B3
 
 L14A6:
-        ldaa    >FastDataOutputCommandByte           ; FASTDT (FastDataOutputCommandByte)
+        ldaa    >FastDataOutputCommandByte           ; FASTDT: DRB II fast data: command byte
         cba
         bhi     L14B0
         ldab    #$FF
         bra     L14CE
 
 L14B0:
-        ldx     #FastDataOutputAddressTable          ; FASTDA (FastDataOutputAddressTable)
+        ldx     #FastDataOutputAddressTable          ; FASTDA: DRB II fast data: RAM address for each command
 L14B3:
         clra
         asld
@@ -363,7 +363,7 @@ L1549:
         bra     L1560
 
 L1551:
-        ldx     #FastDataOutputAddressTableX         ; FASTDAX (FastDataOutputAddressTableX)
+        ldx     #FastDataOutputAddressTableX         ; FASTDAX: DRB III fast data: RAM address for each number
         clra
         asld
         pshx

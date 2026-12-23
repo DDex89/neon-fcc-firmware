@@ -62,6 +62,7 @@ EPROMPN0:
 
 ; ==================================================================================================
 ; IDCODE_1 - IDCODE_1
+;   Identification code, not read by the code
 ;   group: 0 - Setup / Cal ID
 ;   axes: x = X 0 255 scale | y = Y 0 255 out
 ; ==================================================================================================
@@ -70,6 +71,7 @@ IDENT1_IDCode_1:
 
 ; ==================================================================================================
 ; IDCODE_2 - IDENT2
+;   Identification code 2, not read by the code
 ;   group: 0 - Setup / Cal ID
 ;   axes: x = X 0 255 scale | y = Y 0 255 out
 ; ==================================================================================================
@@ -78,7 +80,7 @@ IDENT2_IDCode_2:
 
 ; ==================================================================================================
 ; PARTNO3 - PARTNO3
-;   Part Number prefix. The 1st 4 digits of the Mopar PN for this ECU.
+;   Part number of this unit, digits 1-2 (BCD)
 ;   group: 0 - Setup / Cal ID
 ;   axes: x = X 0 255 scale | y = Y 0 255 out
 ; ==================================================================================================
@@ -87,7 +89,7 @@ PARTNO3_:
 
 ; ==================================================================================================
 ; PARTNO2 - PARTNO2
-;   Part Number prefix. The 1st 4 digits of the Mopar PN for this ECU.
+;   Part number of this unit, digits 3-4 (BCD)
 ;   group: 0 - Setup / Cal ID
 ;   axes: x = X 0 255 scale | y = Y 0 255 out
 ; ==================================================================================================
@@ -96,7 +98,7 @@ PARTNO2_:
 
 ; ==================================================================================================
 ; PARTNO1 - PARTNO1
-;   Part Number prefix. The 1st 4 digits of the Mopar PN for this ECU.
+;   Part number of this unit, digits 5-6 (BCD)
 ;   group: 0 - Setup / Cal ID
 ;   axes: x = X 0 255 scale | y = Y 0 255 out
 ; ==================================================================================================
@@ -105,7 +107,8 @@ PARTNO1_:
 
 ; ==================================================================================================
 ; PARTNO0 - PARTNO0
-;   Part Number prefix. The 1st 4 digits of the Mopar PN for this ECU.
+;   Part number of this unit, digits 7-8 (BCD). Also the check value: the ROM sum must end with
+;   this byte
 ;   group: 0 - Setup / Cal ID
 ;   axes: x = X 0 255 scale | y = Y 0 255 out
 ; ==================================================================================================
@@ -114,6 +117,7 @@ PARTNO0_:
 
 ; ==================================================================================================
 ; PARTREV - Revision_Level
+;   Revision letter of the part number, for the scan tool only
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -122,6 +126,7 @@ PARTREV_:
 
 ; ==================================================================================================
 ; RFINO3 - RFINO3
+;   Part number of the replaced unit, digits 1-2 (BCD), for the scan tool only
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -130,6 +135,7 @@ RFINO3_:
 
 ; ==================================================================================================
 ; RFINO2 - RFINO2
+;   Part number of the replaced unit, digits 3-4
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -138,6 +144,7 @@ RFINO2_:
 
 ; ==================================================================================================
 ; RFINO1 - RFINO1
+;   Part number of the replaced unit, digits 5-6
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -146,6 +153,7 @@ RFINO1:
 
 ; ==================================================================================================
 ; RFINO0 - RFINO0
+;   Part number of the replaced unit, digits 7-8
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -154,6 +162,7 @@ RFINO0_:
 
 ; ==================================================================================================
 ; RFIREV - RFIRevision
+;   Revision letter of the replaced unit
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -162,6 +171,7 @@ RFIREV_RFIRevision:
 
 ; ==================================================================================================
 ; BITSUM - ChecksumValue
+;   Balance byte that brings the ROM sum to the check value at $B805
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -170,6 +180,7 @@ BITSUM_ChecksumValue:
 
 ; ==================================================================================================
 ; CODE13 - CODE13
+;   Identification byte, not read by the code
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -178,6 +189,7 @@ CODE13_:
 
 ; ==================================================================================================
 ; CODE12 - CODE12
+;   Identification byte, not read by the code
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -186,6 +198,7 @@ CODE12_:
 
 ; ==================================================================================================
 ; CODE11_ - CODE11_
+;   Identification byte, not read by the code
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -194,6 +207,7 @@ CODE11_:
 
 ; ==================================================================================================
 ; CODE10_ - CODE10_
+;   Identification byte, not read by the code
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -202,7 +216,8 @@ CODE10_:
 
 ; ==================================================================================================
 ; CONFIG - ConfigurationFlags
-;   These are the factory configuration options.
+;   Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan relay follows the
+;   A/C, bit 1 MAP and throttle transients, bit 2 CCD odometer message
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = IN 0 255 X | y = OUT 0 255 Y
 ; ==================================================================================================
@@ -211,7 +226,8 @@ CONFIG_ConfigurationFlags:
 
 ; ==================================================================================================
 ; CONFIG2 - ConfigurationFlags2
-;   These are the factory configuration options.
+;   Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sensors, lock-up
+;   output), bit 6 A/C pressure sensor and second fan relay, bit 7 no secondary air monitor
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = IN 0 255 X | y = OUT 0 255 Y
 ; ==================================================================================================
@@ -220,7 +236,7 @@ CONFIG2_ConfigurationFlags2:
 
 ; ==================================================================================================
 ; CCDCFG - CCDConfigConstant
-;   CCD Bus configuration constant. Not sure of usage.
+;   CCD: two data bytes of the vehicle configuration message
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -229,7 +245,7 @@ CCDCFG_CCDConfigConstant:
 
 ; ==================================================================================================
 ; CCDCF2 - CCDConfigConstant2
-;   CCD Bus configuration constant. Not sure of usage.
+;   CCD: second byte of that message
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -238,7 +254,7 @@ CCDCFG_CCDConfigConstant2:
 
 ; ==================================================================================================
 ; CCDCF3 - CCDConfigConstant3
-;   CCD Bus configuration constant. Not sure of usage.
+;   CCD: options of the lamp message, bits 0-1 are masked off
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -247,7 +263,7 @@ CCDCF3_CCDConfigConstant3:
 
 ; ==================================================================================================
 ; CCDCF4 - CCDConfigConstant4
-;   CCD Bus configuration constant. Not sure of usage.
+;   Injector size code: 1 selects another conversion in the fuel used message
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -289,22 +305,38 @@ LB81D:
         dc.b    $00
 LB81E:
         dc.b    $00
+
+; OBD-II PID $01, second byte: continuous monitors reported as supported
 LB81F:
-        dc.b    $07
+        dc.b    $07                         ; 7
+
+; OBD-II PID $01, third byte: other monitors reported as supported; also the start value of ObdMonitorsComplete
 LB820:
-        dc.b    $E1
+        dc.b    $E1                         ; 225
+
+; Coil scheduling: cam period high byte, middle limit. Below it the engine is fast enough for timed scheduling after a delay
 LB821:
-        dc.b    $62
+        dc.b    $62                         ; 98
+
+; Coil scheduling: cam period above which the direct (slow engine) mode returns
 LB822:
-        dc.b    $8E
+        dc.b    $8E                         ; 142
+
+; Coil scheduling: cam period below which timed scheduling starts at once
 LB823:
-        dc.b    $48
+        dc.b    $48                         ; 72
+
+; Number of events before timed scheduling starts, warm engine
 LB824:
-        dc.b    $04
+        dc.b    $04                         ; 4
+
+; Number of events before timed scheduling starts, cold engine
 LB825:
-        dc.b    $04
+        dc.b    $04                         ; 4
+
+; Coolant limit between the warm and the cold event count
 LB826:
-        dc.b    $74
+        dc.b    $74                         ; 116 = -12 °C
 
 ; ==================================================================================================
 ; SPKSET - ConstantSparkAdvanceWhenSettingBasicTiming
@@ -314,7 +346,7 @@ LB826:
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
 ; ==================================================================================================
 SPKSET_ConstantSparkAdvanceWhenSettingBasicTiming:
-        dc.b    $18                         ; 24
+        dc.b    $18                         ; 24 = 12.0°
 
 ; ==================================================================================================
 ; IDLSET - ConstantSparkAdvanceWhenSettingMinThrottleOpening
@@ -324,10 +356,11 @@ SPKSET_ConstantSparkAdvanceWhenSettingBasicTiming:
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
 ; ==================================================================================================
 IDLSET_ConstantSparkAdvanceWhenSettingMinThrottleOpening:
-        dc.b    $18                         ; 24
+        dc.b    $18                         ; 24 = 12.0°
 
 ; ==================================================================================================
 ; HOTMRP - AdvanceFromMAPAndRPMWarmIdlePart
+;   Base spark advance over rpm and MAP, warm engine, idle and part throttle
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = RPMSCL 608 6496 rpm | y = MAPHI -64 64 deg
 ;   value scale (MP Tune display, approximate): raw x 0.5 deg
@@ -354,6 +387,7 @@ HOTMRP_AdvanceFromMAPAndRPMWarmIdlePart:
 
 ; ==================================================================================================
 ; BASADV - BaseAdvanceFromMAPandCoolant3D
+;   Spark advance correction over coolant and MAP, open throttle
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = Coolant_Temp -200 260 F | y = MAPMOD -127 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.9961 -127 degrees
@@ -371,33 +405,45 @@ BASADV_BaseAdvanceFromMAPandCoolant3D:
         dc.b    $00,$00,$FA,$10,$0C,$08,$06,$04
         dc.b    $04,$00,$00,$FA,$10,$0C,$08,$06
         dc.b    $02,$02,$00,$00,$FA
+
+; Idle: spark taken back for a downward idle error, curve over the rest of the valve step
 LB9AA:
         dc.b    $01
 LB9AB:
         dcb.b   18,$FF
+
+; Idle: spark added for an upward idle error, curve over the rest of the valve step
 LB9BD:
         dc.b    $01
 LB9BE:
         dc.b    $FF,$01
         dcb.b   16,$FF
+
+; Idle: largest spark change per cylinder event from the valve step rest
 LB9D0:
-        dc.b    $06
+        dc.b    $06                         ; 6
+
+; Idle: valve steps taken when the spark correction is at its limit
 LB9D1:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Idle: coolant above which the valve step rest is given to the spark
 LB9D2:
-        dc.b    $FF
+        dc.b    $FF                         ; 255 = 127 °C
 
 ; ==================================================================================================
 ; IDLADR - RPMBreakPointForIdleAdvanceTable
+;   Idle spark: rpm that separates the two coolant curves IDLADV and IDLAD2
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = in_desc 0 255 in | y = Engine_RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 IDLADR_RPMBreakPointForIdleAdvanceTable:
-        dc.b    $7D                         ; 125
+        dc.b    $7D                         ; 125 = 4000 rpm
 
 ; ==================================================================================================
 ; MDRPMA - ModifiedDeltaRPMFractionReducing_ThresholdA
+;   Gear change: rpm trend below which the spark change ends, gear engaged
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -406,6 +452,7 @@ MDRPMA_ModifiedDeltaRPMFractionReducing_ThresholdA:
 
 ; ==================================================================================================
 ; MDRPMB - ModifiedDeltaRPMFractionReducing_ThresholdB
+;   Gear change: rpm trend above which the spark change ends, park or neutral
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -414,23 +461,31 @@ MDRPMB_ModifiedDeltaRPMFractionReducing_ThresholdB:
 
 ; ==================================================================================================
 ; IDLADV - IdleAdvanceFromCoolantTemp
+;   Idle spark correction over coolant, normal case
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = Coolant -200 260 F | y = Spark_Advance -64 64 Degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 -64 Degrees
 ; ==================================================================================================
 IDLADV_IdleAdvanceFromCoolantTemp:
-        dc.b    $04,$6E,$00,$FF,$88,$90,$F0,$FF
-        dc.b    $F0,$B1,$EE,$FF,$F0,$D2,$EC
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $6E,$00,$FF,$88            ; x=110 y=  0 slope=$FF88
+        dc.b    $90,$F0,$FF,$F0            ; x=144 y=240 slope=$FFF0
+        dc.b    $B1,$EE,$FF,$F0            ; x=177 y=238 slope=$FFF0
+        dc.b    $D2,$EC                    ; x=210 y=236 (end)
 
 ; ==================================================================================================
 ; IDLAD2 - IdleAdvanceFromCoolantTemp2
+;   Idle spark correction over coolant, low rpm or just after a gear change
 ;   group: 2 - Spark / Scatter Control
 ;   axes: x = Coolant -200 260 F | y = Spark_Advance -64 64 Degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 -64 Degrees
 ; ==================================================================================================
 IDLAD2_IdleAdvanceFromCoolantTemp2:
-        dc.b    $04,$6E,$06,$FF,$C4,$90,$FE,$FF
-        dc.b    $E1,$B1,$FA,$FF,$E1,$D2,$F6
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $6E,$06,$FF,$C4            ; x=110 y=  6 slope=$FFC4
+        dc.b    $90,$FE,$FF,$E1            ; x=144 y=254 slope=$FFE1
+        dc.b    $B1,$FA,$FF,$E1            ; x=177 y=250 slope=$FFE1
+        dc.b    $D2,$F6                    ; x=210 y=246 (end)
 
 ; ==================================================================================================
 ; SSTEMP - TempAboveWhichSparkScatterIsActive
@@ -441,7 +496,7 @@ IDLAD2_IdleAdvanceFromCoolantTemp2:
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 Degrees
 ; ==================================================================================================
 SSTEMP_TempAboveWhichSparkScatterIsActive:
-        dc.b    $58                         ; 88
+        dc.b    $58                         ; 88 = -40 °C
 
 ; ==================================================================================================
 ; SSITIM - ScatterInhibitTime
@@ -464,54 +519,67 @@ SSIPRD_ScatterInhibitBelowThisSpeed:
 
 ; ==================================================================================================
 ; SPKADD - SparkAdvanceAddedWhenRpmBelowControl_FromDeltaRpm
-;   This is how much advance is added to increase engine speed.
+;   Idle spark added when the engine speed is below the target, gear engaged
 ;   group: 2 - Spark / Scatter Control
 ;   axes: x = DeltaRPM 0 512 RPM | y = Advance 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
 ; ==================================================================================================
 SPKADD_SparkAdvanceAddedWhenRpmBelowControl_FromDeltaRpm:
-        dc.b    $04,$68,$14,$FF,$25,$76,$08,$FF
-        dc.b    $33,$7B,$04,$FE,$AB,$7E,$00,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $68,$14,$FF,$25            ; x=104 y= 20 slope=$FF25
+        dc.b    $76,$08,$FF,$33            ; x=118 y=  8 slope=$FF33
+        dc.b    $7B,$04,$FE,$AB            ; x=123 y=  4 slope=$FEAB
+        dc.b    $7E,$00                    ; x=126 y=  0 (end)
+        dc.b    $FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; SPKRET - SparkAdvanceRetardedWhenRpmAboveControl
-;   This is how much advance is added to increase engine speed.
+;   Idle spark taken back when the engine speed is above the target, gear engaged
 ;   group: 2 - Spark / Scatter Control
 ;   axes: x = DeltaRPM 0 512 RPM | y = Advance 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
 ; ==================================================================================================
 SPKRET_SparkAdvanceRetardedWhenRpmAboveControl_FromDeltaRpm:
-        dc.b    $04,$82,$00,$01,$55,$85,$04,$00
-        dc.b    $66,$8A,$06,$01,$00,$90,$0C,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $82,$00,$01,$55            ; x=130 y=  0 slope=$0155
+        dc.b    $85,$04,$00,$66            ; x=133 y=  4 slope=$0066
+        dc.b    $8A,$06,$01,$00            ; x=138 y=  6 slope=$0100
+        dc.b    $90,$0C                    ; x=144 y= 12 (end)
+        dc.b    $FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; SPKAD2 - SparkAdvanceAddedWhenRpmBelowControl2_FromDeltaRpm
-;   This is how much advance is added to increase engine speed.
+;   Idle spark added when the engine speed is below the target, park or neutral
 ;   group: 2 - Spark / Scatter Control
 ;   axes: x = DeltaRPM 0 512 RPM | y = Advance 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
 ; ==================================================================================================
 SPKAD2_SparkAdvanceAddedWhenRpmBelowControl2_FromDeltaRpm:
-        dc.b    $04,$68,$14,$FF,$25,$76,$08,$FF
-        dc.b    $33,$7B,$04,$FE,$AB,$7E,$00,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $68,$14,$FF,$25            ; x=104 y= 20 slope=$FF25
+        dc.b    $76,$08,$FF,$33            ; x=118 y=  8 slope=$FF33
+        dc.b    $7B,$04,$FE,$AB            ; x=123 y=  4 slope=$FEAB
+        dc.b    $7E,$00                    ; x=126 y=  0 (end)
+        dc.b    $FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; SPKRT2 - SparkAdvanceRetardedWhenRpmAboveControl2
-;   This is how much advance is added to increase engine speed.
+;   Idle spark taken back when the engine speed is above the target, park or neutral
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = DeltaRPM 0 512 RPM | y = Advance 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
 ; ==================================================================================================
 SPKRT2_SparkAdvanceRetardedWhenRpmAboveControl2_FromDeltaRpm:
-        dc.b    $04,$82,$00,$01,$55,$85,$04,$00
-        dc.b    $66,$8A,$06,$01,$00,$90,$0C,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $82,$00,$01,$55            ; x=130 y=  0 slope=$0155
+        dc.b    $85,$04,$00,$66            ; x=133 y=  4 slope=$0066
+        dc.b    $8A,$06,$01,$00            ; x=138 y=  6 slope=$0100
+        dc.b    $90,$0C                    ; x=144 y= 12 (end)
+        dc.b    $FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; ADO2CL - AdvanceAddedFromO2FeedbackCounterLimitLow
+;   Idle spark from O2 trim: upper trim limit of the correction
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -520,6 +588,7 @@ ADO2CL_AdvanceAddedFromO2FeedbackCounterLimitLow:
 
 ; ==================================================================================================
 ; ADO2CH - AdvanceAddedFromO2FeedbackCounterLimitHi
+;   Idle spark from O2 trim: lower trim limit of the correction
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -528,101 +597,130 @@ ADO2CH_AdvanceAddedFromO2FeedbackCounterLimitHi:
 
 ; ==================================================================================================
 ; ADO2C1 - AdvanceAddedFromO2FeedbackCounter1
+;   Idle spark correction over the short-term fuel trim, no gear engaged
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = Counter 0 255 count | y = Spark_Advance -64 64 Degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 -64 Degrees
 ; ==================================================================================================
 ADO2C1_AdvanceAddedFromO2FeedbackCounter1:
-        dc.b    $05,$1A,$06,$00,$00,$71,$06,$FF
-        dc.b    $9A,$80,$00,$FF,$9A,$8F,$FA,$00
-        dc.b    $00,$E6,$FA,$FF,$FF,$FF,$FF
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $1A,$06,$00,$00            ; x= 26 y=  6 slope=$0000
+        dc.b    $71,$06,$FF,$9A            ; x=113 y=  6 slope=$FF9A
+        dc.b    $80,$00,$FF,$9A            ; x=128 y=  0 slope=$FF9A
+        dc.b    $8F,$FA,$00,$00            ; x=143 y=250 slope=$0000
+        dc.b    $E6,$FA                    ; x=230 y=250 (end)
+        dc.b    $FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; ADO2C2 - AdvanceAddedFromO2FeedbackCounter2
+;   Idle spark correction over the short-term fuel trim, gear engaged
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = Counter2 0 255 count | y = Spark_Advance -64 64 Degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 -64 Degrees
 ; ==================================================================================================
 ADO2C2_AdvanceAddedFromO2FeedbackCounter2:
-        dc.b    $05,$1A,$04,$00,$00,$71,$04,$FF
-        dc.b    $BC,$80,$00,$FF,$BC,$8F,$FC,$00
-        dc.b    $00,$E6,$FC,$FF,$FF,$FF,$FF
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $1A,$04,$00,$00            ; x= 26 y=  4 slope=$0000
+        dc.b    $71,$04,$FF,$BC            ; x=113 y=  4 slope=$FFBC
+        dc.b    $80,$00,$FF,$BC            ; x=128 y=  0 slope=$FFBC
+        dc.b    $8F,$FC,$00,$00            ; x=143 y=252 slope=$0000
+        dc.b    $E6,$FC                    ; x=230 y=252 (end)
+        dc.b    $FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; ADVNGM - AdvanceAddedFromNegMAP
-;   Added to the total advance.
+;   Spark advance added while EGR flows, over manifold vacuum
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = MAP -14.7 0 psi | y = Advance -64 64 deg
 ;   value scale (MP Tune display, approximate): raw x 0.5 -64 deg
 ; ==================================================================================================
 ADVNGM_AdvanceAddedFromNegMAP:
-        dc.b    $04,$18,$00,$00,$26,$40,$06,$00
-        dc.b    $C0,$50,$12,$FF,$DD,$8A,$0A,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $18,$00,$00,$26            ; x= 24 y=  0 slope=$0026
+        dc.b    $40,$06,$00,$C0            ; x= 64 y=  6 slope=$00C0
+        dc.b    $50,$12,$FF,$DD            ; x= 80 y= 18 slope=$FFDD
+        dc.b    $8A,$0A                    ; x=138 y= 10 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; BASCHG - BaseAdvanceProductFromChargeTemp
-;   Product is added to the coolant temp base advance.
+;   Spark correction over intake air temperature, multiplied by BASMAP and BASRPM
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = ChargeTemp -200 260 F | y = factor -0.5 0.5 ratio
 ;   value scale (MP Tune display, approximate): raw x 0.003906 -0.5 ratio
 ; ==================================================================================================
 BASCHG_BaseAdvanceProductFromChargeTemp:
-        dc.b    $02,$A6,$00,$FF,$D1,$D2,$F8,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $A6,$00,$FF,$D1            ; x=166 y=  0 slope=$FFD1
+        dc.b    $D2,$F8                    ; x=210 y=248 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; BASMAP - BaseAdvanceProductFromMAP
-;   Product is added to the coolant temp base advance.
+;   Factor over MAP for the intake air spark correction
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = MAP -14.7 0 psi | y = factor -0.5 0.5 ratio
 ;   value scale (MP Tune display, approximate): raw x 0.003906 -0.5 ratio
 ; ==================================================================================================
 BASMAP_BaseAdvanceProductFromMAP:
-        dc.b    $02,$92,$01,$0F,$E0,$A2,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $92,$01,$0F,$E0            ; x=146 y=  1 slope=$0FE0
+        dc.b    $A2,$FF                    ; x=162 y=255 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; BASRPM - BaseAdvanceProductFromRPM
-;   Product is added to the coolant temp base advance.
+;   Factor over rpm for the intake air spark correction
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = RPM 0 8160 rpm | y = factor -0.5 0.5 ratio
 ;   value scale (MP Tune display, approximate): raw x 0.003906 -0.5 ratio
 ; ==================================================================================================
 BASRPM_BaseAdvanceProductFromRPM:
-        dc.b    $02,$1C,$00,$0B,$97,$32
-        dcb.b   17,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $1C,$00,$0B,$97            ; x= 28 y=  0 slope=$0B97
+        dc.b    $32,$FF                    ; x= 50 y=255 (end)
+        dcb.b   16,$FF
 
 ; ==================================================================================================
 ; IDLIAT - IdlePWFactorFromChargeTemp
+;   Idle spark correction over intake air temperature
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = ChargeTemp -200 260 F | y = out 0 255 out
 ; ==================================================================================================
 IDLIAT_IdlePWFactorFromChargeTemp:
-        dc.b    $02,$B1,$00,$FF,$A3,$D2,$F4
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $B1,$00,$FF,$A3            ; x=177 y=  0 slope=$FFA3
+        dc.b    $D2,$F4                    ; x=210 y=244 (end)
 
 ; ==================================================================================================
 ; ILDMAP - IdlePWFactorFromMAP
+;   Factor over MAP for the intake air correction of the idle spark
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = MAP -14.7 0 psi | y = out 0 255 out
 ; ==================================================================================================
 ILDMAP_IdlePWFactorFromMAP:
-        dc.b    $02,$B2,$FF,$F0,$20,$C2,$01
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $B2,$FF,$F0,$20            ; x=178 y=255 slope=$F020
+        dc.b    $C2,$01                    ; x=194 y=  1 (end)
 
 ; ==================================================================================================
 ; ADOTFN - AdvanceAddedFromOffThrotFuelEnrichTimer
-;   Added to the total advance.
+;   Spark advance added over the part throttle enrichment timer
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = timer 0 255 count | y = Advance -64 64 deg
 ;   value scale (MP Tune display, approximate): raw x 0.5 -64 deg
 ; ==================================================================================================
 ADOTFN_AdvanceAddedFromOffThrotFuelEnrichTimer:
-        dc.b    $03,$30,$00,$00,$40,$40,$04,$00
-        dc.b    $40,$50,$08,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $30,$00,$00,$40            ; x= 48 y=  0 slope=$0040
+        dc.b    $40,$04,$00,$40            ; x= 64 y=  4 slope=$0040
+        dc.b    $50,$08                    ; x= 80 y=  8 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; WOTMRP - AdvanceFromMAPAndRPMWarmFull
+;   Largest spark advance over rpm and MAP (knock limit)
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = RPMSCL 608 6496 rpm | y = MAPHI -64 64 deg
 ;   value scale (MP Tune display, approximate): raw x 0.5 deg
@@ -642,15 +740,17 @@ WOTMRP_AdvanceFromMAPAndRPMWarmFull:
 
 ; ==================================================================================================
 ; KNKMAP - MinimumMAPforKnockRetard
+;   Knock retard only above this MAP
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = in_desc 0 255 in | y = boost 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 KNKMAP_MinimumMAPforKnockRetard:
-        dc.b    $56                         ; 86
+        dc.b    $56                         ; 86 = 35.3 kPa
 
 ; ==================================================================================================
 ; ARSUBC - AdaptiveRetardFactorSubtract
+;   Step by which the learned knock retard decays
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -659,60 +759,67 @@ ARSUBC_AdaptiveRetardFactorSubtract:
 
 ; ==================================================================================================
 ; KNAMAP - MinMAPForAverageKnockVoltCalc
+;   Average knock voltage: updated below this MAP
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = boost 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 KNAMAP_MinMAPForAverageKnockVoltCalc:
-        dc.b    $71                         ; 113
+        dc.b    $71                         ; 113 = 46.3 kPa
 
 ; ==================================================================================================
 ; KNARPM - MinRPMForAverageKnockVoltCalc
+;   Average knock voltage: lowest rpm
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8160 rpm
 ;   value scale (MP Tune display, approximate): raw x 31.88 rpm
 ; ==================================================================================================
 KNARPM_MinRPMForAverageKnockVoltCalc:
-        dc.b    $12                         ; 18
+        dc.b    $12                         ; 18 = 576 rpm
 
 ; ==================================================================================================
 ; KNARPX - MaxRPMForAverageKnockVoltCalc
+;   Average knock voltage: highest rpm
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8160 rpm
 ;   value scale (MP Tune display, approximate): raw x 31.88 rpm
 ; ==================================================================================================
 KNARPX_MaxRPMForAverageKnockVoltCalc:
-        dc.b    $45                         ; 69
+        dc.b    $45                         ; 69 = 2208 rpm
 
 ; ==================================================================================================
 ; KNACLT - MinCoolantTempForAverageKnockVoltCalc
+;   Average knock voltage: lowest coolant temperature
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = CoolantTemp -200 260 degF
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 degF
 ; ==================================================================================================
 KNACLT_MinCoolantTempForAverageKnockVoltCalc:
-        dc.b    $9B                         ; 155
+        dc.b    $9B                         ; 155 = 27 °C
 
 ; ==================================================================================================
 ; KNAIAT - MinChargeTempForAverageKnockVoltCalc
+;   Average knock voltage: highest intake air temperature
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = ChargeTemp -200 260 degF
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 degF
 ; ==================================================================================================
 KNAIAT_MinChargeTempForAverageKnockVoltCalc:
-        dc.b    $C7                         ; 199
+        dc.b    $C7                         ; 199 = 71 °C
 
 ; ==================================================================================================
 ; KNAERT - MinEngRunTImeForAverageKnockVoltCalc
+;   Average knock voltage: lowest run time
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = EngRunTime 0 2.8 sec
 ;   value scale (MP Tune display, approximate): raw x 0.01094 sec
 ; ==================================================================================================
 KNAERT_MinEngRunTImeForAverageKnockVoltCalc:
-        dc.b    $16                         ; 22
+        dc.b    $16                         ; 22 = 61 s
 
 ; ==================================================================================================
 ; KNADFT - DefaultKnockVoltsAverage
+;   Filter weight of the average knock voltage
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = KnockVolts 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
@@ -722,6 +829,7 @@ KNADFT_DefaultKnockVoltsAverage:
 
 ; ==================================================================================================
 ; KNAMAX - MaxAverageKnockVolts
+;   Upper limit of the average knock voltage
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = KnockVolts 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
@@ -731,6 +839,7 @@ KNAMAX_MaxAverageKnockVolts:
 
 ; ==================================================================================================
 ; KNAMIN - MinAverageKnockVolts
+;   Lower limit of the average knock voltage
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = KnockVolts 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
@@ -740,6 +849,7 @@ KNAMIN_MinAverageKnockVolts:
 
 ; ==================================================================================================
 ; KNADF2 - DefaultKnockVoltsAverage2
+;   Start value of the average knock voltage
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = KnockVolts 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
@@ -749,12 +859,13 @@ KNADF2_DefaultKnockVoltsAverage2:
 
 ; ==================================================================================================
 ; KNATPS - MinThrotPosForAverageKnockVoltCalc
+;   Average knock voltage: largest throttle movement
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = TPSVolts 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
 ; ==================================================================================================
 KNATPS_MinThrotPosForAverageKnockVoltCalc:
-        dc.b    $02                         ; 2
+        dc.b    $02                         ; 2 = 0.04 V
 
 ; ==================================================================================================
 ; DLTKNK - KnockSensorVoltageForKnock_FromRpm
@@ -794,7 +905,7 @@ RTRDRT_KnockRetardRateNoBoost:
 ;   value scale (MP Tune display, approximate): raw x 0.5 Degrees
 ; ==================================================================================================
 KNKLIM_MaxKnockRetard:
-        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0 = 0.0°
 
 ; ==================================================================================================
 ; THRKNK - DeltaAbove_MINTHR
@@ -804,7 +915,7 @@ KNKLIM_MaxKnockRetard:
 ;   value scale (MP Tune display, approximate): raw x 0.01953 Volts
 ; ==================================================================================================
 THRKNK_DeltaAbove_MINTHR:
-        dc.b    $53                         ; 83
+        dc.b    $53                         ; 83 = 1.63 V
 
 ; ==================================================================================================
 ; KLMRPM - MinKnockDetectRpm
@@ -814,7 +925,7 @@ THRKNK_DeltaAbove_MINTHR:
 ;   value scale (MP Tune display, approximate): raw x 32 RPM
 ; ==================================================================================================
 KLMRPM_MinKnockDetectRpm:
-        dc.b    $1C                         ; 28
+        dc.b    $1C                         ; 28 = 896 rpm
 
 ; ==================================================================================================
 ; KNKRPM - MinRpmforKnockRetard
@@ -824,11 +935,12 @@ KLMRPM_MinKnockDetectRpm:
 ;   value scale (MP Tune display, approximate): raw x 32 RPM
 ; ==================================================================================================
 KNKRPM_MinRpmforKnockRetard:
-        dc.b    $1C                         ; 28
+        dc.b    $1C                         ; 28 = 896 rpm
         dc.b    $23
 
 ; ==================================================================================================
 ; INNBNK - KnockRetardIncrProduct_NoBoostNoKnock
+;   Knock retard gain, no boost, no retard so far
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -837,6 +949,7 @@ INNBNK_KnockRetardIncrProduct_NoBoostNoKnock:
 
 ; ==================================================================================================
 ; INNBSK - KnockRetardIncrProduct_NoBoostSomeKnock
+;   Knock retard gain, no boost, some retard already present
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -868,6 +981,7 @@ INCSR2_KnockRetardIncreaseRate2:
 
 ; ==================================================================================================
 ; MAXRTD - MaximumKnockRetardPerCylinder
+;   Largest knock retard over MAP
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = MAP -14.7 0 psi | y = retard 0 127 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.4961 degrees
@@ -893,8 +1007,7 @@ RETMAX_MaxKnockRetardFromMap:
 
 ; ==================================================================================================
 ; ARMAP - AdaptiveRetardFromMAP
-;   This table is reduced by the value in #002b (0, 1/4, 1/2, 3/4, or 1) depending on the boost
-;   control routine. And the result is subtracted from the advance calculated by 8010 or 805b
+;   Learned knock retard over MAP, scaled with AdaptiveRetardIndex
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = MAP -14.7 0 psi | y = Spark_Retard 0 128 Degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 Degrees
@@ -907,8 +1020,7 @@ ARMAP_AdaptiveRetardFromMAP:
 
 ; ==================================================================================================
 ; ARRPM - AdaptiveRetardFromRPM
-;   The result of this table is multiplied by #002b (0, 1/4, 1/2, 3/4, or 1) and subtracted from
-;   the table at #8098
+;   Learned knock retard over rpm, scaled with AdaptiveRetardIndex
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = RPM 0 8192 rpm | y = Spark_Retard 0 128 Degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 Degrees
@@ -927,10 +1039,11 @@ ARRPM_AdaptiveRetardFromRPM:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 ARMPIC_AdaptiveRetard_MinMAPForAdjustment:
-        dc.b    $92                         ; 146
+        dc.b    $92                         ; 146 = 59.9 kPa
 
 ; ==================================================================================================
 ; ARINDX - AdaptiveRetardIndexBase_80
+;   Step by which the learned knock retard index grows
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -939,6 +1052,7 @@ ARINDX_AdaptiveRetardIndexBase_80:
 
 ; ==================================================================================================
 ; ARSUB2 - AdaptiveRetardFactorSubtract2
+;   Amount taken from the learned knock retard index at engine stop
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -947,6 +1061,7 @@ ARSUB2_AdaptiveRetardFactorSubtract2:
 
 ; ==================================================================================================
 ; ARCMSK - AdaptiveRetardCounterMask
+;   Learning rate of the knock retard index (main loop mask)
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -955,6 +1070,7 @@ ARCMSK_AdaptiveRetardCounterMask:
 
 ; ==================================================================================================
 ; ARTM5P - AdaptiveRetardTimeOver5psiBoost
+;   Time in boost before the index may grow
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -963,24 +1079,27 @@ ARTM5P_AdaptiveRetardTimeOver5psiBoost:
 
 ; ==================================================================================================
 ; TOTKRT - TotalKnockRetardRef
+;   Knock retard above which the index grows
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = in_desc 0 255 in | y = retard 0 127 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.4961 degrees
 ; ==================================================================================================
 TOTKRT_TotalKnockRetardRef:
-        dc.b    $08                         ; 8
+        dc.b    $08                         ; 8 = 4.0°
 
 ; ==================================================================================================
 ; ARMINT - AdaptiveRetardMinimumTemp
+;   Lowest coolant temperature for knock retard learning
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 degrees
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 degrees
 ; ==================================================================================================
 ARMINT_AdaptiveRetardMinimumTemp:
-        dc.b    $B1                         ; 177
+        dc.b    $B1                         ; 177 = 49 °C
 
 ; ==================================================================================================
 ; ARCMS2 - AdaptiveRetardCounterMask2_00
+;   Rate of the boost timer, counting up
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -989,48 +1108,55 @@ ARCMS2_AdaptiveRetardCounterMask2_00:
 
 ; ==================================================================================================
 ; ARCMS3 - AdaptiveRetardCounterMask3_FF
+;   Step of the boost timer, counting down
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 ARCMS3_AdaptiveRetardCounterMask3_FF:
         dc.b    $FF                         ; 255
+
+; Converts a time into a spark angle
 TimeToAngleAdvanceConvFactor:
-        dc.b    $7F
+        dc.b    $7F                         ; 127
 
 ; ==================================================================================================
 ; MAPLM1 - MAPLimitForTPSRetard_NoAR
+;   Throttle-opening retard without learned knock: lowest MAP
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MAPLM1_MAPLimitForTPSRetard_NoAR:
-        dc.b    $B2                         ; 178
+        dc.b    $B2                         ; 178 = 73.0 kPa
 
 ; ==================================================================================================
 ; RPMRT1 - RPMLimitForTPSRetard_NoAR
+;   Throttle-opening retard without learned knock: lowest rpm
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 RPMRT1_RPMLimitForTPSRetard_NoAR:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 8160 rpm
 
 ; ==================================================================================================
 ; TPSLM1 - TPSLimitForTPSRetard_NoAR
+;   Throttle-opening retard without learned knock: lowest throttle
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = in_desc 0 255 in | y = TPSVolts 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
 ; ==================================================================================================
 TPSLM1_TPSLimitForTPSRetard_NoAR:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 5.00 V
 
 ; ==================================================================================================
 ; TPSFL1 - TPSFilterForTPSRetard_NoAR
+;   Throttle filter weight for this retard, 0 = no filter
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 TPSFL1_TPSFilterForTPSRetard_NoAR:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 100 %
 
 ; ==================================================================================================
 ; TPSRT1 - RetardFromDeltaTPSOverMINTHR_NoAR
@@ -1040,43 +1166,49 @@ TPSFL1_TPSFilterForTPSRetard_NoAR:
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
 ; ==================================================================================================
 TPSRT1_RetardFromDeltaTPSOverMINTHR_NoAR:
-        dc.b    $02,$03,$00,$03,$55,$06,$0A,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $03,$00,$03,$55            ; x=  3 y=  0 slope=$0355
+        dc.b    $06,$0A                    ; x=  6 y= 10 (end)
+        dc.b    $FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; MAPLM2 - MAPLimitForTPSRetard_WithAR
+;   Throttle-opening retard with learned knock: lowest MAP
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MAPLM2_MAPLimitForTPSRetard_WithAR:
-        dc.b    $B2                         ; 178
+        dc.b    $B2                         ; 178 = 73.0 kPa
 
 ; ==================================================================================================
 ; RPMRT2 - RPMLimitForTPSRetard_WithAR
+;   Throttle-opening retard with learned knock: lowest rpm
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 RPMRT2_RPMLimitForTPSRetard_WithAR:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 8160 rpm
 
 ; ==================================================================================================
 ; TPSLM2 - TPSLimitForTPSRetard_WithAR
+;   Throttle-opening retard with learned knock: lowest throttle
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = in_desc 0 255 in | y = TPSVolts 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
 ; ==================================================================================================
 TPSLM2_TPSLimitForTPSRetard_WithAR:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 5.00 V
 
 ; ==================================================================================================
 ; TPSFL2 - TPSFilterForTPSRetard_WithAR
+;   Throttle filter weight for this retard
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 TPSFL2_TPSFilterForTPSRetard_WithAR:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 100 %
 
 ; ==================================================================================================
 ; TPSRT2 - RetardFromDeltaTPSOverMINTHR_WithAR2
@@ -1086,44 +1218,50 @@ TPSFL2_TPSFilterForTPSRetard_WithAR:
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
 ; ==================================================================================================
 TPSRT2_RetardFromDeltaTPSOverMINTHR_WithAR2:
-        dc.b    $02,$03,$00,$03,$55,$06,$0A,$FF
-        dc.b    $FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $03,$00,$03,$55            ; x=  3 y=  0 slope=$0355
+        dc.b    $06,$0A                    ; x=  6 y= 10 (end)
+        dc.b    $FF,$FF
 LBC30:
         dc.b    $FF,$FF
 
 ; ==================================================================================================
 ; MCTDRE - MinimumCoolantTempForDeltaRPMEvaluation
-;   MP Tune definition lists it at $BC34; the code reads it at $BC32. The byte at $BC34 is the rpm
-;   limit MRPDRE.
+;   Driveline shock retard: lowest coolant temperature
 ;   group: 2 - Spark / Normal Advance / DeltaRPMRetard
 ;   axes: x = in_desc 0 255 in | y = CoolantTemp -200 260 degF
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 degF
 ; ==================================================================================================
 MCTDRE_MinimumCoolantTempForDeltaRPMEvaluation:
-        dc.b    $6E                         ; 110
+        dc.b    $6E                         ; 110 = -18 °C
 
 ; ==================================================================================================
 ; MMPDRE - MinimumMAPForDeltaRPMEvaluation
+;   Driveline shock retard: lowest MAP
 ;   group: 2 - Spark / Normal Advance / DeltaRPMRetard
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MMPDRE_MinimumMAPForDeltaRPMEvaluation:
-        dc.b    $20                         ; 32
+        dc.b    $20                         ; 32 = 13.1 kPa
+
+; Driveline shock retard: lowest rpm. $FE switches the function off
 MRPDRE_MinimumRPMForDeltaRPMEvaluation:
-        dc.b    $0D
+        dc.b    $0D                         ; 13 = 416 rpm
 
 ; ==================================================================================================
 ; MSPDRE - MinimumMPHForDeltaRPMEvaluation
+;   Driveline shock retard: lowest vehicle speed
 ;   group: 2 - Spark / Normal Advance / DeltaRPMRetard
 ;   axes: x = in_desc 0 255 in | y = Speed 0 255 mph
 ;   value scale (MP Tune display, approximate): raw x 0.9961 mph
 ; ==================================================================================================
 MSPDRE_MinimumMPHForDeltaRPMEvaluation:
-        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0 = 0 km/h
 
 ; ==================================================================================================
 ; MNCNRP - Minimum_CounterForDeltaRPMRetard
+;   Driveline shock retard: longest time since the throttle was opened
 ;   group: 0 - Setup / Transfer Functions / RPMAverage
 ;   axes: x = in_desc 0 255 in | y = MainLoopCount 0 255 count
 ; ==================================================================================================
@@ -1132,20 +1270,28 @@ MNCNRP_Minimum_CounterForDeltaRPMRetard:
 
 ; ==================================================================================================
 ; RPMFC1 - RPMAveragingFactor1
+;   First filter weight of the engine speed for its rate of change
 ;   group: 0 - Setup / Transfer Functions / RPMAverage
 ;   axes: x = in_desc 0 255 in | y = ou_desc 0 255 out
 ; ==================================================================================================
 RPMFC1_RPMAveragingFactor1:
-        dc.b    $38                         ; 56
+        dc.b    $38                         ; 56 = 22 %
+
+; Second filter weight of the engine speed change
 RPMFC2_RPMAveragingFactor2:
-        dc.b    $58
+        dc.b    $58                         ; 88 = 34 %
+
+; Driveline shock retard: rpm change that ends the hold phase
 LBC39:
-        dc.b    $FF
+        dc.b    $FF                         ; 255
+
+; Driveline shock retard: longest hold time
 LBC3A:
-        dc.b    $0D
+        dc.b    $0D                         ; 13
 
 ; ==================================================================================================
 ; ICCNT2 - IdleControlCounterInit2
+;   Longest wait for the gear message of the transmission controller, over coolant
 ;   group: 2 - Spark / Normal Advance / RetardFromSpeed
 ;   axes: x = Coolant_Temp -200 260 F | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -1154,43 +1300,82 @@ ICCNT2_IdleControlCounterInit2:
 LBC3D:
         dc.b    $2E,$F8,$80,$69,$01,$FF,$FF,$FF
         dc.b    $FF
+
+; Driveline shock retard: rpm change that starts it, over the speed/rpm ratio (gear)
 TABLEbc46:
-        dc.b    $03,$00,$7F,$F9,$B3,$0A,$40,$FC
-        dc.b    $CD,$1E,$00,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $00,$7F,$F9,$B3            ; x=  0 y=127 slope=$F9B3
+        dc.b    $0A,$40,$FC,$CD            ; x= 10 y= 64 slope=$FCCD
+        dc.b    $1E,$00                    ; x= 30 y=  0 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+; Driveline shock retard: factor over the speed/rpm ratio
 TABLEbc5d:
-        dc.b    $01,$FF,$00
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$00                    ; x=255 y=  0 (end)
         dcb.b   20,$FF
+
+; Driveline shock retard: factor over coolant temperature
 TABLEbc74:
-        dc.b    $02,$7F,$D7,$02,$80,$8F
-        dcb.b   17,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $7F,$D7,$02,$80            ; x=127 y=215 slope=$0280
+        dc.b    $8F,$FF                    ; x=143 y=255 (end)
+        dcb.b   16,$FF
+
+; Driveline shock retard: factor over rpm
 TABLEbc8b:
-        dc.b    $05,$1C,$73,$03,$3C,$3E,$E1,$00
-        dc.b    $F8,$5D,$FF,$00,$00,$7D,$FF,$EF
-        dc.b    $00,$8C,$00
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $1C,$73,$03,$3C            ; x= 28 y=115 slope=$033C
+        dc.b    $3E,$E1,$00,$F8            ; x= 62 y=225 slope=$00F8
+        dc.b    $5D,$FF,$00,$00            ; x= 93 y=255 slope=$0000
+        dc.b    $7D,$FF,$EF,$00            ; x=125 y=255 slope=$EF00
+        dc.b    $8C,$00                    ; x=140 y=  0 (end)
+
+; Driveline shock retard: first retard over rpm change and MAP
 TABLEbc9e:
-        dc.b    $05,$05,$00,$30,$30,$30,$30,$30
-        dc.b    $2E,$2E,$2E,$2E,$2E,$44,$44,$44
-        dc.b    $44,$44,$28,$28,$28,$28,$28,$08
-        dc.b    $08,$08,$08,$08
+        dc.b    $05,$05,$00        ; 5 rows x 5 cols, unsigned
+        dc.b    $30,$30,$30,$30,$30   ; row 0
+        dc.b    $2E,$2E,$2E,$2E,$2E   ; row 1
+        dc.b    $44,$44,$44,$44,$44   ; row 2
+        dc.b    $28,$28,$28,$28,$28   ; row 3
+        dc.b    $08,$08,$08,$08,$08   ; row 4
+
+; Driveline shock retard: fade-out over time and gear
 TABLEbcba:
-        dc.b    $05,$07,$00,$CC,$BB,$00,$00,$00
-        dc.b    $00,$00,$CC,$BB,$00,$00,$00,$00
-        dc.b    $00,$66,$22,$00,$00,$00,$00,$00
-        dc.b    $88,$33,$00,$00,$00,$00,$00,$CC
-        dc.b    $99,$33,$00,$00,$00,$00
+        dc.b    $05,$07,$00        ; 5 rows x 7 cols, unsigned
+        dc.b    $CC,$BB,$00,$00,$00,$00,$00   ; row 0
+        dc.b    $CC,$BB,$00,$00,$00,$00,$00   ; row 1
+        dc.b    $66,$22,$00,$00,$00,$00,$00   ; row 2
+        dc.b    $88,$33,$00,$00,$00,$00,$00   ; row 3
+        dc.b    $CC,$99,$33,$00,$00,$00,$00   ; row 4
+
+; Retard from a steady rpm rise: factor over coolant temperature
 TABLEbce0:
-        dc.b    $02,$7F,$2B,$2A,$66,$84,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $7F,$2B,$2A,$66            ; x=127 y= 43 slope=$2A66
+        dc.b    $84,$FF                    ; x=132 y=255 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Retard from a steady rpm rise: lowest rpm change over the speed/rpm ratio
 TABLEbcef:
-        dc.b    $04,$1E,$09,$FF,$E3,$41,$05,$FF
-        dc.b    $F8,$61,$04,$FF,$F9,$87,$03,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $1E,$09,$FF,$E3            ; x= 30 y=  9 slope=$FFE3
+        dc.b    $41,$05,$FF,$F8            ; x= 65 y=  5 slope=$FFF8
+        dc.b    $61,$04,$FF,$F9            ; x= 97 y=  4 slope=$FFF9
+        dc.b    $87,$03                    ; x=135 y=  3 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Retard from a steady rpm rise: upper limit over rpm and MAP
 TABLEbd06:
-        dc.b    $05,$05,$80,$22,$2B,$31,$40,$00
-        dc.b    $22,$29,$2F,$40,$00,$28,$40,$40
-        dc.b    $40,$00,$14,$24,$33,$24,$00,$05
-        dc.b    $0C,$1B,$22,$00
+        dc.b    $05,$05,$80        ; 5 rows x 5 cols, signed
+        dc.b    $22,$2B,$31,$40,$00   ; row 0
+        dc.b    $22,$29,$2F,$40,$00   ; row 1
+        dc.b    $28,$40,$40,$40,$00   ; row 2
+        dc.b    $14,$24,$33,$24,$00   ; row 3
+        dc.b    $05,$0C,$1B,$22,$00   ; row 4
+
+; Retard from a steady rpm rise: gain over rpm and MAP
 TABLEbd22:
         dc.b    $05,$05,$00,$FF,$FF,$FF,$FF,$00
         dc.b    $FF,$FF,$FF,$FF,$00,$FF,$99,$FF
@@ -1198,27 +1383,39 @@ TABLEbd22:
         dc.b    $99,$FF,$FF
 LBD3D:
         dc.b    $00
+
+; Idle spark from rpm change: dead zone for rising rpm
 LBD3E:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Idle spark from rpm change: dead zone for falling rpm, $FF = off
 LBD3F:
-        dc.b    $FF
+        dc.b    $FF                         ; 255
+
+; Idle spark added for falling rpm
 KVCINL_KnockVoltsAvgCounterInitLowRPM:
-        dc.b    $01,$FF,$08,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$08                    ; x=255 y=  8 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Idle spark taken back for rising rpm
 KVCINH_KnockVoltsAvgCounterInitHighRPM:
-        dc.b    $01,$FF,$08,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$07,$04,$0B,$01
-        dc.b    $FF,$00,$FF,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$08                    ; x=255 y=  8 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$07,$04,$0B,$01,$FF,$00,$FF
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF
 
 ; ==================================================================================================
 ; RTSPMP - MinimumMAPForRetardFromSpeed
+;   Retard over vehicle speed only above this MAP, $FF = off
 ;   group: 2 - Spark / Normal Advance / DeltaRPMRetard
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 RTSPMP_MinimumMAPForRetardFromSpeed:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 104.6 kPa
 
 ; ==================================================================================================
 ; RETSPD - RetardFromSpeed
@@ -1228,50 +1425,88 @@ RTSPMP_MinimumMAPForRetardFromSpeed:
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
 ; ==================================================================================================
 RETSPD_RetardFromSpeed:
-        dc.b    $01,$FF,$00,$FF,$FF,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$00                    ; x=255 y=  0 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Injection timing: coolant below which the fixed cold timing is used
 LBD71:
-        dc.b    $58
+        dc.b    $58                         ; 88 = -40 °C
+
+; Start injection: cam period limit for the first injections
 LBD72:
-        dc.b    $60
+        dc.b    $60                         ; 96
+
+; Start injection: longest crank period that is accepted
 LBD73:
         dc.b    $9A
 LBD74:
         dc.b    $C2
+
+; Injection timing at idle: rpm offset above the target at which the idle timing ends
 LBD75:
-        dc.b    $7D
+        dc.b    $7D                         ; 125
+
+; Injection timing code at start
 LBD76:
-        dc.b    $06
+        dc.b    $06                         ; 6
+
+; Injection timing code at idle
 LBD77:
-        dc.b    $06
+        dc.b    $06                         ; 6
 LBD78:
         dc.b    $01
 LBD79:
         dc.b    $FF,$00
         dcb.b   16,$FF
+
+; Injection timing: rpm hysteresis of the bands
 LBD8B:
-        dc.b    $03
+        dc.b    $03                         ; 3 = 96 rpm
+
+; Injection timing: limit between rpm bands 1 and 2
 LBD8C:
-        dc.b    $2F
+        dc.b    $2F                         ; 47 = 1504 rpm
+
+; Injection timing: limit between rpm bands 2 and 3
 LBD8D:
-        dc.b    $43
+        dc.b    $43                         ; 67 = 2144 rpm
+
+; Injection timing: MAP hysteresis of the bands
 LBD8E:
-        dc.b    $08
+        dc.b    $08                         ; 8 = 3.3 kPa
+
+; Injection timing: limit between MAP bands 1 and 2
 LBD8F:
-        dc.b    $61
+        dc.b    $61                         ; 97 = 39.8 kPa
+
+; Injection timing: limit between MAP bands 2 and 3
 LBD90:
-        dc.b    $E3
+        dc.b    $E3                         ; 227 = 93.1 kPa
+
+; Injection timing codes, 3 rpm bands x 3 MAP bands
 LBD91:
         dc.b    $06,$06,$06,$06,$06,$06,$06,$06
         dc.b    $06,$04
+
+; Latest injection end over rpm
 TABLEbd9b:
-        dc.b    $02,$16,$01,$44,$00,$19,$CD,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $16,$01,$44,$00            ; x= 22 y=  1 slope=$4400
+        dc.b    $19,$CD                    ; x= 25 y=205 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Restart: coolant at key-on above which the hot-start correction is used
 LBDAA:
-        dc.b    $84
+        dc.b    $84                         ; 132 = 4 °C
+
+; Restart: allowed rise of coolant against the value at key-off
 LBDAB:
-        dc.b    $06
+        dc.b    $06                         ; 6
+
+; Restart: allowed fall of coolant against the value at key-off
 LBDAC:
-        dc.b    $01
+        dc.b    $01                         ; 1
 
 ; ==================================================================================================
 ; PRSHOT - KeyOnPrimePW
@@ -1315,10 +1550,11 @@ STRTFL_FuelStartFromCoolantTemp:
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 Degrees
 ; ==================================================================================================
 STRLMT_ColdestTempAllowedAtClosedThrottle:
-        dc.b    $63                         ; 99
+        dc.b    $63                         ; 99 = -29 °C
 
 ; ==================================================================================================
 ; STFLOI - StartFuelOffIdleFactor_fromRPM
+;   Starting fuel factor over rpm, throttle closed
 ;   group: 1 - Fuel / Starting
 ;   axes: x = RPM 0 8192 rpm | y = Inverse 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -1332,6 +1568,7 @@ STFLOI_StartFuelOffIdleFactor_fromRPM:
 
 ; ==================================================================================================
 ; STFLID - StartFuelIdleFactor_fromRPM
+;   Starting fuel factor over rpm, throttle open
 ;   group: 1 - Fuel / Starting
 ;   axes: x = RPM 0 8192 rpm | y = Inverse 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -1421,7 +1658,7 @@ RUNTMP_ModifierOf_ENGTMP_FromStalltime:
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 Degrees
 ; ==================================================================================================
 RUNLMT_MaxAllowableTempFor_RUNTMP:
-        dc.b    $A0                         ; 160
+        dc.b    $A0                         ; 160 = 32 °C
 
 ; ==================================================================================================
 ; SFDCAY - FuelStartDecayIntoRun
@@ -1464,12 +1701,13 @@ DFPART_DensityFactorPartThrottle:
 
 ; ==================================================================================================
 ; MAPMIN - MinimumMAPForFuelCalculation
+;   MAP offset subtracted before the fuel calculation
 ;   group: 1 - Fuel / Running
 ;   axes: x = in_desc 0 255 in | y = MAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 MAPMIN_MinimumMAPForFuelCalculation:
-        dc.b    $14                         ; 20
+        dc.b    $14                         ; 20 = 8.2 kPa
 
 ; ==================================================================================================
 ; MAPFAC - FuelPressureFactor
@@ -1487,6 +1725,7 @@ MAPFAC_FuelPressureFactor:
 
 ; ==================================================================================================
 ; PRTTBL - FuelFromRPMAndMAP
+;   Volumetric efficiency factor of the running fuel over rpm and MAP
 ;   group: 1 - Fuel / Running
 ;   axes: x = RPMSCL 608 6496 rpm | y = MAPHI 50 150 factor
 ;   value scale (MP Tune display, approximate): raw x 0.3906 +50 factor
@@ -1513,6 +1752,7 @@ PRTTBL_FuelFromRPMAndMAP:
 
 ; ==================================================================================================
 ; PTEADJ - EnrichAdjust_FromMap
+;   Part throttle enrichment over rpm and MAP
 ;   group: 1 - Fuel / Transient Enrichment
 ;   axes: x = RPMSCL 608 6496 rpm | y = MAPHI 0.8 100 factor
 ;   value scale (MP Tune display, approximate): raw x 0.3875 +0.8 factor
@@ -1565,16 +1805,22 @@ PTENRD_AmountForDecreasingMultiplier_Negative:
 ; ==================================================================================================
 PTENUM_NumberToReturnToHOTMAP:
         dc.b    $0F                         ; 15
+
+; High-load enrichment: rpm above which it starts at once
 LC08E:
-        dc.b    $75
+        dc.b    $75                         ; 117 = 3744 rpm
+
+; High-load enrichment: delay counter limit below that rpm
 LC08F:
-        dc.b    $23
+        dc.b    $23                         ; 35
+
+; High-load enrichment: upper end of its ramp
 LC090:
-        dc.b    $65
+        dc.b    $65                         ; 101
 
 ; ==================================================================================================
 ; RPMMAP - SwitchPointForDownUp_FromRpm
-;   EPP Control toggle
+;   MAP limit over rpm between normal running and high-load enrichment
 ;   group: 5 - Aux Functions / On-Board Diagnostics / TPS Diagnosis
 ;   axes: x = RPM 0 8192 rpm | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -1590,17 +1836,17 @@ RPMMAP_SwitchPointForDownUp_FromRpm:
 
 ; ==================================================================================================
 ; TPSOFS - TPSOffset
-;   Throttle self calibration
+;   Wide open throttle: hysteresis
 ;   group: 5 - Aux Functions / On-Board Diagnostics
 ;   axes: x = in 0 255 in | y = DeltaTPS 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
 ; ==================================================================================================
 TPSOFS_TPSOffset:
-        dc.b    $03                         ; 3
+        dc.b    $03                         ; 3 = 0.06 V
 
 ; ==================================================================================================
 ; DLTPRP - DeltaTPSFromRPM
-;   Throttle self calibration
+;   Wide open throttle: throttle opening over rpm at which it is recognised
 ;   group: 5 - Aux Functions / Throttle Calibration
 ;   axes: x = RPM 0 8192 rpm | y = DeltaTPS 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
@@ -1612,29 +1858,43 @@ DLTPRP_DeltaTPSFromRPM:
 
 ; ==================================================================================================
 ; UNLOAD - DeltaThrottleFrom_MINTHR_ToUnloadCrankingFuel
+;   Clear flood: throttle above the closed value at which no fuel is injected while cranking
 ;   group: 1 - Fuel / Running
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 UNLOAD_DeltaThrottleFrom_MINTHR_ToUnloadCrankingFuel:
-        dc.b    $86                         ; 134
+        dc.b    $86                         ; 134 = 2.63 V
+
+; Hot high-load timer: lowest coolant temperature, $FF = off
 LC0B5:
-        dc.b    $95
+        dc.b    $95                         ; 149 = 21 °C
+
+; Hot high-load timer: lowest rpm
 LC0B6:
-        dc.b    $98
+        dc.b    $98                         ; 152 = 4864 rpm
+
+; Hot high-load timer value above which the extra fuel is added
 LC0B7:
         dc.b    $00
 LC0B8:
         dc.b    $0B
+
+; Hold time of the hot high-load timer
 LC0B9:
         dc.b    $00
 LC0BA:
         dc.b    $04
+
+; Extra full-throttle fuel on a hot engine, over rpm
 TABLEc0bb:
-        dc.b    $02,$98,$00,$01,$C9,$B4,$32,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $98,$00,$01,$C9            ; x=152 y=  0 slope=$01C9
+        dc.b    $B4,$32                    ; x=180 y= 50 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; WOTENR - WOTEnrichmentFromRPMAndMAP
+;   Full-throttle enrichment over rpm and MAP
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = RPMSCL 608 6496 rpm | y = MAPHI 0.8 100 factor
 ;   value scale (MP Tune display, approximate): raw x 0.3875 +0.8 factor
@@ -1722,7 +1982,7 @@ CLDLDI_ColdLoad3DTableIdle:
 ;   axes: x = in 0 255 in | y = factor 0 1 out
 ; ==================================================================================================
 WOTMUL_MultiplierForWOTENR:
-        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0 = 0 %
 
 ; ==================================================================================================
 ; BAROCP - BaroCompensationOfWarmupFactor_FromBaro
@@ -1826,7 +2086,7 @@ AIRRPM_RPMMultiplierForAIRTMP:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 POSTRG_PositiveTransientTriggerLevel:
-        dc.b    $03                         ; 3
+        dc.b    $03                         ; 3 = 0.06 V
 
 ; ==================================================================================================
 ; THRMAX - MaxDeltaTHR
@@ -1835,7 +2095,7 @@ POSTRG_PositiveTransientTriggerLevel:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 THRMAX_MaxDeltaTHR:
-        dc.b    $40                         ; 64
+        dc.b    $40                         ; 64 = 1.25 V
 
 ; ==================================================================================================
 ; POSSLP - DeltaTPSEnrichmentFactor
@@ -1859,7 +2119,7 @@ POSSLP_DeltaTPSEnrichment_FromTemp:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 MAPTRG_DeltaMapTriggerLevelPartThrottle:
-        dc.b    $13                         ; 19
+        dc.b    $13                         ; 19 = 7.8 kPa
 
 ; ==================================================================================================
 ; MAPMAX - MaxDeltaMapAllowed
@@ -1869,7 +2129,7 @@ MAPTRG_DeltaMapTriggerLevelPartThrottle:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 MAPMAX_MaxDeltaMapAllowedPartThrottle:
-        dc.b    $35                         ; 53
+        dc.b    $35                         ; 53 = 21.7 kPa
 
 ; ==================================================================================================
 ; OCTAE - FakeDeltaMapIncrease
@@ -1879,7 +2139,7 @@ MAPMAX_MaxDeltaMapAllowedPartThrottle:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 OCTAE_FakeDeltaMapIncrease:
-        dc.b    $41                         ; 65
+        dc.b    $41                         ; 65 = 26.7 kPa
 
 ; ==================================================================================================
 ; AESLOP - DeltaMAPEnrichment_FromTemp
@@ -1916,7 +2176,7 @@ LOTTHR_DecelLeanoutFactor_FromTemp:
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
 ; ==================================================================================================
 LOTTRG_DeltaTriggerForDecelLeanout:
-        dc.b    $10                         ; 16
+        dc.b    $10                         ; 16 = 0.31 V
 
 ; ==================================================================================================
 ; LOTRG2 - SecondDecelLeanoutTrigger
@@ -1925,7 +2185,7 @@ LOTTRG_DeltaTriggerForDecelLeanout:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 LOTRG2_SecondDecelLeanoutTrigger:
-        dc.b    $10                         ; 16
+        dc.b    $10                         ; 16 = 0.31 V
 
 ; ==================================================================================================
 ; LOTHYS - LeanoutDeltaThrottleHysteresis
@@ -1934,10 +2194,11 @@ LOTRG2_SecondDecelLeanoutTrigger:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 LOTHYS_LeanoutDeltaThrottleHysteresis:
-        dc.b    $03                         ; 3
+        dc.b    $03                         ; 3 = 0.06 V
 
 ; ==================================================================================================
 ; DECEL - DecelLeanoutFactorMAP_FromTemp
+;   Deceleration, MAP falling: lean-out factor over coolant temperature
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing MAP LO
 ;   axes: x = Temp -200 260 degrees | y = out_desc 0 100 percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 percent
@@ -1956,7 +2217,7 @@ NEGSL2_DeltaMAPLeanout_FromTemp:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 DECTRG_DeltaMapTriggerForNoIncrementalLeanout:
-        dc.b    $1F                         ; 31
+        dc.b    $1F                         ; 31 = 12.7 kPa
 
 ; ==================================================================================================
 ; DTRG2 - DeltaMapTriggerForMaxLeanout
@@ -1966,7 +2227,7 @@ DECTRG_DeltaMapTriggerForNoIncrementalLeanout:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 DTRG2_DeltaMapTriggerForMaxLeanout:
-        dc.b    $30                         ; 48
+        dc.b    $30                         ; 48 = 19.7 kPa
 
 ; ==================================================================================================
 ; DECHYS - DeltaMapHysteresisonTriggerLevels
@@ -1976,7 +2237,7 @@ DTRG2_DeltaMapTriggerForMaxLeanout:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 DECHYS_DeltaMapHysteresisonTriggerLevels:
-        dc.b    $04                         ; 4
+        dc.b    $04                         ; 4 = 1.6 kPa
         dc.b    $FF
 
 ; ==================================================================================================
@@ -1987,7 +2248,7 @@ DECHYS_DeltaMapHysteresisonTriggerLevels:
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 LOTRPM_MinRpmForMapLeanout:
-        dc.b    $3E                         ; 62
+        dc.b    $3E                         ; 62 = 1984 rpm
 
 ; ==================================================================================================
 ; DCELTM - O2CNTRInhibitAfterLeanoutDone
@@ -1997,12 +2258,20 @@ LOTRPM_MinRpmForMapLeanout:
 ; ==================================================================================================
 DCELTM_O2CNTRInhibitAfterLeanoutDone:
         dc.b    $01                         ; 1
+
+; MAP rising: weight with which the filtered MAP follows, over coolant (length of the enrichment)
 AETIME_EnrichmentTime_FromTemp:
-        dc.b    $02,$A0,$0B,$01,$5C,$C7,$40,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $A0,$0B,$01,$5C            ; x=160 y= 11 slope=$015C
+        dc.b    $C7,$40                    ; x=199 y= 64 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Throttle opening: weight with which the throttle average follows, over coolant (length of the enrichment)
 THRTCN_EnrichmentTime_FromTemp:
-        dc.b    $02,$A0,$80,$00,$D2,$C7,$A0,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $A0,$80,$00,$D2            ; x=160 y=128 slope=$00D2
+        dc.b    $C7,$A0                    ; x=199 y=160 (end)
+        dc.b    $FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; LMAPTC - TimeConstant
@@ -2027,37 +2296,65 @@ LOTIME_DecelLeanoutTimeConstant_FromTemp:
         dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
         dc.b    $A0,$20,$03,$8A            ; x=160 y= 32 slope=$038A
         dc.b    $C7,$AA                    ; x=199 y=170 (end)
+
+; Asynchronous fuel pulse: rpm limit (rpm high byte x 2)
 LC361:
-        dc.b    $55
+        dc.b    $55                         ; 85
+
+; Asynchronous fuel pulse: throttle change per pass that starts it
 LC362:
-        dc.b    $03
+        dc.b    $03                         ; 3 = 0.06 V
+
+; Asynchronous fuel pulse: factor over coolant temperature
 TABLEc363:
-        dc.b    $03,$6E,$13,$FF,$C0,$92,$0A,$FF
-        dc.b    $D5,$CD,$00,$FF,$FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $6E,$13,$FF,$C0            ; x=110 y= 19 slope=$FFC0
+        dc.b    $92,$0A,$FF,$D5            ; x=146 y= 10 slope=$FFD5
+        dc.b    $CD,$00                    ; x=205 y=  0 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Asynchronous fuel pulse: factor over intake air temperature
 TABLEc372:
-        dc.b    $03,$8A,$05,$FF,$E9,$AB,$02,$FF
-        dc.b    $F7,$C7,$01,$FF,$FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $8A,$05,$FF,$E9            ; x=138 y=  5 slope=$FFE9
+        dc.b    $AB,$02,$FF,$F7            ; x=171 y=  2 slope=$FFF7
+        dc.b    $C7,$01                    ; x=199 y=  1 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Asynchronous fuel pulse: column number over throttle opening (upper four bits)
 TABLEc381:
-        dc.b    $09,$00,$10,$01,$C7,$09,$20,$01
-        dc.b    $C7,$12,$30,$02,$00,$1A,$40,$02
-        dc.b    $00,$22,$50,$02,$00,$2A,$60,$00
-        dc.b    $A4,$43,$70,$00,$A4,$5C,$80,$00
-        dc.b    $CD,$70,$90
+        dc.b    $09                     ; 9 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $00,$10,$01,$C7            ; x=  0 y= 16 slope=$01C7
+        dc.b    $09,$20,$01,$C7            ; x=  9 y= 32 slope=$01C7
+        dc.b    $12,$30,$02,$00            ; x= 18 y= 48 slope=$0200
+        dc.b    $1A,$40,$02,$00            ; x= 26 y= 64 slope=$0200
+        dc.b    $22,$50,$02,$00            ; x= 34 y= 80 slope=$0200
+        dc.b    $2A,$60,$00,$A4            ; x= 42 y= 96 slope=$00A4
+        dc.b    $43,$70,$00,$A4            ; x= 67 y=112 slope=$00A4
+        dc.b    $5C,$80,$00,$CD            ; x= 92 y=128 slope=$00CD
+        dc.b    $70,$90                    ; x=112 y=144 (end)
+
+; Asynchronous fuel pulse: row number over throttle change (upper four bits)
 TABLEc3a4:
-        dc.b    $09,$02,$10,$10,$00,$03,$20,$10
-        dc.b    $00,$04,$30,$10,$00,$05,$40,$10
-        dc.b    $00,$06,$50,$10,$00,$07,$60,$02
-        dc.b    $49,$0E,$70,$02,$AB,$14,$80,$01
-        dc.b    $9A,$1E,$90,$09,$09,$00,$09,$0A
-        dc.b    $0B,$0C,$0D,$0E,$0E,$0E,$0F,$09
-        dc.b    $09,$0A,$0B,$0C,$0D,$0D,$0E,$0F
-        dc.b    $08,$09,$0A,$0B,$0C,$0D,$0D,$0D
-        dc.b    $0E,$08,$08,$09,$0A,$0B,$0C,$0C
-        dc.b    $0C,$0D,$06,$07,$07,$08,$0A,$0A
-        dc.b    $0A,$0B,$0C,$05,$06,$06,$07,$08
-        dc.b    $09,$09,$09,$0A,$04,$05,$05,$06
-        dc.b    $07,$08,$08,$08,$09,$03,$04,$05
-        dc.b    $05,$06,$07
+        dc.b    $09                     ; 9 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $02,$10,$10,$00            ; x=  2 y= 16 slope=$1000
+        dc.b    $03,$20,$10,$00            ; x=  3 y= 32 slope=$1000
+        dc.b    $04,$30,$10,$00            ; x=  4 y= 48 slope=$1000
+        dc.b    $05,$40,$10,$00            ; x=  5 y= 64 slope=$1000
+        dc.b    $06,$50,$10,$00            ; x=  6 y= 80 slope=$1000
+        dc.b    $07,$60,$02,$49            ; x=  7 y= 96 slope=$0249
+        dc.b    $0E,$70,$02,$AB            ; x= 14 y=112 slope=$02AB
+        dc.b    $14,$80,$01,$9A            ; x= 20 y=128 slope=$019A
+        dc.b    $1E,$90                    ; x= 30 y=144 (end)
+        dc.b    $09,$09,$00,$09,$0A,$0B,$0C,$0D
+        dc.b    $0E,$0E,$0E,$0F,$09,$09,$0A,$0B
+        dc.b    $0C,$0D,$0D,$0E,$0F,$08,$09,$0A
+        dc.b    $0B,$0C,$0D,$0D,$0D,$0E,$08,$08
+        dc.b    $09,$0A,$0B,$0C,$0C,$0C,$0D,$06
+        dc.b    $07,$07,$08,$0A,$0A,$0A,$0B,$0C
+        dc.b    $05,$06,$06,$07,$08,$09,$09,$09
+        dc.b    $0A,$04,$05,$05,$06,$07,$08,$08
+        dc.b    $08,$09,$03,$04,$05,$05,$06,$07
 BYTEc40f:
         dc.b    $07,$07,$08,$02,$03,$04,$04,$05
         dc.b    $06,$06,$06,$07
@@ -2069,7 +2366,7 @@ BYTEc40f:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 POSTIG_MinAisPulseRequireToTriggerEnrichment:
-        dc.b    $09                         ; 9
+        dc.b    $09                         ; 9 = 9 steps
 
 ; ==================================================================================================
 ; AISPL2 - AISEnrichmentFactorFromCoolantTemp
@@ -2095,8 +2392,12 @@ AISNLC_AISEnleanmentPWFromCoolantTemp:
         dc.b    $90,$04,$FF,$FC            ; x=144 y=  4 slope=$FFFC
         dc.b    $CA,$03                    ; x=202 y=  3 (end)
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Extra fuel for idle valve moves: factor over the number of steps
 AISPL1_AISEnrichmentFactorFromAISPulse:
-        dc.b    $01,$FF,$01,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$01                    ; x=255 y=  1 (end)
+        dc.b    $FF,$FF
 LC43F:
         dc.b    $FF
 LC440:
@@ -2116,13 +2417,13 @@ O2ITIM_TimeO2InhibitedSwitchingRichIdleToClosedLoop:
 
 ; ==================================================================================================
 ; IDLDEF - TargetIdleSpeedDefault
-;   MP Tune definition lists it at $802D; the code reads it at $C44A.
+;   Target idle speed while basic timing is set or the coolant sensor has failed
 ;   group: 3 - Idle / Special setup
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 IDLDEF_TargetIdleSpeedDefault:
-        dc.b    $7D                         ; 125
+        dc.b    $7D                         ; 125 = 1000 rpm
 
 ; ==================================================================================================
 ; RICHSA - OpenLoopEnrichFactorWhenSettingBasicTiming
@@ -2141,8 +2442,10 @@ RICHSA_OpenLoopEnrichFactorWhenSettingBasicTiming:
 ; ==================================================================================================
 RIDLST_OpenLoopEnrichFactorWhenSettingMinThrottleOpening:
         dc.b    $20                         ; 32
+
+; O2 sensor switching point: two bytes, upper and lower limit
 LC44D:
-        dc.b    $19
+        dc.b    $19                         ; 25 = 0.49 V
 LC44E:
         dc.b    $18
 
@@ -2153,7 +2456,7 @@ LC44E:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 O2TLMH_HighLimitForDelayedSwitchToClosedLoop:
-        dc.b    $1F                         ; 31
+        dc.b    $1F                         ; 31 = 0.61 V
 
 ; ==================================================================================================
 ; O2TLML - LowLimitForDelayedSwitchToClosedLoop
@@ -2162,7 +2465,7 @@ O2TLMH_HighLimitForDelayedSwitchToClosedLoop:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 O2TLML_LowLimitForDelayedSwitchToClosedLoop:
-        dc.b    $0F                         ; 15
+        dc.b    $0F                         ; 15 = 0.29 V
 
 ; ==================================================================================================
 ; O2HIGH - HighLimitForImmediateSwitchToClosedLoop
@@ -2171,7 +2474,7 @@ O2TLML_LowLimitForDelayedSwitchToClosedLoop:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 O2HIGH_HighLimitForImmediateSwitchToClosedLoop:
-        dc.b    $26                         ; 38
+        dc.b    $26                         ; 38 = 0.75 V
 
 ; ==================================================================================================
 ; O2LOW - LowLimitForImmediateSwitchToClosedLoop
@@ -2180,7 +2483,7 @@ O2HIGH_HighLimitForImmediateSwitchToClosedLoop:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 O2LOW_LowLimitForImmediateSwitchToClosedLoop:
-        dc.b    $05                         ; 5
+        dc.b    $05                         ; 5 = 0.10 V
 
 ; ==================================================================================================
 ; O2MIDH - HighLimitForInMiddleDetermination
@@ -2189,7 +2492,7 @@ O2LOW_LowLimitForImmediateSwitchToClosedLoop:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 O2MIDH_HighLimitForInMiddleDetermination:
-        dc.b    $1C                         ; 28
+        dc.b    $1C                         ; 28 = 0.55 V
 
 ; ==================================================================================================
 ; O2MIDL - LowLimitForInMiddleDetermination
@@ -2199,7 +2502,7 @@ O2MIDH_HighLimitForInMiddleDetermination:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 O2MIDL_LowLimitForInMiddleDetermination:
-        dc.b    $12                         ; 18
+        dc.b    $12                         ; 18 = 0.35 V
 
 ; ==================================================================================================
 ; O2TIME - DelayTimeToClosedLoop
@@ -2210,7 +2513,7 @@ O2MIDL_LowLimitForInMiddleDetermination:
 ;   value scale (MP Tune display, approximate): raw x 2.812 Sec
 ; ==================================================================================================
 O2TIME_DelayTimeToClosedLoop:
-        dc.b    $0F                         ; 15
+        dc.b    $0F                         ; 15 = 41 s
         dc.b    $2B
 
 ; ==================================================================================================
@@ -2221,7 +2524,7 @@ O2TIME_DelayTimeToClosedLoop:
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 degrees
 ; ==================================================================================================
 CLTEMP_TempToStartCLTIMETimer:
-        dc.b    $7D                         ; 125
+        dc.b    $7D                         ; 125 = -3 °C
 
 ; ==================================================================================================
 ; CLTIME - ClosedLoopTimeFromEngTempAtStartup_FromTemp
@@ -2263,23 +2566,40 @@ O2LIML_O2RangeLimitLow:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 BOOSTP_AdjustO2ResponseForPTEWhenMapAboveThis:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 104.6 kPa
+
+; Reset of the short-term trim on overrun: trim limit (signed)
 LC46E:
-        dc.b    $D6
+        dc.b    $D6                         ; 214
+
+; Reset of the short-term trim: throttle change since the average
 LC46F:
-        dc.b    $02
+        dc.b    $02                         ; 2
+
+; Reset of the short-term trim: MAP within this distance of barometric pressure
 LC470:
-        dc.b    $51
+        dc.b    $51                         ; 81 = 33.2 kPa
+
+; Reset of the short-term trim: lowest coolant temperature
 LC471:
-        dc.b    $8A
+        dc.b    $8A                         ; 138 = 10 °C
+
+; Reset of the short-term trim: speed below
 LC472:
-        dc.b    $03
+        dc.b    $03                         ; 3 = 19 km/h
+
+; Reset of the short-term trim: lowest run time
 LC473:
-        dc.b    $06
+        dc.b    $06                         ; 6 = 17 s
+
+; Closed-loop temperature check: coolant that must be reached
 LC474:
-        dc.b    $90
+        dc.b    $90                         ; 144 = 16 °C
+
+; Closed-loop temperature check: time allowed
 LC475:
-        dc.b    $DB,$72
+        dc.b    $DB                         ; 219 = 603 s
+        dc.b    $72
 
 ; ==================================================================================================
 ; PRIRMP - PrimaryRamp
@@ -2319,7 +2639,7 @@ SECRMP_SecondaryRamp:
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 deg
 ; ==================================================================================================
 AMTEMP_StartTempToSelectHotOrColdAMTimer:
-        dc.b    $BD                         ; 189
+        dc.b    $BD                         ; 189 = 61 °C
 
 ; ==================================================================================================
 ; AMTPSW - TempPointToEnableSelectedAMTimer
@@ -2337,53 +2657,53 @@ BYTEc4db:
 
 ; ==================================================================================================
 ; MP1 - AutoCalMapCellBoundary1
-;   AutoCalMapCellBoundary1
+;   Adaptive fuel cells: MAP limit 1
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MP1_AutoCalMapCellBoundary1:
-        dc.b    $57                         ; 87
+        dc.b    $57                         ; 87 = 35.7 kPa
 
 ; ==================================================================================================
 ; MP2 - AutoCalMapCellBoundary2
-;   AutoCalMapCellBoundary1
+;   Adaptive fuel cells: MAP limit 2
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MP2_AutoCalMapCellBoundary2:
-        dc.b    $7E                         ; 126
+        dc.b    $7E                         ; 126 = 51.7 kPa
 
 ; ==================================================================================================
 ; MP3 - AutoCalMapCellBoundary3
-;   AutoCalMapCellBoundary1
+;   Adaptive fuel cells: MAP limit 3
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MP3_AutoCalMapCellBoundary3:
-        dc.b    $A6                         ; 166
+        dc.b    $A6                         ; 166 = 68.1 kPa
 
 ; ==================================================================================================
 ; MP4 - AutoCalMapCellBoundary4
-;   AutoCalMapCellBoundary1
+;   Adaptive fuel cells: MAP limit 4
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MP4_AutoCalMapCellBoundary4:
-        dc.b    $CE                         ; 206
+        dc.b    $CE                         ; 206 = 84.5 kPa
 
 ; ==================================================================================================
 ; MP5 - AutoCalMapCellBoundary5
-;   AutoCalMapCellBoundary1
+;   Adaptive fuel cells: MAP limit 5
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MP5_AutoCalMapCellBoundary5:
-        dc.b    $DB                         ; 219
+        dc.b    $DB                         ; 219 = 89.8 kPa
 
 ; ==================================================================================================
 ; DLTMAP - MapHysteresisAtMapCellBoundaries
@@ -2393,7 +2713,7 @@ MP5_AutoCalMapCellBoundary5:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 DLTMAP_MapHysteresisAtMapCellBoundaries:
-        dc.b    $05                         ; 5
+        dc.b    $05                         ; 5 = 2.1 kPa
 
 ; ==================================================================================================
 ; R1 - RPMCellBoundaryInRPMover32
@@ -2403,7 +2723,7 @@ DLTMAP_MapHysteresisAtMapCellBoundaries:
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 R1_RPMCellBoundaryInRPMover32:
-        dc.b    $3D                         ; 61
+        dc.b    $3D                         ; 61 = 1952 rpm
 
 ; ==================================================================================================
 ; DLTRPM - DeltaRPMAtRPMBoundariesInRPMOver32
@@ -2412,7 +2732,7 @@ R1_RPMCellBoundaryInRPMover32:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DLTRPM_DeltaRPMAtRPMBoundariesInRPMOver32:
-        dc.b    $03                         ; 3
+        dc.b    $03                         ; 3 = 96 rpm
 
 ; ==================================================================================================
 ; IDLOFS - DeltaForIdleRPMForClosedThrottleCell
@@ -2421,7 +2741,7 @@ DLTRPM_DeltaRPMAtRPMBoundariesInRPMOver32:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 IDLOFS_DeltaForIdleRPMForClosedThrottleCell:
-        dc.b    $03                         ; 3
+        dc.b    $03                         ; 3 = 96 rpm
 
 ; ==================================================================================================
 ; HYTRPM - HysteresisFor_IDLOFS
@@ -2430,7 +2750,7 @@ IDLOFS_DeltaForIdleRPMForClosedThrottleCell:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 HYTRPM_HysteresisFor_IDLOFS:
-        dc.b    $16                         ; 22
+        dc.b    $16                         ; 22 = 704 rpm
 
 ; ==================================================================================================
 ; CELCHG - BitsChangePerUpdateWithinACell
@@ -2485,7 +2805,7 @@ CALTHN_O2ControllerDeadbandLimitForUpdatingCellsNeg:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MAPLIM_NoCellUpdateAboveThisMAP:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 104.6 kPa
 
 ; ==================================================================================================
 ; MAPDEC - NoCellUpdateAndO2CNTRHeldBelowThisMap
@@ -2495,7 +2815,7 @@ MAPLIM_NoCellUpdateAboveThisMAP:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MAPDEC_NoCellUpdateAndO2CNTRHeldBelowThisMap:
-        dc.b    $1A                         ; 26
+        dc.b    $1A                         ; 26 = 10.7 kPa
 
 ; ==================================================================================================
 ; RPMLM2 - NoCellUpdateAboveThisRPMInRPMOver32_2
@@ -2505,7 +2825,7 @@ MAPDEC_NoCellUpdateAndO2CNTRHeldBelowThisMap:
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 RPMLM2_NoCellUpdateAboveThisRPMInRPMOver32_2:
-        dc.b    $5E                         ; 94
+        dc.b    $5E                         ; 94 = 3008 rpm
 
 ; ==================================================================================================
 ; RPMLIM - NoCellUpdateAboveThisRPMInRPMOver32
@@ -2515,7 +2835,7 @@ RPMLM2_NoCellUpdateAboveThisRPMInRPMOver32_2:
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 RPMLIM_NoCellUpdateAboveThisRPMInRPMOver32:
-        dc.b    $5B                         ; 91
+        dc.b    $5B                         ; 91 = 2912 rpm
 
 ; ==================================================================================================
 ; PWMIN - NoCellUpdateBelow_PWMIN_Pulsewidth
@@ -2543,12 +2863,18 @@ AMLIMH_MaxMultiplierCannotBeAbove7F:
 ; ==================================================================================================
 AMLIML_MinMultiplierCannotBeBelow80:
         dc.b    $80                         ; 128
+
+; Cylinder trim ramp after a start: coolant below which it is used
 LC4F6:
-        dc.b    $DD
+        dc.b    $DD                         ; 221 = 93 °C
+
+; Cylinder trim ramp: step
 LC4F7:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Cylinder trim ramp: time per step
 LC4F8:
-        dc.b    $3F
+        dc.b    $3F                         ; 63
 
 ; ==================================================================================================
 ; PEFMUL - PumpingEfficiencyMAPMultiplier
@@ -2608,7 +2934,7 @@ LC521:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 104.6 kPa
 
 ; ==================================================================================================
 ; MPSHFA - OverboostFuelShutoffEnablePointFromMap_Absolute
@@ -2619,7 +2945,7 @@ MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute:
-        dc.b    $09                         ; 9
+        dc.b    $09                         ; 9 = 3.7 kPa
 
 ; ==================================================================================================
 ; TRNTIM - OverboostFuelShutoffDuration
@@ -2640,75 +2966,83 @@ TRNTIM_OverboostFuelShutoffDelay:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 LMPSHF_OverboostFuelShutoffDisablePointFromMap_Limp:
-        dc.b    $4F                         ; 79
+        dc.b    $4F                         ; 79 = 32.4 kPa
 LC526:
         dc.b    $20
 
 ; ==================================================================================================
 ; DFRPM2 - 2550RPM_DecelFuelShutoffUpperRpmLimit
+;   Deceleration fuel cut: rpm above
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DFRPM2_2560RPM_DecelFuelShutoffUpperRpmLimit:
-        dc.b    $3F                         ; 63
+        dc.b    $3F                         ; 63 = 2016 rpm
 
 ; ==================================================================================================
 ; DFS20M - 20MPHDecelFuelShutoffSpeedLimitOFF
+;   Deceleration fuel cut: speed above
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DFS20M_20MPHDecelFuelShutoffSpeedLimitOFF:
-        dc.b    $24                         ; 36
+        dc.b    $24                         ; 36 = 29 km/h
 
 ; ==================================================================================================
 ; DFS20L - 20MPHDecelFuelShutoffSpeedLimitON
+;   Deceleration fuel cut ends: speed below
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DFS20L_20MPHDecelFuelShutoffSpeedLimitON:
-        dc.b    $22                         ; 34
+        dc.b    $22                         ; 34 = 27 km/h
 
 ; ==================================================================================================
 ; DFSTMH - 60DegCDecelFuelShutoffTempLimitOff
+;   Deceleration fuel cut: coolant above
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DFSTMH_60DegCDecelFuelShutoffTempLimitOff:
-        dc.b    $95                         ; 149
+        dc.b    $95                         ; 149 = 21 °C
 
 ; ==================================================================================================
 ; DFSTML - 60DegCDecelFuelShutoffTempLimitOn
+;   Deceleration fuel cut ends: coolant below
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DFSTML_60DegCDecelFuelShutoffTempLimitON:
-        dc.b    $92                         ; 146
+        dc.b    $92                         ; 146 = 18 °C
 
 ; ==================================================================================================
 ; DFSTMRH - 3minuteDecelFuelShutoffTimeLimitOFF
+;   Deceleration fuel cut: lowest run time
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DFSTMRH_3minuteDecelFuelShutoffTimeLimitOFF:
-        dc.b    $07                         ; 7
+        dc.b    $07                         ; 7 = 19 s
 
 ; ==================================================================================================
 ; DFSMPH - MAPDecelFuelShutoffTimeLimitOFF
+;   Deceleration fuel cut: MAP at or below
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 DFSMPH_MAPDecelFuelShutoffTimeLimitOFF:
-        dc.b    $65                         ; 101
+        dc.b    $65                         ; 101 = 41.4 kPa
 
 ; ==================================================================================================
 ; DFSMPL - MAPDecelFuelShutoffTimeLimitON
+;   Deceleration fuel cut ends: MAP above
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 DFSMPL_MAPDecelFuelShutoffTimeLimitON:
-        dc.b    $80                         ; 128
+        dc.b    $80                         ; 128 = 52.5 kPa
 
 ; ==================================================================================================
 ; DFRPM1 - DecelFuelShutoffTurnonLimitFromCoolantTemp
@@ -2740,125 +3074,137 @@ DFRPMX_DecelFuelShutoffTurnonLimitFrom0x046f:
 
 ; ==================================================================================================
 ; SPDLMH - SpeedLimitFuelShutoff254mph
+;   Speed limiter: speed at which fuel is cut
 ;   group: 4 - OB, Speed, and Rev Limiter / Speed Limiter
 ;   axes: x = in_desc 0 255 in | y = Speed 0 255 MPH
 ;   value scale (MP Tune display, approximate): raw x 0.9961 MPH
 ; ==================================================================================================
 SPDLMH_SpeedLimitFuelShutoff254mph:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 410 km/h
 
 ; ==================================================================================================
 ; SPDLML - SpeedLimitFuelShutoffRestore253mph
+;   Speed limiter: speed at which fuel returns
 ;   group: 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 SPDLML_SpeedLimitFuelShutoffRestore253mph:
-        dc.b    $FE                         ; 254
+        dc.b    $FE                         ; 254 = 409 km/h
 
 ; ==================================================================================================
 ; SPDRPM - EngineSpeedHighLimitToEnableOverspeed
+;   Speed limiter works above this rpm
 ;   group: 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 SPDRPM_EngineSpeedHighLimitToEnableOverspeed:
-        dc.b    $53                         ; 83
+        dc.b    $53                         ; 83 = 2656 rpm
 
 ; ==================================================================================================
 ; SPDRPM2 - EngineSpeedLowLimitToDisableOverspeed
+;   Speed limiter released below this rpm
 ;   group: 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 SPDRPM2_EngineSpeedLowLimitToDisableOverspeed:
-        dc.b    $4E                         ; 78
+        dc.b    $4E                         ; 78 = 2496 rpm
 
 ; ==================================================================================================
 ; REVLMT - MapLimpinAndThrAbove25PercentLower1850
-;   Fuel Off RPM for bad MAP
+;   Rev limit with a failed MAP sensor and open throttle: fuel returns
 ;   group: 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 REVLMT_MapLimpinAndThrAbove25PercentLower1850:
-        dc.b    $6D                         ; 109
+        dc.b    $6D                         ; 109 = 3488 rpm
 
 ; ==================================================================================================
 ; REVLMT2 - MapLimpinAndThrAbove25PercentUpper2000
-;   Fuel On RPM for bad MAP
+;   Rev limit with a failed MAP sensor and open throttle: fuel cut
 ;   group: 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 REVLMT2_MapLimpinAndThrAbove25PercentUpper2000:
-        dc.b    $71                         ; 113
+        dc.b    $71                         ; 113 = 3616 rpm
 
 ; ==================================================================================================
 ; REVLMT3 - MapAbove75PctAndIdleSwitchClosed2000
+;   Rev limit at high load or with a failed throttle sensor: fuel returns
 ;   group: 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 REVLMT3_MapAbove75PctAndIdleSwitchClosed2000:
-        dc.b    $6D                         ; 109
+        dc.b    $6D                         ; 109 = 3488 rpm
 
 ; ==================================================================================================
 ; REVLMT4 - MapAbove75PctAndThrLimpin2000
+;   Rev limit at high load or with a failed throttle sensor: fuel cut
 ;   group: 4 - OB, Speed, and Rev Limiter / Rev Limiter
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 REVLMT4_MapAbove75PctAndThrLimpin2000:
-        dc.b    $71                         ; 113
+        dc.b    $71                         ; 113 = 3616 rpm
 
 ; ==================================================================================================
 ; REVLMT5 - RPMLimiterNormalOnRPM
+;   Normal rev limit: fuel returns
 ;   group: 4 - OB, Speed, and Rev Limiter / Rev Limiter
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 REVLMT5_RPMLimiterNormalOnRPM:
-        dc.b    $DB                         ; 219
+        dc.b    $DB                         ; 219 = 7008 rpm
 
 ; ==================================================================================================
 ; REVLMT6 - RPMLimiterNormalOffRPM
+;   Normal rev limit: fuel cut
 ;   group: 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 REVLMT6_RPMLimiterNormalOffRPM:
-        dc.b    $E1                         ; 225
+        dc.b    $E1                         ; 225 = 7200 rpm
 
 ; ==================================================================================================
 ; THRTHR - 25PctThrValueFromShutoff
+;   Throttle opening above which the limp-in rev limit applies with a failed MAP sensor
 ;   group: 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 THRTHR_25PctThrValueFromShutoff:
-        dc.b    $21                         ; 33
+        dc.b    $21                         ; 33 = 0.65 V
 
 ; ==================================================================================================
 ; RVLSPD - CarSpeedForRevLimitWithTBOff
+;   Speed below which the high-load rev limit applies with a failed throttle sensor
 ;   group: 1 - Fuel / Decel Fuel Shutoff
 ;   axes: x = in_desc 0 255 in | y = Speed 0 128 mph
 ;   value scale (MP Tune display, approximate): raw x 0.5 mph
 ; ==================================================================================================
 RVLSPD_CarSpeedForRevLimitWithTBOff:
-        dc.b    $14                         ; 20
+        dc.b    $14                         ; 20 = 16 km/h
 
 ; ==================================================================================================
 ; DCLMER - MinTimeEngineRunningForDecelFuelShutoff
+;   Automatic deceleration cut at idle switch: lowest run time
 ;   group: 1 - Fuel / Decel Fuel Shutoff
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 DCLMER_MinTimeEngineRunningForDecelFuelShutoff:
-        dc.b    $02                         ; 2
+        dc.b    $02                         ; 2 = 6 s
 
 ; ==================================================================================================
 ; DCLMCT - MinCoolantTempForDecelFuelShutoff
+;   Automatic deceleration cut at idle switch: lowest coolant temperature
 ;   group: 1 - Fuel / Decel Fuel Shutoff
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 DCLMCT_MinCoolantTempForDecelFuelShutoff:
-        dc.b    $C7                         ; 199
+        dc.b    $C7                         ; 199 = 71 °C
 
 ; ==================================================================================================
 ; DCLRPH - EngineRPMLimitForDecelFuelShutoffHigh
@@ -2868,7 +3214,7 @@ DCLMCT_MinCoolantTempForDecelFuelShutoff:
 ;   value scale (MP Tune display, approximate): raw x 31.88 rpm
 ; ==================================================================================================
 DCLRPH_EngineRPMLimitForDecelFuelShutoffHigh:
-        dc.b    $30                         ; 48
+        dc.b    $30                         ; 48 = 1536 rpm
 
 ; ==================================================================================================
 ; DCLRPL - EngineRPMLimitForDecelFuelShutoffLow
@@ -2877,7 +3223,7 @@ DCLRPH_EngineRPMLimitForDecelFuelShutoffHigh:
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 DCLRPL_EngineRPMLimitForDecelFuelShutoffLow:
-        dc.b    $0A                         ; 10
+        dc.b    $0A                         ; 10 = 320 rpm
         dc.b    $00
 
 ; ==================================================================================================
@@ -2888,21 +3234,22 @@ DCLRPL_EngineRPMLimitForDecelFuelShutoffLow:
 ;   value scale (MP Tune display, approximate): raw x 31.88 rpm
 ; ==================================================================================================
 COMNRP_MinimumRPMOverIdleForCutoutCalculation:
-        dc.b    $30                         ; 48
+        dc.b    $30                         ; 48 = 1536 rpm
 
 ; ==================================================================================================
 ; DFRPM1 - 2050RPM_DecelFuelShutoffTurnonLimit
+;   Closed-throttle cut ends: rpm above target
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = rpm 0 8160 rpm
 ;   value scale (MP Tune display, approximate): raw x 31.88 rpm
 ; ==================================================================================================
 DFRPM1_2050RPM_DecelFuelShutoffTurnonLimit:
-        dc.b    $0C                         ; 12
-        dc.b    $30
+        dc.b    $0C                         ; 12 = 384 rpm
+        dc.b    $30                         ; 48
 
 ; ==================================================================================================
 ; DLYTM3 - AisDelayAfterThrottleClosesWhenRpmAbove_DLYRPM
-;   Decel AIS Delay after throttle closes when MAP is below DCLMN2
+;   Idle feedback delay after the throttle closes, rpm above DLYRPM
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = Time 0 2.8 sec
 ;   value scale (MP Tune display, approximate): raw x 0.01094 sec
@@ -2918,15 +3265,23 @@ DLYTM3_AisDelayAfterThrottleClosesWhenRpmAbove_DLYRPM:
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
 ; ==================================================================================================
 DLYRPM_RpmTriggerForAisDelay:
-        dc.b    $5E                         ; 94
+        dc.b    $5E                         ; 94 = 3008 rpm
+
+; A/C clutch delay after the closed-throttle cut
 BYTEc57f:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Idle valve position at key-on, engine stopped
 BYTEc580:
-        dc.b    $76
+        dc.b    $76                         ; 118 = 118 steps
+
+; Idle valve: rpm below which the engine counts as cranking
 BYTEc581:
-        dc.b    $0A
+        dc.b    $0A                         ; 10 = 320 rpm
+
+; Idle feedback delay loaded when the engine is turned over
 BYTEc582:
-        dc.b    $4A
+        dc.b    $4A                         ; 74
 
 ; ==================================================================================================
 ; AISTRT - AisStartupPosition_FromTemp
@@ -2944,6 +3299,7 @@ AISTRT_AisStartupPosition_FromTemp:
 
 ; ==================================================================================================
 ; TIMED2 - DecelAisBaseAirflowCurveOffset_FromTime2
+;   Target idle speed: addition over run time after a start
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = in_desc 0 255 scale | y = Time 0 720 sec
 ;   value scale (MP Tune display, approximate): raw x 2.812 sec
@@ -2979,115 +3335,198 @@ AISCLD_IdleSpeedDrive_FromTemp:
         dc.b    $6E,$7D,$FF,$C9            ; x=110 y=125 slope=$FFC9
         dc.b    $A6,$71,$FF,$5C            ; x=166 y=113 slope=$FF5C
         dc.b    $CD,$58                    ; x=205 y= 88 (end)
+
+; Target idle speed over intake air temperature, park or neutral, high idle
 TABLEc5bb:
-        dc.b    $01,$FF,$64,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$64                    ; x=255 y=100 (end)
+        dc.b    $FF,$FF
 LC5C0:
         dc.b    $FF
 LC5C1:
         dc.b    $FF
 LC5C2:
         dc.b    $FF,$FF,$FF,$FF
+
+; Target idle speed over intake air temperature, gear engaged, high idle
 TABLEc5c6:
-        dc.b    $01,$FF,$58,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$58                    ; x=255 y= 88 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Normal (lower) idle: intake air temperature below
 LC5D1:
-        dc.b    $D2
+        dc.b    $D2                         ; 210 = 82 °C
+
+; Normal idle while driving: intake air temperature below
 LC5D2:
-        dc.b    $CD
+        dc.b    $CD                         ; 205 = 77 °C
+
+; Normal idle: lowest run time
 LC5D3:
-        dc.b    $16
+        dc.b    $16                         ; 22 = 61 s
+
+; Normal idle: time since the A/C was switched off
 LC5D4:
-        dc.b    $16
+        dc.b    $16                         ; 22
+
+; Normal idle: time since the last power steering load
 LC5D5:
-        dc.b    $16
+        dc.b    $16                         ; 22
+
+; Options: bit 2 O2 processing at idle, bit 3 no A/C clutch cut on deceleration
 LC5D6:
-        dc.b    $0F
+        dc.b    $0F                         ; 15
+
+; Idle increase for a weak battery: time
 LC5D7:
-        dc.b    $2F
+        dc.b    $2F                         ; 47
+
+; Normal idle: lowest battery voltage
 LC5D8:
-        dc.b    $CE
+        dc.b    $CE                         ; 206 = 12.9 V
+
+; Normal idle: highest alternator duty
 LC5D9:
-        dc.b    $99
+        dc.b    $99                         ; 153 = 60 %
+
+; High idle: ambient temperature above, switch on
 LC5DA:
-        dc.b    $84
+        dc.b    $84                         ; 132 = 4 °C
+
+; High idle: ambient temperature above, switch off
 LC5DB:
-        dc.b    $88
+        dc.b    $88                         ; 136 = 8 °C
+
+; High idle: ambient temperature below, switch on
 LC5DC:
-        dc.b    $EE
+        dc.b    $EE                         ; 238 = 110 °C
+
+; High idle: ambient temperature below, switch off
 LC5DD:
-        dc.b    $E0
+        dc.b    $E0                         ; 224 = 96 °C
+
+; High idle: coolant limit A, switch on
 LC5DE:
-        dc.b    $C2
+        dc.b    $C2                         ; 194 = 66 °C
+
+; High idle: coolant limit A, switch off
 LC5DF:
-        dc.b    $C6
+        dc.b    $C6                         ; 198 = 70 °C
+
+; High idle: coolant limit B, switch on
 LC5E0:
-        dc.b    $EE
+        dc.b    $EE                         ; 238 = 110 °C
+
+; High idle: coolant limit B, switch off
 LC5E1:
-        dc.b    $E0
+        dc.b    $E0                         ; 224 = 96 °C
+
+; A/C: lowest rpm to switch on in the off state
 LC5E2:
-        dc.b    $15
+        dc.b    $15                         ; 21 = 672 rpm
+
+; Normal idle: speed below which it needs no intake temperature check
 LC5E3:
-        dc.b    $02
+        dc.b    $02                         ; 2 = 13 km/h
+
+; Normal idle only after this mileage (EEPROM odometer entry, 8.192 miles per count). $FF00 = never
 LC5E4:
         dc.b    $01
 LC5E5:
         dc.b    $31
+
+; Normal idle: allowed distance of the battery voltage below its target
 LC5E6:
-        dc.b    $08
+        dc.b    $08                         ; 8 = 0.5 V
+
+; Normal idle: lowest barometric pressure. $FF = never
 LC5E7:
-        dc.b    $E0
+        dc.b    $E0                         ; 224 = 91.9 kPa
+
+; Lowest target speed of the high idle, gear engaged
 LC5E8:
-        dc.b    $64
+        dc.b    $64                         ; 100 = 800 rpm
+
+; Lowest target speed of the high idle, park or neutral
 LC5E9:
-        dc.b    $6A
+        dc.b    $6A                         ; 106 = 848 rpm
+
+; Lowest target speed when the transmission controller reports state 2
 LC5EA:
-        dc.b    $64
+        dc.b    $64                         ; 100 = 800 rpm
+
+; Lowest target speed when the transmission controller asks for load idle
 LC5EB:
-        dc.b    $64
+        dc.b    $64                         ; 100 = 800 rpm
 
 ; ==================================================================================================
 ; ICCNT1 - IdleControlCounterInit1
+;   Gear change to park or neutral: idle hold time over coolant
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = Coolant_Temp -200 260 F | y = out_desc 0 255 out
 ; ==================================================================================================
 ICCNT1_IdleControlCounterInit1:
-        dc.b    $04,$63,$95,$EC,$80,$69,$20,$FF
-        dc.b    $20,$79,$12,$FF,$B3,$8D,$0C
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $63,$95,$EC,$80            ; x= 99 y=149 slope=$EC80
+        dc.b    $69,$20,$FF,$20            ; x=105 y= 32 slope=$FF20
+        dc.b    $79,$12,$FF,$B3            ; x=121 y= 18 slope=$FFB3
+        dc.b    $8D,$0C                    ; x=141 y= 12 (end)
 
 ; ==================================================================================================
 ; ICCNT5 - IdleControlCounterInit5
+;   Gear engaged: idle hold time over coolant
 ;   group: 3 - Idle / AIS ACControl
 ;   axes: x = Coolant_Temp -200 260 F | y = out_desc 0 255 out
 ; ==================================================================================================
 ICCNT5_IdleControlCounterInit5:
-        dc.b    $04,$63,$2E,$FB,$00,$69,$10,$FF
-        dc.b    $C0,$79,$0C,$FF,$CD,$8D,$08
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $63,$2E,$FB,$00            ; x= 99 y= 46 slope=$FB00
+        dc.b    $69,$10,$FF,$C0            ; x=105 y= 16 slope=$FFC0
+        dc.b    $79,$0C,$FF,$CD            ; x=121 y= 12 slope=$FFCD
+        dc.b    $8D,$08                    ; x=141 y=  8 (end)
 
 ; ==================================================================================================
 ; ADCINT - AdvanceDownCoutnerInitial
+;   Gear change: hold time of the idle valve step and spark over coolant
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = Coolant_Temp -200 260 F | y = out_desc 0 255 out
 ; ==================================================================================================
 ADCINT_AdvanceDownCoutnerInitial:
-        dc.b    $03,$63,$D1,$F8,$2F,$79,$25,$FE
-        dc.b    $DA,$8D,$0E,$FF,$FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $63,$D1,$F8,$2F            ; x= 99 y=209 slope=$F82F
+        dc.b    $79,$25,$FE,$DA            ; x=121 y= 37 slope=$FEDA
+        dc.b    $8D,$0E                    ; x=141 y= 14 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Idle valve steps taken back in park or neutral, over coolant
 TABLEc619:
-        dc.b    $04,$63,$DE,$00,$5B,$7F,$E8,$00
-        dc.b    $6E,$8D,$EE,$00,$45,$C8,$FE
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $63,$DE,$00,$5B            ; x= 99 y=222 slope=$005B
+        dc.b    $7F,$E8,$00,$6E            ; x=127 y=232 slope=$006E
+        dc.b    $8D,$EE,$00,$45            ; x=141 y=238 slope=$0045
+        dc.b    $C8,$FE                    ; x=200 y=254 (end)
+
+; Idle valve steps added for an engaged gear, over coolant
 TABLEc628:
-        dc.b    $04,$63,$64,$FD,$DB,$7F,$28,$FF
-        dc.b    $80,$8D,$21,$FF,$A1,$C8,$0B
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $63,$64,$FD,$DB            ; x= 99 y=100 slope=$FDDB
+        dc.b    $7F,$28,$FF,$80            ; x=127 y= 40 slope=$FF80
+        dc.b    $8D,$21,$FF,$A1            ; x=141 y= 33 slope=$FFA1
+        dc.b    $C8,$0B                    ; x=200 y= 11 (end)
 
 ; ==================================================================================================
 ; ACTMP - Use_ACCTBL_WhenTempAboveThisElseUse_ACPOS
+;   Open throttle: coolant above which the A/C steps come from the speed curve LC6AC
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 ACTMP_Use_ACCTBL_WhenTempAboveThisElseUse_ACPOS:
-        dc.b    $D2                         ; 210
+        dc.b    $D2                         ; 210 = 82 °C
 
 ; ==================================================================================================
 ; DLYOF1 - UpdateRateOffIdleWhenAisClosing
+;   Open throttle: closing rate of the idle valve (main loop mask)
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -3096,6 +3535,7 @@ DLYOF1_UpdateRateOffIdleWhenAisClosing:
 
 ; ==================================================================================================
 ; ADDAIS - AISAddedFromTimeEngRunning
+;   Open throttle: idle valve steps over run time after a start
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = TimeEngRun 0 2.8 sec | y = Factor 0 1 scale
 ; ==================================================================================================
@@ -3143,17 +3583,26 @@ BARAIS_AISBaroCompensation:
         dc.b    $B3,$26,$FF,$4C            ; x=179 y= 38 slope=$FF4C
         dc.b    $E9,$00                    ; x=233 y=  0 (end)
         dc.b    $FF,$FF,$FF,$FF
+
+; Number of steps by which the throttle must be open to change the idle state, curve
 TABLEc681:
-        dc.b    $01,$FF,$FF,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$FF                    ; x=255 y=255 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+; Open throttle: idle valve position over vehicle speed and rpm
 TABLEc690:
-        dc.b    $05,$05,$00,$12,$10,$08,$08,$08
-        dc.b    $12,$12,$14,$14,$14,$18,$18,$19
-        dc.b    $19,$19,$18,$18,$19,$19,$19,$18
-        dc.b    $18,$19,$19,$19
+        dc.b    $05,$05,$00        ; 5 rows x 5 cols, unsigned
+        dc.b    $12,$10,$08,$08,$08   ; row 0
+        dc.b    $12,$12,$14,$14,$14   ; row 1
+        dc.b    $18,$18,$19,$19,$19   ; row 2
+        dc.b    $18,$18,$19,$19,$19   ; row 3
+        dc.b    $18,$18,$19,$19,$19   ; row 4
 
 ; ==================================================================================================
 ; ACCTBL - ACOffIdleDelta_FromSpeed
+;   Open throttle: idle valve steps for the A/C over vehicle speed
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = Speed 0 128 mph | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -3166,60 +3615,112 @@ ACCTBL_ACOffIdleDelta_FromSpeed:
 
 ; ==================================================================================================
 ; PERKCK - AcClutchAisAdjustmentConstant
+;   Open throttle: part of the A/C steps while the clutch is still off
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 PERKCK_AcClutchAisAdjustmentConstant:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 100 %
 
 ; ==================================================================================================
 ; OFFPER2 - AisInstantlyClosesWhenAcDisengages2
+;   Part of the A/C steps taken back at once when the clutch opens
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 OFFPER2_AisInstantlyClosesWhenAcDisengages2:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 100 %
 
 ; ==================================================================================================
 ; AMBAIS - AmbientTempAISCompensation
+;   Learned A/C step value at key-on over ambient temperature
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = Ambient_Temp -200 260 F | y = out_desc 0 255 out
 ; ==================================================================================================
 AMBAIS_AmbientTempAISCompensation:
-        dc.b    $03,$A3,$14,$00,$29,$C2,$19,$00
-        dc.b    $8E,$DD,$28
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $A3,$14,$00,$29            ; x=163 y= 20 slope=$0029
+        dc.b    $C2,$19,$00,$8E            ; x=194 y= 25 slope=$008E
+        dc.b    $DD,$28                    ; x=221 y= 40 (end)
+
+; Idle control: filter weight of the rpm change, 0 = no filter
 LC6CC:
-        dc.b    $40
+        dc.b    $40                         ; 64 = 25 %
+
+; Idle control: error term over rpm error, park or neutral
 TABLEc6cd:
-        dc.b    $07,$39,$9D,$F7,$00,$3B,$8B,$FD
-        dc.b    $00,$3D,$85,$FE,$55,$40,$80,$FE
-        dc.b    $00,$48,$70,$FF,$00,$50,$68,$FF
-        dc.b    $15,$5C,$5D,$FF,$FF,$FF,$FF
+        dc.b    $07                     ; 7 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $39,$9D,$F7,$00            ; x= 57 y=157 slope=$F700
+        dc.b    $3B,$8B,$FD,$00            ; x= 59 y=139 slope=$FD00
+        dc.b    $3D,$85,$FE,$55            ; x= 61 y=133 slope=$FE55
+        dc.b    $40,$80,$FE,$00            ; x= 64 y=128 slope=$FE00
+        dc.b    $48,$70,$FF,$00            ; x= 72 y=112 slope=$FF00
+        dc.b    $50,$68,$FF,$15            ; x= 80 y=104 slope=$FF15
+        dc.b    $5C,$5D                    ; x= 92 y= 93 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Idle control: error term over rpm error, gear engaged
 TABLEc6ec:
-        dc.b    $05,$39,$92,$FF,$00,$3B,$90,$FC
-        dc.b    $CD,$40,$80,$FE,$10,$50,$61,$FE
-        dc.b    $AB,$5C,$51,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $39,$92,$FF,$00            ; x= 57 y=146 slope=$FF00
+        dc.b    $3B,$90,$FC,$CD            ; x= 59 y=144 slope=$FCCD
+        dc.b    $40,$80,$FE,$10            ; x= 64 y=128 slope=$FE10
+        dc.b    $50,$61,$FE,$AB            ; x= 80 y= 97 slope=$FEAB
+        dc.b    $5C,$51                    ; x= 92 y= 81 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+; Idle control: threshold of the summed error over coolant temperature
 TABLEc70b:
-        dc.b    $03,$95,$7F,$FE,$52,$B1,$50,$FD
-        dc.b    $25,$CD,$00,$FF,$FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $95,$7F,$FE,$52            ; x=149 y=127 slope=$FE52
+        dc.b    $B1,$50,$FD,$25            ; x=177 y= 80 slope=$FD25
+        dc.b    $CD,$00                    ; x=205 y=  0 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Idle control: threshold of the summed error over MAP
 TABLEc71a:
-        dc.b    $04,$30,$7F,$00,$00,$71,$7F,$FE
-        dc.b    $0F,$82,$5E,$FF,$08,$A2,$3F
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $30,$7F,$00,$00            ; x= 48 y=127 slope=$0000
+        dc.b    $71,$7F,$FE,$0F            ; x=113 y=127 slope=$FE0F
+        dc.b    $82,$5E,$FF,$08            ; x=130 y= 94 slope=$FF08
+        dc.b    $A2,$3F                    ; x=162 y= 63 (end)
+
+; Idle control, opening: steps over the control value
 TABLEc729:
-        dc.b    $04,$10,$04,$00,$00,$78,$04,$00
-        dc.b    $00,$7B,$02,$00,$00,$7C,$00
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $10,$04,$00,$00            ; x= 16 y=  4 slope=$0000
+        dc.b    $78,$04,$00,$00            ; x=120 y=  4 slope=$0000
+        dc.b    $7B,$02,$00,$00            ; x=123 y=  2 slope=$0000
+        dc.b    $7C,$00                    ; x=124 y=  0 (end)
+
+; Idle control, opening: factor over rpm error
 TABLEc738:
-        dc.b    $04,$39,$FF,$C0,$80,$3B,$80,$00
-        dc.b    $00,$42,$80,$1F,$C0,$46,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $39,$FF,$C0,$80            ; x= 57 y=255 slope=$C080
+        dc.b    $3B,$80,$00,$00            ; x= 59 y=128 slope=$0000
+        dc.b    $42,$80,$1F,$C0            ; x= 66 y=128 slope=$1FC0
+        dc.b    $46,$FF                    ; x= 70 y=255 (end)
+
+; Idle control, closing: steps over the control value
 TABLEc747:
-        dc.b    $03,$84,$00,$00,$00,$86,$01,$00
-        dc.b    $00,$88,$02,$FF,$FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $84,$00,$00,$00            ; x=132 y=  0 slope=$0000
+        dc.b    $86,$01,$00,$00            ; x=134 y=  1 slope=$0000
+        dc.b    $88,$02                    ; x=136 y=  2 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Idle control, closing: factor over rpm error
 TABLEc756:
-        dc.b    $04,$3A,$FF,$E0,$40,$3E,$80,$00
-        dc.b    $00,$43,$80,$05,$C6,$59,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $3A,$FF,$E0,$40            ; x= 58 y=255 slope=$E040
+        dc.b    $3E,$80,$00,$00            ; x= 62 y=128 slope=$0000
+        dc.b    $43,$80,$05,$C6            ; x= 67 y=128 slope=$05C6
+        dc.b    $59,$FF                    ; x= 89 y=255 (end)
+
+; Learning of the A/C step: time the compressor must run (x 32 loops)
 LC765:
-        dc.b    $A0
+        dc.b    $A0                         ; 160
 LC766:
         dc.b    $00
 LC767:
@@ -3227,6 +3728,7 @@ LC767:
 
 ; ==================================================================================================
 ; DCALRT - DacalUpdateRate01_03_07_0f_1f_3f_7f_ff
+;   Learning rate of the A/C step (main loop mask)
 ;   group: 3 - Idle / AIS ACControl
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -3238,84 +3740,138 @@ LC76B:
         dc.b    $14
 LC76C:
         dc.b    $00
+
+; Throttle closed: steps for fan relay A on
 LC76D:
-        dc.b    $04
+        dc.b    $04                         ; 4 = 4 steps
+
+; Throttle closed: steps for fan relay B on
 LC76E:
-        dc.b    $06
+        dc.b    $06                         ; 6 = 6 steps
+
+; Throttle closed: steps for both fan relays on
 LC76F:
-        dc.b    $04
+        dc.b    $04                         ; 4 = 4 steps
+
+; Throttle closed: steps from the high to the low fan stage
 LC770:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 steps
+
+; Throttle closed: steps for fan off, second stage
 LC771:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 steps
+
+; Throttle closed: steps for fan off, first stage
 LC772:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 steps
+
+; Throttle open: steps for fan relay A on
 LC773:
-        dc.b    $04
+        dc.b    $04                         ; 4 = 4 steps
+
+; Throttle open: steps for fan relay B on
 LC774:
-        dc.b    $06
+        dc.b    $06                         ; 6 = 6 steps
+
+; Throttle open: steps for both fan relays on
 LC775:
-        dc.b    $04
+        dc.b    $04                         ; 4 = 4 steps
+
+; Throttle open: steps from the high to the low fan stage
 LC776:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 steps
+
+; Throttle open: steps for fan off, second stage
 LC777:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 steps
+
+; Throttle open: steps for fan off, first stage
 LC778:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 steps
 
 ; ==================================================================================================
 ; AISINC - AISPOSIncrementForSW2b7
+;   Power steering load: addition to the reference valve position during learning
 ;   group: 3 - Idle / AIS ACControl
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 AISINC_AISPOSIncrementForSW2b7:
-        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0 = 0 steps
+
+; Throttle closed: steps for power steering load on
 LC77A:
-        dc.b    $0B
+        dc.b    $0B                         ; 11 = 11 steps
+
+; Throttle closed: steps for power steering load off
 LC77B:
-        dc.b    $07
+        dc.b    $07                         ; 7 = 7 steps
+
+; Load steps are given at once below this rpm
 LC77C:
-        dc.b    $22
+        dc.b    $22                         ; 34 = 1088 rpm
+
+; Throttle closed: A/C steps over the learned value AISACCompensation
 TABLEc77d:
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $0A,$0C,$01,$0D            ; x= 10 y= 12 slope=$010D
+        dc.b    $31,$35                    ; x= 49 y= 53 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $02,$0A,$0C,$01,$0D,$31,$35,$FF
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$02
-        dc.b    $0A,$0C,$01,$0D,$31,$35,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$02,$02
-        dc.b    $01,$01
+        dc.b    $02,$01,$01
+
+; Filter weight of the alternator load
 LC79F:
-        dc.b    $40
+        dc.b    $40                         ; 64 = 25 %
+
+; Idle valve steps over the alternator load steps
 TABLEc7a0:
-        dc.b    $02,$28,$00,$00,$80,$32,$05,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $28,$00,$00,$80            ; x= 40 y=  0 slope=$0080
+        dc.b    $32,$05                    ; x= 50 y=  5 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Alternator load steps over alternator duty and rpm
 TABLEc7af:
-        dc.b    $05,$05,$00,$0A,$13,$17,$17,$08
-        dc.b    $13,$1C,$1F,$1F,$0B,$17,$21,$28
-        dc.b    $28,$11,$1F,$29,$2D,$2D,$14,$24
-        dc.b    $2F,$32,$32,$19
+        dc.b    $05,$05,$00        ; 5 rows x 5 cols, unsigned
+        dc.b    $0A,$13,$17,$17,$08   ; row 0
+        dc.b    $13,$1C,$1F,$1F,$0B   ; row 1
+        dc.b    $17,$21,$28,$28,$11   ; row 2
+        dc.b    $1F,$29,$2D,$2D,$14   ; row 3
+        dc.b    $24,$2F,$32,$32,$19   ; row 4
 
 ; ==================================================================================================
 ; DAACF - ACFactorDeltaFromBase
+;   Deceleration MAP reference: addition for the A/C
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DAACF_ACFactorDeltaFromBase:
-        dc.b    $01,$FF,$10,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$10                    ; x=255 y= 16 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+; Deceleration MAP reference: addition for the power steering load
 LC7DA:
-        dc.b    $02
+        dc.b    $02                         ; 2
 
 ; ==================================================================================================
 ; DANOM2 - Base_nominalCal2
+;   Idle air base value, normal idle
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DANOM2_Base_nominalCal2:
         dc.b    $2C                         ; 44
+
+; Idle air base value when the transmission controller reports load
 LC7DC:
-        dc.b    $2C
+        dc.b    $2C                         ; 44
 
 ; ==================================================================================================
 ; DANOM - Base_nominalCal
+;   Idle air base value, high idle
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -3324,6 +3880,7 @@ DANOM_Base_nominalCal:
 
 ; ==================================================================================================
 ; TIMEDC - DecelAisBaseAirflowCurveOffset_FromTime
+;   Deceleration MAP reference: addition over run time after a start
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 scale | y = Time 0 720 sec
 ;   value scale (MP Tune display, approximate): raw x 2.812 sec
@@ -3336,6 +3893,7 @@ TIMEDC_AISDecelBaseAirflowCurveOffset:
 
 ; ==================================================================================================
 ; TEMPDC - DecelAis_FromTemp
+;   Deceleration MAP reference: addition over coolant temperature
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = Temp -200 260 degrees | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -3390,13 +3948,16 @@ BARFLR_OffsetCorrectionTo_MAPFLR_FromBaro:
 
 ; ==================================================================================================
 ; DCLMIN - MinLimitOnDecelAisControlledMap
+;   Lowest MAP reference during deceleration
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DCLMIN_MinLimitOnDecelAisControlledMap:
-        dc.b    $1E                         ; 30
+        dc.b    $1E                         ; 30 = 12.3 kPa
+
+; MAP below which the deceleration control is held
 LC83A:
-        dc.b    $1E
+        dc.b    $1E                         ; 30 = 12.3 kPa
 
 ; ==================================================================================================
 ; DLYTIM - AisDelayAfterThrottleClosesWhenMoving
@@ -3407,44 +3968,76 @@ LC83A:
 ; ==================================================================================================
 DLYTIM_AisDelayAfterThrottleClosesWhenMoving:
         dc.b    $10                         ; 16
+
+; Idle feedback delay starts to count when rpm is within this distance of the target
 LC83C:
-        dc.b    $06
+        dc.b    $06                         ; 6
+
+; Delay before the idle valve follows MAP during deceleration
 LC83D:
-        dc.b    $07
+        dc.b    $07                         ; 7
+
+; Deceleration: shortest time between valve moves, fast phase
 LC83E:
-        dc.b    $10
+        dc.b    $10                         ; 16
+
+; Deceleration: shortest time between valve moves, slow phase
 LC83F:
-        dc.b    $18
+        dc.b    $18                         ; 24
+
+; Deceleration, fast phase: closing steps over the MAP excess
 TABLEc840:
-        dc.b    $03,$03,$00,$FF,$92,$0A,$FD,$FF
-        dc.b    $CD,$14,$FB,$FF,$FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $03,$00,$FF,$92            ; x=  3 y=  0 slope=$FF92
+        dc.b    $0A,$FD,$FF,$CD            ; x= 10 y=253 slope=$FFCD
+        dc.b    $14,$FB                    ; x= 20 y=251 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Deceleration, fast phase: opening steps over the missing MAP
 CALPOS1_PositionAisMotorIsAtIdle_FromMAP:
-        dc.b    $02,$04,$00,$01,$00,$0A,$06,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $04,$00,$01,$00            ; x=  4 y=  0 slope=$0100
+        dc.b    $0A,$06                    ; x= 10 y=  6 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Deceleration, slow phase: closing steps over the MAP excess
 TABLEc85e:
-        dc.b    $03,$03,$00,$FF,$B7,$0A,$FE,$FF
-        dc.b    $E6,$14,$FD,$FF,$FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $03,$00,$FF,$B7            ; x=  3 y=  0 slope=$FFB7
+        dc.b    $0A,$FE,$FF,$E6            ; x= 10 y=254 slope=$FFE6
+        dc.b    $14,$FD                    ; x= 20 y=253 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Deceleration, slow phase: opening steps over the missing MAP
 CALPOS2_PositionAisMotorIsAtIdle_FromMAP:
-        dc.b    $02,$04,$00,$01,$00,$0A,$06,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $04,$00,$01,$00            ; x=  4 y=  0 slope=$0100
+        dc.b    $0A,$06                    ; x= 10 y=  6 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Deceleration: rpm fall that starts the fast phase
 LC87C:
-        dc.b    $50
+        dc.b    $50                         ; 80
 
 ; ==================================================================================================
 ; AISMPH - RollingAisMaxSpeed
+;   Rolling idle, manual gearbox: highest speed
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 AISMPH_RollingAisMaxSpeed:
-        dc.b    $EC                         ; 236
+        dc.b    $EC                         ; 236 = 190 km/h
 
 ; ==================================================================================================
 ; RPMDLT - RollingAisMinRpm
+;   Rolling idle: rpm above target, high idle
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 RPMDLT_RollingAisMinRpm:
-        dc.w    $0960                       ; 2400
+        dc.w    $0960                       ; 2400 = 300 rpm
+
+; Rolling idle: rpm above target, normal idle
 LC880:
         dc.b    $09
 LC881:
@@ -3452,6 +4045,7 @@ LC881:
 
 ; ==================================================================================================
 ; ISPDCY - RollingAisDecay
+;   Rolling idle: step by which the target speed falls
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -3460,19 +4054,28 @@ ISPDCY_RollingAisDecay:
 
 ; ==================================================================================================
 ; DECAIS - RollingAisUpdateRate_01_03_07_0f_1f_3f_7f_ff
+;   Rolling idle: rate of that step (main loop mask)
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DECAIS_RollingAisUpdateRate_01_03_07_0f_1f_3f_7f_ff:
         dc.b    $1F                         ; 31
+
+; Rolling idle: highest valve position above the reference
 LC884:
-        dc.b    $19
+        dc.b    $19                         ; 25 = 25 steps
+
+; Rolling idle: lowest valve position below the reference
 LC885:
-        dc.b    $31
+        dc.b    $31                         ; 49 = 49 steps
+
+; Rolling idle: target offset, high idle
 LC886:
-        dc.b    $0B
+        dc.b    $0B                         ; 11 = 88 rpm
+
+; Rolling idle: target offset, normal idle
 LC887:
-        dc.b    $10
+        dc.b    $10                         ; 16 = 128 rpm
 
 ; ==================================================================================================
 ; MPHREF - SwitchPointForDecelIdleAisControl
@@ -3482,17 +4085,20 @@ LC887:
 ;   value scale (MP Tune display, approximate): raw x 0.5 mph
 ; ==================================================================================================
 MPHREF_SwitchPointForDecelIdleAisControl:
-        dc.b    $05                         ; 5
+        dc.b    $05                         ; 5 = 4 km/h
+
+; Lowest battery voltage for moving the idle valve
 BTVAIS_MinVoltageForAis:
-        dc.b    $71
+        dc.b    $71                         ; 113 = 7.1 V
 
 ; ==================================================================================================
 ; AISHLM - AisHighLimitMaxOpenSteps
+;   Highest idle valve position
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 AISHLM_AisHighLimitMaxOpenSteps:
-        dc.b    $A0                         ; 160
+        dc.b    $A0                         ; 160 = 160 steps
 
 ; ==================================================================================================
 ; CALPOS - PositionAisMotorIsAtIdle
@@ -3501,11 +4107,13 @@ AISHLM_AisHighLimitMaxOpenSteps:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 CALPOS_PositionAisMotorIsAtIdle:
-        dc.b    $1A                         ; 26
+        dc.b    $1A                         ; 26 = 26 steps
 LC88C:
         dc.b    $1A
+
+; Reference valve position for learning, high idle
 LC88D:
-        dc.b    $1A
+        dc.b    $1A                         ; 26 = 26 steps
 
 ; ==================================================================================================
 ; CALRAT - AisAdjustRate
@@ -3518,15 +4126,17 @@ CALRAT_AisAdjustRate:
 
 ; ==================================================================================================
 ; DATHOT - EngineTempToStartCalibratingDacal
+;   Idle air learning: lowest coolant temperature
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 Deg
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 Deg
 ; ==================================================================================================
 DATHOT_EngineTempToStartCalibratingDacal:
-        dc.b    $CA                         ; 202
+        dc.b    $CA                         ; 202 = 74 °C
 
 ; ==================================================================================================
 ; DADRPM - DeltaRpmFromIdleSpeedForDacalUpdate
+;   Idle air learning: largest rpm error
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -3535,73 +4145,76 @@ DADRPM_DeltaRpmFromIdleSpeedForDacalUpdate:
 
 ; ==================================================================================================
 ; DCALTM - DacalInhibitTimeAfterStartup
+;   Idle air learning: lowest run time
 ;   group: Fan
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DCALTM_DacalInhibitTimeAfterStartup:
-        dc.b    $16                         ; 22
+        dc.b    $16                         ; 22 = 61 s
+
+; Learning rate of the idle air value (main loop mask)
 LC892:
-        dc.b    $1F
+        dc.b    $1F                         ; 31
 
 ; ==================================================================================================
 ; FANTMP1 - FanTurnOnTempHiSpeed
-;   Detailed Description3
+;   Fan coolant band 3 (high fan): on
 ;   group: Fan
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
 ; ==================================================================================================
 CoolantTempThresholdA:
-        dc.b    $E3                         ; 227
+        dc.b    $E3                         ; 227 = 99 °C
 
 ; ==================================================================================================
 ; FANTMP2 - FanTurnOffTempHiSpeed
-;   Detailed Description3
+;   Fan coolant band 3 (high fan): off
 ;   group: Fan
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
 ; ==================================================================================================
 CoolantTempThresholdB:
-        dc.b    $E1                         ; 225
+        dc.b    $E1                         ; 225 = 97 °C
 
 ; ==================================================================================================
 ; FANTMP3 - FanTurnOnTempLoSpeed
-;   Detailed Description3
+;   Fan coolant band 2: on
 ;   group: Fan
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
 ; ==================================================================================================
 CoolantTempThresholdC:
-        dc.b    $DE                         ; 222
+        dc.b    $DE                         ; 222 = 94 °C
 
 ; ==================================================================================================
 ; FANTMP4 - FanTurnOffTempLoSpeed
-;   Detailed Description3
+;   Fan coolant band 2: off
 ;   group: Fan
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
 ; ==================================================================================================
 CoolantTempThresholdD:
-        dc.b    $DC                         ; 220
+        dc.b    $DC                         ; 220 = 92 °C
 
 ; ==================================================================================================
 ; FANTMP5 - FanTurnOnTempXXSpeed
-;   Detailed Description3
+;   Fan coolant band 1: on
 ;   group: Fan
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
 ; ==================================================================================================
 CoolantTempThresholdE:
-        dc.b    $DE                         ; 222
+        dc.b    $DE                         ; 222 = 94 °C
 
 ; ==================================================================================================
 ; FANTMP6 - FanTurnOffTempXXSpeed
-;   Detailed Description3
+;   Fan coolant band 1: off
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
 ; ==================================================================================================
 CoolantTempThresholdF:
-        dc.b    $DC                         ; 220
+        dc.b    $DC                         ; 220 = 92 °C
 SpeedThresholdA:
         dc.b    $32
 SpeedThresholdB:
@@ -3618,14 +4231,22 @@ SpeedThresholdG:
         dc.b    $0C
 SpeedThresholdH:
         dc.b    $08
+
+; Fan settling time, relay A alone (x 43 ms)
 LC8A1:
-        dc.b    $10
+        dc.b    $10                         ; 16
+
+; Fan settling time, both relays off
 LC8A2:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Fan settling time, both relays on
 LC8A3:
-        dc.b    $10
+        dc.b    $10                         ; 16
+
+; Fan settling time, relay B alone
 LC8A4:
-        dc.b    $10
+        dc.b    $10                         ; 16
 CoolantTempThresholdG:
         dc.b    $F2
 CoolantTempThresholdH:
@@ -3650,60 +4271,106 @@ LC8AF:
         dc.b    $FB
 LC8B0:
         dc.b    $FA
+
+; A/C clutch settling time after switching on
 LC8B1:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Fan with the A/C off: coolant above which the fan ignores the load conditions
 FanTempA:
-        dc.b    $F1
+        dc.b    $F1                         ; 241 = 113 °C
+
+; Fan stays off at wide open throttle above this opening
 LC8B3:
-        dc.b    $4D
+        dc.b    $4D                         ; 77 = 1.51 V
+
+; Fan off at wide open throttle: speed below
 LC8B4:
         dc.b    $00
 LC8B5:
         dc.b    $00
+
+; Fan start delayed at low speed: idle time limit
 LC8B6:
-        dc.b    $06
+        dc.b    $06                         ; 6
+
+; Fan start delayed: rpm limit
 LC8B7:
-        dc.b    $6D
+        dc.b    $6D                         ; 109 = 3488 rpm
+
+; Fan start delayed: throttle limit
 LC8B8:
-        dc.b    $38
+        dc.b    $38                         ; 56 = 1.10 V
+
+; Fan start delayed: speed limit
 LC8B9:
         dc.b    $05
 LC8BA:
         dc.b    $00
+
+; A/C clutch: lowest rpm to switch on
 LC8BB:
         dc.b    $0F
 LC8BC:
         dc.b    $A0
+
+; A/C clutch: highest rpm to switch on
 LC8BD:
-        dc.b    $FA
+        dc.b    $FA                         ; 250 = 8000 rpm
 LC8BE:
         dc.b    $80
+
+; A/C lock-out after an engine start
 LC8BF:
-        dc.b    $04
+        dc.b    $04                         ; 4
+
+; A/C clutch: shortest off time
 LC8C0:
-        dc.b    $7E
+        dc.b    $7E                         ; 126
+
+; A/C timer value in the off states
 LC8C1:
-        dc.b    $2D
+        dc.b    $2D                         ; 45
+
+; A/C launch cut-out: coolant above
 LC8C2:
-        dc.b    $D2
+        dc.b    $D2                         ; 210 = 82 °C
+
+; A/C launch cut-out: throttle above
 LC8C3:
-        dc.b    $07
+        dc.b    $07                         ; 7 = 0.14 V
+
+; A/C launch cut-out: speed below
 LC8C4:
         dc.b    $01
 LC8C5:
         dc.b    $00
+
+; A/C cut-out at full throttle: throttle at or above
 LC8C6:
-        dc.b    $FF
+        dc.b    $FF                         ; 255 = 5.00 V
+
+; A/C cut-out ends at once below this throttle
 LC8C7:
-        dc.b    $FA
+        dc.b    $FA                         ; 250 = 4.90 V
+
+; A/C cut-out: time, first limit
 LC8C8:
-        dc.b    $07
+        dc.b    $07                         ; 7
+
+; A/C cut-out: time, second limit
 LC8C9:
-        dc.b    $05
+        dc.b    $05                         ; 5
+
+; A/C launch cut-out: rpm below; it ends at this rpm
 LC8CA:
-        dc.b    $FF
+        dc.b    $FF                         ; 255 = 8160 rpm
+
+; A/C cut-out: throttle hysteresis
 LC8CB:
-        dc.b    $04
+        dc.b    $04                         ; 4 = 0.08 V
+
+; A/C launch cut-out ends: speed. The list that follows belongs to the A/C pressure sensor option
 LC8CC:
         dc.b    $05
 LC8CD:
@@ -3746,14 +4413,22 @@ LC8DF:
         dc.b    $FF
 LC8E0:
         dc.b    $FF
+
+; A/C pressure cut-out, low side: off
 LC8E1:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; A/C pressure cut-out, low side: on
 LC8E2:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; A/C pressure cut-out, high side: off
 LC8E3:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; A/C pressure cut-out, high side: on
 LC8E4:
-        dc.b    $00
+        dc.b    $00                         ; 0
 LC8E5:
         dc.b    $00
 LC8E6:
@@ -3764,83 +4439,158 @@ LC8E8:
         dc.b    $00
 LC8E9:
         dc.b    $00
+
+; Purge without learning: highest settling count
 LC8EA:
-        dc.b    $69
+        dc.b    $69                         ; 105
+
+; Purge: settling count from which the slow phase is used
 LC8EB:
-        dc.b    $16
+        dc.b    $16                         ; 22
+
+; Purge: rate in the slow phase (main loop mask)
 LC8EC:
-        dc.b    $0F
+        dc.b    $0F                         ; 15
+
+; Purge: lowest coolant temperature
 LC8ED:
-        dc.b    $90
+        dc.b    $90                         ; 144 = 16 °C
+
+; Purge delay after a start: coolant limit between the short and the long time
 LC8EE:
-        dc.b    $CD
+        dc.b    $CD                         ; 205 = 77 °C
+
+; Purge delay after a start, normal
 LC8EF:
-        dc.b    $36
+        dc.b    $36                         ; 54 = 149 s
+
+; Purge delay after a start, hot engine
 LC8F0:
-        dc.b    $16
+        dc.b    $16                         ; 22 = 61 s
+
+; Purge: factor that turns pulse width x rpm into air flow
 LC8F1:
         dc.b    $01
 LC8F2:
         dc.b    $84
+
+; Options: bit 5 A/C state for the deceleration cut, bits 6-7 purge curve at idle
 LC8F3:
-        dc.b    $40
+        dc.b    $40                         ; 64
+
+; Purge: base duty over air flow
 CylTrimTable1:
-        dc.b    $05,$05,$0C,$01,$1C,$20,$2A,$00
-        dc.b    $A8,$40,$3F,$00,$E0,$50,$4D,$00
-        dc.b    $42,$C8,$6C
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $05,$0C,$01,$1C            ; x=  5 y= 12 slope=$011C
+        dc.b    $20,$2A,$00,$A8            ; x= 32 y= 42 slope=$00A8
+        dc.b    $40,$3F,$00,$E0            ; x= 64 y= 63 slope=$00E0
+        dc.b    $50,$4D,$00,$42            ; x= 80 y= 77 slope=$0042
+        dc.b    $C8,$6C                    ; x=200 y=108 (end)
+
+; Purge: factor over manifold vacuum
 CylTrimTable2:
-        dc.b    $05,$10,$C4,$FA,$97,$21,$68,$FC
-        dc.b    $40,$31,$2C,$FE,$0F,$42,$0B,$FF
-        dc.b    $50,$52,$00,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $10,$C4,$FA,$97            ; x= 16 y=196 slope=$FA97
+        dc.b    $21,$68,$FC,$40            ; x= 33 y=104 slope=$FC40
+        dc.b    $31,$2C,$FE,$0F            ; x= 49 y= 44 slope=$FE0F
+        dc.b    $42,$0B,$FF,$50            ; x= 66 y= 11 slope=$FF50
+        dc.b    $52,$00                    ; x= 82 y=  0 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+; Purge: valve duty over the calculated value, idle, no purge learning
 PurgeTable1_IdleNotPurging:
-        dc.b    $07,$00,$00,$09,$00,$02,$12,$00
-        dc.b    $A3,$18,$20,$00,$55,$1E,$22,$01
-        dc.b    $B7,$25,$2E,$00,$A3,$30,$35,$02
-        dc.b    $33,$35,$40,$FF,$FF,$FF,$FF
+        dc.b    $07                     ; 7 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $00,$00,$09,$00            ; x=  0 y=  0 slope=$0900
+        dc.b    $02,$12,$00,$A3            ; x=  2 y= 18 slope=$00A3
+        dc.b    $18,$20,$00,$55            ; x= 24 y= 32 slope=$0055
+        dc.b    $1E,$22,$01,$B7            ; x= 30 y= 34 slope=$01B7
+        dc.b    $25,$2E,$00,$A3            ; x= 37 y= 46 slope=$00A3
+        dc.b    $30,$35,$02,$33            ; x= 48 y= 53 slope=$0233
+        dc.b    $35,$40                    ; x= 53 y= 64 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Purge: valve duty over the calculated value, off idle
 PurgeTable2_OffIdle:
-        dc.b    $08,$00,$00,$0A,$00,$02,$14,$01
-        dc.b    $49,$10,$26,$01,$5D,$3F,$66,$01
-        dc.b    $DB,$4D,$80,$01,$C9,$5B,$99,$01
-        dc.b    $B3,$79,$CC,$01,$3E,$A2,$FF
+        dc.b    $08                     ; 8 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $00,$00,$0A,$00            ; x=  0 y=  0 slope=$0A00
+        dc.b    $02,$14,$01,$49            ; x=  2 y= 20 slope=$0149
+        dc.b    $10,$26,$01,$5D            ; x= 16 y= 38 slope=$015D
+        dc.b    $3F,$66,$01,$DB            ; x= 63 y=102 slope=$01DB
+        dc.b    $4D,$80,$01,$C9            ; x= 77 y=128 slope=$01C9
+        dc.b    $5B,$99,$01,$B3            ; x= 91 y=153 slope=$01B3
+        dc.b    $79,$CC,$01,$3E            ; x=121 y=204 slope=$013E
+        dc.b    $A2,$FF                    ; x=162 y=255 (end)
+
+; Purge: valve duty over the calculated value, idle
 PurgeTable3_IdlePurging:
-        dc.b    $07,$00,$00,$09,$00,$02,$12,$00
-        dc.b    $A3,$18,$20,$00,$55,$1E,$22,$01
-        dc.b    $B7,$25,$2E,$00,$A3,$30,$35,$02
-        dc.b    $33,$35,$40,$FF,$FF,$FF,$FF
+        dc.b    $07                     ; 7 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $00,$00,$09,$00            ; x=  0 y=  0 slope=$0900
+        dc.b    $02,$12,$00,$A3            ; x=  2 y= 18 slope=$00A3
+        dc.b    $18,$20,$00,$55            ; x= 24 y= 32 slope=$0055
+        dc.b    $1E,$22,$01,$B7            ; x= 30 y= 34 slope=$01B7
+        dc.b    $25,$2E,$00,$A3            ; x= 37 y= 46 slope=$00A3
+        dc.b    $30,$35,$02,$33            ; x= 48 y= 53 slope=$0233
+        dc.b    $35,$40                    ; x= 53 y= 64 (end)
+        dc.b    $FF,$FF,$FF,$FF
 PurgeDelayTempCold:
         dc.b    $6E
 PurgeDelayTempWarm:
         dc.b    $84
 PurgeDelayTime:
         dc.b    $02,$8E
+
+; Purge learning also at closed throttle when not zero
 LC983:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Purge learning: highest air flow
 LC984:
-        dc.b    $96
+        dc.b    $96                         ; 150
+
+; Purge learning: lowest air flow
 LC985:
-        dc.b    $02
+        dc.b    $02                         ; 2
+
+; Purge learning: lowest vacuum
 LC986:
-        dc.b    $20
+        dc.b    $20                         ; 32 = 13.1 kPa
+
+; Purge learning up: lowest short-term trim (signed)
 LC987:
-        dc.b    $E6
+        dc.b    $E6                         ; 230
+
+; Purge learning up: O2 switches per step after the settling time
 LC988:
-        dc.b    $06
+        dc.b    $06                         ; 6
+
+; Purge learning up: O2 switches per step before that
 LC989:
-        dc.b    $0A
+        dc.b    $0A                         ; 10
+
+; Purge learning: settling time
 LC98A:
-        dc.b    $30
+        dc.b    $30                         ; 48 = 132 s
+
+; Purge learning: step after the settling time
 LC98B:
-        dc.b    $0A
+        dc.b    $0A                         ; 10
+
+; Purge learning: step before that
 LC98C:
-        dc.b    $05
+        dc.b    $05                         ; 5
+
+; Purge learning down: trim below this value (signed)
 LC98D:
-        dc.b    $D6
+        dc.b    $D6                         ; 214
+
+; Purge learning down: rate (main loop mask)
 LC98E:
-        dc.b    $00
+        dc.b    $00                         ; 0
 
 ; ==================================================================================================
 ; CL2PTR - Cyl2AdaptiveMemoryPointer
+;   Adaptive cell that belongs to the trim of cylinder 2
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3849,6 +4599,7 @@ CL2PTR_Cyl2AdaptiveMemoryPointer:
 
 ; ==================================================================================================
 ; CL1PTR - Cyl1AdaptiveMemoryPointer
+;   Adaptive cell that belongs to the trim of cylinder 1
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3857,6 +4608,7 @@ CL1PTR_Cyl1AdaptiveMemoryPointer:
 
 ; ==================================================================================================
 ; CL3PTR - Cyl3AdaptiveMemoryPointer
+;   Adaptive cell that belongs to the trim of cylinder 3
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3865,6 +4617,7 @@ CL3PTR_Cyl3AdaptiveMemoryPointer:
 
 ; ==================================================================================================
 ; CL2LMT - Cyl2TrimLimit
+;   Cylinder 2: trim difference above which the correction is active
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3873,6 +4626,7 @@ CL2LMT_Cyl2TrimLimit:
 
 ; ==================================================================================================
 ; CL1LMT - Cyl1TrimLimit
+;   Cylinder 1: trim difference above which the correction is active
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3881,6 +4635,7 @@ CL1LMT_Cyl1TrimLimit:
 
 ; ==================================================================================================
 ; CL3LMT - Cyl3TrimLimit
+;   Cylinder 3: trim difference above which the correction is active
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3889,6 +4644,7 @@ CL3LMT_Cyl3TrimLimit:
 
 ; ==================================================================================================
 ; CL2INC - Cyl2TrimIncrement
+;   Cylinder 2: hysteresis of that limit
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3897,6 +4653,7 @@ CL2INC_Cyl2TrimIncrement:
 
 ; ==================================================================================================
 ; CL1INC - Cyl1TrimIncrement
+;   Cylinder 1: hysteresis of that limit
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3905,6 +4662,7 @@ CL1INC_Cyl1TrimIncrement:
 
 ; ==================================================================================================
 ; CL3INC - Cyl3TrimIncrement
+;   Cylinder 3: hysteresis of that limit
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3913,6 +4671,7 @@ CL3INC_Cyl3TrimIncrement:
 
 ; ==================================================================================================
 ; CLTRMN - MinimumCylinderTrim
+;   Shortest settling count before trims are learned
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3921,6 +4680,7 @@ CLTRMN_MinimumCylinderTrim:
 
 ; ==================================================================================================
 ; CLTRP2 - Cyl2TrimValueForPurgeVolume
+;   Purge/trim alternation in the cell of cylinder 2: length of a phase
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3929,6 +4689,7 @@ CLTRP2_Cyl2TrimValueForPurgeVolume:
 
 ; ==================================================================================================
 ; CLTRP1 - Cyl1TrimValueForPurgeVolume
+;   Purge/trim alternation in the cell of cylinder 1: length of a phase
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3937,24 +4698,30 @@ CLTRP1_Cyl1TrimValueForPurgeVolume:
 
 ; ==================================================================================================
 ; CLTRP3 - Cyl3TrimValueForPurgeVolume
+;   Key-on: coolant below which the adaptive cells are limited by the cylinder trims; also the
+;   phase length for cylinder 3
 ;   group: 1 - Fuel / Individual Cylinder Trim
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CLTRP3_Cyl3TrimValueForPurgeVolume:
-        dc.b    $FF                         ; 255
+        dc.b    $FF                         ; 255 = 127 °C
 
 ; ==================================================================================================
 ; CLTRP4 - Cyl4TrimValueForPurgeVolume
+;   Key-on: coolant below which the cylinder trim learning is off for this start
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CLTRP4_Cyl4TrimValueForPurgeVolume:
-        dc.b    $84                         ; 132
+        dc.b    $84                         ; 132 = 4 °C
+
+; Key-on: coolant above which the idle cell is copied to the park/neutral cell
 LC99D:
-        dc.b    $80
+        dc.b    $80                         ; 128 = 0 °C
 
 ; ==================================================================================================
 ; VACREG - CruiseControlVacRegularGainGurve_FromDeltaSpeed
+;   Cruise: vacuum time over the speed deficit, normal
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = Delta_Speed 0 127 mph | y = AccRate 0 5 mph/sec
 ;   value scale (MP Tune display, approximate): raw x 0.01953 mph/sec
@@ -3970,6 +4737,7 @@ VACREG_CruiseControlVacRegularGainGurve_FromDeltaSpeed:
 
 ; ==================================================================================================
 ; VACACC - CruiseControlVacAcceleratedGainCurve_FromDeltaSpeed
+;   Cruise: vacuum time over the speed deficit, resume or accelerate
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = Delta_Speed 0 127 mph | y = AccRate 0 5 mph/sec
 ;   value scale (MP Tune display, approximate): raw x 0.01953 mph/sec
@@ -3983,6 +4751,7 @@ VACACC_CruiseControlVacAcceleratedGainCurve_FromDeltaSpeed:
 
 ; ==================================================================================================
 ; VENTRG - CruiseControlVentRegularGainCurve_FromDeltaSpeed
+;   Cruise: vent time over the speed excess, normal
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = Delta_Speed 0 127 mph | y = AccRate 0 5 mph/sec
 ;   value scale (MP Tune display, approximate): raw x 0.01953 mph/sec
@@ -3996,6 +4765,7 @@ VENTRG_CruiseControlVentRegularGainCurve_FromDeltaSpeed:
 
 ; ==================================================================================================
 ; CRUZ1 - UnknownTableForCruiseControl1
+;   Cruise: vent time over the speed excess, coasting
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in 0 255 in | y = out 0 255 out
 ; ==================================================================================================
@@ -4008,6 +4778,7 @@ CRUZ1_UnknownTableForCruiseControl1:
 
 ; ==================================================================================================
 ; CRUZ2 - UnknownTableForCruiseControl2
+;   Cruise: vacuum limit over the speed error
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in 0 255 in | y = out 0 255 out
 ; ==================================================================================================
@@ -4019,6 +4790,7 @@ CRUZ2_UnknownTableForCruiseControl2:
 
 ; ==================================================================================================
 ; CRUZ3 - UnknownTableForCruiseControl3
+;   Cruise: factor of the vacuum limit over the change of the error
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in 0 255 in | y = out 0 255 out
 ; ==================================================================================================
@@ -4030,6 +4802,7 @@ CRUZ3_UnknownTableForCruiseControl3:
 
 ; ==================================================================================================
 ; CRUZ4 - UnknownTableForCruiseControl4
+;   Cruise: vent limit over the speed error
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in 0 255 in | y = out 0 255 out
 ; ==================================================================================================
@@ -4041,6 +4814,7 @@ CRUZ4_UnknownTableForCruiseControl4:
 
 ; ==================================================================================================
 ; CRUZ5 - UnknownTableForCruiseControl5
+;   Cruise: factor of the vent limit over the change of the error
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in 0 255 in | y = out 0 255 out
 ; ==================================================================================================
@@ -4052,6 +4826,7 @@ CRUZ5_UnknownTableForCruiseControl5:
 
 ; ==================================================================================================
 ; SETPW - CruiseControlSetupPulseForSet_FromSpeed
+;   Cruise: first vacuum pulse over the set speed
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = Speed 0 128 mph | y = Vacuum 0 2.8 Pulsewidth
 ;   value scale (MP Tune display, approximate): raw x 0.01094 Pulsewidth
@@ -4065,6 +4840,7 @@ SETPW_CruiseControlSetupPulseForSet_FromSpeed:
 
 ; ==================================================================================================
 ; RESTBL - CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference
+;   Cruise: factor of the first pulse over manifold vacuum
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = Speed 0 128 mph | y = Vacuum -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -4077,6 +4853,7 @@ RESTBL_CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference:
 
 ; ==================================================================================================
 ; RESTBL2 - CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference2
+;   Cruise: addition to the first pulse at resume, over the speed difference
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = Speed 0 128 mph | y = Vacuum 0 2.8 Pulsewidth
 ;   value scale (MP Tune display, approximate): raw x 0.01094 Pulsewidth
@@ -4090,6 +4867,7 @@ RESTBL2_CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference2:
 
 ; ==================================================================================================
 ; THGAIN - CruiseControlThrottleGainFactor_FromThrottle
+;   Cruise: dead zone part over the throttle opening
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = TPS 0 255 tps | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -4101,6 +4879,7 @@ THGAIN_CruiseControlThrottleGainFactor_FromThrottle:
 
 ; ==================================================================================================
 ; SPGAIN - CruiseControlSpeedGainFactor_FromSpeed
+;   Cruise: dead zone part over the vehicle speed
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = Speed 0 128 mph | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -4112,6 +4891,7 @@ SPGAIN_CruiseControlSpeedGainFactor_FromSpeed:
 
 ; ==================================================================================================
 ; VNTAB1 - CruiseControlLimitToAMaxVent
+;   Cruise: speed excess that gives the full vent pulse
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4120,6 +4900,7 @@ VNTAB1_CruiseControlLimitToAMaxVent:
 
 ; ==================================================================================================
 ; VNTAB2 - CruiseControlLimitToHalfMaxVent
+;   Cruise: speed excess that gives a short vent pulse
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4128,6 +4909,7 @@ VNTAB2_CruiseControlLimitToHalfMaxVent:
 
 ; ==================================================================================================
 ; ACLRST - CruiseControlDeltaSpeedToResetAccFlag
+;   Cruise: speed deficit below which the resume phase ends
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = DeltaSpeed 0 127 mph
 ;   value scale (MP Tune display, approximate): raw x 0.4961 mph
@@ -4137,32 +4919,36 @@ ACLRST_CruiseControlDeltaSpeedToResetAccFlag:
 
 ; ==================================================================================================
 ; CLOTHR - CruiseControlDontVentIfThrottleBelowThis
+;   Cruise: no vent pulse below this throttle opening
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 CLOTHR_CruiseControlDontVentIfThrottleBelowThis:
-        dc.b    $04                         ; 4
+        dc.b    $04                         ; 4 = 0.08 V
 
 ; ==================================================================================================
 ; MAXSET - CruiseControlMaxSetSpeedTimesTwo
+;   Cruise: highest set speed
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Speed 0 128 MPH
 ;   value scale (MP Tune display, approximate): raw x 0.5 MPH
 ; ==================================================================================================
 MAXSET_CruiseControlMaxSetSpeedTimesTwo:
-        dc.b    $AE                         ; 174
+        dc.b    $AE                         ; 174 = 140 km/h
 
 ; ==================================================================================================
 ; MINSET - CruiseControlMinSetSpeedTimesTwo
+;   Cruise: lowest set speed
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Speed 0 128 MPH
 ;   value scale (MP Tune display, approximate): raw x 0.5 MPH
 ; ==================================================================================================
 MINSET_CruiseControlMinSetSpeedTimesTwo:
-        dc.b    $32                         ; 50
+        dc.b    $32                         ; 50 = 40 km/h
 
 ; ==================================================================================================
 ; SCNVHI - CruiseControlForBrakeFlagManualTransmissionClutchDisableHi
+;   Cruise, manual gearbox: highest speed/rpm ratio. Outside the range the clutch is open
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4171,6 +4957,7 @@ SCNVHI_CruiseControlForBrakeFlagManualTransmissionClutchDisableHi:
 
 ; ==================================================================================================
 ; SCNVLO - CruiseControlForBrakeFlagManualTransmissionClutchDisableLo
+;   Cruise, manual gearbox: lowest speed/rpm ratio
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4179,22 +4966,25 @@ SCNVLO_CruiseControlForBrakeFlagManualTransmissionClutchDisableLo:
 
 ; ==================================================================================================
 ; CRUZ21 - UnknownConstForCruiseControl21
+;   Cruise: lowest vehicle speed
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CRUZ21_UnknownConstForCruiseControl21:
-        dc.b    $28                         ; 40
+        dc.b    $28                         ; 40 = 32 km/h
 
 ; ==================================================================================================
 ; CRUZ22 - UnknownConstForCruiseControl22
+;   Cruise: highest engine speed
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CRUZ22_UnknownConstForCruiseControl22:
-        dc.b    $BC                         ; 188
+        dc.b    $BC                         ; 188 = 6016 rpm
 
 ; ==================================================================================================
 ; CRUZ24 - UnknownConstForCruiseControl24
+;   Cruise: small error, limit for the reset of the integral
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -4203,6 +4993,7 @@ CRUZ24_UnknownConstForCruiseControl24:
 
 ; ==================================================================================================
 ; CRUZ25 - UnknownConstForCruiseControl25
+;   Cruise: distance from the set speed at which no pulse is given
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -4211,6 +5002,7 @@ CRUZ25_UnknownConstForCruiseControl25:
 
 ; ==================================================================================================
 ; CRUZ26 - UnknownConstForCruiseControl26
+;   Cruise: time after which the resume phase ends
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -4219,6 +5011,7 @@ CRUZ26_UnknownConstForCruiseControl26:
 
 ; ==================================================================================================
 ; MAXTHR - CruiseControlDontVacIfThrottleAboveThis
+;   Cruise: highest throttle opening for vacuum pulses, over vehicle speed
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = speed 0 127.5 mph | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4229,6 +5022,7 @@ MAXTHR_CruiseControlDontVacIfThrottleAboveThis:
 
 ; ==================================================================================================
 ; CRUZ23 - UnknownConstForCruiseControl23
+;   Cruise, short press of accelerate: largest speed error for the step
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -4237,16 +5031,20 @@ CRUZ23_UnknownConstForCruiseControl23:
 
 ; ==================================================================================================
 ; CRUZ99 - CruiseControlConstWas0x04
+;   Cruise, short press of accelerate: speed step
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CRUZ99_CruiseControlConstWas0x04:
-        dc.b    $02                         ; 2
+        dc.b    $02                         ; 2 = 2 km/h
+
+; Cruise, short press of accelerate: extra vacuum pulse
 LCA8F:
-        dc.b    $05
+        dc.b    $05                         ; 5
 
 ; ==================================================================================================
 ; CRUZ47 - UnknownConstForCruiseControl47
+;   Cruise: time the button must be held to start accelerating
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -4255,22 +5053,25 @@ CRUZ47_UnknownConstForCruiseControl47:
 
 ; ==================================================================================================
 ; CRUZ34 - UnknownConstForCruiseControl34
+;   Cruise, accelerating: lead of the target over the vehicle speed at the start
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CRUZ34_UnknownConstForCruiseControl34:
-        dc.b    $12                         ; 18
+        dc.b    $12                         ; 18 = 14 km/h
 
 ; ==================================================================================================
 ; CRUZ35 - UnknownConstForCruiseControl35
+;   Cruise, accelerating: largest lead of the target
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CRUZ35_UnknownConstForCruiseControl35:
-        dc.b    $12                         ; 18
+        dc.b    $12                         ; 18 = 14 km/h
 
 ; ==================================================================================================
 ; CRUZ33 - UnknownConstForCruiseControl33
+;   Cruise, accelerating: change of the target per step
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -4279,6 +5080,7 @@ CRUZ33_UnknownConstForCruiseControl33:
 
 ; ==================================================================================================
 ; CRUZ27 - UnknownConstForCruiseControl27
+;   Cruise: smallest vacuum pulse bits
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -4287,6 +5089,7 @@ CRUZ27_UnknownConstForCruiseControl27:
 
 ; ==================================================================================================
 ; CRUZ28 - UnknownConstForCruiseControl28
+;   Cruise: smallest vent pulse bits
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -4295,16 +5098,20 @@ CRUZ28_UnknownConstForCruiseControl28:
 
 ; ==================================================================================================
 ; CRUZ29 - UnknownConstForCruiseControl29
+;   Cruise, accelerating: longer vacuum pulse
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CRUZ29_UnknownConstForCruiseControl29:
         dc.b    $08                         ; 8
+
+; Cruise, coasting: longer vent pulse
 LCA97:
-        dc.b    $06
+        dc.b    $06                         ; 6
 
 ; ==================================================================================================
 ; CRUZ6 - UnknownTableForCruiseControl6
+;   Cruise: vent pulse at the end of accelerating, over the speed difference
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in 0 255 in | y = out 0 255 out
 ; ==================================================================================================
@@ -4315,20 +5122,30 @@ CRUZ6_UnknownTableForCruiseControl6:
 
 ; ==================================================================================================
 ; CRUZ7 - UnknownTableForCruiseControl7
+;   Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo change on a
+;   small set
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CRUZ7_UnknownTableForCruiseControl7:
         dc.b    $00                         ; 0
+
+; Cruise, short press of coast: largest speed error
 LCAA4:
-        dc.b    $23,$02
+        dc.b    $23                         ; 35
+        dc.b    $02                         ; 2 = 2 km/h
+
+; Cruise, short press of coast: vent pulse
 LCAA6:
-        dc.b    $03
+        dc.b    $03                         ; 3
+
+; Cruise: time that separates a short from a long press
 LCAA7:
-        dc.b    $38
+        dc.b    $38                         ; 56
 
 ; ==================================================================================================
 ; CRUZ46 - UnknownConstForCruiseControl46
+;   Cruise: time the button must be held to start coasting
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -4337,24 +5154,29 @@ CRUZ46_UnknownConstForCruiseControl46:
 
 ; ==================================================================================================
 ; CRUZ32 - UnknownConstForCruiseControl32
+;   Cruise, coasting: change of the target per step
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CRUZ32_UnknownConstForCruiseControl32:
         dc.b    $08                         ; 8
+
+; Cruise: vacuum after coasting, factor over the coasting time
 LCAAA:
-        dc.b    $4D
+        dc.b    $4D                         ; 77
 
 ; ==================================================================================================
 ; CRUZ36 - UnknownConstForCruiseControl36
+;   Cruise learning: speed that separates the two learned offsets ($2A, $2B)
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 CRUZ36_UnknownConstForCruiseControl36:
-        dc.b    $88                         ; 136
+        dc.b    $88                         ; 136 = 109 km/h
 
 ; ==================================================================================================
 ; SETDLT - CruiseControlSetDeltaControlPointForCableAdaptive
+;   Cruise learning: speed offset of the control point
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4363,6 +5185,7 @@ SETDLT_CruiseControlSetDeltaControlPointForCableAdaptive:
 
 ; ==================================================================================================
 ; CRSCN2 - CruiseComapreConstant2
+;   Cruise learning: smallest overshoot that is used
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4371,6 +5194,7 @@ CRSCN2_CruiseComapreConstant2:
 
 ; ==================================================================================================
 ; CRMSK2 - CruiseMask2
+;   Cruise learning: summed error above which the offset is raised
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4379,16 +5203,20 @@ CRMSK2_CruiseMask2:
 
 ; ==================================================================================================
 ; CRMSK7 - CruiseMask7
+;   Cruise learning: summed error below which the offset is lowered (signed)
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 CRMSK7_CruiseMask7:
         dc.b    $F8                         ; 248
+
+; Cruise learning: step up
 LCAB0:
-        dc.b    $01
+        dc.b    $01                         ; 1
 
 ; ==================================================================================================
 ; CRMSK4 - CruiseMask4
+;   Cruise learning: step down
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4397,6 +5225,7 @@ CRMSK4_CruiseMask4:
 
 ; ==================================================================================================
 ; CRMSK6 - CruiseMask6
+;   Cruise learning: highest offset
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4405,6 +5234,7 @@ CRMSK6_CruiseMask6:
 
 ; ==================================================================================================
 ; CRMSK3 - CruiseMask3
+;   Cruise learning: lowest offset (signed)
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4413,6 +5243,7 @@ CRMSK3_CruiseMask3:
 
 ; ==================================================================================================
 ; CRSCN1 - CruiseComapreConstant1
+;   Cruise learning: observation time
 ;   group: 5 - Aux Functions / Cruise Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4421,70 +5252,113 @@ CRSCN1_CruiseComapreConstant1:
 
 ; ==================================================================================================
 ; CRMASK - CruiseMask
+;   Cruise learning: wait before the observation
 ;   group: 5 - Aux Functions / Baro Read
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 CRMASK_CruiseMask:
         dc.b    $16                         ; 22
+
+; Secondary air: coolant limit between the two run times
 LCAB6:
-        dc.b    $B1,$6E
+        dc.b    $B1                         ; 177 = 49 °C
+        dc.b    $6E                         ; 110 = -18 °C
+
+; Secondary air: end of that condition
 LCAB8:
-        dc.b    $76,$C4
+        dc.b    $76                         ; 118 = -10 °C
+        dc.b    $C4                         ; 196 = 68 °C
+
+; Secondary air: end of that condition
 LCABA:
-        dc.b    $BC
+        dc.b    $BC                         ; 188 = 60 °C
+
+; Secondary air: run time, warm start
 LCABB:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Secondary air: run time, cold start
 LCABC:
-        dc.b    $00,$00
+        dc.b    $00                         ; 0
+        dc.b    $00                         ; 0
+
+; Secondary air: MAP below, pump off
 LCABE:
-        dc.b    $00,$02
+        dc.b    $00                         ; 0 = 0.0 kPa
+        dc.b    $02                         ; 2 = 0.8 kPa
+
+; Secondary air: MAP above, pump off
 LCAC0:
-        dc.b    $59,$51
+        dc.b    $59                         ; 89 = 36.5 kPa
+        dc.b    $51                         ; 81 = 33.2 kPa
+
+; Secondary air: rpm below, pump off
 LCAC2:
-        dc.b    $26,$29
+        dc.b    $26                         ; 38 = 1216 rpm
+        dc.b    $29                         ; 41 = 1312 rpm
+
+; Secondary air: rpm above, pump off
 LCAC4:
-        dc.b    $6F,$67
+        dc.b    $6F                         ; 111 = 3552 rpm
+        dc.b    $67                         ; 103 = 3296 rpm
+
+; Barometric pressure, engine stopped: time between readings
 MinTimerBaroRead_C:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Barometric pressure, engine stopped: largest change of MAP during the reading
 MAPOffsetForBaroRead:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 0.4 kPa
+
+; Barometric pressure, engine running: lowest throttle opening for a lower value
 MaxTPSForBaroRead:
-        dc.b    $7D
+        dc.b    $7D                         ; 125 = 2.45 V
+
+; Barometric pressure, engine running: time per step up
 MinTimerBaroRead_A:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Barometric pressure, engine running: time per step down
 MinTimerBaroRead_B:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Barometric pressure, engine running: pressure drop of the intake over rpm
 BARCMP_BaroCompensationFromRPM:
-        dc.b    $03,$1F,$00,$00,$28,$3F,$05,$00
-        dc.b    $19,$5E,$08,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $1F,$00,$00,$28            ; x= 31 y=  0 slope=$0028
+        dc.b    $3F,$05,$00,$19            ; x= 63 y=  5 slope=$0019
+        dc.b    $5E,$08                    ; x= 94 y=  8 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ; ==================================================================================================
 ; BAROHI - BaroReadValidHighLimit
+;   Barometric pressure: highest valid value
 ;   group: 5 - Aux Functions / Baro Read
 ;   axes: x = in_desc 0 255 in | y = Baro -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 BAROHI_BaroReadValidHighLimit:
-        dc.b    $FD                         ; 253
+        dc.b    $FD                         ; 253 = 103.8 kPa
 
 ; ==================================================================================================
 ; BAROLO - BaroReadValidLowLimit
+;   Barometric pressure: lowest valid value
 ;   group: 5 - Aux Functions / Baro Read
 ;   axes: x = in_desc 0 255 in | y = Baro -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 BAROLO_BaroReadValidLowLimit:
-        dc.b    $82                         ; 130
+        dc.b    $82                         ; 130 = 53.3 kPa
 
 ; ==================================================================================================
 ; BARDFT - BaroReadDefaultValue
+;   Barometric pressure: default after a battery disconnect
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = in_desc 0 255 in | y = Baro -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 BARDFT_BaroReadDefaultValue:
-        dc.b    $D3                         ; 211
+        dc.b    $D3                         ; 211 = 86.5 kPa
 
 ; ==================================================================================================
 ; PTUMTP - PTUMinLockTemperature
@@ -4494,7 +5368,7 @@ BARDFT_BaroReadDefaultValue:
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
 ; ==================================================================================================
 PTUMTP_PTUMinLockTemperature:
-        dc.b    $B9                         ; 185
+        dc.b    $B9                         ; 185 = 57 °C
 
 ; ==================================================================================================
 ; PTUMSP - PTUMinLockSpeed
@@ -4504,10 +5378,11 @@ PTUMTP_PTUMinLockTemperature:
 ;   value scale (MP Tune display, approximate): raw x 0.5 MPH
 ; ==================================================================================================
 PTUMSP_PTUMinLockSpeed:
-        dc.b    $5B                         ; 91
+        dc.b    $5B                         ; 91 = 73 km/h
 
 ; ==================================================================================================
 ; PTUCNL - PTUCounterLoSpeed
+;   Lock-up: hold time after a release, low speed
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4516,6 +5391,7 @@ PTUCNL_PTUCounterLoSpeed:
 
 ; ==================================================================================================
 ; PTUCNH - PTUCounterHiSpeed
+;   Lock-up: hold time after a release, high speed
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4530,7 +5406,7 @@ PTUCNH_PTUCounterHiSpeed:
 ;   value scale (MP Tune display, approximate): raw x 0.01953 V
 ; ==================================================================================================
 PTUDTP_PTUDeltaTPSForUnlock:
-        dc.b    $34                         ; 52
+        dc.b    $34                         ; 52 = 1.02 V
 
 ; ==================================================================================================
 ; PTUMP1 - PTUMAPThresholdForLock1
@@ -4540,7 +5416,7 @@ PTUDTP_PTUDeltaTPSForUnlock:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 PSI
 ; ==================================================================================================
 PTUMP1_PTUMAPThresholdForLock1:
-        dc.b    $E5                         ; 229
+        dc.b    $E5                         ; 229 = 93.9 kPa
         dc.b    $A4
 
 ; ==================================================================================================
@@ -4551,10 +5427,11 @@ PTUMP1_PTUMAPThresholdForLock1:
 ;   value scale (MP Tune display, approximate): raw x 0.05742 PSI
 ; ==================================================================================================
 PTUMP3_PTUMAPThresholdForLock3:
-        dc.b    $E5                         ; 229
+        dc.b    $E5                         ; 229 = 93.9 kPa
 
 ; ==================================================================================================
 ; PTUCNI - PTUCounterTimerIntervalForLoop
+;   Lock-up: interval of the MAP change check (main loop mask)
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4617,59 +5494,70 @@ PTULLL_LowerLimitForPTULock:
 
 ; ==================================================================================================
 ; MININC - Amount_MINTHR_IsIncreasedAtKeyOnOnly
+;   Lowest throttle value: increase at key-on
 ;   group: 5 - Aux Functions / Throttle Calibration
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MININC_Amount_MINTHR_IsIncreasedAtKeyOnOnly:
-        dc.b    $03                         ; 3
+        dc.b    $03                         ; 3 = 0.06 V
 
 ; ==================================================================================================
 ; MAPTHR - ThrottleSelfCalibrationMapDeltaThreshold
+;   Lowest throttle value, self-calibration while braking: MAP below
 ;   group: 5 - Aux Functions / Throttle Calibration
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MAPTHR_ThrottleSelfCalibrationMapDeltaThreshold:
-        dc.b    $5D                         ; 93
+        dc.b    $5D                         ; 93 = 38.1 kPa
 
 ; ==================================================================================================
 ; RPMTHR - ThrottleSelfCalibrationRpmThreshold
+;   Lowest throttle value, self-calibration while braking: rpm above
 ;   group: 5 - Aux Functions / Throttle Calibration
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 RPMTHR_ThrottleSelfCalibrationRpmThreshold:
-        dc.b    $30                         ; 48
+        dc.b    $30                         ; 48 = 1536 rpm
 
 ; ==================================================================================================
 ; MTHRMX - ValueOf_MINTHR_WhenBatteryDisconnected
+;   Lowest throttle value: start value after a battery disconnect, also its upper limit
 ;   group: 5 - Aux Functions / Throttle Calibration
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected:
-        dc.b    $5C                         ; 92
+        dc.b    $5C                         ; 92 = 1.80 V
+
+; Lowest throttle value: readings below it before it is lowered
 CTMNTI_CounterMINTHRInit:
-        dc.b    $09
+        dc.b    $09                         ; 9
 
 ; ==================================================================================================
 ; MTHRCL - NumberOfBitsAbove_MINTHR_ToDetermineOnThrottleTransition
+;   Throttle counts as closed at this distance above the lowest value
 ;   group: 5 - Aux Functions / Throttle Calibration
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MTHRCL_NumberOfBitsAbove_MINTHR_ToDetermineOnThrottleTransition:
-        dc.b    $02                         ; 2
+        dc.b    $02                         ; 2 = 0.04 V
 
 ; ==================================================================================================
 ; MTHROP - NumberOfBitsAbove_MINTHR_ToDetermineOffThrottleTransition
+;   Throttle counts as open at this distance above the lowest value
 ;   group: 5 - Aux Functions / Throttle Calibration
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MTHROP_NumberOfBitsAbove_MINTHR_ToDetermineOffThrottleTransition:
-        dc.b    $01                         ; 1
+        dc.b    $01                         ; 1 = 0.02 V
+
+; Lowest throttle value: highest key-on value above the present throttle
 LCB2D:
-        dc.b    $05
+        dc.b    $05                         ; 5 = 0.10 V
 
 ; ==================================================================================================
 ; MAXCNT - ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR
+;   Lowest throttle value: delay between two corrections
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4678,69 +5566,80 @@ MAXCNT_ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR:
 
 ; ==================================================================================================
 ; EGR21 - ExhGasRecircConstFromRPM1
+;   EGR: lowest rpm
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR21_ExhGasRecircConstFromRPM1:
-        dc.b    $25                         ; 37
+        dc.b    $25                         ; 37 = 1184 rpm
 
 ; ==================================================================================================
 ; EGR22 - ExhGasRecircConstFromRPM2
+;   EGR: rpm hysteresis
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR22_ExhGasRecircConstFromRPM2:
-        dc.b    $0D                         ; 13
+        dc.b    $0D                         ; 13 = 416 rpm
 
 ; ==================================================================================================
 ; EGR23 - ExhGasRecircConstFromMAP1
+;   EGR: lowest MAP
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 EGR23_ExhGasRecircConstFromMAP1:
-        dc.b    $5F                         ; 95
+        dc.b    $5F                         ; 95 = 39.0 kPa
 
 ; ==================================================================================================
 ; EGR24 - ExhGasRecircConstFromMAP2
+;   EGR: MAP hysteresis
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 EGR24_ExhGasRecircConstFromMAP2:
-        dc.b    $0A                         ; 10
+        dc.b    $0A                         ; 10 = 4.1 kPa
 
 ; ==================================================================================================
 ; EGR25 - ExhGasRecircConstFromBaro1
+;   EGR: lowest vacuum
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = Baro 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 EGR25_ExhGasRecircConstFromBaro1:
-        dc.b    $16                         ; 22
+        dc.b    $16                         ; 22 = 9.0 kPa
 
 ; ==================================================================================================
 ; EGR26 - ExhGasRecircConstFromBaro2
+;   EGR: vacuum hysteresis
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = Baro 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
 ; ==================================================================================================
 EGR26_ExhGasRecircConstFromBaro2:
-        dc.b    $04                         ; 4
+        dc.b    $04                         ; 4 = 1.6 kPa
 
 ; ==================================================================================================
 ; EGR27 - ExhGasRecircConstFromCoolantTemp
+;   EGR: coolant at start below which it waits for the closed loop learning
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR27_ExhGasRecircConstFromCoolantTemp:
-        dc.b    $84                         ; 132
+        dc.b    $84                         ; 132 = 4 °C
+
+; EGR: coolant at start above which it only needs the closed loop
 LCB36:
-        dc.b    $8F
+        dc.b    $8F                         ; 143 = 15 °C
 EgrTempOff:
         dc.b    $7B
 EgrTempOn:
         dc.b    $7C
+
+; EGR: delay after a start over coolant temperature
 LCB37:
         dc.b    $01
 LCB38:
@@ -4748,12 +5647,19 @@ LCB38:
 PRVCLT_PreviousCoolantTempFromCoolantTemp:
         dc.b    $4B,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF
+
+; EGR switches on slowly: length of the ramp in cam events
 LCB42:
-        dc.b    $10,$08
+        dc.b    $10                         ; 16
+        dc.b    $08                         ; 8
+
+; EGR monitor: lowest run time
 LCB44:
-        dc.b    $28
+        dc.b    $28                         ; 40 = 110 s
+
+; EGR monitor: lowest vacuum
 EgrMonVacuumMin:
-        dc.b    $31
+        dc.b    $31                         ; 49 = 20.1 kPa
 
 ; ==================================================================================================
 ; EGR18 - EgrMonMapLow1
@@ -4763,7 +5669,7 @@ EgrMonVacuumMin:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR18_EgrMonMapLow1:
-        dc.b    $68                         ; 104
+        dc.b    $68                         ; 104 = 42.7 kPa
 EgrMonMapHigh1:
         dc.b    $96
 
@@ -4774,7 +5680,7 @@ EgrMonMapHigh1:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR15_ExhGasRecircConstFromRPMLoLimit15:
-        dc.b    $40                         ; 64
+        dc.b    $40                         ; 64 = 2048 rpm
 EgrMonRpmHigh1:
         dc.b    $52
 
@@ -4786,17 +5692,23 @@ EgrMonRpmHigh1:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR9_EgrMonTpsLow1:
-        dc.b    $08                         ; 8
+        dc.b    $08                         ; 8 = 0.16 V
 EgrMonTpsHigh1:
         dc.b    $38
+
+; EGR monitor: number of samples with EGR on
 EgrMonSampleCount1:
         dc.b    $00
 LCB4D:
         dc.b    $60
+
+; EGR monitor: highest short-term trim at the start
 EgrMonO2CountMax:
-        dc.b    $23
+        dc.b    $23                         ; 35
+
+; EGR monitor: filter weight of the trim
 EgrMonFilterWeight:
-        dc.b    $0B
+        dc.b    $0B                         ; 11 = 4 %
 
 ; ==================================================================================================
 ; EGR16 - ExhGasRecircConstLoLimit16
@@ -4805,7 +5717,7 @@ EgrMonFilterWeight:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR16_ExhGasRecircConstLoLimit16:
-        dc.b    $53                         ; 83
+        dc.b    $53                         ; 83 = 34.0 kPa
 
 ; ==================================================================================================
 ; EGR16A - ExhGasRecircConstHiLimit16a
@@ -4814,7 +5726,7 @@ EGR16_ExhGasRecircConstLoLimit16:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR16A_ExhGasRecircConstHiLimit16a:
-        dc.b    $96                         ; 150
+        dc.b    $96                         ; 150 = 61.5 kPa
 
 ; ==================================================================================================
 ; EGR17A - EgrMonRpmLow2
@@ -4824,7 +5736,7 @@ EGR16A_ExhGasRecircConstHiLimit16a:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR17A_EgrMonRpmLow2:
-        dc.b    $3E                         ; 62
+        dc.b    $3E                         ; 62 = 1984 rpm
 
 ; ==================================================================================================
 ; EGR19 - EgrMonRpmHigh2
@@ -4834,7 +5746,7 @@ EGR17A_EgrMonRpmLow2:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR19_EgrMonRpmHigh2:
-        dc.b    $54                         ; 84
+        dc.b    $54                         ; 84 = 2688 rpm
 
 ; ==================================================================================================
 ; EGR19A - EgrMonTpsLow2
@@ -4844,7 +5756,7 @@ EGR19_EgrMonRpmHigh2:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR19A_EgrMonTpsLow2:
-        dc.b    $07                         ; 7
+        dc.b    $07                         ; 7 = 0.14 V
 
 ; ==================================================================================================
 ; EGR6 - EgrMonTpsHigh2
@@ -4854,7 +5766,7 @@ EGR19A_EgrMonTpsLow2:
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 EGR6_EgrMonTpsHigh2:
-        dc.b    $39                         ; 57
+        dc.b    $39                         ; 57 = 1.12 V
 
 ; ==================================================================================================
 ; EGR15A - EgrMonSampleCount2
@@ -4875,28 +5787,46 @@ EGR15A_EgrMonSampleCount2:
 ; ==================================================================================================
 SCRMP1_SecondaryRampSubtractor1:
         dc.b    $02                         ; 2
+
+; EGR monitor: smallest trim change with EGR off that means flow
 EgrMonResultMin:
-        dc.b    $11
+        dc.b    $11                         ; 17
+
+; EGR monitor: largest trim change that is accepted
 EgrMonResultMax:
-        dc.b    $5A
+        dc.b    $5A                         ; 90
+
+; EGR monitor: failed tests before the fault
 EgrMonFaultCount:
-        dc.b    $03
+        dc.b    $03                         ; 3
 LCB5C:
         dc.b    $03
+
+; EGR monitor: settling time of the trims after the test
 EgrMonSettleTime:
-        dc.b    $C8
+        dc.b    $C8                         ; 200
+
+; EGR monitor: lowest coolant temperature
 LCB5E:
-        dc.b    $BE
+        dc.b    $BE                         ; 190 = 62 °C
+
+; EGR monitor: lowest speed, start
 LCB5F:
-        dc.b    $07
+        dc.b    $07                         ; 7 = 45 km/h
+
+; EGR monitor: lowest speed, end
 LCB60:
-        dc.b    $06
+        dc.b    $06                         ; 6 = 39 km/h
+
+; Catalyst monitor: lowest coolant temperature
 LCB61:
-        dc.b    $CD
+        dc.b    $CD                         ; 205 = 77 °C
 LCB62:
         dc.b    $37
 LCB63:
         dc.b    $98
+
+; Catalyst monitor, start window: MAP high, MAP low, rpm high, rpm low
 LCB64:
         dc.b    $7E
 LCB65:
@@ -4905,6 +5835,8 @@ LCB66:
         dc.b    $4D
 LCB67:
         dc.b    $31
+
+; Catalyst monitor, window while running: MAP high, MAP low, rpm high, rpm low
 LCB68:
         dc.b    $81
 LCB69:
@@ -4913,26 +5845,44 @@ LCB6A:
         dc.b    $4F
 LCB6B:
         dc.b    $2F
+
+; Catalyst monitor: settling time before counting (x main loops)
 LCB6C:
         dc.b    $00
 LCB6D:
         dc.b    $BA
+
+; Catalyst warm-up estimate: speed above which it rises
 LCB6E:
-        dc.b    $28
+        dc.b    $28                         ; 40 = 32 km/h
+
+; Catalyst warm-up estimate: highest value
 LCB6F:
-        dc.b    $FF
+        dc.b    $FF                         ; 255
+
+; Catalyst warm-up estimate: step up per 2.75 s
 LCB70:
-        dc.b    $07
+        dc.b    $07                         ; 7
+
+; Catalyst warm-up estimate: value that means warm
 LCB71:
-        dc.b    $F0
+        dc.b    $F0                         ; 240
+
+; Catalyst warm-up estimate: step down per 2.75 s
 LCB72:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Catalyst warm-up estimate: value that means cold again
 LCB73:
-        dc.b    $10
+        dc.b    $10                         ; 16
+
+; Catalyst monitor: test length (x main loops)
 LCB74:
         dc.b    $06
 LCB75:
         dc.b    $44
+
+; Catalyst monitor: highest ratio of downstream to upstream switches (/256), for failure count 0, 1, 2
 LCB76:
         dc.b    $00
 LCB77:
@@ -4945,6 +5895,8 @@ LCB7A:
         dc.b    $00
 LCB7B:
         dc.b    $F3
+
+; Catalyst monitor: lower ratio that clears a stored fault, for pass count 0, 1, 2
 LCB7C:
         dc.b    $00
 LCB7D:
@@ -4957,14 +5909,22 @@ LCB80:
         dc.b    $00
 LCB81:
         dc.b    $DA
+
+; Catalyst monitor: failed trips before the fault
 LCB82:
-        dc.b    $02
+        dc.b    $02                         ; 2
+
+; Catalyst monitor: failure count from which the test uses its own O2 ramps
 LCB83:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Catalyst monitor: O2 switching limits, upper and lower
 LCB84:
-        dc.b    $24
+        dc.b    $24                         ; 36 = 0.71 V
 LCB85:
         dc.b    $0A
+
+; Catalyst monitor: O2 ramp values
 LCB86:
         dc.b    $08
 LCB87:
@@ -4973,6 +5933,8 @@ LCB88:
         dc.b    $16
 LCB89:
         dc.b    $16
+
+; Catalyst monitor: O2 step values, rich and lean side (signed)
 LCB8A:
         dc.b    $03
 LCB8B:
@@ -4981,293 +5943,559 @@ LCB8C:
         dc.b    $07
 LCB8D:
         dc.b    $07
+
+; Downstream O2 sensor: switching limits, upper and lower
 LCB8E:
-        dc.b    $14
+        dc.b    $14                         ; 20 = 0.39 V
 LCB8F:
         dc.b    $0A
+
+; Crank wheel correction: start value, whole part, cylinders A
 LCB90:
         dc.b    $07
 LCB91:
         dc.b    $49
+
+; Crank wheel correction: start value, fraction
 LCB92:
-        dc.b    $81,$7C
+        dc.w    $817C                       ; 33148
+
+; Engine speed constant: whole part, cylinders B
 LCB94:
-        dc.b    $07,$27
+        dc.w    $0727                       ; 1831
+
+; Engine speed constant: fraction
 LCB96:
-        dc.b    $0E,$00
+        dc.w    $0E00                       ; 3584
+
+; Engine speed constant for a stalling engine: whole part
 LCB98:
         dc.b    $00
 LCB99:
         dc.b    $07
+
+; Engine speed constant for a stalling engine: fraction
 LCB9A:
         dc.b    $27
 LCB9B:
         dc.b    $0E
+
+; Crank wheel correction: upper limit
 LCB9C:
         dc.b    $07
 LCB9D:
         dc.b    $75
+
+; Crank wheel correction: lower limit
 LCB9E:
         dc.b    $07
 LCB9F:
         dc.b    $1D
+
+; Misfire monitor: delay after a start before the crank wheel is learned
 LCBA0:
-        dc.b    $30
+        dc.b    $30                         ; 48
+
+; Crank wheel learning: highest MAP
 LCBA1:
-        dc.b    $FF
+        dc.b    $FF                         ; 255 = 104.6 kPa
+
+; Crank wheel learning: highest MAP, second check
 LCBA2:
-        dc.b    $A2
+        dc.b    $A2                         ; 162 = 66.4 kPa
+
+; Crank wheel learning: lowest rpm
 LCBA3:
-        dc.b    $26
+        dc.b    $26                         ; 38 = 1216 rpm
+
+; Misfire monitor: largest rough-road value
 LCBA4:
         dc.b    $05
 LCBA5:
         dc.b    $00
+
+; Misfire monitor: rough road limit below the rpm drop limit
 LCBA6:
-        dc.b    $03
+        dc.b    $03                         ; 3
+
+; Misfire monitor: pause after a rough road (events)
 LCBA7:
-        dc.b    $05
+        dc.b    $05                         ; 5
+
+; Crank wheel learning: step weight
 LCBA8:
-        dc.b    $04
+        dc.b    $04                         ; 4 = 2 %
+
+; Crank wheel learning: step over the difference between cylinders
 TABLEcbaf:
-        dc.b    $03,$00,$00,$02,$00,$05,$0A,$16
-        dc.b    $46,$10,$FF,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $00,$00,$02,$00            ; x=  0 y=  0 slope=$0200
+        dc.b    $05,$0A,$16,$46            ; x=  5 y= 10 slope=$1646
+        dc.b    $10,$FF                    ; x= 16 y=255 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Misfire monitor: rpm loss over three events that ends the test, over rpm
 TABLEcbc2:
-        dc.b    $05,$19,$A0,$F8,$00,$20,$68,$FE
-        dc.b    $F8,$3F,$48,$FF,$8C,$5E,$3A,$FF
-        dc.b    $D7,$9D,$30
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $19,$A0,$F8,$00            ; x= 25 y=160 slope=$F800
+        dc.b    $20,$68,$FE,$F8            ; x= 32 y=104 slope=$FEF8
+        dc.b    $3F,$48,$FF,$8C            ; x= 63 y= 72 slope=$FF8C
+        dc.b    $5E,$3A,$FF,$D7            ; x= 94 y= 58 slope=$FFD7
+        dc.b    $9D,$30                    ; x=157 y= 48 (end)
+
+; Misfire monitor: falling events in a row that are taken as deceleration
 LCBCF:
-        dc.b    $06
+        dc.b    $06                         ; 6
+
+; Misfire monitor: rpm fall per event that counts
 LCBD0:
         dc.b    $00
 LCBD1:
         dc.b    $10
+
+; Misfire monitor: misfires per 100 events that count
 LCBD2:
-        dc.b    $40
+        dc.b    $40                         ; 64
+
+; Misfire monitor: misfires per 500 events that count
 LCBD3:
-        dc.b    $FE
+        dc.b    $FE                         ; 254
+
+; Misfire monitor: pause after a deceleration
 LCBD4:
-        dc.b    $06
+        dc.b    $06                         ; 6
+
+; Misfire monitor: pause after fuel cut or lean-out
 LCBD5:
-        dc.b    $06
+        dc.b    $06                         ; 6
+
+; Misfire monitor: pause below the deceleration MAP
 LCBD6:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Misfire monitor: pause after a MAP fall
 LCBD7:
-        dc.b    $0A
+        dc.b    $0A                         ; 10
+
+; Misfire monitor: pause after a MAP rise
 LCBD8:
-        dc.b    $0A
+        dc.b    $0A                         ; 10
+
+; Misfire monitor: pause at high rpm
 LCBD9:
-        dc.b    $04
+        dc.b    $04                         ; 4
+
+; Misfire monitor: pause at very low rpm
 LCBDA:
-        dc.b    $80
+        dc.b    $80                         ; 128
+
+; Misfire monitor: hold time of the lamp request (events)
 LCBDB:
-        dc.b    $80
+        dc.b    $80                         ; 128
+
+; Misfire monitor: pause after the throttle closes
 LCBDC:
-        dc.b    $16
+        dc.b    $16                         ; 22
+
+; Misfire monitor: events until the same cylinder is checked again
 LCBDD:
-        dc.b    $08
+        dc.b    $08                         ; 8
+
+; Misfire monitor: pause after a recovered misfire
 LCBDE:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Misfire monitor: coolant rise after a cold start before the test
 LCBDF:
-        dc.b    $21
+        dc.b    $21                         ; 33
+
+; Misfire monitor: coolant at start that counts as warm
 LCBE0:
-        dc.b    $A6
+        dc.b    $A6                         ; 166 = 38 °C
+
+; Misfire monitor: MAP fall per event
 LCBE1:
-        dc.b    $12
+        dc.b    $12                         ; 18 = 7.4 kPa
+
+; Misfire monitor: MAP rise per event
 LCBE2:
-        dc.b    $12
+        dc.b    $12                         ; 18 = 7.4 kPa
+
+; Misfire monitor: rpm above which the pause of LCBD9 applies
 LCBE3:
-        dc.b    $6D
+        dc.b    $6D                         ; 109 = 3488 rpm
+
+; Misfire monitor: events after a misfire with a shorter pause
 LCBE4:
-        dc.b    $04
+        dc.b    $04                         ; 4
+
+; Deceleration MAP limit: offset below the table LCBE8
 LCBE5:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0.0 kPa
+
+; Misfire monitor: rise after the drop that cancels a misfire, offset (signed)
 LCBE6:
-        dc.b    $7F
+        dc.b    $7F                         ; 127
+
+; Misfire monitor: number of misfires taken back when cancelled
 LCBE7:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Lowest MAP during deceleration over rpm
 TABLEcbee:
-        dc.b    $05,$1A,$0D,$07,$20,$22,$46,$01
-        dc.b    $2F,$38,$60,$FF,$80,$4E,$55,$00
-        dc.b    $42,$6D,$5D
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $1A,$0D,$07,$20            ; x= 26 y= 13 slope=$0720
+        dc.b    $22,$46,$01,$2F            ; x= 34 y= 70 slope=$012F
+        dc.b    $38,$60,$FF,$80            ; x= 56 y= 96 slope=$FF80
+        dc.b    $4E,$55,$00,$42            ; x= 78 y= 85 slope=$0042
+        dc.b    $6D,$5D                    ; x=109 y= 93 (end)
+
+; Misfire monitor: pause after a misfire over rpm
 TABLEcc01:
-        dc.b    $04,$1F,$03,$FF,$F0,$2F,$02,$00
-        dc.b    $00,$46,$02,$FF,$C0,$4E,$00,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
-TABLEcc18:
-        dc.b    $07,$07,$00,$2F,$24,$18,$14,$12
-        dc.b    $12,$10,$2F,$24,$1B,$19,$17,$12
-        dc.b    $10,$2F,$24,$1E,$1C,$19,$13,$10
-        dc.b    $6C,$3A,$22,$1F,$1C,$18,$14,$80
-        dc.b    $43,$36,$2D,$27,$21,$1B,$80,$5D
-        dc.b    $41,$38,$31,$2A,$22,$80,$64,$4F
-        dc.b    $4A,$47,$39,$35
-TABLEcc4c:
-        dc.b    $04,$41,$00,$01,$50,$61,$2A,$02
-        dc.b    $A0,$81,$7E,$01,$51,$E3,$FF,$FF
-        dc.b    $FF,$FF,$FF
-TABLEcc5f:
-        dc.b    $02,$10,$00,$02,$BE,$6D,$FF,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $1F,$03,$FF,$F0            ; x= 31 y=  3 slope=$FFF0
+        dc.b    $2F,$02,$00,$00            ; x= 47 y=  2 slope=$0000
+        dc.b    $46,$02,$FF,$C0            ; x= 70 y=  2 slope=$FFC0
+        dc.b    $4E,$00                    ; x= 78 y=  0 (end)
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF
+
+; Misfire monitor: rpm drop limit over rpm and MAP
+TABLEcc18:
+        dc.b    $07,$07,$00        ; 7 rows x 7 cols, unsigned
+        dc.b    $2F,$24,$18,$14,$12,$12,$10   ; row 0
+        dc.b    $2F,$24,$1B,$19,$17,$12,$10   ; row 1
+        dc.b    $2F,$24,$1E,$1C,$19,$13,$10   ; row 2
+        dc.b    $6C,$3A,$22,$1F,$1C,$18,$14   ; row 3
+        dc.b    $80,$43,$36,$2D,$27,$21,$1B   ; row 4
+        dc.b    $80,$5D,$41,$38,$31,$2A,$22   ; row 5
+        dc.b    $80,$64,$4F,$4A,$47,$39,$35   ; row 6
+
+; Misfire monitor: MAP coordinate of the table LCC12
+TABLEcc4c:
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $41,$00,$01,$50            ; x= 65 y=  0 slope=$0150
+        dc.b    $61,$2A,$02,$A0            ; x= 97 y= 42 slope=$02A0
+        dc.b    $81,$7E,$01,$51            ; x=129 y=126 slope=$0151
+        dc.b    $E3,$FF                    ; x=227 y=255 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Misfire monitor: rpm coordinate of the table LCC12
+TABLEcc5f:
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $10,$00,$02,$BE            ; x= 16 y=  0 slope=$02BE
+        dc.b    $6D,$FF                    ; x=109 y=255 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+; Misfire monitor, light-load window: rpm above
 LCC6C:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 32 rpm
+
+; Misfire monitor, light-load window: rpm below
 LCC6D:
-        dc.b    $02
+        dc.b    $02                         ; 2 = 64 rpm
+
+; Misfire monitor, light-load window: MAP below
 LCC6E:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 0.4 kPa
+
+; Misfire monitor, light-load window: speed below
 LCC6F:
-        dc.b    $00,$C0
+        dc.w    $00C0                       ; 192 = 5 km/h
+
+; Misfire monitor: rpm drop limit in that window
 LCC71:
-        dc.b    $FE
+        dc.b    $FE                         ; 254
+
+; Misfire monitor, light-load window: coolant above
 LCC72:
-        dc.b    $FE
+        dc.b    $FE                         ; 254 = 126 °C
+
+; Misfire lamp flash: number of repeats over rpm
 TABLEcc79:
-        dc.b    $04,$13,$50,$FE,$00,$2F,$18,$FF
-        dc.b    $6F,$46,$0B,$FD,$80,$48,$06,$FF
-        dc.b    $FF,$FF,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $13,$50,$FE,$00            ; x= 19 y= 80 slope=$FE00
+        dc.b    $2F,$18,$FF,$6F            ; x= 47 y= 24 slope=$FF6F
+        dc.b    $46,$0B,$FD,$80            ; x= 70 y= 11 slope=$FD80
+        dc.b    $48,$06                    ; x= 72 y=  6 (end)
+        dc.b    $FF,$FF,$FF,$FF
+
+; Camshaft alignment: smallest angle that counts as normal
 LCC86:
-        dc.b    $20
+        dc.b    $20                         ; 32
+
+; Camshaft alignment: largest angle that counts as normal
 LCC87:
-        dc.b    $E0
+        dc.b    $E0                         ; 224
+
+; Camshaft alignment: abnormal readings before the check acts
 LCC88:
-        dc.b    $6A
+        dc.b    $6A                         ; 106
+
+; Camshaft alignment: largest MAP change during the measurement
 LCC89:
-        dc.b    $02
+        dc.b    $02                         ; 2 = 0.8 kPa
+
+; Camshaft alignment: largest rpm change
 LCC8A:
-        dc.b    $02
+        dc.b    $02                         ; 2
+
+; Camshaft alignment: largest throttle change
 LCC8B:
-        dc.b    $02
+        dc.b    $02                         ; 2 = 0.04 V
+
+; Camshaft alignment: lowest coolant temperature
 LCC8C:
-        dc.b    $CD
+        dc.b    $CD                         ; 205 = 77 °C
+
+; Camshaft alignment: lowest run time
 LCC8D:
-        dc.b    $16
+        dc.b    $16                         ; 22 = 61 s
+
+; Camshaft alignment, first window: lowest rpm
 LCC8E:
-        dc.b    $12
+        dc.b    $12                         ; 18 = 576 rpm
+
+; Camshaft alignment, first window: highest rpm
 LCC8F:
-        dc.b    $1E
+        dc.b    $1E                         ; 30 = 960 rpm
+
+; Camshaft alignment, second window: lowest rpm
 LCC90:
-        dc.b    $21
+        dc.b    $21                         ; 33 = 1056 rpm
+
+; Camshaft alignment, second window: highest rpm
 LCC91:
-        dc.b    $7D
+        dc.b    $7D                         ; 125 = 4000 rpm
+
+; Camshaft alignment: highest speed
 LCC92:
-        dc.b    $19
+        dc.b    $19                         ; 25 = 161 km/h
+
+; Camshaft alignment: distance from the learned value that is corrected
 LCC93:
-        dc.b    $04
+        dc.b    $04                         ; 4
+
+; Camshaft alignment: distance from the learned value that means a skipped belt
 LCC94:
-        dc.b    $34
+        dc.b    $34                         ; 52
+
+; O2 heater test: lowest battery voltage
 LCC95:
-        dc.b    $A2
+        dc.b    $A2                         ; 162 = 10.1 V
+
+; O2 heater test at key-off: lowest run time before
 LCC96:
-        dc.b    $70
+        dc.b    $70                         ; 112 = 308 s
+
+; O2 heater test: length of the first step (x 100 ms)
 LCC97:
-        dc.b    $00,$32
+        dc.w    $0032                       ; 50
+
+; O2 heater test: total time (x 100 ms)
 LCC99:
-        dc.b    $0A,$C8
+        dc.w    $0AC8                       ; 2760
+
+; O2 heater test: longest cooling time
 LCC9B:
-        dc.b    $08,$98
+        dc.w    $0898                       ; 2200
+
+; O2 heater test: number of samples in the heating step
 LCC9D:
-        dc.b    $1E
+        dc.b    $1E                         ; 30
+
+; O2 heater test: highest start value, upstream sensor
 LCC9E:
-        dc.b    $4D
+        dc.b    $4D                         ; 77
+
+; O2 heater test: highest start value, downstream sensor
 LCC9F:
-        dc.b    $4D
+        dc.b    $4D                         ; 77
+
+; O2 heater test: rise that means a cooled sensor, upstream
 LCCA0:
-        dc.b    $19
+        dc.b    $19                         ; 25
+
+; O2 heater test: rise that means a cooled sensor, downstream
 LCCA1:
-        dc.b    $19
+        dc.b    $19                         ; 25
 LCCA2:
         dc.b    $00,$00
+
+; O2 heater test: fall that means a working heater, upstream
 LCCA4:
-        dc.b    $08
+        dc.b    $08                         ; 8
+
+; O2 heater test: fall that means a working heater, downstream
 LCCA5:
-        dc.b    $08
+        dc.b    $08                         ; 8
+
+; O2 heater test: falling samples that mean a working heater, upstream
 LCCA6:
-        dc.b    $0A
+        dc.b    $0A                         ; 10
+
+; O2 heater test: falling samples that mean a working heater, downstream
 LCCA7:
-        dc.b    $0A
+        dc.b    $0A                         ; 10
+
+; O2 heater test: value above which a sensor is left out
 LCCA8:
-        dc.b    $E6
+        dc.b    $E6                         ; 230
+
+; O2 response monitor options: bit 7 no A/C condition, bit 6 purge stays on
 LCCA9:
-        dc.b    $80,$26
+        dc.b    $80                         ; 128
+        dc.b    $26                         ; 38 = 0.75 V
+
+; O2 response monitor: lowest run time
 LCCAB:
-        dc.b    $2F
+        dc.b    $2F                         ; 47 = 129 s
+
+; O2 response monitor and downstream check: lowest coolant temperature
 LCCAC:
-        dc.b    $CD
+        dc.b    $CD                         ; 205 = 77 °C
+
+; O2 response monitor: speed that must be reached before
 LCCAD:
-        dc.b    $30
+        dc.b    $30                         ; 48 = 39 km/h
+
+; O2 response monitor: time at that speed
 LCCAE:
-        dc.b    $6D
+        dc.b    $6D                         ; 109
+
+; O2 response monitor: highest long-term trim (signed)
 LCCAF:
-        dc.b    $7F
+        dc.b    $7F                         ; 127
+
+; O2 response monitor: lowest long-term trim (signed)
 LCCB0:
-        dc.b    $80
+        dc.b    $80                         ; 128
+
+; O2 response monitor: highest rpm
 LCCB1:
-        dc.b    $1D
+        dc.b    $1D                         ; 29 = 928 rpm
+
+; O2 response monitor: lowest rpm
 LCCB2:
-        dc.b    $16
+        dc.b    $16                         ; 22 = 704 rpm
+
+; O2 response monitor: wait after a condition was lost
 LCCB3:
-        dc.b    $02
+        dc.b    $02                         ; 2
+
+; O2 response monitor: adaptive cell in which it runs (idle, gear engaged)
 LCCB4:
-        dc.b    $0D
+        dc.b    $0D                         ; 13
 LCCB5:
         dc.b    $FF
+
+; O2 response monitor: switching limits, upper and lower
 LCCB6:
-        dc.b    $1F,$14,$06,$06,$06,$06,$03,$FD
-        dc.b    $06,$06
+        dc.b    $1F                         ; 31 = 0.61 V
+        dc.b    $14,$06,$06,$06,$06,$03,$FD,$06
+        dc.b    $06
+
+; O2 response monitor: samples per block
 LCCC0:
-        dc.b    $09
+        dc.b    $09                         ; 9
+
+; O2 response monitor: voltage step that counts
 LCCC1:
-        dc.b    $03
+        dc.b    $03                         ; 3
+
+; O2 response monitor: sum of large steps that means a good sensor
 LCCC2:
-        dc.b    $00,$19
+        dc.w    $0019                       ; 25
+
+; O2 response monitor: switches that mean a good sensor
 LCCC4:
-        dc.b    $1B
+        dc.b    $1B                         ; 27
+
+; O2 response monitor: longest test time; also the limit in OBD-II service $05
 LCCC5:
-        dc.b    $B0
+        dc.b    $B0                         ; 176
+
+; O2 response monitor: trim limit after the test
 LCCC6:
-        dc.b    $7F
+        dc.b    $7F                         ; 127
+
+; O2 response monitor: trim value set after the test, rich and lean side
 LCCC7:
-        dc.b    $00
+        dc.b    $00                         ; 0
 LCCC8:
         dc.b    $00
+
+; O2 response monitor: wait after the A/C clutch changed
 LCCC9:
-        dc.b    $04
+        dc.b    $04                         ; 4
+
+; Downstream O2 check: number of failures before the fault
 LCCCA:
-        dc.b    $03
+        dc.b    $03                         ; 3
+
+; Downstream O2 check: time the sensor may stay low while the upstream one is rich
 LCCCB:
-        dc.b    $39
+        dc.b    $39                         ; 57
+
+; Downstream O2 check: time the sensor may stay high while the upstream one is lean
 LCCCC:
-        dc.b    $39
+        dc.b    $39                         ; 57
+
+; Downstream O2 check: lowest rpm for the lean side
 LCCCD:
-        dc.b    $32
+        dc.b    $32                         ; 50 = 1600 rpm
 LCCCE:
         dc.b    $16
+
+; Downstream O2 sensor: voltage above which it is shorted high
 LCCCF:
-        dc.b    $3E
+        dc.b    $3E                         ; 62 = 1.22 V
+
+; Downstream O2 sensor: rich above
 LCCD0:
-        dc.b    $1F
+        dc.b    $1F                         ; 31 = 0.61 V
+
+; Downstream O2 sensor: lean below
 LCCD1:
-        dc.b    $0F
+        dc.b    $0F                         ; 15 = 0.29 V
+
+; Secondary air test: downstream sensor rich above
 LCCD2:
-        dc.b    $26
+        dc.b    $26                         ; 38 = 0.75 V
+
+; Secondary air test: downstream sensor lean below
 LCCD3:
-        dc.b    $25
+        dc.b    $25                         ; 37 = 0.73 V
+
+; Secondary air test: lowest rpm
 LCCD4:
-        dc.b    $FF
+        dc.b    $FF                         ; 255 = 8160 rpm
+
+; Secondary air test: delay before the first trim step
 LCCD5:
-        dc.b    $00,$10
+        dc.w    $0010                       ; 16
+
+; Secondary air test: delay after a trim step
 LCCD7:
-        dc.b    $00,$BB
+        dc.w    $00BB                       ; 187
+
+; Secondary air test: longest time to a lean sensor with the pump on
 LCCD9:
-        dc.b    $07,$00
+        dc.w    $0700                       ; 1792
+
+; Secondary air test: time the sensor must stay rich
 LCCDB:
-        dc.b    $00,$10
+        dc.w    $0010                       ; 16
+
+; Secondary air test: time limit of the passive test
 LCCDD:
-        dc.b    $00,$BB
+        dc.w    $00BB                       ; 187
+
+; Secondary air test: offset of the first trim value
 LCCDF:
-        dc.b    $F8
+        dc.b    $F8                         ; 248
+
+; Secondary air test: ramp values
 LCCE0:
         dc.b    $06
 LCCE1:
@@ -5276,6 +6504,8 @@ LCCE2:
         dc.b    $06
 LCCE3:
         dc.b    $06
+
+; Secondary air test: step values, rich and lean side
 LCCE4:
         dc.b    $04
 LCCE5:
@@ -5284,96 +6514,177 @@ LCCE6:
         dc.b    $02
 LCCE7:
         dc.b    $02
+
+; Secondary air test: highest trim
 LCCE8:
-        dc.b    $33
+        dc.b    $33                         ; 51
+
+; Secondary air test: trim step while the downstream sensor stays lean
 LCCE9:
-        dc.b    $02
+        dc.b    $02                         ; 2
+
+; Secondary air test: time per trim step
 DSO2NT_DS02DiagnosticCounterInit:
-        dc.b    $28
+        dc.b    $28                         ; 40
+
+; Secondary air test: upstream sensor voltage needed for the step
 LCCEB:
-        dc.b    $2A
+        dc.b    $2A                         ; 42 = 0.82 V
+
+; Secondary air test: start of the step number
 LCCEC:
-        dc.b    $34
+        dc.b    $34                         ; 52
+
+; Secondary air test: start of the try number
 LCCED:
-        dc.b    $34
+        dc.b    $34                         ; 52
+
+; Secondary air test: pump run time at which the passive test starts
 LCCEE:
-        dc.b    $03
+        dc.b    $03                         ; 3
+
+; Secondary air test: highest number of steps
 LCCEF:
-        dc.b    $3D
+        dc.b    $3D                         ; 61
+
+; Secondary air test: bit 0 enables the monitor
 LCCF0:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Secondary air test: delay after a start (cam events)
 LCCF1:
-        dc.b    $14
+        dc.b    $14                         ; 20
+
+; Secondary air test: failed tries before a failed pass
 LCCF2:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Secondary air test: failed passes before the fault
 LCCF3:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Secondary air test: largest rise of the pulse width (high byte). The next three bytes are not read
 LCCF4:
-        dc.b    $00
+        dc.b    $00                         ; 0
 LCCF5:
         dc.b    $03,$FF,$FF
+
+; Secondary air test: time the sensor must stay rich on a trim step
 LCCF8:
-        dc.b    $00,$20
+        dc.w    $0020                       ; 32
+
+; Fuel system monitor, rich: limit of the summed trims over coolant
 TABLEcd00:
-        dc.b    $02,$CC,$48,$13,$00,$CD,$5B,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $CC,$48,$13,$00            ; x=204 y= 72 slope=$1300
+        dc.b    $CD,$5B                    ; x=205 y= 91 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Fuel system monitor, rich, with purge off: limit over coolant
 CylTrimTable3:
-        dc.b    $02,$CC,$48,$18,$00,$CD,$60,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $CC,$48,$18,$00            ; x=204 y= 72 slope=$1800
+        dc.b    $CD,$60                    ; x=205 y= 96 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Fuel system monitor, lean: limit of the summed trims over coolant
 TABLEcd1e:
-        dc.b    $02,$CC,$C7,$EC,$00,$CD,$B3,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $CC,$C7,$EC,$00            ; x=204 y=199 slope=$EC00
+        dc.b    $CD,$B3                    ; x=205 y=179 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Fuel system monitor, lean: hysteresis of the limit
 LCD27:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Fuel system monitor, lean: time beyond the limit before the fault
 LCD28:
-        dc.b    $2B
+        dc.b    $2B                         ; 43
+
+; Fuel system monitor, rich: hysteresis of the limit
 LCD29:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Fuel system monitor, rich: time beyond the limit before purge is switched off
 LCD2A:
-        dc.b    $1F
+        dc.b    $1F                         ; 31
+
+; Fuel system monitor, rich: length of the test with purge off
 LCD2B:
-        dc.b    $57
+        dc.b    $57                         ; 87
+
+; Fuel system monitor, rich: readings beyond the limit with purge off before the fault
 LCD2C:
-        dc.b    $0A
+        dc.b    $0A                         ; 10
+
+; Fuel system monitor, rich: pause after a test without a fault. The next byte is not read
 LCD2D:
-        dc.b    $DE
+        dc.b    $DE                         ; 222
 LCD2E:
         dc.b    $C8
+
+; Purge monitor: filter weight of trim and rpm
 LCD2F:
-        dc.b    $40
+        dc.b    $40                         ; 64 = 25 %
+
+; Purge monitor: length of the base measurement
 LCD30:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 3 s
+
+; Purge monitor: duty step up
 LCD31:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Purge monitor: closing of the idle valve that means flow
 LCD32:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 1 steps
+
+; Purge monitor: change of the trim that means flow
 LCD33:
-        dc.b    $0F
+        dc.b    $0F                         ; 15
+
+; Purge monitor: rpm change that means flow
 LCD34:
-        dc.b    $03
+        dc.b    $03                         ; 3
+
+; Purge monitor: duty at which the test ends as failed
 LCD35:
-        dc.b    $FF
+        dc.b    $FF                         ; 255
+
+; Purge monitor: duty step down after the test. The next two bytes are not read
 LCD36:
-        dc.b    $01
+        dc.b    $01                         ; 1
 LCD37:
         dc.b    $01,$29
+
+; Purge monitor: adaptive cell in which it runs (idle, park or neutral)
 LCD39:
-        dc.b    $0D
+        dc.b    $0D                         ; 13
+
+; Purge monitor: start delay. The next five bytes are not read
 LCD3A:
-        dc.b    $02
+        dc.b    $02                         ; 2 = 6 s
 LCD3B:
         dc.b    $B2,$03,$04,$80,$03
+
+; Purge monitor: largest change of the battery voltage
 LCD40:
-        dc.b    $10
+        dc.b    $10                         ; 16
+
+; Purge monitor: largest change of the alternator duty. The next seven bytes are not read
 LCD41:
-        dc.b    $23
+        dc.b    $23                         ; 35
 LCD42:
         dc.b    $00,$03,$05,$03,$80,$01,$02
+
+; Purge monitor: failed tests before the fault
 LCD49:
-        dc.b    $01
+        dc.b    $01                         ; 1
 
 ; ==================================================================================================
 ; LMPINN - LimpinTableForMapFromThrottle
+;   Substitute MAP over throttle and rpm when the MAP sensor has failed
 ;   group: 5 - Aux Functions / On-Board Diagnostics / TPS Diagnosis
 ;   axes: x = TPS 0 255 tps | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -5386,16 +6697,19 @@ LMPINN_LimpinTableForMapFromThrottle:
         dc.b    $22,$7B,$01,$E3            ; x= 34 y=123 slope=$01E3
         dc.b    $45,$BD                    ; x= 69 y=189 (end)
         dc.b    $FF,$FF,$FF,$FF
+
+; Substitute MAP: offset that is added
 LCD61:
-        dc.b    $3E
+        dc.b    $3E                         ; 62 = 25.4 kPa
 
 ; ==================================================================================================
 ; THROFF - OffsetAddedToCalcThrottle
+;   Substitute MAP: throttle offset
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 THROFF_OffsetAddedToCalcThrottle:
-        dc.b    $0B                         ; 11
+        dc.b    $0B                         ; 11 = 0.22 V
         dc.b    $FE                         ; 254
         dc.b    $01,$FF,$01
 LCD67:
@@ -5407,30 +6721,34 @@ LCD67:
 
 ; ==================================================================================================
 ; TMPLOW - OutOfRangeHotTooLowA2D
+;   Coolant sensor: lowest valid reading (short to ground)
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Coolant Temp Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 TMPLOW_OutOfRangeHotTooLowA2D:
-        dc.b    $1A                         ; 26
+        dc.b    $1A                         ; 26 = 0.51 V
 
 ; ==================================================================================================
 ; TMPHIG - OutOfRangeColdTooHighA2D
+;   Coolant sensor: highest valid reading (open circuit)
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Coolant Temp Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 TMPHIG_OutOfRangeColdTooHighA2D:
-        dc.b    $FD                         ; 253
+        dc.b    $FD                         ; 253 = 4.96 V
 
 ; ==================================================================================================
 ; DEFTMP - DefaultEngineTemp
+;   Coolant sensor failed: substitute temperature
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Battery Diagnostics
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DEFTMP_DefaultEngineTemp:
-        dc.b    $95                         ; 149
+        dc.b    $95                         ; 149 = 21 °C
 
 ; ==================================================================================================
 ; BTLRPM - LowBatteryVoltageAtThisRpm1500
+;   Not read by the code. The charging check uses its own copy at $198A-$198F
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Battery Diagnostics
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5439,14 +6757,16 @@ BTLRPM_LowBatteryVoltageAtThisRpm1500_CD92:
 
 ; ==================================================================================================
 ; CTLRPM - LowBatteryVoltageAtThisCoolantTemp
+;   O2 sensor checks: lowest coolant temperature
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Battery Diagnostics
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 CTLRPM_LowBatteryVoltageAtThisCoolantTemp:
-        dc.b    $CD                         ; 205
+        dc.b    $CD                         ; 205 = 77 °C
 
 ; ==================================================================================================
 ; BTLRPM2 - LowBatteryVoltageAtThisRpm1500_2
+;   Not read by the code
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Battery Diagnostics
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5455,6 +6775,7 @@ BTLRPM2_LowBatteryVoltageAtThisRpm1500:
 
 ; ==================================================================================================
 ; AMBLOW - BattTempLowWhenHot
+;   Not read by the code
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Battery Diagnostics
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5463,6 +6784,7 @@ AMBLOW_BattTempLowWhenHot:
 
 ; ==================================================================================================
 ; AMBHIG - BattTempHighWhenCold
+;   Not read by the code
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Intake Air Temp Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5471,66 +6793,79 @@ AMBHIG_BattTempHighWhenCold:
 
 ; ==================================================================================================
 ; CHGLOW - ChargeTempOutOfRangeLow
+;   Intake air sensor: lowest valid reading
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Intake Air Temp Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 CHGLOW_ChargeTempOutOfRangeLow:
-        dc.b    $1A                         ; 26
+        dc.b    $1A                         ; 26 = 0.51 V
 
 ; ==================================================================================================
 ; CHGHIG - ChargeTempOutOfRangeHigh
+;   Intake air sensor: highest valid reading
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Intake Air Temp Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 CHGHIG_ChargeTempOutOfRangeHigh:
-        dc.b    $FD                         ; 253
+        dc.b    $FD                         ; 253 = 4.96 V
 
 ; ==================================================================================================
 ; DEFCHG - DefaultChargeTemp_Limpin
+;   Intake air and coolant sensors failed: substitute temperature
 ;   group: 5 - Aux Functions / On-Board Diagnostics
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 DEFCHG_DefaultChargeTemp_Limpin:
-        dc.b    $95                         ; 149
+        dc.b    $95                         ; 149 = 21 °C
+
+; Vehicle speed sensor check: lowest rpm over MAP at which the car must move
 TABLEcd9a:
-        dc.b    $04,$61,$FF,$F3,$90,$71,$38,$00
-        dc.b    $00,$91,$38,$0B,$B5,$A2,$FF
+        dc.b    $04                     ; 4 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $61,$FF,$F3,$90            ; x= 97 y=255 slope=$F390
+        dc.b    $71,$38,$00,$00            ; x=113 y= 56 slope=$0000
+        dc.b    $91,$38,$0B,$B5            ; x=145 y= 56 slope=$0BB5
+        dc.b    $A2,$FF                    ; x=162 y=255 (end)
 
 ; ==================================================================================================
 ; ERRTMP - CoolantTempLimitforErrorCodeSetting
+;   Vehicle speed sensor check: lowest coolant temperature
 ;   group: 5 - Aux Functions / On-Board Diagnostics / TPS Diagnosis
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 ERRTMP_CoolantTempLimitforErrorCodeSetting:
-        dc.b    $C1                         ; 193
+        dc.b    $C1                         ; 193 = 65 °C
 
 ; ==================================================================================================
 ; THRLOW - ThrottleLowerLimit
+;   Throttle sensor: lowest valid reading
 ;   group: 5 - Aux Functions / On-Board Diagnostics / TPS Diagnosis
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 THRLOW_ThrottleLowerLimit:
-        dc.b    $08                         ; 8
+        dc.b    $08                         ; 8 = 0.16 V
 
 ; ==================================================================================================
 ; THRHIG - ThrottleUpperLimit
+;   Throttle sensor: highest valid reading
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 THRHIG_ThrottleUpperLimit:
-        dc.b    $F0                         ; 240
+        dc.b    $F0                         ; 240 = 4.71 V
 
 ; ==================================================================================================
 ; MPTHR - MapSwitchPointForFullThrottleOrIdle
+;   Throttle sensor failed: vacuum limit between idle and open throttle
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Coil Diagnosis
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MPTHR_MapSwitchPointForFullThrottleOrIdle:
-        dc.b    $C6                         ; 198
+        dc.b    $C6                         ; 198 = 81.2 kPa
 
 ; ==================================================================================================
 ; COILLO - LoLimitBatteryVoltsForCoilVerify
+;   Not read by the code
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Coil Diagnosis
 ;   axes: x = in_desc 0 255 in | y = MAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -5540,51 +6875,89 @@ COILLO_LoLimitBatteryVoltsForCoilVerify:
 
 ; ==================================================================================================
 ; COILHI - HiLimitBatteryVoltsForCoilVerify
+;   Not read by the code
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 COILHI_HiLimitBatteryVoltsForCoilVerify:
         dc.b    $BA                         ; 186
+
+; Gear switch check: lowest speed
 LCDA9:
-        dc.b    $64,$FA
+        dc.b    $64                         ; 100 = 80 km/h
+        dc.b    $FA                         ; 250 = 8000 rpm
+
+; Gear switch check: highest rpm
 LCDAB:
-        dc.b    $FD,$19
+        dc.b    $FD                         ; 253 = 8096 rpm
+        dc.b    $19                         ; 25 = 0.49 V
+
+; Gear switch check: lowest MAP as a part of the barometric pressure
 LCDAD:
-        dc.b    $A9,$10
+        dc.b    $A9                         ; 169 = 66 %
+        dc.b    $10                         ; 16
 LCDAF:
         dc.b    $10
+
+; Power steering switch: debounce time
 LCDB0:
-        dc.b    $0A
+        dc.b    $0A                         ; 10
+
+; Lock-up slip check: passes with a changing ratio
 LCDB1:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Lock-up slip check: steady passes needed before
 LCDB2:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Lock-up slip check: lowest throttle opening
 LCDB3:
-        dc.b    $FF
+        dc.b    $FF                         ; 255 = 5.00 V
+
+; Lock-up slip check: change of the speed/rpm ratio that counts
 LCDB4:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Lock-up slip check: filter weight of the ratio, 0 = none
 LCDB5:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 0 %
+
+; Lock-up slip check: filter weight of the throttle, 0 = none
 LCDB6:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 0 %
+
+; Lock-up slip check: lowest ratio
 LCDB7:
         dc.b    $00
 LCDB8:
         dc.b    $00
+
+; Lock-up slip check: lowest speed
 LCDB9:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 km/h
+
+; Lock-up slip check: change that restarts the steady count
 LCDBA:
         dc.b    $57
 LCDBB:
         dc.b    $50
+
+; Lock-up slip check: events before the fault
 LCDBC:
-        dc.b    $04
+        dc.b    $04                         ; 4
+
+; Lock-up slip check: lowest battery voltage
 LCDBD:
-        dc.b    $FF
+        dc.b    $FF                         ; 255 = 15.9 V
+
+; Stuck throttle check: part of the barometric pressure that counts as high load
 VarRevLimitBaroFactor:
-        dc.b    $BF
+        dc.b    $BF                         ; 191 = 75 %
 LCDBF:
         dc.b    $00
+
+; Rev limit over vehicle speed with a failed throttle sensor
 TABLEcdc6:
         dc.b    $01,$FF
 LCDC2:
@@ -5592,110 +6965,186 @@ LCDC2:
 LCDC3:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF,$FF,$FF
+
+; Rev limit over throttle opening when more air flows than the throttle explains
 RevLimitFromTPSOverMinThr:
-        dc.b    $01,$FF,$FA,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$04
-        dc.b    $0F,$00,$06,$02,$03,$05,$00,$07
-        dc.b    $FF,$FF,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$FA                    ; x=255 y=250 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF,$04,$0F,$00,$06
+        dc.b    $02,$03,$05,$00,$07,$FF,$FF,$FF
+        dc.b    $FF
+
+; Stuck throttle check: rpm coordinate of the table LCE21
 RevLimitFactorFromRPM:
         dcb.b   27,$FF
+
+; Stuck throttle check: throttle coordinate of the table LCE21
 RevLimitFactorFromTPS:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF
 LCE10:
         dcb.b   17,$FF
+
+; Stuck throttle check: highest expected MAP over rpm and throttle
 RevLimitFromRPMandTPS3D:
-        dc.b    $07,$07,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00
+        dc.b    $07,$07,$00        ; 7 rows x 7 cols, unsigned
+        dc.b    $00,$00,$00,$00,$00,$00,$00   ; row 0
+        dc.b    $00,$00,$00,$00,$00,$00,$00   ; row 1
+        dc.b    $00,$00,$00,$00,$00,$00,$00   ; row 2
+        dc.b    $00,$00,$00,$00,$00,$00,$00   ; row 3
+        dc.b    $00,$00,$00,$00,$00,$00,$00   ; row 4
+        dc.b    $00,$00,$00,$00,$00,$00,$00   ; row 5
+        dc.b    $00,$00,$00,$00,$00,$00,$00   ; row 6
+
+; Stuck throttle check: MAP addition over coolant temperature
 RevLimitFromCoolantTemp:
-        dc.b    $01,$FF,$FF,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$FF                    ; x=255 y=255 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+; Stuck throttle check: MAP addition over alternator duty
 RevLimitFrom0183:
-        dc.b    $01,$FF,$FF,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $01                     ; 1 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $FF,$FF                    ; x=255 y=255 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+; Stuck throttle check: MAP addition for the A/C
 LCE73:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0.0 kPa
+
+; Stuck throttle check options: bit 7 only with the brake applied, bit 6 start condition
 LCE74:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Stuck throttle check: MAP addition for the power steering
 LCE75:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0.0 kPa
+
+; Stuck throttle check: passes before it acts
 LCE76:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; Stuck throttle check, closed throttle: highest speed
 LCE77:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 km/h
+
+; Stuck throttle check, closed throttle: lowest rpm
 LCE78:
-        dc.b    $FE
+        dc.b    $FE                         ; 254 = 8128 rpm
+
+; Stuck throttle check: lowest rpm
 VarRevLimitRPMRef:
-        dc.b    $FE
+        dc.b    $FE                         ; 254 = 8128 rpm
+
+; Stuck throttle check ends: closed throttle and rpm below
 LCE7A:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 rpm
+
+; Stuck throttle check ends: passes in that state
 LCE7B:
-        dc.b    $00
+        dc.b    $00                         ; 0
+
+; ASD output voltage: conversion of the reading
 TABLEce82:
         dc.b    $02,$00,$FF
 LCE7F:
         dc.b    $FF,$00,$FF,$00,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; ASD output voltage: correction over battery voltage
 TABLEce95:
-        dc.b    $05,$7B,$07,$FF,$EF,$9A,$05,$FF
-        dc.b    $DA,$BC,$00,$00,$00,$CA,$00,$FF
-        dc.b    $CD,$E3,$FB
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $7B,$07,$FF,$EF            ; x=123 y=  7 slope=$FFEF
+        dc.b    $9A,$05,$FF,$DA            ; x=154 y=  5 slope=$FFDA
+        dc.b    $BC,$00,$00,$00            ; x=188 y=  0 slope=$0000
+        dc.b    $CA,$00,$FF,$CD            ; x=202 y=  0 slope=$FFCD
+        dc.b    $E3,$FB                    ; x=227 y=251 (end)
+
+; ASD output voltage: filter weight
 LCE94:
-        dc.b    $26
+        dc.b    $26                         ; 38 = 15 %
+
+; ASD output voltage: high above
 LCEA3:
-        dc.b    $70
+        dc.b    $70                         ; 112
+
+; ASD output voltage: normal below
 LCEA4:
-        dc.b    $6D
+        dc.b    $6D                         ; 109
+
+; ASD voltage check: speed sensor pulses with a high value before the fault
 LCEA5:
-        dc.b    $0C
+        dc.b    $0C                         ; 12
+
+; ASD voltage check: largest change between two readings
 LCEA6:
-        dc.b    $0F
+        dc.b    $0F                         ; 15
+
+; ASD voltage check: largest change since the start
 LCEA7:
-        dc.b    $13
+        dc.b    $13                         ; 19
+
+; ASD voltage check: speed pulses before the monitor data are cleared
 LCEA8:
-        dc.b    $02
+        dc.b    $02                         ; 2
+
+; ASD voltage check: delay at key-on, 0 = none
 LCEA9:
-        dc.b    $41
+        dc.b    $41                         ; 65
+
+; ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear
 TABLEceb0:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear
 TABLEceb7:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; ASD output voltage: lowest valid value, CONFIG2 bit 5 set
 TABLEcebe:
-        dc.b    $02,$51,$0B,$00,$23,$F3,$21
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $51,$0B,$00,$23            ; x= 81 y= 11 slope=$0023
+        dc.b    $F3,$21                    ; x=243 y= 33 (end)
+
+; ASD output voltage: highest valid value, CONFIG2 bit 5 set
 TABLEcec5:
-        dc.b    $02,$51,$47,$00,$DF,$F3,$D4
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $51,$47,$00,$DF            ; x= 81 y= 71 slope=$00DF
+        dc.b    $F3,$D4                    ; x=243 y=212 (end)
 
 ; ==================================================================================================
 ; MAPLOW - MapSensorLowerLimit
+;   MAP sensor: lowest valid reading
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MAPLOW_MapSensorLowerLimit:
-        dc.b    $01                         ; 1
+        dc.b    $01                         ; 1 = 0.02 V
 
 ; ==================================================================================================
 ; MAPHIG - MapSensorUpperLimit
+;   MAP sensor: highest valid reading
 ;   group: 5 - Aux Functions / On-Board Diagnostics / TPS Diagnosis
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MAPHIG_MapSensorUpperLimit:
-        dc.b    $EE                         ; 238
+        dc.b    $EE                         ; 238 = 4.67 V
 
 ; ==================================================================================================
 ; MPLTHR - ThrottleLevelAbove_MINTHR_ToMatureMapLimpin
+;   MAP sensor check: throttle opening below
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MPLTHR_ThrottleLevelAbove_MINTHR_ToMatureMapLimpin:
-        dc.b    $02                         ; 2
+        dc.b    $02                         ; 2 = 0.04 V
 
 ; ==================================================================================================
 ; MPDELT - DeltaMapThatChecksGood
+;   MAP sensor check: change between cylinder events that means a live signal
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -5705,6 +7154,7 @@ MPDELT_DeltaMapThatChecksGood:
 
 ; ==================================================================================================
 ; MPDELA - MatureMapLimpinWhenDeltaAbove_MPDELT_plus_MPDELA
+;   MAP sensor check: larger change that clears the fault
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -5714,105 +7164,114 @@ MPDELA_MatureMapLimpinWhenDeltaAbove_MPDELT_plus_MPDELA:
 
 ; ==================================================================================================
 ; MPRPML - DisableMapCheckUnderThisRpm_600
+;   MAP sensor check for a live signal: lowest rpm
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MPRPML_DisableMapCheckUnderThisRpm_600:
-        dc.w    $0C80                       ; 3200
+        dc.w    $0C80                       ; 3200 = 400 rpm
 
 ; ==================================================================================================
 ; MPRPMH - DisableMapCheckAboveThisRpm_1500
-;   MP Tune definition lists it at $CECC; the code reads it at $CECD.
+;   MAP sensor check for a live signal: highest rpm
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MPRPMH_DisableMapCheckAboveThisRpm_1500:
-        dc.w    $2EE0                       ; 12000
+        dc.w    $2EE0                       ; 12000 = 1500 rpm
 
 ; ==================================================================================================
 ; MPDAGL - DisableMapCheckBelowThisMap
-;   MP Tune definition lists it at $CECD; the code reads it at $CECF.
+;   MAP sensor check for a live signal: lowest reading
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MPDAGL_DisableMapCheckBelowThisMap:
-        dc.b    $1E                         ; 30
+        dc.b    $1E                         ; 30 = 0.59 V
 
 ; ==================================================================================================
 ; MPDAGH - DisableMapCheckAboveThisMap
-;   MP Tune definition lists it at $CECE; the code reads it at $CED0.
+;   MAP sensor check for a live signal: highest reading
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MPDAGH_DisableMapCheckAboveThisMap:
-        dc.b    $F6                         ; 246
+        dc.b    $F6                         ; 246 = 4.82 V
 
 ; ==================================================================================================
 ; MPRMPD - CheckMapAtZeroSpeedAndThisDeltaRpm
-;   MP Tune definition lists it at $CECF; the code reads it at $CED1.
+;   MAP sensor check at a standstill: largest rpm above target
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
 MPRMPD_CheckMapAtZeroSpeedAndThisDeltaRpm:
-        dc.w    $0200                       ; 512
+        dc.w    $0200                       ; 512 = 64 rpm
 
 ; ==================================================================================================
 ; BAROSW - CheckMapAtZeroSpeedAndThisBaroSwitch
-;   MP Tune definition lists it at $CED0; the code reads it at $CED3.
+;   MAP sensor check at a standstill: barometric pressure that separates the two vacuum limits
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 BAROSW_CheckMapAtZeroSpeedAndThisBaroSwitch:
-        dc.b    $E3                         ; 227
+        dc.b    $E3                         ; 227 = 93.1 kPa
 
 ; ==================================================================================================
 ; MPVACD - AllowMapToTestGoodThisNearBaro
-;   MP Tune definition lists it at $CED1; the code reads it at $CED4.
+;   MAP sensor check at a standstill: lowest vacuum
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
 ; ==================================================================================================
 MPVACD_AllowMapToTestGoodThisNearBaro:
-        dc.b    $20                         ; 32
+        dc.b    $20                         ; 32 = 13.1 kPa
+
+; Idle valve check: lowest vacuum at low barometric pressure
 LCED5:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 0.4 kPa
+
+; MAP sensor check: events without a change before the fault
 LCED6:
-        dc.b    $02
+        dc.b    $02                         ; 2
 LCED7:
         dc.b    $00,$00,$00,$00
 
 ; ==================================================================================================
 ; TTEMPL - TstatDiagnosticsMinTempToArmDiagnosticsAtStartup
+;   Thermostat check: lowest coolant temperature at start
 ;   group: 5 - Aux Functions / On-Board Diagnostics / T-Stat Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 deg
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 deg
 ; ==================================================================================================
 TTEMPL_TstatDiagnosticsMinTempToArmDiagnosticsAtStartup:
-        dc.b    $63                         ; 99
+        dc.b    $63                         ; 99 = -29 °C
 
 ; ==================================================================================================
 ; TTEMPH - TstatDiagnosticsMaxTempToArmDiagnosticsAtStartup
+;   Thermostat check: highest coolant temperature at start
 ;   group: 5 - Aux Functions / On-Board Diagnostics / T-Stat Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 deg
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 deg
 ; ==================================================================================================
 TTEMPH_TstatDiagnosticsMaxTempToArmDiagnosticsAtStartup:
-        dc.b    $E4                         ; 228
+        dc.b    $E4                         ; 228 = 100 °C
 
 ; ==================================================================================================
 ; TDAGTP - TstatDiagnosticsTemperatureGoalWithin_HOTIME
+;   Thermostat check: temperature that must be reached
 ;   group: 5 - Aux Functions / On-Board Diagnostics / T-Stat Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 deg
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 deg
 ; ==================================================================================================
 TDAGTP_TstatDiagnosticsTemperatureGoalWithin_HOTIME:
-        dc.b    $C7                         ; 199
+        dc.b    $C7                         ; 199 = 71 °C
 
 ; ==================================================================================================
 ; HOTIME - TstatDiagnosticsTimeToAchieveTemperatureGoal
+;   Thermostat check: driving time allowed
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Alternator Diagnostics
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5821,6 +7280,7 @@ HOTIME_TstatDiagnosticsTimeToAchieveTemperatureGoal:
 
 ; ==================================================================================================
 ; BTVHYS - BatteryVoltsHysteresisForAlternatorControl
+;   Not read here. The alternator control uses its own copy at $198A
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Alternator Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -5829,6 +7289,7 @@ BTVHYS_BatteryVoltsHysteresisForAlternatorControl_CEE5:
 
 ; ==================================================================================================
 ; BTVLMT - BatteryVoltsDiagLimitOverTarget
+;   Not read here. Copy in use at $198B
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Alternator Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -5837,6 +7298,7 @@ BTVLMT_BatteryVoltsDiagLimitOverTarget_CEE6:
 
 ; ==================================================================================================
 ; BTVCNT - BatteryVoltsDiagCounterMax
+;   Not read here. Copy in use at $198C
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Alternator Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -5845,6 +7307,7 @@ BTVCNT_BatteryVoltsDiagCounterMax_CEE7:
 
 ; ==================================================================================================
 ; BTVCN3 - BatteryVoltsDiagCounterMin
+;   Not read here. Copy in use at $198D
 ;   group: 5 - Aux Functions / On-Board Diagnostics / Alternator Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -5853,6 +7316,7 @@ BTVCN3_BatteryVoltsDiagCounterMin_CEE8:
 
 ; ==================================================================================================
 ; BTVCN2 - BatteryVoltsDiagCounterMax2
+;   Not read here. Copy in use at $198E
 ;   group: 5 - Aux Functions / On-Board Diagnostics / O2 Sensor Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -5861,6 +7325,7 @@ BTVCN2_BatteryVoltsDiagCounterMax2:
 
 ; ==================================================================================================
 ; O2DIAG - CounterLimitForO2SensorDiag
+;   O2 sensor check: passes before the heater circuit test decides
 ;   group: 5 - Aux Functions / On-Board Diagnostics / O2 Sensor Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -5869,30 +7334,41 @@ O2DIAG_CounterLimitForO2SensorDiag:
 
 ; ==================================================================================================
 ; O2MID - LimitForO2SensorBatteryDiag
+;   O2 sensor check: voltage above which the sensor counts as open with the test load on
 ;   group: 5 - Aux Functions / On-Board Diagnostics / O2 Sensor Diagnostics
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 O2MID_LimitForO2SensorBatteryDiag:
-        dc.b    $4D                         ; 77
+        dc.b    $4D                         ; 77 = 1.51 V
 
 ; ==================================================================================================
 ; O2MIDX - HighLimitForInMiddleDeterminationX
+;   O2 sensor: voltage above which it is shorted high
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
 O2MIDX_HighLimitForInMiddleDeterminationX:
-        dc.b    $3E                         ; 62
+        dc.b    $3E                         ; 62 = 1.22 V
+
+; Charge lamp: lowest run time
 MinTimerForBatteryVoltsCounterOKUpdate:
-        dc.b    $0B
+        dc.b    $0B                         ; 11 = 30 s
+
+; Charge lamp: time with a low voltage
 BatVoltsHighLimitForCounterUpdate:
-        dc.b    $1D
+        dc.b    $1D                         ; 29
+
+; Charge lamp: voltage at which it goes out
 BatVoltsLowLimitForCounterUpdate:
-        dc.b    $BA
+        dc.b    $BA                         ; 186 = 11.6 V
+
+; Charge lamp: voltage below which the time counts
 BatVoltsInMiddleForCounterUpdate:
-        dc.b    $B7
+        dc.b    $B7                         ; 183 = 11.4 V
 
 ; ==================================================================================================
 ; MAPHI - HiMAP3DInputModifierFromMAP
+;   MAP coordinate of the fuel and spark tables
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = MAP -14.7 0 psi | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -5958,6 +7434,7 @@ MAPHII_HiMAP3DInputModifierFromMAPIdle:
 
 ; ==================================================================================================
 ; MAPMOD - ModifiedMAPFor3DTable_nonfuelspark
+;   MAP coordinate of the coolant spark table BASADV
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = MAP -14.7 0 psi | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -6008,7 +7485,7 @@ TIMESC_TimeEngineRunningRescaledFor3D:
 
 ; ==================================================================================================
 ; RPMPOS - AisPosition_FromRpm
-;   AIS Position from RPMs
+;   Rpm coordinate of the open-throttle idle valve table and the driveline shock tables
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = RPM 0 8192 rpm | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -6021,7 +7498,7 @@ RPMPOS_AisPosition_FromRpm:
 
 ; ==================================================================================================
 ; MPHPOS - AisPosition_FromSpeed
-;   AisPosition FromSpeed
+;   Vehicle speed coordinate of the open-throttle idle valve table
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = RPM 0 8192 rpm | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -6034,7 +7511,7 @@ MPHPOS_AisPosition_FromSpeed:
 
 ; ==================================================================================================
 ; RPMTHS - RPMThresholdForIdleControl
-;   AISPos from RPM
+;   Rpm coordinate of the alternator load table LC7AF
 ;   group: 5 - Aux Functions / DRB Datalogging
 ;   axes: x = RPM 0 8192 rpm | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
@@ -6045,24 +7522,47 @@ RPMTHS_RPMThresholdForIdleControl:
         dc.b    $19,$80,$0A,$AB            ; x= 25 y=128 slope=$0AAB
         dc.b    $1F,$C0,$03,$F0            ; x= 31 y=192 slope=$03F0
         dc.b    $2F,$FF                    ; x= 47 y=255 (end)
+
+; Alternator duty coordinate of the table LC7AF
 TABLEcff4:
-        dc.b    $02,$33,$00,$01,$40,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $33,$00,$01,$40            ; x= 51 y=  0 slope=$0140
+        dc.b    $FF,$FF                    ; x=255 y=255 (end)
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+
+; Rpm change coordinate of the table LBC9E
 TABLEd003:
-        dc.b    $05,$03,$00,$15,$55,$06,$40,$15
-        dc.b    $55,$09,$80,$15,$55,$0C,$C0,$15
-        dc.b    $00,$0F,$FF
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $03,$00,$15,$55            ; x=  3 y=  0 slope=$1555
+        dc.b    $06,$40,$15,$55            ; x=  6 y= 64 slope=$1555
+        dc.b    $09,$80,$15,$55            ; x=  9 y=128 slope=$1555
+        dc.b    $0C,$C0,$15,$00            ; x= 12 y=192 slope=$1500
+        dc.b    $0F,$FF                    ; x= 15 y=255 (end)
+
+; Speed/rpm ratio coordinate of the table LBCBA
 TABLEd016:
-        dc.b    $05,$1E,$00,$01,$D4,$41,$40,$02
-        dc.b    $00,$61,$80,$01,$AF,$87,$C0,$01
-        dc.b    $0D,$C3,$FF
+        dc.b    $05                     ; 5 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $1E,$00,$01,$D4            ; x= 30 y=  0 slope=$01D4
+        dc.b    $41,$40,$02,$00            ; x= 65 y= 64 slope=$0200
+        dc.b    $61,$80,$01,$AF            ; x= 97 y=128 slope=$01AF
+        dc.b    $87,$C0,$01,$0D            ; x=135 y=192 slope=$010D
+        dc.b    $C3,$FF                    ; x=195 y=255 (end)
+
+; Time coordinate of the table LBCBA
 TABLEd029:
-        dc.b    $07,$02,$00,$15,$00,$04,$2A,$15
-        dc.b    $80,$06,$55,$15,$00,$08,$7F,$15
-        dc.b    $80,$0A,$AA,$15,$00,$0C,$D4,$15
-        dc.b    $80,$0E,$FF
+        dc.b    $07                     ; 7 breakpoints (x, y, slope16 ... last x, y)
+        dc.b    $02,$00,$15,$00            ; x=  2 y=  0 slope=$1500
+        dc.b    $04,$2A,$15,$80            ; x=  4 y= 42 slope=$1580
+        dc.b    $06,$55,$15,$00            ; x=  6 y= 85 slope=$1500
+        dc.b    $08,$7F,$15,$80            ; x=  8 y=127 slope=$1580
+        dc.b    $0A,$AA,$15,$00            ; x= 10 y=170 slope=$1500
+        dc.b    $0C,$D4,$15,$80            ; x= 12 y=212 slope=$1580
+        dc.b    $0E,$FF                    ; x= 14 y=255 (end)
+
+; Development mode, on when not zero: another baud rate and overrides for spark and injection over the serial link. 5007033 has $01, every other image of this layout $00
 LD03E:
-        dc.b    $00,$08,$01,$41,$00,$7F
+        dc.b    $00                         ; 0
+        dc.b    $08,$01,$41,$00,$7F
 DEBUG_DebugSwitch_Maybe:
         dc.b    $01
 LD045:
@@ -6193,6 +7693,7 @@ LD045:
 
 ; ==================================================================================================
 ; FASTDT - FastDataOutputCommandByte
+;   DRB II fast data: command byte
 ;   group: 5 - Aux Functions / DRB Datalogging
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -6201,6 +7702,7 @@ FastDataOutputCommandByte:
 
 ; ==================================================================================================
 ; FASTDA - FastDataOutputAddressTable
+;   DRB II fast data: RAM address for each command
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = in_desc 32 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -6560,27 +8062,49 @@ ToggleBits:
         dc.b    $7F,$E0,$40,$C9,$04,$31,$20,$80
         dc.b    $ED
         dcb.b   1518,$FF
+
+; Idle valve check: rpm error that counts
 LE000:
-        dc.b    $06,$40
+        dc.w    $0640                       ; 1600 = 200 rpm
+
+; Idle valve check: passes before the fault
 LE002:
-        dc.b    $8B
+        dc.b    $8B                         ; 139
+
+; MAP against throttle check: rpm limit between the two cases
 LE003:
-        dc.b    $2F
+        dc.b    $2F                         ; 47 = 1504 rpm
+
+; MAP against throttle check, low rpm: throttle above
 LE004:
-        dc.b    $C0,$0D
+        dc.b    $C0                         ; 192 = 3.76 V
+        dc.b    $0D                         ; 13 = 10 km/h
+
+; MAP against throttle check, low rpm: speed below
 LE006:
-        dc.b    $02,$20
+        dc.b    $02                         ; 2 = 2 km/h
+        dc.b    $20                         ; 32 = 13.1 kPa
+
+; MAP against throttle check, high rpm: throttle below
 LE008:
-        dc.b    $24,$20
+        dc.b    $24                         ; 36 = 0.71 V
+        dc.b    $20                         ; 32
+
+; Gear event count: events after a start before it counts
 LE00A:
-        dc.b    $0F
+        dc.b    $0F                         ; 15
+
+; Gear switch check: events out of gear that prove the switch works
 LE00B:
-        dc.b    $0A
+        dc.b    $0A                         ; 10
+
+; Gear event count: rpm below
 LE00C:
-        dc.b    $44,$C0
+        dc.w    $44C0                       ; 17600 = 2200 rpm
 
 ; ==================================================================================================
 ; BATVLT - BatteryVoltsTable
+;   Target charging voltage over battery temperature (about 1/16 V per count)
 ;   group: 5 - Aux Functions / DRB Datalogging
 ;   axes: x = AmbientTemp -200 260 F | y = BatVolts 0 16 V
 ;   value scale (MP Tune display, approximate): raw x 0.0625 V
@@ -6590,31 +8114,56 @@ BATVLT_BatteryVoltsTable:
         dc.b    $6E,$EB,$FF,$AD            ; x=110 y=235 slope=$FFAD
         dc.b    $AB,$D7                    ; x=171 y=215 (end)
         dc.b    $FF,$FF,$FF,$FF
+
+; Ambient sensor check: allowed difference between the sensors at a cold start
 LE019:
-        dc.b    $10
+        dc.b    $10                         ; 16
+
+; Battery temperature sensor: lowest valid reading
 BATTML_BatteryTempVoltsLow:
-        dc.b    $02
+        dc.b    $02                         ; 2 = 0.04 V
+
+; Battery temperature sensor: highest valid reading
 BATTMH_BatteryTempVoltsHigh:
-        dc.b    $FE
+        dc.b    $FE                         ; 254 = 4.98 V
+
+; Ambient temperature sensor: lowest valid reading
 LE01C:
-        dc.b    $02
+        dc.b    $02                         ; 2 = 0.04 V
+
+; Ambient temperature sensor: highest valid reading
 LE01D:
-        dc.b    $FE
+        dc.b    $FE                         ; 254 = 4.98 V
+
+; Catalyst monitor: failed tests before the trip counts as failed
 LE01E:
-        dc.b    $03,$D2
+        dc.b    $03                         ; 3
+        dc.b    $D2                         ; 210 = 82 °C
+
+; Knock sensor check: valid signal above
 LE020:
-        dc.b    $04,$CC
+        dc.b    $04                         ; 4 = 0.08 V
+        dc.b    $CC                         ; 204 = 4.00 V
+
+; Knock sensor check: passes outside before the fault
 LE022:
-        dc.b    $74
+        dc.b    $74                         ; 116
+
+; MAP sensor: substitute reading at start
 DefaultVoltsForBadMAP:
-        dc.b    $D4
+        dc.b    $D4                         ; 212 = 4.16 V
+
+; MAP sensor: passes with the substitute reading, x 16 loops. $FE or more ends it
 BadMAPCounterThreshold:
-        dc.b    $FE
+        dc.b    $FE                         ; 254
+
+; MAP sensor at key-on: lowest reading that is accepted
 MinMAPVolts:
-        dc.b    $72
+        dc.b    $72                         ; 114 = 2.24 V
 
 ; ==================================================================================================
 ; FASTDAX - FastDataOutputAddressTableX
+;   DRB III fast data: RAM address for each number
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = in_desc 32 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -6679,6 +8228,7 @@ LE1C5:
 
 ; ==================================================================================================
 ; TMPAMB - TempForScaleAmbientA2D
+;   Battery and ambient temperature over the sensor reading
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = raw 0 255 scale | y = Coolant_Temperature -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
@@ -6695,6 +8245,7 @@ TMPAMB_TempForScaleAmbientA2D:
 
 ; ==================================================================================================
 ; TMPTL1 - TempForColdScaleFromA2D
+;   Coolant and intake air temperature over the sensor reading, cold range
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = raw 0 255 scale | y = Coolant_Temperature -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
@@ -6711,6 +8262,7 @@ TMPTL1_TempForColdScaleA2D:
 
 ; ==================================================================================================
 ; TMPTL2 - TempForHotScaleA2D
+;   Coolant and intake air temperature over the sensor reading, hot range
 ;   axes: x = raw 0 255 scale | y = Coolant_Temperature -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
 ; ==================================================================================================

@@ -19,15 +19,15 @@
 ;---------------------------------------------------------------------------------------------------
 CheckThrottleRoutine_MM:
         ldaa    <EngineRpm_HB
-        ldx     #DLTPRP_DeltaTPSFromRPM              ; DLTPRP: Throttle self calibration
+        ldx     #DLTPRP_DeltaTPSFromRPM              ; DLTPRP: Wide open throttle: throttle opening over rpm at which it is recognised
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldy     #ErrBytes_CODE24
         ldaa    >LastTpsVolts
-        cmpa    >THRLOW_ThrottleLowerLimit           ; THRLOW (ThrottleLowerLimit)
+        cmpa    >THRLOW_ThrottleLowerLimit           ; THRLOW: Throttle sensor: lowest valid reading
         bcs     CheckThrottle_BadTpsSignal
         ldy     #ErrBytes_CODE24_a
-        cmpa    >THRHIG_ThrottleUpperLimit           ; THRHIG (ThrottleUpperLimit)
+        cmpa    >THRHIG_ThrottleUpperLimit           ; THRHIG: Throttle sensor: highest valid reading
         bcc     CheckThrottle_BadTpsSignal
         brclr   <b58_IPL1,#$40,LE55B
         ldab    >BitFlags049E
@@ -71,7 +71,7 @@ LE54B:
         bcc     LE554
         clrb
 LE554:
-        cmpb    >MPTHR_MapSwitchPointForFullThrottleOrIdle ; MPTHR (MapSwitchPointForFullThrottleOrIdle)
+        cmpb    >MPTHR_MapSwitchPointForFullThrottleOrIdle ; MPTHR: Throttle sensor failed: vacuum limit between idle and open throttle
         bcs     LE55B
         adda    <Temp0
 LE55B:
@@ -91,7 +91,7 @@ LE56F:
         ldab    #$D0
 LE571:
         brclr   <BitFlags65,#$01,LE578               ; wide-open throttle
-        subb    >TPSOFS_TPSOffset                    ; TPSOFS: Throttle self calibration
+        subb    >TPSOFS_TPSOffset                    ; TPSOFS: Wide open throttle: hysteresis
 LE578:
         cba
         bcc     CheckThrottle_AtFullThrottle
@@ -121,9 +121,9 @@ LE594:
         cmpa    #$1C
         bhi     LE5AC
         ldab    <MINTHR_LowestSessionTPS
-        addb    >MININC_Amount_MINTHR_IsIncreasedAtKeyOnOnly ; MININC (Amount_MINTHR_IsIncreasedAtKeyOnOnly)
+        addb    >MININC_Amount_MINTHR_IsIncreasedAtKeyOnOnly ; MININC: Lowest throttle value: increase at key-on
         ldaa    <TpsVolts
-        adda    >LCB2D
+        adda    >LCB2D                               ; Lowest throttle value: highest key-on value above the present throttle
         staa    <Temp0
         cmpb    <Temp0
         bhi     LE5AC
@@ -154,20 +154,20 @@ LE5C8:
         ldaa    <MINTHR_LowestSessionTPS
         deca
         bge     LE5E1
-        ldaa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX (ValueOf_MINTHR_WhenBatteryDisconnected)
+        ldaa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX: Lowest throttle value: start value after a battery disconnect, also its upper
 LE5E1:
         staa    <MINTHR_LowestSessionTPS
-        ldaa    >MAXCNT_ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR ; MAXCNT (ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR)
+        ldaa    >MAXCNT_ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR ; MAXCNT: Lowest throttle value: delay between two corrections
         staa    >Timer_DelayBeforeUpdating_MINTHR
         andb    #$BF
 LE5EB:
-        ldaa    >CTMNTI_CounterMINTHRInit
+        ldaa    >CTMNTI_CounterMINTHRInit            ; Lowest throttle value: readings below it before it is lowered
 LE5EE:
         staa    <Counter_MINTHR
-        ldaa    >MTHRCL_NumberOfBitsAbove_MINTHR_ToDetermineOnThrottleTransition ; MTHRCL (NumberOfBitsAbove_MINTHR_ToDetermineOnThrottleTransition)
+        ldaa    >MTHRCL_NumberOfBitsAbove_MINTHR_ToDetermineOnThrottleTransition ; MTHRCL: Throttle counts as closed at this distance above the lowest value
         tstb
         bpl     LE5F9
-        ldaa    >MTHROP_NumberOfBitsAbove_MINTHR_ToDetermineOffThrottleTransition ; MTHROP (NumberOfBitsAbove_MINTHR_ToDetermineOffThrottleTransition)
+        ldaa    >MTHROP_NumberOfBitsAbove_MINTHR_ToDetermineOffThrottleTransition ; MTHROP: Throttle counts as open at this distance above the lowest value
 LE5F9:
         adda    <MINTHR_LowestSessionTPS
         cmpa    <TpsVolts
@@ -213,8 +213,8 @@ LE634:
         ldaa    <VehicleSpeedScaled
         cmpa    >MPHREF_SwitchPointForDecelIdleAisControl ; MPHREF: Switch point between Decel or Idle AIS control. Note there is also a 1
         bhi     CheckThrottle_VehicleSpeedStillAboveDecelIdle
-        ldx     #$C57C
-        ldaa    >DLYTM3_AisDelayAfterThrottleClosesWhenRpmAbove_DLYRPM ; DLYTM3: Decel AIS Delay after throttle closes when MAP is below DCLMN2
+        ldx     #$C57C                               ; Idle feedback delay after the throttle closes, low rpm
+        ldaa    >DLYTM3_AisDelayAfterThrottleClosesWhenRpmAbove_DLYRPM ; DLYTM3: Idle feedback delay after the throttle closes, rpm above DLYRPM
         ldab    <EngineRpm_HB
         cmpb    >DLYRPM_RpmTriggerForAisDelay        ; DLYRPM: Decel AIS RPM trigger (third AIS delay)
         bcc     LE64F
@@ -241,16 +241,16 @@ LE65C:
         bne     LE681
         brclr   <SwitchInputs,#$40,LE681
         ldaa    <EngineRpm_HB
-        cmpa    >RPMTHR_ThrottleSelfCalibrationRpmThreshold ; RPMTHR (ThrottleSelfCalibrationRpmThreshold)
+        cmpa    >RPMTHR_ThrottleSelfCalibrationRpmThreshold ; RPMTHR: Lowest throttle value, self-calibration while braking: rpm above
         bcs     LE681
         ldaa    <MapValue
-        cmpa    >MAPTHR_ThrottleSelfCalibrationMapDeltaThreshold ; MAPTHR (ThrottleSelfCalibrationMapDeltaThreshold)
+        cmpa    >MAPTHR_ThrottleSelfCalibrationMapDeltaThreshold ; MAPTHR: Lowest throttle value, self-calibration while braking: MAP below
         bcc     LE681
         ldaa    <MINTHR_LowestSessionTPS
         inca
-        cmpa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX (ValueOf_MINTHR_WhenBatteryDisconnected)
+        cmpa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX: Lowest throttle value: start value after a battery disconnect, also its upper
         bcs     LE67D
-        ldaa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX (ValueOf_MINTHR_WhenBatteryDisconnected)
+        ldaa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX: Lowest throttle value: start value after a battery disconnect, also its upper
 LE67D:
         staa    <MINTHR_LowestSessionTPS
         orab    #$08
@@ -310,16 +310,16 @@ LE6BB:
 
 LE6CC:
         ldaa    <CoolantTemp
-        ldx     #ICCNT5_IdleControlCounterInit5      ; ICCNT5 (IdleControlCounterInit5)
+        ldx     #ICCNT5_IdleControlCounterInit5      ; ICCNT5: Gear engaged: idle hold time over coolant
         brset   <BitFlags_GearSwitches,#$08,LE6D8
-        ldx     #ICCNT1_IdleControlCounterInit1      ; ICCNT1 (IdleControlCounterInit1)
+        ldx     #ICCNT1_IdleControlCounterInit1      ; ICCNT1: Gear change to park or neutral: idle hold time over coolant
 LE6D8:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Counter_IdleControl
         clr     >Counter_IdleControl2
 LE6E0:
         clrb
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     LE737
         brset   <SwitchInputs,#$20,LE6FA
@@ -339,11 +339,11 @@ LE704:
         brset   <BitFlags65,#$80,LE73F               ; throttle open (off idle)
         bset    <BitFlags_GearSwitches,#$04
         ldaa    <CoolantTemp
-        ldx     #ICCNT2_IdleControlCounterInit2      ; ICCNT2 (IdleControlCounterInit2)
+        ldx     #ICCNT2_IdleControlCounterInit2      ; ICCNT2: Longest wait for the gear message of the transmission controller, over coolant
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         stab    >Counter_IdleControl2
         ldaa    <CoolantTemp
-        ldx     #ADCINT_AdvanceDownCoutnerInitial    ; ADCINT (AdvanceDownCoutnerInitial)
+        ldx     #ADCINT_AdvanceDownCoutnerInitial    ; ADCINT: Gear change: hold time of the idle valve step and spark over coolant
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    >GearChangeHoldTimer
         bra     LE732
@@ -389,7 +389,7 @@ LE74E:
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------
 DebounceAcAndPowerSteeringSwitches_SM:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$40
         beq     LE795
         ldaa    >AcPressureVolts
@@ -397,18 +397,18 @@ DebounceAcAndPowerSteeringSwitches_SM:
         brclr   <BitFlags6D,#$08,LE782
         brset   <BitFlags6a,#$10,LE782
         brset   <BitFlags6D,#$04,LE778
-        cmpa    >LC8E3
+        cmpa    >LC8E3                               ; A/C pressure cut-out, high side: off
         bcc     LE782
-        cmpa    >LC8E1
+        cmpa    >LC8E1                               ; A/C pressure cut-out, low side: off
         bcs     LE782
 LE773:
         bclr    <BitFlags6D,#$04
         bra     LE785
 
 LE778:
-        cmpa    >LC8E4
+        cmpa    >LC8E4                               ; A/C pressure cut-out, high side: on
         bcc     LE782
-        cmpa    >LC8E2
+        cmpa    >LC8E2                               ; A/C pressure cut-out, low side: on
         bcc     LE773
 LE782:
         bset    <BitFlags6D,#$04
@@ -424,7 +424,7 @@ LE785:
 LE795:
         ldx     #$0400
         ldaa    $09,x
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     LE7A2
         coma
@@ -433,7 +433,7 @@ LE7A2:
         eora    <BitFlags67
         bita    #$04
         beq     LE7ED
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     LE7B7
         brset   $09,x,#$04,LE7D1
@@ -486,13 +486,13 @@ LE800:
 LE802:
         brset   <BitFlags_GearSwitches,#$40,LE841
         ldab    >PowerSteeringSwitchDebounce
-        cmpb    >LCDB0
+        cmpb    >LCDB0                               ; Power steering switch: debounce time
         bcc     LE83E
         ldab    >SwitchPortAccessReg1
         bitb    #$40
         bne     LE836
         ldaa    <SwitchInputs
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     LE824
         anda    #$80
@@ -521,7 +521,7 @@ LE83E:
         bset    <BitFlags_GearSwitches,#$40
 LE841:
         ldaa    <SwitchInputs
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     LE850
         anda    #$80
@@ -560,7 +560,7 @@ HandleBaroReadRequirement_MM:
         brset   <BitFlags71,#$80,LE891               ; engine not running (stopped or cranking)
 LE865:
         ldaa    <EngineRpm_HB
-        ldx     #BARCMP_BaroCompensationFromRPM
+        ldx     #BARCMP_BaroCompensationFromRPM      ; Barometric pressure, engine running: pressure drop of the intake over rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <MapValue
         ldab    <BaroPressure
@@ -569,17 +569,17 @@ LE865:
         bls     LE880
 LE876:
         ldaa    <Timer_BaroReadInterval
-        cmpa    >MinTimerBaroRead_A
+        cmpa    >MinTimerBaroRead_A                  ; Barometric pressure, engine running: time per step up
         bcs     LE8CA
         incb
         bra     LE8C2
 
 LE880:
         ldaa    <TPSOverMINTHR
-        cmpa    >MaxTPSForBaroRead
+        cmpa    >MaxTPSForBaroRead                   ; Barometric pressure, engine running: lowest throttle opening for a lower value
         bcs     LE8C7
         ldaa    <Timer_BaroReadInterval
-        cmpa    >MinTimerBaroRead_B
+        cmpa    >MinTimerBaroRead_B                  ; Barometric pressure, engine running: time per step down
         bcs     LE8CA
         decb
         bra     LE8C2
@@ -589,7 +589,7 @@ LE891:
         ldaa    <Counter_MainLoop
         adda    <Timer_BaroReadInterval
         bcs     LE8A0
-        cmpa    >MinTimerBaroRead_C
+        cmpa    >MinTimerBaroRead_C                  ; Barometric pressure, engine stopped: time between readings
         bcs     LE8D1
 LE8A0:
         ldaa    <MapVolts
@@ -598,12 +598,12 @@ LE8A0:
         staa    >Temp0_X
         pula
         tab
-        adda    >MAPOffsetForBaroRead
+        adda    >MAPOffsetForBaroRead                ; Barometric pressure, engine stopped: largest change of MAP during the reading
         bcs     LE8C4
         cmpa    >MAPTemp_A
         bcs     LE8C4
         tba
-        suba    >MAPOffsetForBaroRead
+        suba    >MAPOffsetForBaroRead                ; Barometric pressure, engine stopped: largest change of MAP during the reading
         bcs     LE8C4
         cmpa    >MAPTemp_B
         bls     LE8C4
@@ -632,9 +632,9 @@ LE8D1:
 ; Called from: HandleBaroReadRequirement_MM, StoreMAPVoltsAndCalcMAPValue
 ;---------------------------------------------------------------------------------------------------
 SaveBaroPressure:
-        cmpb    >BAROHI_BaroReadValidHighLimit       ; BAROHI (BaroReadValidHighLimit)
+        cmpb    >BAROHI_BaroReadValidHighLimit       ; BAROHI: Barometric pressure: highest valid value
         bhi     LE8DE
-        cmpb    >BAROLO_BaroReadValidLowLimit        ; BAROLO (BaroReadValidLowLimit)
+        cmpb    >BAROLO_BaroReadValidLowLimit        ; BAROLO: Barometric pressure: lowest valid value
         bcs     LE8DE
         stab    <BaroPressure
 LE8DE:

@@ -356,7 +356,7 @@ CrankInterrupt_FallingEdge:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
 L7AD4:
         ldaa    <EngineRpm_HB
-        cmpa    >REVLMT6_RPMLimiterNormalOffRPM      ; REVLMT6 (RPMLimiterNormalOffRPM)
+        cmpa    >REVLMT6_RPMLimiterNormalOffRPM      ; REVLMT6: Normal rev limit: fuel cut
         bcs     L7AE4
         bset    <BitFlags69,#$04
         bclr    <BitFlags69,#$08
@@ -470,15 +470,15 @@ L7B8B:
 L7B9E:
         ldaa    #$FF
         ldab    <DistributorFallingEdgePulsewidth_HB
-        cmpb    >LB823
+        cmpb    >LB823                               ; Coil scheduling: cam period below which timed scheduling starts at once
         bcs     L7BC2
-        cmpb    >LB821
+        cmpb    >LB821                               ; Coil scheduling: cam period high byte, middle limit. Below it the engine is fast enoug
         bcs     L7BBD
         brclr   <BitFlags71,#$02,L7BB3               ; crank pulse seen since the last coil scheduling
         clra
         staa    <CoilSaturationCounter
 L7BB3:
-        cmpb    >LB822
+        cmpb    >LB822                               ; Coil scheduling: cam period above which the direct (slow engine) mode returns
         bcs     L7BDA
         bset    <BitFlags71,#$02                     ; crank pulse seen since the last coil scheduling
         bra     L7BDA
@@ -490,14 +490,14 @@ L7BBD:
 L7BC2:
         staa    <CoilSaturationCounter
         ldab    <CoolantTemp
-        cmpb    >LB826
+        cmpb    >LB826                               ; Coolant limit between the warm and the cold event count
         bls     L7BD2
-        cmpa    >LB824
+        cmpa    >LB824                               ; Number of events before timed scheduling starts, warm engine
         bcc     L7BD7
         bra     L7BDA
 
 L7BD2:
-        cmpa    >LB825
+        cmpa    >LB825                               ; Number of events before timed scheduling starts, cold engine
         bcs     L7BDA
 L7BD7:
         bclr    <BitFlags71,#$02                     ; crank pulse seen since the last coil scheduling
@@ -642,7 +642,7 @@ L7CF3:
         ldaa    >MapNoChangeCount
         anda    #$0F
         inca
-        cmpa    >LCED6
+        cmpa    >LCED6                               ; MAP sensor check: events without a change before the fault
         bcc     L7D2A
         inc     >MapNoChangeCount
         jmp     >L7DBC
@@ -661,25 +661,25 @@ L7D2A:
         stab    >MAPTemp_A
         stab    >MAPTemp_B
         brset   <b58_IPL1,#$80,L7D61
-        cmpa    >MPDELT_DeltaMapThatChecksGood       ; MPDELT (DeltaMapThatChecksGood)
+        cmpa    >MPDELT_DeltaMapThatChecksGood       ; MPDELT: MAP sensor check: change between cylinder events that means a live signal
         bcc     L7DB6
         ldd     <EngineRpm_HB
-        cpd     >MPRPML_DisableMapCheckUnderThisRpm_600 ; MPRPML (DisableMapCheckUnderThisRpm_600)
+        cpd     >MPRPML_DisableMapCheckUnderThisRpm_600 ; MPRPML: MAP sensor check for a live signal: lowest rpm
         bcs     L7DBC
-        cpd     >MPRPMH_DisableMapCheckAboveThisRpm_1500 ; MPRPMH: MP Tune definition lists it at $CECC; the code reads it at $CECD.
+        cpd     >MPRPMH_DisableMapCheckAboveThisRpm_1500 ; MPRPMH: MAP sensor check for a live signal: highest rpm
         bcc     L7DBC
         ldaa    <MapVolts
-        cmpa    >MPDAGL_DisableMapCheckBelowThisMap  ; MPDAGL: MP Tune definition lists it at $CECD; the code reads it at $CECF.
+        cmpa    >MPDAGL_DisableMapCheckBelowThisMap  ; MPDAGL: MAP sensor check for a live signal: lowest reading
         bcs     L7DBC
-        cmpa    >MPDAGH_DisableMapCheckAboveThisMap  ; MPDAGH: MP Tune definition lists it at $CECE; the code reads it at $CED0.
+        cmpa    >MPDAGH_DisableMapCheckAboveThisMap  ; MPDAGH: MAP sensor check for a live signal: highest reading
         bcs     L7D85
 L7D5F:
         bra     L7DBC
 
 L7D61:
-        suba    >MPDELT_DeltaMapThatChecksGood       ; MPDELT (DeltaMapThatChecksGood)
+        suba    >MPDELT_DeltaMapThatChecksGood       ; MPDELT: MAP sensor check: change between cylinder events that means a live signal
         bcs     L7DB6
-        cmpa    >MPDELA_MatureMapLimpinWhenDeltaAbove_MPDELT_plus_MPDELA ; MPDELA (MatureMapLimpinWhenDeltaAbove_MPDELT_plus_MPDELA)
+        cmpa    >MPDELA_MatureMapLimpinWhenDeltaAbove_MPDELT_plus_MPDELA ; MPDELA: MAP sensor check: larger change that clears the fault
         bcs     L7DB6
         ldd     <VehicleSpeed_HB
         cpd     #$0040
@@ -691,7 +691,7 @@ L7D61:
         coma
         comb
 L7D7F:
-        cpd     >MPRMPD_CheckMapAtZeroSpeedAndThisDeltaRpm ; MPRMPD: MP Tune definition lists it at $CECF; the code reads it at $CED1.
+        cpd     >MPRMPD_CheckMapAtZeroSpeedAndThisDeltaRpm ; MPRMPD: MAP sensor check at a standstill: largest rpm above target
         bcs     L7DB6
 L7D85:
         ldab    >MapNoChangeCount
@@ -700,7 +700,7 @@ L7D85:
         orab    #$F0
 L7D8E:
         stab    >MapNoChangeCount
-        ldab    >LCED6
+        ldab    >LCED6                               ; MAP sensor check: events without a change before the fault
         ldx     #POINTER7d0a
         abx
         ldaa    <EngineRpm_HB
@@ -980,7 +980,7 @@ L7F81:
         bcc     L7F97
         clra
 L7F97:
-        ldx     #$C549
+        ldx     #$C549                               ; Fuel return after a cut: number of the cylinder pattern over rpm above target
         ldab    $00,x
         inx
 L7F9D:
@@ -996,7 +996,7 @@ L7FA8:
         ldaa    $01,x
         psha
         ldaa    >FuelReturnEvents
-        ldx     #$C554
+        ldx     #$C554                               ; Fuel return after a cut: number of the cylinder pattern over events since the return
         ldab    $00,x
         inx
 L7FB4:
@@ -1020,7 +1020,7 @@ L7FC8:
         ldaa    <Counter_FuelEngRunning
         bne     L7FE9
         ldaa    <EngineRpm_HB
-        ldx     #$CDE4
+        ldx     #$CDE4                               ; Cylinder cut pattern over rpm
         ldab    $00,x
         inx
 L7FD4:
@@ -1035,7 +1035,7 @@ L7FD4:
 L7FDF:
         ldab    $01,x
 L7FE1:
-        ldx     #$C55F
+        ldx     #$C55F                               ; Fuel return after a cut: skip counts for each pattern number
         abx
         ldaa    $00,x
         beq     L8007
@@ -1141,23 +1141,23 @@ L806C:
 L8083:
         bclr    $24,x,#$10
         ldaa    <EngineRpm_HB
-        cmpa    >LCC8E
+        cmpa    >LCC8E                               ; Camshaft alignment, first window: lowest rpm
         bls     L8094
-        cmpa    >LCC8F
+        cmpa    >LCC8F                               ; Camshaft alignment, first window: highest rpm
         bcc     L8094
         bra     L80A8
 
 L8094:
-        cmpa    >LCC90
+        cmpa    >LCC90                               ; Camshaft alignment, second window: lowest rpm
         bls     L809E
-        cmpa    >LCC91
+        cmpa    >LCC91                               ; Camshaft alignment, second window: highest rpm
         bcs     L80A1
 L809E:
         jmp     >L81CC
 
 L80A1:
         ldaa    <VehicleSpeed_HB
-        cmpa    >LCC92
+        cmpa    >LCC92                               ; Camshaft alignment: highest speed
         bhi     L809E
 L80A8:
         brset   <BitFlags65,#$01,L809E               ; wide-open throttle
@@ -1170,27 +1170,27 @@ L80A8:
         bpl     L80BB
         nega
 L80BB:
-        cmpa    >LCC8A
+        cmpa    >LCC8A                               ; Camshaft alignment: largest rpm change
         bcc     L809E
 L80C0:
         ldaa    >AsyncFuel_TpsRise
         bpl     L80C6
         nega
 L80C6:
-        cmpa    >LCC8B
+        cmpa    >LCC8B                               ; Camshaft alignment: largest throttle change
         bcc     L809E
         ldaa    >MapPrevious
         suba    <MapValue
         bpl     L80D3
         nega
 L80D3:
-        cmpa    >LCC89
+        cmpa    >LCC89                               ; Camshaft alignment: largest MAP change during the measurement
         bcc     L809E
         ldaa    <CoolantTemp
-        cmpa    >LCC8C
+        cmpa    >LCC8C                               ; Camshaft alignment: lowest coolant temperature
         bls     L809E
         ldaa    <KeyOnOrEngineRunningTime
-        cmpa    >LCC8D
+        cmpa    >LCC8D                               ; Camshaft alignment: lowest run time
         bls     L809E
         brset   <CamCrankBalance,#$80,L809E
         ldaa    <b5a_IPL3
@@ -1241,12 +1241,12 @@ L813A:
         mul
         asld
         staa    >CamCrankAngle
-        cmpa    >LCC87
+        cmpa    >LCC87                               ; Camshaft alignment: largest angle that counts as normal
         bhi     L81B4
-        cmpa    >LCC86
+        cmpa    >LCC86                               ; Camshaft alignment: smallest angle that counts as normal
         bcs     L81B4
         ldaa    >CamAlignConfirmCount
-        cmpa    >LCC88
+        cmpa    >LCC88                               ; Camshaft alignment: abnormal readings before the check acts
         bhi     L8192
         brset   <BitFlags65,#$80,L81C5               ; throttle open (off idle)
         ldaa    <VehicleSpeed_HB
@@ -1259,13 +1259,13 @@ L813A:
         inc     >CamAlignConfirmCount
         ldaa    >EEPROM8
         tab
-        subb    >LCC93
+        subb    >LCC93                               ; Camshaft alignment: distance from the learned value that is corrected
         bcc     L8171
         clrb
 L8171:
         cmpb    >CamCrankAngle
         bhi     L8182
-        adda    >LCC93
+        adda    >LCC93                               ; Camshaft alignment: distance from the learned value that is corrected
         bcc     L817D
         ldaa    #$FF
 L817D:
@@ -1288,13 +1288,13 @@ L8192:
         bne     L81C4
         ldaa    >EEPROM8
         tab
-        subb    >LCC94
+        subb    >LCC94                               ; Camshaft alignment: distance from the learned value that means a skipped belt
         bcc     L81A3
         clrb
 L81A3:
         cmpb    >CamCrankAngle
         bhi     L81B4
-        adda    >LCC94
+        adda    >LCC94                               ; Camshaft alignment: distance from the learned value that means a skipped belt
         bcc     L81AF
         ldaa    #$FF
 L81AF:
@@ -1544,18 +1544,18 @@ L83A1:
         ldab    <TimerOverflowsBetweenCamPulses
         bne     L83DE
         ldab    <DistributorFallingEdgePulsewidth_HB
-        cmpb    >LBD72                               ; RETSPD: Retard from Speed.
+        cmpb    >LBD72                               ; Start injection: cam period limit for the first injections
         bcc     L83D9
         brclr   <BitFlags71,#$80,L83E1               ; engine not running (stopped or cranking)
         bclr    <BitFlags71,#$A0                     ; engine not running (stopped or cranking)
         clra
         clrb
         std     <KeyOnOrEngineRunningTime
-        ldaa    >BYTEc582
+        ldaa    >BYTEc582                            ; Idle feedback delay loaded when the engine is turned over
         staa    <Timer_CountdownFromStartRunForAisFeedback
         bset    <BitFlags76,#$08
         ldaa    <AdaptiveRetardIndex
-        suba    >ARSUB2_AdaptiveRetardFactorSubtract2 ; ARSUB2 (AdaptiveRetardFactorSubtract2)
+        suba    >ARSUB2_AdaptiveRetardFactorSubtract2 ; ARSUB2: Amount taken from the learned knock retard index at engine stop
         bcc     L83D5
         clra
 L83D5:
@@ -1563,7 +1563,7 @@ L83D5:
         bra     L83E1
 
 L83D9:
-        cmpb    >LBD73                               ; RETSPD: Retard from Speed.
+        cmpb    >LBD73                               ; Start injection: longest crank period that is accepted
         bcs     L83E1
 L83DE:
         bset    <BitFlags71,#$90                     ; engine not running (stopped or cranking); start-to-run transition pending
@@ -1622,7 +1622,7 @@ L8422:
         bset    $0B,x,#$20
 L8428:
         ldy     #$0400
-        ldaa    >CCDCFG_CCDConfigConstant4           ; CCDCF4: CCD Bus configuration constant. Not sure of usage.
+        ldaa    >CCDCFG_CCDConfigConstant4           ; CCDCF4: Injector size code: 1 selects another conversion in the fuel used message
         cmpa    #$01
         bcs     L8439
         bset    $03,y,#$08
@@ -1635,7 +1635,7 @@ L843D:
         subd    <LastCamFallingEdgeTime
         asld
         xgdy
-        ldaa    >TimeToAngleAdvanceConvFactor
+        ldaa    >TimeToAngleAdvanceConvFactor        ; Converts a time into a spark angle
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         xgdy
         addd    <LastDistributorFallingEdgeTime
@@ -1649,11 +1649,11 @@ L843D:
         brset   <IPL2,#$04,L8490
         brset   <b5a_IPL3,#$02,L8490
         brset   <IPL1,#$08,L8490
-        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bitb    #$20
         beq     L848D
         ldd     <EngineRpm_HB
-        cpd     >LE00C
+        cpd     >LE00C                               ; Gear event count: rpm below
         bcc     L848D
         ldd     <VehicleSpeed_HB
         bne     L848D
@@ -1661,7 +1661,7 @@ L843D:
         inc     >EventsOutOfGear
 L8481:
         ldaa    <Counter_EPP_MaxFF
-        cmpa    >LE00A
+        cmpa    >LE00A                               ; Gear event count: events after a start before it counts
         bcs     L8490
         bset    <IPL1,#$08
         bra     L8490
@@ -1708,11 +1708,11 @@ L84CB:
         cmpb    #$0C
         bcs     L84ED
         ldab    <TPSOverMINTHR
-        cmpb    >MPLTHR_ThrottleLevelAbove_MINTHR_ToMatureMapLimpin ; MPLTHR (ThrottleLevelAbove_MINTHR_ToMatureMapLimpin)
+        cmpb    >MPLTHR_ThrottleLevelAbove_MINTHR_ToMatureMapLimpin ; MPLTHR: MAP sensor check: throttle opening below
         bcc     L84ED
-        cmpa    >MAPHIG_MapSensorUpperLimit          ; MAPHIG (MapSensorUpperLimit)
+        cmpa    >MAPHIG_MapSensorUpperLimit          ; MAPHIG: MAP sensor: highest valid reading
         bcc     L84F1
-        cmpa    >MAPLOW_MapSensorLowerLimit          ; MAPLOW (MapSensorLowerLimit)
+        cmpa    >MAPLOW_MapSensorLowerLimit          ; MAPLOW: MAP sensor: lowest valid reading
         bcs     L84F1
 L84ED:
         brclr   <b58_IPL1,#$A0,CrankMapRpmUpdate
@@ -1774,8 +1774,8 @@ L853A:
         bra     L8550
 
 L8549:
-        ldd     >LCB94
-        ldy     >LCB96
+        ldd     >LCB94                               ; Engine speed constant: whole part, cylinders B
+        ldy     >LCB96                               ; Engine speed constant: fraction
 L8550:
         ldx     <DistributorFallingEdgePulsewidth_HB
         pshx
@@ -1834,7 +1834,7 @@ L85A9:
         jmp     >L865E
 
 L85AC:
-        cpd     >LCBD0
+        cpd     >LCBD0                               ; Misfire monitor: rpm fall per event that counts
         bls     L85A9
         ldaa    >RpmRiseEvents
         inca
@@ -1842,7 +1842,7 @@ L85AC:
         deca
 L85B9:
         staa    >RpmRiseEvents
-        cmpa    >LCBCF
+        cmpa    >LCBCF                               ; Misfire monitor: falling events in a row that are taken as deceleration
         bhi     L85C4
 L85C1:
         jmp     >L8665
@@ -1853,7 +1853,7 @@ L85C4:
         bls     L85C1
         std     <Temp5
         ldaa    <EngineRpm_HB
-        ldx     #TABLEcbc2
+        ldx     #TABLEcbc2                           ; Misfire monitor: rpm loss over three events that ends the test, over rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         clra
         asld
@@ -1930,7 +1930,7 @@ L8648:
         bne     L8650
         bclr    <MisfireCylBits,#$0F
 L8650:
-        ldab    >LCBD4
+        ldab    >LCBD4                               ; Misfire monitor: pause after a deceleration
         cmpb    >MisfireInhibitEvents
         bls     L865E
         stab    >MisfireInhibitEvents
@@ -1946,75 +1946,75 @@ L8665:
         ldaa    >MisfireInhibitEvents
         ldab    >MapBeforeUpdate
         subb    <MapValue
-        cmpb    >LCBE1
+        cmpb    >LCBE1                               ; Misfire monitor: MAP fall per event
         blt     L867A
-        cmpa    >LCBD7
+        cmpa    >LCBD7                               ; Misfire monitor: pause after a MAP fall
         bcc     L867A
-        ldaa    >LCBD7
+        ldaa    >LCBD7                               ; Misfire monitor: pause after a MAP fall
 L867A:
         negb
-        cmpb    >LCBE2
+        cmpb    >LCBE2                               ; Misfire monitor: MAP rise per event
         blt     L8688
 L8680:
-        cmpa    >LCBD8
+        cmpa    >LCBD8                               ; Misfire monitor: pause after a MAP rise
         bcc     L8688
-        ldaa    >LCBD8
+        ldaa    >LCBD8                               ; Misfire monitor: pause after a MAP rise
 L8688:
         ldab    <EngineRpm_HB
-        cmpb    >LCC6C
+        cmpb    >LCC6C                               ; Misfire monitor, light-load window: rpm above
         bls     L86A9
-        cmpb    >LCC6D
+        cmpb    >LCC6D                               ; Misfire monitor, light-load window: rpm below
         bcc     L86A9
         ldx     <VehicleSpeed_HB
-        cpx     >LCC6F
+        cpx     >LCC6F                               ; Misfire monitor, light-load window: speed below
         bcc     L86A9
         ldab    <MapValue
-        cmpb    >LCC6E
+        cmpb    >LCC6E                               ; Misfire monitor, light-load window: MAP below
         bcc     L86A9
         ldab    <CoolantTemp
-        cmpb    >LCC72
+        cmpb    >LCC72                               ; Misfire monitor, light-load window: coolant above
         bhi     L86B8
 L86A9:
         ldab    <MapValue
         cmpb    >DecelMapLimit
         bcc     L86B8
-        cmpa    >LCBD6
+        cmpa    >LCBD6                               ; Misfire monitor: pause below the deceleration MAP
         bcc     L86B8
-        ldaa    >LCBD6
+        ldaa    >LCBD6                               ; Misfire monitor: pause below the deceleration MAP
 L86B8:
         ldab    <EngineRpm_HB
-        cmpb    >LCBE3
+        cmpb    >LCBE3                               ; Misfire monitor: rpm above which the pause of LCBD9 applies
         bls     L86C7
-        cmpa    >LCBD9
+        cmpa    >LCBD9                               ; Misfire monitor: pause at high rpm
         bcc     L86C7
-        ldaa    >LCBD9
+        ldaa    >LCBD9                               ; Misfire monitor: pause at high rpm
 L86C7:
         ldab    >Factor_DecelLeanoutWhenMAPDecreasing_Temp
         beq     L86D4
-        cmpa    >LCBD5
+        cmpa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
         bcc     L86D4
-        ldaa    >LCBD5
+        ldaa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
 L86D4:
         ldab    >Timer_OffThrottleFuelEnrich2
         beq     L86E1
-        cmpa    >LCBD5
+        cmpa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
         bcc     L86E1
-        ldaa    >LCBD5
+        ldaa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
 L86E1:
         brclr   <BitFlags69,#$04,L86ED
-        cmpa    >LCBD5
+        cmpa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
         bcc     L86ED
-        ldaa    >LCBD5
+        ldaa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
 L86ED:
         brclr   <BitFlags69,#$08,L86F9
-        cmpa    >LCBD5
+        cmpa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
         bcc     L86F9
-        ldaa    >LCBD5
+        ldaa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
 L86F9:
         brclr   <BitFlags71,#$02,L8705               ; crank pulse seen since the last coil scheduling
-        cmpa    >LCBDA
+        cmpa    >LCBDA                               ; Misfire monitor: pause at very low rpm
         bcc     L8705
-        ldaa    >LCBDA
+        ldaa    >LCBDA                               ; Misfire monitor: pause at very low rpm
 L8705:
         brclr   <BitFlagsE5,#$04,L870F
         cmpa    #$05
@@ -2023,12 +2023,12 @@ L8705:
 L870F:
         brclr   <BitFlagsE5,#$40,L871E
         bclr    <BitFlagsE5,#$40
-        cmpa    >LCBDC
+        cmpa    >LCBDC                               ; Misfire monitor: pause after the throttle closes
         bcc     L871E
-        ldaa    >LCBDC
+        ldaa    >LCBDC                               ; Misfire monitor: pause after the throttle closes
 L871E:
         ldab    >MisfireRpmDropLimit
-        subb    >LCBA6
+        subb    >LCBA6                               ; Misfire monitor: rough road limit below the rpm drop limit
         bcc     L8727
         clrb
 L8727:
@@ -2039,9 +2039,9 @@ L8727:
 L872F:
         cmpb    <Temp5
         bls     L873B
-        cmpa    >LCBA7
+        cmpa    >LCBA7                               ; Misfire monitor: pause after a rough road (events)
         bcc     L873B
-        ldaa    >LCBA7
+        ldaa    >LCBA7                               ; Misfire monitor: pause after a rough road (events)
 L873B:
         staa    >MisfireInhibitEvents
         ldab    >MisfireRecoveryEvents
@@ -2050,7 +2050,7 @@ L873B:
         stab    >MisfireRecoveryEvents
         bne     L8759
         ldaa    <EngineRpm_HB
-        ldx     #TABLEcc01
+        ldx     #TABLEcc01                           ; Misfire monitor: pause after a misfire over rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    >MisfireInhibitEvents
         bls     L8759
@@ -2079,7 +2079,7 @@ L8776:
         coma
         addd    #$0001
 L8780:
-        cpd     >LCBA4
+        cpd     >LCBA4                               ; Misfire monitor: largest rough-road value
         bge     L8773
         ldab    >MisfireRpmDropLimit
         clra
@@ -2092,7 +2092,7 @@ L8780:
 
 L8795:
         ldd     <VehicleSpeed_HB
-        cpd     >LCC6F
+        cpd     >LCC6F                               ; Misfire monitor, light-load window: speed below
         bhi     L87A0
 L879D:
         jmp     >L882A
@@ -2101,7 +2101,7 @@ L87A0:
         ldab    >MisfireRecoveryEvents
         bne     L879D
         clra
-        ldab    >LCBE6
+        ldab    >LCBE6                               ; Misfire monitor: rise after the drop that cancels a misfire, offset (signed)
         bpl     L87AC
         deca
 L87AC:
@@ -2119,7 +2119,7 @@ L87AC:
         cpd     <Temp5
         blt     L882A
         ldab    >MisfireCount100
-        subb    >LCBE7
+        subb    >LCBE7                               ; Misfire monitor: number of misfires taken back when cancelled
         bcs     L87CE
         stab    >MisfireCount100
         bra     L87DC
@@ -2134,13 +2134,13 @@ L87CE:
 L87D9:
         staa    >MisfireSum500
 L87DC:
-        ldaa    >LCBDE
+        ldaa    >LCBDE                               ; Misfire monitor: pause after a recovered misfire
         staa    >MisfireInhibitEvents
         ldaa    >MisfireCondFlags
         anda    #$40
         beq     L882A
         ldab    >MisfireHealCount
-        subb    >LCBE7
+        subb    >LCBE7                               ; Misfire monitor: number of misfires taken back when cancelled
         bcs     L87F6
         stab    >MisfireHealCount
         bra     L8804
@@ -2156,7 +2156,7 @@ L8801:
         staa    >MisfireHealSum
 L8804:
         ldaa    >MisfireHealEvents
-        ldab    >LCBE7
+        ldab    >LCBE7                               ; Misfire monitor: number of misfires taken back when cancelled
         lsrb
         sba
         bcs     L8813
@@ -2187,10 +2187,10 @@ L8836:
 
 L8838:
         ldaa    <MapValue
-        cmpa    >LCBA1
+        cmpa    >LCBA1                               ; Crank wheel learning: highest MAP
         bcc     L88B2
         ldaa    <EngineRpm_HB
-        cmpa    >LCBA3
+        cmpa    >LCBA3                               ; Crank wheel learning: lowest rpm
         bls     L88B2
         ldd     >RpmHistory1
         addd    <EngineRpm_HB
@@ -2232,7 +2232,7 @@ L8885:
         staa    >MisfireEventsElapsed
 L888E:
         brclr   <BitFlagsE5,#$01,L8898
-        ldaa    >LCBDB
+        ldaa    >LCBDB                               ; Misfire monitor: hold time of the lamp request (events)
         staa    >MisfireLampHoldEvents
 L8898:
         ldab    <SyncFlags74
@@ -2242,9 +2242,9 @@ L8898:
         ldaa    <MisfireCylBits
         oraa    $00,x
         staa    <MisfireCylBits
-        ldaa    >LCBDD
+        ldaa    >LCBDD                               ; Misfire monitor: events until the same cylinder is checked again
         staa    >MisfireRecheckEvents
-        ldaa    >LCBE4
+        ldaa    >LCBE4                               ; Misfire monitor: events after a misfire with a shorter pause
         staa    >MisfireRecoveryEvents
 L88B2:
         ldd     #$007D
@@ -2320,7 +2320,7 @@ L8929:
         staa    >IODev_InjectorCommand
         brset   <IPL1,#$04,L897E
         ldaa    <MapValue
-        cmpa    >KNKMAP_MinimumMAPforKnockRetard     ; KNKMAP (MinimumMAPforKnockRetard)
+        cmpa    >KNKMAP_MinimumMAPforKnockRetard     ; KNKMAP: Knock retard only above this MAP
         bls     L897E
         ldaa    <EngineRpm_HB
         cmpa    >KNKRPM_MinRpmforKnockRetard         ; KNKRPM: Minimum RPM for Knock Retard
@@ -2334,7 +2334,7 @@ L8929:
         staa    <Temp5
         beq     L897E
         ldaa    <MapValue
-        ldx     #MAXRTD_MaximumKnockRetardPerCylinder ; MAXRTD (MaximumKnockRetardPerCylinder)
+        ldx     #MAXRTD_MaximumKnockRetardPerCylinder ; MAXRTD: Largest knock retard over MAP
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp6
         cmpa    <KnockRetardSum_AllCyls
@@ -2342,12 +2342,12 @@ L8929:
         ldaa    <Temp5
         ldab    <KnockRetardSum_AllCyls
         bne     L896E
-        ldab    >INNBNK_KnockRetardIncrProduct_NoBoostNoKnock ; INNBNK (KnockRetardIncrProduct_NoBoostNoKnock)
+        ldab    >INNBNK_KnockRetardIncrProduct_NoBoostNoKnock ; INNBNK: Knock retard gain, no boost, no retard so far
         mul
         bra     L8972
 
 L896E:
-        ldab    >INNBSK_KnockRetardIncrProduct_NoBoostSomeKnock ; INNBSK (KnockRetardIncrProduct_NoBoostSomeKnock)
+        ldab    >INNBSK_KnockRetardIncrProduct_NoBoostSomeKnock ; INNBSK: Knock retard gain, no boost, some retard already present
         mul
 L8972:
         adda    <KnockRetardSum_AllCyls
@@ -2363,7 +2363,7 @@ L897E:
         clrb
         cmpa    >TpsFilteredForRetard1_HB
         bcs     L89A8
-        ldaa    >TPSFL1_TPSFilterForTPSRetard_NoAR   ; TPSFL1 (TPSFilterForTPSRetard_NoAR)
+        ldaa    >TPSFL1_TPSFilterForTPSRetard_NoAR   ; TPSFL1: Throttle filter weight for this retard, 0 = no filter
         bne     L898F
         ldaa    <TpsVolts
         bra     L89A8
@@ -2373,7 +2373,7 @@ L898F:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
         ldaa    <TpsVolts
-        ldab    >TPSFL1_TPSFilterForTPSRetard_NoAR   ; TPSFL1 (TPSFilterForTPSRetard_NoAR)
+        ldab    >TPSFL1_TPSFilterForTPSRetard_NoAR   ; TPSFL1: Throttle filter weight for this retard, 0 = no filter
         mul
         tsy
         subd    $00,y
@@ -2385,7 +2385,7 @@ L89A8:
         clrb
         cmpa    >TpsFilteredForRetard2_HB
         bcs     L89D5
-        ldaa    >TPSFL2_TPSFilterForTPSRetard_WithAR ; TPSFL2 (TPSFilterForTPSRetard_WithAR)
+        ldaa    >TPSFL2_TPSFilterForTPSRetard_WithAR ; TPSFL2: Throttle filter weight for this retard
         bne     L89BC
         ldaa    <TpsVolts
         bra     L89D5
@@ -2395,7 +2395,7 @@ L89BC:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
         ldaa    <TpsVolts
-        ldab    >TPSFL2_TPSFilterForTPSRetard_WithAR ; TPSFL2 (TPSFilterForTPSRetard_WithAR)
+        ldab    >TPSFL2_TPSFilterForTPSRetard_WithAR ; TPSFL2: Throttle filter weight for this retard
         mul
         tsy
         subd    $00,y
@@ -2457,7 +2457,7 @@ L8A2A:
         ldaa    #$FF
 L8A31:
         staa    <Temp5
-        ldaa    >RPMFC1_RPMAveragingFactor1          ; RPMFC1 (RPMAveragingFactor1)
+        ldaa    >RPMFC1_RPMAveragingFactor1          ; RPMFC1: First filter weight of the engine speed for its rate of change
         bne     L8A3D
         ldaa    <Temp5
         clrb
@@ -2468,7 +2468,7 @@ L8A3D:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
         ldaa    <Temp5
-        ldab    >RPMFC1_RPMAveragingFactor1          ; RPMFC1 (RPMAveragingFactor1)
+        ldab    >RPMFC1_RPMAveragingFactor1          ; RPMFC1: First filter weight of the engine speed for its rate of change
         mul
         tsy
         subd    $00,y
@@ -2480,7 +2480,7 @@ L8A54:
         ldaa    <Temp5
         sba
         staa    <SignedDeltaRPM
-        ldaa    >RPMFC2_RPMAveragingFactor2
+        ldaa    >RPMFC2_RPMAveragingFactor2          ; Second filter weight of the engine speed change
         bne     L8A66
         ldaa    <SignedDeltaRPM
         clrb
@@ -2496,11 +2496,11 @@ L8A66:
 L8A72:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         xgdy
-        suba    >RPMFC2_RPMAveragingFactor2
+        suba    >RPMFC2_RPMAveragingFactor2          ; Second filter weight of the engine speed change
         pshb
         psha
 L8A7C:
-        ldab    >RPMFC2_RPMAveragingFactor2
+        ldab    >RPMFC2_RPMAveragingFactor2          ; Second filter weight of the engine speed change
         ldaa    <SignedDeltaRPM
         bmi     L8A86
         mul
@@ -2508,7 +2508,7 @@ L8A7C:
 
 L8A86:
         mul
-        suba    >RPMFC2_RPMAveragingFactor2
+        suba    >RPMFC2_RPMAveragingFactor2          ; Second filter weight of the engine speed change
 L8A8A:
         tsy
         subd    $00,y
@@ -2541,11 +2541,11 @@ L8A93:
 ;---------------------------------------------------------------------------------------------------
 CalculateInjectorPulsewidthForEngineRunning:
         ldaa    <MapValue
-        ldx     #MAPHI_HiMAP3DInputModifierFromMAP   ; MAPHI (HiMAP3DInputModifierFromMAP)
+        ldx     #MAPHI_HiMAP3DInputModifierFromMAP   ; MAPHI: MAP coordinate of the fuel and spark tables
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <MAPRescaledfor3D
         ldaa    <MapValue
-        suba    >MAPMIN_MinimumMAPForFuelCalculation ; MAPMIN (MinimumMAPForFuelCalculation)
+        suba    >MAPMIN_MinimumMAPForFuelCalculation ; MAPMIN: MAP offset subtracted before the fuel calculation
         bcc     L8AA8
         ldaa    #$00
 L8AA8:
@@ -2560,7 +2560,7 @@ L8AA8:
         std     <Temp5
         ldab    <RPMRescaledfor3D
         ldaa    <MAPRescaledfor3D
-        ldx     #PRTTBL_FuelFromRPMAndMAP            ; PRTTBL (FuelFromRPMAndMAP)
+        ldx     #PRTTBL_FuelFromRPMAndMAP            ; PRTTBL: Volumetric efficiency factor of the running fuel over rpm and MAP
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         puly
         tsta
@@ -2746,7 +2746,7 @@ L8BAE:
         bne     L8C19
         stab    <InjCylinderMask
         ldaa    <EngineRpm_HB
-        ldx     #TABLEbd9b                           ; RETSPD: Retard from Speed.
+        ldx     #TABLEbd9b                           ; Latest injection end over rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldy     <InjectorPulsewidth_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
@@ -2970,7 +2970,7 @@ CylinderCutPattern:
         bcc     L8D2D
         clra
 L8D2D:
-        ldx     #$C549
+        ldx     #$C549                               ; Fuel return after a cut: number of the cylinder pattern over rpm above target
         ldab    $00,x
         inx
 L8D33:
@@ -2986,7 +2986,7 @@ L8D3E:
         ldaa    $01,x
         psha
         ldaa    >FuelReturnEvents
-        ldx     #$C554
+        ldx     #$C554                               ; Fuel return after a cut: number of the cylinder pattern over events since the return
         ldab    $00,x
         inx
 L8D4A:
@@ -3008,7 +3008,7 @@ L8D55:
 
 L8D5E:
         ldaa    <EngineRpm_HB
-        ldx     #$CDE4
+        ldx     #$CDE4                               ; Cylinder cut pattern over rpm
         ldab    $00,x
         inx
 L8D66:
@@ -3023,7 +3023,7 @@ L8D66:
 L8D71:
         ldab    $01,x
 L8D73:
-        ldx     #$C55F
+        ldx     #$C55F                               ; Fuel return after a cut: skip counts for each pattern number
         abx
         ldaa    $00,x
         bne     L8D03

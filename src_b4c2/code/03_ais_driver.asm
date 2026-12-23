@@ -34,7 +34,7 @@ AisDriveRoutine:
         brset   $00,x,#$04,L15D9
 L1575:
         ldaa    <BatteryVolts
-        cmpa    >BTVAIS_MinVoltageForAis
+        cmpa    >BTVAIS_MinVoltageForAis             ; Lowest battery voltage for moving the idle valve
         bcs     L15D9
         ldaa    <CountdownTimerFromKeyOn
         bne     L15D9

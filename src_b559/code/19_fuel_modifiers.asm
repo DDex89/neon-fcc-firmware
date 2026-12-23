@@ -34,7 +34,7 @@ CalculatePartThrottleEnrichmentAndLatency_MM:
 L7308:
         staa    <TimeEngineRunningAlt
 L730A:
-        ldx     #RPMMAP_SwitchPointForDownUp_FromRpm ; RPMMAP: EPP Control toggle
+        ldx     #RPMMAP_SwitchPointForDownUp_FromRpm ; RPMMAP: MAP limit over rpm between normal running and high-load enrichment
         ldaa    <EngineRpm_HB
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
@@ -75,14 +75,14 @@ L7344:
         cmpb    <Temp1
         bls     L7372
         ldab    <EngineRpm_HB
-        cmpb    >LC08E
+        cmpb    >LC08E                               ; High-load enrichment: rpm above which it starts at once
         bhi     L7363
         ldab    >PteRampHighMap
-        cmpb    >LC08F
+        cmpb    >LC08F                               ; High-load enrichment: delay counter limit below that rpm
         bcs     L7372
 L7363:
         ldab    <TempA
-        cmpb    >LC090
+        cmpb    >LC090                               ; High-load enrichment: upper end of its ramp
         bcc     L7372
         addb    $01,x
         bne     L7370
@@ -94,7 +94,7 @@ L7372:
         cmpb    <Temp1
         bls     L739D
         ldab    >PteRampHighMap
-        cmpb    >LC090
+        cmpb    >LC090                               ; High-load enrichment: upper end of its ramp
         bcc     L739D
         addb    $01,x
         stab    >PteRampHighMap
@@ -125,7 +125,7 @@ L73A7:
         ldx     #MAPPTE_ModifiedMAPforPTEEnrich_Others ; MAPPTE: Output is used as the input to the PTE Enrich 3D table
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <RPMRescaledfor3D
-        ldx     #PTEADJ_EnrichAdjust_FromMap         ; PTEADJ (EnrichAdjust_FromMap)
+        ldx     #PTEADJ_EnrichAdjust_FromMap         ; PTEADJ: Part throttle enrichment over rpm and MAP
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         tab
         cmpb    <TempA
@@ -154,7 +154,7 @@ L73DF:
         bset    <BitFlags65,#$02                     ; part-throttle enrichment active
 L73E2:
         ldaa    <EngineRpm_HB
-        cmpa    >LC08E
+        cmpa    >LC08E                               ; High-load enrichment: rpm above which it starts at once
         bls     L73F1
         ldaa    <MapValue
         cmpa    <Temp1
@@ -166,7 +166,7 @@ L73F1:
         cmpa    <Temp1
         bls     L73FF
         ldaa    >PteRampHighMap
-        cmpa    >LC08F
+        cmpa    >LC08F                               ; High-load enrichment: delay counter limit below that rpm
         bcc     L7400
 L73FF:
         clrb
@@ -178,14 +178,14 @@ L7402:
         ldx     #MAPWOT_ModifiedMAPforWOTEnrichment  ; MAPWOT: Output is used as the input to the WOT Enrich 3D table
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <RPMRescaledfor3D
-        ldx     #WOTENR_WOTEnrichmentFromRPMAndMAP   ; WOTENR (WOTEnrichmentFromRPMAndMAP)
+        ldx     #WOTENR_WOTEnrichmentFromRPMAndMAP   ; WOTENR: Full-throttle enrichment over rpm and MAP
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         psha
         ldd     >HotHighRpmTime_HB
-        cpd     >LC0B7
+        cpd     >LC0B7                               ; Hot high-load timer value above which the extra fuel is added
         bls     L7404
         ldaa    <EngineRpm_HB
-        ldx     #TABLEc0bb
+        ldx     #TABLEc0bb                           ; Extra full-throttle fuel on a hot engine, over rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pulb
         pshb
@@ -237,11 +237,11 @@ PTELookupLatency:
         ldx     #BATOFF_FuelBatteryOffset            ; BATOFF: Compensates for slower opening times of injectors with lower voltage.
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <InjectorLatencyPW
-        ldaa    >LBD76                               ; RETSPD: Retard from Speed.
+        ldaa    >LBD76                               ; Injection timing code at start
         brset   <BitFlags71,#$80,L748A               ; engine not running (stopped or cranking)
         ldaa    #$06
         ldab    <CoolantTemp
-        cmpb    >LBD71                               ; RETSPD: Retard from Speed.
+        cmpb    >LBD71                               ; Injection timing: coolant below which the fixed cold timing is used
         bcs     L746D
         brclr   <BitFlags65,#$80,L7470               ; throttle open (off idle)
         bclr    <InjMaskCE,#$80
@@ -252,7 +252,7 @@ L746D:
 
 L7470:
         brset   <InjMaskCE,#$80,L7484
-        ldaa    >LBD75                               ; RETSPD: Retard from Speed.
+        ldaa    >LBD75                               ; Injection timing at idle: rpm offset above the target at which the idle timing ends
         clrb
         lsrd
         lsrd
@@ -262,7 +262,7 @@ L7470:
         bset    <InjMaskCE,#$80
 L7484:
         bset    <InjMaskCE,#$40
-        ldaa    >LBD77                               ; RETSPD: Retard from Speed.
+        ldaa    >LBD77                               ; Injection timing code at idle
 L748A:
         jmp     >L752B
 
@@ -272,11 +272,11 @@ L748D:
         ldaa    <EngineRpm_HB
         cmpa    >InjTimingRpmLast
         beq     L74D6
-        ldaa    >LBD8C                               ; RETSPD: Retard from Speed.
-        adda    >LBD8B                               ; RETSPD: Retard from Speed.
+        ldaa    >LBD8C                               ; Injection timing: limit between rpm bands 1 and 2
+        adda    >LBD8B                               ; Injection timing: rpm hysteresis of the bands
         staa    <Temp0
-        ldaa    >LBD8D                               ; RETSPD: Retard from Speed.
-        adda    >LBD8B                               ; RETSPD: Retard from Speed.
+        ldaa    >LBD8D                               ; Injection timing: limit between rpm bands 2 and 3
+        adda    >LBD8B                               ; Injection timing: rpm hysteresis of the bands
         staa    <Temp1
         ldaa    <EngineRpm_HB
         cmpa    >InjTimingRpmLast
@@ -284,7 +284,7 @@ L748D:
         cmpa    <Temp0
         bcs     L74D6
         incb
-        cmpa    >LBD8D                               ; RETSPD: Retard from Speed.
+        cmpa    >LBD8D                               ; Injection timing: limit between rpm bands 2 and 3
         bcc     L74BB
         bra     L74D3
 
@@ -295,7 +295,7 @@ L74BB:
         bra     L74D3
 
 L74C2:
-        cmpa    >LBD8C                               ; RETSPD: Retard from Speed.
+        cmpa    >LBD8C                               ; Injection timing: limit between rpm bands 1 and 2
         bcs     L74D3
         cmpa    <Temp0
         bcc     L74CD
@@ -303,7 +303,7 @@ L74C2:
 
 L74CD:
         incb
-        cmpa    >LBD8D                               ; RETSPD: Retard from Speed.
+        cmpa    >LBD8D                               ; Injection timing: limit between rpm bands 2 and 3
         bcc     L74D6
 L74D3:
         stab    >InjTimingRpmBand
@@ -312,11 +312,11 @@ L74D6:
         ldaa    <MapValue
         cmpa    >InjTimingMapLast
         beq     L751F
-        ldaa    >LBD8F                               ; RETSPD: Retard from Speed.
-        adda    >LBD8E                               ; RETSPD: Retard from Speed.
+        ldaa    >LBD8F                               ; Injection timing: limit between MAP bands 1 and 2
+        adda    >LBD8E                               ; Injection timing: MAP hysteresis of the bands
         staa    <Temp0
-        ldaa    >LBD90                               ; RETSPD: Retard from Speed.
-        adda    >LBD8E                               ; RETSPD: Retard from Speed.
+        ldaa    >LBD90                               ; Injection timing: limit between MAP bands 2 and 3
+        adda    >LBD8E                               ; Injection timing: MAP hysteresis of the bands
         staa    <Temp1
         ldaa    <MapValue
         cmpa    >InjTimingMapLast
@@ -324,7 +324,7 @@ L74D6:
         cmpa    <Temp0
         bcs     L751F
         addb    #$03
-        cmpa    >LBD90                               ; RETSPD: Retard from Speed.
+        cmpa    >LBD90                               ; Injection timing: limit between MAP bands 2 and 3
         bcc     L7502
         bra     L751C
 
@@ -335,7 +335,7 @@ L7502:
         bra     L751C
 
 L750A:
-        cmpa    >LBD8F                               ; RETSPD: Retard from Speed.
+        cmpa    >LBD8F                               ; Injection timing: limit between MAP bands 1 and 2
         bcs     L751C
         cmpa    <Temp0
         bcc     L7515
@@ -343,12 +343,12 @@ L750A:
 
 L7515:
         addb    #$03
-        cmpa    >LBD90                               ; RETSPD: Retard from Speed.
+        cmpa    >LBD90                               ; Injection timing: limit between MAP bands 2 and 3
         bcc     L751F
 L751C:
         stab    >InjTimingMapBand
 L751F:
-        ldx     #LBD91                               ; RETSPD: Retard from Speed.
+        ldx     #LBD91                               ; Injection timing codes, 3 rpm bands x 3 MAP bands
         ldab    >InjTimingRpmBand
         addb    >InjTimingMapBand
         abx
@@ -386,7 +386,7 @@ L7552:
         bcs     L754C
         staa    >AsyncFuel_TpsRise
         staa    <Temp0
-        suba    >LC362
+        suba    >LC362                               ; Asynchronous fuel pulse: throttle change per pass that starts it
         bcs     L754C
         brset   <CCDFlags5,#$20,L754C
         brset   <BitFlags71,#$80,L754C               ; engine not running (stopped or cranking)
@@ -397,9 +397,9 @@ L7552:
         bcc     L757C
         ldaa    #$FF
 L757C:
-        cmpa    >LC361
+        cmpa    >LC361                               ; Asynchronous fuel pulse: rpm limit (rpm high byte x 2)
         bcc     L754C
-        ldx     #TABLEc381
+        ldx     #TABLEc381                           ; Asynchronous fuel pulse: column number over throttle opening (upper four bits)
         ldaa    <TPSOverMINTHR
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         lsrb
@@ -416,7 +416,7 @@ L7595:
         mul
 L7599:
         stab    <Temp1
-        ldx     #TABLEc3a4
+        ldx     #TABLEc3a4                           ; Asynchronous fuel pulse: row number over throttle change (upper four bits)
         ldaa    <Temp0
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         lsrb
@@ -432,12 +432,12 @@ L75AF:
 L75B0:
         addb    <Temp1
         addb    #$03
-        ldx     #$C3C7
+        ldx     #$C3C7                               ; Asynchronous fuel pulse: 9 x 9 map of base pulse lengths; the first three bytes are ze
         abx
         ldaa    $00,x
         beq     L754C
         staa    <Temp0
-        ldx     #TABLEc363
+        ldx     #TABLEc363                           ; Asynchronous fuel pulse: factor over coolant temperature
         ldaa    <CoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp0
@@ -451,7 +451,7 @@ L75B0:
 L75D3:
         staa    <Temp0
         ldaa    <ChargeTemp
-        ldx     #TABLEc372
+        ldx     #TABLEc372                           ; Asynchronous fuel pulse: factor over intake air temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp0
         mul
@@ -583,7 +583,7 @@ CalculateSumOfAllFuelModifiers_MM:
         bra     L76D5
 
 L76BD:
-        ldaa    >LC4F8
+        ldaa    >LC4F8                               ; Cylinder trim ramp: time per step
         staa    >CylTrimRampTimer
         ldaa    >CylTrimRampA
         beq     L76CC
@@ -877,10 +877,10 @@ L7878:
 ; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 HotHighRpmTimer_Update:
-        cmpa    >LC0B5
+        cmpa    >LC0B5                               ; Hot high-load timer: lowest coolant temperature, $FF = off
         bls     L78A8
         ldaa    <EngineRpm_HB
-        cmpa    >LC0B6
+        cmpa    >LC0B6                               ; Hot high-load timer: lowest rpm
         bls     L78A8
         ldd     >HotHighRpmTime_HB
         addd    #$0001
@@ -888,20 +888,20 @@ HotHighRpmTimer_Update:
         ldd     #$FFFF
 L789D:
         std     >HotHighRpmTime_HB
-        ldd     >LC0B9
+        ldd     >LC0B9                               ; Hold time of the hot high-load timer
         std     >HotHighRpmHoldTime_HB
         bra     L78DB
 
 L78A8:
         ldaa    <EngineRpm_HB
-        ldx     #RPMMAP_SwitchPointForDownUp_FromRpm ; RPMMAP: EPP Control toggle
+        ldx     #RPMMAP_SwitchPointForDownUp_FromRpm ; RPMMAP: MAP limit over rpm between normal running and high-load enrichment
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    <MapValue
         bhi     L78C3
-        ldd     >LC0B9
+        ldd     >LC0B9                               ; Hold time of the hot high-load timer
         std     >HotHighRpmHoldTime_HB
         ldaa    <CoolantTemp
-        cmpa    >LC0B5
+        cmpa    >LC0B5                               ; Hot high-load timer: lowest coolant temperature, $FF = off
         bls     L78D0
         bra     L78DB
 

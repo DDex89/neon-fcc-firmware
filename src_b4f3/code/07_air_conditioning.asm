@@ -248,7 +248,7 @@ L01DCThresholdTable:
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 UpdateAcPressureBand_SM:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$40
         beq     L250D
         ldab    >CoolingDemandFlags
@@ -331,7 +331,7 @@ L254A:
 ;---------------------------------------------------------------------------------------------------
 AcState1_ClutchOff:
         bset    <OutputDriverBits,#$01               ; A/C clutch relay
-        ldaa    >LC8C0
+        ldaa    >LC8C0                               ; A/C clutch: shortest off time
         staa    <AcMinOffTimer
         inc     >AcState
         rts
@@ -345,7 +345,7 @@ AcState1_ClutchOff:
 AcState2_MinimumOffTime:
         ldd     <Pulsewidth_PartThrottleEnrichment_HB
         beq     L2561
-        ldaa    >LC8C1
+        ldaa    >LC8C1                               ; A/C timer value in the off states
         staa    >AcTimer
 L2561:
         ldab    <Counter_MainLoop
@@ -379,7 +379,7 @@ L2580:
 AcState3_7_Off:
         ldd     <Pulsewidth_PartThrottleEnrichment_HB
         beq     L2596
-        ldaa    >LC8C1
+        ldaa    >LC8C1                               ; A/C timer value in the off states
         staa    >AcTimer
         ldaa    >AcState
         anda    #$F0
@@ -389,9 +389,9 @@ AcState3_7_Off:
 
 L2596:
         ldd     <EngineRpm_HB
-        cmpa    >LC8BD
+        cmpa    >LC8BD                               ; A/C clutch: highest rpm to switch on
         bcc     L25C4
-        cpd     >LC8BB
+        cpd     >LC8BB                               ; A/C clutch: lowest rpm to switch on
         bcs     L25C4
         brset   <BitFlags67,#$04,L25C4
         ldaa    <EngineRpm_HB
@@ -399,7 +399,7 @@ L2596:
         bra     L25B4
 
 L25AF:
-        cmpa    >LC5E2
+        cmpa    >LC5E2                               ; A/C: lowest rpm to switch on in the off state
         bcs     L25C4
 L25B4:
         ldx     #ACSubroutineTable2
@@ -463,7 +463,7 @@ L25F9:
         beq     L2613
         ldab    <TPSOverMINTHR
 L2602:
-        cmpb    >LC8C7
+        cmpb    >LC8C7                               ; A/C cut-out ends at once below this throttle
         bcc     AcState6_CutoutTimeout
         bra     L2613
 
@@ -476,21 +476,21 @@ L2602:
 ;---------------------------------------------------------------------------------------------------
 AcState6_CutoutTimeout:
         ldab    >AcTimer
-        cmpb    >LC8C8
+        cmpb    >LC8C8                               ; A/C cut-out: time, first limit
         bcs     L264D
         bra     L264A
 
 L2613:
         ldx     <VehicleSpeed_HB
-        cpx     >LC8CC
+        cpx     >LC8CC                               ; A/C launch cut-out ends: speed. The list that follows belongs to the A/C pressure sens
         bcc     L2642
         ldab    <EngineRpm_HB
-        cmpb    >LC8CA
+        cmpb    >LC8CA                               ; A/C launch cut-out: rpm below; it ends at this rpm
         bcc     L2642
         ldab    <TPSOverMINTHR
-        cmpb    >LC8CB
+        cmpb    >LC8CB                               ; A/C cut-out: throttle hysteresis
         bcs     L2642
-        cmpb    >LC8C6
+        cmpb    >LC8C6                               ; A/C cut-out at full throttle: throttle at or above
         bcs     L2637
         ldaa    >AcState
         oraa    #$10
@@ -499,7 +499,7 @@ L2613:
 
 L2637:
         ldaa    >AcTimer
-        cmpa    >LC8C9
+        cmpa    >LC8C9                               ; A/C cut-out: time, second limit
         bcs     L264D
         bset    <BitFlags6E,#$02
 L2642:
@@ -544,7 +544,7 @@ AcState9_13_ClutchOn:
         ldaa    >AcClutchOnDelay
         bne     L2679
         bclr    <OutputDriverBits,#$01               ; A/C clutch relay
-        ldaa    >LC8B1
+        ldaa    >LC8B1                               ; A/C clutch settling time after switching on
         staa    >AcTimer
         inc     >AcState
         bset    <BitFlags77,#$40
@@ -562,18 +562,18 @@ AcState10_14_SettleOn:
         bitb    #$0F
         bne     L26AF
         ldd     <EngineRpm_HB
-        cpd     >LC8BB
+        cpd     >LC8BB                               ; A/C clutch: lowest rpm to switch on
         bcs     L26A3
         ldaa    <TPSOverMINTHR
-        cmpa    >LC8C6
+        cmpa    >LC8C6                               ; A/C cut-out at full throttle: throttle at or above
         bhi     L26A3
-        cmpa    >LC8C3
+        cmpa    >LC8C3                               ; A/C launch cut-out: throttle above
         bcs     L26A7
         ldaa    <CoolantTemp
-        cmpa    >LC8C2
+        cmpa    >LC8C2                               ; A/C launch cut-out: coolant above
         bcs     L26A7
         ldd     <VehicleSpeed_HB
-        cpd     >LC8C4
+        cpd     >LC8C4                               ; A/C launch cut-out: speed below
         bcc     L26A7
 L26A3:
         clra
@@ -598,18 +598,18 @@ L26B7:
 ;---------------------------------------------------------------------------------------------------
 AcState11_On_LowDemand:
         ldd     <EngineRpm_HB
-        cpd     >LC8BB
+        cpd     >LC8BB                               ; A/C clutch: lowest rpm to switch on
         bcc     L26C3
         jmp     >AcRequest_Off
 
 L26C3:
-        ldaa    >LC8C8
+        ldaa    >LC8C8                               ; A/C cut-out: time, first limit
         beq     L26F4
         ldaa    >AcState
         bita    #$10
         bne     L26E1
         ldab    <TPSOverMINTHR
-        cmpb    >LC8C6
+        cmpb    >LC8C6                               ; A/C cut-out at full throttle: throttle at or above
         bcs     L26F4
         ldaa    >AcState
         anda    #$F0
@@ -619,7 +619,7 @@ L26C3:
 
 L26E1:
         ldab    <TPSOverMINTHR
-        cmpb    >LC8C7
+        cmpb    >LC8C7                               ; A/C cut-out ends at once below this throttle
         bcs     L26EA
         bra     L2730
 
@@ -642,27 +642,27 @@ AcSelectNextState:
 L26F4:
         brclr   <BitFlags6E,#$02,L2704
         ldab    <TPSOverMINTHR
-        cmpb    >LC8CB
+        cmpb    >LC8CB                               ; A/C cut-out: throttle hysteresis
         bhi     L2730
         bclr    <BitFlags6E,#$02
         bra     L2730
 
 L2704:
         ldab    <CoolantTemp
-        cmpb    >LC8C2
+        cmpb    >LC8C2                               ; A/C launch cut-out: coolant above
         bcs     L2730
         ldab    <TPSOverMINTHR
-        cmpb    >LC8C3
+        cmpb    >LC8C3                               ; A/C launch cut-out: throttle above
         bcs     L2730
         ldx     <VehicleSpeed_HB
-        cpx     >LC8C4
+        cpx     >LC8C4                               ; A/C launch cut-out: speed below
         bcc     L2730
         ldab    <EngineRpm_HB
         addb    #$04
         bcc     L2720
         clrb
 L2720:
-        cmpb    >LC8CA
+        cmpb    >LC8CA                               ; A/C launch cut-out: rpm below; it ends at this rpm
         bcc     L2730
         ldaa    >AcState
         anda    #$F0
@@ -750,13 +750,13 @@ L279A:
 ; request table. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState15_On_HighDemand:
-        ldaa    >LC8C8
+        ldaa    >LC8C8                               ; A/C cut-out: time, first limit
         beq     L27CC
         ldaa    >AcState
         bita    #$10
         bne     L27B9
         ldab    <TPSOverMINTHR
-        cmpb    >LC8C6
+        cmpb    >LC8C6                               ; A/C cut-out at full throttle: throttle at or above
         bcs     L27CC
         ldaa    >AcState
         anda    #$F0
@@ -766,7 +766,7 @@ AcState15_On_HighDemand:
 
 L27B9:
         ldab    <TPSOverMINTHR
-        cmpb    >LC8CB
+        cmpb    >LC8CB                               ; A/C cut-out: throttle hysteresis
         bcs     L27C2
         bra     L2808
 
@@ -779,27 +779,27 @@ L27C2:
 L27CC:
         brclr   <BitFlags6E,#$02,L27DC
         ldab    <TPSOverMINTHR
-        cmpb    >LC8CB
+        cmpb    >LC8CB                               ; A/C cut-out: throttle hysteresis
         bhi     L2808
         bclr    <BitFlags6E,#$02
         bra     L2808
 
 L27DC:
         ldab    <CoolantTemp
-        cmpb    >LC8C2
+        cmpb    >LC8C2                               ; A/C launch cut-out: coolant above
         bcs     L2808
         ldab    <TPSOverMINTHR
-        cmpb    >LC8C3
+        cmpb    >LC8C3                               ; A/C launch cut-out: throttle above
         bcs     L2808
         ldx     <VehicleSpeed_HB
-        cpx     >LC8C4
+        cpx     >LC8C4                               ; A/C launch cut-out: speed below
         bcc     L2808
         ldab    <EngineRpm_HB
         addb    #$04
         bcc     L27F8
         clrb
 L27F8:
-        cmpb    >LC8CA
+        cmpb    >LC8CA                               ; A/C launch cut-out: rpm below; it ends at this rpm
         bcc     L2808
         ldaa    >AcState
         anda    #$F0
@@ -1112,7 +1112,7 @@ CoolantTempThresholdTable:
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 UpdateFanSpeedBand_SM:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     L298F
         ldaa    >AcState

@@ -18,10 +18,10 @@
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 ControlPTU_MM:
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     LA6F5
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     LA6F5
 
@@ -34,7 +34,7 @@ PTU_Main:
         ldaa    >PreviousMAPTemp
         staa    <Temp0
         ldaa    <Counter_MainLoop
-        bita    >PTUCNI_PTUCounterTimerIntervalForLoop ; PTUCNI (PTUCounterTimerIntervalForLoop)
+        bita    >PTUCNI_PTUCounterTimerIntervalForLoop ; PTUCNI: Lock-up: interval of the MAP change check (main loop mask)
         bne     PTU_CheckThrottleForLock
         ldaa    <MapValue
         staa    >PreviousMAPTemp
@@ -148,11 +148,11 @@ PTU_LookupPTUParam:
         asld
         asld
         asld
-        ldab    >PTUCNH_PTUCounterHiSpeed            ; PTUCNH (PTUCounterHiSpeed)
+        ldab    >PTUCNH_PTUCounterHiSpeed            ; PTUCNH: Lock-up: hold time after a release, high speed
         bcs     LA6F2
         cmpa    >PTUMSP_PTUMinLockSpeed              ; PTUMSP: Min Speed for PTU lock
         bcc     LA6F2
-        ldab    >PTUCNL_PTUCounterLoSpeed            ; PTUCNL (PTUCounterLoSpeed)
+        ldab    >PTUCNL_PTUCounterLoSpeed            ; PTUCNL: Lock-up: hold time after a release, low speed
         bra     LA6F2
 
 

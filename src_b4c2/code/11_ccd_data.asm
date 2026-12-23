@@ -226,7 +226,7 @@ L4609:
         bclr    <LinkStatusFlags,#$80
         ldaa    <CountdownTimerFromKeyOn
         bne     L4628
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$04
         beq     CCD_HandleAlarm
         bclr    <CCDFlags5,#$20
@@ -518,7 +518,7 @@ CCD_ConfigConst1:
         ldaa    #$D0
         ldab    #$AC
         std     >CcdTxHeader
-        ldd     >CCDCFG_CCDConfigConstant            ; CCDCFG: CCD Bus configuration constant. Not sure of usage.
+        ldd     >CCDCFG_CCDConfigConstant            ; CCDCFG: CCD: two data bytes of the vehicle configuration message
         rts
 
 
@@ -668,7 +668,7 @@ L481B:
         brclr   <b58_IPL1,#$01,L4821
         oraa    #$40
 L4821:
-        ldab    >CCDCF3_CCDConfigConstant3           ; CCDCF3: CCD Bus configuration constant. Not sure of usage.
+        ldab    >CCDCF3_CCDConfigConstant3           ; CCDCF3: CCD: options of the lamp message, bits 0-1 are masked off
         andb    #$FC
         brclr   <CCDFlags4,#$10,L482F
         bclr    <CCDFlags4,#$10

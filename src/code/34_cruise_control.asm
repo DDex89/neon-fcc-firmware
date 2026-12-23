@@ -64,21 +64,21 @@ LF052:
 ;---------------------------------------------------------------------------------------------------
 ControlCruiseServo0_MM:
         ldx     #$EFFC
-        ldaa    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7 (UnknownTableForCruiseControl7)
+        ldaa    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7: Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo c
         bita    #$01
         beq     LF06D
         ldx     #$F014
         bra     LF090
 
 LF06D:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$40
         beq     LF079
         ldx     #$F044
         bra     LF090
 
 LF079:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     LF090
         ldx     #$F02E
@@ -165,7 +165,7 @@ CruiseSwitch_Cancel:
 ; Cruise switch: on/off button, changes the state at each press. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_OnOffButton:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$40
         beq     LF0EB
         brset   <CruiseSwitchFlags,#$10,LF10A
@@ -238,11 +238,11 @@ LF13F:
 LF14B:
         inc     >Counter_Cruise_1
         ldaa    <VehicleSpeedScaled
-        cmpa    >CRUZ21_UnknownConstForCruiseControl21 ; CRUZ21 (UnknownConstForCruiseControl21)
+        cmpa    >CRUZ21_UnknownConstForCruiseControl21 ; CRUZ21: Cruise: lowest vehicle speed
         bcs     LF1A7
         inc     >Counter_Cruise_1
         ldaa    <EngineRpm_HB
-        cmpa    >CRUZ22_UnknownConstForCruiseControl22 ; CRUZ22 (UnknownConstForCruiseControl22)
+        cmpa    >CRUZ22_UnknownConstForCruiseControl22 ; CRUZ22: Cruise: highest engine speed
         bcc     LF1A7
         inc     >Counter_Cruise_1
         brset   <SwitchInputs,#$40,LF1A7
@@ -253,7 +253,7 @@ LF14B:
 
 LF172:
         inc     >Counter_Cruise_1
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     LF188
         brclr   <SwitchInputs,#$20,LF1A7
@@ -266,9 +266,9 @@ LF188:
         ldaa    <TimerOverflowsBetweenCamPulses
         bne     LF19C
         ldab    >SpeedToRpmRatio
-        cmpb    >SCNVHI_CruiseControlForBrakeFlagManualTransmissionClutchDisableHi ; SCNVHI (CruiseControlForBrakeFlagManualTransmissionClutchDisableHi)
+        cmpb    >SCNVHI_CruiseControlForBrakeFlagManualTransmissionClutchDisableHi ; SCNVHI: Cruise, manual gearbox: highest speed/rpm ratio. Outside the range the clutch
         bcc     LF1A7
-        cmpb    >SCNVLO_CruiseControlForBrakeFlagManualTransmissionClutchDisableLo ; SCNVLO (CruiseControlForBrakeFlagManualTransmissionClutchDisableLo)
+        cmpb    >SCNVLO_CruiseControlForBrakeFlagManualTransmissionClutchDisableLo ; SCNVLO: Cruise, manual gearbox: lowest speed/rpm ratio
         bcs     LF1A7
 LF19C:
         inc     >Counter_Cruise_1
@@ -304,7 +304,7 @@ LF1BC:
 LF1DB:
         inc     >Counter_Cruise_1
         brset   <CruiseStatus_1,#$40,LF1A7
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     LF1ED
         brclr   <OutputBits2Lo,#$10,LF24C
@@ -390,7 +390,7 @@ LF281:
         jmp     >LF4E9
 
 LF284:
-        cmpb    >CRUZ46_UnknownConstForCruiseControl46 ; CRUZ46 (UnknownConstForCruiseControl46)
+        cmpb    >CRUZ46_UnknownConstForCruiseControl46 ; CRUZ46: Cruise: time the button must be held to start coasting
         bls     LF281
         bset    <CruiseStatus_1,#$10
         bclr    <CruiseStatus_2,#$03
@@ -401,7 +401,7 @@ LF293:
         cmpb    #$A0
         bcs     LF281
         ldab    <CruiseControlVar0
-        subb    >CRUZ32_UnknownConstForCruiseControl32 ; CRUZ32 (UnknownConstForCruiseControl32)
+        subb    >CRUZ32_UnknownConstForCruiseControl32 ; CRUZ32: Cruise, coasting: change of the target per step
         bcc     LF2A1
         clrb
 LF2A1:
@@ -416,7 +416,7 @@ LF2A8:
         ldaa    #$7F
         brset   <CruiseStatus_1,#$80,LF32E
         brset   <CruiseStatus_2,#$08,LF30C
-        ldab    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7 (UnknownTableForCruiseControl7)
+        ldab    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7: Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo c
         bitb    #$80
         beq     LF2C9
         ldab    <CruiseSpeedSetpoint
@@ -430,7 +430,7 @@ LF2C9:
         clra
         staa    <Temp2
         ldab    <Counter_Cruise_2
-        cmpb    >LCAA7
+        cmpb    >LCAA7                               ; Cruise: time that separates a short from a long press
         bcc     LF30C
         ldab    >CruiseHoldTimer
         bne     LF33A
@@ -446,25 +446,25 @@ LF2C9:
         nega
         tab
         ldaa    #$7F
-        cmpb    >LCAA4
+        cmpb    >LCAA4                               ; Cruise, short press of coast: largest speed error
         bcc     LF334
         bra     LF2F6
 
 LF2EF:
         tab
         clra
-        cmpb    >LCAA4
+        cmpb    >LCAA4                               ; Cruise, short press of coast: largest speed error
         bcc     LF334
 LF2F6:
         ldaa    <CruiseSpeedSetpoint
-        suba    >LCAA4+1
+        suba    >LCAA4+1                             ; Cruise, short press of coast: speed step
         bcc     LF2FE
         clra
 LF2FE:
         staa    <CruiseSpeedSetpoint
         ldaa    #$1C
         staa    >CruiseHoldTimer
-        ldab    >LCAA6
+        ldab    >LCAA6                               ; Cruise, short press of coast: vent pulse
         orab    #$80
         bra     LF343
 
@@ -475,7 +475,7 @@ LF30C:
 
 LF313:
         ldaa    <Counter_Cruise_3
-        ldab    >LCAAA
+        ldab    >LCAAA                               ; Cruise: vacuum after coasting, factor over the coasting time
         addb    #$80
         bmi     LF323
         mul
@@ -566,7 +566,7 @@ LF3A3:
         sbca    #$00
 LF3AA:
         adda    #$80
-        ldx     #RESTBL2_CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference2 ; RESTBL2 (CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference2)
+        ldx     #RESTBL2_CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference2 ; RESTBL2: Cruise: addition to the first pulse at resume, over the speed difference
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         addb    #$80
         addb    <Temp2
@@ -582,10 +582,10 @@ LF3BE:
 LF3C1:
         bclr    <CruiseStatus_2,#$03
         ldab    <CruiseControlVar3
-        ldaa    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7 (UnknownTableForCruiseControl7)
+        ldaa    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7: Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo c
         bita    #$40
         bne     LF407
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     LF3E8
         ldd     <VehicleSpeed_HB
@@ -600,16 +600,16 @@ LF3C1:
         nega
 LF3E1:
         ldab    <CruiseControlVar3
-        cmpa    >CRUZ23_UnknownConstForCruiseControl23 ; CRUZ23 (UnknownConstForCruiseControl23)
+        cmpa    >CRUZ23_UnknownConstForCruiseControl23 ; CRUZ23: Cruise, short press of accelerate: largest speed error for the step
         bcc     LF407
 LF3E8:
         ldaa    <CruiseSpeedSetpoint
-        adda    >CRUZ99_CruiseControlConstWas0x04    ; CRUZ99 (CruiseControlConstWas0x04)
+        adda    >CRUZ99_CruiseControlConstWas0x04    ; CRUZ99: Cruise, short press of accelerate: speed step
         staa    <CruiseSpeedSetpoint
         suba    #$03
-        cmpa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET (CruiseControlMaxSetSpeedTimesTwo)
+        cmpa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
         bhi     LF407
-        ldab    >LCA8F
+        ldab    >LCA8F                               ; Cruise, short press of accelerate: extra vacuum pulse
         ldaa    <CruiseControlVar3
         bmi     LF407
         aba
@@ -623,10 +623,10 @@ LF406:
 LF407:
         ldaa    <CruiseSpeedSetpoint
         beq     LF41A
-        cmpa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET (CruiseControlMaxSetSpeedTimesTwo)
+        cmpa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
         bls     LF41D
         bclr    <CruiseStatus_2,#$03
-        ldaa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET (CruiseControlMaxSetSpeedTimesTwo)
+        ldaa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
         staa    <CruiseSpeedSetpoint
 LF418:
         stab    <CruiseControlVar3
@@ -634,7 +634,7 @@ LF41A:
         jmp     >LF4E9
 
 LF41D:
-        cmpa    >MINSET_CruiseControlMinSetSpeedTimesTwo ; MINSET (CruiseControlMinSetSpeedTimesTwo)
+        cmpa    >MINSET_CruiseControlMinSetSpeedTimesTwo ; MINSET: Cruise: lowest set speed
         bcc     LF418
         clra
         staa    <CruiseSpeedSetpoint
@@ -644,19 +644,19 @@ LF41D:
 LF42A:
         brset   <CruiseStatus_1,#$20,LF41A
         brset   <CruiseStatus_1,#$08,LF448
-        cmpb    >CRUZ47_UnknownConstForCruiseControl47 ; CRUZ47 (UnknownConstForCruiseControl47)
+        cmpb    >CRUZ47_UnknownConstForCruiseControl47 ; CRUZ47: Cruise: time the button must be held to start accelerating
         bls     LF41A
         bset    <CruiseStatus_1,#$08
         bset    <CruiseStatus_2,#$08
         ldaa    <VehicleSpeedScaled
-        adda    >CRUZ34_UnknownConstForCruiseControl34 ; CRUZ34 (UnknownConstForCruiseControl34)
+        adda    >CRUZ34_UnknownConstForCruiseControl34 ; CRUZ34: Cruise, accelerating: lead of the target over the vehicle speed at the start
         bcc     LF446
         ldaa    #$FF
 LF446:
         staa    <CruiseControlVar0
 LF448:
         ldaa    <VehicleSpeedScaled
-        cmpa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET (CruiseControlMaxSetSpeedTimesTwo)
+        cmpa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
         bcs     LF456
         bset    <CruiseStatus_1,#$20
         ldab    <CruiseControlVar3
@@ -667,21 +667,21 @@ LF456:
         cmpb    #$A0
         bcs     LF41A
         ldab    <CruiseControlVar0
-        subb    >CRUZ33_UnknownConstForCruiseControl33 ; CRUZ33 (UnknownConstForCruiseControl33)
+        subb    >CRUZ33_UnknownConstForCruiseControl33 ; CRUZ33: Cruise, accelerating: change of the target per step
         bcc     LF464
         clrb
 LF464:
-        cmpb    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET (CruiseControlMaxSetSpeedTimesTwo)
+        cmpb    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
         bcc     LF47A
-        adda    >CRUZ35_UnknownConstForCruiseControl35 ; CRUZ35 (UnknownConstForCruiseControl35)
+        adda    >CRUZ35_UnknownConstForCruiseControl35 ; CRUZ35: Cruise, accelerating: largest lead of the target
         bcs     LF477
         cba
         bls     LF47A
         tab
-        cmpb    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET (CruiseControlMaxSetSpeedTimesTwo)
+        cmpb    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
         bls     LF47A
 LF477:
-        ldab    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET (CruiseControlMaxSetSpeedTimesTwo)
+        ldab    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
 LF47A:
         stab    <CruiseControlVar0
         bra     LF41A
@@ -693,7 +693,7 @@ LF47E:
         bclr    <CruiseStatus_1,#$20
 LF488:
         brclr   <CruiseStatus_1,#$08,LF4CA
-        ldaa    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7 (UnknownTableForCruiseControl7)
+        ldaa    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7: Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo c
         bita    #$40
         bne     LF4A3
 LF493:
@@ -712,7 +712,7 @@ LF4A3:
         bcc     LF4AC
         clra
 LF4AC:
-        ldx     #CRUZ6_UnknownTableForCruiseControl6 ; CRUZ6 (UnknownTableForCruiseControl6)
+        ldx     #CRUZ6_UnknownTableForCruiseControl6 ; CRUZ6: Cruise: vent pulse at the end of accelerating, over the speed difference
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         orab    #$80
         ldaa    <VehicleSpeedScaled
@@ -739,7 +739,7 @@ LF4CA:
         bne     LF4E9
         ldab    <Counter_Cruise
         incb
-        cmpb    >CRUZ26_UnknownConstForCruiseControl26 ; CRUZ26 (UnknownConstForCruiseControl26)
+        cmpb    >CRUZ26_UnknownConstForCruiseControl26 ; CRUZ26: Cruise: time after which the resume phase ends
         bcs     LF4E5
         bclr    <CruiseStatus_2,#$04
         clrb
@@ -781,7 +781,7 @@ LF520:
 
 LF528:
         ldy     #$0047
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     LF53B
         ldx     #$F064
@@ -799,7 +799,7 @@ LF541:
         ldab    #$06
         dey
         ldx     #LB2F0
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     LF55C
         ldx     #$DDD0
@@ -827,7 +827,7 @@ LF576:
         brclr   <CruiseStatus_2,#$02,LF5E7
         ldaa    <Counter_Cruise
         brclr   <CruiseStatus_2,#$01,LF592
-        cmpa    >CRMASK_CruiseMask                   ; CRMASK (CruiseMask)
+        cmpa    >CRMASK_CruiseMask                   ; CRMASK: Cruise learning: wait before the observation
         bcc     LF58C
         inca
         staa    <Counter_Cruise
@@ -838,18 +838,18 @@ LF58C:
         clra
         staa    <Counter_Cruise
 LF592:
-        cmpa    >CRSCN1_CruiseComapreConstant1       ; CRSCN1 (CruiseComapreConstant1)
+        cmpa    >CRSCN1_CruiseComapreConstant1       ; CRSCN1: Cruise learning: observation time
         bcs     LF5E9
         ldab    <CruiseControlVar4
         tba
         bpl     LF59D
         negb
 LF59D:
-        cmpb    >CRSCN2_CruiseComapreConstant2       ; CRSCN2 (CruiseComapreConstant2)
+        cmpb    >CRSCN2_CruiseComapreConstant2       ; CRSCN2: Cruise learning: smallest overshoot that is used
         bcs     LF5E1
         ldx     #$002A
         ldab    <CruiseSpeedSetpoint
-        cmpb    >CRUZ36_UnknownConstForCruiseControl36 ; CRUZ36 (UnknownConstForCruiseControl36)
+        cmpb    >CRUZ36_UnknownConstForCruiseControl36 ; CRUZ36: Cruise learning: speed that separates the two learned offsets ($2A, $2B)
         bls     LF5AD
         inx
 LF5AD:
@@ -861,21 +861,21 @@ LF5AD:
         sbca    #$00
 LF5B8:
         staa    $02,x
-        cmpa    >CRMSK2_CruiseMask2                  ; CRMSK2 (CruiseMask2)
+        cmpa    >CRMSK2_CruiseMask2                  ; CRMSK2: Cruise learning: summed error above which the offset is raised
         bgt     LF5D1
-        cmpa    >CRMSK7_CruiseMask7                  ; CRMSK7 (CruiseMask7)
+        cmpa    >CRMSK7_CruiseMask7                  ; CRMSK7: Cruise learning: summed error below which the offset is lowered (signed)
         bge     LF5E1
-        subb    >CRMSK4_CruiseMask4                  ; CRMSK4 (CruiseMask4)
-        cmpb    >CRMSK3_CruiseMask3                  ; CRMSK3 (CruiseMask3)
+        subb    >CRMSK4_CruiseMask4                  ; CRMSK4: Cruise learning: step down
+        cmpb    >CRMSK3_CruiseMask3                  ; CRMSK3: Cruise learning: lowest offset (signed)
         bge     LF5DC
-        ldab    >CRMSK3_CruiseMask3                  ; CRMSK3 (CruiseMask3)
+        ldab    >CRMSK3_CruiseMask3                  ; CRMSK3: Cruise learning: lowest offset (signed)
         bra     LF5DC
 
 LF5D1:
-        addb    >LCAB0
-        cmpb    >CRMSK6_CruiseMask6                  ; CRMSK6 (CruiseMask6)
+        addb    >LCAB0                               ; Cruise learning: step up
+        cmpb    >CRMSK6_CruiseMask6                  ; CRMSK6: Cruise learning: highest offset
         ble     LF5DC
-        ldab    >CRMSK6_CruiseMask6                  ; CRMSK6 (CruiseMask6)
+        ldab    >CRMSK6_CruiseMask6                  ; CRMSK6: Cruise learning: highest offset
 LF5DC:
         stab    $00,x
         clra
@@ -898,7 +898,7 @@ LF5E9:
         asla
         asla
         sba
-        adda    >SETDLT_CruiseControlSetDeltaControlPointForCableAdaptive ; SETDLT (CruiseControlSetDeltaControlPointForCableAdaptive)
+        adda    >SETDLT_CruiseControlSetDeltaControlPointForCableAdaptive ; SETDLT: Cruise learning: speed offset of the control point
         bmi     LF608
         ldab    <CruiseControlVar4
         bpl     LF601
@@ -967,7 +967,7 @@ LF63D:
 
 LF63F:
         brset   <CruiseStatus_1,#$80,LF693
-        ldx     #VACREG_CruiseControlVacRegularGainGurve_FromDeltaSpeed ; VACREG (CruiseControlVacRegularGainGurve_FromDeltaSpeed)
+        ldx     #VACREG_CruiseControlVacRegularGainGurve_FromDeltaSpeed ; VACREG: Cruise: vacuum time over the speed deficit, normal
         clrb
         ldaa    <CruiseSpeedSetpoint
         brclr   <CruiseStatus_1,#$18,LF64F
@@ -979,7 +979,7 @@ LF64F:
         subd    <VehicleSpeed_HB
         bcc     LF696
         bclr    <CruiseStatus_1,#$04
-        ldx     #VENTRG_CruiseControlVentRegularGainCurve_FromDeltaSpeed ; VENTRG (CruiseControlVentRegularGainCurve_FromDeltaSpeed)
+        ldx     #VENTRG_CruiseControlVentRegularGainCurve_FromDeltaSpeed ; VENTRG: Cruise: vent time over the speed excess, normal
         coma
         comb
         addd    #$0001
@@ -991,7 +991,7 @@ LF669:
         lsrd
         lsrd
         brclr   <CruiseStatus_1,#$10,LF679
-        ldx     #CRUZ1_UnknownTableForCruiseControl1 ; CRUZ1 (UnknownTableForCruiseControl1)
+        ldx     #CRUZ1_UnknownTableForCruiseControl1 ; CRUZ1: Cruise: vent time over the speed excess, coasting
         tsta
         beq     LF6AC
         ldaa    #$FF
@@ -1000,11 +1000,11 @@ LF669:
 LF679:
         tsta
         bne     LF68D
-        cmpb    >VNTAB1_CruiseControlLimitToAMaxVent ; VNTAB1 (CruiseControlLimitToAMaxVent)
+        cmpb    >VNTAB1_CruiseControlLimitToAMaxVent ; VNTAB1: Cruise: speed excess that gives the full vent pulse
         bcc     LF68D
         tba
         ldab    <Temp0
-        cmpa    >VNTAB2_CruiseControlLimitToHalfMaxVent ; VNTAB2 (CruiseControlLimitToHalfMaxVent)
+        cmpa    >VNTAB2_CruiseControlLimitToHalfMaxVent ; VNTAB2: Cruise: speed excess that gives a short vent pulse
         bcs     LF6AC
         ldaa    #$05
         bra     LF68F
@@ -1019,7 +1019,7 @@ LF693:
 
 LF696:
         brclr   <CruiseStatus_1,#$0C,LF69F
-        ldx     #VACACC_CruiseControlVacAcceleratedGainCurve_FromDeltaSpeed ; VACACC (CruiseControlVacAcceleratedGainCurve_FromDeltaSpeed)
+        ldx     #VACACC_CruiseControlVacAcceleratedGainCurve_FromDeltaSpeed ; VACACC: Cruise: vacuum time over the speed deficit, resume or accelerate
         lsrd
         lsrd
 LF69F:
@@ -1027,7 +1027,7 @@ LF69F:
         beq     LF6A4
         ldab    #$FF
 LF6A4:
-        cmpb    >ACLRST_CruiseControlDeltaSpeedToResetAccFlag ; ACLRST (CruiseControlDeltaSpeedToResetAccFlag)
+        cmpb    >ACLRST_CruiseControlDeltaSpeedToResetAccFlag ; ACLRST: Cruise: speed deficit below which the resume phase ends
         bcc     LF6AC
         bclr    <CruiseStatus_1,#$04
 LF6AC:
@@ -1040,11 +1040,11 @@ LF6AD:
         deca
 LF6B5:
         std     <Temp0
-        ldx     #THGAIN_CruiseControlThrottleGainFactor_FromThrottle ; THGAIN (CruiseControlThrottleGainFactor_FromThrottle)
+        ldx     #THGAIN_CruiseControlThrottleGainFactor_FromThrottle ; THGAIN: Cruise: dead zone part over the throttle opening
         ldaa    <TPSOverMINTHR
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp3
-        ldx     #SPGAIN_CruiseControlSpeedGainFactor_FromSpeed ; SPGAIN (CruiseControlSpeedGainFactor_FromSpeed)
+        ldx     #SPGAIN_CruiseControlSpeedGainFactor_FromSpeed ; SPGAIN: Cruise: dead zone part over the vehicle speed
         ldd     <VehicleSpeed_HB
         asld
         asld
@@ -1075,7 +1075,7 @@ LF6ED:
         beq     LF6F2
         ldab    #$FF
 LF6F2:
-        cmpb    >CRUZ24_UnknownConstForCruiseControl24 ; CRUZ24 (UnknownConstForCruiseControl24)
+        cmpb    >CRUZ24_UnknownConstForCruiseControl24 ; CRUZ24: Cruise: small error, limit for the reset of the integral
         bhi     LF70E
         clrb
         ldaa    <CruiseSpeedSetpoint
@@ -1090,7 +1090,7 @@ LF6F2:
 LF706:
         tsta
         bne     LF70E
-        cmpb    >CRUZ25_UnknownConstForCruiseControl25 ; CRUZ25 (UnknownConstForCruiseControl25)
+        cmpb    >CRUZ25_UnknownConstForCruiseControl25 ; CRUZ25: Cruise: distance from the set speed at which no pulse is given
         bls     LF72B
 LF70E:
         clra
@@ -1130,19 +1130,19 @@ LF740:
         ldab    <TPSOverMINTHR
         tsta
         bpl     LF76C
-        oraa    >CRUZ28_UnknownConstForCruiseControl28 ; CRUZ28 (UnknownConstForCruiseControl28)
+        oraa    >CRUZ28_UnknownConstForCruiseControl28 ; CRUZ28: Cruise: smallest vent pulse bits
         brclr   <CruiseStatus_1,#$10,LF751
-        adda    >LCA97
+        adda    >LCA97                               ; Cruise, coasting: longer vent pulse
         bra     LF7A7
 
 LF751:
         staa    <Temp4
         clra
-        cmpb    >CLOTHR_CruiseControlDontVentIfThrottleBelowThis ; CLOTHR (CruiseControlDontVentIfThrottleBelowThis)
+        cmpb    >CLOTHR_CruiseControlDontVentIfThrottleBelowThis ; CLOTHR: Cruise: no vent pulse below this throttle opening
         bcs     LF7A7
-        ldx     #CRUZ4_UnknownTableForCruiseControl4 ; CRUZ4 (UnknownTableForCruiseControl4)
+        ldx     #CRUZ4_UnknownTableForCruiseControl4 ; CRUZ4: Cruise: vent limit over the speed error
         stx     <Temp2
-        ldx     #CRUZ5_UnknownTableForCruiseControl5 ; CRUZ5 (UnknownTableForCruiseControl5)
+        ldx     #CRUZ5_UnknownTableForCruiseControl5 ; CRUZ5: Cruise: factor of the vent limit over the change of the error
         bsr     CruiseErrorToDuty                    ; Cruise control: servo duty from the speed error and its change (two table look-ups).
         oraa    #$80
         ldab    <Temp4
@@ -1151,7 +1151,7 @@ LF751:
         bra     LF7A6
 
 LF76C:
-        ldx     #MAXTHR_CruiseControlDontVacIfThrottleAboveThis ; MAXTHR (CruiseControlDontVacIfThrottleAboveThis)
+        ldx     #MAXTHR_CruiseControlDontVacIfThrottleAboveThis ; MAXTHR: Cruise: highest throttle opening for vacuum pulses, over vehicle speed
         psha
         ldd     <VehicleSpeed_HB
         asld
@@ -1166,17 +1166,17 @@ LF779:
         ldab    <TPSOverMINTHR
         cmpb    <Temp4
         bcc     LF7A7
-        oraa    >CRUZ27_UnknownConstForCruiseControl27 ; CRUZ27 (UnknownConstForCruiseControl27)
+        oraa    >CRUZ27_UnknownConstForCruiseControl27 ; CRUZ27: Cruise: smallest vacuum pulse bits
         brclr   <CruiseStatus_1,#$08,LF791
-        adda    >CRUZ29_UnknownConstForCruiseControl29 ; CRUZ29 (UnknownConstForCruiseControl29)
+        adda    >CRUZ29_UnknownConstForCruiseControl29 ; CRUZ29: Cruise, accelerating: longer vacuum pulse
         bra     LF7A7
 
 LF791:
         brset   <CruiseStatus_1,#$04,LF7A7
         staa    <Temp4
-        ldx     #CRUZ2_UnknownTableForCruiseControl2 ; CRUZ2 (UnknownTableForCruiseControl2)
+        ldx     #CRUZ2_UnknownTableForCruiseControl2 ; CRUZ2: Cruise: vacuum limit over the speed error
         stx     <Temp2
-        ldx     #CRUZ3_UnknownTableForCruiseControl3 ; CRUZ3 (UnknownTableForCruiseControl3)
+        ldx     #CRUZ3_UnknownTableForCruiseControl3 ; CRUZ3: Cruise: factor of the vacuum limit over the change of the error
         bsr     CruiseErrorToDuty                    ; Cruise control: servo duty from the speed error and its change (two table look-ups).
         ldab    <Temp4
         cba
@@ -1226,7 +1226,7 @@ CruiseErrorToDuty:
         rts
 
 LF7D7:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     LF7F0
         brclr   <CruiseSwitchFlags,#$01,LF7E6
@@ -1266,7 +1266,7 @@ LF816:
         bra     LF839
 
 LF81E:
-        ldx     #MAXTHR_CruiseControlDontVacIfThrottleAboveThis ; MAXTHR (CruiseControlDontVacIfThrottleAboveThis)
+        ldx     #MAXTHR_CruiseControlDontVacIfThrottleAboveThis ; MAXTHR: Cruise: highest throttle opening for vacuum pulses, over vehicle speed
         ldd     <VehicleSpeed_HB
         asld
         asld
@@ -1313,7 +1313,7 @@ LF850:
 ;---------------------------------------------------------------------------------------------------
 CruiseInitialDuty:
         ldaa    <CruiseSpeedSetpoint
-        ldx     #SETPW_CruiseControlSetupPulseForSet_FromSpeed ; SETPW (CruiseControlSetupPulseForSet_FromSpeed)
+        ldx     #SETPW_CruiseControlSetupPulseForSet_FromSpeed ; SETPW: Cruise: first vacuum pulse over the set speed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         bpl     LF85D
         ldab    #$7F
@@ -1324,7 +1324,7 @@ LF85D:
         bcc     LF866
         clra
 LF866:
-        ldx     #RESTBL_CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference ; RESTBL (CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference)
+        ldx     #RESTBL_CruiseControlAdditionalSetupPulseForResume_FromSpeedDifference ; RESTBL: Cruise: factor of the first pulse over manifold vacuum
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp1
         aslb
@@ -1335,7 +1335,7 @@ LF866:
 LF876:
         ldx     #$002A
         ldab    <CruiseSpeedSetpoint
-        cmpb    >CRUZ36_UnknownConstForCruiseControl36 ; CRUZ36 (UnknownConstForCruiseControl36)
+        cmpb    >CRUZ36_UnknownConstForCruiseControl36 ; CRUZ36: Cruise learning: speed that separates the two learned offsets ($2A, $2B)
         bls     LF881
         inx
 LF881:

@@ -18,7 +18,7 @@
 ; Called from: DRBIISerialCommunications_MM
 ;---------------------------------------------------------------------------------------------------
 AltSerialComsRoutine:
-        ldaa    >LD03E
+        ldaa    >LD03E                               ; Development mode, on when not zero: another baud rate and overrides for spark and inje
         beq     L67EB
         brset   <DRBSerialMode,#$80,L67EC
         brclr   <DRBSerialMode,#$40,L67EC
@@ -165,7 +165,7 @@ DebugMode_EnterFastSerial:
         rts
 
 L686A:
-        ldab    >LD03E
+        ldab    >LD03E                               ; Development mode, on when not zero: another baud rate and overrides for spark and inje
         beq     L6886
         clr     >DownloadState
         ldab    #$25
@@ -190,7 +190,7 @@ L6886:
 ;---------------------------------------------------------------------------------------------------
 DebugMode_SparkOverride:
         psha
-        ldaa    >LD03E
+        ldaa    >LD03E                               ; Development mode, on when not zero: another baud rate and overrides for spark and inje
         beq     L6894
         ldaa    >DebugRAM
         anda    #$02
@@ -218,7 +218,7 @@ L6896:
 ;---------------------------------------------------------------------------------------------------
 DebugMode_InjectorOverride:
         psha
-        ldaa    >LD03E
+        ldaa    >LD03E                               ; Development mode, on when not zero: another baud rate and overrides for spark and inje
         beq     L68A8
         ldaa    >DebugRAM
         bita    #$04
@@ -536,19 +536,19 @@ L6A48:
         bita    #$01
         bne     L6A83
         ldaa    <KeyOnOrEngineRunningTime
-        cmpa    >LCB44
+        cmpa    >LCB44                               ; EGR monitor: lowest run time
         bcs     L6A83
         ldaa    <CoolantTemp
-        cmpa    >LCB5E
+        cmpa    >LCB5E                               ; EGR monitor: lowest coolant temperature
         bcs     L6A83
         ldaa    <VehicleSpeed_HB
         brset   <BitFlags6E,#$08,L6A6A
-        cmpa    >LCB5F
+        cmpa    >LCB5F                               ; EGR monitor: lowest speed, start
         bcc     L6A74
         bra     L6A83
 
 L6A6A:
-        cmpa    >LCB60
+        cmpa    >LCB60                               ; EGR monitor: lowest speed, end
         bcc     L6A74
         bclr    <BitFlags6E,#$08
         bra     L6A83
@@ -565,13 +565,13 @@ L6A86:
         ldaa    <BaroPressure
         suba    <MapValue
         bcs     L6AF1
-        cmpa    >EgrMonVacuumMin
+        cmpa    >EgrMonVacuumMin                     ; EGR monitor: lowest vacuum
         bcs     L6AF1
         ldx     >EgrMonSampleCount
         ldaa    >ObdMonStatus_Egr
         bita    #$04
         bne     L6ADE
-        cpx     >EgrMonSampleCount1
+        cpx     >EgrMonSampleCount1                  ; EGR monitor: number of samples with EGR on
         bhi     EGR_ResetEGRVars
         ldaa    <MapValue
         ldx     #EGR18_EgrMonMapLow1                 ; EGR18: EGR flow monitor (MonitorEgrFlow), first phase: MAP window low limit (
@@ -585,12 +585,12 @@ L6A86:
         ldx     #EGR15_ExhGasRecircConstFromRPMLoLimit15 ; EGR15: EGR flow monitor, first phase: engine rpm window low limit (high limit
         bsr     EGR_CheckHiLoLimits                  ; Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outsi
         ldaa    <Counter_O2SensorFeedbackCount_Signed
-        cmpa    >EgrMonO2CountMax
+        cmpa    >EgrMonO2CountMax                    ; EGR monitor: highest short-term trim at the start
         bge     L6AF1
         ldx     >EgrMonSampleCount
         inx
         stx     >EgrMonSampleCount
-        ldab    >EgrMonFilterWeight
+        ldab    >EgrMonFilterWeight                  ; EGR monitor: filter weight of the trim
         suba    >EGR_Temp_1
         bvc     L6AE0
         bmi     L6AE2
@@ -684,7 +684,7 @@ L6B22:
         ldx     #EGR17A_EgrMonRpmLow2                ; EGR17A: EGR flow monitor, second phase: engine rpm window low limit. MP Tune l
         bsr     EGR_CheckHiLoLimits                  ; Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outsi
         ldaa    <Counter_O2SensorFeedbackCount_Signed
-        ldab    >EgrMonFilterWeight
+        ldab    >EgrMonFilterWeight                  ; EGR monitor: filter weight of the trim
         suba    >EGR_Temp_2
         bvc     L6B52
         bmi     L6B54
@@ -713,14 +713,14 @@ L6B57:
 L6B69:
         ldaa    #$80
 L6B6B:
-        cmpa    >EgrMonResultMin
+        cmpa    >EgrMonResultMin                     ; EGR monitor: smallest trim change with EGR off that means flow
         blt     L6BC2
-        cmpa    >EgrMonResultMax
+        cmpa    >EgrMonResultMax                     ; EGR monitor: largest trim change that is accepted
         bgt     L6BC2
         ldx     >EgrMonSampleCount
         cpx     >EGR15A_EgrMonSampleCount2           ; EGR15A: EGR flow monitor: samples (EgrMonSampleCount, word) before the result
         bcs     L6BC2
-        ldaa    >EgrMonSettleTime
+        ldaa    >EgrMonSettleTime                    ; EGR monitor: settling time of the trims after the test
         staa    >ObdTrimSettleTimer
         ldaa    >ObdMonStatus_Egr
         anda    #$FB
@@ -743,9 +743,9 @@ EgrMon_FailedPass:
         ldab    >EgrMonFailCount
         incb
         stab    >EgrMonFailCount
-        cmpb    >EgrMonFaultCount
+        cmpb    >EgrMonFaultCount                    ; EGR monitor: failed tests before the fault
         bcs     L6BBD
-        ldab    >EgrMonSettleTime
+        ldab    >EgrMonSettleTime                    ; EGR monitor: settling time of the trims after the test
         stab    >ObdTrimSettleTimer
         oraa    #$48
         bita    #$10
@@ -911,7 +911,7 @@ L6C84:
 L6C89:
         sei
         ldy     >DownloadAddress_HB
-        cpy     #IDENT1_IDCode_1                     ; IDCODE_1 (IDCODE_1)
+        cpy     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, not read by the code
         bcs     L6CA1
         stab    $00,y
 L6C97:
@@ -1082,7 +1082,7 @@ Download_CheckAddress:
         bhi     L6D7E
         cpx     #EEPROM1
         bcs     L6D85
-        cpx     #IDENT1_IDCode_1                     ; IDCODE_1 (IDCODE_1)
+        cpx     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, not read by the code
         bcc     L6D85
 L6D7E:
         pulx

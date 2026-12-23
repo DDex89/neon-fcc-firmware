@@ -410,7 +410,7 @@ L19FB:
 ;---------------------------------------------------------------------------------------------------
 DetermineTargetBatteryVoltage_MM:
         ldaa    <BatteryTemp
-        ldx     #BATVLT_BatteryVoltsTable            ; BATVLT (BatteryVoltsTable)
+        ldx     #BATVLT_BatteryVoltsTable            ; BATVLT: Target charging voltage over battery temperature (about 1/16 V per count)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldab    <BatteryVoltsTrim

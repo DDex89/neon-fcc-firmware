@@ -233,7 +233,7 @@ SubLoopC:
         jsr     >IncrementOrClearDiagFaultCounter_SM ; Idle valve check: with the car standing and a warm engine, an engine speed that stays away
         jsr     >FurtherMAPAndBaroDiagnostics2_SM    ; MAP sensor rationality check against TPS (fault code 24, the ErrBytes_CODE24_b descriptor)
         jsr     >IncrementOrClearKnockDiagCounter_SM ; Knock sensor signal check (fault code 16).
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     L93E3
         jsr     >CheckTcmMessages_MM                 ; Automatic transmission: watches for CCD messages from the transmission controller.
@@ -422,10 +422,10 @@ L94AD:
         bita    #$C0
         beq     L94C7
         ldaa    <BatteryVolts
-        cmpa    >LCC95
+        cmpa    >LCC95                               ; O2 heater test: lowest battery voltage
         bcs     L94C7
         ldaa    <EngineRunningTimeMaxFF
-        cmpa    >LCC96
+        cmpa    >LCC96                               ; O2 heater test at key-off: lowest run time before
         bcc     L94CA
 L94C7:
         jmp     >L97D8
@@ -496,7 +496,7 @@ L9543:
         anda    #$0F
         cmpa    #$02
         beq     L9593
-        ldd     >LCC99
+        ldd     >LCC99                               ; O2 heater test: total time (x 100 ms)
         cpd     $00,x
         bls     L9576
         brclr   $01,x,#$0F,L9579
@@ -521,7 +521,7 @@ L958C:
         jmp     >L96CA
 
 L9593:
-        ldd     >LCC97
+        ldd     >LCC97                               ; O2 heater test: length of the first step (x 100 ms)
         cpd     $00,x
         bcc     L95D8
         ldaa    >HeaterTestState
@@ -535,7 +535,7 @@ L9593:
         clra
 L95AE:
         staa    >HeaterStartVolts_Up
-        cmpa    >LCC9E
+        cmpa    >LCC9E                               ; O2 heater test: highest start value, upstream sensor
         bls     L95C0
         ldaa    >HeaterTestState
         anda    #$3F
@@ -549,7 +549,7 @@ L95C0:
         clra
 L95C6:
         staa    >HeaterStartVolts_Down
-        cmpa    >LCC9F
+        cmpa    >LCC9F                               ; O2 heater test: highest start value, downstream sensor
         bls     L95D8
         ldaa    >HeaterTestState
         anda    #$3F
@@ -571,7 +571,7 @@ L95EA:
         bcc     L95F0
         clra
 L95F0:
-        cmpa    >LCCA0
+        cmpa    >LCCA0                               ; O2 heater test: rise that means a cooled sensor, upstream
         bcs     L95F9
         bset    $00,y,#$20
 L95F9:
@@ -585,7 +585,7 @@ L9604:
         bcc     L960A
         clra
 L960A:
-        cmpa    >LCCA1
+        cmpa    >LCCA1                               ; O2 heater test: rise that means a cooled sensor, downstream
         bcs     L9613
         bset    $00,y,#$10
 L9613:
@@ -604,7 +604,7 @@ L9613:
         ldab    <Temp0
         cmpa    #$20
         bne     L963C
-        cmpb    >LCCA8
+        cmpb    >LCCA8                               ; O2 heater test: value above which a sensor is left out
         bcs     L964D
         bclr    $00,y,#$40
         bra     L965B
@@ -613,14 +613,14 @@ L963C:
         ldab    <Temp2
         cmpa    #$10
         bne     L964D
-        cmpb    >LCCA8
+        cmpb    >LCCA8                               ; O2 heater test: value above which a sensor is left out
         bcs     L964D
         bclr    $00,y,#$80
         bra     L965B
 
 L964D:
         ldd     >HeaterTestTimer_HB
-        cpd     >LCC9B
+        cpd     >LCC9B                               ; O2 heater test: longest cooling time
         bcs     L968E
         brclr   $00,y,#$30,L969B
 L965B:
@@ -642,7 +642,7 @@ L9677:
 L9671:
         brclr   $00,y,#$C0,L969B
         ldaa    >HeaterTestBatteryVolts
-        cmpa    >LCC95
+        cmpa    >LCC95                               ; O2 heater test: lowest battery voltage
         bcs     L969B
         bclr    <OutputDriverBits,#$04               ; ASD relay
         jsr     >LinkRegisterUpdate                  ; Processes the reply of a register frame and prepares the next one.
@@ -695,14 +695,14 @@ L96CA:
 L96F1:
         staa    >HeaterPrevVolts_Up
         ldab    >HeaterFallCount_Up
-        cmpb    >LCCA6
+        cmpb    >LCCA6                               ; O2 heater test: falling samples that mean a working heater, upstream
         bcc     L9709
         ldaa    >HeaterStartVolts_Up
         suba    <Temp0
         bcc     L9704
         clra
 L9704:
-        cmpa    >LCCA4
+        cmpa    >LCCA4                               ; O2 heater test: fall that means a working heater, upstream
         bcs     L9719
 L9709:
         ldy     #$0113
@@ -723,14 +723,14 @@ L9719:
 L9739:
         staa    >HeaterPrevVolts_Down
         ldab    >HeaterFallCount_Down
-        cmpb    >LCCA7
+        cmpb    >LCCA7                               ; O2 heater test: falling samples that mean a working heater, downstream
         bcc     L9751
         ldaa    >HeaterStartVolts_Down
         suba    <Temp2
         bcc     L974C
         clra
 L974C:
-        cmpa    >LCCA5
+        cmpa    >LCCA5                               ; O2 heater test: fall that means a working heater, downstream
         bcs     L9761
 L9751:
         ldy     #$0114
@@ -739,7 +739,7 @@ L9751:
         bclr    $00,y,#$40
 L9761:
         ldaa    >HeaterMeasureCount
-        cmpa    >LCC9D
+        cmpa    >LCC9D                               ; O2 heater test: number of samples in the heating step
         bcc     L9798
         ldy     #$0109
         brset   $00,y,#$80,L9779
@@ -902,7 +902,7 @@ L988A:
         jmp     >L9B35
 
 L988D:
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L98A1
         brset   <BitFlags_GearSwitches,#$08,L98A1
@@ -916,7 +916,7 @@ L98A1:
         asld
         asld
         asld
-        cmpa    >LCCAD
+        cmpa    >LCCAD                               ; O2 response monitor: speed that must be reached before
         bcs     L98C4
         ldaa    <Counter_MainLoop
         bita    >O2RespRateMask
@@ -924,7 +924,7 @@ L98A1:
         ldab    >O2RespSpeedTimer
         incb
         beq     L98C7
-        cmpb    >LCCAE
+        cmpb    >LCCAE                               ; O2 response monitor: time at that speed
         bcc     L98C7
         stab    >O2RespSpeedTimer
 L98C4:
@@ -935,7 +935,7 @@ L98C7:
 L98CA:
         inc     >Temp0
         ldab    <PointerIntoAdaptiveMemory
-        cmpb    >LCCB4
+        cmpb    >LCCB4                               ; O2 response monitor: adaptive cell in which it runs (idle, gear engaged)
         bne     L98DA
         brset   <BitFlags66,#$40,L98DA
         bra     L98DD
@@ -961,10 +961,10 @@ L98F1:
 L98F4:
         inc     >Temp0
         ldaa    <KeyOnOrEngineRunningTime
-        cmpa    >LCCAB
+        cmpa    >LCCAB                               ; O2 response monitor: lowest run time
         bcs     L98F1
         ldaa    <CoolantTemp
-        cmpa    >LCCAC
+        cmpa    >LCCAC                               ; O2 response monitor and downstream check: lowest coolant temperature
         bcs     L98F1
         inc     >Temp0
         ldab    >ObdStatusFlags
@@ -974,7 +974,7 @@ L98F4:
         bita    #$80
         beq     L9922
         brset   <BitFlagsFF,#$04,L9922
-        ldaa    >LCCB3
+        ldaa    >LCCB3                               ; O2 response monitor: wait after a condition was lost
         staa    >O2RespSpeedTimer
         bra     L98F1
 
@@ -983,9 +983,9 @@ L9922:
         ldx     #$000D
         abx
         ldaa    $00,x
-        cmpa    >LCCAF
+        cmpa    >LCCAF                               ; O2 response monitor: highest long-term trim (signed)
         bgt     L98F1
-        cmpa    >LCCB0
+        cmpa    >LCCB0                               ; O2 response monitor: lowest long-term trim (signed)
         blt     L98F1
         inc     >Temp0
         ldy     #$0400
@@ -1002,7 +1002,7 @@ L994C:
         bne     L995F
         brclr   <BitFlagsFF,#$08,L9965
 L9957:
-        ldaa    >LCCC9
+        ldaa    >LCCC9                               ; O2 response monitor: wait after the A/C clutch changed
         staa    >O2RespAcDelay
         bra     L98F1
 
@@ -1011,10 +1011,10 @@ L995F:
         bra     L9957
 
 L9965:
-        ldaa    >LCCA9
+        ldaa    >LCCA9                               ; O2 response monitor options: bit 7 no A/C condition, bit 6 purge stays on
         bita    #$80
         bne     L997F
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L997A
         brclr   $09,y,#$04,L99B0
@@ -1036,9 +1036,9 @@ L997F:
 L999F:
         inc     >Temp0
         ldaa    <EngineRpm_HB
-        cmpa    >LCCB1
+        cmpa    >LCCB1                               ; O2 response monitor: highest rpm
         bhi     L99B0
-        cmpa    >LCCB2
+        cmpa    >LCCB2                               ; O2 response monitor: lowest rpm
         bcs     L99B0
         bra     L99B3
 
@@ -1053,7 +1053,7 @@ L99B3:
 
 L99C0:
         ldaa    <O2SensorVolts
-        cmpa    >LCCA9+1
+        cmpa    >LCCA9+1                             ; O2 response monitor: voltage the sensor must exceed once
         bls     L99E0
         bset    <BitFlags6D,#$20
         ldaa    >ObdO2Test1Result
@@ -1082,7 +1082,7 @@ L99EF:
         inca
         beq     L9A29
         staa    >O2RespSampleCount
-        cmpa    >LCCC0
+        cmpa    >LCCC0                               ; O2 response monitor: samples per block
         bcs     L9A57
         bhi     L9A29
         bset    <BitFlagsFF,#$20
@@ -1098,7 +1098,7 @@ L9A16:
         ldab    #$FF
 L9A23:
         stab    >O2RespSwitchesTotal
-        ldab    >LCCC0
+        ldab    >LCCC0                               ; O2 response monitor: samples per block
 L9A29:
         addb    >O2RespElapsed
         bcc     L9A30
@@ -1107,7 +1107,7 @@ L9A30:
         stab    >O2RespElapsed
         brset   <BitFlags6D,#$20,L9A57
         ldaa    >O2RespElapsed
-        cmpa    >LCCC5
+        cmpa    >LCCC5                               ; O2 response monitor: longest test time; also the limit in OBD-II service $05
         bcs     L9A57
         ldaa    >ObdO2Test1Result
         bita    #$80
@@ -1128,7 +1128,7 @@ L9A57:
         bpl     L9A5F
         nega
 L9A5F:
-        cmpa    >LCCC1
+        cmpa    >LCCC1                               ; O2 response monitor: voltage step that counts
         bcs     L9A83
         ldx     >O2RespSteps
         inx
@@ -1142,7 +1142,7 @@ L9A6D:
         inx
         beq     L9AEC
         stx     >O2RespStepsTotal
-        cpx     >LCCC2
+        cpx     >LCCC2                               ; O2 response monitor: sum of large steps that means a good sensor
         bcc     L9AEC
 L9A83:
         ldaa    <O2SensorVolts
@@ -1162,11 +1162,11 @@ L9A99:
         incb
         beq     L9AEC
         stab    >O2RespSwitchesTotal
-        cmpb    >LCCC4
+        cmpb    >LCCC4                               ; O2 response monitor: switches that mean a good sensor
         bcc     L9AEC
 L9AAF:
         ldaa    >O2RespElapsed
-        cmpa    >LCCC5
+        cmpa    >LCCC5                               ; O2 response monitor: longest test time; also the limit in OBD-II service $05
         bcc     L9ABA
         jmp     >L98D1
 
@@ -1232,14 +1232,14 @@ L9B35:
         ldx     #$010E
         brclr   $00,x,#$04,L9B51
         bclr    $00,x,#$04
-        ldx     #LCCC7
+        ldx     #LCCC7                               ; O2 response monitor: trim value set after the test, rich and lean side
         ldaa    <Counter_O2SensorFeedbackCount_Signed
         bpl     L9B48
         inx
         nega
 L9B48:
         ldab    $00,x
-        cmpa    >LCCC6
+        cmpa    >LCCC6                               ; O2 response monitor: trim limit after the test
         bls     L9B51
         stab    <Counter_O2SensorFeedbackCount_Signed
 L9B51:
@@ -1269,17 +1269,17 @@ L9B75:
 L9B81:
         bset    <BitFlagsFF,#$04
 L9B84:
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L9B8F
         brclr   <BitFlags_GearSwitches,#$08,L98D1
 L9B8F:
         brset   <BitFlags66,#$40,L9B9A
         ldab    <PointerIntoAdaptiveMemory
-        cmpb    >LCCB4
+        cmpb    >LCCB4                               ; O2 response monitor: adaptive cell in which it runs (idle, gear engaged)
         beq     L98D1
 L9B9A:
-        ldaa    >LCCB3
+        ldaa    >LCCB3                               ; O2 response monitor: wait after a condition was lost
         staa    >O2RespSpeedTimer
 L98D1:
         rts

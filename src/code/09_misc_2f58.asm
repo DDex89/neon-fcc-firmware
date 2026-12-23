@@ -22,7 +22,7 @@
 ; would run it, and nothing calls the scheduler in this code base.
 ;---------------------------------------------------------------------------------------------------
 MonitorSecondaryAir:
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$80
         bne     L2FCC
         ldx     #$0112
@@ -31,12 +31,12 @@ MonitorSecondaryAir:
         jmp     >L328B
 
 L2F6D:
-        ldx     #LCCF0
+        ldx     #LCCF0                               ; Secondary air test: bit 0 enables the monitor
         brclr   $00,x,#$01,L2FCC
         ldaa    >AirPumpDelayEvents
         bne     L2FCC
         brclr   <BitFlags6E,#$01,L2F88
-        ldaa    >LCCF1
+        ldaa    >LCCF1                               ; Secondary air test: delay after a start (cam events)
         staa    >AirPumpDelayEvents
         bclr    <BitFlags6E,#$01
         bra     L2FCC
@@ -106,7 +106,7 @@ SecAirTest_CheckFuelSteady:
         bcc     L2FF9
         ldd     #$0000
 L2FF9:
-        cmpa    >LCCF4
+        cmpa    >LCCF4                               ; Secondary air test: largest rise of the pulse width (high byte). The next three bytes
         bcc     L2FFF
         rts
 
@@ -137,7 +137,7 @@ SecAirTest0_Start:
 SecAirTest1_WaitPumpOn:
         ldaa    >SecAirRunTimer
         beq     L3024
-        cmpa    >LCCEE
+        cmpa    >LCCEE                               ; Secondary air test: pump run time at which the passive test starts
         bhi     L3024
         ldd     #$0000
         std     >SecAirTestTime_HB
@@ -156,10 +156,10 @@ L3024:
 ;---------------------------------------------------------------------------------------------------
 SecAirTest2_WaitLeanA:
         ldaa    >DownstreamO2Volts
-        cmpa    >LCCD3
+        cmpa    >LCCD3                               ; Secondary air test: downstream sensor lean below
         bhi     L303D
         ldd     >SecAirTestTime_HB
-        cpd     >LCCDD
+        cpd     >LCCDD                               ; Secondary air test: time limit of the passive test
         bhi     L3043
         addd    #$0001
         std     >SecAirTestTime_HB
@@ -200,10 +200,10 @@ L304F:
 ;---------------------------------------------------------------------------------------------------
 SecAirTest4_WaitLeanB:
         ldaa    >DownstreamO2Volts
-        cmpa    >LCCD3
+        cmpa    >LCCD3                               ; Secondary air test: downstream sensor lean below
         bhi     L3074
         ldd     >SecAirTestTime_HB
-        cpd     >LCCDD
+        cpd     >LCCDD                               ; Secondary air test: time limit of the passive test
         bhi     L306E
         addd    #$0001
         std     >SecAirTestTime_HB
@@ -251,7 +251,7 @@ SecAirTest_CheckConditions:
         cmpa    >MPHREF_SwitchPointForDecelIdleAisControl ; MPHREF: Switch point between Decel or Idle AIS control. Note there is also a 1
         bhi     L30C2
         ldaa    <EngineRpm_HB
-        cmpa    >LCCD4
+        cmpa    >LCCD4                               ; Secondary air test: lowest rpm
         bcs     L30C2
         brset   <BitFlags_GearSwitches,#$08,L30C2
         ldaa    <Timer_CountdownFromStartRunForAisFeedback
@@ -296,7 +296,7 @@ SecAirTest6_Begin:
         std     >SecAirTestDelay_HB
         std     >SecAirTestTime_HB
         staa    >SecAirTestStepSaved
-        ldaa    >DSO2NT_DS02DiagnosticCounterInit
+        ldaa    >DSO2NT_DS02DiagnosticCounterInit    ; Secondary air test: time per trim step
         staa    >DiagCounter_DSO2SensorDiagnostics
         bclr    <IPL2,#$10
 L30F7:
@@ -310,7 +310,7 @@ L30F7:
 ;---------------------------------------------------------------------------------------------------
 SecAirTest7_Delay:
         ldx     >SecAirTestDelay_HB
-        cpx     >LCCD5
+        cpx     >LCCD5                               ; Secondary air test: delay before the first trim step
         beq     L3105
         inx
         stx     >SecAirTestDelay_HB
@@ -332,7 +332,7 @@ SecAirTest8_SetTrim:
         oraa    #$04
         staa    >ObdMonStatus_SecondaryAir
         ldaa    <Counter_O2SensorFeedbackCount_Signed
-        suba    >LCCDF
+        suba    >LCCDF                               ; Secondary air test: offset of the first trim value
         bvc     L3121
         tsta
         bpl     L311F
@@ -351,9 +351,9 @@ L3121:
         bra     L313E
 
 L3132:
-        ldaa    >LCCEC
+        ldaa    >LCCEC                               ; Secondary air test: start of the step number
         staa    >SecAirTestStep
-        ldaa    >LCCED
+        ldaa    >LCCED                               ; Secondary air test: start of the try number
         staa    >SecAirTestTries
 L313E:
         inc     >SecAirTestState
@@ -369,7 +369,7 @@ L313E:
 ;---------------------------------------------------------------------------------------------------
 SecAirTest9_Delay:
         ldx     >SecAirTestDelay_HB
-        cpx     >LCCD7
+        cpx     >LCCD7                               ; Secondary air test: delay after a trim step
         bcc     L3155
         inx
         stx     >SecAirTestDelay_HB
@@ -389,10 +389,10 @@ L3155:
 ;---------------------------------------------------------------------------------------------------
 SecAirTest10_WaitRich:
         ldaa    >DownstreamO2Volts
-        cmpa    >LCCD2
+        cmpa    >LCCD2                               ; Secondary air test: downstream sensor rich above
         bls     L317E
         ldd     >SecAirTestTime_HB
-        cpd     >LCCDB
+        cpd     >LCCDB                               ; Secondary air test: time the sensor must stay rich
         bhi     L3182
         addd    #$0001
         std     >SecAirTestTime_HB
@@ -430,7 +430,7 @@ SecAirTest11_NextStep:
         ldaa    >SecAirTestTries
         adda    #$01
         staa    >SecAirTestTries
-        cmpa    >LCCEF
+        cmpa    >LCCEF                               ; Secondary air test: highest number of steps
         bcs     L31AB
         jmp     >L3263
 
@@ -450,15 +450,15 @@ L31AB:
 ;---------------------------------------------------------------------------------------------------
 SecAirTest12_HoldRich:
         ldx     >SecAirTestDelay_HB
-        cpx     >LCCD7
+        cpx     >LCCD7                               ; Secondary air test: delay after a trim step
         bcc     L31D8
         inx
         stx     >SecAirTestDelay_HB
         ldaa    >DownstreamO2Volts
-        cmpa    >LCCD2
+        cmpa    >LCCD2                               ; Secondary air test: downstream sensor rich above
         bls     L31D7
         bclr    <IPL2,#$10
-        ldd     >LCCD7
+        ldd     >LCCD7                               ; Secondary air test: delay after a trim step
         std     >SecAirTestDelay_HB
         bra     L31D8
 
@@ -467,10 +467,10 @@ L31D7:
 
 L31D8:
         ldaa    >DownstreamO2Volts
-        cmpa    >LCCD2
+        cmpa    >LCCD2                               ; Secondary air test: downstream sensor rich above
         bls     L31FD
         ldd     >SecAirTestTime_HB
-        cpd     >LCCF8
+        cpd     >LCCF8                               ; Secondary air test: time the sensor must stay rich on a trim step
         bhi     L3203
         addd    #$0001
         std     >SecAirTestTime_HB
@@ -501,10 +501,10 @@ L3203:
 SecAirTest13_PumpOnWaitLean:
         bclr    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
         ldaa    >DownstreamO2Volts
-        cmpa    >LCCD3
+        cmpa    >LCCD3                               ; Secondary air test: downstream sensor lean below
         bcs     L3221
         ldx     >SecAirTestDelay_HB
-        cpx     >LCCD9
+        cpx     >LCCD9                               ; Secondary air test: longest time to a lean sensor with the pump on
         bcc     L3231
         inx
         stx     >SecAirTestDelay_HB
@@ -551,14 +551,14 @@ SecAirTest14_Pass:
 L3263:
         inc     >SecAirTestRetries
         ldaa    >SecAirTestRetries
-        cmpa    >LCCF2
+        cmpa    >LCCF2                               ; Secondary air test: failed tries before a failed pass
         bcs     L32A0
         ldx     #$0112
         bset    $00,x,#$08
         bset    $00,x,#$40
         bclr    <IPL2,#$10
         ldaa    >SecAirFaultPasses
-        cmpa    >LCCF3
+        cmpa    >LCCF3                               ; Secondary air test: failed passes before the fault
         bcc     L328B
         inca
         staa    >SecAirFaultPasses
@@ -599,7 +599,7 @@ DecrementDSO2SensorDiagnosticCounter_MM:
         bita    #$10
         beq     L32E0
         ldaa    <O2SensorVolts
-        cmpa    >LCCEB
+        cmpa    >LCCEB                               ; Secondary air test: upstream sensor voltage needed for the step
         bcs     L32E0
         ldaa    >DiagCounter_DSO2SensorDiagnostics
         beq     L32C9
@@ -608,12 +608,12 @@ DecrementDSO2SensorDiagnosticCounter_MM:
         bra     L32E0
 
 L32C9:
-        ldaa    >DSO2NT_DS02DiagnosticCounterInit
+        ldaa    >DSO2NT_DS02DiagnosticCounterInit    ; Secondary air test: time per trim step
         staa    >DiagCounter_DSO2SensorDiagnostics
         ldaa    >DiagCounter_DSO2SensorSigned
         cmpa    #$80
         beq     L32E0
-        suba    >LCCE9
+        suba    >LCCE9                               ; Secondary air test: trim step while the downstream sensor stays lean
         bvc     L32DD
         ldaa    #$80
 L32DD:

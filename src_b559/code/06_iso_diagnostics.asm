@@ -666,7 +666,7 @@ L1E3B:
         beq     L1EA7
         cpx     #ObdPid12_SecondaryAir
         bne     L1EA9
-        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     L1EA7
         bra     L1EA9
@@ -1099,7 +1099,7 @@ L2157:
         staa    >IsoRespData2
         ldaa    #$00
         staa    >IsoRespData3
-        ldaa    >LCCC5
+        ldaa    >LCCC5                               ; O2 response monitor: longest test time; also the limit in OBD-II service $05
         staa    >IsoRespData4
         ldx     #$0497
         bra     L21CC
@@ -1126,7 +1126,7 @@ L218D:
         staa    >IsoRespData2
         ldaa    #$00
         staa    >IsoRespData3
-        ldaa    >LCCC5
+        ldaa    >LCCC5                               ; O2 response monitor: longest test time; also the limit in OBD-II service $05
         staa    >IsoRespData4
         ldx     #$0497
         bra     L21CC
@@ -1137,7 +1137,7 @@ L21B0:
         staa    >IsoRespData2
         ldaa    #$00
         staa    >IsoRespData3
-        ldaa    >LCCCA
+        ldaa    >LCCCA                               ; Downstream O2 check: number of failures before the fault
         suba    #$01
         bcc     L21C6
         clra
@@ -1158,7 +1158,7 @@ ObdPid00_Supported:
         staa    >IsoRespData1
         ldaa    #$3E
         staa    >IsoRespData2
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L21E4
         ldaa    #$F8
@@ -1192,9 +1192,9 @@ L21FD:
         oraa    #$80
 L2206:
         staa    >IsoRespData1
-        ldaa    >LB81F
+        ldaa    >LB81F                               ; OBD-II PID $01, second byte: continuous monitors reported as supported
         staa    >IsoRespData2
-        ldaa    >LB820
+        ldaa    >LB820                               ; OBD-II PID $01, third byte: other monitors reported as supported; also the start value
         staa    >IsoRespData3
         ldaa    >ObdMonitorsComplete
         staa    >IsoRespData4

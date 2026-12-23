@@ -44,7 +44,7 @@ LB1DF:
         bita    #$04
         bne     LB215
         ldaa    <AmbientAirTemp                      ; B559 only: EGR temperature gate (battery, or ambient when CONFIG2 bit 5 is set)
-        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
+        ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         bne     LB262
         ldaa    <BatteryTemp
@@ -59,13 +59,13 @@ LB26E:
         bcs     LB256
 LB273:
         ldaa    >StartCoolantTemp
-        cmpa    >EGR27_ExhGasRecircConstFromCoolantTemp ; EGR27 (ExhGasRecircConstFromCoolantTemp)
+        cmpa    >EGR27_ExhGasRecircConstFromCoolantTemp ; EGR27: EGR: coolant at start below which it waits for the closed loop learning
         bcc     LB1F4
         brset   <IPL1,#$10,LB218
         bra     LB213
 
 LB1F4:
-        cmpa    >LCB36
+        cmpa    >LCB36                               ; EGR: coolant at start above which it only needs the closed loop
         bcs     LB1FF
         brset   <BitFlags65,#$10,LB218               ; closed loop (O2 feedback in use)
         bra     LB213
@@ -93,17 +93,17 @@ LB218:
         bne     LB256
         ldab    <BaroPressure
         brset   <OutputDriverBits,#$02,LB227         ; EGR solenoid
-        subb    >EGR26_ExhGasRecircConstFromBaro2    ; EGR26 (ExhGasRecircConstFromBaro2)
+        subb    >EGR26_ExhGasRecircConstFromBaro2    ; EGR26: EGR: vacuum hysteresis
 LB227:
-        subb    >EGR25_ExhGasRecircConstFromBaro1    ; EGR25 (ExhGasRecircConstFromBaro1)
+        subb    >EGR25_ExhGasRecircConstFromBaro1    ; EGR25: EGR: lowest vacuum
         cmpb    <MapValue
         bcs     LB256
         brclr   <BitFlags65,#$80,LB256               ; throttle open (off idle)
-        ldaa    >EGR21_ExhGasRecircConstFromRPM1     ; EGR21 (ExhGasRecircConstFromRPM1)
-        ldab    >EGR23_ExhGasRecircConstFromMAP1     ; EGR23 (ExhGasRecircConstFromMAP1)
+        ldaa    >EGR21_ExhGasRecircConstFromRPM1     ; EGR21: EGR: lowest rpm
+        ldab    >EGR23_ExhGasRecircConstFromMAP1     ; EGR23: EGR: lowest MAP
         brset   <OutputDriverBits,#$02,LB24C         ; EGR solenoid
-        adda    >EGR22_ExhGasRecircConstFromRPM2     ; EGR22 (ExhGasRecircConstFromRPM2)
-        addb    >EGR24_ExhGasRecircConstFromMAP2     ; EGR24 (ExhGasRecircConstFromMAP2)
+        adda    >EGR22_ExhGasRecircConstFromRPM2     ; EGR22: EGR: rpm hysteresis
+        addb    >EGR24_ExhGasRecircConstFromMAP2     ; EGR24: EGR: MAP hysteresis
         cmpa    <EngineRpm_HB
         bcc     LB256
         cmpb    <MapValue
@@ -125,7 +125,7 @@ LB256:
 LB261:
         brclr   <BitFlags66,#$01,LB270
         ldaa    >EgrCamEvents
-        cmpa    >LCB42
+        cmpa    >LCB42                               ; EGR switches on slowly: length of the ramp in cam events
         bcs     LB270
         bclr    <BitFlags66,#$01
 LB270:
@@ -139,7 +139,7 @@ LB275:
 LB27D:
         brset   <BitFlags66,#$01,LB28C
         ldaa    >EgrCamEvents
-        cmpa    >LCB42+1
+        cmpa    >LCB42+1                             ; EGR: events from which the EGR spark correction is active
         bcs     LB28C
         bset    <BitFlags66,#$01
 LB28C:
@@ -186,14 +186,14 @@ LB2BA:
         brset   $00,x,#$04,LB2B7
         ldab    >SecAirWindowFlags
         ldaa    <CoolantTemp
-        cmpa    >LCAB6
+        cmpa    >LCAB6                               ; Secondary air: coolant limit between the two run times
         bhi     LB2D2
         andb    #$FE
-        ldaa    >LCABC
+        ldaa    >LCABC                               ; Secondary air: run time, cold start
         bra     LB2D7
 
 LB2D2:
-        ldaa    >LCABB
+        ldaa    >LCABB                               ; Secondary air: run time, warm start
         orab    #$01
 LB2D7:
         stab    >SecAirWindowFlags
@@ -213,38 +213,38 @@ LB2F0:
         ldab    >SecAirWindowFlags
         bitb    #$08
         bne     LB302
-        cmpa    >LCABE
+        cmpa    >LCABE                               ; Secondary air: MAP below, pump off
         bhi     LB309
         orab    #$08
         bra     LB31D
 
 LB302:
-        cmpa    >LCABE+1
+        cmpa    >LCABE+1                             ; Secondary air: end of that condition
         bls     LB31D
         andb    #$F7
 LB309:
         bitb    #$10
         bne     LB316
-        cmpa    >LCAC0
+        cmpa    >LCAC0                               ; Secondary air: MAP above, pump off
         bcs     LB31D
         orab    #$10
         bra     LB31D
 
 LB316:
-        cmpa    >LCAC0+1
+        cmpa    >LCAC0+1                             ; Secondary air: end of that condition
         bcc     LB31D
         andb    #$EF
 LB31D:
         ldaa    <CoolantTemp
         bitb    #$02
         bne     LB32C
-        cmpa    >LCAB6+1
+        cmpa    >LCAB6+1                             ; Secondary air: coolant below, pump off
         bhi     LB335
         orab    #$02
         bra     LB349
 
 LB32C:
-        cmpa    >LCAB8
+        cmpa    >LCAB8                               ; Secondary air: end of that condition
         bls     LB349
         andb    #$FD
         bra     LB349
@@ -252,26 +252,26 @@ LB32C:
 LB335:
         bitb    #$04
         bne     LB342
-        cmpa    >LCAB8+1
+        cmpa    >LCAB8+1                             ; Secondary air: coolant above, pump off
         bcs     LB349
         orab    #$04
         bra     LB349
 
 LB342:
-        cmpa    >LCABA
+        cmpa    >LCABA                               ; Secondary air: end of that condition
         bcc     LB349
         andb    #$FB
 LB349:
         ldaa    <EngineRpm_HB
         bitb    #$20
         bne     LB358
-        cmpa    >LCAC2
+        cmpa    >LCAC2                               ; Secondary air: rpm below, pump off
         bhi     LB361
         orab    #$20
         bra     LB375
 
 LB358:
-        cmpa    >LCAC2+1
+        cmpa    >LCAC2+1                             ; Secondary air: end of that condition
         bls     LB375
         andb    #$DF
         bra     LB375
@@ -279,13 +279,13 @@ LB358:
 LB361:
         bitb    #$40
         bne     LB36E
-        cmpa    >LCAC4
+        cmpa    >LCAC4                               ; Secondary air: rpm above, pump off
         bcs     LB375
         orab    #$40
         bra     LB375
 
 LB36E:
-        cmpa    >LCAC4+1
+        cmpa    >LCAC4+1                             ; Secondary air: end of that condition
         bcc     LB375
         andb    #$BF
 LB375:
@@ -322,7 +322,7 @@ LB3A8:
         beq     LB3C6
         andb    #$FE
         stab    >SecAirRestartFlag
-        ldaa    >LCABC+1
+        ldaa    >LCABC+1                             ; Secondary air: run time after a restart of the pump
         staa    >SecAirRunTimer
 LB3BE:
         bclr    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)

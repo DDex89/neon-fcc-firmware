@@ -31,14 +31,14 @@ CalculateVariableRevLimit_MM:
         asld
         staa    <Temp0
         ldaa    <BaroPressure
-        ldab    >VarRevLimitBaroFactor
+        ldab    >VarRevLimitBaroFactor               ; Stuck throttle check: part of the barometric pressure that counts as high load
         mul
         adca    #$00
         staa    >VarRevLimitMAPRef
         brset   <b58_IPL1,#$40,JumpTo_VarRevLimitOnNow
         brclr   <b58_IPL1,#$A0,TPSandMAP_OK
         ldaa    <TPSOverMINTHR
-        ldx     #RevLimitFromTPSOverMinThr
+        ldx     #RevLimitFromTPSOverMinThr           ; Rev limit over throttle opening when more air flows than the throttle explains
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >VariableRevLimit
 
@@ -73,20 +73,20 @@ LFC9B:
 TPSandMAP_OK:
         brset   <BitFlags71,#$80,JumpTo_VarRevLimit_Return ; engine not running (stopped or cranking)
         ldaa    <EngineRpm_HB
-        cmpa    >VarRevLimitRPMRef
+        cmpa    >VarRevLimitRPMRef                   ; Stuck throttle check: lowest rpm
         bls     LFC9B
         brset   <BitFlags65,#$80,LFCB9               ; throttle open (off idle)
         ldaa    <MapValue
         cmpa    >VarRevLimitMAPRef
         bls     LFCB9
-        ldaa    >REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4 (MapAbove75PctAndThrLimpin2000)
+        ldaa    >REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit at high load or with a failed throttle sensor: fuel cut
         bra     StoreVariableRevLimit
 
 LFCB9:
         ldaa    #$FF
         brclr   <BitFlags36,#$80,StoreVariableRevLimit
         ldaa    <TPSOverMINTHR
-        ldx     #RevLimitFromTPSOverMinThr
+        ldx     #RevLimitFromTPSOverMinThr           ; Rev limit over throttle opening when more air flows than the throttle explains
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
 
 ;---------------------------------------------------------------------------------------------------
@@ -99,18 +99,18 @@ LFCB9:
 StoreVariableRevLimit:
         staa    >VariableRevLimit
         ldaa    <EngineRpm_HB
-        ldx     #RevLimitFactorFromRPM
+        ldx     #RevLimitFactorFromRPM               ; Stuck throttle check: rpm coordinate of the table LCE21
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <TPSOverMINTHR
-        ldx     #RevLimitFactorFromTPS
+        ldx     #RevLimitFactorFromTPS               ; Stuck throttle check: throttle coordinate of the table LCE21
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
-        ldx     #RevLimitFromRPMandTPS3D
+        ldx     #RevLimitFromRPMandTPS3D             ; Stuck throttle check: highest expected MAP over rpm and throttle
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         psha
         ldaa    <CoolantTemp
-        ldx     #RevLimitFromCoolantTemp
+        ldx     #RevLimitFromCoolantTemp             ; Stuck throttle check: MAP addition over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         aba
@@ -119,7 +119,7 @@ StoreVariableRevLimit:
 LFCF1:
         psha
         ldaa    >AlternatorDutyFiltered
-        ldx     #RevLimitFrom0183
+        ldx     #RevLimitFrom0183                    ; Stuck throttle check: MAP addition over alternator duty
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         aba
@@ -127,12 +127,12 @@ LFCF1:
         ldaa    #$FF
 LFD01:
         brset   <OutputDriverBits,#$01,LFD0C         ; A/C clutch relay
-        adda    >LCE73
+        adda    >LCE73                               ; Stuck throttle check: MAP addition for the A/C
         bcc     LFD0C
         ldaa    #$FF
 LFD0C:
         brclr   <BitFlags68,#$04,LFD17
-        adda    >LCE75
+        adda    >LCE75                               ; Stuck throttle check: MAP addition for the power steering
         bcc     LFD17
         ldaa    #$FF
 LFD17:
@@ -140,10 +140,10 @@ LFD17:
         bcs     LFD39
         brset   <BitFlags65,#$80,LFD34               ; throttle open (off idle)
         ldaa    <Temp0
-        cmpa    >LCE77
+        cmpa    >LCE77                               ; Stuck throttle check, closed throttle: highest speed
         bcc     LFD34
         ldaa    <EngineRpm_HB
-        cmpa    >LCE78
+        cmpa    >LCE78                               ; Stuck throttle check, closed throttle: lowest rpm
         bls     LFD34
         ldaa    <MapValue
         cmpa    >VarRevLimitMAPRef
@@ -153,13 +153,13 @@ LFD34:
         bra     LFD67
 
 LFD39:
-        ldaa    >LCE74
+        ldaa    >LCE74                               ; Stuck throttle check options: bit 7 only with the brake applied, bit 6 start condition
         bita    #$80
         beq     LFD44
         brclr   <SwitchInputs,#$40,LFD67
 LFD44:
         ldaa    >VarRevLimitCounterA
-        cmpa    >LCE76
+        cmpa    >LCE76                               ; Stuck throttle check: passes before it acts
         bcc     LFD52
         inca
         staa    >VarRevLimitCounterA
@@ -168,7 +168,7 @@ LFD44:
 LFD52:
         bset    <BitFlags36,#$80
         ldaa    <TPSOverMINTHR
-        ldx     #RevLimitFromTPSOverMinThr
+        ldx     #RevLimitFromTPSOverMinThr           ; Rev limit over throttle opening when more air flows than the throttle explains
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >VariableRevLimit
         ldy     #ErrBytes_CODE14_a
@@ -177,10 +177,10 @@ LFD67:
         brclr   <BitFlags36,#$80,VarRevLimit_Return
         brset   <BitFlags65,#$80,VarRevLimit_Return  ; throttle open (off idle)
         ldaa    <EngineRpm_HB
-        cmpa    >LCE7A
+        cmpa    >LCE7A                               ; Stuck throttle check ends: closed throttle and rpm below
         bcc     VarRevLimit_Return
         ldaa    >VarRevLimitCounterB
-        cmpa    >LCE7B
+        cmpa    >LCE7B                               ; Stuck throttle check ends: passes in that state
         bcc     TurnOffVariableRevLimit
         inca
         staa    >VarRevLimitCounterB
@@ -216,25 +216,25 @@ TurnOnVariableRevLimitNow:
 
 LFD9F:
         ldaa    <Temp0
-        cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD (CarSpeedForRevLimitWithTBOff)
+        cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD: Speed below which the high-load rev limit applies with a failed throttle senso
         bcc     LFDB8
         ldaa    <MapValue
         cmpa    >VarRevLimitMAPRef
         bls     LFDB8
-        ldaa    >REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4 (MapAbove75PctAndThrLimpin2000)
+        ldaa    >REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit at high load or with a failed throttle sensor: fuel cut
         staa    >VariableRevLimit
         bset    <BitFlags36,#$80
         bra     VarRevLimit_Return
 
 LFDB8:
-        ldaa    >LCE74
+        ldaa    >LCE74                               ; Stuck throttle check options: bit 7 only with the brake applied, bit 6 start condition
         bita    #$80
         beq     LFDC3
         brclr   <SwitchInputs,#$40,TurnOffVariableRevLimit2
 LFDC3:
         brclr   <BitFlags36,#$80,TurnOffVariableRevLimit2
         ldaa    <Temp0
-        ldx     #TABLEcdc6
+        ldx     #TABLEcdc6                           ; Rev limit over vehicle speed with a failed throttle sensor
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >VariableRevLimit
         bra     VarRevLimit_Return

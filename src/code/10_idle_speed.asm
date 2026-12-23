@@ -22,7 +22,7 @@
 ;---------------------------------------------------------------------------------------------------
 CalculateTargetIdleSpeed_MM:
         ldaa    <ChargeTemp
-        cmpa    >LC5D1
+        cmpa    >LC5D1                               ; Normal (lower) idle: intake air temperature below
         bcc     L32EF
         brclr   <BitFlags68,#$04,L32F1
         clr     >TimeSincePowerSteeringLoad
@@ -45,7 +45,7 @@ L3306:
         ldd     $00,x
         cpd     #$FFFF
         beq     L3314
-        cpd     >LC5E4
+        cpd     >LC5E4                               ; Normal idle only after this mileage (EEPROM odometer entry, 8.192 miles per count). $F
         bcc     L331D
 L3314:
         cpx     #$B60E
@@ -56,14 +56,14 @@ L3314:
 
 L331D:
         ldab    >TimeSinceAcOff
-        cmpb    >LC5D4
+        cmpb    >LC5D4                               ; Normal idle: time since the A/C was switched off
         bcs     L336E
         ldab    >TimeSincePowerSteeringLoad
-        cmpb    >LC5D5
+        cmpb    >LC5D5                               ; Normal idle: time since the last power steering load
         bcs     L336E
-        ldaa    >LC5E8
+        ldaa    >LC5E8                               ; Lowest target speed of the high idle, gear engaged
         brset   <BitFlags_GearSwitches,#$08,L3337
-        ldaa    >LC5E9
+        ldaa    >LC5E9                               ; Lowest target speed of the high idle, park or neutral
 L3337:
         adda    #$06
         lsra
@@ -71,7 +71,7 @@ L3337:
         cmpa    <EngineRpm_HB
         bls     L334C
         ldaa    >AlternatorDutyFiltered
-        cmpa    >LC5D9
+        cmpa    >LC5D9                               ; Normal idle: highest alternator duty
         bcc     L334C
         bclr    <BitFlags77,#$10
         bra     L3376
@@ -79,9 +79,9 @@ L3337:
 L334C:
         brset   <BitFlags77,#$10,L336E
         ldaa    <BatteryVolts
-        cmpa    >LC5D8
+        cmpa    >LC5D8                               ; Normal idle: lowest battery voltage
         bcs     L3360
-        adda    >LC5E6
+        adda    >LC5E6                               ; Normal idle: allowed distance of the battery voltage below its target
         bcs     L3370
         cmpa    <TargetBatteryVolts
         bcc     L3370
@@ -97,13 +97,13 @@ L336E:
         bra     L33EF
 
 L3370:
-        ldaa    >LC5D7
+        ldaa    >LC5D7                               ; Idle increase for a weak battery: time
         staa    >IdleUpBatteryTimer
 L3376:
         ldab    <AmbientAirTemp
-        ldaa    >LC5DA
+        ldaa    >LC5DA                               ; High idle: ambient temperature above, switch on
         brclr   <BitFlags77,#$08,L3382
-        ldaa    >LC5DB
+        ldaa    >LC5DB                               ; High idle: ambient temperature above, switch off
 L3382:
         cba
         bls     L338A
@@ -112,9 +112,9 @@ L3382:
 
 L338A:
         bclr    <BitFlags77,#$08
-        ldaa    >LC5DC
+        ldaa    >LC5DC                               ; High idle: ambient temperature below, switch on
         brclr   <BitFlags77,#$04,L3397
-        ldaa    >LC5DD
+        ldaa    >LC5DD                               ; High idle: ambient temperature below, switch off
 L3397:
         cba
         bcc     L339F
@@ -124,9 +124,9 @@ L3397:
 L339F:
         bclr    <BitFlags77,#$04
         ldab    <CoolantTemp
-        ldaa    >LC5DE
+        ldaa    >LC5DE                               ; High idle: coolant limit A, switch on
         brclr   <BitFlags77,#$02,L33AE
-        ldaa    >LC5DF
+        ldaa    >LC5DF                               ; High idle: coolant limit A, switch off
 L33AE:
         cba
         bls     L33B6
@@ -135,9 +135,9 @@ L33AE:
 
 L33B6:
         bclr    <BitFlags77,#$02
-        ldaa    >LC5E0
+        ldaa    >LC5E0                               ; High idle: coolant limit B, switch on
         brclr   <BitFlags77,#$01,L33C3
-        ldaa    >LC5E1
+        ldaa    >LC5E1                               ; High idle: coolant limit B, switch off
 L33C3:
         cba
         bcc     L33CB
@@ -147,16 +147,16 @@ L33C3:
 L33CB:
         bclr    <BitFlags77,#$01
         ldaa    <KeyOnOrEngineRunningTime
-        cmpa    >LC5D3
+        cmpa    >LC5D3                               ; Normal idle: lowest run time
         bcs     L33EF
         ldaa    <BaroPressure
-        cmpa    >LC5E7
+        cmpa    >LC5E7                               ; Normal idle: lowest barometric pressure. $FF = never
         bcs     L33EF
-        ldaa    >LC5E3
+        ldaa    >LC5E3                               ; Normal idle: speed below which it needs no intake temperature check
         cmpa    <VehicleSpeed_HB
         bcc     L33F2
         ldaa    <ChargeTemp
-        cmpa    >LC5D2
+        cmpa    >LC5D2                               ; Normal idle while driving: intake air temperature below
         bcc     L33F2
         bclr    <BitFlags77,#$80
         bra     L33F2
@@ -194,7 +194,7 @@ L3429:
         ldaa    >SystemStatusFlags
         anda    #$7F
         staa    >SystemStatusFlags
-        ldaa    >IDLDEF_TargetIdleSpeedDefault       ; IDLDEF: MP Tune definition lists it at $802D; the code reads it at $C44A.
+        ldaa    >IDLDEF_TargetIdleSpeedDefault       ; IDLDEF: Target idle speed while basic timing is set or the coolant sensor has failed
         brset   <b58_IPL1,#$02,L34B6
         brset   <BitFlags6b,#$20,L34B6
         ldaa    #$30
@@ -204,11 +204,11 @@ L3445:
         ldaa    <CoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         brclr   <BitFlags77,#$80,L346D
-        ldx     #TABLEc5c6
-        ldab    >LC5E8
+        ldx     #TABLEc5c6                           ; Target idle speed over intake air temperature, gear engaged, high idle
+        ldab    >LC5E8                               ; Lowest target speed of the high idle, gear engaged
         brset   <BitFlags_GearSwitches,#$08,L345E
-        ldx     #TABLEc5bb
-        ldab    >LC5E9
+        ldx     #TABLEc5bb                           ; Target idle speed over intake air temperature, park or neutral, high idle
+        ldab    >LC5E9                               ; Lowest target speed of the high idle, park or neutral
 L345E:
         cba
         bhi     L3462
@@ -225,14 +225,14 @@ L346D:
         ldab    >TcmGearByte
         cmpb    #$02
         bne     L347B
-        ldab    >LC5EA
+        ldab    >LC5EA                               ; Lowest target speed when the transmission controller reports state 2
         cba
         bhi     L347B
         tba
 L347B:
         staa    <Temp0
         ldaa    <KeyOnOrEngineRunningTime
-        ldx     #TIMED2_AISDecelBaseAirflowCurveOffset2 ; TIMED2 (DecelAisBaseAirflowCurveOffset_FromTime2)
+        ldx     #TIMED2_AISDecelBaseAirflowCurveOffset2 ; TIMED2: Target idle speed: addition over run time after a start
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcc     L348B
@@ -245,7 +245,7 @@ L348B:
         ldab    >TcmLoadByte
         andb    #$7F
         bne     L34A5
-        ldab    >LC5EB
+        ldab    >LC5EB                               ; Lowest target speed when the transmission controller asks for load idle
         cba
         bhi     L34B8
         stab    <Temp0
@@ -268,18 +268,18 @@ L34B8:
         ldaa    <Temp0
         brclr   <BitFlags66,#$08,L34E2
         ldab    <Counter_MainLoop
-        andb    >DECAIS_RollingAisUpdateRate_01_03_07_0f_1f_3f_7f_ff ; DECAIS (RollingAisUpdateRate_01_03_07_0f_1f_3f_7f_ff)
+        andb    >DECAIS_RollingAisUpdateRate_01_03_07_0f_1f_3f_7f_ff ; DECAIS: Rolling idle: rate of that step (main loop mask)
         bne     L3500
-        adda    >LC886
+        adda    >LC886                               ; Rolling idle: target offset, high idle
         brset   <BitFlags77,#$80,L34D1
         ldaa    <Temp0
-        adda    >LC887
+        adda    >LC887                               ; Rolling idle: target offset, normal idle
 L34D1:
         staa    <Temp0
         ldd     <TargetIdleSpeedHB
         asld
         asld
-        suba    >ISPDCY_RollingAisDecay              ; ISPDCY (RollingAisDecay)
+        suba    >ISPDCY_RollingAisDecay              ; ISPDCY: Rolling idle: step by which the target speed falls
         bcs     L34E0
         cmpa    <Temp0
         bcc     L34E2
@@ -345,14 +345,14 @@ ControlAIS_MM:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <BaroAISComp
         ldaa    <EngineRpm_HB
-        ldx     #RPMTHS_RPMThresholdForIdleControl   ; RPMTHS: AISPos from RPM
+        ldx     #RPMTHS_RPMThresholdForIdleControl   ; RPMTHS: Rpm coordinate of the alternator load table LC7AF
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
         ldaa    >AlternatorLoadFiltered
-        ldx     #TABLEcff4
+        ldx     #TABLEcff4                           ; Alternator duty coordinate of the table LC7AF
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp1
-        ldx     #TABLEc7af
+        ldx     #TABLEc7af                           ; Alternator load steps over alternator duty and rpm
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    >AisAlternatorLoadSteps
         ldaa    <ATMOffset
@@ -363,7 +363,7 @@ ControlAIS_MM:
         ldab    <AISSubIndex
         brclr   <BitFlags71,#$80,L355D               ; engine not running (stopped or cranking)
         ldaa    <EngineRpm_HB
-        cmpa    >BYTEc581
+        cmpa    >BYTEc581                            ; Idle valve: rpm below which the engine counts as cranking
         bcc     L3557
         andb    #$F0
         bra     L3565
@@ -429,12 +429,12 @@ AisState_Unused:
 AisState0_EngineStopped:
         brset   <BitFlags71,#$80,L35A5               ; engine not running (stopped or cranking)
         ldaa    <EngineRpm_HB
-        cmpa    >BYTEc581
+        cmpa    >BYTEc581                            ; Idle valve: rpm below which the engine counts as cranking
         bcs     L35A8
 L35A5:
         inc     >AISSubIndex
 L35A8:
-        ldaa    >BYTEc580
+        ldaa    >BYTEc580                            ; Idle valve position at key-on, engine stopped
         bra     L35C6
 
 
@@ -475,10 +475,10 @@ AisPosition_ScaleAndStore:
         bcc     L35D8
         ldaa    #$FF
 L35D8:
-        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
         bcs     L35E0
 L35DD:
-        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
 L35E0:
         staa    <DesiredNewAisPosition
         bclr    <BitFlags6a,#$02
@@ -678,7 +678,7 @@ L371A:
 ; Called from: AisState12_ThrottleOpen, AisState4_ThrottleOpen
 ;---------------------------------------------------------------------------------------------------
 AIS_Init00DF:
-        ldaa    >LC83D
+        ldaa    >LC83D                               ; Delay before the idle valve follows MAP during deceleration
         staa    >AisMapFollowDelay
         bset    <BitFlags6D,#$01
         rts
@@ -695,14 +695,14 @@ AIS_Init00DF:
 ;---------------------------------------------------------------------------------------------------
 CalculateAisOpenThrottlePosition:
         ldaa    <VehicleSpeed_HB
-        ldx     #MPHPOS_AisPosition_FromSpeed        ; MPHPOS: AisPosition FromSpeed
+        ldx     #MPHPOS_AisPosition_FromSpeed        ; MPHPOS: Vehicle speed coordinate of the open-throttle idle valve table
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldaa    <EngineRpm_HB
-        ldx     #RPMPOS_AisPosition_FromRpm          ; RPMPOS: AIS Position from RPMs
+        ldx     #RPMPOS_AisPosition_FromRpm          ; RPMPOS: Rpm coordinate of the open-throttle idle valve table and the driveline shock t
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp0
-        ldx     #TABLEc690
+        ldx     #TABLEc690                           ; Open throttle: idle valve position over vehicle speed and rpm
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    <Temp0
         ldaa    <CoolantTemp
@@ -720,7 +720,7 @@ L374F:
         staa    <Temp0
 L375D:
         ldaa    >AisAlternatorLoadSteps
-        ldx     #TABLEc7a0
+        ldx     #TABLEc7a0                           ; Idle valve steps over the alternator load steps
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L37C3
@@ -730,15 +730,15 @@ L375D:
         beq     L3795
         ldaa    <AISACCompensation
         ldab    <CoolantTemp
-        cmpb    >ACTMP_Use_ACCTBL_WhenTempAboveThisElseUse_ACPOS ; ACTMP (Use_ACCTBL_WhenTempAboveThisElseUse_ACPOS)
+        cmpb    >ACTMP_Use_ACCTBL_WhenTempAboveThisElseUse_ACPOS ; ACTMP: Open throttle: coolant above which the A/C steps come from the speed curve LC6A
         bcs     L378F
         ldaa    <VehicleSpeedScaled
-        ldx     #ACCTBL_ACOffIdleDelta_FromSpeed     ; ACCTBL (ACOffIdleDelta_FromSpeed)
+        ldx     #ACCTBL_ACOffIdleDelta_FromSpeed     ; ACCTBL: Open throttle: idle valve steps for the A/C over vehicle speed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <AisLoadFlagsApplied
         bitb    #$20
         bne     L378F
-        ldab    >PERKCK_AcClutchAisAdjustmentConstant ; PERKCK (AcClutchAisAdjustmentConstant)
+        ldab    >PERKCK_AcClutchAisAdjustmentConstant ; PERKCK: Open throttle: part of the A/C steps while the clutch is still off
         mul
         adca    #$00
 L378F:
@@ -747,7 +747,7 @@ L378F:
         staa    <Temp0
 L3795:
         ldaa    <KeyOnOrEngineRunningTime
-        ldx     #ADDAIS_AISAddedFromTimeEngRunning   ; ADDAIS (AISAddedFromTimeEngRunning)
+        ldx     #ADDAIS_AISAddedFromTimeEngRunning   ; ADDAIS: Open throttle: idle valve steps over run time after a start
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L37C3
@@ -773,16 +773,16 @@ AisOpenThrottle_ScaleAndStore:
         bcc     L37BE
         ldaa    #$FF
 L37BE:
-        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
         bcs     L37C6
 L37C3:
-        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
 L37C6:
         brset   <BitFlags68,#$20,L37D8
         cmpa    <DesiredNewAisPosition
         bcc     L37DB
         ldab    <Counter_MainLoop
-        bitb    >DLYOF1_UpdateRateOffIdleWhenAisClosing ; DLYOF1 (UpdateRateOffIdleWhenAisClosing)
+        bitb    >DLYOF1_UpdateRateOffIdleWhenAisClosing ; DLYOF1: Open throttle: closing rate of the idle valve (main loop mask)
         bne     L37DD
         ldaa    <DesiredNewAisPosition
         deca
@@ -847,7 +847,7 @@ BYTE3824:
 ; AIS load step getter: fan relay A switches on, throttle open (LC773). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanA_On:
-        ldaa    >LC773
+        ldaa    >LC773                               ; Throttle open: steps for fan relay A on
         rts
 
 
@@ -857,7 +857,7 @@ AisLoadStep_FanA_On:
 ; AIS load step getter: both fan relays switch on, throttle open (LC775). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanAB_On:
-        ldaa    >LC775
+        ldaa    >LC775                               ; Throttle open: steps for both fan relays on
         rts
 
 
@@ -867,7 +867,7 @@ AisLoadStep_FanAB_On:
 ; AIS load step getter: fan relay B switches on, throttle open (LC774). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanB_On:
-        ldaa    >LC774
+        ldaa    >LC774                               ; Throttle open: steps for fan relay B on
         rts
 
 
@@ -890,9 +890,9 @@ AisLoadStep_Zero:
 AisLoadStep_BySpeed:
         pshx
         ldaa    <VehicleSpeedScaled
-        ldx     #ACCTBL_ACOffIdleDelta_FromSpeed     ; ACCTBL (ACOffIdleDelta_FromSpeed)
+        ldx     #ACCTBL_ACOffIdleDelta_FromSpeed     ; ACCTBL: Open throttle: idle valve steps for the A/C over vehicle speed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        ldab    >OFFPER2_AisInstantlyClosesWhenAcDisengages2 ; OFFPER2 (AisInstantlyClosesWhenAcDisengages2)
+        ldab    >OFFPER2_AisInstantlyClosesWhenAcDisengages2 ; OFFPER2: Part of the A/C steps taken back at once when the clutch opens
         mul
 
 ;---------------------------------------------------------------------------------------------------
@@ -919,7 +919,7 @@ L3856:
 ; AIS load step getter: fans switch off, throttle open (LC778). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanOff_C778:
-        ldaa    >LC778
+        ldaa    >LC778                               ; Throttle open: steps for fan off, first stage
         rts
 
 
@@ -929,7 +929,7 @@ AisLoadStep_FanOff_C778:
 ; AIS load step getter: fans switch off, throttle open (LC777). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanOff_C777:
-        ldaa    >LC777
+        ldaa    >LC777                               ; Throttle open: steps for fan off, second stage
         rts
 
 
@@ -939,7 +939,7 @@ AisLoadStep_FanOff_C777:
 ; AIS load step getter: fan goes from the high to the low stage, throttle open (LC776). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanDown_C776:
-        ldaa    >LC776
+        ldaa    >LC776                               ; Throttle open: steps from the high to the low fan stage
         rts
 
 
@@ -1039,7 +1039,7 @@ L38FD:
         ldaa    <BitFlags68
         anda    #$04
         ldab    <EngineRpm_HB
-        cmpb    >LC77C
+        cmpb    >LC77C                               ; Load steps are given at once below this rpm
         bcc     L3910
         ldx     #L3DA9
         jsr     >AdjustAISPosition_A                 ; Applies one AIS load-step record (X): adds the step returned by the record's getter.
@@ -1121,10 +1121,10 @@ DecideToUseDecelFuelCut:
         brset   <b58_IPL1,#$40,L39BD
         brset   <BitFlags_GearSwitches,#$08,L39BD
         ldaa    <KeyOnOrEngineRunningTime
-        cmpa    >DCLMER_MinTimeEngineRunningForDecelFuelShutoff ; DCLMER (MinTimeEngineRunningForDecelFuelShutoff)
+        cmpa    >DCLMER_MinTimeEngineRunningForDecelFuelShutoff ; DCLMER: Automatic deceleration cut at idle switch: lowest run time
         bls     L39BD
         ldaa    <CoolantTemp
-        cmpa    >DCLMCT_MinCoolantTempForDecelFuelShutoff ; DCLMCT (MinCoolantTempForDecelFuelShutoff)
+        cmpa    >DCLMCT_MinCoolantTempForDecelFuelShutoff ; DCLMCT: Automatic deceleration cut at idle switch: lowest coolant temperature
         bls     L39BD
         ldd     <EngineRpm_HB
         subd    <TargetIdleSpeedHB
@@ -1141,11 +1141,11 @@ L39BD:
 L39C2:
         cmpa    >DCLRPH_EngineRPMLimitForDecelFuelShutoffHigh ; DCLRPH: High RPM to activate decel fuel shutoff. Should be lower than shutoff
         bls     L39DE
-        ldaa    >LC5D6
+        ldaa    >LC5D6                               ; Options: bit 2 O2 processing at idle, bit 3 no A/C clutch cut on deceleration
         bita    #$08
         bne     L39D8
         brclr   <OutputDriverBits,#$01,L39DB         ; A/C clutch relay
-        ldaa    >BYTEc57f
+        ldaa    >BYTEc57f                            ; A/C clutch delay after the closed-throttle cut
         staa    >AcClutchOnDelay
 L39D8:
         bset    <BitFlags6a,#$02
@@ -1168,11 +1168,11 @@ CalculateAisPosition1:
         lsra
         lsra
         brclr   <BitFlags77,#$80,L39EC
-        adda    >DANOM_Base_nominalCal               ; DANOM (Base_nominalCal)
+        adda    >DANOM_Base_nominalCal               ; DANOM: Idle air base value, high idle
         bra     L39EF
 
 L39EC:
-        adda    >DANOM2_Base_nominalCal2             ; DANOM2 (Base_nominalCal2)
+        adda    >DANOM2_Base_nominalCal2             ; DANOM2: Idle air base value, normal idle
 L39EF:
         bcc     L39F3
         ldaa    #$FF
@@ -1233,17 +1233,17 @@ L3A1F:
 IdleAirLearning_ClosedThrottle:
         ldab    <Timer_CountdownFromStartRunForAisFeedback
         bne     L3A8A
-        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
+        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bitb    #$20
         beq     L3A2F
         brclr   <SwitchInputs,#$20,L3A8A
 L3A2F:
         brset   <BitFlags66,#$08,L3A8A
         ldab    <KeyOnOrEngineRunningTime
-        cmpb    >DCALTM_DacalInhibitTimeAfterStartup ; DCALTM (DacalInhibitTimeAfterStartup)
+        cmpb    >DCALTM_DacalInhibitTimeAfterStartup ; DCALTM: Idle air learning: lowest run time
         bcs     L3A8A
         ldab    <CoolantTemp
-        cmpb    >DATHOT_EngineTempToStartCalibratingDacal ; DATHOT (EngineTempToStartCalibratingDacal)
+        cmpb    >DATHOT_EngineTempToStartCalibratingDacal ; DATHOT: Idle air learning: lowest coolant temperature
         bls     L3A8A
         ldd     <EngineRpm_HB
         subd    <TargetIdleSpeedHB
@@ -1252,26 +1252,26 @@ L3A2F:
         comb
 L3A49:
         asld
-        cmpa    >DADRPM_DeltaRpmFromIdleSpeedForDacalUpdate ; DADRPM (DeltaRpmFromIdleSpeedForDacalUpdate)
+        cmpa    >DADRPM_DeltaRpmFromIdleSpeedForDacalUpdate ; DADRPM: Idle air learning: largest rpm error
         bcc     L3A8A
         ldaa    <AisLoadFlagsRequested
         anda    <AisLoadFlagsApplied
         bita    #$20
         beq     L3A8C
         ldab    <Counter_AISACCompensation
-        cmpb    >LC765
+        cmpb    >LC765                               ; Learning of the A/C step: time the compressor must run (x 32 loops)
         bcs     L3A8A
         ldaa    <Counter_MainLoop
-        bita    >DCALRT_DacalUpdateRate01_03_07_0f_1f_3f_7f_ff ; DCALRT (DacalUpdateRate01_03_07_0f_1f_3f_7f_ff)
+        bita    >DCALRT_DacalUpdateRate01_03_07_0f_1f_3f_7f_ff ; DCALRT: Learning rate of the A/C step (main loop mask)
         bne     L3A8A
         brclr   <BitFlags77,#$80,L3A8A
         ldaa    >AisAlternatorLoadSteps
-        ldx     #TABLEc7a0
+        ldx     #TABLEc7a0                           ; Idle valve steps over the alternator load steps
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <DesiredNewAisPosition
         sba
         bcs     L3A7C
-        suba    >LC88D
+        suba    >LC88D                               ; Reference valve position for learning, high idle
         bcc     L3A7D
 L3A7C:
         clra
@@ -1296,7 +1296,7 @@ L3A8C:
         bita    #$20
         bne     L3AF7
         ldaa    <Counter_MainLoop
-        bita    >LC892
+        bita    >LC892                               ; Learning rate of the idle air value (main loop mask)
         bne     L3AAC
         ldab    <Timer_DacalCountdown
         ldaa    <MAPReferenceValueAIS
@@ -1322,11 +1322,11 @@ L3AAC:
         bne     L3AF7
         ldab    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: AIS: Position electronics thinks motor is (at idle)
         brclr   <BitFlags77,#$80,L3ACA
-        ldab    >LC88D
+        ldab    >LC88D                               ; Reference valve position for learning, high idle
 L3ACA:
         stab    <Temp0
         ldaa    >AisAlternatorLoadSteps
-        ldx     #TABLEc7a0
+        ldx     #TABLEc7a0                           ; Idle valve steps over the alternator load steps
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         tab
@@ -1335,7 +1335,7 @@ L3ACA:
         oraa    <AisLoadFlagsApplied
         bita    #$10
         beq     L3AE9
-        addb    >AISINC_AISPOSIncrementForSW2b7      ; AISINC (AISPOSIncrementForSW2b7)
+        addb    >AISINC_AISPOSIncrementForSW2b7      ; AISINC: Power steering load: addition to the reference valve position during learning
         bcc     L3AE9
 L3AE7:
         ldab    #$FF
@@ -1447,9 +1447,9 @@ L3B6D:
         adda    #$40
 L3B73:
         staa    >IdleRpmErrorIndex
-        ldx     #TABLEc6cd                           ; AMBAIS (AmbientTempAISCompensation)
+        ldx     #TABLEc6cd                           ; Idle control: error term over rpm error, park or neutral
         brclr   <BitFlags_GearSwitches,#$08,L3B80
-        ldx     #TABLEc6ec                           ; AMBAIS (AmbientTempAISCompensation)
+        ldx     #TABLEc6ec                           ; Idle control: error term over rpm error, gear engaged
 L3B80:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >IdleRpmErrorTerm
@@ -1460,7 +1460,7 @@ L3B8D:
         brset   <BitFlags76,#$10,L3BA2
         brset   <BitFlags76,#$08,L3BA5
         ldy     >IdleRpmChangeScaled_HB
-        ldaa    >LC6CC                               ; AMBAIS (AmbientTempAISCompensation)
+        ldaa    >LC6CC                               ; Idle control: filter weight of the rpm change, 0 = no filter
         bne     L3BB7
         xgdy
         bra     L3BCC
@@ -1483,7 +1483,7 @@ L3BB7:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         sty     <Temp0
         ldy     >IdleRpmChangeFiltered_HB
-        ldaa    >LC6CC                               ; AMBAIS (AmbientTempAISCompensation)
+        ldaa    >LC6CC                               ; Idle control: filter weight of the rpm change, 0 = no filter
         nega
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         xgdy
@@ -1552,11 +1552,11 @@ L3C2E:
         adda    #$80
         staa    >IdleRpmIntegral
         ldaa    <MapValue
-        ldx     #TABLEc71a
+        ldx     #TABLEc71a                           ; Idle control: threshold of the summed error over MAP
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldaa    <CoolantTemp
-        ldx     #TABLEc70b
+        ldx     #TABLEc70b                           ; Idle control: threshold of the summed error over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         addb    <Temp0
         bcs     L3C4D
@@ -1576,11 +1576,11 @@ L3C57:
         staa    >IdleRpmIntegral
         ldaa    >EngineIdleIncrDecrBit7
         bpl     L3CCD
-        ldx     #TABLEc747
+        ldx     #TABLEc747                           ; Idle control, closing: steps over the control value
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldaa    >IdleRpmErrorIndex
-        ldx     #TABLEc756
+        ldx     #TABLEc756                           ; Idle control, closing: factor over rpm error
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp0
         mul
@@ -1590,10 +1590,10 @@ L3C57:
         ldab    <VehicleSpeed_HB
         bne     L3CBC
         ldab    <CoolantTemp
-        cmpb    >LB9D2
+        cmpb    >LB9D2                               ; Idle: coolant above which the valve step rest is given to the spark
         bls     L3CBC
         ldab    >IdleStepResidue
-        subb    >LB9AA
+        subb    >LB9AA                               ; Idle: spark taken back for a downward idle error, curve over the rest of the valve ste
         bvc     L3C9C
         tstb
         bpl     L3C9A
@@ -1608,13 +1608,13 @@ L3C9C:
         bpl     L3CA2
         negb
 L3CA2:
-        cmpb    >LB9D0
+        cmpb    >LB9D0                               ; Idle: largest spark change per cylinder event from the valve step rest
         bhi     L3CAB
         ldab    <Temp1
         bra     L3CB7
 
 L3CAB:
-        ldab    >LB9D1
+        ldab    >LB9D1                               ; Idle: valve steps taken when the spark correction is at its limit
         pshb
         ldab    <DesiredNewAisPosition
         beq     L3CB6
@@ -1640,11 +1640,11 @@ L3CCB:
         bra     L3D39
 
 L3CCD:
-        ldx     #TABLEc729
+        ldx     #TABLEc729                           ; Idle control, opening: steps over the control value
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldaa    >IdleRpmErrorIndex
-        ldx     #TABLEc738
+        ldx     #TABLEc738                           ; Idle control, opening: factor over rpm error
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp0
         mul
@@ -1654,10 +1654,10 @@ L3CCD:
         ldab    <VehicleSpeed_HB
         bne     L3D28
         ldab    <CoolantTemp
-        cmpb    >LB9D2
+        cmpb    >LB9D2                               ; Idle: coolant above which the valve step rest is given to the spark
         bls     L3D28
         ldab    >IdleStepResidue
-        addb    >LB9BD
+        addb    >LB9BD                               ; Idle: spark added for an upward idle error, curve over the rest of the valve step
         bvc     L3D05
         tstb
         bpl     L3D03
@@ -1672,13 +1672,13 @@ L3D05:
         bpl     L3D0B
         negb
 L3D0B:
-        cmpb    >LB9D0
+        cmpb    >LB9D0                               ; Idle: largest spark change per cylinder event from the valve step rest
         bhi     L3D14
         ldab    <Temp1
         bra     L3D23
 
 L3D14:
-        ldab    >LB9D1
+        ldab    >LB9D1                               ; Idle: valve steps taken when the spark correction is at its limit
         negb
         pshb
         ldab    <DesiredNewAisPosition
@@ -1696,10 +1696,10 @@ L3D28:
 L3D2B:
         adda    <DesiredNewAisPosition
         bcs     L3D34
-        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
         bls     L3D37
 L3D34:
-        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
 L3D37:
         staa    <DesiredNewAisPosition
 L3D39:
@@ -1717,7 +1717,7 @@ L3D55:
         brset   <OutputDriverBits,#$01,L3D69         ; A/C clutch relay
         staa    <Temp0
         ldaa    <AISACCompensation
-        ldx     #TABLEc77d
+        ldx     #TABLEc77d                           ; Throttle closed: A/C steps over the learned value AISACCompensation
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcc     L3D69
@@ -1726,13 +1726,13 @@ L3D67:
 L3D69:
         staa    <Temp0
         brclr   <BitFlags68,#$04,L3D78
-        adda    >LC77A
+        adda    >LC77A                               ; Throttle closed: steps for power steering load on
         bcc     L3D76
         ldaa    #$FF
 L3D76:
         staa    <Temp0
 L3D78:
-        adda    >LC884
+        adda    >LC884                               ; Rolling idle: highest valve position above the reference
         bcs     L3D8E
         ldab    <BaroAISComp
         beq     L3D8A
@@ -1746,7 +1746,7 @@ L3D8A:
         bcs     L3DA6
 L3D8E:
         ldaa    <Temp0
-        suba    >LC885
+        suba    >LC885                               ; Rolling idle: lowest valve position below the reference
         bcs     L3DA8
 
 ;---------------------------------------------------------------------------------------------------
@@ -1862,7 +1862,7 @@ L3E1F:
 ; AIS load step getter: power steering load on, throttle closed (LC77A). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_PowerSteeringOn:
-        ldaa    >LC77A
+        ldaa    >LC77A                               ; Throttle closed: steps for power steering load on
         rts
 
 
@@ -1872,7 +1872,7 @@ AisLoadStep_PowerSteeringOn:
 ; AIS load step getter: power steering load off, throttle closed (LC77B). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_PowerSteeringOff:
-        ldaa    >LC77B
+        ldaa    >LC77B                               ; Throttle closed: steps for power steering load off
         rts
 
 
@@ -1882,7 +1882,7 @@ AisLoadStep_PowerSteeringOff:
 ; AIS load step getter: fan relay A switches on, throttle closed (LC76D). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanA_On_Closed:
-        ldaa    >LC76D
+        ldaa    >LC76D                               ; Throttle closed: steps for fan relay A on
         rts
 
 
@@ -1892,7 +1892,7 @@ AisLoadStep_FanA_On_Closed:
 ; AIS load step getter: both fan relays switch on, throttle closed (LC76F). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanAB_On_Closed:
-        ldaa    >LC76F
+        ldaa    >LC76F                               ; Throttle closed: steps for both fan relays on
         rts
 
 
@@ -1902,7 +1902,7 @@ AisLoadStep_FanAB_On_Closed:
 ; AIS load step getter: fan relay B switches on, throttle closed (LC76E). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanB_On_Closed:
-        ldaa    >LC76E
+        ldaa    >LC76E                               ; Throttle closed: steps for fan relay B on
         rts
 
 
@@ -1915,7 +1915,7 @@ AisLoadStep_FanB_On_Closed:
 AisLoadStep_AcOn:
         pshx
         ldaa    <AISACCompensation
-        ldx     #TABLEc77d
+        ldx     #TABLEc77d                           ; Throttle closed: A/C steps over the learned value AISACCompensation
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <BaroAISComp
         beq     L3E4C
@@ -1938,13 +1938,13 @@ L3E4C:
 AisLoadStep_AcOff:
         pshx
         ldaa    <AISACCompensation
-        ldx     #$C78C
-        ldab    >LC83A
+        ldx     #$C78C                               ; Throttle closed: A/C off steps over the learned value
+        ldab    >LC83A                               ; MAP below which the deceleration control is held
         cmpb    <MAPReferenceValueAIS
         bls     L3E62
         cmpb    <MapValue
         bls     L3E62
-        ldx     #TABLEc77d
+        ldx     #TABLEc77d                           ; Throttle closed: A/C steps over the learned value AISACCompensation
 L3E62:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <BaroAISComp
@@ -1965,7 +1965,7 @@ L3E72:
 ; AIS load step getter: fans switch off, throttle closed (LC772). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanOff_C772:
-        ldaa    >LC772
+        ldaa    >LC772                               ; Throttle closed: steps for fan off, first stage
         rts
 
 
@@ -1975,7 +1975,7 @@ AisLoadStep_FanOff_C772:
 ; AIS load step getter: fans switch off, throttle closed (LC771). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanOff_C771:
-        ldaa    >LC771
+        ldaa    >LC771                               ; Throttle closed: steps for fan off, second stage
         rts
 
 
@@ -1986,7 +1986,7 @@ AisLoadStep_FanOff_C771:
 ; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanDown_C770:
-        ldaa    >LC770
+        ldaa    >LC770                               ; Throttle closed: steps from the high to the low fan stage
         rts
 
 
@@ -1999,7 +1999,7 @@ AisLoadStep_FanDown_C770:
 AisLoadStep_GearOn:
         pshx
         ldaa    <CoolantTemp
-        ldx     #TABLEc628                           ; ADCINT (AdvanceDownCoutnerInitial)
+        ldx     #TABLEc628                           ; Idle valve steps added for an engaged gear, over coolant
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <BaroAISComp
         beq     L3E96
@@ -2021,7 +2021,7 @@ L3E96:
 AisLoadStep_GearOff:
         pshx
         ldaa    <CoolantTemp
-        ldx     #TABLEc619                           ; ADCINT (AdvanceDownCoutnerInitial)
+        ldx     #TABLEc619                           ; Idle valve steps taken back in park or neutral, over coolant
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         nega
         ldab    <BaroAISComp
@@ -2137,7 +2137,7 @@ L3F39:
         ldaa    <BitFlags68
         anda    #$04
         ldab    <EngineRpm_HB
-        cmpb    >LC77C
+        cmpb    >LC77C                               ; Load steps are given at once below this rpm
         bcc     L3F52
         ldx     #L3DA9
         jsr     >AdjustAISPosition_A                 ; Applies one AIS load-step record (X): adds the step returned by the record's getter.
@@ -2209,27 +2209,27 @@ CalculateDecelMapReference:
         ldab    >TcmLoadByte
         andb    #$80
         beq     L3FD0
-        adda    >LC7DC
+        adda    >LC7DC                               ; Idle air base value when the transmission controller reports load
         bra     L3FDC
 
 L3FD0:
         brclr   <BitFlags77,#$80,L3FD9
-        adda    >DANOM_Base_nominalCal               ; DANOM (Base_nominalCal)
+        adda    >DANOM_Base_nominalCal               ; DANOM: Idle air base value, high idle
         bra     L3FDC
 
 L3FD9:
-        adda    >DANOM2_Base_nominalCal2             ; DANOM2 (Base_nominalCal2)
+        adda    >DANOM2_Base_nominalCal2             ; DANOM2: Idle air base value, normal idle
 L3FDC:
         bcs     L4019
         staa    <Temp0
         ldaa    <KeyOnOrEngineRunningTime
-        ldx     #TIMEDC_AISDecelBaseAirflowCurveOffset ; TIMEDC (DecelAisBaseAirflowCurveOffset_FromTime)
+        ldx     #TIMEDC_AISDecelBaseAirflowCurveOffset ; TIMEDC: Deceleration MAP reference: addition over run time after a start
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L4019
         staa    <Temp0
         ldaa    <CoolantTemp
-        ldx     #TEMPDC_AISDecel_FromTemp            ; TEMPDC (DecelAis_FromTemp)
+        ldx     #TEMPDC_AISDecel_FromTemp            ; TEMPDC: Deceleration MAP reference: addition over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L4019
@@ -2239,14 +2239,14 @@ L3FDC:
         beq     L4010
         staa    <Temp0
         ldaa    <AISACCompensation
-        ldx     #DAACF_ACFactorDeltaFromBase         ; DAACF (ACFactorDeltaFromBase)
+        ldx     #DAACF_ACFactorDeltaFromBase         ; DAACF: Deceleration MAP reference: addition for the A/C
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L4019
 L4010:
         bitb    #$10
         beq     L401B
-        adda    >LC7DA                               ; DAACF (ACFactorDeltaFromBase)
+        adda    >LC7DA                               ; Deceleration MAP reference: addition for the power steering load
         bcc     L401B
 L4019:
         ldaa    #$FF
@@ -2282,9 +2282,9 @@ L401B:
 L4056:
         ldaa    #$FF
 L4058:
-        cmpa    >DCLMIN_MinLimitOnDecelAisControlledMap ; DCLMIN (MinLimitOnDecelAisControlledMap)
+        cmpa    >DCLMIN_MinLimitOnDecelAisControlledMap ; DCLMIN: Lowest MAP reference during deceleration
         bcc     L4060
-        ldaa    >DCLMIN_MinLimitOnDecelAisControlledMap ; DCLMIN (MinLimitOnDecelAisControlledMap)
+        ldaa    >DCLMIN_MinLimitOnDecelAisControlledMap ; DCLMIN: Lowest MAP reference during deceleration
 L4060:
         staa    <MAPReferenceValueAIS
         rts
@@ -2305,27 +2305,27 @@ CalculateAisPosition2:
         ldab    >TcmLoadByte
         andb    #$80
         beq     L4073
-        adda    >LC7DC
+        adda    >LC7DC                               ; Idle air base value when the transmission controller reports load
         bra     L407F
 
 L4073:
         brclr   <BitFlags77,#$80,L407C
-        adda    >DANOM_Base_nominalCal               ; DANOM (Base_nominalCal)
+        adda    >DANOM_Base_nominalCal               ; DANOM: Idle air base value, high idle
         bra     L407F
 
 L407C:
-        adda    >DANOM2_Base_nominalCal2             ; DANOM2 (Base_nominalCal2)
+        adda    >DANOM2_Base_nominalCal2             ; DANOM2: Idle air base value, normal idle
 L407F:
         bcs     L409D
         staa    <Temp0
         ldaa    <KeyOnOrEngineRunningTime
-        ldx     #TIMEDC_AISDecelBaseAirflowCurveOffset ; TIMEDC (DecelAisBaseAirflowCurveOffset_FromTime)
+        ldx     #TIMEDC_AISDecelBaseAirflowCurveOffset ; TIMEDC: Deceleration MAP reference: addition over run time after a start
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L409D
         staa    <Temp0
         ldaa    <CoolantTemp
-        ldx     #TEMPDC_AISDecel_FromTemp            ; TEMPDC (DecelAis_FromTemp)
+        ldx     #TEMPDC_AISDecel_FromTemp            ; TEMPDC: Deceleration MAP reference: addition over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcc     L409F
@@ -2340,9 +2340,9 @@ L409F:
         bcs     L40BC
         staa    <Temp0
         ldaa    <EngineRpm_HB
-        ldx     #TABLEcbee
+        ldx     #TABLEcbee                           ; Lowest MAP during deceleration over rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        suba    >LCBE5
+        suba    >LCBE5                               ; Deceleration MAP limit: offset below the table LCBE8
         bcc     L40B8
         clra
 L40B8:
@@ -2351,9 +2351,9 @@ L40B8:
 L40BC:
         ldaa    #$FF
 L40BE:
-        cmpa    >DCLMIN_MinLimitOnDecelAisControlledMap ; DCLMIN (MinLimitOnDecelAisControlledMap)
+        cmpa    >DCLMIN_MinLimitOnDecelAisControlledMap ; DCLMIN: Lowest MAP reference during deceleration
         bcc     L40C6
-        ldaa    >DCLMIN_MinLimitOnDecelAisControlledMap ; DCLMIN (MinLimitOnDecelAisControlledMap)
+        ldaa    >DCLMIN_MinLimitOnDecelAisControlledMap ; DCLMIN: Lowest MAP reference during deceleration
 L40C6:
         staa    >DecelMapLimit
         rts
@@ -2394,27 +2394,27 @@ L40E8:
 L40F1:
         suba    <EngineRpmDouble_HB
         bcs     L40FD
-        cmpa    >LC87C
+        cmpa    >LC87C                               ; Deceleration: rpm fall that starts the fast phase
         bcs     L40FD
 L40FA:
         bclr    <BitFlags6D,#$01
 L40FD:
         brclr   <BitFlags6D,#$01,L4144
         ldab    <Timer_AisChanges
-        cmpb    >LC83E
+        cmpb    >LC83E                               ; Deceleration: shortest time between valve moves, fast phase
         bcs     L4114
         ldaa    <MAPReferenceValueAIS
-        cmpa    >LC83A
+        cmpa    >LC83A                               ; MAP below which the deceleration control is held
         bcc     L4116
         ldab    <MapValue
-        cmpb    >LC83A
+        cmpb    >LC83A                               ; MAP below which the deceleration control is held
 L4114:
         bcs     L4191
 L4116:
         suba    <MapValue
         bcc     L412E
         nega
-        ldx     #TABLEc840
+        ldx     #TABLEc840                           ; Deceleration, fast phase: closing steps over the MAP excess
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         tsta
         bpl     L412C
@@ -2427,33 +2427,33 @@ L412C:
         bra     L4185
 
 L412E:
-        ldx     #CALPOS1_PositionAisMotorIsAtIdle_FromMAP
+        ldx     #CALPOS1_PositionAisMotorIsAtIdle_FromMAP ; Deceleration, fast phase: opening steps over the missing MAP
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <DesiredNewAisPosition
         bcs     L413D
-        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
         bls     L4140
 L413D:
-        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
 L4140:
         staa    <DesiredNewAisPosition
         bra     L4185
 
 L4144:
         ldab    <Timer_AisChanges
-        cmpb    >LC83F
+        cmpb    >LC83F                               ; Deceleration: shortest time between valve moves, slow phase
         bcs     L4191
         ldaa    <MAPReferenceValueAIS
-        cmpa    >LC83A
+        cmpa    >LC83A                               ; MAP below which the deceleration control is held
         bcc     L4159
         ldab    <MapValue
-        cmpb    >LC83A
+        cmpb    >LC83A                               ; MAP below which the deceleration control is held
         bcs     L4191
 L4159:
         suba    <MapValue
         bcc     L4171
         nega
-        ldx     #TABLEc85e
+        ldx     #TABLEc85e                           ; Deceleration, slow phase: closing steps over the MAP excess
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         tsta
         bpl     L416F
@@ -2466,14 +2466,14 @@ L416F:
         bra     L4185
 
 L4171:
-        ldx     #CALPOS2_PositionAisMotorIsAtIdle_FromMAP
+        ldx     #CALPOS2_PositionAisMotorIsAtIdle_FromMAP ; Deceleration, slow phase: opening steps over the missing MAP
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <DesiredNewAisPosition
         bcs     L4180
-        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
         bls     L4183
 L4180:
-        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
 L4183:
         staa    <DesiredNewAisPosition
 L4185:
@@ -2510,7 +2510,7 @@ SelectAisStateA:
         brclr   <BitFlags65,#$80,L41BC               ; throttle open (off idle)
         ldaa    #$0C
         brclr   <SwitchInputs,#$40,L41BC
-        ldx     #TABLEc681
+        ldx     #TABLEc681                           ; Number of steps by which the throttle must be open to change the idle state, curve
         ldaa    <TPSOverMINTHR
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    <EngineRpm_HB
@@ -2547,7 +2547,7 @@ SelectAisStateB:
         brclr   <BitFlags65,#$80,L41EE               ; throttle open (off idle)
         ldaa    #$04
         brclr   <SwitchInputs,#$40,L41EE
-        ldx     #TABLEc681
+        ldx     #TABLEc681                           ; Number of steps by which the throttle must be open to change the idle state, curve
         ldaa    <TPSOverMINTHR
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    <EngineRpm_HB
@@ -2599,10 +2599,10 @@ L420C:
         tab
         adda    <DesiredNewAisPosition
         bcs     L4222
-        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        cmpa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
         bls     L4225
 L4222:
-        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM (AisHighLimitMaxOpenSteps)
+        ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
 L4225:
         staa    <DesiredNewAisPosition
         ldaa    #$B7
@@ -2706,7 +2706,7 @@ L429E:
         ldx     #$043D
         brset   $00,x,#$04,L42B2
         ldaa    <CoolantTemp
-        cmpa    >LCB61
+        cmpa    >LCB61                               ; Catalyst monitor: lowest coolant temperature
         bcc     L42AF
         jmp     >L449E
 
@@ -2718,17 +2718,17 @@ L42B2:
         asld
         asld
         asld
-        cmpa    >LCB6E
+        cmpa    >LCB6E                               ; Catalyst warm-up estimate: speed above which it rises
         bcs     L42D9
         ldaa    >CatWarmupEstimate
         ldab    <Counter_MainLoop
         bne     L42E9
-        adda    >LCB70
+        adda    >LCB70                               ; Catalyst warm-up estimate: step up per 2.75 s
         bcs     L42D1
-        cmpa    >LCB6F
+        cmpa    >LCB6F                               ; Catalyst warm-up estimate: highest value
         bls     L42D4
 L42D1:
-        ldaa    >LCB6F
+        ldaa    >LCB6F                               ; Catalyst warm-up estimate: highest value
 L42D4:
         staa    >CatWarmupEstimate
         bra     L42E9
@@ -2737,20 +2737,20 @@ L42D9:
         ldaa    >CatWarmupEstimate
         ldab    <Counter_MainLoop
         bne     L42E9
-        suba    >LCB72
+        suba    >LCB72                               ; Catalyst warm-up estimate: step down per 2.75 s
         bcc     L42E6
         clra
 L42E6:
         staa    >CatWarmupEstimate
 L42E9:
         brclr   <IPL1,#$02,L42F7
-        cmpa    >LCB73
+        cmpa    >LCB73                               ; Catalyst warm-up estimate: value that means cold again
         bcc     L42FF
         bclr    <IPL1,#$02
         bra     L42FF
 
 L42F7:
-        cmpa    >LCB71
+        cmpa    >LCB71                               ; Catalyst warm-up estimate: value that means warm
         bcs     L42FF
         bset    <IPL1,#$02
 L42FF:
@@ -2760,10 +2760,10 @@ L42FF:
 L4306:
         ldx     #$011A
         brset   $00,x,#$01,L433F
-        ldy     #LCB64
+        ldy     #LCB64                               ; Catalyst monitor, start window: MAP high, MAP low, rpm high, rpm low
         ldx     #$043D
         brclr   $00,x,#$10,L431C
-        ldy     #LCB68
+        ldy     #LCB68                               ; Catalyst monitor, window while running: MAP high, MAP low, rpm high, rpm low
 L431C:
         ldaa    <MapValue
         cmpa    $00,y
@@ -2788,7 +2788,7 @@ L4342:
         ldaa    >CatFailCounts
         anda    #$0F
         inca
-        cmpa    >LCB83
+        cmpa    >LCB83                               ; Catalyst monitor: failure count from which the test uses its own O2 ramps
         bcs     L4364
         bset    $00,x,#$08
         bclr    $00,x,#$01
@@ -2802,7 +2802,7 @@ L4364:
         addd    #$0001
         beq     L4380
         std     >CatSettleTimer
-        cpd     >LCB6C
+        cpd     >LCB6C                               ; Catalyst monitor: settling time before counting (x main loops)
         bcs     L4394
 L4380:
         bset    $00,x,#$01
@@ -2811,7 +2811,7 @@ L4383:
         addd    #$0001
         beq     L4397
         std     >CatTestTimer
-        cpd     >LCB74
+        cpd     >LCB74                               ; Catalyst monitor: test length (x main loops)
         bcc     L4397
 L4394:
         jmp     >L449E
@@ -2821,7 +2821,7 @@ L4397:
         ldx     #$0000
         ldy     #$0443
         jsr     >CalculateVehicleSpeedOrEngineRpms   ; 16-bit division helper: (constant in D:X) divided by the period at Y, limited to $FFFF.
-        ldx     #LCB76
+        ldx     #LCB76                               ; Catalyst monitor: highest ratio of downstream to upstream switches (/256), for failure
         ldab    >CatFailCounts
         andb    #$0F
         cmpb    #$02
@@ -2845,7 +2845,7 @@ L43B2:
         ldab    >CatPassTrips
         cmpb    #$03
         bcc     L43FD
-        ldx     #LCB7C
+        ldx     #LCB7C                               ; Catalyst monitor: lower ratio that clears a stored fault, for pass count 0, 1, 2
         aslb
         abx
         xgdy
@@ -2877,7 +2877,7 @@ L4411:
         inca
         cmpa    #$0F
         bcc     L443C
-        cmpa    >LE01E
+        cmpa    >LE01E                               ; Catalyst monitor: failed tests before the trip counts as failed
         bcc     L443C
         ldab    >CatFailCounts
         andb    #$F0
@@ -2906,7 +2906,7 @@ L443C:
         lsrb
         lsrb
         lsrb
-        cmpb    >LCB82
+        cmpb    >LCB82                               ; Catalyst monitor: failed trips before the fault
         bcs     L447C
 L4462:
         ldy     #$0111
