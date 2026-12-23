@@ -28,8 +28,11 @@ taken for code pointers. It holds the injector clear masks FE FD FB F7 FE FD
 |---|---|---|---|
 | $0220-$03FF | 480 bytes | No direct access in normal running | `DrbRamBuffer` ($021C) is the DRB RAM-program download buffer; a download may fill it up to $0437. So this RAM is free while no DRB RAM program is loaded. In B559 the buffer starts at $021E, so the free part is $0222-$03FF. [code] |
 | $04C4-$04FF | 60 bytes | Stack | The reset code sets the stack pointer to $04FF; the deepest stack use is not measured yet. Not free. [code] |
-| $000D-$0010, $0012-$0018, $002A-$002D | 15 bytes | No direct access | Direct-page bytes are worth having for bit instructions, but $000D, $002A and $002D are loaded as index bases, so check before using them. |
 | $0464-$0467 | 4 bytes | No direct access | |
+
+$000D-$0010, $0012-$0018 and $002A-$002D also have no direct access, but they are in use: the first two are cells of the
+adaptive fuel memory (read through `ldx #$0D`), the last four are the learned start duty of the cruise control and its
+counters. Earlier versions of this page listed them as free. [code]
 
 The RAM fault bitmap at $0135-$0148 has no direct access either, but it is used through the fault
 descriptors (offset from $0135), so it is not free. A warm start keeps RAM only if the 16-bit sum of

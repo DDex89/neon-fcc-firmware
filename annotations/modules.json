@@ -2,152 +2,302 @@
  {
   "start": "1200",
   "file": "code/01_isr_toc1.asm",
-  "title": "Timer output compare 1 interrupt and boot data"
+  "title": "Timer output compare 1 interrupt and boot data",
+  "title_ru": "Прерывание OC1 и данные запуска",
+  "desc": [
+   "The periodic tick (1.9 ms). Steps the alternator field, the ISO 9141 and fast logging handlers, the idle valve motor and the link to the companion chip. The motor phase bytes are at $1200.",
+   "Периодический такт (1,9 мс). Ведёт возбуждение генератора, обработчики ISO 9141 и быстрого логгинга, мотор РХХ и обмен со вспомогательной микросхемой. По адресу $1200 лежат байты фаз мотора."
+  ]
  },
  {
   "start": "131E",
   "file": "code/02_charging_drb_ram.asm",
-  "title": "Alternator field control and DRB RAM read-out"
+  "title": "Alternator field control and DRB RAM read-out",
+  "title_ru": "Генератор и быстрое чтение ОЗУ",
+  "desc": [
+   "The ECU is the voltage regulator: the field is switched from the target voltage and the battery reading. Also the scan tool mode that returns one RAM byte per request at 62500 baud.",
+   "Блок сам служит регулятором напряжения: возбуждение включается по целевому и измеренному напряжению. Здесь же режим сканера, который отдаёт байт ОЗУ на каждый запрос на 62500 бод."
+  ]
  },
  {
   "start": "1563",
   "file": "code/03_ais_driver.asm",
-  "title": "Idle air (AIS) stepper motor driver"
+  "title": "Idle air (AIS) stepper motor driver",
+  "title_ru": "Драйвер шагового мотора РХХ",
+  "desc": [
+   "One motor step per call at the pace set by the battery voltage, then one frame to the companion chip, then the end of the OC1 interrupt.",
+   "Один шаг мотора за вызов в темпе, зависящем от напряжения батареи, затем один кадр вспомогательной микросхеме и конец прерывания OC1."
+  ]
  },
  {
   "start": "1788",
   "file": "code/04_ccd_bus_battery.asm",
-  "title": "CCD bus low-level I/O and battery voltage monitor"
+  "title": "CCD bus low-level I/O and battery voltage monitor",
+  "title_ru": "Обмен CCD, регистры микросхемы, проверка зарядки",
+  "desc": [
+   "Byte-level exchange with the companion chip: CCD messages, 16-bit registers, errors and retries. Then the charging voltage check and the target voltage.",
+   "Побайтный обмен со вспомогательной микросхемой: сообщения CCD, 16-битные регистры, ошибки и повторы. Затем проверка напряжения зарядки и целевое напряжение."
+  ]
  },
  {
   "start": "1A1F",
   "file": "code/05_asd_relay.asm",
-  "title": "Auto shutdown (ASD) relay control"
+  "title": "Auto shutdown (ASD) relay control",
+  "title_ru": "Реле ASD и бензонасоса",
+  "desc": [
+   "The relays stay on while crank events arrive and for a short time after key-on.",
+   "Реле включены, пока идут события коленвала, и короткое время после включения зажигания."
+  ]
  },
  {
   "start": "1ABA",
   "file": "code/06_iso_diagnostics.asm",
-  "title": "ISO / diagnostic communication handlers"
+  "title": "ISO / diagnostic communication handlers",
+  "title_ru": "ISO 9141 и J1979",
+  "desc": [
+   "Slow initialisation at 5 baud, a state machine of 18 states, request check, replies for services 1, 2, 3, 4 and 5.",
+   "Медленная инициализация на 5 бод, автомат из 18 состояний, проверка запроса, ответы для режимов 1, 2, 3, 4 и 5."
+  ]
  },
  {
   "start": "2364",
   "file": "code/07_air_conditioning.asm",
-  "title": "A/C clutch control and coolant/speed status helpers"
+  "title": "A/C clutch control and coolant/speed status helpers",
+  "title_ru": "Муфта кондиционера",
+  "desc": [
+   "A state machine of 16 states with demand bands from coolant, speed and pressure. The module begins with the freeze frame PIDs.",
+   "Автомат из 16 состояний с зонами по температуре, скорости и давлению. В начале модуля — PID стоп-кадра."
+  ]
  },
  {
   "start": "29EB",
   "file": "code/08_radiator_fan.asm",
-  "title": "Radiator fan control and check-engine lamp helpers"
+  "title": "Radiator fan control and check-engine lamp helpers",
+  "title_ru": "Вентилятор радиатора",
+  "desc": [
+   "A state machine of 32 states, separate for a stopped and a running engine. Every switch-on waits until the idle control has added air.",
+   "Автомат из 32 состояний, отдельно для остановленного и работающего двигателя. Каждое включение ждёт, пока регулятор холостого хода добавит воздух."
+  ]
  },
  {
   "start": "2F58",
   "file": "code/09_misc_2f58.asm",
-  "title": "Unused code and downstream O2 counter"
+  "title": "Secondary air monitor and downstream O2 counter",
+  "title_ru": "Монитор вторичного воздуха",
+  "desc": [
+   "OBD-II test of the secondary air system in 15 steps. Not run in B4CC.",
+   "Проверка системы вторичного воздуха OBD-II в 15 шагов. В B4CC не выполняется."
+  ]
  },
  {
   "start": "32E1",
   "file": "code/10_idle_speed.asm",
-  "title": "Target idle speed and AIS position calculation"
+  "title": "Target idle speed and AIS position calculation",
+  "title_ru": "Холостой ход",
+  "desc": [
+   "Target idle speed, position of the idle valve for every engine state, load steps for A/C, fan, gear and power steering, learning of the idle air and the deceleration air.",
+   "Целевые обороты, положение РХХ для каждого состояния двигателя, шаги на кондиционер, вентилятор, передачу и ГУР, обучение холостого воздуха и воздух при торможении двигателем."
+  ]
  },
  {
   "start": "449F",
   "file": "code/11_ccd_data.asm",
-  "title": "CCD bus data stream (cluster/body messages)"
+  "title": "CCD bus data stream (cluster/body messages)",
+  "title_ru": "Сообщения CCD",
+  "desc": [
+   "Schedule of 128 slots for the messages to the instrument cluster and the body computer, the received messages of the transmission controller and the theft alarm.",
+   "Расписание из 128 мест для сообщений приборной панели и кузовному компьютеру, приём сообщений контроллера коробки и сигнализации."
+  ]
  },
  {
   "start": "48E7",
   "file": "code/12_o2_closed_loop.asm",
-  "title": "O2 feedback, closed loop ramps and adaptive memory"
+  "title": "O2 feedback, closed loop ramps and adaptive memory",
+  "title_ru": "Лямбда-регулирование и адаптация",
+  "desc": [
+   "Entry to closed loop, the two-ramp controller of the short-term trim, thirteen cells of long-term trim.",
+   "Вход в обратную связь, регулятор кратковременной коррекции с двумя наклонами, тринадцать ячеек долговременной коррекции."
+  ]
  },
  {
   "start": "4E7C",
   "file": "code/13_drb_sci_diag.asm",
-  "title": "DRB/SCI diagnostic protocol and actuator tests"
+  "title": "DRB/SCI diagnostic protocol and actuator tests",
+  "title_ru": "Протокол DRB и тесты",
+  "desc": [
+   "Commands $10-$25 of the Chrysler scan tool: faults, live data, memory, actuator tests, resets, RAM programs.",
+   "Команды $10-$25 сканера Chrysler: ошибки, текущие данные, память, тесты исполнительных механизмов, сбросы, программы в ОЗУ."
+  ]
  },
  {
   "start": "56E7",
   "file": "code/14_rom_checksum.asm",
-  "title": "ROM checksum self test"
+  "title": "ROM checksum self test",
+  "title_ru": "Контрольная сумма ПЗУ",
+  "desc": [
+   "Adds up the ROM while the engine is stopped and reports code 53 on a mismatch.",
+   "Суммирует ПЗУ при остановленном двигателе и при несовпадении выдаёт код 53."
+  ]
  },
  {
   "start": "5741",
   "file": "code/15_fault_monitors.asm",
-  "title": "Fault code processing and sensor/actuator monitors"
+  "title": "Fault code processing and sensor/actuator monitors",
+  "title_ru": "Ошибки и проверки датчиков",
+  "desc": [
+   "Maturing, storing and clearing of faults, the check-engine lamp, feedback of the output drivers, plausibility checks of all sensors.",
+   "Созревание, запись и стирание ошибок, лампа Check Engine, обратная связь драйверов выходов, проверки правдоподобия всех датчиков."
+  ]
  },
  {
   "start": "676B",
   "file": "code/16_misc_services.asm",
-  "title": "Misc services: serial, EMR, EGR monitor, code download"
+  "title": "Misc services: serial, EMR, EGR monitor, code download",
+  "title_ru": "Служебные функции",
+  "desc": [
+   "Fast serial development mode, download of code to RAM, EEPROM writes, emission reminder, EGR monitor.",
+   "Быстрый последовательный режим разработки, загрузка кода в ОЗУ, запись EEPROM, напоминание об обслуживании, монитор EGR."
+  ]
  },
  {
   "start": "6D87",
   "file": "code/17_transient_start_fuel.asm",
-  "title": "Transient fuel (accel/decel) and cranking fuel"
+  "title": "Transient fuel (accel/decel) and cranking fuel",
+  "title_ru": "Переходное и пусковое топливо",
+  "desc": [
+   "Extra fuel when MAP or throttle rise, lean-out when they fall, fuel for idle valve steps, cranking pulse width.",
+   "Добавка топлива при росте MAP или дросселя, обеднение при падении, топливо на шаги РХХ, длительность при прокрутке."
+  ]
  },
  {
   "start": "704C",
   "file": "code/18_fuel_cutoff_limiters.asm",
-  "title": "Fuel cut-off: rev, speed, overboost and limp-mode limiters"
+  "title": "Fuel cut-off: rev, speed, overboost and limp-mode limiters",
+  "title_ru": "Отсечки топлива",
+  "desc": [
+   "Speed limit, rev limit, high MAP, deceleration, closed throttle; the pattern in which the cylinders come back.",
+   "Ограничения скорости и оборотов, отсечка по высокому MAP, при торможении двигателем и закрытом дросселе; порядок возврата цилиндров."
+  ]
  },
  {
   "start": "72F8",
   "file": "code/19_fuel_modifiers.asm",
-  "title": "Part-throttle enrichment and sum of fuel modifiers"
+  "title": "Fuel enrichment, injector latency and sum of fuel modifiers",
+  "title_ru": "Поправки топлива",
+  "desc": [
+   "Part-throttle and full-throttle enrichment with ramps, injector dead time, injection timing, product of all fuel factors.",
+   "Обогащение на частичном и полном дросселе с нарастанием, время срабатывания форсунки, фаза впрыска, произведение всех поправок."
+  ]
  },
  {
   "start": "78DC",
   "file": "code/20_crank_cam_fuel.asm",
-  "title": "Crank/cam interrupts, injection timing and pulse width"
+  "title": "Crank/cam interrupts, injection timing and pulse width",
+  "title_ru": "События коленвала: искра и впрыск",
+  "desc": [
+   "The heart of the program: crank and camshaft edges, synchronisation, coil timing, rpm, base pulse width from the speed-density map, start fuel, writing of the injector registers, spark retard for driveline shock.",
+   "Сердце программы: фронты коленвала и распредвала, синхронизация, расписание катушек, обороты, базовая длительность из карты наполнения, пусковое топливо, запись регистров форсунок, уменьшение угла при рывке трансмиссии."
+  ]
  },
  {
   "start": "8D7F",
   "file": "code/21_isr_misc.asm",
-  "title": "Minor interrupt handlers"
+  "title": "Traps of the unused interrupts",
+  "title_ru": "Ловушки",
+  "desc": [
+   "Handlers of the unused interrupts: they record the cause and restart the program.",
+   "Обработчики неиспользуемых прерываний: записывают причину и перезапускают программу."
+  ]
  },
  {
   "start": "8DEB",
   "file": "code/22_reset_init.asm",
-  "title": "Reset, hardware initialisation and MAP conversion"
+  "title": "Reset, hardware initialisation and MAP conversion",
+  "title_ru": "Сброс и инициализация",
+  "desc": [
+   "Register set-up, test of the retained RAM, default values, first A/D readings, set-up of the I/O device.",
+   "Настройка регистров, проверка сохранённого ОЗУ, значения по умолчанию, первые измерения АЦП, настройка устройства ввода-вывода."
+  ]
  },
  {
   "start": "9280",
   "file": "code/23_main_loop.asm",
-  "title": "Main program loop and sub-loop scheduler"
+  "title": "Main program loop, sub-loops and O2 heater / response monitors",
+  "title_ru": "Главный цикл и мониторы O2",
+  "desc": [
+   "The 10.75 ms loop, the sub-loops A-H, then the O2 heater test after key-off and the O2 response monitor.",
+   "Цикл 10,75 мс, подциклы A-H, затем проверка подогрева O2 после выключения и монитор отклика O2."
+  ]
  },
  {
   "start": "9BAB",
   "file": "code/24_emissions.asm",
-  "title": "Downstream O2 monitor, canister purge, cylinder trims"
+  "title": "Downstream O2 monitor, canister purge, cylinder trims",
+  "title_ru": "Продувка и мониторы",
+  "desc": [
+   "Canister purge, cylinder trims, purge flow monitor, fuel system monitors. Mostly not run in B4CC.",
+   "Продувка адсорбера, коррекции по цилиндрам, монитор продувки, мониторы топливной системы. В B4CC в основном не выполняется."
+  ]
  },
  {
   "start": "A677",
   "file": "code/25_torque_converter.asm",
-  "title": "Torque converter lock-up (PTU)"
+  "title": "Torque converter lock-up (PTU)",
+  "title_ru": "Блокировка гидротрансформатора",
+  "desc": [
+   "Speed and throttle windows, MAP change and coolant limits for the lock-up solenoid.",
+   "Окна по скорости и дросселю, изменение MAP и температура для соленоида блокировки."
+  ]
  },
  {
   "start": "A74B",
   "file": "code/26_spark_advance.asm",
-  "title": "Spark advance calculation and retard functions"
+  "title": "Spark advance calculation and retard functions",
+  "title_ru": "Угол опережения",
+  "desc": [
+   "Idle spark with its speed control, normal map, corrections for temperature, MAP and speed, driveline shock retard, limits, scatter.",
+   "Угол холостого хода с регулятором оборотов, основная карта, поправки по температуре, MAP и скорости, уменьшение при рывке, пределы, разброс."
+  ]
  },
  {
   "start": "AC21",
   "file": "code/27_dwell_knock.asm",
-  "title": "Dwell/ignition interrupts and knock retard"
+  "title": "Dwell, coil interrupts, knock retard, misfire monitor",
+  "title_ru": "Детонация и накопление",
+  "desc": [
+   "Dwell learning and the coil interrupts, knock threshold, retard and its return, misfire monitor.",
+   "Подбор времени накопления и прерывания катушек, порог детонации, уменьшение угла и возврат, монитор пропусков."
+  ]
  },
  {
   "start": "AFFA",
   "file": "code/28_speedometer_cruise.asm",
-  "title": "Vehicle speed input and cruise servo"
+  "title": "Vehicle speed input and cruise servo",
+  "title_ru": "Скорость автомобиля",
+  "desc": [
+   "Speed sensor interrupt, odometer, decay of the speed without pulses, start-to-run timer.",
+   "Прерывание датчика скорости, одометр, спад скорости без импульсов, таймер перехода от пуска к работе."
+  ]
  },
  {
   "start": "B1C7",
   "file": "code/29_egr.asm",
-  "title": "EGR solenoid control"
+  "title": "EGR, secondary air output and 3D map look-up",
+  "title_ru": "EGR, вторичный воздух, 3D-карты",
+  "desc": [
+   "On/off control of EGR and of the secondary air output, bilinear map look-up.",
+   "Управление EGR и выходом вторичного воздуха по принципу «вкл/выкл», билинейное чтение карт."
+  ]
  },
  {
   "start": "B4A8",
   "file": "code/30_math_rpm.asm",
-  "title": "Interpolation helpers and RPM rescaling"
+  "title": "Interpolation helpers and RPM rescaling",
+  "title_ru": "Пересчёт координат",
+  "desc": [
+   "Fixed getters and the conversion of rpm and MAP to map coordinates.",
+   "Постоянные функции и перевод оборотов и MAP в координаты карт."
+  ]
  },
  {
   "start": "B600",
@@ -157,36 +307,71 @@
  {
   "start": "E229",
   "file": "code/31_sensor_inputs.asm",
-  "title": "A/D conversion and sensor filtering"
+  "title": "A/D conversion and sensor filtering",
+  "title_ru": "АЦП и фильтры датчиков",
+  "desc": [
+   "Channel selection, conversion tables, two pull-up ranges, filtering, replacement values for failed sensors.",
+   "Выбор каналов, таблицы преобразования, два диапазона подтяжки, фильтрация, заменяющие значения при отказе датчиков."
+  ]
  },
  {
   "start": "E4F7",
   "file": "code/32_throttle_baro.asm",
-  "title": "Throttle position, AIS helpers and barometric read"
+  "title": "Throttle position, gear switch and barometer",
+  "title_ru": "Дроссель, передача, барометр",
+  "desc": [
+   "Closed-throttle learning (MINTHR), gear and switch debouncing, barometer reading at key-on and while driving.",
+   "Обучение закрытого положения (MINTHR), антидребезг передачи и выключателей, чтение барометра при включении и в движении."
+  ]
  },
  {
   "start": "E8DF",
   "file": "code/33_map_diag_utils.asm",
-  "title": "MAP conversion, non-DRB diagnostics, bit utilities"
+  "title": "MAP conversion and OBD-II logic",
+  "title_ru": "MAP и логика OBD-II",
+  "desc": [
+   "MAP conversion, then the scheduler, trip logic, readiness and freeze frame of the OBD-II system. Mostly not run in B4CC.",
+   "Преобразование MAP, затем планировщик, логика поездок, готовность и стоп-кадр OBD-II. В B4CC в основном не выполняется."
+  ]
  },
  {
   "start": "EFFE",
   "file": "code/34_cruise_control.asm",
-  "title": "Cruise control"
+  "title": "Cruise control",
+  "title_ru": "Круиз-контроль",
+  "desc": [
+   "Button decoding, set, coast, resume, accelerate, speed controller with vacuum and vent pulses, learning of the start duty.",
+   "Опрос кнопок, установка, накат, возобновление, разгон, регулятор скорости с импульсами вакуума и сброса, обучение начальной скважности."
+  ]
  },
  {
   "start": "F88C",
   "file": "code/35_utilities.asm",
-  "title": "Loop counters, scaling math, COP watchdog"
+  "title": "Loop counters, arithmetic, COP watchdog, break-in mode",
+  "title_ru": "Служебная арифметика",
+  "desc": [
+   "Loop counters, multiplication and curve look-up, period calculation, COP service, factory break-in mode.",
+   "Счётчики цикла, умножение и чтение кривых, расчёт периода, обслуживание COP, заводской режим обкатки."
+  ]
  },
  {
   "start": "FC69",
   "file": "code/36_variable_rev_limit.asm",
-  "title": "Variable rev limiter and copyright string"
+  "title": "Variable rev limiter and copyright string",
+  "title_ru": "Переменный ограничитель оборотов",
+  "desc": [
+   "Rev limit from throttle, speed and barometer. Not run in B4CC.",
+   "Предел оборотов по дросселю, скорости и барометру. В B4CC не выполняется."
+  ]
  },
  {
   "start": "FFD6",
   "file": "code/37_vectors.asm",
-  "title": "Interrupt vector table"
+  "title": "Interrupt vector table",
+  "title_ru": "Векторы",
+  "desc": [
+   "Interrupt vectors.",
+   "Векторы прерываний."
+  ]
  }
 ]
