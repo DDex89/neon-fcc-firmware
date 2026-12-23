@@ -93,7 +93,7 @@ TransFuel_CalculateDecreasingMAPTransientFuel:
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L6DF6
-        brclr   <BitFlags_GearSwitches,#$08,L6E2C
+        brclr   <BitFlags_GearSwitches,#$08,L6E2C    ; gear engaged (automatic only)
 L6DF6:
         brclr   <KeyOnOrEngineRunningTime,#$FF,L6E2C
         ldd     <VehicleSpeed_HB
@@ -262,7 +262,7 @@ L6EED:
 L6EEE:
         staa    <Factor_DecelLeanoutWhenMAPDecreasing
         beq     L6EF5
-        bset    <BitFlags66,#$10
+        bset    <BitFlags66,#$10                     ; open loop forced (enrichment, lean-out)
 L6EF5:
         ldaa    <Counter_MainLoop
         bita    #$07

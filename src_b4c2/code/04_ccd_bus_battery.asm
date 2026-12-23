@@ -339,8 +339,8 @@ BTLRPM_LowBatteryVoltageAtThisRpm1500:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 VerifyOperationOfBatteryVoltage_MM:
-        brset   <BitFlags72,#$20,L19F5
-        brset   <IPL1,#$20,L19F5
+        brset   <BitFlags72,#$20,L19F5               ; low charging test: alternator works, test ended
+        brset   <IPL1,#$20,L19F5                     ; fault flag: charging voltage low
 
 ;---------------------------------------------------------------------------------------------------
 ; BatteryVoltage_LowChargeTest  ($1991)
@@ -350,7 +350,7 @@ VerifyOperationOfBatteryVoltage_MM:
 ; is reported. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 BatteryVoltage_LowChargeTest:
-        brset   <IPL1,#$40,L19F5
+        brset   <IPL1,#$40,L19F5                     ; fault flag: alternator field
         ldaa    <TargetBatteryVolts
         suba    <BatteryVolts
         bcs     L19F5
@@ -360,7 +360,7 @@ BatteryVoltage_LowChargeTest:
         cmpa    >BTLRPM_LowBatteryVoltageAtThisRpm1500
         bcs     L19F5
         ldaa    #$0F
-        brclr   <BitFlags72,#$08,L19B5
+        brclr   <BitFlags72,#$08,L19B5               ; low charging test: first time over
         clra
 L19B5:
         anda    <Counter_MainLoop
@@ -370,30 +370,30 @@ L19B5:
         beq     L19C2
         staa    >BatVoltsDiagCounter
 L19C2:
-        brset   <BitFlags72,#$08,L19D0
+        brset   <BitFlags72,#$08,L19D0               ; low charging test: first time over
         cmpa    >BTVCNT_BatteryVoltsDiagCounterMax
         bcs     L19FB
-        bset    <BitFlags72,#$08
+        bset    <BitFlags72,#$08                     ; low charging test: first time over
         bra     L19F8
 
 L19D0:
-        brset   <BitFlags72,#$10,L19DE
+        brset   <BitFlags72,#$10,L19DE               ; low charging test: field forced off for a comparison
         cmpa    >BTVCN_BatteryVoltsDiagCounterMax
         bcs     L19FB
-        bset    <BitFlags72,#$10
+        bset    <BitFlags72,#$10                     ; low charging test: field forced off for a comparison
         bra     L19F8
 
 L19DE:
         cmpa    >BTVCN3_BatteryVoltsDiagCounterMin
         bcs     L19FB
-        bclr    <BitFlags72,#$10
+        bclr    <BitFlags72,#$10                     ; low charging test: field forced off for a comparison
         ldy     #ErrBytes_CODE47
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L19F8
-        bset    <IPL1,#$20
-        bset    <IPL2,#$80
+        bset    <IPL1,#$20                           ; fault flag: charging voltage low
+        bset    <IPL2,#$80                           ; charge lamp request from a fault
 L19F5:
-        bclr    <BitFlags72,#$38
+        bclr    <BitFlags72,#$38                     ; low charging test: alternator works, test ended; low charging test: field forced off for a comparison; low charging test: first time over
 L19F8:
         clr     >BatVoltsDiagCounter
 L19FB:

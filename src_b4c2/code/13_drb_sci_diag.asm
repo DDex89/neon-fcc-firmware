@@ -49,19 +49,19 @@ ATMFunctionTable:
         dc.w    ATM_FanRelay
         dc.w    ATM_ACClutchRelay
         dc.w    ATM_ASDRelay
-        dc.w    ATM_Nothing
+        dc.w    ATM_PurgeSolenoid_Dummy
         dc.w    ATM_SCServoSolenoid
         dc.w    ATM_GeneratorField
         dc.w    ATM_Tachometer
-        dc.w    ATM_PTUIndicator
+        dc.w    ATM_TccSolenoid
         dc.w    ATM_EgrSolenoid
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
         dc.w    ATM_AllSolenoidsRelays
-        dc.w    ATM_PurgeSolenoid
+        dc.w    ATM_SecondaryAir
         dc.w    ATM_SerialOut
-        dc.w    ATM_PTUIndicator
+        dc.w    ATM_TccSolenoid
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
         dc.w    ATM_SCSolenoid_Bit6
@@ -190,8 +190,8 @@ L5008:
         rts
 
 L5014:
-        brclr   <DRBSerialMode,#$30,L5060
-        bclr    <DRBSerialMode,#$30
+        brclr   <DRBSerialMode,#$30,L5060            ; SCI in the ISO 9141 or development mode, bit 1; SCI in the ISO 9141 or development mode, bit 0
+        bclr    <DRBSerialMode,#$30                  ; SCI in the ISO 9141 or development mode, bit 1; SCI in the ISO 9141 or development mode, bit 0
         clr     >DRBPointer1
         rts
 
@@ -204,7 +204,7 @@ L501F:
         bne     L504F
         cmpa    #$14
         beq     L5034
-        bclr    <BitFlags6b,#$10
+        bclr    <BitFlags6b,#$10                     ; DRB: minimum idle air mode
 L5034:
         staa    <DRBPointer1
         clrb
@@ -321,7 +321,7 @@ L50B3:
 ; DRB command $12: answers and switches the SCI to 62500 baud for fast logging. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SetupHiSpeedDataTransfer:
-        bset    <DRBSerialMode,#$80
+        bset    <DRBSerialMode,#$80                  ; fast data at 62500 baud
         clr     >DRBPointer1
 L50BC:
         ldaa    >SCSR
@@ -351,7 +351,7 @@ SetupATM:
         ldab    <TimerOverflowsBetweenCamPulses
         cmpb    #$50
         bls     L50E2
-        brset   <SyncFlags74,#$20,L50E2
+        brset   <SyncFlags74,#$20,L50E2              ; crank or cam pulse seen since the relay test began
         ldaa    <DRBPointer2
         cmpa    #$40
         bhi     L50E2
@@ -360,7 +360,7 @@ SetupATM:
         bra     L50E6
 
 L50E2:
-        bclr    <SyncFlags74,#$20
+        bclr    <SyncFlags74,#$20                    ; crank or cam pulse seen since the relay test began
         clra
 L50E6:
         staa    <ATMOffset
@@ -404,8 +404,8 @@ SendDiagnosticDataToSCI:
         cmpb    #$10
         bne     L5126
         brset   <BitFlags65,#$80,DrbStream_Stop      ; throttle open (off idle)
-        brset   <BitFlags_GearSwitches,#$08,DrbStream_Stop
-        bset    <BitFlags6b,#$10
+        brset   <BitFlags_GearSwitches,#$08,DrbStream_Stop ; gear engaged (automatic only)
+        bset    <BitFlags6b,#$10                     ; DRB: minimum idle air mode
         bra     L5126
 
 
@@ -415,7 +415,7 @@ SendDiagnosticDataToSCI:
 ; Ends the current DRB command. The code after it looks up a live data ID. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DrbStream_Stop:
-        bclr    <BitFlags6b,#$10
+        bclr    <BitFlags6b,#$10                     ; DRB: minimum idle air mode
         clra
         staa    <DRBPointer1
         rts
@@ -566,7 +566,7 @@ SendECUIDToSCI:
         xgdx
         cpx     #EEPROM1
         bcs     L51C3
-        cpx     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, not read by the code
+        cpx     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, only sent to the scan tool
         bcc     L51C3
         ldaa    >PPROG
         bita    #$02
@@ -798,7 +798,7 @@ SwitchTest5_CruiseSwitches:
 ; DRB command $1B: switches the SCI handler to code download. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 InitByteModeDownload:
-        bset    <DRBSerialMode,#$40
+        bset    <DRBSerialMode,#$40                  ; code download active
         clr     >DRBPointer1
 L52C2:
         rts
@@ -817,7 +817,7 @@ DRB_ResetEMR:
         ldab    <BitFlags72
         bitb    #$03
         bne     L52DB
-        bset    <BitFlags72,#$01
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
         cli
         ldaa    <DRBPointer3
         staa    <DRBOffsetStored_LB
@@ -951,15 +951,15 @@ DRB_SetTimingMode:
         bne     L536A
         clra
 L5364:
-        bclr    <BitFlags6b,#$20
+        bclr    <BitFlags6b,#$20                     ; DRB: basic timing mode
         jmp     >SerialOutput1a
 
 L536A:
         ldaa    #$02
         brset   <BitFlags65,#$80,L5364               ; throttle open (off idle)
         ldaa    #$03
-        brset   <BitFlags_GearSwitches,#$08,L5364
-        bset    <BitFlags6b,#$20
+        brset   <BitFlags_GearSwitches,#$08,L5364    ; gear engaged (automatic only)
+        bset    <BitFlags6b,#$20                     ; DRB: basic timing mode
         ldaa    #$01
         jmp     >SerialOutput1a
 
@@ -1044,7 +1044,7 @@ L53D2:
 
 L53D9:
         sei
-        bset    <BitFlags_GearSwitches,#$20
+        bset    <BitFlags_GearSwitches,#$20          ; idle valve must be driven to its stop
         ldaa    #$DF
         staa    <CurrentAisPosition
         cli
@@ -1054,13 +1054,13 @@ L53E4:
         clra
         staa    <ValueFromAdaptiveMemory
         staa    <CylTrim_Adaptive_Var1
-        bclr    <CylTrimFlags,#$3F
-        bclr    <CylTrim_Flags_1,#$3F
+        bclr    <CylTrimFlags,#$3F                   ; cylinder 2 trim above its limit; cylinder 1 trim above its limit; cylinder 3 trim above its limit; cylinder 2 trim has been learned; cylinder 1 trim has been learned; cylinder 3 trim has been learned
+        bclr    <CylTrim_Flags_1,#$3F                ; cylinder 2 cell: trim phase next
         staa    <Cyl2_InjPWTrim
         staa    <Cyl1_InjPWTrim
         staa    <Cyl3_InjPWTrim
-        bset    <BitFlags66,#$04
-        bset    <CylTrimFlags,#$40
+        bset    <BitFlags66,#$04                     ; long-term trim may not learn now
+        bset    <CylTrimFlags,#$40                   ; adaptation not allowed now
         ldx     #$000D
 L53FE:
         staa    $00,x
@@ -1074,7 +1074,7 @@ L5408:
         ldaa    <BitFlags72
         bita    #$03
         bne     L5426
-        bset    <BitFlags72,#$01
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
         ldd     #$1D00
         std     <DRBOffsetStored_HB
         bra     L5422
@@ -1176,7 +1176,7 @@ L5470:
         ldx     #$0129
         bclr    $02,x,#$C2
         bclr    $03,x,#$FF
-        bset    <OutputBits2,#$10                    ; charge lamp
+        bset    <OutputBits2,#$10                    ; charge lamp, or second fan relay with CONFIG2 bit 6
         rts
 
 
@@ -1326,12 +1326,11 @@ L557D:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ATM_PTUIndicator  ($554F)
+; ATM_TccSolenoid  ($554F)
 ;
-; Actuator tests $0F and $17: torque converter clutch or shift indicator output (OutputBits2 bit
-; 5). [reviewed]
+; Actuator tests $0F and $17: torque converter clutch output (OutputBits2 bit 5). [reviewed]
 ;---------------------------------------------------------------------------------------------------
-ATM_PTUIndicator:
+ATM_TccSolenoid:
         orab    #$20
         brset   <Counter_MainLoop,#$80,L5588
         andb    #$DF
@@ -1395,11 +1394,11 @@ L55BC:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ATM_PurgeSolenoid  ($558E)
+; ATM_SecondaryAir  ($558E)
 ;
-; Actuator test $15: purge solenoid (OutputDriverBits bit 5). [reviewed]
+; Actuator test $15: secondary air pump output (OutputDriverBits bit 5). [reviewed]
 ;---------------------------------------------------------------------------------------------------
-ATM_PurgeSolenoid:
+ATM_SecondaryAir:
         oraa    #$20
         brset   <Counter_MainLoop,#$80,L55C7
         anda    #$DF
@@ -1500,11 +1499,12 @@ ATM_SetOutputBits_PIA_B:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ATM_Nothing  ($55E8)
+; ATM_PurgeSolenoid_Dummy  ($55E8)
 ;
-; Actuator test $0B: no function. [reviewed]
+; Actuator test $0B: empty here. The purge routine ControlPurgeSolenoid_MM sees the test number
+; and gives 50 % duty. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-ATM_Nothing:
+ATM_PurgeSolenoid_Dummy:
         rts
 
 
@@ -1557,12 +1557,12 @@ ATM_GeneratorField:
         sei
         brclr   <Counter_MainLoop,#$80,L5666
         bset    $00,x,#$04
-        bset    <BitFlags72,#$04
+        bset    <BitFlags72,#$04                     ; alternator field on
         bra     L566C
 
 L5666:
         bclr    $00,x,#$04
-        bclr    <BitFlags72,#$04
+        bclr    <BitFlags72,#$04                     ; alternator field on
 L566C:
         bset    $02,x,#$04
         ldaa    #$08

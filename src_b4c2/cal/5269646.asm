@@ -62,7 +62,7 @@ EPROMPN0:
 
 ; ==================================================================================================
 ; IDCODE_1 - IDCODE_1
-;   Identification code, not read by the code
+;   Identification code, only sent to the scan tool
 ;   group: 0 - Setup / Cal ID
 ;   axes: x = X 0 255 scale | y = Y 0 255 out
 ; ==================================================================================================
@@ -71,7 +71,7 @@ IDENT1_IDCode_1:
 
 ; ==================================================================================================
 ; IDCODE_2 - IDENT2
-;   Identification code 2, not read by the code
+;   Identification code, only sent to the scan tool
 ;   group: 0 - Setup / Cal ID
 ;   axes: x = X 0 255 scale | y = Y 0 255 out
 ; ==================================================================================================
@@ -180,7 +180,7 @@ BITSUM_ChecksumValue:
 
 ; ==================================================================================================
 ; CODE13 - CODE13
-;   Identification byte, not read by the code
+;   Identification byte, only sent to the scan tool
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -189,7 +189,7 @@ CODE13_:
 
 ; ==================================================================================================
 ; CODE12 - CODE12
-;   Identification byte, not read by the code
+;   Identification byte, only sent to the scan tool
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -198,7 +198,7 @@ CODE12_:
 
 ; ==================================================================================================
 ; CODE11_ - CODE11_
-;   Identification byte, not read by the code
+;   Identification byte, only sent to the scan tool
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -207,7 +207,7 @@ CODE11_:
 
 ; ==================================================================================================
 ; CODE10_ - CODE10_
-;   Identification byte, not read by the code
+;   Identification byte, only sent to the scan tool
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = X 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -2441,11 +2441,13 @@ RICHSA_OpenLoopEnrichFactorWhenSettingBasicTiming:
 RIDLST_OpenLoopEnrichFactorWhenSettingMinThrottleOpening:
         dc.b    $40                         ; 64
 
-; O2 sensor switching point: two bytes, upper and lower limit
+; O2 sensor switching point: upper limit
 LC44D:
         dc.b    $19                         ; 25 = 0.49 V
+
+; O2 sensor switching point: lower limit
 LC44E:
-        dc.b    $18
+        dc.b    $18                         ; 24 = 0.47 V
 
 ; ==================================================================================================
 ; O2TLMH - HighLimitForDelayedSwitchToClosedLoop
@@ -3713,10 +3715,15 @@ TABLEc756:
 ; Learning of the A/C step: time the compressor must run (x 32 loops)
 LC765:
         dc.b    $01                         ; 1
+
+; Load step delay after the A/C clutch opens
 LC766:
-        dc.b    $01
+        dc.b    $01                         ; 1
+
+; Load step delay before the A/C clutch closes, throttle closed
 LC767:
-        dc.b    $01,$10
+        dc.b    $01                         ; 1
+        dc.b    $10                         ; 16
 
 ; ==================================================================================================
 ; DCALRT - DacalUpdateRate01_03_07_0f_1f_3f_7f_ff
@@ -3726,12 +3733,18 @@ LC767:
 ; ==================================================================================================
 DCALRT_DacalUpdateRate01_03_07_0f_1f_3f_7f_ff:
         dc.b    $7F                         ; 127
+
+; Load step delay for fan relay A
 LC76A:
-        dc.b    $14
+        dc.b    $14                         ; 20
+
+; Load step delay for fan relay B
 LC76B:
-        dc.b    $14
+        dc.b    $14                         ; 20
+
+; Load step delay for both fan relays
 LC76C:
-        dc.b    $00
+        dc.b    $00                         ; 0
 
 ; Throttle closed: steps for fan relay A on
 LC76D:
@@ -4206,22 +4219,38 @@ CoolantTempThresholdE:
 ; ==================================================================================================
 CoolantTempThresholdF:
         dc.b    $DD                         ; 221 = 93 °C
+
+; Fan speed band 2, A/C off: on
 SpeedThresholdA:
-        dc.b    $2C
+        dc.b    $2C                         ; 44 = 71 km/h
+
+; Fan speed band 2, A/C off: off
 SpeedThresholdB:
-        dc.b    $24
+        dc.b    $24                         ; 36 = 58 km/h
+
+; Fan speed band 1, A/C off: on
 SpeedThresholdC:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 km/h
+
+; Fan speed band 1, A/C off: off
 SpeedThresholdD:
-        dc.b    $00
+        dc.b    $00                         ; 0 = 0 km/h
+
+; Fan speed band 2, A/C on (CONFIG2 bit 5): on
 SpeedThresholdE:
-        dc.b    $FF
+        dc.b    $FF                         ; 255 = 410 km/h
+
+; Fan speed band 2, A/C on: off
 SpeedThresholdF:
-        dc.b    $FE
+        dc.b    $FE                         ; 254 = 409 km/h
+
+; Fan speed band 1, A/C on: on
 SpeedThresholdG:
-        dc.b    $FD
+        dc.b    $FD                         ; 253 = 407 km/h
+
+; Fan speed band 1, A/C on: off
 SpeedThresholdH:
-        dc.b    $FC
+        dc.b    $FC                         ; 252 = 405 km/h
 
 ; Fan settling time, relay A alone (x 43 ms)
 LC8A1:
@@ -4238,30 +4267,54 @@ LC8A3:
 ; Fan settling time, relay B alone
 LC8A4:
         dc.b    $10                         ; 16
+
+; A/C coolant band 3: on
 CoolantTempThresholdG:
-        dc.b    $FF
+        dc.b    $FF                         ; 255 = 127 °C
+
+; A/C coolant band 3: off
 CoolantTempThresholdH:
-        dc.b    $FE
+        dc.b    $FE                         ; 254 = 126 °C
+
+; A/C coolant band 2: on
 CoolantTempThresholdI:
-        dc.b    $FD
+        dc.b    $FD                         ; 253 = 125 °C
+
+; A/C coolant band 2: off
 CoolantTempThresholdJ:
-        dc.b    $FC
+        dc.b    $FC                         ; 252 = 124 °C
+
+; A/C coolant band 1: on
 CoolantTempThresholdK:
-        dc.b    $FB
+        dc.b    $FB                         ; 251 = 123 °C
+
+; A/C coolant band 1: off
 CoolantTempThresholdL:
-        dc.b    $FA
+        dc.b    $FA                         ; 250 = 122 °C
+
+; A/C pressure band 3: on
 L01DCThresholdA:
-        dc.b    $FF
+        dc.b    $FF                         ; 255
+
+; A/C pressure band 3: off
 L01DCThresholdB:
-        dc.b    $FE
+        dc.b    $FE                         ; 254
+
+; A/C pressure band 2: on
 L01DCThresholdC:
-        dc.b    $FD
+        dc.b    $FD                         ; 253
+
+; A/C pressure band 2: off
 L01DCThresholdD:
-        dc.b    $FC
+        dc.b    $FC                         ; 252
+
+; A/C pressure band 1, not read
 LC8AF:
-        dc.b    $FB
+        dc.b    $FB                         ; 251
+
+; A/C pressure band 1: limit
 LC8B0:
-        dc.b    $FA
+        dc.b    $FA                         ; 250
 
 ; A/C clutch settling time after switching on
 LC8B1:
@@ -4361,7 +4414,7 @@ LC8CA:
 LC8CB:
         dc.b    $14                         ; 20 = 0.39 V
 
-; A/C launch cut-out ends: speed. The list that follows belongs to the A/C pressure sensor option
+; A/C launch cut-out ends: speed
 LC8CC:
         dc.b    $06
 LC8CD:
@@ -5395,14 +5448,14 @@ PTUDTP_PTUDeltaTPSForUnlock:
 
 ; ==================================================================================================
 ; PTUMP1 - PTUMAPThresholdForLock1
-;   Delta MAP for PTU unlock
+;   Lock-up released by a MAP fall, large throttle opening
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = in_desc 0 255 in | y = Delta_MAP 0 14.7 PSI
 ;   value scale (MP Tune display, approximate): raw x 0.05742 PSI
 ; ==================================================================================================
 PTUMP1_PTUMAPThresholdForLock1:
         dc.b    $E5                         ; 229 = 93.9 kPa
-        dc.b    $A4
+        dc.b    $A4                         ; 164 = 67.3 kPa
 
 ; ==================================================================================================
 ; PTUMP3 - PTUMAPThresholdForLock3
@@ -5651,8 +5704,10 @@ EgrMonVacuumMin:
 ; ==================================================================================================
 EGR18_EgrMonMapLow1:
         dc.b    $71                         ; 113 = 46.3 kPa
+
+; EGR monitor, first phase: MAP, high limit
 EgrMonMapHigh1:
-        dc.b    $96
+        dc.b    $96                         ; 150 = 61.5 kPa
 
 ; ==================================================================================================
 ; EGR15 - ExhGasRecircConstFromRPMLoLimit15
@@ -5662,8 +5717,10 @@ EgrMonMapHigh1:
 ; ==================================================================================================
 EGR15_ExhGasRecircConstFromRPMLoLimit15:
         dc.b    $3D                         ; 61 = 1952 rpm
+
+; EGR monitor, first phase: rpm, high limit
 EgrMonRpmHigh1:
-        dc.b    $4B
+        dc.b    $4B                         ; 75 = 2400 rpm
 
 ; ==================================================================================================
 ; EGR9 - EgrMonTpsLow1
@@ -5674,8 +5731,10 @@ EgrMonRpmHigh1:
 ; ==================================================================================================
 EGR9_EgrMonTpsLow1:
         dc.b    $03                         ; 3 = 0.06 V
+
+; EGR monitor, first phase: throttle, high limit
 EgrMonTpsHigh1:
-        dc.b    $3F
+        dc.b    $3F                         ; 63 = 1.24 V
 
 ; EGR monitor: number of samples with EGR on
 EgrMonSampleCount1:
@@ -5899,11 +5958,13 @@ LCB82:
 LCB83:
         dc.b    $00                         ; 0
 
-; Catalyst monitor: O2 switching limits, upper and lower
+; Catalyst monitor: upper O2 switching limit
 LCB84:
         dc.b    $27                         ; 39 = 0.76 V
+
+; Catalyst monitor: lower O2 switching limit
 LCB85:
-        dc.b    $06
+        dc.b    $06                         ; 6 = 0.12 V
 
 ; Catalyst monitor: O2 ramp values
 LCB86:
@@ -5925,11 +5986,13 @@ LCB8C:
 LCB8D:
         dc.b    $08
 
-; Downstream O2 sensor: switching limits, upper and lower
+; Downstream O2 sensor: upper switching limit
 LCB8E:
         dc.b    $24                         ; 36 = 0.71 V
+
+; Downstream O2 sensor: lower switching limit
 LCB8F:
-        dc.b    $21
+        dc.b    $21                         ; 33 = 0.65 V
 
 ; Crank wheel correction: start value, whole part, cylinders A
 LCB90:
@@ -6369,11 +6432,11 @@ LCCB4:
 LCCB5:
         dc.b    $FF
 
-; O2 response monitor: switching limits, upper and lower
+; O2 response monitor: upper switching limit
 LCCB6:
         dc.b    $1F                         ; 31 = 0.61 V
-        dc.b    $14,$06,$06,$06,$06,$03,$FD,$06
-        dc.b    $06
+        dc.b    $14                         ; 20 = 0.39 V
+        dc.b    $06,$06,$06,$06,$03,$FD,$06,$06
 
 ; O2 response monitor: samples per block
 LCCC0:
@@ -6399,11 +6462,13 @@ LCCC5:
 LCCC6:
         dc.b    $7F                         ; 127
 
-; O2 response monitor: trim value set after the test, rich and lean side
+; O2 response monitor: trim value set after the test, lean side
 LCCC7:
         dc.b    $00                         ; 0
+
+; O2 response monitor: trim value set after the test, rich side
 LCCC8:
-        dc.b    $00
+        dc.b    $00                         ; 0
 
 ; O2 response monitor: wait after the A/C clutch changed
 LCCC9:

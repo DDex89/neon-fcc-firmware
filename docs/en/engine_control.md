@@ -158,7 +158,10 @@ pw_total = pw x fuel-pressure factor + InjectorLatencyPW x 4      (microseconds)
   - the O2 closed-loop and adaptive memory factor.
 - `KNNRCH` / `MAXKNR` add fuel in proportion to the total knock retard.
 - `DebugMode_InjectorOverride` lets the diagnostic link override the pulse width (enabled by calibration byte
-  `$D03E`); it is inactive in normal operation.
+  `$D03E`). The byte is `$00` in 5269718 and in the other factory images with this layout, but `$01` in 5007033:
+  there the development mode can be entered over the serial link, and then `DebugMode_SparkOverride` and
+  `DebugMode_InjectorOverride` take their values from `$04BF`-`$04C2`. Without that link session the overrides
+  stay off.
 
 ### Cranking (`CalculateInjectorPulsewidthForStarting_MM`)
 
@@ -256,10 +259,25 @@ per pass (`AISSubroutineTable`). While the engine is not running it forces state
 | 2, 3, 7-11 | `AisState_Unused` | — | Not used, return to state 0 |
 
 The 12-14 versions also apply the **load-step records** (`AisLoadStepRecords`, eight 10-byte
-records at $37DE) through `AdjustAISPosition_A/B`. Each record adds or removes a step from a
+records at $37DE for an open throttle and twelve at $3DA9 for a closed one) through `AdjustAISPosition_A/B`. Each record adds or removes a step from a
 calibration byte when its conditions match, and remembers that in `AisLoadFlagsRequested`. Which state set
-is used depends on whether `AisLoadFlagsRequested` and `AisLoadFlagsApplied` agree. [code] Which load each record
-stands for (A/C, fan, power steering …) is not decoded yet.
+is used depends on whether `AisLoadFlagsRequested` and `AisLoadFlagsApplied` agree. [code]
+
+A record holds: state of the consumer that it belongs to, flags that must be clear, flags that must be set,
+new flag bits, address of the routine that gives the steps, address of the delay, address of the delay
+counter. The flags in both bytes: bit 3 gear engaged, bit 4 power steering, bit 5 A/C clutch, bits 6-7 fan
+(`$80` relay A, `$C0` both or B). [code]
+
+| Load | Steps, throttle closed | Steps, throttle open | Delay |
+|---|---|---|---|
+| A/C clutch on / off | table `LC77D` / `LC78C` over the learned `AISACCompensation` | position includes it / `LC6AC` x `LC6C0` over speed | `LC767`, `LC768` / `LC766` |
+| Fan: relay A, B, both on | `LC76D`, `LC76E`, `LC76F` | `LC773`, `LC774`, `LC775` | `LC76A`, `LC76B`, `LC76C` |
+| Fan: one stage down, off | `LC770`, `LC771`, `LC772` | `LC776`, `LC777`, `LC778` | same |
+| Power steering on / off | `LC77A` / `LC77B` | - | 0 |
+| Gear engaged / P-N | tables `LC628` / `LC619` over coolant | position includes it | 0 |
+
+The consumer (fan, clutch) switches only after its step has been made and the delay has run out, so the
+air is there before the load.
 
 ## Limiters (`ControlEngineCutout_MM`, `CalculateVariableRevLimit_MM`)
 
@@ -275,21 +293,30 @@ Fuel is cut for whole engine revolutions:
 - **EGR** (`ExhGasRecirc_MM`): the solenoid is enabled when RPM, MAP (depending on baro), coolant
   temperature and time since start are inside the `EGR21`..`EGR27` windows, and only if
   configuration bit $B811.6 is set.
-- **Canister purge**: two paths. The routine at $B290 switches output bit 5 of `OutputDriverBits`
-  on and off with coolant, MAP and rpm windows ($CAB6-$CAC5) and a delay. `ControlPurgeSolenoid_MM`
-  ($9C6A) works out the purge duty and sends on/off times to the companion chip in register frame
-  $58 (`OutputBits2` bit 7 forces it). Which path drives the solenoid at pin 16 is not confirmed.
-  B4CC never calls `ControlPurgeSolenoid_MM`; the factory code bases do (see [code_bases.md](code_bases.md#b559-compared-with-b4cc)).
+- **Canister purge** (`ControlPurgeSolenoid_MM`, $9C6A): duty from the air flow (pulse width x rpm), the
+  vacuum and a learned factor that follows the short-term trim. The on and off times go to the companion
+  chip in register frame $58; `OutputBits2` bit 7 closes the valve. In the adaptive cells of cylinders 1
+  to 3 purge alternates with the learning of the cylinder trims. B4CC never calls `ControlPurgeSolenoid_MM`; the factory code bases do (see [code_bases.md](code_bases.md#b559-compared-with-b4cc)).
+- **Secondary air pump** (`ControlSecondaryAir_MM`, $B290): `OutputDriverBits` bit 5, with coolant, MAP and
+  rpm windows ($CAB6-$CAC5) and a run time after the start. The run times are zero in both B4CC images, so
+  the output is on for one pass after the start and then stays off. An earlier version of these documents took it for the purge output; the fault table
+  of the driver says code 36, P0412.
 - **Downstream O2** sensor monitor (`VerifyOperationOfDownstreamO2Sensor_MM`), not called in B4CC.
 - **OBD-II monitors (dormant).** The code contains ten OBD-II monitors (O2 heaters, O2 response,
   secondary air, EVAP purge flow, catalyst, EGR flow, fuel system rich / lean, misfire) with their
   scheduler `ObdMonitorScheduler` ($E9C5), but nothing calls the scheduler in B4CC, so none
   of them runs there (B559, B4F3 and B4C2 call it). See [diagnostics.md](diagnostics.md#obd-ii-monitors).
 
-## Other outputs *(from names)*
+## Other outputs
 
-- **Radiator fan** (`ControlFan_MM`, `FANTMP*`).
-- **A/C clutch** (`ControlAirConditioning_MM`), with a WOT cut-out.
+- **Radiator fan** (`ControlFan_MM`): a state machine with 32 states in `FanState` ($01FB), bit 4 = engine
+  running. Three coolant bands (`FANTMP1`-`FANTMP6`), two speed bands ($C899-$C8A0) and the A/C state select
+  off, relay A, relay B or both. Before a relay switches, the idle control adds its load step, and the fan
+  state waits for it. Relay A is `OutputDriverBits` bit 3; relay B is `OutputBits2` bit 4 (CONFIG2 bit 6) or
+  `OutputBits2Lo` bit 7 (CONFIG2 bit 5). On a car with one relay both stages give the same fan.
+- **A/C clutch** (`ControlAirConditioning_MM`): a state machine with 16 states in `AcState` ($01FC).
+  Request switch, minimum off time (`LC8C0`), rpm window for switching on (`LC8BB`, `LC8BD`), cut-out at full
+  throttle (`LC8C6`, time `LC8C8`) and at launch (`LC8C2`-`LC8C4`). The clutch also waits for the idle load step.
 - **ASD relay** (`ControlAsdRelay_MM`): fuel pump, injectors and coils power.
 - **Alternator field** (`ControlAlternator`): the controller regulates the charging voltage itself.
 - **Torque converter lock-up** (`ControlPTU_MM`): automatic transmission only.

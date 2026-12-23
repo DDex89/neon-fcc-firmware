@@ -61,7 +61,7 @@ LB273:
         ldaa    >StartCoolantTemp
         cmpa    >EGR27_ExhGasRecircConstFromCoolantTemp ; EGR27: EGR: coolant at start below which it waits for the closed loop learning
         bcc     LB1F4
-        brset   <IPL1,#$10,LB218
+        brset   <IPL1,#$10,LB218                     ; closed loop learning has started once
         bra     LB213
 
 LB1F4:
@@ -118,16 +118,16 @@ LB24C:
         bra     LB275
 
 LB256:
-        bset    <EGRVar2,#$10
+        bset    <EGRVar2,#$10                        ; EGR monitor: EGR switched during the test
         brclr   <OutputDriverBits,#$02,LB261         ; EGR solenoid
         clra
         staa    >EgrCamEvents
 LB261:
-        brclr   <BitFlags66,#$01,LB270
+        brclr   <BitFlags66,#$01,LB270               ; EGR open long enough for its spark correction
         ldaa    >EgrCamEvents
         cmpa    >LCB42                               ; EGR switches on slowly: length of the ramp in cam events
         bcs     LB270
-        bclr    <BitFlags66,#$01
+        bclr    <BitFlags66,#$01                     ; EGR open long enough for its spark correction
 LB270:
         bclr    <OutputDriverBits,#$02               ; EGR solenoid
         bra     LB28F
@@ -137,11 +137,11 @@ LB275:
         clra
         staa    >EgrCamEvents
 LB27D:
-        brset   <BitFlags66,#$01,LB28C
+        brset   <BitFlags66,#$01,LB28C               ; EGR open long enough for its spark correction
         ldaa    >EgrCamEvents
         cmpa    >LCB42+1                             ; EGR: events from which the EGR spark correction is active
         bcs     LB28C
-        bset    <BitFlags66,#$01
+        bset    <BitFlags66,#$01                     ; EGR open long enough for its spark correction
 LB28C:
         bset    <OutputDriverBits,#$02               ; EGR solenoid
 LB28F:
@@ -164,13 +164,13 @@ ControlSecondaryAir_MM:
         ldaa    >DrbOverrideState
         cmpa    #$02
         bne     LB2A3
-        bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bset    <OutputDriverBits,#$20               ; secondary air pump output
         bra     LB2AA
 
 LB2A3:
         cmpa    #$01
         bne     LB2AD
-        bclr    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bclr    <OutputDriverBits,#$20               ; secondary air pump output
 LB2AA:
         jmp     >LB3C9
 
@@ -325,13 +325,13 @@ LB3A8:
         ldaa    >LCABC+1                             ; Secondary air: run time after a restart of the pump
         staa    >SecAirRunTimer
 LB3BE:
-        bclr    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bclr    <OutputDriverBits,#$20               ; secondary air pump output
         bra     LB3C9
 
 LB3C3:
         clr     >SecAirRunTimer
 LB3C6:
-        bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bset    <OutputDriverBits,#$20               ; secondary air pump output
 LB3C9:
         rts
 

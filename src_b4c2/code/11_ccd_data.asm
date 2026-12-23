@@ -174,14 +174,14 @@ L45BF:
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------
 PrepareCCDDataForXmit_MM_1:
-        brset   <LinkRequestFlags,#$80,L4601
-        brset   <BitFlags68,#$08,L45E9
+        brset   <LinkRequestFlags,#$80,L4601         ; link: CCD message wait
+        brset   <BitFlags68,#$08,L45E9               ; first CCD message sent
         ldaa    #$E0
         clrb
         std     >CcdTxHeader
         clra
         std     >CcdTxData1
-        bset    <BitFlags68,#$08
+        bset    <BitFlags68,#$08                     ; first CCD message sent
         bra     L45FE
 
 L45E9:
@@ -196,7 +196,7 @@ L45E9:
         jsr     $00,x
         std     >CcdTxData1
 L45FE:
-        bset    <LinkRequestFlags,#$80
+        bset    <LinkRequestFlags,#$80               ; link: CCD message wait
 L4601:
         rts
 
@@ -212,7 +212,7 @@ L4601:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 PrepareCCDDataForXmit_MM_2:
-        brset   <LinkStatusFlags,#$80,L4609
+        brset   <LinkStatusFlags,#$80,L4609          ; link: CCD message done
         jmp     >L46B3
 
 L4609:
@@ -223,13 +223,13 @@ L4609:
         abx
         ldx     $00,x
         jsr     $00,x
-        bclr    <LinkStatusFlags,#$80
+        bclr    <LinkStatusFlags,#$80                ; link: CCD message done
         ldaa    <CountdownTimerFromKeyOn
         bne     L4628
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$04
         beq     CCD_HandleAlarm
-        bclr    <CCDFlags5,#$20
+        bclr    <CCDFlags5,#$20                      ; theft alarm: fuel is blocked
 L4628:
         rts
 
@@ -246,18 +246,18 @@ CCD_HandleAlarm:
         ldaa    >PPROG
         bita    #$02
         bne     L463D
-        bclr    <CCDFlags4,#$20
+        bclr    <CCDFlags4,#$20                      ; theft state changed
         ldaa    >EEPROM4
         bita    #$01
         beq     L463D
-        bset    <CCDFlags4,#$20
+        bset    <CCDFlags4,#$20                      ; theft state changed
 L463D:
         ldaa    <Counter_MainLoop
         bita    #$03
         bne     L46A0
-        brclr   <CCDFlags5,#$40,L4665
-        bset    <CCDFlags5,#$80
-        bclr    <CCDFlags5,#$60
+        brclr   <CCDFlags5,#$40,L4665                ; theft alarm message received
+        bset    <CCDFlags5,#$80                      ; theft alarm: fuel allowed (no alarm fitted, disarmed, or message received)
+        bclr    <CCDFlags5,#$60                      ; theft alarm message received; theft alarm: fuel is blocked
         bclr    <CCDFlags6,#$7F
         brset   <CCDFlags6,#$80,L46A0
         ldaa    <BitFlags72
@@ -272,7 +272,7 @@ L463D:
 L4665:
         ldaa    <CCDFlags6
         anda    #$7F
-        brclr   <CCDFlags5,#$80,L4673
+        brclr   <CCDFlags5,#$80,L4673                ; theft alarm: fuel allowed (no alarm fitted, disarmed, or message received)
         cmpa    #$71
         bcc     L467C
         bra     L4677
@@ -295,29 +295,29 @@ L467C:
         oraa    #$02
 L468E:
         sei
-        brclr   <BitFlags72,#$03,L4696
+        brclr   <BitFlags72,#$03,L4696               ; EEPROM write belongs to a sequence; EEPROM write requested
         cli
         bra     L46A0
 
 L4696:
-        bset    <BitFlags72,#$01
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
         cli
         staa    <DRBOffsetStored_LB
         ldaa    #$12
         staa    <DRBOffsetStored_HB
 L46A0:
-        brclr   <CCDFlags5,#$10,L46B4
-        brset   <CCDFlags5,#$80,L46B3
+        brclr   <CCDFlags5,#$10,L46B4                ; theft alarm: state for this start decided
+        brset   <CCDFlags5,#$80,L46B3                ; theft alarm: fuel allowed (no alarm fitted, disarmed, or message received)
         ldaa    <CCDFlags6
         anda    #$7F
         cmpa    #$2D
         bcs     L46B3
-        bset    <CCDFlags5,#$20
+        bset    <CCDFlags5,#$20                      ; theft alarm: fuel is blocked
 L46B3:
         rts
 
 L46B4:
-        brset   <CCDFlags5,#$10,L4702
+        brset   <CCDFlags5,#$10,L4702                ; theft alarm: state for this start decided
         brset   <BitFlags71,#$80,L4702               ; engine not running (stopped or cranking)
         ldaa    <BitFlags72
         bita    #$03
@@ -330,7 +330,7 @@ L46B4:
         bra     L46FF
 
 L46CF:
-        brset   <CCDFlags5,#$80,L46DD
+        brset   <CCDFlags5,#$80,L46DD                ; theft alarm: fuel allowed (no alarm fitted, disarmed, or message received)
         ldaa    <CCDFlags6
         anda    #$7F
         cmpa    #$2D
@@ -339,12 +339,12 @@ L46CF:
 
 L46DD:
         sei
-        brclr   <BitFlags72,#$03,L46E5
+        brclr   <BitFlags72,#$03,L46E5               ; EEPROM write belongs to a sequence; EEPROM write requested
         cli
         bra     L4702
 
 L46E5:
-        bset    <BitFlags72,#$01
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
         cli
         adda    #$04
         cmpa    #$4C
@@ -356,11 +356,11 @@ L46F1:
         ldaa    #$12
         staa    <DRBOffsetStored_HB
 L46F9:
-        bset    <CCDFlags4,#$20
+        bset    <CCDFlags4,#$20                      ; theft state changed
 L46FC:
-        bset    <CCDFlags5,#$80
+        bset    <CCDFlags5,#$80                      ; theft alarm: fuel allowed (no alarm fitted, disarmed, or message received)
 L46FF:
-        bset    <CCDFlags5,#$10
+        bset    <CCDFlags5,#$10                      ; theft alarm: state for this start decided
 L4702:
         rts
 
@@ -372,9 +372,9 @@ L4702:
 ; CCDFlags6 bit 7). Used by the theft alarm logic. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CcdRx1_TheftAlarm:
-        bset    <CCDFlags5,#$40
+        bset    <CCDFlags5,#$40                      ; theft alarm message received
         brset   <CCDFlags6,#$80,CCD_Return_A
-        bset    <CCDFlags4,#$10
+        bset    <CCDFlags4,#$10                      ; answer to a theft message due
 
 ;---------------------------------------------------------------------------------------------------
 ; CCD_Return_A  ($46DC)
@@ -418,7 +418,7 @@ CcdRx4_TcmLoad:
         beq     L471D
         clr     >TcmGearMessageTimer
 L471D:
-        bclr    <b5a_IPL3,#$80
+        bclr    <b5a_IPL3,#$80                       ; fault flag: no messages from the transmission controller
         ldaa    >CcdRxData1
         staa    >TcmLoadByte
         rts
@@ -454,7 +454,7 @@ CcdRx8_TcmGear:
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
 CheckTcmMessages_MM:
-        brclr   <BitFlags_GearSwitches,#$08,L4766
+        brclr   <BitFlags_GearSwitches,#$08,L4766    ; gear engaged (automatic only)
         brset   <BitFlags71,#$80,L4766               ; engine not running (stopped or cranking)
         ldaa    >TcmGearMessageTimer
         inca
@@ -470,11 +470,11 @@ L4748:
         staa    >TcmMessageTimeout
         cmpa    #$75
         bcs     L4766
-        brset   <b5a_IPL3,#$80,L4766
+        brset   <b5a_IPL3,#$80,L4766                 ; fault flag: no messages from the transmission controller
         ldy     #ErrBytes_CODE66_a
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L4766
-        bset    <b5a_IPL3,#$80
+        bset    <b5a_IPL3,#$80                       ; fault flag: no messages from the transmission controller
         ldaa    #$80
         staa    >TcmLoadByte
         bra     L4766
@@ -651,30 +651,30 @@ CCD_ToggleFlags:
         ldab    #$EC
         std     >CcdTxHeader
         clra
-        brclr   <b58_IPL1,#$02,L4803
+        brclr   <b58_IPL1,#$02,L4803                 ; fault flag: coolant temperature sensor
         oraa    #$01
 L4803:
-        brclr   <b58_IPL1,#$40,L4809
+        brclr   <b58_IPL1,#$40,L4809                 ; fault flag: throttle sensor
         oraa    #$02
 L4809:
         brclr   <CCDFlags4,#$08,L480F
         oraa    #$04
 L480F:
-        brclr   <IPL1,#$80,L4821
+        brclr   <IPL1,#$80,L4821                     ; fault flag: charging voltage high
         oraa    #$08
         brclr   <b58_IPL1,#$04,L481B
         oraa    #$10
 L481B:
-        brclr   <b58_IPL1,#$01,L4821
+        brclr   <b58_IPL1,#$01,L4821                 ; fault flag: intake air temperature sensor
         oraa    #$40
 L4821:
         ldab    >CCDCF3_CCDConfigConstant3           ; CCDCF3: CCD: options of the lamp message, bits 0-1 are masked off
         andb    #$FC
-        brclr   <CCDFlags4,#$10,L482F
-        bclr    <CCDFlags4,#$10
+        brclr   <CCDFlags4,#$10,L482F                ; answer to a theft message due
+        bclr    <CCDFlags4,#$10                      ; answer to a theft message due
         orab    #$01
 L482F:
-        brclr   <CCDFlags4,#$20,L4835
+        brclr   <CCDFlags4,#$20,L4835                ; theft state changed
         orab    #$02
 L4835:
         rts
@@ -705,10 +705,10 @@ L484F:
 L485B:
         oraa    #$01
 L485D:
-        brclr   <BitFlags_GearSwitches,#$08,L4863
+        brclr   <BitFlags_GearSwitches,#$08,L4863    ; gear engaged (automatic only)
         oraa    #$40
 L4863:
-        brclr   <SwitchInputs,#$40,L4869
+        brclr   <SwitchInputs,#$40,L4869             ; brake pressed
         oraa    #$04
 L4869:
         brclr   <OutputDriverBits,#$01,L486F         ; A/C clutch relay
@@ -717,22 +717,22 @@ L486F:
         brset   <OutputBits2,#$40,L4875              ; check-engine lamp
         oraa    #$20
 L4875:
-        brclr   <BitFlags6C,#$20,L48AC
+        brclr   <BitFlags6C,#$20,L48AC               ; theft alarm message pending
         clrb
-        brset   <BitFlags6C,#$18,L4888
-        brset   <BitFlags6C,#$10,L4899
-        brset   <BitFlags6C,#$08,L489D
+        brset   <BitFlags6C,#$18,L4888               ; theft alarm message bit 1; theft alarm message bit 0
+        brset   <BitFlags6C,#$10,L4899               ; theft alarm message bit 1
+        brset   <BitFlags6C,#$08,L489D               ; theft alarm message bit 0
         bra     L48AC
 
 L4888:
         orab    #$03
-        brset   <BitFlags6C,#$02,L4890
+        brset   <BitFlags6C,#$02,L4890               ; theft alarm lamp state, counter
         bra     L48A3
 
 L4890:
         clrb
-        bclr    <BitFlags6C,#$20
-        bclr    <BitFlags6C,#$18
+        bclr    <BitFlags6C,#$20                     ; theft alarm message pending
+        bclr    <BitFlags6C,#$18                     ; theft alarm message bit 1; theft alarm message bit 0
         bra     L48AC
 
 L4899:
@@ -742,22 +742,22 @@ L4899:
 L489D:
         orab    #$01
 L489F:
-        brset   <BitFlags6C,#$02,L48AC
+        brset   <BitFlags6C,#$02,L48AC               ; theft alarm lamp state, counter
 L48A3:
-        brset   <BitFlags6C,#$04,L48B3
+        brset   <BitFlags6C,#$04,L48B3               ; theft alarm lamp state, wait
         inc     >BitFlags6C
         bra     L48B3
 
 L48AC:
-        bclr    <BitFlags6C,#$22
-        bclr    <BitFlags6C,#$18
+        bclr    <BitFlags6C,#$22                     ; theft alarm message pending; theft alarm lamp state, counter
+        bclr    <BitFlags6C,#$18                     ; theft alarm message bit 1; theft alarm message bit 0
         clrb
 L48B3:
-        bclr    <BitFlags6C,#$04
+        bclr    <BitFlags6C,#$04                     ; theft alarm lamp state, wait
         brset   <AutoCalCell4,#$20,L48BC
         orab    #$80
 L48BC:
-        brclr   <CruiseSwitchFlags,#$01,L48C4
+        brclr   <CruiseSwitchFlags,#$01,L48C4        ; speed control switched on
         orab    #$04
         bra     L48C6
 

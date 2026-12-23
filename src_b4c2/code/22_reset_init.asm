@@ -93,7 +93,7 @@ L8E7B:
         deca
         bne     L8E7B
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        bclr    <BitFlags_GearSwitches,#$2C
+        bclr    <BitFlags_GearSwitches,#$2C          ; idle valve must be driven to its stop; gear engaged (automatic only); gear just changed, idle spark and valve steps held
         ldd     <Temp3
         std     <RetainedRamSum_HB
         ldx     #$0037
@@ -112,8 +112,8 @@ L8E7B:
         staa    >SystemStatusFlags
         ldaa    >LB820                               ; OBD-II PID $01, third byte: other monitors reported as supported; also the start value
         staa    >ObdMonitorsComplete
-        bclr    <BitFlags_GearSwitches,#$40
-        bset    <BitFlags_GearSwitches,#$20
+        bclr    <BitFlags_GearSwitches,#$40          ; power steering pressure switch debounced
+        bset    <BitFlags_GearSwitches,#$20          ; idle valve must be driven to its stop
         ldab    #$DF
         stab    <CurrentAisPosition
         ldaa    #$80
@@ -184,7 +184,7 @@ L8F1D:
         ldy     #ErrBytes_CODE13_a
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L8F6A
-        bset    <BitFlags67,#$20
+        bset    <BitFlags67,#$20                     ; MAP default allowed after a start
         bra     L8F6A
 
 
@@ -234,7 +234,7 @@ L8FA4:
         bcc     L8FAB
         bclr    $00,x,#$40
 L8FAB:
-        bclr    <SyncFlags75,#$20
+        bclr    <SyncFlags75,#$20                    ; synchronised with the camshaft
         ldaa    <CamCrankBalance
         anda    #$E0
         oraa    #$08
@@ -252,17 +252,17 @@ L8FC1:
         stab    <TimerOverflowsBetweenCamPulses
         stab    <Counter_TimerRegHalfOverflowBetweenSpeedoPulses
         stab    <TimerOverflowsBetweenSpeedoPulses
-        bset    <CruiseStatus_1,#$A0
+        bset    <CruiseStatus_1,#$A0                 ; speed control not active; no resume allowed
         ldaa    #$80
         staa    <Counter_Cruise_1
-        bclr    <BitFlags6b,#$0E
+        bclr    <BitFlags6b,#$0E                     ; factory mode: leave it; factory mode: write the end mark; factory mode of a new controller
         ldaa    >EEPROM7
         cmpa    #$4A
         beq     L8FEB
         coma
         cmpa    >EEPROM6
         bne     L8FEB
-        bset    <BitFlags6b,#$02
+        bset    <BitFlags6b,#$02                     ; factory mode of a new controller
 L8FEB:
         ldaa    <RetainedRamSum_LB
         cmpa    #$A4
@@ -409,11 +409,11 @@ L9125:
         bcc     L9140
         inc     >Timer_ThermostatDiagnostics
 L9140:
-        bclr    <SwitchInputs,#$80
+        bclr    <SwitchInputs,#$80                   ; power steering pressure switch
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L914D
-        bset    <SwitchInputs,#$80
+        bset    <SwitchInputs,#$80                   ; power steering pressure switch
 L914D:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         cmpa    #$80
@@ -468,7 +468,7 @@ L91AD:
         std     $2C,y
         std     $30,y
 L91BD:
-        bset    <BitFlags69,#$01
+        bset    <BitFlags69,#$01                     ; first injection prepared at key-on
         ldaa    #$3E
         staa    >CoilDwellTime_A
         staa    >CoilDwellTime_B
@@ -490,7 +490,7 @@ L91DD:
         stab    <TpsVolts
         stab    <TpsAverageValue_HB
         jsr     >UpdateAcCoolantBand_SM              ; A/C control: coolant temperature band for the compressor, with hysteresis LC8A5-LC8AA, kep
-        bset    <BitFlags67,#$04
+        bset    <BitFlags67,#$04                     ; no A/C request
         ldaa    >LC8BF                               ; A/C lock-out after an engine start
         staa    >AcTimer
         jsr     >IncludeCylTrimWithAdaptiveCells     ; Key-on: combines the cylinder trims with the adaptive cells, limits the cells, and prepare
@@ -518,12 +518,12 @@ L9222:
         ldaa    <StartInjectionStep
         adda    #$02
         staa    <StartInjectionStep
-        bset    <SyncFlags74,#$80
+        bset    <SyncFlags74,#$80                    ; restart with nearly the same coolant temperature
 L922E:
         ldaa    >ObdMonStatus_Misfire
         anda    #$10
         beq     L9238
-        bset    <BitFlagsE5,#$20
+        bset    <BitFlagsE5,#$20                     ; misfire fault pending from the last trip
 L9238:
         ldaa    >ISO_ErrorBitRegisterStored4
         anda    #$7F
@@ -537,14 +537,14 @@ L9238:
         staa    >MinthrStartDelay
         ldx     #$010E
         brclr   $00,x,#$10,L925D
-        bset    <BitFlagsFF,#$80
+        bset    <BitFlagsFF,#$80                     ; O2 response test failed in the last trip
 L925D:
         ldaa    #$FF
         staa    >VariableRevLimit
         ldaa    >LCE74                               ; Stuck throttle check options: bit 7 only with the brake applied, bit 6 start condition
         bita    #$40
         bne     L926C
-        bclr    <BitFlags36,#$80
+        bclr    <BitFlags36,#$80                     ; stuck throttle rev limit active
 L926C:
         ldd     >LC0B9                               ; Hold time of the hot high-load timer
         std     >HotHighRpmHoldTime_HB

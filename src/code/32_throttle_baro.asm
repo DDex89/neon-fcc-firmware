@@ -29,7 +29,7 @@ CheckThrottleRoutine_MM:
         ldy     #ErrBytes_CODE24_a
         cmpa    >THRHIG_ThrottleUpperLimit           ; THRHIG: Throttle sensor: highest valid reading
         bcc     CheckThrottle_BadTpsSignal
-        brclr   <b58_IPL1,#$40,LE55B
+        brclr   <b58_IPL1,#$40,LE55B                 ; fault flag: throttle sensor
         ldab    >BitFlags049E
         bitb    #$20
         bne     LE55B
@@ -46,11 +46,11 @@ CheckThrottleRoutine_MM:
 ; Throttle sensor out of range: reports code 24 (high or low). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckThrottle_BadTpsSignal:
-        brset   <b58_IPL1,#$40,CheckThrottle_ErrorAlreadyFlagged
+        brset   <b58_IPL1,#$40,CheckThrottle_ErrorAlreadyFlagged ; fault flag: throttle sensor
         brclr   <Counter_MainLoop,#$01,LE583
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     LE583
-        bset    <b58_IPL1,#$40
+        bset    <b58_IPL1,#$40                       ; fault flag: throttle sensor
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckThrottle_ErrorAlreadyFlagged  ($E53C)
@@ -191,7 +191,7 @@ LE61A:
         staa    <MapPrevious
         ldaa    <TpsVolts
         staa    <TpsAverageValue_HB
-        bclr    <BitFlags6b,#$30
+        bclr    <BitFlags6b,#$30                     ; DRB: basic timing mode; DRB: minimum idle air mode
         orab    #$80
         bra     LE659
 
@@ -204,9 +204,9 @@ LE61A:
 CheckThrottle_AtIdle:
         tstb
         bpl     LE65C
-        bset    <BitFlags76,#$08
-        brset   <BitFlags67,#$04,LE634
-        bset    <BitFlags68,#$20
+        bset    <BitFlags76,#$08                     ; idle control: restart the filter (throttle closed)
+        brset   <BitFlags67,#$04,LE634               ; no A/C request
+        bset    <BitFlags68,#$20                     ; throttle has just closed
 LE634:
         ldx     #DLYTIM_AisDelayAfterThrottleClosesWhenMoving ; DLYTIM: Decel AIS Delay after throttle closes when moving
         stab    <Temp0
@@ -235,11 +235,11 @@ LE655:
         ldab    <Temp0
         andb    #$7F
 LE659:
-        bset    <BitFlagsE5,#$40
+        bset    <BitFlagsE5,#$40                     ; throttle just changed, pause the misfire test
 LE65C:
         bitb    #$08
         bne     LE681
-        brclr   <SwitchInputs,#$40,LE681
+        brclr   <SwitchInputs,#$40,LE681             ; brake pressed
         ldaa    <EngineRpm_HB
         cmpa    >RPMTHR_ThrottleSelfCalibrationRpmThreshold ; RPMTHR: Lowest throttle value, self-calibration while braking: rpm above
         bcs     LE681
@@ -287,8 +287,8 @@ LE697:
         deca
         staa    >Counter_IdleControl2
         beq     LE6CC
-        brclr   <BitFlags_GearSwitches,#$04,LE6CC
-        brset   <BitFlags_GearSwitches,#$08,LE6BB
+        brclr   <BitFlags_GearSwitches,#$04,LE6CC    ; gear just changed, idle spark and valve steps held
+        brset   <BitFlags_GearSwitches,#$08,LE6BB    ; gear engaged (automatic only)
         ldaa    >TcmGearMessageTimer
         inca
         beq     LE6E0
@@ -311,7 +311,7 @@ LE6BB:
 LE6CC:
         ldaa    <CoolantTemp
         ldx     #ICCNT5_IdleControlCounterInit5      ; ICCNT5: Gear engaged: idle hold time over coolant
-        brset   <BitFlags_GearSwitches,#$08,LE6D8
+        brset   <BitFlags_GearSwitches,#$08,LE6D8    ; gear engaged (automatic only)
         ldx     #ICCNT1_IdleControlCounterInit1      ; ICCNT1: Gear change to park or neutral: idle hold time over coolant
 LE6D8:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -322,22 +322,22 @@ LE6E0:
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     LE737
-        brset   <SwitchInputs,#$20,LE6FA
-        brclr   <BitFlags_GearSwitches,#$08,LE744
-        bclr    <BitFlags_GearSwitches,#$08
+        brset   <SwitchInputs,#$20,LE6FA             ; gear engaged (automatic: drive or reverse)
+        brclr   <BitFlags_GearSwitches,#$08,LE744    ; gear engaged (automatic only)
+        bclr    <BitFlags_GearSwitches,#$08          ; gear engaged (automatic only)
         ldaa    #$FF
         staa    >TcmGearMessageTimer
         bra     LE704
 
 LE6FA:
-        bclr    <BitFlags6b,#$30
-        brset   <BitFlags_GearSwitches,#$08,LE744
-        bset    <BitFlags_GearSwitches,#$08
+        bclr    <BitFlags6b,#$30                     ; DRB: basic timing mode; DRB: minimum idle air mode
+        brset   <BitFlags_GearSwitches,#$08,LE744    ; gear engaged (automatic only)
+        bset    <BitFlags_GearSwitches,#$08          ; gear engaged (automatic only)
 LE704:
-        bclr    <BitFlags66,#$40
+        bclr    <BitFlags66,#$40                     ; deceleration (closed throttle, car moving)
         brset   <BitFlags71,#$80,LE73F               ; engine not running (stopped or cranking)
         brset   <BitFlags65,#$80,LE73F               ; throttle open (off idle)
-        bset    <BitFlags_GearSwitches,#$04
+        bset    <BitFlags_GearSwitches,#$04          ; gear just changed, idle spark and valve steps held
         ldaa    <CoolantTemp
         ldx     #ICCNT2_IdleControlCounterInit2      ; ICCNT2: Longest wait for the gear message of the transmission controller, over coolant
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -365,7 +365,7 @@ LE732:
         bra     LE744
 
 LE737:
-        bclr    <BitFlags_GearSwitches,#$08
+        bclr    <BitFlags_GearSwitches,#$08          ; gear engaged (automatic only)
         ldaa    #$FF
         staa    >TcmGearMessageTimer
 LE73F:
@@ -374,7 +374,7 @@ LE73F:
 LE744:
         ldx     #$0400
         brset   $0E,x,#$01,LE74E
-        bset    <BitFlags67,#$02
+        bset    <BitFlags67,#$02                     ; input at $040E bit 0 is low
 LE74E:
         rts
 
@@ -396,13 +396,13 @@ DebounceAcAndPowerSteeringSwitches_SM:
         brset   <b58_IPL1,#$04,LE782
         brclr   <BitFlags6D,#$08,LE782
         brset   <BitFlags6a,#$10,LE782
-        brset   <BitFlags6D,#$04,LE778
+        brset   <BitFlags6D,#$04,LE778               ; A/C pressure outside its range
         cmpa    >LC8E3                               ; A/C pressure cut-out, high side: off
         bcc     LE782
         cmpa    >LC8E1                               ; A/C pressure cut-out, low side: off
         bcs     LE782
 LE773:
-        bclr    <BitFlags6D,#$04
+        bclr    <BitFlags6D,#$04                     ; A/C pressure outside its range
         bra     LE785
 
 LE778:
@@ -411,14 +411,14 @@ LE778:
         cmpa    >LC8E2                               ; A/C pressure cut-out, low side: on
         bcc     LE773
 LE782:
-        bset    <BitFlags6D,#$04
+        bset    <BitFlags6D,#$04                     ; A/C pressure outside its range
 LE785:
         ldab    <AcSwitchDebounce
         ldaa    <BitFlags6D
         eora    <BitFlags67
         bita    #$04
         beq     LE7ED
-        brclr   <BitFlags6D,#$04,LE7D1
+        brclr   <BitFlags6D,#$04,LE7D1               ; A/C pressure outside its range
         bra     LE7BB
 
 LE795:
@@ -444,7 +444,7 @@ LE7B7:
 LE7BB:
         cmpb    #$30
         bcs     LE7C5
-        bset    <BitFlags67,#$04
+        bset    <BitFlags67,#$04                     ; no A/C request
         bclr    <AcSwitchDebounce,#$07
 LE7C5:
         ldaa    <Counter_MainLoop
@@ -466,7 +466,7 @@ LE7DC:
         ldaa    >SwitchPortAccessReg1
         bita    #$40
         bne     LE802
-        bclr    <BitFlags67,#$04
+        bclr    <BitFlags67,#$04                     ; no A/C request
 LE7EA:
         clrb
         bra     LE800
@@ -476,7 +476,7 @@ LE7ED:
         incb
         stab    <AcSwitchDebounce
 LE7F4:
-        brset   <BitFlags67,#$04,LE7C5
+        brset   <BitFlags67,#$04,LE7C5               ; no A/C request
         cmpb    #$60
         bcs     LE7C5
         andb    #$07
@@ -484,7 +484,7 @@ LE7F4:
 LE800:
         stab    <AcSwitchDebounce
 LE802:
-        brset   <BitFlags_GearSwitches,#$40,LE841
+        brset   <BitFlags_GearSwitches,#$40,LE841    ; power steering pressure switch debounced
         ldab    >PowerSteeringSwitchDebounce
         cmpb    >LCDB0                               ; Power steering switch: debounce time
         bcc     LE83E
@@ -513,12 +513,12 @@ LE834:
         bra     LE85C
 
 LE836:
-        bclr    <BitFlags_GearSwitches,#$40
+        bclr    <BitFlags_GearSwitches,#$40          ; power steering pressure switch debounced
         clr     >PowerSteeringSwitchDebounce
         bra     LE85C
 
 LE83E:
-        bset    <BitFlags_GearSwitches,#$40
+        bset    <BitFlags_GearSwitches,#$40          ; power steering pressure switch debounced
 LE841:
         ldaa    <SwitchInputs
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
@@ -532,11 +532,11 @@ LE850:
         anda    #$80
         bne     LE859
 LE854:
-        bclr    <BitFlags68,#$04
+        bclr    <BitFlags68,#$04                     ; power steering pressure high
         bra     LE85C
 
 LE859:
-        bset    <BitFlags68,#$04
+        bset    <BitFlags68,#$04                     ; power steering pressure high
 LE85C:
         rts
 
@@ -556,7 +556,7 @@ LE85C:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 HandleBaroReadRequirement_MM:
-        brset   <BitFlags67,#$40,LE865
+        brset   <BitFlags67,#$40,LE865               ; barometric pressure has been read
         brset   <BitFlags71,#$80,LE891               ; engine not running (stopped or cranking)
 LE865:
         ldaa    <EngineRpm_HB
@@ -585,7 +585,7 @@ LE880:
         bra     LE8C2
 
 LE891:
-        brset   <BitFlags67,#$40,LE8C7
+        brset   <BitFlags67,#$40,LE8C7               ; barometric pressure has been read
         ldaa    <Counter_MainLoop
         adda    <Timer_BaroReadInterval
         bcs     LE8A0
@@ -612,7 +612,7 @@ LE8A0:
 LE8C2:
         bsr     SaveBaroPressure                     ; Stores B in BaroPressure if it is within BAROLO..BAROHI.
 LE8C4:
-        bset    <BitFlags67,#$40
+        bset    <BitFlags67,#$40                     ; barometric pressure has been read
 LE8C7:
         clr     >Timer_BaroReadInterval
 LE8CA:

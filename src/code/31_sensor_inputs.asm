@@ -163,12 +163,12 @@ UpdateBatteryAndAmbientTemp_SM:
         bra     LE2E0
 
 LE2CD:
-        brset   <b59_IPL2,#$02,LE2E0
+        brset   <b59_IPL2,#$02,LE2E0                 ; fault flag: battery or ambient temperature sensor
         ldy     #ErrBytes_CODE44
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     LE2E0
-        bset    <b59_IPL2,#$02
-        bset    <IPL2,#$80
+        bset    <b59_IPL2,#$02                       ; fault flag: battery or ambient temperature sensor
+        bset    <IPL2,#$80                           ; charge lamp request from a fault
 LE2E0:
         ldaa    >BitFlags049E
         bita    #$08
@@ -184,18 +184,18 @@ LE2F6:
         ldaa    >BitFlags049E
         oraa    #$08
         staa    >BitFlags049E
-        brset   <b59_IPL2,#$02,LE311
+        brset   <b59_IPL2,#$02,LE311                 ; fault flag: battery or ambient temperature sensor
         ldy     #ErrBytes_CODE44
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     LE311
-        bset    <b59_IPL2,#$02
-        bset    <IPL2,#$80
+        bset    <b59_IPL2,#$02                       ; fault flag: battery or ambient temperature sensor
+        bset    <IPL2,#$80                           ; charge lamp request from a fault
 LE311:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     LE31F
         ldaa    >BatteryTempVolts
-        brclr   <b59_IPL2,#$02,LE32D
+        brclr   <b59_IPL2,#$02,LE32D                 ; fault flag: battery or ambient temperature sensor
 LE31F:
         ldaa    >AmbientAirTempVolts
         ldab    >BitFlags049E
@@ -277,12 +277,12 @@ LE390:
         cmpb    >TMPLOW_OutOfRangeHotTooLowA2D       ; TMPLOW: Coolant sensor: lowest valid reading (short to ground)
         bcc     LE3B4
 LE395:
-        brset   <b58_IPL1,#$02,LE3BD
+        brset   <b58_IPL1,#$02,LE3BD                 ; fault flag: coolant temperature sensor
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     LE3C2
         ldy     #$0400
         bclr    $00,y,#$80
-        bset    <b58_IPL1,#$02
+        bset    <b58_IPL1,#$02                       ; fault flag: coolant temperature sensor
         bclr    <BitFlags65,#$10                     ; closed loop (O2 feedback in use)
         clra
         staa    <Timer_CLTIME_ClosedLoopTimer
@@ -290,7 +290,7 @@ LE395:
         bra     LE3BD
 
 LE3B4:
-        brclr   <b58_IPL1,#$02,LE3C2
+        brclr   <b58_IPL1,#$02,LE3C2                 ; fault flag: coolant temperature sensor
         ldaa    #$02
         jsr     >ResetErrorCodeIfTimerExpired        ; Counts FaultClearTimer for the fault number in A.
 LE3BD:
@@ -327,7 +327,7 @@ LE3D5:
         bhi     LE434
         cmpa    >TMPLOW_OutOfRangeHotTooLowA2D       ; TMPLOW: Coolant sensor: lowest valid reading (short to ground)
         bcs     LE434
-        brset   <b58_IPL1,#$02,LE434
+        brset   <b58_IPL1,#$02,LE434                 ; fault flag: coolant temperature sensor
         ldy     #$0400
         brclr   $00,y,#$80,LE40A
         ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1: Coolant and intake air temperature over the sensor reading, cold range
@@ -352,7 +352,7 @@ LE40A:
         bra     LE434
 
 LE41F:
-        bclr    <BitFlags68,#$C0
+        bclr    <BitFlags68,#$C0                     ; coolant sensor: range change counter, high bit; coolant sensor: range change counter, low bit
 LE422:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <CoolantTemp
@@ -401,20 +401,20 @@ LE447:
         cmpb    >CHGLOW_ChargeTempOutOfRangeLow      ; CHGLOW: Intake air sensor: lowest valid reading
         bcc     LE460
 LE44C:
-        brset   <b58_IPL1,#$01,LE469
+        brset   <b58_IPL1,#$01,LE469                 ; fault flag: intake air temperature sensor
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     LE476
         ldx     #REGS
         bclr    $00,x,#$40                           ; PORTA: Port A data (timer pins: IC1-IC3, OC2-OC5, PAI)
-        bset    <b58_IPL1,#$01
+        bset    <b58_IPL1,#$01                       ; fault flag: intake air temperature sensor
         bra     LE476
 
 LE460:
-        brclr   <b58_IPL1,#$01,LE476
+        brclr   <b58_IPL1,#$01,LE476                 ; fault flag: intake air temperature sensor
         ldaa    #$01
         jsr     >ResetErrorCodeIfTimerExpired        ; Counts FaultClearTimer for the fault number in A.
 LE469:
-        brclr   <b58_IPL1,#$02,LE472
+        brclr   <b58_IPL1,#$02,LE472                 ; fault flag: coolant temperature sensor
         ldaa    >DEFCHG_DefaultChargeTemp_Limpin     ; DEFCHG: Intake air and coolant sensors failed: substitute temperature
         bra     LE474
 
@@ -452,7 +452,7 @@ LE487:
         bhi     LE4F6
         cmpa    >CHGLOW_ChargeTempOutOfRangeLow      ; CHGLOW: Intake air sensor: lowest valid reading
         bcs     LE4F6
-        brset   <b58_IPL1,#$01,LE4F6
+        brset   <b58_IPL1,#$01,LE4F6                 ; fault flag: intake air temperature sensor
         ldy     #REGS
         brclr   $00,y,#$40,LE4C4                     ; PORTA: Port A data (timer pins: IC1-IC3, OC2-OC5, PAI)
         ldx     #TMPTL1_TempForColdScaleA2D          ; TMPTL1: Coolant and intake air temperature over the sensor reading, cold range
@@ -489,7 +489,7 @@ LE4D7:
         bra     LE4F6
 
 LE4E1:
-        bclr    <BitFlags6a,#$C0
+        bclr    <BitFlags6a,#$C0                     ; intake air sensor: range change counter, high bit; intake air sensor: range change counter, low bit
 LE4E4:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <ChargeTemp

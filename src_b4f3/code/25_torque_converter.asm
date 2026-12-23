@@ -52,7 +52,7 @@ PTU_CheckThrottleForLock:
         ldaa    <CoolantTemp
         cmpa    >PTUMTP_PTUMinLockTemperature        ; PTUMTP: Min temp for PTU lock
         bcs     PTU_SetPTUBits
-        brclr   <BitFlags_GearSwitches,#$08,PTU_SetPTUBits
+        brclr   <BitFlags_GearSwitches,#$08,PTU_SetPTUBits ; gear engaged (automatic only)
         ldd     <VehicleSpeed_HB
         asld
         asld
@@ -78,17 +78,17 @@ PTU_CheckMAPThresholdsForLock:
         suba    <MapValue
         bcs     LA6F6
         staa    <Temp0
-        ldx     #PTUMP1_PTUMAPThresholdForLock1      ; PTUMP1: Delta MAP for PTU unlock
-        brset   <BitFlags69,#$40,LA6E5
-        brset   <BitFlags69,#$80,LA6E4
+        ldx     #PTUMP1_PTUMAPThresholdForLock1      ; PTUMP1: Lock-up released by a MAP fall, large throttle opening
+        brset   <BitFlags69,#$40,LA6E5               ; lock-up: MAP fell with an open throttle
+        brset   <BitFlags69,#$80,LA6E4               ; lock-up: MAP fell with a small throttle opening
         ldaa    <Temp4
         cmpa    >PTUDTP_PTUDeltaTPSForUnlock         ; PTUDTP: Min TPS for PTU unlock
         bcs     LA6E1
-        bset    <BitFlags69,#$40
+        bset    <BitFlags69,#$40                     ; lock-up: MAP fell with an open throttle
         bra     LA6E5
 
 LA6E1:
-        bset    <BitFlags69,#$80
+        bset    <BitFlags69,#$80                     ; lock-up: MAP fell with a small throttle opening
 LA6E4:
         inx
 LA6E5:
@@ -103,7 +103,7 @@ LA6E5:
 ;---------------------------------------------------------------------------------------------------
 PTU_SetPTUBits:
         bset    <OutputBits2,#$20                    ; TCC / PTU solenoid
-        bclr    <BitFlags69,#$C0
+        bclr    <BitFlags69,#$C0                     ; lock-up: MAP fell with a small throttle opening; lock-up: MAP fell with an open throttle
         clrb
 LA6F2:
         stab    >PtuHoldCounter
@@ -111,7 +111,7 @@ LA6F5:
         rts
 
 LA6F6:
-        bclr    <BitFlags69,#$C0
+        bclr    <BitFlags69,#$C0                     ; lock-up: MAP fell with a small throttle opening; lock-up: MAP fell with an open throttle
 LA6F9:
         ldab    >PtuHoldCounter
         cmpb    #$01

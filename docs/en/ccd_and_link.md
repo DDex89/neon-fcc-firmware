@@ -70,12 +70,12 @@ zero data. [code]
 | `$E4` | 32 | `CCD_EngineRPM` | Engine RPM (`EngineRpm_HB`) | MAP (`MapValue`) |
 | `$24` | 8 | `CCD_VehicleSpeed` | Vehicle speed | Vehicle speed, second scaling |
 | `$42` | 8 | `CCD_ThrottlePos` | Throttle (`TPSOverMINTHR`) | Cruise set speed / 2 |
-| `$A4` | 8 | `CCD_SwitchState` | Status bits: cruise, P/N (`SwitchInputs` bit 6), A/C clutch, check-engine lamp | Speed control state bits |
+| `$A4` | 8 | `CCD_SwitchState` | Status bits: 0 speed control switch signal valid, 2 brake (`SwitchInputs` bit 6), 3 A/C clutch, 5 check-engine lamp, 6 gear engaged | Speed control state bits |
 | `$D4` | 2 | `CCD_BatVolts` | Battery voltage | Target charging voltage |
 | `$8C` | 2 | `CCD_CoolantTemp` | Coolant temperature | Ambient / battery temperature (`AmbientAirTemp`) |
 | `$54` | 1 | `CCD_Baro` | Barometric pressure | Intake air temperature |
 | `$EC` | 1 | `CCD_ToggleFlags` | Warning flags from the fault state | Calibration bits (`CCDCF3`) |
-| `$CC` | 1 | `CCD_EEPromData` | EEPROM word 1 × 4 | Target idle speed × 4 |
+| `$CC` | 1 | `CCD_EEPromData` | Odometer: EEPROM word 1 × 4, high byte | Target idle speed × 4 |
 | `$AC` | 1 | `CCD_ConfigConst1` | Calibration word `CCDCFG` (vehicle configuration) | |
 | — | 64 | `CCD_Blank` | Empty slot (`$D8`) | |
 
@@ -87,11 +87,12 @@ zero data. [code]
 | ID low nibble | Handler | Action |
 |---|---|---|
 | 1 | `CcdRx1_TheftAlarm` | Theft alarm input (sets `CCDFlags5` bit 6, `CCDFlags4` bit 4) |
-| 4 | `CcdRx4_TcmLoad` | Stores data byte 1 in `TcmLoadByte`, restarts the CCD time-out |
-| 8 | `CcdRx8_TcmGear` | Stores data byte 1 in `TcmGearByte` |
+| 4 | `CcdRx4_TcmLoad` | From the transmission controller. Data byte 1 goes to `TcmLoadByte`: bit 7 set = the idle control uses the base value `LC7DC` and, when bits 0-6 are zero, the minimum idle speed `LC5EB`; with the brake pressed and a closed throttle bits 0-6 × 2 limit the target idle speed. Data byte 2 with bit 3 clear restarts the gear message timer. Restarts the CCD time-out |
+| 8 | `CcdRx8_TcmGear` | From the transmission controller. Data byte 1 goes to `TcmGearByte`: value 2 gives the minimum idle speed `LC5EA`; bits 0 and 2 = 01 mean that the gear change is finished |
 | other | — | Ignored |
 
 If no message with low nibble 4 arrives, `TcmMessageTimeout` counts up and at `$75` fault code 66 ("no
-CCD messages") is reported. `CCD_HandleAlarm` keeps the theft alarm state in EEPROM4 bits 0-1 and
-is skipped when CONFIG bit 2 (alarm disable) is set. Which module sends IDs ending in 4 and 8, and what
-`TcmLoadByte/B` mean, is not decoded yet. [code] / [inferred]
+CCD messages", P1698) is reported and `TcmLoadByte` becomes `$80`; the check runs only with a gear engaged and the engine running. `CCD_HandleAlarm` keeps the theft alarm state in EEPROM4 bits 0-1 and
+is skipped when CONFIG bit 2 (alarm disable) is set. The names of these two
+messages come from the fault text and from what the code does with the bytes; the message format of the
+transmission controller itself is not documented here. [code] / [inferred]

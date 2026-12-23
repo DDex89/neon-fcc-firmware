@@ -126,8 +126,8 @@ LA7E2:
         ldaa    #$80
 LA7E4:
         staa    <Temp0
-        brset   <BitFlags_GearSwitches,#$04,LA7F0
-        brset   <BitFlags_GearSwitches,#$08,LA819
+        brset   <BitFlags_GearSwitches,#$04,LA7F0    ; gear just changed, idle spark and valve steps held
+        brset   <BitFlags_GearSwitches,#$08,LA819    ; gear engaged (automatic only)
         bra     LA812
 
 LA7F0:
@@ -136,7 +136,7 @@ LA7F0:
         ldaa    <Counter_IdleControl
         bne     LA812
         ldab    >ModifiedDeltaRPMFractionReducing
-        brset   <BitFlags_GearSwitches,#$08,LA807
+        brset   <BitFlags_GearSwitches,#$08,LA807    ; gear engaged (automatic only)
         cmpb    >MDRPMB_ModifiedDeltaRPMFractionReducing_ThresholdB ; MDRPMB: Gear change: rpm trend above which the spark change ends, park or neutral
         bcs     LA819
         bra     LA80C
@@ -147,7 +147,7 @@ LA807:
 LA80C:
         clr     >GearChangeHoldTimer
 LA80F:
-        bclr    <BitFlags_GearSwitches,#$04
+        bclr    <BitFlags_GearSwitches,#$04          ; gear just changed, idle spark and valve steps held
 LA812:
         ldaa    <EngineRpm_HB
         cmpa    >IDLADR_RPMBreakPointForIdleAdvanceTable ; IDLADR: Idle spark: rpm that separates the two coolant curves IDLADV and IDLAD2
@@ -173,7 +173,7 @@ LA831:
 LA833:
         staa    <Temp0
         brclr   <BitFlags65,#$10,SparkAdvance_BadO2  ; closed loop (O2 feedback in use)
-        brset   <BitFlags66,#$40,SparkAdvance_BadO2
+        brset   <BitFlags66,#$40,SparkAdvance_BadO2  ; deceleration (closed throttle, car moving)
         ldaa    <Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop
         bne     SparkAdvance_BadO2
         ldaa    <Counter_O2SensorFeedbackCount_Signed
@@ -182,7 +182,7 @@ LA833:
         cmpa    >ADO2CH_AdvanceAddedFromO2FeedbackCounterLimitHi ; ADO2CH: Idle spark from O2 trim: lower trim limit of the correction
         ble     SparkAdvance_BadO2
         ldx     #ADO2C2_AdvanceAddedFromO2FeedbackCounter2 ; ADO2C2: Idle spark correction over the short-term fuel trim, gear engaged
-        brset   <BitFlags_GearSwitches,#$08,LA857
+        brset   <BitFlags_GearSwitches,#$08,LA857    ; gear engaged (automatic only)
         ldx     #ADO2C1_AdvanceAddedFromO2FeedbackCounter1 ; ADO2C1: Idle spark correction over the short-term fuel trim, no gear engaged
 LA857:
         adda    #$80
@@ -218,7 +218,7 @@ SparkAdvance_BadO2:
         staa    >O2SwitchAdvance
 LA874:
         clr     >DeltaRpmRetardHeld
-        bclr    <IPL2,#$03
+        bclr    <IPL2,#$03                           ; driveline shock retard: phase, high bit; driveline shock retard: phase, low bit
         ldab    >Counter_DeltaEngineRPM_1
         cmpb    >MNCNRP_Minimum_CounterForDeltaRPMRetard ; MNCNRP: Driveline shock retard: longest time since the throttle was opened
         bcc     ClearKnockVoltsAvgCounter
@@ -287,7 +287,7 @@ LA8C5:
 ;    $80).
 ;---------------------------------------------------------------------------------------------------
 LookupNormalAdvance:
-        bclr    <BitFlags_GearSwitches,#$04
+        bclr    <BitFlags_GearSwitches,#$04          ; gear just changed, idle spark and valve steps held
         ldaa    <MapValue
         ldx     #MAPWOT_ModifiedMAPforWOTEnrichment  ; MAPWOT: Output is used as the input to the WOT Enrich 3D table
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -336,7 +336,7 @@ LA926:
         ldaa    #$80
 LA928:
         staa    <Temp0
-        brclr   <BitFlags66,#$01,LA94A
+        brclr   <BitFlags66,#$01,LA94A               ; EGR open long enough for its spark correction
         ldaa    <BaroPressure
         suba    <MapValue
         bcc     LA935
@@ -676,8 +676,8 @@ LAB5D:
         clrb
 LAB5E:
         clr     >DeltaRpmRetardHeld
-        brclr   <IPL2,#$03,StoreKnockVoltsAvgCounter
-        bset    <IPL2,#$03
+        brclr   <IPL2,#$03,StoreKnockVoltsAvgCounter ; driveline shock retard: phase, high bit; driveline shock retard: phase, low bit
+        bset    <IPL2,#$03                           ; driveline shock retard: phase, high bit; driveline shock retard: phase, low bit
 
 ;---------------------------------------------------------------------------------------------------
 ; StoreKnockVoltsAvgCounter  ($ABD9)
@@ -753,8 +753,8 @@ HandleSparkScatter:
         ldaa    <BitFlags71
         oraa    <BitFlags65
         bmi     LABBE
-        brset   <BitFlags6b,#$20,LABAF
-        brclr   <b58_IPL1,#$02,LABB6
+        brset   <BitFlags6b,#$20,LABAF               ; DRB: basic timing mode
+        brclr   <b58_IPL1,#$02,LABB6                 ; fault flag: coolant temperature sensor
 LABAF:
         ldab    >SPKSET_ConstantSparkAdvanceWhenSettingBasicTiming ; SPKSET: Constant spark advance setting when setting basic timing (stock 12 deg
         stab    <Temp5
@@ -763,12 +763,12 @@ LABAF:
 LABB6:
         ldaa    <Timer_CountdownFromStartRunForAisFeedback
         bne     LABBE
-        brclr   <BitFlags66,#$40,LABBF
+        brclr   <BitFlags66,#$40,LABBF               ; deceleration (closed throttle, car moving)
 LABBE:
         rts
 
 LABBF:
-        brclr   <b58_IPL1,#$A0,CalculateSparkScatter
+        brclr   <b58_IPL1,#$A0,CalculateSparkScatter ; fault flag: MAP signal does not change; fault flag: MAP sensor voltage
         bra     LAC17
 
 
@@ -788,11 +788,11 @@ CalculateSparkScatter:
         ldx     <TimerOverflowsBetweenCamPulses
         cpx     >SSIPRD_ScatterInhibitBelowThisSpeed ; SSIPRD: Spark Scatter inhibited below this speed. The MP MTX cal has this valu
         bcc     LAC17
-        brset   <BitFlags6a,#$02,LAC17
+        brset   <BitFlags6a,#$02,LAC17               ; closed-throttle fuel cut requested
         ldaa    >EngineIdleIncrDecrBit7
         bpl     LAC03
         ldx     #SPKRET_SparkAdvanceRetardedWhenRpmAboveControl_FromDeltaRpm ; SPKRET: Idle spark taken back when the engine speed is above the target, gear engaged
-        brset   <BitFlags_GearSwitches,#$08,LABED
+        brset   <BitFlags_GearSwitches,#$08,LABED    ; gear engaged (automatic only)
         ldx     #SPKRT2_SparkAdvanceRetardedWhenRpmAboveControl2_FromDeltaRpm ; SPKRT2: Idle spark taken back when the engine speed is above the target, park or neutr
 LABED:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -812,7 +812,7 @@ LAC01:
 
 LAC03:
         ldx     #SPKADD_SparkAdvanceAddedWhenRpmBelowControl_FromDeltaRpm ; SPKADD: Idle spark added when the engine speed is below the target, gear engaged
-        brset   <BitFlags_GearSwitches,#$08,LAC0D
+        brset   <BitFlags_GearSwitches,#$08,LAC0D    ; gear engaged (automatic only)
         ldx     #SPKAD2_SparkAdvanceAddedWhenRpmBelowControl2_FromDeltaRpm ; SPKAD2: Idle spark added when the engine speed is below the target, park or neutral
 LAC0D:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -821,7 +821,7 @@ LAC0D:
 LAC15:
         staa    <Temp5
 LAC17:
-        brclr   <BitFlags6b,#$10,LAC20
+        brclr   <BitFlags6b,#$10,LAC20               ; DRB: minimum idle air mode
         ldab    >IDLSET_ConstantSparkAdvanceWhenSettingMinThrottleOpening ; IDLSET: Constant spark advance setting when setting min throttle blade opening
         stab    <Temp5
 LAC20:

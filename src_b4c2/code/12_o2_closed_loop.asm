@@ -33,11 +33,11 @@ HandleO2Processing_MM:
         beq     L48FD
         brset   <BitFlags65,#$80,L4902               ; throttle open (off idle)
 L48FD:
-        bclr    <BitFlags66,#$10
+        bclr    <BitFlags66,#$10                     ; open loop forced (enrichment, lean-out)
         bra     L4907
 
 L4902:
-        bset    <BitFlags66,#$10
+        bset    <BitFlags66,#$10                     ; open loop forced (enrichment, lean-out)
         staa    <Timer_OutOfClosedLoopMode
 L4907:
         brclr   <BitFlags65,#$10,L4922               ; closed loop (O2 feedback in use)
@@ -81,7 +81,7 @@ L493D:
 ; heater circuit at that moment (OutputBits2 bit 0). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 O2_ValidSignal_OutsideMiddleRange:
-        brset   <OutputBits2,#$01,O2_StopUsingFeedback ; key-off power hold (O2 heater test)
+        brset   <OutputBits2,#$01,O2_StopUsingFeedback ; O2 heater circuit test; key-off power hold
         bset    <BitFlags65,#$10                     ; closed loop (O2 feedback in use)
         clrb
         bra     L4970
@@ -120,7 +120,7 @@ O2_StopUsingFeedback:
         clra
         staa    <Counter_O2SensorFeedbackCount_Signed
         staa    <Timer_OutOfClosedLoopMode
-        bset    <BitFlags66,#$14
+        bset    <BitFlags66,#$14                     ; open loop forced (enrichment, lean-out); long-term trim may not learn now
         bra     L49A4
 
 
@@ -170,10 +170,10 @@ L49B4:
         staa    <Timer_CLTIME_ClosedLoopTimer
 L49B6:
         clra
-        ldx     #LC44D                               ; O2 sensor switching point: two bytes, upper and lower limit
+        ldx     #LC44D                               ; O2 sensor switching point: upper limit
         ldy     #$010E
         brclr   $00,y,#$04,L49C8
-        ldx     #LCCB6                               ; O2 response monitor: switching limits, upper and lower
+        ldx     #LCCB6                               ; O2 response monitor: upper switching limit
         bra     L49DD
 
 L49C8:
@@ -181,7 +181,7 @@ L49C8:
         brclr   $00,y,#$04,L49DD
         ldy     #$043D
         brclr   $00,y,#$08,L49DD
-        ldx     #LCB84                               ; Catalyst monitor: O2 switching limits, upper and lower
+        ldx     #LCB84                               ; Catalyst monitor: upper O2 switching limit
 L49DD:
         ldy     #$0112
         brclr   $00,y,#$04,L49E9
@@ -249,14 +249,14 @@ L4A3B:
         bne     SwitchOrStayOpenLoop
         ldab    <CylTrim_Adaptive_Var1
         beq     L4A6C
-        brclr   <BitFlags37,#$40,L4A6C
-        brset   <BitFlags37,#$08,L4A6C
+        brclr   <BitFlags37,#$40,L4A6C               ; trim learning phase active
+        brset   <BitFlags37,#$08,L4A6C               ; purge phase in a trim cell
         cmpb    >CLTRMN_MinimumCylinderTrim          ; CLTRMN: Shortest settling count before trims are learned
         bcs     SwitchOrStayOpenLoop
 L4A6C:
         ldab    >CALTHP_O2ControllerDeadbandLimitForUpdatingCellsPos ; CALTHP: O2 Controller Deadband Limit For Updating Cells
         brset   <BitFlags65,#$80,L4A7A               ; throttle open (off idle)
-        brset   <BitFlags66,#$40,L4A7A
+        brset   <BitFlags66,#$40,L4A7A               ; deceleration (closed throttle, car moving)
         ldab    >CALTHN_O2ControllerDeadbandLimitForUpdatingCellsNeg ; CALTHN: O2 Controller Deadband Limit For Updating Cells
 L4A7A:
         brset   <Temp0,#$FF,L4A7F
@@ -266,13 +266,13 @@ L4A7F:
         bvs     SwitchOrStayOpenLoop
         eorb    <Temp0
         bmi     SwitchOrStayOpenLoop
-        bclr    <BitFlags66,#$04
-        bclr    <CylTrimFlags,#$40
-        bset    <IPL1,#$10
+        bclr    <BitFlags66,#$04                     ; long-term trim may not learn now
+        bclr    <CylTrimFlags,#$40                   ; adaptation not allowed now
+        bset    <IPL1,#$10                           ; closed loop learning has started once
         bra     L4A98
 
 L4A92:
-        bset    <CylTrimFlags,#$40
+        bset    <CylTrimFlags,#$40                   ; adaptation not allowed now
 
 ;---------------------------------------------------------------------------------------------------
 ; SwitchOrStayOpenLoop  ($4A64)
@@ -282,10 +282,10 @@ L4A92:
 ; of the upstream sensor. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SwitchOrStayOpenLoop:
-        bset    <BitFlags66,#$04
+        bset    <BitFlags66,#$04                     ; long-term trim may not learn now
 L4A98:
         clra
-        brclr   <BitFlags66,#$10,L4AA3
+        brclr   <BitFlags66,#$10,L4AA3               ; open loop forced (enrichment, lean-out)
         ldaa    #$04
         staa    >FuelSystemStatus
         rts
@@ -296,7 +296,7 @@ L4AA3:
         ldy     #$043D
         ldaa    #$FF
         ldab    >DownstreamO2Volts
-        ldx     #LCB8E                               ; Downstream O2 sensor: switching limits, upper and lower
+        ldx     #LCB8E                               ; Downstream O2 sensor: upper switching limit
         cmpb    $00,x
         bcc     L4ABD
         inca
@@ -342,7 +342,7 @@ L4B1B:
         ldaa    <Timer_OutOfClosedLoopMode
         stab    <Timer_OutOfClosedLoopMode
         stab    <Timer_O2ToggleDuration
-        bclr    <BitFlags73,#$04
+        bclr    <BitFlags73,#$04                     ; O2 sensor fault already reported
         bra     L4B2F
 
 
@@ -385,7 +385,7 @@ L4B64:
         ldaa    >ObdMonStatus_SecondaryAir
         bita    #$04
         beq     WorkWithPrimaryRamp
-        brclr   <IPL2,#$10,WorkWithPrimaryRamp
+        brclr   <IPL2,#$10,WorkWithPrimaryRamp       ; secondary air test uses its own O2 ramps
         ldx     #LCCE0                               ; Secondary air test: ramp values
         brclr   <BitFlags65,#$04,L4B77               ; O2 rich/lean state, flips on each O2 switch
         inx
@@ -448,7 +448,7 @@ L4BA8:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 ModifyO2FeedbackCountVarToMaintainStoich_MM:
-        brset   <BitFlags66,#$10,L4BB3
+        brset   <BitFlags66,#$10,L4BB3               ; open loop forced (enrichment, lean-out)
         brset   <BitFlags65,#$10,L4BB7               ; closed loop (O2 feedback in use)
 L4BB3:
         clra
@@ -484,7 +484,7 @@ L4BEC:
         ldaa    >ObdMonStatus_SecondaryAir
         bita    #$04
         beq     WorkWithSecondaryRamp
-        brclr   <IPL2,#$10,WorkWithSecondaryRamp
+        brclr   <IPL2,#$10,WorkWithSecondaryRamp     ; secondary air test uses its own O2 ramps
         ldx     #LCCE4                               ; Secondary air test: step values, rich and lean side
         brclr   <BitFlags65,#$04,L4BFF               ; O2 rich/lean state, flips on each O2 switch
         inx
@@ -565,7 +565,7 @@ DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1:
 L4C3D:
         tba
 L4C3E:
-        brclr   <BitFlags73,#$04,L4C45
+        brclr   <BitFlags73,#$04,L4C45               ; O2 sensor fault already reported
         tsta
         bmi     DontUpdateO2FeedbackCount
 L4C45:
@@ -609,7 +609,7 @@ DontUpdateO2FeedbackCount:
 ; Called from: WorkWithPrimaryRamp, WorkWithSecondaryRamp
 ;---------------------------------------------------------------------------------------------------
 DetermineRampCellFromRPMandMAP:
-        brset   <BitFlags66,#$40,L4C75
+        brset   <BitFlags66,#$40,L4C75               ; deceleration (closed throttle, car moving)
         brset   <BitFlags65,#$80,L4C75               ; throttle open (off idle)
         ldab    #$16
         bra     L4C9F
@@ -675,11 +675,11 @@ AdaptiveMemory_UpdateCellIfRequired:
         abx
         ldaa    <CylTrim_Adaptive_Var1
         bne     L4CB8
-        bclr    <CylTrim_Flags_2,#$10
+        bclr    <CylTrim_Flags_2,#$10                ; short-term trim cleared for this trim phase
         bra     L4CE0
 
 L4CB8:
-        brset   <BitFlags37,#$08,L4CE0
+        brset   <BitFlags37,#$08,L4CE0               ; purge phase in a trim cell
         ldy     #$0026
         cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         beq     L4CD3
@@ -692,15 +692,15 @@ L4CB8:
 L4CD3:
         xgdy
         xgdx
-        brset   <CylTrim_Flags_2,#$10,L4CE0
+        brset   <CylTrim_Flags_2,#$10,L4CE0          ; short-term trim cleared for this trim phase
         clr     >Counter_O2SensorFeedbackCount_Signed
-        bset    <CylTrim_Flags_2,#$10
+        bset    <CylTrim_Flags_2,#$10                ; short-term trim cleared for this trim phase
 L4CE0:
         ldab    >AMUPDT_EPPsBetweenCalChangeUpdateOpenThrottle ; AMUPDT: EPPs Between Cal Change Update (Open Throttle)
         brset   <BitFlags65,#$80,L4CEA               ; throttle open (off idle)
         ldab    >AMUPDI_EPPsBetweenCalChangeUpdateClosedThrottle ; AMUPDI: EPPs Between Cal Change Update (Closed Throttle)
 L4CEA:
-        brset   <BitFlags66,#$04,L4D3E
+        brset   <BitFlags66,#$04,L4D3E               ; long-term trim may not learn now
         ldaa    >BitFlags049E
         bita    #$10
         bne     L4D3E
@@ -824,7 +824,7 @@ L4DA3:
         cmpa    <EngineRpm_HB
         bcs     AdaptiveCell_SelectNotIdle
         ldab    #$0C
-        brset   <BitFlags_GearSwitches,#$08,L4DDA
+        brset   <BitFlags_GearSwitches,#$08,L4DDA    ; gear engaged (automatic only)
         incb
         bra     L4DDA
 
@@ -864,10 +864,10 @@ L4DD2:
 L4DD9:
         decb
 L4DDA:
-        bclr    <BitFlags37,#$80
+        bclr    <BitFlags37,#$80                     ; adaptive cell has just changed
         cmpb    <PointerIntoAdaptiveMemory
         beq     L4E00
-        bset    <BitFlags37,#$80
+        bset    <BitFlags37,#$80                     ; adaptive cell has just changed
         clra
         staa    <AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
         staa    <CylTrim_Adaptive_Var1
@@ -923,7 +923,7 @@ L4E1C:
         ldaa    <EngineRunningTimeMaxFF
         cmpa    >LC473                               ; Reset of the short-term trim: lowest run time
         bls     L4E3B
-        brclr   <BitFlags37,#$80,L4E3B
+        brclr   <BitFlags37,#$80,L4E3B               ; adaptive cell has just changed
         clr     >Counter_O2SensorFeedbackCount_Signed
 L4E3B:
         rts

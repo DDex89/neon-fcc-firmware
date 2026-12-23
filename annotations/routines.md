@@ -2003,9 +2003,8 @@ Actuator test $2E: radiator fan relay A on and off. [reviewed]
 ## 5567 ATM_FanRelaysAB
 Actuator test $2F: both radiator fan relays on and off. [reviewed]
 
-## 5580 ATM_PTUIndicator
-Actuator tests $0F and $17: torque converter clutch or shift indicator output (OutputBits2 bit 5).
-[reviewed]
+## 5580 ATM_TccSolenoid
+Actuator tests $0F and $17: torque converter clutch output (OutputBits2 bit 5). [reviewed]
 
 ## 558B ATM_ASDRelay
 Actuator test $0A: ASD relay on and off, coil outputs forced off. [reviewed]
@@ -2019,8 +2018,8 @@ Actuator test $33: fuel pump relay on and off, coil outputs forced off. [reviewe
 ## 55BA ATM_FuelPumpRelayOn
 Actuator test $1C: fuel pump relay on without cycling. [reviewed]
 
-## 55BF ATM_PurgeSolenoid
-Actuator test $15: purge solenoid (OutputDriverBits bit 5). [reviewed]
+## 55BF ATM_SecondaryAir
+Actuator test $15: secondary air pump output (OutputDriverBits bit 5). [reviewed]
 
 ## 55CA ATM_EgrSolenoid
 Actuator test $10: EGR solenoid. [reviewed]
@@ -2040,8 +2039,9 @@ Actuator test $1B: speed control solenoid on OutputDriverBits bit 7. [reviewed]
 ## 5616 ATM_SetOutputBits_PIA_B
 Stores A in OutputDriverBits. [reviewed]
 
-## 5619 ATM_Nothing
-Actuator test $0B: no function. [reviewed]
+## 5619 ATM_PurgeSolenoid_Dummy
+Actuator test $0B: empty here. The purge routine ControlPurgeSolenoid_MM sees the test number and
+gives 50 % duty. [reviewed]
 
 ## 561A ATM_AllSolenoidsRelays
 Actuator test $14 (and $18): all solenoids and relays together, including the idle valve and the
@@ -2087,8 +2087,9 @@ during the heater test, below $A2 battery volts and at key-off. [reviewed]
 ## 597E CheckLinkReply_LowByte
 Checks the low byte of the link chip reply (tables $5881 and $5891). [reviewed]
 
-## 59B9 CheckLinkReply_Bit7
-Link reply check: one output fault on bit 7 of the reply. [reviewed]
+## 59B9 CheckLinkReply_FanRelayB2
+Link reply check: second radiator fan relay of the hardware variant with CONFIG2 bit 5 (code 35).
+[reviewed]
 
 ## 59C2 CheckLinkReply_Stepper
 Link reply check: idle valve driver, bits 0-3. Needs two readings in a row. [reviewed]
@@ -2099,8 +2100,9 @@ Link reply check: fan relay B, only with CONFIG2 bit 6. [reviewed]
 ## 59EA CheckLinkReply_TccSolenoid
 Link reply check: torque converter clutch solenoid. [reviewed]
 
-## 59FD CheckLinkReply_OutputBit7
-Link reply check: output on bit 7 of the low byte. Sets IPL2 storage bit 5. [reviewed]
+## 59FD CheckLinkReply_Purge
+Link reply check: purge solenoid (code 31, P0443). Sets the fault flag in IPL2 storage bit 5.
+[reviewed]
 
 ## 5A0C CheckCompanionChip_Unused
 Companion chip check: when LinkStatusFlags bit 2 is set, reports $D703 (code 53, P0605) and pulses
@@ -2122,8 +2124,8 @@ Output driver check: fuel pump relay. [reviewed]
 ## 5ACF CheckOutputDriver_AsdRelay
 Output driver check: ASD relay. [reviewed]
 
-## 5AD6 CheckOutputDriver_Purge
-Output driver check: purge solenoid. [reviewed]
+## 5AD6 CheckOutputDriver_SecondaryAir
+Output driver check: secondary air pump output (code 36, P0412). [reviewed]
 
 ## 5AE4 CheckOutputDriver_FanRelayA
 Output driver check: radiator fan relay A. The descriptor depends on CONFIG2 bit 5. [reviewed]

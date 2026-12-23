@@ -438,7 +438,7 @@ L94CA:
         stab    >OC1M
         ldx     #$0400
         bclr    $00,x,#$04
-        bclr    <BitFlags72,#$04
+        bclr    <BitFlags72,#$04                     ; alternator field on
         bset    $02,x,#$04
         ldaa    #$12
 L9507:
@@ -450,7 +450,7 @@ L9507:
 L9512:
         dey
         beq     L952D
-        bset    <OutputBits2,#$01                    ; key-off power hold (O2 heater test)
+        bset    <OutputBits2,#$01                    ; O2 heater circuit test; key-off power hold
         pshy
         jsr     >LinkRegisterUpdate                  ; Processes the reply of a register frame and prepares the next one.
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
@@ -647,7 +647,7 @@ L969E:
         sei
         ldx     #$0400
         bclr    $00,x,#$04
-        bclr    <BitFlags72,#$04
+        bclr    <BitFlags72,#$04                     ; alternator field on
         bset    $02,x,#$04
         ldaa    #$12
 L96AD:
@@ -892,13 +892,13 @@ L9897:
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L98AB
-        brset   <BitFlags_GearSwitches,#$08,L98AB
-        bclr    <BitFlagsFF,#$40
+        brset   <BitFlags_GearSwitches,#$08,L98AB    ; gear engaged (automatic only)
+        bclr    <BitFlagsFF,#$40                     ; O2 response test: warm-up drive done
         clr     >O2RespSpeedTimer
         jmp     >L9B23
 
 L98AB:
-        brset   <BitFlagsFF,#$40,L98D4
+        brset   <BitFlagsFF,#$40,L98D4               ; O2 response test: warm-up drive done
         ldd     <VehicleSpeed_HB
         asld
         asld
@@ -918,13 +918,13 @@ L98CE:
         jmp     >L98D1_9BAA
 
 L98D1:
-        bset    <BitFlagsFF,#$40
+        bset    <BitFlagsFF,#$40                     ; O2 response test: warm-up drive done
 L98D4:
         inc     >Temp0
         ldab    <PointerIntoAdaptiveMemory
         cmpb    >LCCB4                               ; O2 response monitor: adaptive cell in which it runs (idle, gear engaged)
         bne     L98E4
-        brset   <BitFlags66,#$40,L98E4
+        brset   <BitFlags66,#$40,L98E4               ; deceleration (closed throttle, car moving)
         bra     L98E7
 
 L98E4:
@@ -960,7 +960,7 @@ L98FE:
         ldaa    >BitFlags77
         bita    #$80
         beq     L992C
-        brset   <BitFlagsFF,#$04,L992C
+        brset   <BitFlagsFF,#$04,L992C               ; high idle at the last pass
         ldaa    >LCCB3                               ; O2 response monitor: wait after a condition was lost
         staa    >O2RespSpeedTimer
         bra     L98FB
@@ -987,14 +987,14 @@ L9956:
         ldaa    >OutputDriverBits
         bita    #$01
         bne     L9969
-        brclr   <BitFlagsFF,#$08,L996F
+        brclr   <BitFlagsFF,#$08,L996F               ; A/C clutch state at the last pass
 L9961:
         ldaa    >LCCC9                               ; O2 response monitor: wait after the A/C clutch changed
         staa    >O2RespAcDelay
         bra     L98FB
 
 L9969:
-        brset   <BitFlagsFF,#$08,L996F
+        brset   <BitFlagsFF,#$08,L996F               ; A/C clutch state at the last pass
         bra     L9961
 
 L996F:
@@ -1013,13 +1013,13 @@ L9989:
         inc     >Temp0
         brclr   <BitFlags65,#$10,L99BA               ; closed loop (O2 feedback in use)
         inc     >Temp0
-        brset   <BitFlags66,#$10,L99BA
+        brset   <BitFlags66,#$10,L99BA               ; open loop forced (enrichment, lean-out)
         inc     >Temp0
         inc     >Temp0
-        brset   <OutputBits2,#$80,L99A9              ; purge duty forced (DRB override target 1)
+        brset   <OutputBits2,#$80,L99A9              ; purge valve off (duty in $0176/$0177)
         ldaa    <CylTrim_Adaptive_Var1
         beq     L99A9
-        brclr   <BitFlags37,#$08,L99BA
+        brclr   <BitFlags37,#$08,L99BA               ; purge phase in a trim cell
 L99A9:
         inc     >Temp0
         ldaa    <EngineRpm_HB
@@ -1042,7 +1042,7 @@ L99CA:
         ldaa    <O2SensorVolts
         cmpa    >LCCA9+1                             ; O2 response monitor: voltage the sensor must exceed once
         bls     L99EA
-        bset    <BitFlags6D,#$20
+        bset    <BitFlags6D,#$20                     ; O2 sensor has gone rich in the response test
         ldaa    >ObdO2Test1Result
         bita    #$80
         bne     L99EA
@@ -1054,8 +1054,8 @@ L99CA:
         oraa    #$40
         staa    >ObdO2Test1Result
 L99EA:
-        brset   <BitFlagsFF,#$10,L99F9
-        bset    <BitFlagsFF,#$10
+        brset   <BitFlagsFF,#$10,L99F9               ; O2 response test: first sample taken
+        bset    <BitFlagsFF,#$10                     ; O2 response test: first sample taken
         ldaa    <O2SensorVolts
         staa    >O2RespLastVolts
         jmp     >L9B61
@@ -1072,7 +1072,7 @@ L99F9:
         cmpa    >LCCC0                               ; O2 response monitor: samples per block
         bcs     L9A61
         bhi     L9A33
-        bset    <BitFlagsFF,#$20
+        bset    <BitFlagsFF,#$20                     ; O2 response test: block finished
         ldd     >O2RespSteps
         addd    >O2RespStepsTotal
         bcc     L9A20
@@ -1092,7 +1092,7 @@ L9A33:
         ldab    #$FF
 L9A3A:
         stab    >O2RespElapsed
-        brset   <BitFlags6D,#$20,L9A61
+        brset   <BitFlags6D,#$20,L9A61               ; O2 sensor has gone rich in the response test
         ldaa    >O2RespElapsed
         cmpa    >LCCC5                               ; O2 response monitor: longest test time; also the limit in OBD-II service $05
         bcs     L9A61
@@ -1122,7 +1122,7 @@ L9A69:
         beq     L9A77
         stx     >O2RespSteps
 L9A77:
-        brclr   <BitFlagsFF,#$20,L9A8D
+        brclr   <BitFlagsFF,#$20,L9A8D               ; O2 response test: block finished
         ldaa    #$0C
         staa    <Temp0
         ldx     >O2RespStepsTotal
@@ -1142,7 +1142,7 @@ L9A8D:
         beq     L9AA3
         stab    >O2RespSwitches
 L9AA3:
-        brclr   <BitFlagsFF,#$20,L9AB9
+        brclr   <BitFlagsFF,#$20,L9AB9               ; O2 response test: block finished
         ldaa    #$0D
         staa    <Temp0
         ldab    >O2RespSwitchesTotal
@@ -1173,7 +1173,7 @@ L9AC4:
 L9ADD:
         ldx     #$010E
         bset    $00,x,#$48
-        brclr   <BitFlagsFF,#$80,L9B23
+        brclr   <BitFlagsFF,#$80,L9B23               ; O2 response test failed in the last trip
         bset    $00,x,#$01
         ldab    >ObdStatusFlags
         bitb    #$02
@@ -1200,7 +1200,7 @@ L9B13:
         jmp     >L98D1_9BAA
 
 L9B16:
-        brclr   <BitFlags6D,#$20,L9B13
+        brclr   <BitFlags6D,#$20,L9B13               ; O2 sensor has gone rich in the response test
         ldx     #$010E
         bset    $00,x,#$40
         bclr    $00,x,#$80
@@ -1219,7 +1219,7 @@ L9B3F:
         ldx     #$010E
         brclr   $00,x,#$04,L9B5B
         bclr    $00,x,#$04
-        ldx     #LCCC7                               ; O2 response monitor: trim value set after the test, rich and lean side
+        ldx     #LCCC7                               ; O2 response monitor: trim value set after the test, lean side
         ldaa    <Counter_O2SensorFeedbackCount_Signed
         bpl     L9B52
         inx
@@ -1231,9 +1231,9 @@ L9B52:
         stab    <Counter_O2SensorFeedbackCount_Signed
 L9B5B:
         clr     >O2SwitchSeen
-        bclr    <BitFlagsFF,#$10
+        bclr    <BitFlagsFF,#$10                     ; O2 response test: first sample taken
 L9B61:
-        bclr    <BitFlagsFF,#$20
+        bclr    <BitFlagsFF,#$20                     ; O2 response test: block finished
         clr     >O2RespSampleCount
         ldd     #$0000
         std     >O2RespSteps
@@ -1241,27 +1241,27 @@ L9B61:
         ldaa    >OutputDriverBits
         bita    #$01
         bne     L9B7C
-        bclr    <BitFlagsFF,#$08
+        bclr    <BitFlagsFF,#$08                     ; A/C clutch state at the last pass
         bra     L9B7F
 
 L9B7C:
-        bset    <BitFlagsFF,#$08
+        bset    <BitFlagsFF,#$08                     ; A/C clutch state at the last pass
 L9B7F:
         ldaa    >BitFlags77
         bita    #$80
         bne     L9B8B
-        bclr    <BitFlagsFF,#$04
+        bclr    <BitFlagsFF,#$04                     ; high idle at the last pass
         bra     L9B8E
 
 L9B8B:
-        bset    <BitFlagsFF,#$04
+        bset    <BitFlagsFF,#$04                     ; high idle at the last pass
 L9B8E:
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L9B99
-        brclr   <BitFlags_GearSwitches,#$08,L98D1_9BAA
+        brclr   <BitFlags_GearSwitches,#$08,L98D1_9BAA ; gear engaged (automatic only)
 L9B99:
-        brset   <BitFlags66,#$40,L9BA4
+        brset   <BitFlags66,#$40,L9BA4               ; deceleration (closed throttle, car moving)
         ldab    <PointerIntoAdaptiveMemory
         cmpb    >LCCB4                               ; O2 response monitor: adaptive cell in which it runs (idle, gear engaged)
         beq     L98D1_9BAA

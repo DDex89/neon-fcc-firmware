@@ -20,8 +20,8 @@
 AltSerialComsRoutine:
         ldaa    >LD03E                               ; Development mode, on when not zero: another baud rate and overrides for spark and inje
         beq     L67EB
-        brset   <DRBSerialMode,#$80,L67EC
-        brclr   <DRBSerialMode,#$40,L67EC
+        brset   <DRBSerialMode,#$80,L67EC            ; fast data at 62500 baud
+        brclr   <DRBSerialMode,#$40,L67EC            ; code download active
         ldx     #$04BF
         ldaa    >BAUD
         cmpa    #$25
@@ -173,7 +173,7 @@ L686A:
         ldab    >DebugTemp3
         addb    #$20
         stab    >DebugTemp3
-        bset    <DRBSerialMode,#$30
+        bset    <DRBSerialMode,#$30                  ; SCI in the ISO 9141 or development mode, bit 1; SCI in the ISO 9141 or development mode, bit 0
         ldd     >SCSR
         pulx
 L6886:
@@ -278,24 +278,24 @@ L68CF:
         bne     L68D1
 L68D1:
         sei
-        brset   <BitFlags72,#$01,L68FF
-        brset   <BitFlags73,#$02,L6901
-        brclr   <BitFlags73,#$01,L68FF
-        bset    <BitFlags72,#$01
+        brset   <BitFlags72,#$01,L68FF               ; EEPROM write requested
+        brset   <BitFlags73,#$02,L6901               ; new odometer entry needed
+        brclr   <BitFlags73,#$01,L68FF               ; emission reminder due
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
         cli
         ldaa    #$10
         ldab    #$5A
-        brclr   <BitFlags72,#$02,L68F8
+        brclr   <BitFlags72,#$02,L68F8               ; EEPROM write belongs to a sequence
         cmpa    <DRBOffsetStored_HB
         bne     L6958
         inca
         comb
-        bclr    <BitFlags72,#$02
-        bclr    <BitFlags73,#$01
+        bclr    <BitFlags72,#$02                     ; EEPROM write belongs to a sequence
+        bclr    <BitFlags73,#$01                     ; emission reminder due
         bra     L68FB
 
 L68F8:
-        bset    <BitFlags72,#$02
+        bset    <BitFlags72,#$02                     ; EEPROM write belongs to a sequence
 L68FB:
         staa    <DRBOffsetStored_HB
         stab    <DRBOffsetStored_LB
@@ -304,9 +304,9 @@ L68FF:
         rts
 
 L6901:
-        bset    <BitFlags72,#$01
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
         cli
-        brset   <BitFlags72,#$02,L6970
+        brset   <BitFlags72,#$02,L6970               ; EEPROM write belongs to a sequence
         ldx     #$0022
         ldab    #$30
 L690E:
@@ -350,9 +350,9 @@ L6941:
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L6958
 L6955:
-        bclr    <BitFlags73,#$02
+        bclr    <BitFlags73,#$02                     ; new odometer entry needed
 L6958:
-        bclr    <BitFlags72,#$01
+        bclr    <BitFlags72,#$01                     ; EEPROM write requested
         rts
 
 L695C:
@@ -365,7 +365,7 @@ L6966:
         stab    <DRBOffsetStored_HB
         bsr     ReadPreviousOdometerEntry            ; Reads the odometer entry before the one with offset B in the EEPROM ring at $B600 and retu
         staa    <DRBOffsetStored_LB
-        bset    <BitFlags72,#$02
+        bset    <BitFlags72,#$02                     ; EEPROM write belongs to a sequence
         rts
 
 L6970:
@@ -377,8 +377,8 @@ L6970:
         bsr     ReadPreviousOdometerEntry            ; Reads the odometer entry before the one with offset B in the EEPROM ring at $B600 and retu
         stab    <DRBOffsetStored_LB
         inc     >DRBOffsetStored_HB
-        bclr    <BitFlags73,#$02
-        bclr    <BitFlags72,#$02
+        bclr    <BitFlags73,#$02                     ; new odometer entry needed
+        bclr    <BitFlags72,#$02                     ; EEPROM write belongs to a sequence
         xgdx
         cpx     #$1C9C
         beq     L6997
@@ -387,7 +387,7 @@ L6970:
         cpx     #$3938
         bne     L699A
 L6997:
-        bset    <BitFlags73,#$01
+        bset    <BitFlags73,#$01                     ; emission reminder due
 L699A:
         rts
 
@@ -429,7 +429,7 @@ L69AD:
 ;---------------------------------------------------------------------------------------------------
 EepromWriteStep_MM:
         brset   <Counter_MainLoop,#$01,L6A21
-        brclr   <BitFlags72,#$01,L6A1D
+        brclr   <BitFlags72,#$01,L6A1D               ; EEPROM write requested
         ldaa    <CountdownTimerFromKeyOn
         beq     L69C2
         ldab    #$03
@@ -454,11 +454,11 @@ L69C2:
         inca
         beq     L6A03
 L69E1:
-        brset   <b59_IPL2,#$04,L6A0D
+        brset   <b59_IPL2,#$04,L6A0D                 ; fault flag: EEPROM write
         ldy     #ErrBytes_CODE63
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L69F3
-        bset    <b59_IPL2,#$04
+        bset    <b59_IPL2,#$04                       ; fault flag: EEPROM write
         bra     L6A0D
 
 L69F3:
@@ -479,8 +479,8 @@ L6A03:
         bra     L6A1E
 
 L6A0D:
-        bclr    <BitFlags72,#$01
-        brset   <BitFlags72,#$02,L6A1D
+        bclr    <BitFlags72,#$01                     ; EEPROM write requested
+        brset   <BitFlags72,#$02,L6A1D               ; EEPROM write belongs to a sequence
         ldaa    <CountdownTimerFromKeyOn
         suba    #$03
         bne     L6A1D
@@ -544,7 +544,7 @@ L6A48:
         cmpa    >LCB5E                               ; EGR monitor: lowest coolant temperature
         bcs     L6A83
         ldaa    <VehicleSpeed_HB
-        brset   <BitFlags6E,#$08,L6A6A
+        brset   <BitFlags6E,#$08,L6A6A               ; EGR monitor: speed high enough
         cmpa    >LCB5F                               ; EGR monitor: lowest speed, start
         bcc     L6A74
         bra     L6A83
@@ -552,14 +552,14 @@ L6A48:
 L6A6A:
         cmpa    >LCB60                               ; EGR monitor: lowest speed, end
         bcc     L6A74
-        bclr    <BitFlags6E,#$08
+        bclr    <BitFlags6E,#$08                     ; EGR monitor: speed high enough
         bra     L6A83
 
 L6A74:
-        bset    <BitFlags6E,#$08
-        brset   <EGRVar2,#$10,L6A83
+        bset    <BitFlags6E,#$08                     ; EGR monitor: speed high enough
+        brset   <EGRVar2,#$10,L6A83                  ; EGR monitor: EGR switched during the test
         brclr   <BitFlags65,#$10,L6A83               ; closed loop (O2 feedback in use)
-        brclr   <BitFlags66,#$10,L6A86
+        brclr   <BitFlags66,#$10,L6A86               ; open loop forced (enrichment, lean-out)
 L6A83:
         jmp     >L6AF1
 
@@ -637,7 +637,7 @@ L6AF0:
 L6AF1:
         ldd     #$0000
         std     >EgrMonSampleCount
-        bclr    <EGRVar2,#$10
+        bclr    <EGRVar2,#$10                        ; EGR monitor: EGR switched during the test
         ldaa    >ObdMonStatus_Egr
         anda    #$FB
         staa    >ObdMonStatus_Egr
@@ -775,14 +775,14 @@ L6BC2:
 ; Called from: DRBIISerialCommunications_MM
 ;---------------------------------------------------------------------------------------------------
 ByteModeDownload_SM:
-        brset   <DRBSerialMode,#$40,L6BCB
+        brset   <DRBSerialMode,#$40,L6BCB            ; code download active
         rts
 
 L6BC8:
         jmp     >L6D51
 
 L6BCB:
-        brset   <DRBSerialMode,#$70,L6BC8
+        brset   <DRBSerialMode,#$70,L6BC8            ; code download active; SCI in the ISO 9141 or development mode, bit 1; SCI in the ISO 9141 or development mode, bit 0
         ldab    >SCDR
         ldaa    >SCSR
         bita    #$20
@@ -900,7 +900,7 @@ L6C75:
         jsr     >Download_ResetState                 ; Code download: clears the state and leaves download mode.
         cmpb    #$1B
         bne     L6C7F
-        bset    <DRBSerialMode,#$40
+        bset    <DRBSerialMode,#$40                  ; code download active
 L6C7F:
         jmp     >L6D51
 
@@ -913,7 +913,7 @@ L6C84:
 L6C89:
         sei
         ldy     >DownloadAddress_HB
-        cpy     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, not read by the code
+        cpy     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, only sent to the scan tool
         bcs     L6CA1
         stab    $00,y
 L6C97:
@@ -1050,7 +1050,7 @@ L6D51:
 ;---------------------------------------------------------------------------------------------------
 Download_ResetState:
         clr     $00,x
-        bclr    <DRBSerialMode,#$40
+        bclr    <DRBSerialMode,#$40                  ; code download active
         rts
 
 
@@ -1084,7 +1084,7 @@ Download_CheckAddress:
         bhi     L6D7E
         cpx     #EEPROM1
         bcs     L6D85
-        cpx     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, not read by the code
+        cpx     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, only sent to the scan tool
         bcc     L6D85
 L6D7E:
         pulx

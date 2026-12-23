@@ -44,28 +44,28 @@ Isr_PAI_CamPhase:
         bita    #$80
         beq     L791A
         brset   $00,x,#$04,L790A                     ; PORTA: Port A data (timer pins: IC1-IC3, OC2-OC5, PAI)
-        bset    <SyncFlags74,#$03
+        bset    <SyncFlags74,#$03                    ; cylinder phase, bit 1; cylinder phase, bit 0
         ldaa    #$0F
         bra     L7912
 
 L790A:
-        bclr    <SyncFlags74,#$02
-        bset    <SyncFlags74,#$01
+        bclr    <SyncFlags74,#$02                    ; cylinder phase, bit 1
+        bset    <SyncFlags74,#$01                    ; cylinder phase, bit 0
         ldaa    #$07
 L7912:
         staa    >CrankEventCounter
-        bset    <SyncFlags75,#$C0
+        bset    <SyncFlags75,#$C0                    ; cam pulse window, second half; cam pulse window, first half
         bra     L792A
 
 L791A:
-        bclr    <SyncFlags74,#$01
-        bclr    <SyncFlags75,#$80
+        bclr    <SyncFlags74,#$01                    ; cylinder phase, bit 0
+        bclr    <SyncFlags75,#$80                    ; cam pulse window, second half
         ldaa    >CrankEventCounter
         anda    #$F8
         oraa    #$03
         staa    >CrankEventCounter
 L792A:
-        brset   <SyncFlags75,#$20,L793E
+        brset   <SyncFlags75,#$20,L793E              ; synchronised with the camshaft
         ldaa    #$FF
         staa    >CrankActivityTimer
         clrb
@@ -76,7 +76,7 @@ L792A:
         stab    <DRBPointer1
 L793E:
         bclr    <SyncFlags75,#$04
-        bset    <SyncFlags75,#$23
+        bset    <SyncFlags75,#$23                    ; synchronised with the camshaft
 L7944:
         ldaa    #$10
         staa    $25,x
@@ -190,10 +190,10 @@ L79B7:
         jmp     >L7AC7
 
 L79BC:
-        bset    <SyncFlags74,#$20
-        bset    <BitFlags67,#$40
-        brclr   <b5a_IPL3,#$08,L7A28
-        brset   <SyncFlags75,#$20,L7A1A
+        bset    <SyncFlags74,#$20                    ; crank or cam pulse seen since the relay test began
+        bset    <BitFlags67,#$40                     ; barometric pressure has been read
+        brclr   <b5a_IPL3,#$08,L7A28                 ; fault flag: camshaft sensor
+        brset   <SyncFlags75,#$20,L7A1A              ; synchronised with the camshaft
         brclr   $22,x,#$01,L7A11
         ldaa    >CrankTimerOverflows
         cmpa    #$03
@@ -208,8 +208,8 @@ L79DE:
         cpd     >CrankEdgePeriod_HB
         bcc     L79FD
         bclr    <SyncFlags75,#$06
-        bset    <SyncFlags75,#$21
-        bclr    <SyncFlags74,#$03
+        bset    <SyncFlags75,#$21                    ; synchronised with the camshaft
+        bclr    <SyncFlags74,#$03                    ; cylinder phase, bit 1; cylinder phase, bit 0
         clr     >CrankEventCounter
         bclr    $24,x,#$80
         bclr    $22,x,#$01
@@ -273,10 +273,10 @@ L7A28:
 L7A4E:
         bset    <BitFlags71,#$02                     ; crank pulse seen since the last coil scheduling
         brset   $24,x,#$10,L7A58
-        bset    <CamCrankBalance,#$80
+        bset    <CamCrankBalance,#$80                ; crank to cam synchronisation lost
 L7A58:
-        bclr    <SyncFlags75,#$60
-        bclr    <CamCrankBalance,#$10
+        bclr    <SyncFlags75,#$60                    ; cam pulse window, first half; synchronised with the camshaft
+        bclr    <CamCrankBalance,#$10                ; camshaft angle measurement running
 L7A5E:
         bclr    <SyncFlags75,#$07
 L7A61:
@@ -293,8 +293,8 @@ L7A71:
         stab    $25,x
         bclr    $26,x,#$20
         bset    $24,x,#$10
-        bclr    <CamCrankBalance,#$10
-        brset   <SyncFlags75,#$20,L7A95
+        bclr    <CamCrankBalance,#$10                ; camshaft angle measurement running
+        brset   <SyncFlags75,#$20,L7A95              ; synchronised with the camshaft
         ldaa    #$FF
         staa    >CrankActivityTimer
         clrb
@@ -315,7 +315,7 @@ L7AA2:
         bclr    $24,x,#$10
 L7AA5:
         ldab    <SyncFlags75
-        brset   <SyncFlags74,#$80,L7AB1
+        brset   <SyncFlags74,#$80,L7AB1              ; restart with nearly the same coolant temperature
         bitb    #$20
         beq     L7AC7
         bra     L7AB5
@@ -349,7 +349,7 @@ L7AC7:
 ; writes the injector pulse-width registers for the cylinders due next.
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_FallingEdge:
-        bset    <SyncFlags75,#$08
+        bset    <SyncFlags75,#$08                    ; crank event being handled
         ldaa    <EngineRpm_HB
         cmpa    #$AC
         bls     L7AD4
@@ -358,16 +358,16 @@ L7AD4:
         ldaa    <EngineRpm_HB
         cmpa    >REVLMT6_RPMLimiterNormalOffRPM      ; REVLMT6: Normal rev limit: fuel cut
         bcs     L7AE4
-        bset    <BitFlags69,#$04
-        bclr    <BitFlags69,#$08
+        bset    <BitFlags69,#$04                     ; fuel cut
+        bclr    <BitFlags69,#$08                     ; fuel cut on deceleration
         clr     >FuelReturnEvents
 L7AE4:
-        brset   <SyncFlags74,#$03,L7AED
+        brset   <SyncFlags74,#$03,L7AED              ; cylinder phase, bit 1; cylinder phase, bit 0
         inc     >SyncFlags74
         bra     L7B49
 
 L7AED:
-        bclr    <SyncFlags74,#$03
+        bclr    <SyncFlags74,#$03                    ; cylinder phase, bit 1; cylinder phase, bit 0
         clr     >CrankEventCounter
         brclr   $24,x,#$20,L7B21
         ldaa    $27,x
@@ -424,7 +424,7 @@ L7B49:
         ldd     <LastDistributorFallingEdgeTime
         std     <LastCamFallingEdgeTime
         clr     >Counter_TimerPastHalfwayBetweenCamPulses
-        bset    <BitFlags76,#$01
+        bset    <BitFlags76,#$01                     ; first event after a start
         ldaa    <CalculatedSparkAdvance
         ldab    <KnockRetardLimit
         cmpb    <KnockRetardSum_AllCyls
@@ -519,7 +519,7 @@ L7BE5:
         addd    <LastDistributorFallingEdgeTime
         subd    #$000A
         std     <Temp5
-        brset   <SyncFlags74,#$01,L7C76
+        brset   <SyncFlags74,#$01,L7C76              ; cylinder phase, bit 0
         ldab    >CoilDwellTime_A
         clra
         asld
@@ -632,7 +632,7 @@ L7CB3:
         bclr    $22,x,#$08
 L7CE8:
         ldab    $31,x
-        brclr   <BitFlags67,#$20,L7CF3
+        brclr   <BitFlags67,#$20,L7CF3               ; MAP default allowed after a start
         tba
         jsr     >CheckForBadMAP                      ; Returns the default MAP voltage during the first passes after a start while the MAP signal
         tab
@@ -660,7 +660,7 @@ L7D2A:
         suba    >MAPTemp_B
         stab    >MAPTemp_A
         stab    >MAPTemp_B
-        brset   <b58_IPL1,#$80,L7D61
+        brset   <b58_IPL1,#$80,L7D61                 ; fault flag: MAP signal does not change
         cmpa    >MPDELT_DeltaMapThatChecksGood       ; MPDELT: MAP sensor check: change between cylinder events that means a live signal
         bcc     L7DB6
         ldd     <EngineRpm_HB
@@ -712,8 +712,8 @@ L7DA1:
         ldaa    $00,x
         cmpa    >MapNoChangeCount
         bcc     L7DBC
-        brset   <b58_IPL1,#$80,L7DB1
-        bset    <CrankFaultRequests,#$80
+        brset   <b58_IPL1,#$80,L7DB1                 ; fault flag: MAP signal does not change
+        bset    <CrankFaultRequests,#$80             ; report: MAP signal does not change (code 13)
         bra     L7DB6
 
 L7DB1:
@@ -747,7 +747,7 @@ L7DD0:
 ; InjCylinderMask, scales the pulse width and writes the injector registers and $0410.
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_HandleCamSensorRisingEdgeA:
-        bclr    <SyncFlags75,#$08
+        bclr    <SyncFlags75,#$08                    ; crank event being handled
         ldd     <LastDistributorFallingEdgeTime
         std     <LastRisingEdgeTimeA_HB
         brclr   $22,x,#$01,L7DF0
@@ -757,7 +757,7 @@ CrankInterrupt_HandleCamSensorRisingEdgeA:
         subd    $14,x
         cpd     >CrankEdgePeriod_HB
         bls     L7DF0
-        bclr    <SyncFlags75,#$20
+        bclr    <SyncFlags75,#$20                    ; synchronised with the camshaft
 L7DF0:
         bclr    $24,x,#$80
         bclr    $22,x,#$01
@@ -790,7 +790,7 @@ L7E18:
         addd    <LastDistributorFallingEdgeTime
         subd    #$000A
         std     <Temp5
-        brset   <SyncFlags74,#$01,L7E5D
+        brset   <SyncFlags74,#$01,L7E5D              ; cylinder phase, bit 0
         ldab    >CoilDwellTime_A
         clra
         asld
@@ -824,7 +824,7 @@ L7E5F:
         bne     L7E8C
         brclr   $20,x,#$01,L7EB9
         brclr   <BitFlags65,#$80,L7E71               ; throttle open (off idle)
-        brclr   <BitFlags66,#$40,L7E7A
+        brclr   <BitFlags66,#$40,L7E7A               ; deceleration (closed throttle, car moving)
 L7E71:
         ldd     <Temp5
         subd    <LastDistributorFallingEdgeTime
@@ -961,18 +961,18 @@ L7F6F:
         orab    <InjMaskCE
         stab    <InjMaskCE
 L7F73:
-        brclr   <CCDFlags5,#$20,L7F7A
+        brclr   <CCDFlags5,#$20,L7F7A                ; theft alarm: fuel is blocked
         jmp     >L7FFE
 
 L7F7A:
-        brset   <BitFlags69,#$04,L7F81
+        brset   <BitFlags69,#$04,L7F81               ; fuel cut
         jmp     >L8004
 
 L7F81:
         ldaa    >SystemStatusFlags
         bita    #$40
         bne     L7FC8
-        brclr   <BitFlags69,#$08,L7FFE
+        brclr   <BitFlags69,#$08,L7FFE               ; fuel cut on deceleration
         ldaa    <Counter_FuelEngRunning
         bne     L7FE9
         ldaa    <EngineRpm_HB
@@ -1065,9 +1065,9 @@ L8004:
 L8005:
         staa    <Counter_FuelEngRunning
 L8007:
-        brclr   <SyncFlags75,#$20,L8001
-        brset   <SyncFlags74,#$80,L8020
-        brset   <StartInjectionStep,#$04,L8020
+        brclr   <SyncFlags75,#$20,L8001              ; synchronised with the camshaft
+        brset   <SyncFlags74,#$80,L8020              ; restart with nearly the same coolant temperature
+        brset   <StartInjectionStep,#$04,L8020       ; start injection finished, sequential injection
         ldaa    <StartInjectionStep
         anda    #$07
         bne     L8001
@@ -1102,7 +1102,7 @@ L803F:
         ldaa    >SwitchPortAccessReg1
         bita    #$10
         beq     L8058
-        bset    <SyncFlags74,#$04
+        bset    <SyncFlags74,#$04                    ; injector pulse started, check the driver
         ldaa    #$04
         staa    >IODev_InjectorCommand
 L8058:
@@ -1135,7 +1135,7 @@ L806C:
         ldaa    #$10
         staa    $25,x
         bset    $24,x,#$10
-        bclr    <CamCrankBalance,#$10
+        bclr    <CamCrankBalance,#$10                ; camshaft angle measurement running
         jmp     >L81D6
 
 L8083:
@@ -1192,13 +1192,13 @@ L80D3:
         ldaa    <KeyOnOrEngineRunningTime
         cmpa    >LCC8D                               ; Camshaft alignment: lowest run time
         bls     L809E
-        brset   <CamCrankBalance,#$80,L809E
+        brset   <CamCrankBalance,#$80,L809E          ; crank to cam synchronisation lost
         ldaa    <b5a_IPL3
         anda    #$0D
         bne     L809E
-        brset   <b59_IPL2,#$40,L809E
-        brset   <CamCrankBalance,#$10,L8109
-        bset    <CamCrankBalance,#$10
+        brset   <b59_IPL2,#$40,L809E                 ; fault flag: camshaft alignment
+        brset   <CamCrankBalance,#$10,L8109          ; camshaft angle measurement running
+        bset    <CamCrankBalance,#$10                ; camshaft angle measurement running
         bclr    $26,x,#$10
         bset    $26,x,#$20
         ldaa    #$FF
@@ -1272,7 +1272,7 @@ L817D:
         cmpa    >CamCrankAngle
         bcc     L818F
 L8182:
-        bset    <BitFlags72,#$01
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
         ldab    >CamCrankAngle
         ldaa    #$1D
         std     <DRBOffsetStored_HB
@@ -1301,11 +1301,11 @@ L81AF:
         cmpa    >CamCrankAngle
         bcc     L81C4
 L81B4:
-        brset   <b5a_IPL3,#$01,L81C4
+        brset   <b5a_IPL3,#$01,L81C4                 ; fault flag: camshaft alignment, learned value
         ldy     #ErrBytes_CODE11_b
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L81C4
-        bset    <b5a_IPL3,#$01
+        bset    <b5a_IPL3,#$01                       ; fault flag: camshaft alignment, learned value
 L81C4:
         cli
 L81C5:
@@ -1314,18 +1314,18 @@ L81C5:
         bra     L81D6
 
 L81CC:
-        bclr    <CamCrankBalance,#$10
+        bclr    <CamCrankBalance,#$10                ; camshaft angle measurement running
         ldaa    #$20
         staa    $25,x
         bclr    $24,x,#$20
 L81D6:
-        brclr   <CamCrankBalance,#$80,L81ED
-        bclr    <CamCrankBalance,#$80
-        brset   <b59_IPL2,#$40,L81ED
+        brclr   <CamCrankBalance,#$80,L81ED          ; crank to cam synchronisation lost
+        bclr    <CamCrankBalance,#$80                ; crank to cam synchronisation lost
+        brset   <b59_IPL2,#$40,L81ED                 ; fault flag: camshaft alignment
         ldy     #ErrBytes_CODE_D9CB
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L81ED
-        bset    <b59_IPL2,#$40
+        bset    <b59_IPL2,#$40                       ; fault flag: camshaft alignment
 L81ED:
         ldaa    <CamCrankBalance
         tab
@@ -1335,11 +1335,11 @@ L81ED:
         andb    #$F0
         orab    #$08
         stab    <CamCrankBalance
-        brset   <b5a_IPL3,#$08,L8228
+        brset   <b5a_IPL3,#$08,L8228                 ; fault flag: camshaft sensor
         ldy     #ErrBytes_CODE54
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L8228
-        bset    <b5a_IPL3,#$08
+        bset    <b5a_IPL3,#$08                       ; fault flag: camshaft sensor
         bra     L8228
 
 L820E:
@@ -1348,11 +1348,11 @@ L820E:
         andb    #$F0
         orab    #$08
         stab    <CamCrankBalance
-        brset   <b5a_IPL3,#$04,L8228
+        brset   <b5a_IPL3,#$04,L8228                 ; fault flag: crankshaft sensor
         ldy     #ErrBytes_CODE11
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L8228
-        bset    <b5a_IPL3,#$04
+        bset    <b5a_IPL3,#$04                       ; fault flag: crankshaft sensor
 L8228:
         rts
 
@@ -1378,7 +1378,7 @@ BYTE8230:
 ; adaptive retard index and running-time counters. [reviewed - data flow]
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_HandleCamSensorRisingEdgeB:
-        bset    <SyncFlags75,#$08
+        bset    <SyncFlags75,#$08                    ; crank event being handled
         ldd     <LastDistributorFallingEdgeTime
         subd    <LastRisingEdgeTimeA_HB
         cpd     #$13F8
@@ -1406,7 +1406,7 @@ L8296:
         addd    <LastDistributorFallingEdgeTime
         subd    #$000A
         std     <Temp5
-        brset   <SyncFlags74,#$01,L832A
+        brset   <SyncFlags74,#$01,L832A              ; cylinder phase, bit 0
         ldab    >CoilDwellTime_A
         clra
         asld
@@ -1553,7 +1553,7 @@ L83A1:
         std     <KeyOnOrEngineRunningTime
         ldaa    >BYTEc582                            ; Idle feedback delay loaded when the engine is turned over
         staa    <Timer_CountdownFromStartRunForAisFeedback
-        bset    <BitFlags76,#$08
+        bset    <BitFlags76,#$08                     ; idle control: restart the filter (throttle closed)
         ldaa    <AdaptiveRetardIndex
         suba    >ARSUB2_AdaptiveRetardFactorSubtract2 ; ARSUB2: Amount taken from the learned knock retard index at engine stop
         bcc     L83D5
@@ -1589,12 +1589,12 @@ L83E1:
 ;   retard (KNKMAP, KNKRPM, MAXRTD, RTRDRT) and writes the injector pulse-width registers.
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_CalculateFuel:
-        bclr    <SyncFlags75,#$08
-        brset   <SyncFlags74,#$03,L83ED
+        bclr    <SyncFlags75,#$08                    ; crank event being handled
+        brset   <SyncFlags74,#$03,L83ED              ; cylinder phase, bit 1; cylinder phase, bit 0
         bra     L840E
 
 L83ED:
-        brclr   <CamCrankBalance,#$10,L8403
+        brclr   <CamCrankBalance,#$10,L8403          ; camshaft angle measurement running
         ldaa    >CamGateCount_HB
         inca
         bne     L8403
@@ -1604,7 +1604,7 @@ L83ED:
         staa    $25,x
         bset    $24,x,#$20
 L8403:
-        brclr   <b5a_IPL3,#$08,L840E
+        brclr   <b5a_IPL3,#$08,L840E                 ; fault flag: camshaft sensor
         ldaa    #$01
         staa    $23,x
         bset    $22,x,#$01
@@ -1612,7 +1612,7 @@ L840E:
         ldaa    #$10
         staa    $30,x
         brclr   <BitFlags71,#$02,L8428               ; crank pulse seen since the last coil scheduling
-        brset   <SyncFlags74,#$01,L8422
+        brset   <SyncFlags74,#$01,L8422              ; cylinder phase, bit 0
         bclr    $20,x,#$01
         bset    $0B,x,#$08
         bra     L8428
@@ -1646,9 +1646,9 @@ L843D:
         inca
         beq     L8490
         staa    <Counter_EPP_MaxFF
-        brset   <IPL2,#$04,L8490
-        brset   <b5a_IPL3,#$02,L8490
-        brset   <IPL1,#$08,L8490
+        brset   <IPL2,#$04,L8490                     ; gear switch check finished
+        brset   <b5a_IPL3,#$02,L8490                 ; fault flag: gear switch, also set for a manual gearbox
+        brset   <IPL1,#$08,L8490                     ; gear event count ended
         ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bitb    #$20
         beq     L848D
@@ -1657,23 +1657,23 @@ L843D:
         bcc     L848D
         ldd     <VehicleSpeed_HB
         bne     L848D
-        brset   <BitFlags_GearSwitches,#$08,L8481
+        brset   <BitFlags_GearSwitches,#$08,L8481    ; gear engaged (automatic only)
         inc     >EventsOutOfGear
 L8481:
         ldaa    <Counter_EPP_MaxFF
         cmpa    >LE00A                               ; Gear event count: events after a start before it counts
         bcs     L8490
-        bset    <IPL1,#$08
+        bset    <IPL1,#$08                           ; gear event count ended
         bra     L8490
 
 L848D:
-        bset    <IPL2,#$04
+        bset    <IPL2,#$04                           ; gear switch check finished
 L8490:
         ldaa    >ObdTrimSettleTimer
         beq     L8498
         dec     >ObdTrimSettleTimer
 L8498:
-        brclr   <BitFlags69,#$08,L84A5
+        brclr   <BitFlags69,#$08,L84A5               ; fuel cut on deceleration
         ldaa    >FuelReturnEvents
         inca
         beq     L84A5
@@ -1715,7 +1715,7 @@ L84CB:
         cmpa    >MAPLOW_MapSensorLowerLimit          ; MAPLOW: MAP sensor: lowest valid reading
         bcs     L84F1
 L84ED:
-        brclr   <b58_IPL1,#$A0,CrankMapRpmUpdate
+        brclr   <b58_IPL1,#$A0,CrankMapRpmUpdate     ; fault flag: MAP signal does not change; fault flag: MAP sensor voltage
 L84F1:
         jsr     >SimulateMapReadingFromTps           ; Substitute MAP value from throttle and engine speed, used when the MAP sensor has failed.
         bra     L84F9
@@ -1738,15 +1738,15 @@ CrankMapRpmUpdate:
 L84F9:
         jsr     >ConvertMAPVoltsToValue              ; MAP transfer function: A = (A x $F4 + $15DC) / 256, saturating at $FF.
         staa    <MapValue
-        bclr    <BitFlags76,#$02
+        bclr    <BitFlags76,#$02                     ; new rpm value for the idle control
         ldaa    <TimerOverflowsBetweenCamPulses
         beq     L8508
         jmp     >L8567
 
 L8508:
-        brclr   <BitFlags76,#$01,L8538
-        bclr    <BitFlags76,#$01
-        bset    <BitFlags76,#$02
+        brclr   <BitFlags76,#$01,L8538               ; first event after a start
+        bclr    <BitFlags76,#$01                     ; first event after a start
+        bset    <BitFlags76,#$02                     ; new rpm value for the idle control
         ldd     >RpmHistory1
         std     >RpmHistory2
         ldd     >RpmHistory0
@@ -1768,7 +1768,7 @@ L8538:
 
 L853A:
         std     <DistributorFallingEdgePulsewidth_HB
-        brset   <SyncFlags74,#$01,L8549
+        brset   <SyncFlags74,#$01,L8549              ; cylinder phase, bit 0
         ldd     >RpmScaleA
         ldy     >RpmScaleB
         bra     L8550
@@ -1804,7 +1804,7 @@ L8567:
 L8576:
         ldaa    >MisfireInhibitEvents
         bne     L859E
-        brset   <BitFlagsE5,#$08,L85A2
+        brset   <BitFlagsE5,#$08,L85A2               ; misfire counting blocked by another fault
         ldab    >MisfireEventCount
         incb
         bne     L8586
@@ -2001,12 +2001,12 @@ L86D4:
         bcc     L86E1
         ldaa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
 L86E1:
-        brclr   <BitFlags69,#$04,L86ED
+        brclr   <BitFlags69,#$04,L86ED               ; fuel cut
         cmpa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
         bcc     L86ED
         ldaa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
 L86ED:
-        brclr   <BitFlags69,#$08,L86F9
+        brclr   <BitFlags69,#$08,L86F9               ; fuel cut on deceleration
         cmpa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
         bcc     L86F9
         ldaa    >LCBD5                               ; Misfire monitor: pause after fuel cut or lean-out
@@ -2016,13 +2016,13 @@ L86F9:
         bcc     L8705
         ldaa    >LCBDA                               ; Misfire monitor: pause at very low rpm
 L8705:
-        brclr   <BitFlagsE5,#$04,L870F
+        brclr   <BitFlagsE5,#$04,L870F               ; cold start, misfire test waits for warm-up
         cmpa    #$05
         bcc     L870F
         ldaa    #$05
 L870F:
-        brclr   <BitFlagsE5,#$40,L871E
-        bclr    <BitFlagsE5,#$40
+        brclr   <BitFlagsE5,#$40,L871E               ; throttle just changed, pause the misfire test
+        bclr    <BitFlagsE5,#$40                     ; throttle just changed, pause the misfire test
         cmpa    >LCBDC                               ; Misfire monitor: pause after the throttle closes
         bcc     L871E
         ldaa    >LCBDC                               ; Misfire monitor: pause after the throttle closes
@@ -2058,7 +2058,7 @@ L873B:
 L8759:
         ldaa    >MisfireInhibitEvents
         bne     L8762
-        brclr   <BitFlagsE5,#$08,L8765
+        brclr   <BitFlagsE5,#$08,L8765               ; misfire counting blocked by another fault
 L8762:
         jmp     >L88B2
 
@@ -2178,7 +2178,7 @@ L8813:
 L8827:
         staa    >MisfireHealEvents
 L882A:
-        brclr   <SyncFlags74,#$01,L8836
+        brclr   <SyncFlags74,#$01,L8836              ; cylinder phase, bit 0
         ldaa    >MisfireRecheckEvents
         beq     L8838
         dec     >MisfireRecheckEvents
@@ -2198,7 +2198,7 @@ L8838:
         rorb
         subd    >RpmHistory0
         std     >RoughRoadRpmChange_HB
-        bset    <BitFlagsE5,#$02
+        bset    <BitFlagsE5,#$02                     ; new sample for the crank wheel correction
         bra     L88B2
 
 L8858:
@@ -2217,7 +2217,7 @@ L8858:
 L886F:
         ldaa    >MisfireCount100
         bne     L8877
-        bset    <BitFlagsE5,#$80
+        bset    <BitFlagsE5,#$80                     ; save the engine conditions of the misfire
 L8877:
         ldd     <Temp5
         std     >MisfireRpmDrop_HB
@@ -2231,7 +2231,7 @@ L8885:
         beq     L888E
         staa    >MisfireEventsElapsed
 L888E:
-        brclr   <BitFlagsE5,#$01,L8898
+        brclr   <BitFlagsE5,#$01,L8898               ; misfire found, lamp hold time runs
         ldaa    >LCBDB                               ; Misfire monitor: hold time of the lamp request (events)
         staa    >MisfireLampHoldEvents
 L8898:
@@ -2252,7 +2252,7 @@ L88B2:
         inc     >AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
         inc     >Timer_O2ToggleDuration
         ldy     #$0400
-        bclr    <SyncFlags75,#$10
+        bclr    <SyncFlags75,#$10                    ; coil dwell was raised or checked
         ldaa    #$82
         brset   <BitFlags71,#$02,L88CD               ; crank pulse seen since the last coil scheduling
         ldaa    #$C2
@@ -2276,7 +2276,7 @@ L88E5:
         ldaa    >PORTA
         bita    #$28
         bne     L8929
-        bset    <SyncFlags75,#$10
+        bset    <SyncFlags75,#$10                    ; coil dwell was raised or checked
         brset   $10,y,#$02,L8929
         ldab    <SyncFlags74
         andb    #$01
@@ -2295,10 +2295,10 @@ L8916:
         ldaa    #$FE
         staa    $00,x
 L891A:
-        brset   <b58_IPL1,#$08,L8929
+        brset   <b58_IPL1,#$08,L8929                 ; fault flag: ignition coil
         tstb
         beq     CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT
-        bset    <CrankFaultRequests,#$08
+        bset    <CrankFaultRequests,#$08             ; report: ignition coil B
         bra     L8929
 
 
@@ -2314,11 +2314,11 @@ L891A:
 ; calculation.
 ;---------------------------------------------------------------------------------------------------
 CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT:
-        bset    <CrankFaultRequests,#$01
+        bset    <CrankFaultRequests,#$01             ; report: ignition coil A
 L8929:
         ldaa    #$02
         staa    >IODev_InjectorCommand
-        brset   <IPL1,#$04,L897E
+        brset   <IPL1,#$04,L897E                     ; knock sensor average valid
         ldaa    <MapValue
         cmpa    >KNKMAP_MinimumMAPforKnockRetard     ; KNKMAP: Knock retard only above this MAP
         bls     L897E
@@ -2696,7 +2696,7 @@ IncludeInjectorLatency:
 L8B6A:
         std     <Pulsewidth_AISEnrichment_HB
         ldaa    >InjTimingCode
-        brclr   <StartInjectionStep,#$04,L8B79
+        brclr   <StartInjectionStep,#$04,L8B79       ; start injection finished, sequential injection
         ldaa    >InjTimingCode_Next
         staa    >InjTimingCode
 L8B79:
@@ -2753,8 +2753,8 @@ L8BAE:
         xgdy
 L8BD6:
         std     <Temp5
-        brset   <CCDFlags5,#$20,L8C16
-        brset   <BitFlags69,#$04,L8BE4
+        brset   <CCDFlags5,#$20,L8C16                ; theft alarm: fuel is blocked
+        brset   <BitFlags69,#$04,L8BE4               ; fuel cut
         clra
         jmp     >L8C85
 
@@ -2762,7 +2762,7 @@ L8BE4:
         ldaa    >SystemStatusFlags
         bita    #$40
         bne     L8BEF
-        brclr   <BitFlags69,#$08,L8C16
+        brclr   <BitFlags69,#$08,L8C16               ; fuel cut on deceleration
 L8BEF:
         ldaa    <Counter_FuelEngRunning
         bne     L8BF6
@@ -2856,8 +2856,8 @@ L8C83:
 L8C85:
         staa    <Counter_FuelEngRunning
 L8C87:
-        brclr   <SyncFlags75,#$20,L8C19
-        brset   <StartInjectionStep,#$04,L8CBE
+        brclr   <SyncFlags75,#$20,L8C19              ; synchronised with the camshaft
+        brset   <StartInjectionStep,#$04,L8CBE       ; start injection finished, sequential injection
         ldaa    >InjTimingCode
         beq     L8C9F
         ldx     #$81FC
@@ -2866,7 +2866,7 @@ L8C87:
         cmpa    $07,x
         bne     L8CA3
 L8C9F:
-        brclr   <StartInjectionStep,#$07,L8CA6
+        brclr   <StartInjectionStep,#$07,L8CA6       ; start injection finished, sequential injection
 L8CA3:
         jmp     >L8D03
 
@@ -2911,7 +2911,7 @@ L8CEA:
         ldaa    >SwitchPortAccessReg1
         bita    #$10
         beq     L8D03
-        bset    <SyncFlags74,#$04
+        bset    <SyncFlags74,#$04                    ; injector pulse started, check the driver
         ldaa    #$04
         staa    >IODev_InjectorCommand
 L8D03:

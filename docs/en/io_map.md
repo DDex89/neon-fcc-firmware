@@ -57,14 +57,14 @@ the likely places are the two AN4 inputs that are read but never used.
 
 | Input | Where the code reads it | Pin | |
 |---|---|---|---|
-| Switch byte from the companion chip (reply decoded as register `$48`) | `SwitchInputs` ($00ED). Bit 6 is used by the idle speed target, the AIS state choice, the rev limiter, speed control and the CCD switch message, so it is the park / neutral switch. Bit 5 is used by speed control and the AIS; its meaning is not known | 50 (bit 6) | [inferred] |
+| Switch byte from the companion chip (reply decoded as register `$48`) | `SwitchInputs` ($00ED). **Bit 5: gear switch**, set with a gear engaged: only read with CONFIG bit 5 (automatic), selects the gear tables of idle and spark, speed control and the lock-up need it. **Bit 6: brake**, set with the pedal pressed: it switches speed control off, starts the self-calibration of the lowest throttle value on deceleration and arms the stuck throttle check. **Bit 7: power steering pressure switch**: debounced, adds idle air, fault P0551 | 50 (bit 5), 32 (bit 6), 56 (bit 7) | bits [code], pins [inferred] |
 | Second input word from the companion chip (reply decoded as register `$50`) | `LinkInputWordHi/Lo` ($00F0/$00F1); bits 0 and 3 confirm `OutputBits2` bits 0 and 3 during the key-off O2 heater test | ? | [code] |
 | `$0409` bit 1 | Alternate speed control switch input, used when CONFIG2 bit 5 is set | ? | [code] |
-| `$0409` bit 2 | Debounced input in `DebounceAcAndPowerSteeringSwitches_SM` (polarity set by CONFIG2 bit 5) and in the idle speed check | ? | [code] |
+| `$0409` bit 2 | A/C request switch, debounced in `DebounceAcAndPowerSteeringSwitches_SM` (polarity set by CONFIG2 bit 5); without a request `BitFlags67` bit 2 is set and the clutch opens | 33 | [code], pin [inferred] |
+| `$040E` bit 0 | Copied to `BitFlags67` bit 1, which nothing reads | ? | [code] |
 | `$0400` bit 6 | Read by the shutdown routine (`GetControlFeedback_DetermineIfShutdownRequired_MM`) | ? | [code] |
 
-The brake (32), A/C request (33), reverse lamp (55) and power steering pressure (56) switches are
-not mapped yet. They are most likely among the companion chip bits above.
+Bits 0-4 of `SwitchInputs` are never read, so the reverse lamp sense (pin 55) has no use in this code.
 
 ## Serial interfaces
 
@@ -78,7 +78,7 @@ not mapped yet. They are most likely among the companion chip bits above.
 | Register | Bits | Use | |
 |---|---|---|---|
 | `$0400` (write) | 0-1 | Select for the AN4 / AN5 analog multiplexers | [code] |
-| | 2 | Output driven by ATM test `$0D`, latched by a pulse on `$0402` bit 2 | [code], output unknown |
+| | 2 | Generator field driver (`TurnAlternatorOn` / `TurnAlternatorOff`, ATM test `$0D`), latched by a pulse on `$0402` bit 2. The same bit reads back the state: `CheckGeneratorFieldFeedback_SM` compares it (code 41) | [code] |
 | | 7 | Coolant sensor pull-up range: set selects the cold range (`TMPTL1`), clear the hot range (`TMPTL2`); switched after four readings beyond $40 / $DC | [code] |
 | `$0400` (read) | 3 | Companion chip ready: every link byte waits for this bit to clear | [code] |
 | | 4 | Injector driver status, checked before each injection command | [code] |
@@ -111,7 +111,7 @@ matches an octal serial low-side switch with diagnostics. [code]
 | 2 | ASD relay | Switched together with bit 4 by `ControlAsdRelay_MM`; ATM test `$0A` | 18 | [inferred] |
 | 3 | Radiator fan relay | ATM test `$08` | 19 | [code] |
 | 4 | Fuel pump relay | Switched together with bit 2 by `ControlAsdRelay_MM` | 38 | [inferred] |
-| 5 | Canister purge solenoid; reported as secondary air status by OBD-II PID `$12` on cars with that option | Duty-cycle routine at `$B290`, ATM test `$15`, DRB override target 3 | 16 | [inferred] |
+| 5 | Secondary air pump output. The driver fault of this bit is code 36, P0412; OBD-II PID `$12` reports it as secondary air status | `ControlSecondaryAir_MM` ($B290), ATM test `$15`, DRB override target 3 | no pin on the Neon connector | [code] |
 | 6, 7 | Speed control vacuum and vent solenoids (order not confirmed) | Speed control routine, ATM tests `$0C`, `$1A`, `$1B` | 40, 60 | [code] |
 
 ## Companion chip outputs: `OutputBits2` ($00EE)
@@ -122,18 +122,20 @@ the outputs may be active low.
 
 | Bit | Output | Pin | |
 |---|---|---|---|
-| 0 | Power hold after key-off for the O2 heater test (confirmed by `LinkInputWordHi` bit 0) | — | [inferred] |
+| 0 | Power hold after key-off for the O2 heater test (confirmed by `LinkInputWordHi` bit 0); with the engine running the test load for the O2 sensor circuit check | — | [inferred] |
 | 3 | Load switch on the O2 sensor lines for the heater test (confirmed by `LinkInputWordHi` bit 3) | — | [inferred] |
-| 4 | Charge indicator lamp (driven by charging-system faults through `$0070` bit 7) | 37 | [inferred] |
+| 4 | Charge indicator lamp (driven by charging-system faults through `$0070` bit 7). With CONFIG2 bit 6 this bit is the second radiator fan relay instead | 37 | [code], pin [inferred] |
 | 5 | TCC / PTU solenoid (`PTU_SetPTUBits`, ATM tests `$0F`, `$17`) | 17 | [code] |
 | 6 | Check-engine lamp (toggled to blink flash codes) | 36 | [inferred] |
-| 7 | Output driven by `$9C6A` (`ControlPurgeSolenoid_MM` in the original disassembly) and DRB override target 1 | ? | |
+| 7 | EVAP purge solenoid off. The duty goes to the chip in register frame `$58` (`$0176` off time, `$0177` on time; the sum is `$C3` or `$62`). Fault of this output: code 31, P0443. Driven by `ControlPurgeSolenoid_MM` ($9C6A), DRB override target 1, ATM test `$0B`. Base B4CC never calls the routine, so its purge valve stays closed | 16 | [code], pin [inferred] |
+
+The second byte of the frame, `OutputBits2Lo` ($00EF), has two outputs: bit 4 speed control lamp (CONFIG2 bit 5 clear) and bit 7 second fan relay (CONFIG2 bit 5 set). [code]
 
 ## Other outputs and supplies
 
 | Output | Driven by | Pin | |
 |---|---|---|---|
 | Idle air control stepper, 4 drivers | Companion chip, phase commands from `AisDriveRoutine` | 35, 14, 15, 34 (IAC #1-#4) | [inferred] |
-| Generator field | `ControlAlternator`, duty cycle timed in `Isr_TOC1_Periodic`; output register not traced | 41 | |
+| Generator field | `ControlAlternator`, duty cycle timed in `Isr_TOC1_Periodic`; register `$0400` bit 2 with the strobe `$0402` bit 2 | 41 | [code], pin [inferred] |
 | Sensor supplies | 5 V (43), 8 V (44), sensor ground (51) | | |
 | Power and ground | Fused B+ (11), ignition (54), speed control supply (47), grounds (2, 22, 52) | | |

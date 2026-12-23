@@ -29,13 +29,13 @@ L132E:
 L1331:
         brset   <BitFlags71,#$80,L1368               ; engine not running (stopped or cranking)
         ldab    #$0E
-        brset   <BitFlags72,#$40,L133D
+        brset   <BitFlags72,#$40,L133D               ; alternator control enabled (engine fast enough)
         ldab    #$15
 L133D:
-        bclr    <BitFlags72,#$40
+        bclr    <BitFlags72,#$40                     ; alternator control enabled (engine fast enough)
         cmpb    <EngineRpm_HB
         bhi     TurnAlternatorOff
-        bset    <BitFlags72,#$40
+        bset    <BitFlags72,#$40                     ; alternator control enabled (engine fast enough)
         ldaa    >ADR1
         cmpa    <BatteryVolts
         bcc     L1350
@@ -47,7 +47,7 @@ L1350:
         bitb    #$06
         bne     TurnAlternatorOff
 L135A:
-        brclr   <BitFlags72,#$10,L1379
+        brclr   <BitFlags72,#$10,L1379               ; low charging test: field forced off for a comparison
         ldaa    >O2AdvanceIncrement
         bne     L136A
         ldaa    $32,x
@@ -60,8 +60,8 @@ L136A:
         bls     TurnAlternatorOff
         cmpa    >BTVHYS_BatteryVoltsHysteresisForAlternatorControl
         bls     TurnAlternatorOff
-        bset    <BitFlags72,#$20
-        bclr    <BitFlags72,#$10
+        bset    <BitFlags72,#$20                     ; low charging test: alternator works, test ended
+        bclr    <BitFlags72,#$10                     ; low charging test: field forced off for a comparison
 L1379:
         clr     >O2AdvanceIncrement
         ldaa    $32,x
@@ -101,7 +101,7 @@ L13A4:
 ;---------------------------------------------------------------------------------------------------
 TurnAlternatorOn:
         bset    $00,y,#$04
-        bset    <BitFlags72,#$04
+        bset    <BitFlags72,#$04                     ; alternator field on
         inc     >AlternatorOnCount
 L13B2:
         bra     L13BB
@@ -116,7 +116,7 @@ L13B2:
 ;---------------------------------------------------------------------------------------------------
 TurnAlternatorOff:
         bclr    $00,y,#$04
-        bclr    <BitFlags72,#$04
+        bclr    <BitFlags72,#$04                     ; alternator field on
 L13BB:
         bset    $02,y,#$04
         ldaa    #$12
@@ -174,11 +174,11 @@ L140A:
 L141C:
         staa    >ObdMapValue
         pula
-        brclr   <BitFlags67,#$20,L1427
+        brclr   <BitFlags67,#$20,L1427               ; MAP default allowed after a start
 L1424:
         jsr     >CheckForBadMAP                      ; Returns the default MAP voltage during the first passes after a start while the MAP signal
 L1427:
-        brclr   <BitFlags67,#$40,L1433
+        brclr   <BitFlags67,#$40,L1433               ; barometric pressure has been read
         brset   <BitFlags6a,#$04,L1433
         brclr   <Counter_MainLoop,#$3F,L1442
 L1433:
@@ -203,7 +203,7 @@ L1448:
 ; answers with the RAM byte at that address, at 62500 baud. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 XmitRequestedRamLocation_DRBII:
-        brclr   <DRBSerialMode,#$80,L1459
+        brclr   <DRBSerialMode,#$80,L1459            ; fast data at 62500 baud
         ldaa    >SCSR
         bita    #$0E
         beq     L145B
@@ -217,33 +217,33 @@ L145B:
         ldab    >SCDR
         cmpb    #$F2
         bne     L146E
-        bclr    <BitFlags72,#$80
-        bclr    <SyncFlags74,#$40
+        bclr    <BitFlags72,#$80                     ; DRB III fast data: the next byte is an address
+        bclr    <SyncFlags74,#$40                    ; DRB III fast data: address table instead of RAM
         bra     L14CE
 
 L146E:
         cmpb    #$F6
         bne     L147A
-        bset    <BitFlags72,#$80
-        bclr    <SyncFlags74,#$40
+        bset    <BitFlags72,#$80                     ; DRB III fast data: the next byte is an address
+        bclr    <SyncFlags74,#$40                    ; DRB III fast data: address table instead of RAM
         bra     L14CE
 
 L147A:
         cmpb    #$F4
         bne     L1486
-        bset    <SyncFlags74,#$40
-        bclr    <BitFlags72,#$80
+        bset    <SyncFlags74,#$40                    ; DRB III fast data: address table instead of RAM
+        bclr    <BitFlags72,#$80                     ; DRB III fast data: the next byte is an address
         bra     L14CE
 
 L1486:
         cmpb    #$FE
         bne     L1493
-        bclr    <DRBSerialMode,#$B0
-        bclr    <BitFlags72,#$80
-        bclr    <SyncFlags74,#$40
+        bclr    <DRBSerialMode,#$B0                  ; fast data at 62500 baud; SCI in the ISO 9141 or development mode, bit 1; SCI in the ISO 9141 or development mode, bit 0
+        bclr    <BitFlags72,#$80                     ; DRB III fast data: the next byte is an address
+        bclr    <SyncFlags74,#$40                    ; DRB III fast data: address table instead of RAM
 L1493:
-        brset   <SyncFlags74,#$40,L14A1
-        brset   <BitFlags72,#$80,L14A6
+        brset   <SyncFlags74,#$40,L14A1              ; DRB III fast data: address table instead of RAM
+        brset   <BitFlags72,#$80,L14A6               ; DRB III fast data: the next byte is an address
         ldx     #$0000
         abx
         bra     L14CC
@@ -278,7 +278,7 @@ L14B3:
         cmpa    #$B7
         bne     L14CC
 L14C8:
-        brset   <BitFlags72,#$01,L14D1
+        brset   <BitFlags72,#$01,L14D1               ; EEPROM write requested
 L14CC:
         ldab    $00,x
 L14CE:
@@ -295,7 +295,7 @@ L14D1:
 ; page, $FE ends the session. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 XmitRequestedRamLocation_DRBIII:
-        brset   <DRBSerialMode,#$80,L14DB
+        brset   <DRBSerialMode,#$80,L14DB            ; fast data at 62500 baud
         jmp     >AisDriveRoutine
 
 L14DB:
@@ -311,7 +311,7 @@ L14E9:
         bita    #$20
         beq     AisDriveRoutine
         ldab    >SCDR
-        brset   <BitFlags72,#$80,L1541
+        brset   <BitFlags72,#$80,L1541               ; DRB III fast data: the next byte is an address
         cmpb    >DrbFastEcho
         beq     L1549
         stab    >DrbFastEcho
@@ -319,33 +319,33 @@ L14E9:
         cmpb    #$F2
         bne     L150E
         clr     >DrbFastAddress
-        bclr    <SyncFlags74,#$40
-        bclr    <BitFlags72,#$80
+        bclr    <SyncFlags74,#$40                    ; DRB III fast data: address table instead of RAM
+        bclr    <BitFlags72,#$80                     ; DRB III fast data: the next byte is an address
         bra     L1560
 
 L150E:
         cmpb    #$F6
         bne     L151A
-        bset    <BitFlags72,#$80
-        bclr    <SyncFlags74,#$40
+        bset    <BitFlags72,#$80                     ; DRB III fast data: the next byte is an address
+        bclr    <SyncFlags74,#$40                    ; DRB III fast data: address table instead of RAM
         bra     L1560
 
 L151A:
         cmpb    #$F4
         bne     L1526
-        bset    <SyncFlags74,#$40
-        bclr    <BitFlags72,#$80
+        bset    <SyncFlags74,#$40                    ; DRB III fast data: address table instead of RAM
+        bclr    <BitFlags72,#$80                     ; DRB III fast data: the next byte is an address
         bra     L1560
 
 L1526:
         cmpb    #$FE
         bne     L1532
-        bclr    <DRBSerialMode,#$B0
-        bclr    <BitFlags72,#$80
+        bclr    <DRBSerialMode,#$B0                  ; fast data at 62500 baud; SCI in the ISO 9141 or development mode, bit 1; SCI in the ISO 9141 or development mode, bit 0
+        bclr    <BitFlags72,#$80                     ; DRB III fast data: the next byte is an address
         bra     L1560
 
 L1532:
-        brset   <SyncFlags74,#$40,L1551
+        brset   <SyncFlags74,#$40,L1551              ; DRB III fast data: address table instead of RAM
         ldaa    >DrbFastAddress
         xgdx
         ldab    $00,x
@@ -354,7 +354,7 @@ L1532:
 
 L1541:
         stab    >DrbFastAddress
-        bclr    <BitFlags72,#$80
+        bclr    <BitFlags72,#$80                     ; DRB III fast data: the next byte is an address
         bra     L1560
 
 L1549:

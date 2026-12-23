@@ -1114,7 +1114,7 @@ ObdEvalBitFlags69:
         beq     LEFE2
         jsr     >EvalConditionList                   ; Evaluates a condition list at X (count, then 4-byte entries: RAM pointer, mask, operation)
         beq     LEFE2
-        bclr    <BitFlags69,#$20
+        bclr    <BitFlags69,#$20                     ; scheduler condition of the OBD-II monitors
         bra     LEFFD
 
 LEFE2:
@@ -1129,6 +1129,6 @@ LEFE2:
         jsr     >EvalConditionList                   ; Evaluates a condition list at X (count, then 4-byte entries: RAM pointer, mask, operation)
         beq     LEFFD
 LEFFA:
-        bset    <BitFlags69,#$20
+        bset    <BitFlags69,#$20                     ; scheduler condition of the OBD-II monitors
 LEFFD:
         rts

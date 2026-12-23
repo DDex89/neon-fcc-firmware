@@ -23,7 +23,7 @@
 ;---------------------------------------------------------------------------------------------------
 ControlEngineCutout_MM:
         brclr   <TimerOverflowsBetweenCamPulses,#$FF,L705E
-        bclr    <BitFlags69,#$0C
+        bclr    <BitFlags69,#$0C                     ; fuel cut on deceleration; fuel cut
         clr     >FuelReturnEvents
         brset   <BitFlags6a,#$08,L705D
         clr     >Counter_FuelEngRunning
@@ -47,11 +47,11 @@ L705E:
 ;---------------------------------------------------------------------------------------------------
 Cutout_SpeedIsBelow128Mph:
         staa    <Temp0
-        brclr   <BitFlags69,#$04,L7072
+        brclr   <BitFlags69,#$04,L7072               ; fuel cut
         jmp     >Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn
 
 L7072:
-        brclr   <BitFlags6a,#$02,L7086
+        brclr   <BitFlags6a,#$02,L7086               ; closed-throttle fuel cut requested
         ldd     <EngineRpm_HB
         subd    <TargetIdleSpeedHB
         bcc     L707D
@@ -59,7 +59,7 @@ L7072:
 L707D:
         cmpa    >COMNRP_MinimumRPMOverIdleForCutoutCalculation ; COMNRP: MinimumRPMOverIdleForCutoutCalculation
         bls     L7086
-        bset    <BitFlags69,#$04
+        bset    <BitFlags69,#$04                     ; fuel cut
         rts
 
 L7086:
@@ -69,7 +69,7 @@ L7086:
         bra     L70A3
 
 L708E:
-        brset   <BitFlags69,#$04,L7095
+        brset   <BitFlags69,#$04,L7095               ; fuel cut
 
 ;---------------------------------------------------------------------------------------------------
 ; ShutOffEngineForThisRotation  ($7061)
@@ -77,9 +77,9 @@ L708E:
 ; Fuel cut: cuts the fuel for this pass. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ShutOffEngineForThisRotation:
-        bset    <BitFlags69,#$04
+        bset    <BitFlags69,#$04                     ; fuel cut
 L7095:
-        bclr    <BitFlags69,#$08
+        bclr    <BitFlags69,#$08                     ; fuel cut on deceleration
         clr     >FuelReturnEvents
         rts
 
@@ -134,14 +134,14 @@ L70BF:
 ;---------------------------------------------------------------------------------------------------
 Cutout_CheckRevLimiters:
         ldx     #REVLMT2_MapLimpinAndThrAbove25PercentUpper2000 ; REVLMT2: Rev limit with a failed MAP sensor and open throttle: fuel cut
-        brclr   <b58_IPL1,#$A0,L70E0
+        brclr   <b58_IPL1,#$A0,L70E0                 ; fault flag: MAP signal does not change; fault flag: MAP sensor voltage
         ldab    >THRTHR_25PctThrValueFromShutoff     ; THRTHR: Throttle opening above which the limp-in rev limit applies with a failed MAP s
         addb    <MINTHR_LowestSessionTPS
         cmpb    <TpsVolts
         bcs     Cutout_CheckRevLimitingValues
 L70E0:
         ldx     #REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit at high load or with a failed throttle sensor: fuel cut
-        brclr   <b58_IPL1,#$40,Cutout_ThrottleSensorOK
+        brclr   <b58_IPL1,#$40,Cutout_ThrottleSensorOK ; fault flag: throttle sensor
         ldaa    <Temp0
         cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD: Speed below which the high-load rev limit applies with a failed throttle senso
         bcc     L70FE
@@ -185,8 +185,8 @@ Cutout_CheckRevLimitingValues:
         jmp     >ShutOffEngineForThisRotation
 
 L7116:
-        brset   <BitFlags66,#$40,Cutout_CheckMPHLimitingValues
-        bclr    <BitFlags69,#$08
+        brset   <BitFlags66,#$40,Cutout_CheckMPHLimitingValues ; deceleration (closed throttle, car moving)
+        bclr    <BitFlags69,#$08                     ; fuel cut on deceleration
         clr     >FuelReturnEvents
         brset   <BitFlags6a,#$08,L7127
         clr     >Counter_FuelEngRunning
@@ -223,8 +223,8 @@ Cutout_CheckMPHLimitingValues:
         bne     L715A
         brclr   <OutputDriverBits,#$01,L7164         ; A/C clutch relay
 L715A:
-        brset   <BitFlags69,#$08,L7164
-        bset    <BitFlags69,#$0C
+        brset   <BitFlags69,#$08,L7164               ; fuel cut on deceleration
+        bset    <BitFlags69,#$0C                     ; fuel cut on deceleration; fuel cut
 L7161:
         clra
         staa    <Counter_O2SensorFeedbackCount_Signed
@@ -238,7 +238,7 @@ L7164:
 ; Fuel is cut: decides when it comes back, with lower limits than for the cut. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn:
-        brclr   <BitFlags6a,#$02,L7176
+        brclr   <BitFlags6a,#$02,L7176               ; closed-throttle fuel cut requested
         ldd     <EngineRpm_HB
         subd    <TargetIdleSpeedHB
         bcc     L7170
@@ -249,8 +249,8 @@ L7170:
         rts
 
 L7176:
-        brclr   <BitFlags69,#$08,L71C3
-        brclr   <BitFlags66,#$40,Cutout_TurnFuelBackOn
+        brclr   <BitFlags69,#$08,L71C3               ; fuel cut on deceleration
+        brclr   <BitFlags66,#$40,Cutout_TurnFuelBackOn ; deceleration (closed throttle, car moving)
         ldaa    <CoolantTemp
         ldx     #DFRPM1_DecelFuelShutoffTurnonLimitFromCoolantTemp ; DFRPM1: DecelFuelShutoffTurnonLimitFromCoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -288,7 +288,7 @@ L7195:
 ; Fuel comes back. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_TurnFuelBackOn:
-        bclr    <BitFlags69,#$04
+        bclr    <BitFlags69,#$04                     ; fuel cut
         rts
 
 L71C3:
@@ -338,14 +338,14 @@ Cutout_DetermineLimpModeCutoutRPM:
         anda    #$BF
         staa    >SystemStatusFlags
         ldx     #REVLMT_MapLimpinAndThrAbove25PercentLower1850 ; REVLMT: Rev limit with a failed MAP sensor and open throttle: fuel returns
-        brclr   <b58_IPL1,#$A0,L720B
+        brclr   <b58_IPL1,#$A0,L720B                 ; fault flag: MAP signal does not change; fault flag: MAP sensor voltage
         ldab    >THRTHR_25PctThrValueFromShutoff     ; THRTHR: Throttle opening above which the limp-in rev limit applies with a failed MAP s
         addb    <MINTHR_LowestSessionTPS
         cmpb    <TpsVolts
         bcs     L722C
 L720B:
         ldx     #REVLMT3_MapAbove75PctAndIdleSwitchClosed2000 ; REVLMT3: Rev limit at high load or with a failed throttle sensor: fuel returns
-        brclr   <b58_IPL1,#$40,L721B
+        brclr   <b58_IPL1,#$40,L721B                 ; fault flag: throttle sensor
         ldaa    <Temp0
         cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD: Speed below which the high-load rev limit applies with a failed throttle senso
         bcc     L7229

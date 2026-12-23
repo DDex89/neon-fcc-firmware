@@ -35,10 +35,10 @@ L2F6D:
         brclr   $00,x,#$01,L2FCC
         ldaa    >AirPumpDelayEvents
         bne     L2FCC
-        brclr   <BitFlags6E,#$01,L2F88
+        brclr   <BitFlags6E,#$01,L2F88               ; secondary air: delay after a start pending
         ldaa    >LCCF1                               ; Secondary air test: delay after a start (cam events)
         staa    >AirPumpDelayEvents
-        bclr    <BitFlags6E,#$01
+        bclr    <BitFlags6E,#$01                     ; secondary air: delay after a start pending
         bra     L2FCC
 
 L2F88:
@@ -64,7 +64,7 @@ L2FA4:
         rts
 
 L2FB1:
-        bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bset    <OutputDriverBits,#$20               ; secondary air pump output
         ldaa    >ObdMonStatus_SecondaryAir
         anda    #$FB
         staa    >ObdMonStatus_SecondaryAir
@@ -73,7 +73,7 @@ L2FB1:
         staa    >BitFlags049E
         ldaa    #$06
         staa    >SecAirTestState
-        bset    <BitFlags6E,#$01
+        bset    <BitFlags6E,#$01                     ; secondary air: delay after a start pending
 L2FCC:
         rts
 
@@ -253,7 +253,7 @@ SecAirTest_CheckConditions:
         ldaa    <EngineRpm_HB
         cmpa    >LCCD4                               ; Secondary air test: lowest rpm
         bcs     L30C2
-        brset   <BitFlags_GearSwitches,#$08,L30C2
+        brset   <BitFlags_GearSwitches,#$08,L30C2    ; gear engaged (automatic only)
         ldaa    <Timer_CountdownFromStartRunForAisFeedback
         bne     L30C2
         ldaa    <CoolantTemp
@@ -266,13 +266,13 @@ SecAirTest_CheckConditions:
         bita    #$20
         beq     L30C2
 L30BC:
-        brclr   <IPL1,#$10,L30C2
+        brclr   <IPL1,#$10,L30C2                     ; closed loop learning has started once
         bra     L30DA
 
 L30C2:
         ldaa    #$06
         staa    >SecAirTestState
-        bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bset    <OutputDriverBits,#$20               ; secondary air pump output
         ldaa    >ObdMonStatus_SecondaryAir
         anda    #$FB
         staa    >ObdMonStatus_SecondaryAir
@@ -290,7 +290,7 @@ L30DA:
 ; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest6_Begin:
-        brclr   <OutputDriverBits,#$20,L30F7         ; purge on/off output (secondary air with that option)
+        brclr   <OutputDriverBits,#$20,L30F7         ; secondary air pump output
         inc     >SecAirTestState
         ldd     #$0000
         std     >SecAirTestDelay_HB
@@ -298,7 +298,7 @@ SecAirTest6_Begin:
         staa    >SecAirTestStepSaved
         ldaa    >DSO2NT_DS02DiagnosticCounterInit    ; Secondary air test: time per trim step
         staa    >DiagCounter_DSO2SensorDiagnostics
-        bclr    <IPL2,#$10
+        bclr    <IPL2,#$10                           ; secondary air test uses its own O2 ramps
 L30F7:
         rts
 
@@ -422,7 +422,7 @@ L3182:
 ; reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest11_NextStep:
-        bset    <IPL2,#$10
+        bset    <IPL2,#$10                           ; secondary air test uses its own O2 ramps
         ldaa    >SecAirTestStep
         inca
         staa    >SecAirTestStep
@@ -457,7 +457,7 @@ SecAirTest12_HoldRich:
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD2                               ; Secondary air test: downstream sensor rich above
         bls     L31D7
-        bclr    <IPL2,#$10
+        bclr    <IPL2,#$10                           ; secondary air test uses its own O2 ramps
         ldd     >LCCD7                               ; Secondary air test: delay after a trim step
         std     >SecAirTestDelay_HB
         bra     L31D8
@@ -499,7 +499,7 @@ L3203:
 ; LCCD9 passes. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest13_PumpOnWaitLean:
-        bclr    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bclr    <OutputDriverBits,#$20               ; secondary air pump output
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD3                               ; Secondary air test: downstream sensor lean below
         bcs     L3221
@@ -537,10 +537,10 @@ SecAirTest14_Pass:
         ldx     #$0112
         bclr    $00,x,#$80
         bset    $00,x,#$40
-        bclr    <IPL2,#$10
+        bclr    <IPL2,#$10                           ; secondary air test uses its own O2 ramps
         clr     >SecAirTestRetries
         clr     >SecAirFaultPasses
-        bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bset    <OutputDriverBits,#$20               ; secondary air pump output
         bclr    $00,x,#$04
         clra
         staa    >SecAirTestStepSaved
@@ -556,7 +556,7 @@ L3263:
         ldx     #$0112
         bset    $00,x,#$08
         bset    $00,x,#$40
-        bclr    <IPL2,#$10
+        bclr    <IPL2,#$10                           ; secondary air test uses its own O2 ramps
         ldaa    >SecAirFaultPasses
         cmpa    >LCCF3                               ; Secondary air test: failed passes before the fault
         bcc     L328B
@@ -580,7 +580,7 @@ L32A0:
         clra
         staa    >SecAirTestStepSaved
         bclr    $00,x,#$04
-        bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bset    <OutputDriverBits,#$20               ; secondary air pump output
         rts
 
 

@@ -95,8 +95,8 @@ Naming conventions: a descriptive name means the meaning is known. `Owner_xxxx` 
 | `$0056` | `FaultMaturingCount0` | 0 | 1 |  | UpdateErrorTimersAndPossiblyClearErrors_MM |
 | `$0057` | `FaultMaturingCount1` | 0 | 1 |  | UpdateErrorTimersAndPossiblyClearErrors_MM |
 | `$0058` | `b58_IPL1` | 67 | 12 | AisState15_MapLimpIn, CCD_ToggleFlags, CalculateAverageKnockVolts_SM, CalculateKnockRetard_MM, CalculateSumOfAllFuelModifiers_MM … | CheckErrorMaskingAndSetCodes_MM, CheckLinkReply_TccSolenoid, CheckThrottle_BadTpsSignal, EraseErrorCodes, FurtherMAPAndBaroDiagnostics2_SM … |
-| `$0059` | `b59_IPL2` | 11 | 10 | CalculateKnockRetard_MM, CheckCamCrankAlignment_SM, CheckErrorMaskingAndSetCodes_MM, CheckVehicleSpeedSensor_MM, EepromWriteStep_MM … | CheckCamCrankAlignment_SM, CheckCompanionChip_Unused, CheckLinkReply_OutputBit7, CheckOutputDriver_Egr, CheckVehicleSpeedSensor_MM … |
-| `$005A` | `b5a_IPL3` | 14 | 13 | CheckCamCrankAlignment_SM, CheckErrorMaskingAndSetCodes_MM, CheckParkNeutralSwitch_MM, CheckTcmMessages_MM, CrankInterrupt_CalculateFuel … | CcdRx4_TcmLoad, CheckCamCrankAlignment_SM, CheckLinkReply_Stepper, CheckOutputDriver_Purge, CheckParkNeutralSwitch_MM … |
+| `$0059` | `b59_IPL2` | 11 | 10 | CalculateKnockRetard_MM, CheckCamCrankAlignment_SM, CheckErrorMaskingAndSetCodes_MM, CheckVehicleSpeedSensor_MM, EepromWriteStep_MM … | CheckCamCrankAlignment_SM, CheckCompanionChip_Unused, CheckLinkReply_Purge, CheckOutputDriver_Egr, CheckVehicleSpeedSensor_MM … |
+| `$005A` | `b5a_IPL3` | 14 | 13 | CheckCamCrankAlignment_SM, CheckErrorMaskingAndSetCodes_MM, CheckParkNeutralSwitch_MM, CheckTcmMessages_MM, CrankInterrupt_CalculateFuel … | CcdRx4_TcmLoad, CheckCamCrankAlignment_SM, CheckLinkReply_Stepper, CheckOutputDriver_SecondaryAir, CheckParkNeutralSwitch_MM … |
 | `$005B` | `CrankFaultRequests` | 3 | 4 | ProcessErrorBits_WorkWithData_MM | CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT, CrankMapRpmUpdate, ProcessErrorBits_WorkWithData_MM, ScheduleIgnitionCoils |
 | `$005C` | `FaultClearTimer` | 3 | 3 | ResetErrorCodeIfTimerExpired, UpdateErrorTimersAndPossiblyClearErrors_MM | ResetErrorCodeIfTimerExpired, SELECT_ERROR_BIT_POSITION_ROUT, UpdateErrorTimersAndPossiblyClearErrors_MM |
 | `$005D` | `TimerOverflowsBetweenCamPulses` | 28 | 3 | CalculateSparkScatter, ClearErrorCodes, ControlAsdRelay_MM, ControlEngineCutout_MM, CrankFuel_ToCommonEnd … | CrankInterrupt_FallingEdge, DetermineNumberOfOverflowsBetweenCamSensorPulses_MM, StoreMAPVoltsAndCalcMAPValue |
@@ -244,7 +244,7 @@ Naming conventions: a descriptive name means the meaning is known. `Owner_xxxx` 
 | `$00EB` | `LinkStatusFlags` | 9 | 8 | AisDriveRoutine, CCDBusComs, CheckCompanionChip_Unused, Isr_TOC1_Periodic, LinkRegisterUpdate … | AisDriveRoutine, CCDBusComs, CheckCompanionChip_Unused, LinkRegisterUpdate, LinkSendFrameC … |
 | `$00EC` | `LinkReg48Data` | 1 | 2 | LinkRegisterUpdate | CheckIfCheckEngineLightShouldBeOn_B_MM |
 | `$00ED` | `SwitchInputs` | 15 | 3 | CCD_SwitchState, CalculateTargetIdleSpeed_MM, CheckThrottle_VehicleSpeedStillAboveDecelIdle, CruiseSwitch_NoButton, DebounceAcAndPowerSteeringSwitches_SM … | LinkRegisterUpdate, StoreMAPVoltsAndCalcMAPValue |
-| `$00EE` | `OutputBits2` | 11 | 30 | ActuatorTestMode_MM, CCD_SwitchState, CheckErrorMaskingAndSetCodes_MM, ControlPurgeSolenoid_MM, FlashFaultCodes_MM … | ATM_AllSolenoidsRelays, ATM_PTUIndicator, CheckBatVoltsFlag, CheckIfCheckEngineLightShouldBeOn_B_MM, ControlPurgeSolenoid_MM … |
+| `$00EE` | `OutputBits2` | 11 | 30 | ActuatorTestMode_MM, CCD_SwitchState, CheckErrorMaskingAndSetCodes_MM, ControlPurgeSolenoid_MM, FlashFaultCodes_MM … | ATM_AllSolenoidsRelays, ATM_TccSolenoid, CheckBatVoltsFlag, CheckIfCheckEngineLightShouldBeOn_B_MM, ControlPurgeSolenoid_MM … |
 | `$00EF` | `OutputBits2Lo` | 4 | 6 | ATM_FanRelaysAB, CruiseSwitch_NoButton, LinkRegisterUpdate | ATM_FanRelaysAB, CruiseErrorToDuty, FanRelays_A, FanRelays_AB |
 | `$00F0` | `LinkInputWordHi` | 4 | 1 | CheckLinkReply_HighByte, KeyOffO2HeaterTest, O2LoadTestSample | LinkRegisterUpdate |
 | `$00F1` | `LinkInputWordLo` | 1 | 1 | CheckLinkReply_LowByte | LinkRegisterUpdate |
@@ -687,18 +687,141 @@ Naming conventions: a descriptive name means the meaning is known. `Owner_xxxx` 
 
 Bits whose meaning is decoded, from `annotations/ram_bits.json`. The generated source repeats them as comments on `bset`, `bclr`, `brset` and `brclr` instructions.
 
+### `$000A` `BitFlags_GearSwitches`
+
+| Bit | Meaning |
+|---|---|
+| 6 | power steering pressure switch debounced |
+| 5 | idle valve must be driven to its stop |
+| 3 | gear engaged (automatic only) |
+| 2 | gear just changed, idle spark and valve steps held |
+
+### `$0029` `CylTrimFlags`
+
+| Bit | Meaning |
+|---|---|
+| 7 | start of the engine, purge not started yet |
+| 6 | adaptation not allowed now |
+| 5 | cylinder 2 trim above its limit |
+| 4 | cylinder 1 trim above its limit |
+| 3 | cylinder 3 trim above its limit |
+| 2 | cylinder 2 trim has been learned |
+| 1 | cylinder 1 trim has been learned |
+| 0 | cylinder 3 trim has been learned |
+
+### `$0036` `BitFlags36`
+
+| Bit | Meaning |
+|---|---|
+| 7 | stuck throttle rev limit active |
+
+### `$0037` `BitFlags37`
+
+| Bit | Meaning |
+|---|---|
+| 7 | adaptive cell has just changed |
+| 6 | trim learning phase active |
+| 4 | cell of the purge monitor reached |
+| 3 | purge phase in a trim cell |
+| 2 | cylinder trim phase finished in the idle cell |
+
+### `$0039` `StartInjectionStep`
+
+| Bit | Meaning |
+|---|---|
+| 2 | start injection finished, sequential injection |
+
 ### `$003A` `OutputDriverBits`
 
 | Bit | Meaning |
 |---|---|
 | 7 | speed control solenoid |
 | 6 | speed control solenoid |
-| 5 | purge on/off output (secondary air with that option) |
+| 5 | secondary air pump output |
 | 4 | fuel pump relay |
 | 3 | radiator fan relay |
 | 2 | ASD relay |
 | 1 | EGR solenoid |
 | 0 | A/C clutch relay |
+
+### `$003D` `CruiseStatus_1`
+
+| Bit | Meaning |
+|---|---|
+| 7 | speed control not active |
+| 6 | speed control locked by a driver fault |
+| 5 | no resume allowed |
+| 4 | coasting |
+| 3 | accelerating |
+| 2 | resume phase |
+| 1 | resume/accelerate button held |
+| 0 | set/coast button held |
+
+### `$003E` `CruiseStatus_2`
+
+| Bit | Meaning |
+|---|---|
+| 3 | end of accelerating |
+| 2 | first phase after set or resume |
+| 1 | learning: observation running |
+| 0 | learning: waiting for the observation |
+
+### `$0041` `CruiseSwitchFlags`
+
+| Bit | Meaning |
+|---|---|
+| 5 | on/off button toggles off next |
+| 4 | on/off button already handled |
+| 3 | cancel pressed |
+| 2 | resume/accelerate pressed |
+| 1 | no set button, a request may start |
+| 0 | speed control switched on |
+
+### `$0058` `b58_IPL1`
+
+| Bit | Meaning |
+|---|---|
+| 7 | fault flag: MAP signal does not change |
+| 6 | fault flag: throttle sensor |
+| 5 | fault flag: MAP sensor voltage |
+| 4 | fault flag: torque converter clutch |
+| 3 | fault flag: ignition coil |
+| 1 | fault flag: coolant temperature sensor |
+| 0 | fault flag: intake air temperature sensor |
+
+### `$0059` `b59_IPL2`
+
+| Bit | Meaning |
+|---|---|
+| 7 | fault flag: EGR solenoid |
+| 6 | fault flag: camshaft alignment |
+| 5 | fault flag: purge solenoid |
+| 4 | fault flag: injector driver |
+| 3 | fault flag: vehicle speed sensor |
+| 2 | fault flag: EEPROM write |
+| 1 | fault flag: battery or ambient temperature sensor |
+
+### `$005A` `b5a_IPL3`
+
+| Bit | Meaning |
+|---|---|
+| 7 | fault flag: no messages from the transmission controller |
+| 6 | fault flag: closed-loop temperature not reached |
+| 5 | fault flag: secondary air output |
+| 4 | fault flag: idle valve |
+| 3 | fault flag: camshaft sensor |
+| 2 | fault flag: crankshaft sensor |
+| 1 | fault flag: gear switch, also set for a manual gearbox |
+| 0 | fault flag: camshaft alignment, learned value |
+
+### `$005B` `CrankFaultRequests`
+
+| Bit | Meaning |
+|---|---|
+| 7 | report: MAP signal does not change (code 13) |
+| 3 | report: ignition coil B |
+| 1 | report: camshaft or crankshaft signal (code 54) |
+| 0 | report: ignition coil A |
 
 ### `$0065` `BitFlags65`
 
@@ -713,6 +836,129 @@ Bits whose meaning is decoded, from `annotations/ram_bits.json`. The generated s
 | 1 | part-throttle enrichment active |
 | 0 | wide-open throttle |
 
+### `$0066` `BitFlags66`
+
+| Bit | Meaning |
+|---|---|
+| 6 | deceleration (closed throttle, car moving) |
+| 5 | O2 heater circuit test active |
+| 4 | open loop forced (enrichment, lean-out) |
+| 3 | rolling idle (closed throttle, car moving slowly) |
+| 2 | long-term trim may not learn now |
+| 0 | EGR open long enough for its spark correction |
+
+### `$0067` `BitFlags67`
+
+| Bit | Meaning |
+|---|---|
+| 7 | ASD relay is or was on |
+| 6 | barometric pressure has been read |
+| 5 | MAP default allowed after a start |
+| 4 | idle valve at zero, reference position not valid |
+| 3 | fault reported: downstream O2 sensor high |
+| 2 | no A/C request |
+| 1 | input at $040E bit 0 is low |
+
+### `$0068` `BitFlags68`
+
+| Bit | Meaning |
+|---|---|
+| 7 | coolant sensor: range change counter, high bit |
+| 6 | coolant sensor: range change counter, low bit |
+| 5 | throttle has just closed |
+| 3 | first CCD message sent |
+| 2 | power steering pressure high |
+
+### `$0069` `BitFlags69`
+
+| Bit | Meaning |
+|---|---|
+| 7 | lock-up: MAP fell with a small throttle opening |
+| 6 | lock-up: MAP fell with an open throttle |
+| 5 | scheduler condition of the OBD-II monitors |
+| 4 | idle valve driver: error seen once |
+| 3 | fuel cut on deceleration |
+| 2 | fuel cut |
+| 1 | idle valve driver checked in this step |
+| 0 | first injection prepared at key-on |
+
+### `$006A` `BitFlags6a`
+
+| Bit | Meaning |
+|---|---|
+| 7 | intake air sensor: range change counter, high bit |
+| 6 | intake air sensor: range change counter, low bit |
+| 1 | closed-throttle fuel cut requested |
+
+### `$006B` `BitFlags6b`
+
+| Bit | Meaning |
+|---|---|
+| 5 | DRB: basic timing mode |
+| 4 | DRB: minimum idle air mode |
+| 3 | factory mode: leave it |
+| 2 | factory mode: write the end mark |
+| 1 | factory mode of a new controller |
+| 0 | factory mode: this start already counted |
+
+### `$006C` `BitFlags6C`
+
+| Bit | Meaning |
+|---|---|
+| 5 | theft alarm message pending |
+| 4 | theft alarm message bit 1 |
+| 3 | theft alarm message bit 0 |
+| 2 | theft alarm lamp state, wait |
+| 1 | theft alarm lamp state, counter |
+
+### `$006D` `BitFlags6D`
+
+| Bit | Meaning |
+|---|---|
+| 5 | O2 sensor has gone rich in the response test |
+| 2 | A/C pressure outside its range |
+| 1 | charge lamp test finished (CONFIG2 bit 5) |
+| 0 | deceleration: fast phase of the idle valve |
+
+### `$006E` `BitFlags6E`
+
+| Bit | Meaning |
+|---|---|
+| 7 | downstream O2 check finished |
+| 6 | downstream O2 check: rich side done |
+| 5 | downstream O2 check: lean side done |
+| 4 | downstream O2 check: rich side running |
+| 3 | EGR monitor: speed high enough |
+| 2 | A/C released after a start |
+| 1 | A/C cut-out ended by time |
+| 0 | secondary air: delay after a start pending |
+
+### `$006F` `IPL1`
+
+| Bit | Meaning |
+|---|---|
+| 7 | fault flag: charging voltage high |
+| 6 | fault flag: alternator field |
+| 5 | fault flag: charging voltage low |
+| 4 | closed loop learning has started once |
+| 3 | gear event count ended |
+| 2 | knock sensor average valid |
+| 1 | catalyst warm |
+| 0 | alternator field: read-back differs |
+
+### `$0070` `IPL2`
+
+| Bit | Meaning |
+|---|---|
+| 7 | charge lamp request from a fault |
+| 6 | fault flag: ASD output voltage low |
+| 5 | fault flag: ASD output voltage high |
+| 4 | secondary air test uses its own O2 ramps |
+| 3 | MAP above the high-load limit |
+| 2 | gear switch check finished |
+| 1 | driveline shock retard: phase, high bit |
+| 0 | driveline shock retard: phase, low bit |
+
 ### `$0071` `BitFlags71`
 
 | Bit | Meaning |
@@ -721,13 +967,214 @@ Bits whose meaning is decoded, from `annotations/ram_bits.json`. The generated s
 | 4 | start-to-run transition pending |
 | 1 | crank pulse seen since the last coil scheduling |
 
+### `$0072` `BitFlags72`
+
+| Bit | Meaning |
+|---|---|
+| 7 | DRB III fast data: the next byte is an address |
+| 6 | alternator control enabled (engine fast enough) |
+| 5 | low charging test: alternator works, test ended |
+| 4 | low charging test: field forced off for a comparison |
+| 3 | low charging test: first time over |
+| 2 | alternator field on |
+| 1 | EEPROM write belongs to a sequence |
+| 0 | EEPROM write requested |
+
+### `$0073` `BitFlags73`
+
+| Bit | Meaning |
+|---|---|
+| 4 | low vehicle speed (below about 30 km/h, 40 while set): other speed calculation |
+| 3 | vehicle speed steady enough for speed control |
+| 2 | O2 sensor fault already reported |
+| 1 | new odometer entry needed |
+| 0 | emission reminder due |
+
+### `$0074` `SyncFlags74`
+
+| Bit | Meaning |
+|---|---|
+| 7 | restart with nearly the same coolant temperature |
+| 6 | DRB III fast data: address table instead of RAM |
+| 5 | crank or cam pulse seen since the relay test began |
+| 2 | injector pulse started, check the driver |
+| 1 | cylinder phase, bit 1 |
+| 0 | cylinder phase, bit 0 |
+
+### `$0075` `SyncFlags75`
+
+| Bit | Meaning |
+|---|---|
+| 7 | cam pulse window, second half |
+| 6 | cam pulse window, first half |
+| 5 | synchronised with the camshaft |
+| 4 | coil dwell was raised or checked |
+| 3 | crank event being handled |
+
+### `$0076` `BitFlags76`
+
+| Bit | Meaning |
+|---|---|
+| 5 | idle control waits for a load step |
+| 4 | idle control: restart the filter (after a fuel cut) |
+| 3 | idle control: restart the filter (throttle closed) |
+| 2 | engine speed is rising |
+| 1 | new rpm value for the idle control |
+| 0 | first event after a start |
+
+### `$0077` `BitFlags77`
+
+| Bit | Meaning |
+|---|---|
+| 7 | high idle (clear: normal, lower idle) |
+| 6 | A/C clutch is being engaged |
+| 4 | high idle: battery needs charging |
+| 3 | high idle: ambient temperature high |
+| 2 | high idle: ambient temperature low |
+| 1 | high idle: coolant limit A |
+| 0 | high idle: coolant limit B |
+
+### `$00CE` `InjMaskCE`
+
+| Bit | Meaning |
+|---|---|
+| 7 | idle injection timing allowed |
+| 6 | idle injection timing active |
+
+### `$00D5` `DRBSerialMode`
+
+| Bit | Meaning |
+|---|---|
+| 7 | fast data at 62500 baud |
+| 6 | code download active |
+| 5 | SCI in the ISO 9141 or development mode, bit 1 |
+| 4 | SCI in the ISO 9141 or development mode, bit 0 |
+
+### `$00D6` `CCDFlags4`
+
+| Bit | Meaning |
+|---|---|
+| 5 | theft state changed |
+| 4 | answer to a theft message due |
+
+### `$00D7` `CCDFlags5`
+
+| Bit | Meaning |
+|---|---|
+| 7 | theft alarm: fuel allowed (no alarm fitted, disarmed, or message received) |
+| 6 | theft alarm message received |
+| 5 | theft alarm: fuel is blocked |
+| 4 | theft alarm: state for this start decided |
+| 0 | idle valve reversal pause |
+
+### `$00DA` `CylTrim_Flags_1`
+
+| Bit | Meaning |
+|---|---|
+| 7 | first visit of a trim cell after a start |
+| 6 | cylinder trims frozen for this start |
+| 5 | cylinder 2 cell: trim phase next |
+
+### `$00DB` `CylTrim_Flags_2`
+
+| Bit | Meaning |
+|---|---|
+| 4 | short-term trim cleared for this trim phase |
+
+### `$00DD` `EGRVar2`
+
+| Bit | Meaning |
+|---|---|
+| 4 | EGR monitor: EGR switched during the test |
+
+### `$00E3` `BitFlagsE3`
+
+| Bit | Meaning |
+|---|---|
+| 7 | cylinder trim ramp after the start active |
+| 6 | purge learning: settling time over |
+| 4 | purge: slow phase |
+| 3 | purge allowed (delay after the start over) |
+| 2 | purge learning started |
+| 1 | purge valve: second duty scale |
+| 0 | purge learning: switch of the O2 sensor counted |
+
+### `$00E5` `BitFlagsE5`
+
+| Bit | Meaning |
+|---|---|
+| 7 | save the engine conditions of the misfire |
+| 6 | throttle just changed, pause the misfire test |
+| 5 | misfire fault pending from the last trip |
+| 3 | misfire counting blocked by another fault |
+| 2 | cold start, misfire test waits for warm-up |
+| 1 | new sample for the crank wheel correction |
+| 0 | misfire found, lamp hold time runs |
+
+### `$00EA` `LinkRequestFlags`
+
+| Bit | Meaning |
+|---|---|
+| 7 | link: CCD message wait |
+| 6 | link: register update wait |
+| 5 | link: start-up frame wait |
+| 4 | link: idle valve steps wait |
+
+### `$00EB` `LinkStatusFlags`
+
+| Bit | Meaning |
+|---|---|
+| 7 | link: CCD message done |
+| 6 | link: register update done |
+| 5 | link: start-up frame done |
+| 2 | link: error reported by the chip |
+
+### `$00EC` `LinkReg48Data`
+
+| Bit | Meaning |
+|---|---|
+| 4 | charge lamp test over the link (CONFIG2 bit 5) |
+
+### `$00ED` `SwitchInputs`
+
+| Bit | Meaning |
+|---|---|
+| 7 | power steering pressure switch |
+| 6 | brake pressed |
+| 5 | gear engaged (automatic: drive or reverse) |
+
 ### `$00EE` `OutputBits2`
 
 | Bit | Meaning |
 |---|---|
-| 7 | purge duty forced (DRB override target 1) |
+| 7 | purge valve off (duty in $0176/$0177) |
 | 6 | check-engine lamp |
 | 5 | TCC / PTU solenoid |
-| 4 | charge lamp |
+| 4 | charge lamp, or second fan relay with CONFIG2 bit 6 |
 | 3 | O2 line load switch (heater test) |
-| 0 | key-off power hold (O2 heater test) |
+| 0 | O2 heater circuit test; key-off power hold |
+
+### `$00EF` `OutputBits2Lo`
+
+| Bit | Meaning |
+|---|---|
+| 7 | second fan relay (CONFIG2 bit 5) |
+| 4 | speed control lamp (CONFIG2 bit 5 clear) |
+
+### `$00F3` `CamCrankBalance`
+
+| Bit | Meaning |
+|---|---|
+| 7 | crank to cam synchronisation lost |
+| 4 | camshaft angle measurement running |
+
+### `$00FF` `BitFlagsFF`
+
+| Bit | Meaning |
+|---|---|
+| 7 | O2 response test failed in the last trip |
+| 6 | O2 response test: warm-up drive done |
+| 5 | O2 response test: block finished |
+| 4 | O2 response test: first sample taken |
+| 3 | A/C clutch state at the last pass |
+| 2 | high idle at the last pass |

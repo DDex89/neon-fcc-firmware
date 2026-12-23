@@ -1,13 +1,13 @@
 {
 "B800": {
 "unit": "n",
-"ru": "Идентификационный код, программой не читается",
-"en": "Identification code, not read by the code"
+"ru": "Идентификационный код, только передаётся сканеру",
+"en": "Identification code, only sent to the scan tool"
 },
 "B801": {
 "unit": "n",
-"ru": "Идентификационный код 2, программой не читается",
-"en": "Identification code 2, not read by the code"
+"ru": "Идентификационный код, только передаётся сканеру",
+"en": "Identification code, only sent to the scan tool"
 },
 "B802": {
 "unit": "n",
@@ -66,23 +66,23 @@
 },
 "B80D": {
 "unit": "n",
-"ru": "Идентификационный байт, программой не читается",
-"en": "Identification byte, not read by the code"
+"ru": "Идентификационный байт, только передаётся сканеру",
+"en": "Identification byte, only sent to the scan tool"
 },
 "B80E": {
 "unit": "n",
-"ru": "Идентификационный байт, программой не читается",
-"en": "Identification byte, not read by the code"
+"ru": "Идентификационный байт, только передаётся сканеру",
+"en": "Identification byte, only sent to the scan tool"
 },
 "B80F": {
 "unit": "n",
-"ru": "Идентификационный байт, программой не читается",
-"en": "Identification byte, not read by the code"
+"ru": "Идентификационный байт, только передаётся сканеру",
+"en": "Identification byte, only sent to the scan tool"
 },
 "B810": {
 "unit": "n",
-"ru": "Идентификационный байт, программой не читается",
-"en": "Identification byte, not read by the code"
+"ru": "Идентификационный байт, только передаётся сканеру",
+"en": "Identification byte, only sent to the scan tool"
 },
 "B811": {
 "unit": "mask",
@@ -1154,8 +1154,13 @@
 },
 "C44D": {
 "unit": "o2",
-"ru": "Точка переключения ДК: два байта, верхний и нижний предел",
-"en": "O2 sensor switching point: two bytes, upper and lower limit"
+"ru": "Точка переключения ДК: верхний предел",
+"en": "O2 sensor switching point: upper limit"
+},
+"C44E": {
+"unit": "o2",
+"ru": "Точка переключения ДК: нижний предел",
+"en": "O2 sensor switching point: lower limit"
 },
 "C44F": {
 "unit": "o2",
@@ -1889,10 +1894,40 @@
 "ru": "Обучение шага кондиционера: сколько должен работать компрессор (x 32 прохода)",
 "en": "Learning of the A/C step: time the compressor must run (x 32 loops)"
 },
+"C766": {
+"unit": "n",
+"ru": "Задержка шага нагрузки после отключения муфты кондиционера",
+"en": "Load step delay after the A/C clutch opens"
+},
+"C767": {
+"unit": "n",
+"ru": "Задержка шага нагрузки перед включением муфты, дроссель закрыт",
+"en": "Load step delay before the A/C clutch closes, throttle closed"
+},
+"C768": {
+"unit": "n",
+"ru": "Задержка шага нагрузки перед включением муфты, дроссель открыт",
+"en": "Load step delay before the A/C clutch closes, throttle open"
+},
 "C769": {
 "unit": "mask",
 "ru": "Темп обучения шага кондиционера (маска счётчика цикла)",
 "en": "Learning rate of the A/C step (main loop mask)"
+},
+"C76A": {
+"unit": "n",
+"ru": "Задержка шага нагрузки для реле вентилятора A",
+"en": "Load step delay for fan relay A"
+},
+"C76B": {
+"unit": "n",
+"ru": "Задержка шага нагрузки для реле вентилятора B",
+"en": "Load step delay for fan relay B"
+},
+"C76C": {
+"unit": "n",
+"ru": "Задержка шага нагрузки для обоих реле вентилятора",
+"en": "Load step delay for both fan relays"
 },
 "C76D": {
 "unit": "steps",
@@ -2232,6 +2267,46 @@
 "ru": "Зона 1 вентилятора по ОЖ: выключение",
 "en": "Fan coolant band 1: off"
 },
+"C899": {
+"unit": "mphS2",
+"ru": "Зона скорости 2 вентилятора, кондиционер выключен: включение",
+"en": "Fan speed band 2, A/C off: on"
+},
+"C89A": {
+"unit": "mphS2",
+"ru": "Зона скорости 2 вентилятора, кондиционер выключен: выключение",
+"en": "Fan speed band 2, A/C off: off"
+},
+"C89B": {
+"unit": "mphS2",
+"ru": "Зона скорости 1 вентилятора, кондиционер выключен: включение",
+"en": "Fan speed band 1, A/C off: on"
+},
+"C89C": {
+"unit": "mphS2",
+"ru": "Зона скорости 1 вентилятора, кондиционер выключен: выключение",
+"en": "Fan speed band 1, A/C off: off"
+},
+"C89D": {
+"unit": "mphS2",
+"ru": "Зона скорости 2 вентилятора, кондиционер включён (бит 5 CONFIG2): включение",
+"en": "Fan speed band 2, A/C on (CONFIG2 bit 5): on"
+},
+"C89E": {
+"unit": "mphS2",
+"ru": "Зона скорости 2 вентилятора, кондиционер включён: выключение",
+"en": "Fan speed band 2, A/C on: off"
+},
+"C89F": {
+"unit": "mphS2",
+"ru": "Зона скорости 1 вентилятора, кондиционер включён: включение",
+"en": "Fan speed band 1, A/C on: on"
+},
+"C8A0": {
+"unit": "mphS2",
+"ru": "Зона скорости 1 вентилятора, кондиционер включён: выключение",
+"en": "Fan speed band 1, A/C on: off"
+},
 "C8A1": {
 "unit": "n",
 "ru": "Время установления вентилятора, только реле A (x 43 мс)",
@@ -2251,6 +2326,66 @@
 "unit": "n",
 "ru": "Время установления вентилятора, только реле B",
 "en": "Fan settling time, relay B alone"
+},
+"C8A5": {
+"unit": "C",
+"ru": "Зона 3 кондиционера по ОЖ: включение",
+"en": "A/C coolant band 3: on"
+},
+"C8A6": {
+"unit": "C",
+"ru": "Зона 3 кондиционера по ОЖ: выключение",
+"en": "A/C coolant band 3: off"
+},
+"C8A7": {
+"unit": "C",
+"ru": "Зона 2 кондиционера по ОЖ: включение",
+"en": "A/C coolant band 2: on"
+},
+"C8A8": {
+"unit": "C",
+"ru": "Зона 2 кондиционера по ОЖ: выключение",
+"en": "A/C coolant band 2: off"
+},
+"C8A9": {
+"unit": "C",
+"ru": "Зона 1 кондиционера по ОЖ: включение",
+"en": "A/C coolant band 1: on"
+},
+"C8AA": {
+"unit": "C",
+"ru": "Зона 1 кондиционера по ОЖ: выключение",
+"en": "A/C coolant band 1: off"
+},
+"C8AB": {
+"unit": "n",
+"ru": "Зона 3 давления кондиционера: включение",
+"en": "A/C pressure band 3: on"
+},
+"C8AC": {
+"unit": "n",
+"ru": "Зона 3 давления кондиционера: выключение",
+"en": "A/C pressure band 3: off"
+},
+"C8AD": {
+"unit": "n",
+"ru": "Зона 2 давления кондиционера: включение",
+"en": "A/C pressure band 2: on"
+},
+"C8AE": {
+"unit": "n",
+"ru": "Зона 2 давления кондиционера: выключение",
+"en": "A/C pressure band 2: off"
+},
+"C8AF": {
+"unit": "n",
+"ru": "Зона 1 давления кондиционера, программой не читается",
+"en": "A/C pressure band 1, not read"
+},
+"C8B0": {
+"unit": "n",
+"ru": "Зона 1 давления кондиционера: порог",
+"en": "A/C pressure band 1: limit"
 },
 "C8B1": {
 "unit": "n",
@@ -2364,8 +2499,8 @@
 },
 "C8CC": {
 "unit": "mph16",
-"ru": "Отключение при разгоне заканчивается: скорость. Дальше идут данные варианта с датчиком давления",
-"en": "A/C launch cut-out ends: speed. The list that follows belongs to the A/C pressure sensor option"
+"ru": "Отключение кондиционера при разгоне заканчивается: скорость",
+"en": "A/C launch cut-out ends: speed"
 },
 "C8E1": {
 "unit": "n",
@@ -3050,7 +3185,13 @@
 },
 "CAE6": {
 "unit": "map",
-"ru": "Блокировка ГТ: падение MAP, при котором она выключается (два порога)"
+"ru": "Блокировка ГТ выключается при падении MAP, большое открытие дросселя",
+"en": "Lock-up released by a MAP fall, large throttle opening"
+},
+"CAE7": {
+"unit": "map",
+"ru": "Блокировка ГТ выключается при падении MAP, малое открытие дросселя",
+"en": "Lock-up released by a MAP fall, small throttle opening"
 },
 "CAE8": {
 "unit": "map",
@@ -3196,13 +3337,28 @@
 "unit": "map",
 "ru": "Монитор EGR, первая фаза: MAP, нижний предел (верхний в $CB47)"
 },
+"CB47": {
+"unit": "map",
+"ru": "Монитор EGR, первая фаза: MAP, верхний предел",
+"en": "EGR monitor, first phase: MAP, high limit"
+},
 "CB48": {
 "unit": "rpm",
 "ru": "Монитор EGR, первая фаза: обороты, нижний предел (верхний в $CB49)"
 },
+"CB49": {
+"unit": "rpm",
+"ru": "Монитор EGR, первая фаза: обороты, верхний предел",
+"en": "EGR monitor, first phase: rpm, high limit"
+},
 "CB4A": {
 "unit": "tps",
 "ru": "Монитор EGR, первая фаза: дроссель, нижний предел (верхний в $CB4B)"
+},
+"CB4B": {
+"unit": "tps",
+"ru": "Монитор EGR, первая фаза: дроссель, верхний предел",
+"en": "EGR monitor, first phase: throttle, high limit"
 },
 "CB4C": {
 "unit": "n16",
@@ -3363,8 +3519,13 @@
 },
 "CB84": {
 "unit": "o2",
-"ru": "Монитор катализатора: пороги переключения ДК, верхний и нижний",
-"en": "Catalyst monitor: O2 switching limits, upper and lower"
+"ru": "Монитор катализатора: верхний порог переключения ДК",
+"en": "Catalyst monitor: upper O2 switching limit"
+},
+"CB85": {
+"unit": "o2",
+"ru": "Монитор катализатора: нижний порог переключения ДК",
+"en": "Catalyst monitor: lower O2 switching limit"
 },
 "CB86": {
 "unit": "list",
@@ -3378,8 +3539,13 @@
 },
 "CB8E": {
 "unit": "o2",
-"ru": "ДК после катализатора: пороги переключения, верхний и нижний",
-"en": "Downstream O2 sensor: switching limits, upper and lower"
+"ru": "ДК после катализатора: верхний порог переключения",
+"en": "Downstream O2 sensor: upper switching limit"
+},
+"CB8F": {
+"unit": "o2",
+"ru": "ДК после катализатора: нижний порог переключения",
+"en": "Downstream O2 sensor: lower switching limit"
 },
 "CB90": {
 "unit": "n16",
@@ -3869,8 +4035,13 @@
 },
 "CCB6": {
 "unit": "o2",
-"ru": "Монитор отклика ДК: пороги переключения, верхний и нижний",
-"en": "O2 response monitor: switching limits, upper and lower"
+"ru": "Монитор отклика ДК: верхний порог переключения",
+"en": "O2 response monitor: upper switching limit"
+},
+"CCB7": {
+"unit": "o2",
+"ru": "Монитор отклика ДК: нижний порог переключения",
+"en": "O2 response monitor: lower switching limit"
 },
 "CCB8": {
 "unit": "list",
@@ -3914,8 +4085,13 @@
 },
 "CCC7": {
 "unit": "n",
-"ru": "Монитор отклика ДК: значение коррекции после теста, богатая и бедная стороны",
-"en": "O2 response monitor: trim value set after the test, rich and lean side"
+"ru": "Монитор отклика ДК: значение коррекции после теста, бедная сторона",
+"en": "O2 response monitor: trim value set after the test, lean side"
+},
+"CCC8": {
+"unit": "n",
+"ru": "Монитор отклика ДК: значение коррекции после теста, богатая сторона",
+"en": "O2 response monitor: trim value set after the test, rich side"
 },
 "CCC9": {
 "unit": "n",

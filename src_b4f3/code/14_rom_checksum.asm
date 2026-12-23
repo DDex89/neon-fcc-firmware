@@ -41,7 +41,7 @@ L5700:
         bne     L570E
         inc     >Temp0
         inc     >Temp0
-        ldx     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, not read by the code
+        ldx     #IDENT1_IDCode_1                     ; IDCODE_1: Identification code, only sent to the scan tool
 L570E:
         adda    $00,x
         adda    $01,x

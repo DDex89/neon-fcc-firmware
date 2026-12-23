@@ -151,7 +151,7 @@ L5811:
         dc.w    CheckOutputDriver_FuelPumpRelay
         dc.w    CheckOutputDriver_FanRelayA
         dc.w    CheckOutputDriver_AsdRelay
-        dc.w    CheckOutputDriver_Purge
+        dc.w    CheckOutputDriver_SecondaryAir
         dc.w    CheckOutputDriver_Return
         dc.w    CheckOutputDriver_Return
 L5821:
@@ -190,7 +190,7 @@ L5861:
         dc.w    CheckLinkReply_FanRelayB
         dc.w    CheckLinkReply_TccSolenoid
         dc.w    CheckLinkReply_LowByte
-        dc.w    CheckLinkReply_OutputBit7
+        dc.w    CheckLinkReply_Purge
 L5871:
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00
         dc.w    ErrBytes_CODE35_d
@@ -205,7 +205,7 @@ L5881:
         dc.w    SendOutputDriverByte
         dc.w    SendOutputDriverByte
         dc.w    SendOutputDriverByte
-        dc.w    CheckLinkReply_Bit7
+        dc.w    CheckLinkReply_FanRelayB2
 L5891:
         dc.w    ErrBytes_CODE25
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00
@@ -226,7 +226,7 @@ L5891:
 ; Called from: KeyOffO2HeaterTest, MainSubLoop, O2LoadTestSample
 ;---------------------------------------------------------------------------------------------------
 LinkRegisterUpdate:
-        brclr   <LinkStatusFlags,#$40,L58C1
+        brclr   <LinkStatusFlags,#$40,L58C1          ; link: register update done
         ldaa    >LinkRegLastAddress
         anda    #$F8
         cmpa    #$48
@@ -242,7 +242,7 @@ L58B7:
         ldd     >LinkRegDataInHi
         std     <LinkInputWordHi
 L58BE:
-        bclr    <LinkStatusFlags,#$40
+        bclr    <LinkStatusFlags,#$40                ; link: register update done
 L58C1:
         ldab    <LinkRequestFlags
         bitb    #$40
@@ -279,7 +279,7 @@ L58F8:
         ldaa    <LinkReg48Data
 L5900:
         std     >LinkRegDataOutHi
-        bset    <LinkRequestFlags,#$40
+        bset    <LinkRequestFlags,#$40               ; link: register update wait
 L5906:
         ldx     #$0113
         brset   $00,x,#$04,L5914
@@ -383,11 +383,12 @@ L59B7:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CheckLinkReply_Bit7  ($5988)
+; CheckLinkReply_FanRelayB2  ($5988)
 ;
-; Link reply check: one output fault on bit 7 of the reply. [reviewed]
+; Link reply check: second radiator fan relay of the hardware variant with CONFIG2 bit 5 (code
+; 35). [reviewed]
 ;---------------------------------------------------------------------------------------------------
-CheckLinkReply_Bit7:
+CheckLinkReply_FanRelayB2:
         anda    #$80
         beq     SendOutputDriverByte
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -402,13 +403,13 @@ CheckLinkReply_Bit7:
 CheckLinkReply_Stepper:
         anda    #$0F
         bne     L59CD
-        brclr   <BitFlags69,#$02,SendOutputDriverByte
-        bset    <BitFlags69,#$10
+        brclr   <BitFlags69,#$02,SendOutputDriverByte ; idle valve driver checked in this step
+        bset    <BitFlags69,#$10                     ; idle valve driver: error seen once
 L59CD:
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L59D8
-        bset    <b5a_IPL3,#$10
-        bclr    <BitFlags69,#$10
+        bset    <b5a_IPL3,#$10                       ; fault flag: idle valve
+        bclr    <BitFlags69,#$10                     ; idle valve driver: error seen once
 L59D8:
         bra     SendOutputDriverByte
 
@@ -434,27 +435,28 @@ CheckLinkReply_FanRelayB:
 ; Link reply check: torque converter clutch solenoid. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckLinkReply_TccSolenoid:
-        brset   <b58_IPL1,#$10,L59FA
+        brset   <b58_IPL1,#$10,L59FA                 ; fault flag: torque converter clutch
         anda    #$20
         beq     CheckLinkReply_LowByte
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L59FA
-        bset    <b58_IPL1,#$10
+        bset    <b58_IPL1,#$10                       ; fault flag: torque converter clutch
 L59FA:
         jmp     >CheckLinkReply_LowByte
 
 
 ;---------------------------------------------------------------------------------------------------
-; CheckLinkReply_OutputBit7  ($59CC)
+; CheckLinkReply_Purge  ($59CC)
 ;
-; Link reply check: output on bit 7 of the low byte. Sets IPL2 storage bit 5. [reviewed]
+; Link reply check: purge solenoid (code 31, P0443). Sets the fault flag in IPL2 storage bit 5.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
-CheckLinkReply_OutputBit7:
+CheckLinkReply_Purge:
         anda    #$80
         beq     L5A09
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5A09
-        bset    <b59_IPL2,#$20
+        bset    <b59_IPL2,#$20                       ; fault flag: purge solenoid
 L5A09:
         jmp     >CheckLinkReply_LowByte
 
@@ -466,12 +468,12 @@ L5A09:
 ; pulses $0409 bit 3. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckCompanionChip_Unused:
-        brclr   <LinkStatusFlags,#$04,L5A28
-        bclr    <LinkStatusFlags,#$04
+        brclr   <LinkStatusFlags,#$04,L5A28          ; link: error reported by the chip
+        bclr    <LinkStatusFlags,#$04                ; link: error reported by the chip
         ldy     #ErrBytes_CODE53_a
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5A28
-        bset    <b59_IPL2,#$04
+        bset    <b59_IPL2,#$04                       ; fault flag: EEPROM write
         ldx     #$0400
         bclr    $09,x,#$08
         bset    $09,x,#$08
@@ -584,7 +586,7 @@ CheckOutputDriver_Egr:
         beq     CheckOutputDriver_Return
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5AC6
-        bset    <b59_IPL2,#$80
+        bset    <b59_IPL2,#$80                       ; fault flag: EGR solenoid
 L5AC6:
         bra     CheckOutputDriver_Return
 
@@ -612,16 +614,16 @@ CheckOutputDriver_AsdRelay:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CheckOutputDriver_Purge  ($5AA5)
+; CheckOutputDriver_SecondaryAir  ($5AA5)
 ;
-; Output driver check: purge solenoid. [reviewed]
+; Output driver check: secondary air pump output (code 36, P0412). [reviewed]
 ;---------------------------------------------------------------------------------------------------
-CheckOutputDriver_Purge:
+CheckOutputDriver_SecondaryAir:
         anda    #$20
         beq     CheckOutputDriver_Return
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5AE2
-        bset    <b5a_IPL3,#$20
+        bset    <b5a_IPL3,#$20                       ; fault flag: secondary air output
 L5AE2:
         bra     CheckOutputDriver_Return
 
@@ -766,7 +768,7 @@ L5BA7:
         oraa    $00,x
         staa    $00,x
         brclr   $03,y,#$20,L5BB3
-        bset    <IPL2,#$80
+        bset    <IPL2,#$80                           ; charge lamp request from a fault
 L5BB3:
         brset   $03,y,#$08,L5BDB
         brclr   $03,y,#$40,L5BDB
@@ -854,7 +856,7 @@ L5C2B:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 ProcessErrorBits_WorkWithData_MM:
-        brclr   <CrankFaultRequests,#$FF,L5CA3
+        brclr   <CrankFaultRequests,#$FF,L5CA3       ; report: MAP signal does not change (code 13); report: ignition coil B; report: camshaft or crankshaft signal (code 54); report: ignition coil A
         ldaa    <CountdownTimerFromKeyOn
         bne     L5CA3
         clra
@@ -947,8 +949,8 @@ CheckForBadMAP:
         cmpa    >BadMAPCounterThreshold              ; MAP sensor: passes with the substitute reading, x 16 loops. $FE or more ends it
         bcc     L5CBE
         pula
-        brset   <b58_IPL1,#$80,L5CBF
-        brset   <b58_IPL1,#$20,L5CBF
+        brset   <b58_IPL1,#$80,L5CBF                 ; fault flag: MAP signal does not change
+        brset   <b58_IPL1,#$20,L5CBF                 ; fault flag: MAP sensor voltage
         ldaa    >DefaultVoltsForBadMAP               ; MAP sensor: substitute reading at start
         rts
 
@@ -981,7 +983,7 @@ L5CD8:
         rts
 
 L5CD9:
-        bclr    <BitFlags67,#$20
+        bclr    <BitFlags67,#$20                     ; MAP default allowed after a start
         rts
 
 
@@ -1002,17 +1004,17 @@ CheckForErrorsAndSetCodes_MM:
         bcs     L5D05
         cmpa    #$10
         bcs     L5D05
-        brset   <IPL1,#$80,L5D0D
+        brset   <IPL1,#$80,L5D0D                     ; fault flag: charging voltage high
         ldy     #ErrBytes_CODE46
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5D0D
-        bset    <IPL1,#$80
-        bset    <IPL2,#$80
+        bset    <IPL1,#$80                           ; fault flag: charging voltage high
+        bset    <IPL2,#$80                           ; charge lamp request from a fault
         rts
 
 L5D05:
-        brset   <IPL1,#$20,L5D0D
-        brset   <IPL1,#$40,L5D0D
+        brset   <IPL1,#$20,L5D0D                     ; fault flag: charging voltage low
+        brset   <IPL1,#$40,L5D0D                     ; fault flag: alternator field
 L5D0D:
         rts
 
@@ -1128,7 +1130,7 @@ L5D98:
         ldd     <KeyOnOrEngineRunningTime
         cpd     #$0003
         bls     L5DB3
-        brclr   <IPL2,#$80,CheckBatVoltsFlag
+        brclr   <IPL2,#$80,CheckBatVoltsFlag         ; charge lamp request from a fault
         bra     L5DAF
 
 CheckBatVoltsFlag:
@@ -1137,11 +1139,11 @@ CheckBatVoltsFlag:
         bra     L5DB3
 
 L5DAF:
-        bclr    <OutputBits2,#$10                    ; charge lamp
+        bclr    <OutputBits2,#$10                    ; charge lamp, or second fan relay with CONFIG2 bit 6
         rts
 
 L5DB3:
-        bset    <OutputBits2,#$10                    ; charge lamp
+        bset    <OutputBits2,#$10                    ; charge lamp, or second fan relay with CONFIG2 bit 6
 L5DB6:
         rts
 
@@ -1162,7 +1164,7 @@ CheckIfCheckEngineLightShouldBeOn_B_MM:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         beq     L5DEF
-        brset   <BitFlags6D,#$02,L5DD9
+        brset   <BitFlags6D,#$02,L5DD9               ; charge lamp test finished (CONFIG2 bit 5)
         ldd     <KeyOnOrEngineRunningTime
         cmpa    #$02
         bcc     L5DD0
@@ -1170,20 +1172,20 @@ CheckIfCheckEngineLightShouldBeOn_B_MM:
         cpd     #$12C0
         bcs     L5DE9
 L5DD0:
-        bclr    <LinkReg48Data,#$10
-        bset    <OutputBits2,#$10                    ; charge lamp
-        bset    <BitFlags6D,#$02
+        bclr    <LinkReg48Data,#$10                  ; charge lamp test over the link (CONFIG2 bit 5)
+        bset    <OutputBits2,#$10                    ; charge lamp, or second fan relay with CONFIG2 bit 6
+        bset    <BitFlags6D,#$02                     ; charge lamp test finished (CONFIG2 bit 5)
 L5DD9:
-        brset   <IPL2,#$80,L5DEC
+        brset   <IPL2,#$80,L5DEC                     ; charge lamp request from a fault
         ldx     #$04B6
         brset   $00,x,#$01,L5DEC
-        bset    <OutputBits2,#$10                    ; charge lamp
+        bset    <OutputBits2,#$10                    ; charge lamp, or second fan relay with CONFIG2 bit 6
         bra     L5DEF
 
 L5DE9:
-        bset    <LinkReg48Data,#$10
+        bset    <LinkReg48Data,#$10                  ; charge lamp test over the link (CONFIG2 bit 5)
 L5DEC:
-        bclr    <OutputBits2,#$10                    ; charge lamp
+        bclr    <OutputBits2,#$10                    ; charge lamp, or second fan relay with CONFIG2 bit 6
 L5DEF:
         rts
 
@@ -1260,14 +1262,14 @@ L5E43:
 ;---------------------------------------------------------------------------------------------------
 CheckVehicleSpeedSensor_MM:
         brset   <BitFlags71,#$80,L5E8C               ; engine not running (stopped or cranking)
-        brset   <b59_IPL2,#$08,L5E8C
+        brset   <b59_IPL2,#$08,L5E8C                 ; fault flag: vehicle speed sensor
         ldaa    <CoolantTemp
         cmpa    >ERRTMP_CoolantTempLimitforErrorCodeSetting ; ERRTMP: Vehicle speed sensor check: lowest coolant temperature
         bcs     L5E8C
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L5E5E
-        brclr   <BitFlags_GearSwitches,#$08,L5E8C
+        brclr   <BitFlags_GearSwitches,#$08,L5E8C    ; gear engaged (automatic only)
 L5E5E:
         ldd     <KeyOnOrEngineRunningTime
         cmpa    #$0B
@@ -1286,7 +1288,7 @@ L5E5E:
         ldy     #ErrBytes_CODE15
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5E8C
-        bset    <b59_IPL2,#$08
+        bset    <b59_IPL2,#$08                       ; fault flag: vehicle speed sensor
 L5E8C:
         rts
 
@@ -1318,8 +1320,8 @@ L5E9C:
         ldaa    >SwitchPortAccessReg2
         anda    #$F0
         bne     L5EE3
-        brclr   <SyncFlags74,#$04,L5EE3
-        brset   <b59_IPL2,#$10,L5EDA
+        brclr   <SyncFlags74,#$04,L5EE3              ; injector pulse started, check the driver
+        brset   <b59_IPL2,#$10,L5EDA                 ; fault flag: injector driver
         ldab    #$04
 L5EB5:
         decb
@@ -1338,13 +1340,13 @@ L5EB5:
 L5ED2:
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5EDA
-        bset    <b59_IPL2,#$10
+        bset    <b59_IPL2,#$10                       ; fault flag: injector driver
 L5EDA:
         ldab    #$04
 L5EDC:
         cli
         stab    >IODev_InjectorCommand
-        bclr    <SyncFlags74,#$04
+        bclr    <SyncFlags74,#$04                    ; injector pulse started, check the driver
 L5EE3:
         sei
         ldaa    >SwitchPortAccessReg1
@@ -1352,12 +1354,12 @@ L5EE3:
         cli
         bita    #$04
         beq     L5F01
-        brset   <IPL1,#$40,L5F01
+        brset   <IPL1,#$40,L5F01                     ; fault flag: alternator field
         ldy     #ErrBytes_CODE41
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5F01
-        bset    <IPL1,#$40
-        bset    <IPL2,#$80
+        bset    <IPL1,#$40                           ; fault flag: alternator field
+        bset    <IPL2,#$80                           ; charge lamp request from a fault
 L5F01:
         rts
 
@@ -1378,9 +1380,9 @@ L5F01:
 ;---------------------------------------------------------------------------------------------------
 VerifyOperationOfAmbientTempSensor_MM:
         brclr   <BitFlags71,#$80,L5F3A               ; engine not running (stopped or cranking)
-        brset   <b58_IPL1,#$01,L5F3A
-        brset   <b59_IPL2,#$02,L5F3A
-        brset   <b58_IPL1,#$02,L5F3A
+        brset   <b58_IPL1,#$01,L5F3A                 ; fault flag: intake air temperature sensor
+        brset   <b59_IPL2,#$02,L5F3A                 ; fault flag: battery or ambient temperature sensor
+        brset   <b58_IPL1,#$02,L5F3A                 ; fault flag: coolant temperature sensor
         ldaa    <AmbientAirTemp
         cmpa    #$58
         bhi     L5F3A
@@ -1400,7 +1402,7 @@ L5F29:
         ldy     #ErrBytes_CODE23_b
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5F3A
-        bset    <b58_IPL1,#$01
+        bset    <b58_IPL1,#$01                       ; fault flag: intake air temperature sensor
 L5F3A:
         rts
 
@@ -1419,7 +1421,7 @@ VerifyOperationOfMapSensor_MM:
         ldaa    <Counter_MainLoop
         bita    #$07
         bne     L5F01
-        brset   <b58_IPL1,#$80,L5F86
+        brset   <b58_IPL1,#$80,L5F86                 ; fault flag: MAP signal does not change
         ldaa    <VehicleSpeedScaled
         cmpa    #$02
         bcc     L5F86
@@ -1448,7 +1450,7 @@ L5F7A:
         ldy     #ErrBytes_CODE13_a
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5F86
-        bset    <b58_IPL1,#$80
+        bset    <b58_IPL1,#$80                       ; fault flag: MAP signal does not change
 L5F86:
         ldx     <EngineRpm_HB
         cpx     #$0C80
@@ -1469,15 +1471,15 @@ L5F86:
 L5FAC:
         ldy     #ErrBytes_CODE14
 L5FB0:
-        brset   <b58_IPL1,#$20,L5FBC
+        brset   <b58_IPL1,#$20,L5FBC                 ; fault flag: MAP sensor voltage
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5FBC
-        bset    <b58_IPL1,#$20
+        bset    <b58_IPL1,#$20                       ; fault flag: MAP sensor voltage
 L5FBC:
         rts
 
 L5FBD:
-        brclr   <b58_IPL1,#$20,L5FBC
+        brclr   <b58_IPL1,#$20,L5FBC                 ; fault flag: MAP sensor voltage
         ldaa    #$06
 
 ;---------------------------------------------------------------------------------------------------
@@ -1688,7 +1690,7 @@ L60D9:
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 CheckAnalog0170Limits_SM:
-        brset   <IPL2,#$40,L6121
+        brset   <IPL2,#$40,L6121                     ; fault flag: ASD output voltage low
         brset   <BitFlags71,#$80,L6121               ; engine not running (stopped or cranking)
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
@@ -1710,7 +1712,7 @@ L6105:
         ldy     #ErrBytes_CODE_D98B
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L6121
-        bset    <IPL2,#$40
+        bset    <IPL2,#$40                           ; fault flag: ASD output voltage low
         ldaa    >SystemStatusFlags
         oraa    #$08
         staa    >SystemStatusFlags
@@ -1730,7 +1732,7 @@ L6121:
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 CheckAnalog0170Limits2_SM:
-        brset   <IPL2,#$20,L6161
+        brset   <IPL2,#$20,L6161                     ; fault flag: ASD output voltage high
         brset   <BitFlags71,#$80,L6161               ; engine not running (stopped or cranking)
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
@@ -1752,7 +1754,7 @@ L614D:
         ldy     #ErrBytes_CODE_D993
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L6161
-        bset    <IPL2,#$20
+        bset    <IPL2,#$20                           ; fault flag: ASD output voltage high
         ldaa    >SystemStatusFlags
         anda    #$DF
         staa    >SystemStatusFlags
@@ -1893,12 +1895,12 @@ L61FA:
         beq     L6270
         cmpb    >ErrBytes_CODE37
         beq     L6270
-        brset   <b5a_IPL3,#$08,L6270
-        brset   <b58_IPL1,#$10,L6270
-        brset   <b5a_IPL3,#$04,L6270
-        brset   <b5a_IPL3,#$01,L6270
-        brset   <b59_IPL2,#$08,L6270
-        brset   <b58_IPL1,#$40,L6270
+        brset   <b5a_IPL3,#$08,L6270                 ; fault flag: camshaft sensor
+        brset   <b58_IPL1,#$10,L6270                 ; fault flag: torque converter clutch
+        brset   <b5a_IPL3,#$04,L6270                 ; fault flag: crankshaft sensor
+        brset   <b5a_IPL3,#$01,L6270                 ; fault flag: camshaft alignment, learned value
+        brset   <b59_IPL2,#$08,L6270                 ; fault flag: vehicle speed sensor
+        brset   <b58_IPL1,#$40,L6270                 ; fault flag: throttle sensor
         ldaa    <BatteryVolts
         cmpa    >LCDBD                               ; Lock-up slip check: lowest battery voltage
         bls     L6270
@@ -2012,7 +2014,7 @@ L6325:
         ldy     #ErrBytes_CODE
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L634E
-        bset    <b58_IPL1,#$10
+        bset    <b58_IPL1,#$10                       ; fault flag: torque converter clutch
         bra     L634E
 
 L6340:
@@ -2040,7 +2042,7 @@ Set_ErrorBits_16_MM:
         ldx     #$049E
         brset   $00,x,#$40,L6384
         brset   <BitFlags71,#$80,L6384               ; engine not running (stopped or cranking)
-        brset   <b58_IPL1,#$02,L6384
+        brset   <b58_IPL1,#$02,L6384                 ; fault flag: coolant temperature sensor
         ldaa    <KeyOnOrEngineRunningTime
         cmpa    >LC475                               ; Closed-loop temperature check: time allowed
         bcs     L6384
@@ -2049,14 +2051,14 @@ Set_ErrorBits_16_MM:
         bcc     L637E
         ldy     #ErrBytes_CODE17_a
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
-        bset    <b5a_IPL3,#$40
+        bset    <b5a_IPL3,#$40                       ; fault flag: closed-loop temperature not reached
         ldx     #$049E
         bset    $00,x,#$40
         bra     L6384
 
 L637E:
         bset    $00,x,#$40
-        bclr    <b5a_IPL3,#$40
+        bclr    <b5a_IPL3,#$40                       ; fault flag: closed-loop temperature not reached
 L6384:
         rts
 
@@ -2070,10 +2072,10 @@ L6384:
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
 IncrementOrClearDiagFaultCounter_SM:
-        brset   <b5a_IPL3,#$10,L63CE
-        brset   <b58_IPL1,#$20,L63CC
-        brset   <b58_IPL1,#$80,L63CC
-        brset   <b58_IPL1,#$40,L640C
+        brset   <b5a_IPL3,#$10,L63CE                 ; fault flag: idle valve
+        brset   <b58_IPL1,#$20,L63CC                 ; fault flag: MAP sensor voltage
+        brset   <b58_IPL1,#$80,L63CC                 ; fault flag: MAP signal does not change
+        brset   <b58_IPL1,#$40,L640C                 ; fault flag: throttle sensor
         brset   <BitFlags71,#$80,L640C               ; engine not running (stopped or cranking)
         brset   <BitFlags71,#$02,L640C               ; crank pulse seen since the last coil scheduling
         brset   <BitFlags65,#$80,L640C               ; throttle open (off idle)
@@ -2109,7 +2111,7 @@ L63D0:
         ldaa    >IODev_SwitchesAndWatchdog
         bita    #$04
         beq     L640C
-        brset   <BitFlags68,#$04,L640C
+        brset   <BitFlags68,#$04,L640C               ; power steering pressure high
 L63E0:
         ldd     <EngineRpm_HB
         subd    <TargetIdleSpeedHB
@@ -2128,7 +2130,7 @@ L63F0:
         bcs     L6410
         ldy     #ErrBytes_CODE25_b
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
-        bset    <b5a_IPL3,#$10
+        bset    <b5a_IPL3,#$10                       ; fault flag: idle valve
 L640C:
         clra
         staa    >DiagCounter_FaultCondition
@@ -2150,8 +2152,8 @@ L6410:
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
 FurtherMAPAndBaroDiagnostics2_SM:
-        brset   <b58_IPL1,#$20,L6420
-        brclr   <b58_IPL1,#$40,L6423
+        brset   <b58_IPL1,#$20,L6420                 ; fault flag: MAP sensor voltage
+        brclr   <b58_IPL1,#$40,L6423                 ; fault flag: throttle sensor
         ldaa    >BitFlags049E
         bita    #$20
         bne     L6423
@@ -2207,11 +2209,11 @@ L6470:
         cmpa    >THRLOW_ThrottleLowerLimit           ; THRLOW: Throttle sensor: lowest valid reading
         bls     L64A2
 L6482:
-        brset   <b58_IPL1,#$40,L64B8
+        brset   <b58_IPL1,#$40,L64B8                 ; fault flag: throttle sensor
         ldy     #ErrBytes_CODE24_b
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L64B8
-        bset    <b58_IPL1,#$40
+        bset    <b58_IPL1,#$40                       ; fault flag: throttle sensor
         ldaa    >BitFlags049E
         oraa    #$20
         staa    >BitFlags049E
@@ -2220,7 +2222,7 @@ L6482:
         bra     L64B8
 
 L64A2:
-        brclr   <b58_IPL1,#$40,L64B8
+        brclr   <b58_IPL1,#$40,L64B8                 ; fault flag: throttle sensor
         dec     >BaroFaultHealTimer
         bne     L64B8
         ldaa    #$84
@@ -2247,7 +2249,7 @@ L64B8:
 IncrementOrClearKnockDiagCounter_SM:
         ldaa    <EngineRpm_HB
         beq     L64E9
-        brclr   <IPL1,#$04,L64E9
+        brclr   <IPL1,#$04,L64E9                     ; knock sensor average valid
         ldaa    <KnockVolts
         cmpa    >LE020                               ; Knock sensor check: valid signal above
         bhi     L64CA
@@ -2304,7 +2306,7 @@ L6508:
         eora    <BitFlags72
         bita    #$04
         bne     L651B
-        bset    <IPL1,#$01
+        bset    <IPL1,#$01                           ; alternator field: read-back differs
 L651B:
         brclr   $00,y,#$04,L6526
 L6520:
@@ -2321,17 +2323,17 @@ L6530:
         bne     L6530
         bclr    $02,y,#$04
         cli
-        brset   <IPL1,#$01,L653E
+        brset   <IPL1,#$01,L653E                     ; alternator field: read-back differs
         bra     L6554
 
 L653E:
-        brset   <IPL1,#$40,L6554
+        brset   <IPL1,#$40,L6554                     ; fault flag: alternator field
         ldy     #ErrBytes_CODE41
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L6554
-        bset    <IPL1,#$40
-        bset    <IPL2,#$80
-        bclr    <IPL1,#$01
+        bset    <IPL1,#$40                           ; fault flag: alternator field
+        bset    <IPL2,#$80                           ; charge lamp request from a fault
+        bclr    <IPL1,#$01                           ; alternator field: read-back differs
 L6554:
         rts
 
@@ -2345,18 +2347,18 @@ L6554:
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------
 CheckParkNeutralSwitch_MM:
-        brset   <IPL2,#$04,L6578
-        brset   <b5a_IPL3,#$02,L6578
+        brset   <IPL2,#$04,L6578                     ; gear switch check finished
+        brset   <b5a_IPL3,#$02,L6578                 ; fault flag: gear switch, also set for a manual gearbox
         ldaa    >EventsOutOfGear
         cmpa    >LE00B                               ; Gear switch check: events out of gear that prove the switch works
         bcc     L6575
-        brclr   <IPL1,#$08,L6578
+        brclr   <IPL1,#$08,L6578                     ; gear event count ended
         ldy     #ErrBytes_CODE37_d
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L6578
-        bset    <b5a_IPL3,#$02
+        bset    <b5a_IPL3,#$02                       ; fault flag: gear switch, also set for a manual gearbox
 L6575:
-        bset    <IPL2,#$04
+        bset    <IPL2,#$04                           ; gear switch check finished
 L6578:
         rts
 
@@ -2370,7 +2372,7 @@ L6578:
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 IncrementOrClearNormalOpCounter_SM:
-        brset   <b5a_IPL3,#$02,L65CC
+        brset   <b5a_IPL3,#$02,L65CC                 ; fault flag: gear switch, also set for a manual gearbox
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     L65C6
@@ -2394,7 +2396,7 @@ IncrementOrClearNormalOpCounter_SM:
         adca    #$00
         cmpa    <MapValue
         bhi     L65C9
-        brset   <BitFlags_GearSwitches,#$08,L65CC
+        brset   <BitFlags_GearSwitches,#$08,L65CC    ; gear engaged (automatic only)
         inc     >CounterOperatingNormal
         ldaa    >CounterOperatingNormal
         cmpa    >LCDAD+1                             ; Gear switch check: passes before the fault
@@ -2403,7 +2405,7 @@ IncrementOrClearNormalOpCounter_SM:
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L65CC
 L65C6:
-        bset    <b5a_IPL3,#$02
+        bset    <b5a_IPL3,#$02                       ; fault flag: gear switch, also set for a manual gearbox
 L65C9:
         clr     >CounterOperatingNormal
 L65CC:
@@ -2422,12 +2424,12 @@ CheckPowerSteeringSwitch_SM:
         ldaa    >BitFlags049E
         bita    #$02
         bne     L65FA
-        brclr   <BitFlags_GearSwitches,#$40,L65FA
+        brclr   <BitFlags_GearSwitches,#$40,L65FA    ; power steering pressure switch debounced
         brset   <BitFlags71,#$80,L65FA               ; engine not running (stopped or cranking)
         ldd     >VehicleSpeed_HB
         cpd     #$0E00
         bcs     L65FA
-        brclr   <BitFlags68,#$04,L65FA
+        brclr   <BitFlags68,#$04,L65FA               ; power steering pressure high
         ldy     #ErrBytes_CODE65_a
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L65FA
@@ -2448,7 +2450,7 @@ L65FA:
 ;---------------------------------------------------------------------------------------------------
 VerifyOperationOfThermostat_MM:
         brset   <BitFlags71,#$80,L6631               ; engine not running (stopped or cranking)
-        brset   <b58_IPL1,#$02,L6631
+        brset   <b58_IPL1,#$02,L6631                 ; fault flag: coolant temperature sensor
         ldaa    >Timer_ThermostatDiagnostics
         beq     L6631
         ldab    <Counter_MainLoop
@@ -2509,7 +2511,7 @@ L6654:
         ldaa    <CoolantTemp
         cmpa    >CTLRPM_LowBatteryVoltageAtThisCoolantTemp ; CTLRPM: O2 sensor checks: lowest coolant temperature
         bcs     L669D
-        brclr   <BitFlags66,#$20,L66B9
+        brclr   <BitFlags66,#$20,L66B9               ; O2 heater circuit test active
         ldaa    >O2DiagCounter
         cmpa    >O2DIAG_CounterLimitForO2SensorDiag  ; O2DIAG: O2 sensor check: passes before the heater circuit test decides
         bcs     L6696
@@ -2521,7 +2523,7 @@ L6654:
         bcs     L668A
         ldy     #ErrBytes_CODE21
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
-        bset    <BitFlags73,#$04
+        bset    <BitFlags73,#$04                     ; O2 sensor fault already reported
         bra     L6693
 
 L668A:
@@ -2540,18 +2542,18 @@ L6696:
 
 L669D:
         clra
-        brclr   <BitFlags66,#$20,L66A8
-        bclr    <BitFlags66,#$20
+        brclr   <BitFlags66,#$20,L66A8               ; O2 heater circuit test active
+        bclr    <BitFlags66,#$20                     ; O2 heater circuit test active
         staa    >O2DiagCounter
 L66A8:
         staa    <Timer_O2MiddleDiagnostics
-        bclr    <OutputBits2,#$01                    ; key-off power hold (O2 heater test)
+        bclr    <OutputBits2,#$01                    ; O2 heater circuit test; key-off power hold
         jmp     >L672A
 
 L66B0:
         clra
         staa    >O2DiagCounter
-        bclr    <BitFlags66,#$20
+        bclr    <BitFlags66,#$20                     ; O2 heater circuit test active
         bra     L66E2
 
 L66B9:
@@ -2563,11 +2565,11 @@ L66B9:
         ldaa    <Timer_O2MiddleDiagnostics
         cmpa    #$0B
         bcs     L66D9
-        bset    <BitFlags66,#$20
+        bset    <BitFlags66,#$20                     ; O2 heater circuit test active
         clra
         staa    <Timer_O2MiddleDiagnostics
         staa    >O2DiagCounter
-        bset    <OutputBits2,#$01                    ; key-off power hold (O2 heater test)
+        bset    <OutputBits2,#$01                    ; O2 heater circuit test; key-off power hold
         bra     L672A
 
 L66D9:
@@ -2582,7 +2584,7 @@ L66E2:
 L66E3:
         staa    <Timer_O2MiddleDiagnostics
 L66E5:
-        bclr    <OutputBits2,#$01                    ; key-off power hold (O2 heater test)
+        bclr    <OutputBits2,#$01                    ; O2 heater circuit test; key-off power hold
         ldaa    >O2DiagCounter
         cmpa    >O2DIAG_CounterLimitForO2SensorDiag  ; O2DIAG: O2 sensor check: passes before the heater circuit test decides
         bcc     L66F5
@@ -2594,23 +2596,23 @@ L66F5:
         ldaa    <Counter_MainLoop
         bita    #$07
         bne     L672A
-        brset   <BitFlags73,#$04,L6712
+        brset   <BitFlags73,#$04,L6712               ; O2 sensor fault already reported
         ldaa    <O2SensorVolts
         cmpa    >O2MIDX_HighLimitForInMiddleDeterminationX ; O2MIDX: O2 sensor: voltage above which it is shorted high
         bls     L6712
         ldy     #ErrBytes_CODE21_a
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L672A
-        bset    <BitFlags73,#$04
+        bset    <BitFlags73,#$04                     ; O2 sensor fault already reported
 L6712:
-        brset   <BitFlags67,#$08,L672A
+        brset   <BitFlags67,#$08,L672A               ; fault reported: downstream O2 sensor high
         ldaa    >DownstreamO2Volts
         cmpa    >LCCCF                               ; Downstream O2 sensor: voltage above which it is shorted high
         bls     L672A
         ldy     #ErrBytes_CODE21_m
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L672A
-        bset    <BitFlags67,#$08
+        bset    <BitFlags67,#$08                     ; fault reported: downstream O2 sensor high
 L672A:
         rts
 

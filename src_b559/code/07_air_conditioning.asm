@@ -287,7 +287,7 @@ ControlAirConditioning_MM:
         beq     L252D
         brset   <BitFlags71,#$80,L2520               ; engine not running (stopped or cranking)
 L251C:
-        brset   <BitFlags6E,#$04,L252E
+        brset   <BitFlags6E,#$04,L252E               ; A/C released after a start
 L2520:
         bset    <OutputDriverBits,#$01               ; A/C clutch relay
         ldaa    >AcState
@@ -393,9 +393,9 @@ L2596:
         bcc     L25C4
         cpd     >LC8BB                               ; A/C clutch: lowest rpm to switch on
         bcs     L25C4
-        brset   <BitFlags67,#$04,L25C4
+        brset   <BitFlags67,#$04,L25C4               ; no A/C request
         ldaa    <EngineRpm_HB
-        brclr   <BitFlags77,#$40,L25AF
+        brclr   <BitFlags77,#$40,L25AF               ; A/C clutch is being engaged
         bra     L25B4
 
 L25AF:
@@ -482,7 +482,7 @@ AcState6_CutoutTimeout:
 
 L2613:
         ldx     <VehicleSpeed_HB
-        cpx     >LC8CC                               ; A/C launch cut-out ends: speed. The list that follows belongs to the A/C pressure sens
+        cpx     >LC8CC                               ; A/C launch cut-out ends: speed
         bcc     L2642
         ldab    <EngineRpm_HB
         cmpb    >LC8CA                               ; A/C launch cut-out: rpm below; it ends at this rpm
@@ -501,7 +501,7 @@ L2637:
         ldaa    >AcTimer
         cmpa    >LC8C9                               ; A/C cut-out: time, second limit
         bcs     L264D
-        bset    <BitFlags6E,#$02
+        bset    <BitFlags6E,#$02                     ; A/C cut-out ended by time
 L2642:
         ldaa    >AcState
         anda    #$EF
@@ -547,7 +547,7 @@ AcState9_13_ClutchOn:
         ldaa    >LC8B1                               ; A/C clutch settling time after switching on
         staa    >AcTimer
         inc     >AcState
-        bset    <BitFlags77,#$40
+        bset    <BitFlags77,#$40                     ; A/C clutch is being engaged
 L2679:
         rts
 
@@ -640,11 +640,11 @@ AcSelectNextState:
         bra     L2704
 
 L26F4:
-        brclr   <BitFlags6E,#$02,L2704
+        brclr   <BitFlags6E,#$02,L2704               ; A/C cut-out ended by time
         ldab    <TPSOverMINTHR
         cmpb    >LC8CB                               ; A/C cut-out: throttle hysteresis
         bhi     L2730
-        bclr    <BitFlags6E,#$02
+        bclr    <BitFlags6E,#$02                     ; A/C cut-out ended by time
         bra     L2730
 
 L2704:
@@ -671,11 +671,11 @@ L2720:
         rts
 
 L2730:
-        brclr   <BitFlags67,#$04,L2737
+        brclr   <BitFlags67,#$04,L2737               ; no A/C request
         jmp     >AcRequest_Off
 
 L2737:
-        brclr   <BitFlags6b,#$02,L275A
+        brclr   <BitFlags6b,#$02,L275A               ; factory mode of a new controller
         ldab    <EngineRpm_HB
         cmpb    #$1F
         bls     L2744
@@ -690,7 +690,7 @@ L2744:
         stab    >BreakInAcRunCounter
         cmpb    #$5D
         bcs     L2758
-        bset    <BitFlags6b,#$08
+        bset    <BitFlags6b,#$08                     ; factory mode: leave it
 L2758:
         bra     L276A
 
@@ -777,11 +777,11 @@ L27C2:
         bra     L27DC
 
 L27CC:
-        brclr   <BitFlags6E,#$02,L27DC
+        brclr   <BitFlags6E,#$02,L27DC               ; A/C cut-out ended by time
         ldab    <TPSOverMINTHR
         cmpb    >LC8CB                               ; A/C cut-out: throttle hysteresis
         bhi     L2808
-        bclr    <BitFlags6E,#$02
+        bclr    <BitFlags6E,#$02                     ; A/C cut-out ended by time
         bra     L2808
 
 L27DC:
@@ -808,11 +808,11 @@ L27F8:
         rts
 
 L2808:
-        brclr   <BitFlags67,#$04,L280F
+        brclr   <BitFlags67,#$04,L280F               ; no A/C request
         jmp     >AcRequest_Off
 
 L280F:
-        brclr   <BitFlags6b,#$02,L2832
+        brclr   <BitFlags6b,#$02,L2832               ; factory mode of a new controller
         ldab    <EngineRpm_HB
         cmpb    #$1F
         bls     L281C
@@ -827,7 +827,7 @@ L281C:
         stab    >BreakInAcRunCounter
         cmpb    #$5D
         bcs     L2830
-        bset    <BitFlags6b,#$08
+        bset    <BitFlags6b,#$08                     ; factory mode: leave it
 L2830:
         bra     L2842
 
@@ -976,13 +976,13 @@ L28D4:
 ; Called from: SubLoopH
 ;---------------------------------------------------------------------------------------------------
 UpdateAcTimer_SM:
-        brset   <BitFlags6E,#$04,L28E5
+        brset   <BitFlags6E,#$04,L28E5               ; A/C released after a start
         brset   <BitFlags71,#$80,L28E5               ; engine not running (stopped or cranking)
         dec     >AcTimer
         bne     L28E5
-        bset    <BitFlags6E,#$04
+        bset    <BitFlags6E,#$04                     ; A/C released after a start
 L28E5:
-        bclr    <BitFlags77,#$40
+        bclr    <BitFlags77,#$40                     ; A/C clutch is being engaged
         rts
 
 
@@ -1028,7 +1028,7 @@ L2902:
 ; Called from: SubLoopH
 ;---------------------------------------------------------------------------------------------------
 UpdateAcClutchOnDelay_SM:
-        brclr   <BitFlags6a,#$02,L2910
+        brclr   <BitFlags6a,#$02,L2910               ; closed-throttle fuel cut requested
         ldaa    >AcClutchOnDelay
         beq     L2910
         deca

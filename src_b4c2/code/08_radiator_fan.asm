@@ -158,7 +158,7 @@ L2AAE:
 ;---------------------------------------------------------------------------------------------------
 FanState3_OffStopped:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
-        brclr   <b58_IPL1,#$02,L2AD0
+        brclr   <b58_IPL1,#$02,L2AD0                 ; fault flag: coolant temperature sensor
         bitb    #$20
         beq     L2AC2
         jsr     >FanGoTo8_Stopped                    ; Fan request, engine stopped: go to state 8 (relays A and B).
@@ -221,7 +221,7 @@ L2AFF:
 ;---------------------------------------------------------------------------------------------------
 FanState19_OffRunning:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
-        brclr   <b58_IPL1,#$02,L2B1E
+        brclr   <b58_IPL1,#$02,L2B1E                 ; fault flag: coolant temperature sensor
         bitb    #$20
         beq     L2B10
         jsr     >FanGoTo24_Running                   ; Fan request, engine running: go to state 24 (relays A and B).
@@ -371,7 +371,7 @@ FanState5_21_RelayA:
 ;---------------------------------------------------------------------------------------------------
 FanState7_RelayA_Stopped:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
-        brclr   <b58_IPL1,#$02,L2BEB
+        brclr   <b58_IPL1,#$02,L2BEB                 ; fault flag: coolant temperature sensor
         bitb    #$20
         bne     L2BE6
         bitb    #$40
@@ -409,7 +409,7 @@ L2C0C:
 ; Fan state 23: relay A on, engine running. Chooses the next state. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState23_RelayA_Running:
-        brclr   <b58_IPL1,#$02,L2C26
+        brclr   <b58_IPL1,#$02,L2C26                 ; fault flag: coolant temperature sensor
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L2C1D
@@ -521,7 +521,7 @@ FanState9_25_RelayAB:
 ; Fan state 11: both relays on, engine stopped. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState11_RelayAB_Stopped:
-        brset   <b58_IPL1,#$02,L2CE4
+        brset   <b58_IPL1,#$02,L2CE4                 ; fault flag: coolant temperature sensor
         ldab    >AcState
         andb    #$0C
         cmpb    #$0C
@@ -544,7 +544,7 @@ L2CE4:
 ; Fan state 27: both relays on, engine running. Chooses the next state. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState27_RelayAB_Running:
-        brset   <b58_IPL1,#$02,L2D30
+        brset   <b58_IPL1,#$02,L2D30                 ; fault flag: coolant temperature sensor
         ldab    >AcState
         andb    #$0C
         cmpb    #$0C
@@ -620,7 +620,7 @@ FanState13_29_RelayB:
 ; Fan state 15: relay B on, engine stopped. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState15_RelayB_Stopped:
-        brset   <b58_IPL1,#$02,L2D7A
+        brset   <b58_IPL1,#$02,L2D7A                 ; fault flag: coolant temperature sensor
         ldab    >AcState
         andb    #$0C
         cmpb    #$0C
@@ -643,7 +643,7 @@ L2D7A:
 ; Fan state 31: relay B on, engine running. Chooses the next state. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState31_RelayB_Running:
-        brset   <b58_IPL1,#$02,L2DB5
+        brset   <b58_IPL1,#$02,L2DB5                 ; fault flag: coolant temperature sensor
         ldab    >AcState
         andb    #$0C
         cmpb    #$0C
@@ -760,13 +760,13 @@ L2E10:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L2E1C
-        bclr    <OutputBits2Lo,#$80
+        bclr    <OutputBits2Lo,#$80                  ; second fan relay (CONFIG2 bit 5)
         bra     L2E23
 
 L2E1C:
         bitb    #$40
         beq     L2E23
-        bset    <OutputBits2,#$10                    ; charge lamp
+        bset    <OutputBits2,#$10                    ; charge lamp, or second fan relay with CONFIG2 bit 6
 L2E23:
         rts
 
@@ -783,13 +783,13 @@ FanRelays_AB:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$20
         beq     L2E33
-        bset    <OutputBits2Lo,#$80
+        bset    <OutputBits2Lo,#$80                  ; second fan relay (CONFIG2 bit 5)
         bra     L2E3A
 
 L2E33:
         bitb    #$40
         beq     L2E3A
-        bclr    <OutputBits2,#$10                    ; charge lamp
+        bclr    <OutputBits2,#$10                    ; charge lamp, or second fan relay with CONFIG2 bit 6
 L2E3A:
         rts
 
@@ -806,7 +806,7 @@ FanRelays_B:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bitb    #$40
         beq     L2E48
-        bclr    <OutputBits2,#$10                    ; charge lamp
+        bclr    <OutputBits2,#$10                    ; charge lamp, or second fan relay with CONFIG2 bit 6
 L2E48:
         rts
 

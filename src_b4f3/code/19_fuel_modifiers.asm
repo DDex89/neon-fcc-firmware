@@ -42,13 +42,13 @@ L730A:
         cmpa    <MapValue
         bcs     L7327
         ldx     #PTENRN_EppPerAmountForDecreasingMultiplier ; PTENRN: EPP per amount for decreasing multiplier
-        brclr   <IPL2,#$08,L7336
-        bclr    <IPL2,#$08
+        brclr   <IPL2,#$08,L7336                     ; MAP above the high-load limit
+        bclr    <IPL2,#$08                           ; MAP above the high-load limit
         bra     L732E
 
 L7327:
-        brset   <IPL2,#$08,L7336
-        bset    <IPL2,#$08
+        brset   <IPL2,#$08,L7336                     ; MAP above the high-load limit
+        bset    <IPL2,#$08                           ; MAP above the high-load limit
 L732E:
         clra
         staa    <Counter_FallingEdgeEPP_MaxFF
@@ -70,7 +70,7 @@ L7344:
         staa    <Counter_FallingEdgeEPP_MaxFF
         cli
         ldab    <TempA
-        brclr   <IPL2,#$08,L7387
+        brclr   <IPL2,#$08,L7387                     ; MAP above the high-load limit
         ldab    <MapValue
         cmpb    <Temp1
         bls     L7372
@@ -115,7 +115,7 @@ L738E:
 L739A:
         stab    >PteRampHighMap
 L739D:
-        brset   <IPL2,#$08,L73A7
+        brset   <IPL2,#$08,L73A7                     ; MAP above the high-load limit
         clrb
         bclr    <BitFlags65,#$02                     ; part-throttle enrichment active
         bra     L73E2
@@ -201,7 +201,7 @@ L7404:
         pula
 L7436:
         clr     >Counter_O2SensorFeedbackCount_Signed
-        bset    <BitFlags66,#$10
+        bset    <BitFlags66,#$10                     ; open loop forced (enrichment, lean-out)
         bra     PTEStoreThorttleFactor
 
 
@@ -244,14 +244,14 @@ PTELookupLatency:
         cmpb    >LBD71                               ; Injection timing: coolant below which the fixed cold timing is used
         bcs     L746D
         brclr   <BitFlags65,#$80,L7470               ; throttle open (off idle)
-        bclr    <InjMaskCE,#$80
+        bclr    <InjMaskCE,#$80                      ; idle injection timing allowed
         bra     L748D
 
 L746D:
         jmp     >L7539
 
 L7470:
-        brset   <InjMaskCE,#$80,L7484
+        brset   <InjMaskCE,#$80,L7484                ; idle injection timing allowed
         ldaa    >LBD75                               ; Injection timing at idle: rpm offset above the target at which the idle timing ends
         clrb
         lsrd
@@ -259,15 +259,15 @@ L7470:
         addd    <TargetIdleSpeedHB
         cpd     <EngineRpm_HB
         bcs     L748D
-        bset    <InjMaskCE,#$80
+        bset    <InjMaskCE,#$80                      ; idle injection timing allowed
 L7484:
-        bset    <InjMaskCE,#$40
+        bset    <InjMaskCE,#$40                      ; idle injection timing active
         ldaa    >LBD77                               ; Injection timing code at idle
 L748A:
         jmp     >L752B
 
 L748D:
-        bclr    <InjMaskCE,#$40
+        bclr    <InjMaskCE,#$40                      ; idle injection timing active
         clrb
         ldaa    <EngineRpm_HB
         cmpa    >InjTimingRpmLast
@@ -388,9 +388,9 @@ L7552:
         staa    <Temp0
         suba    >LC362                               ; Asynchronous fuel pulse: throttle change per pass that starts it
         bcs     L754C
-        brset   <CCDFlags5,#$20,L754C
+        brset   <CCDFlags5,#$20,L754C                ; theft alarm: fuel is blocked
         brset   <BitFlags71,#$80,L754C               ; engine not running (stopped or cranking)
-        brset   <BitFlags69,#$04,L754C
+        brset   <BitFlags69,#$04,L754C               ; fuel cut
         ldd     <EngineRpm_HB
         rolb
         adca    #$00
@@ -573,8 +573,8 @@ L769F:
 CalculateSumOfAllFuelModifiers_MM:
         clra
         brclr   <BitFlags65,#$10,L76D5               ; closed loop (O2 feedback in use)
-        brset   <b58_IPL1,#$02,L76E5
-        brclr   <BitFlagsE3,#$80,L76E5
+        brset   <b58_IPL1,#$02,L76E5                 ; fault flag: coolant temperature sensor
+        brclr   <BitFlagsE3,#$80,L76E5               ; cylinder trim ramp after the start active
         brset   <BitFlags65,#$01,L76E5               ; wide-open throttle
         ldaa    >CylTrimRampTimer
         beq     L76BD
@@ -746,7 +746,7 @@ L77E6:
         asrb
         jsr     >ScaleXbyB_addingA_intoD             ; D = W x B / 256 where W is the 16-bit word at X; with A non-zero, D = W + W x B / 256 inst
         std     <Temp0
-        brclr   <BitFlags66,#$01,L781B
+        brclr   <BitFlags66,#$01,L781B               ; EGR open long enough for its spark correction
         ldaa    <BaroPressure
         suba    <MapValue
         bcc     L77F7
@@ -832,10 +832,10 @@ L784C:
 DealWithSpecialIdle_SetBasicTiming_MM:
         brset   <BitFlags65,#$80,THROTTLE_PRESSED1   ; throttle open (off idle)
         ldaa    >RICHSA_OpenLoopEnrichFactorWhenSettingBasicTiming ; RICHSA: Open loop enrich factor when setting mechanical basic timing
-        brset   <b58_IPL1,#$02,L7864
-        brset   <BitFlags6b,#$20,L7864
+        brset   <b58_IPL1,#$02,L7864                 ; fault flag: coolant temperature sensor
+        brset   <BitFlags6b,#$20,L7864               ; DRB: basic timing mode
         ldaa    >RIDLST_OpenLoopEnrichFactorWhenSettingMinThrottleOpening ; RIDLST: Open loop enrich factor when setting min throttle blade opening (actua
-        brset   <BitFlags6b,#$10,L7864
+        brset   <BitFlags6b,#$10,L7864               ; DRB: minimum idle air mode
         clra
 L7864:
         brclr   <Timer_FuelEnrich,#$FF,LOAD_FUELENRICHVAR
@@ -865,7 +865,7 @@ LOAD_FUELENRICHVAR:
 L7878:
         ldaa    <Counter_MainLoop
         bne     L78DB
-        brset   <b58_IPL1,#$40,L78A8
+        brset   <b58_IPL1,#$40,L78A8                 ; fault flag: throttle sensor
         brclr   <BitFlags65,#$01,L78A8               ; wide-open throttle
         ldaa    <CoolantTemp
 

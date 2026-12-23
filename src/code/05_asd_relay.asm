@@ -37,7 +37,7 @@ L1A2B:
         ldab    <TimerOverflowsBetweenCamPulses
         cmpb    #$50
         bls     L1A65
-        brset   <SyncFlags74,#$20,L1A65
+        brset   <SyncFlags74,#$20,L1A65              ; crank or cam pulse seen since the relay test began
         ldaa    <DRBPointer2
         tab
         anda    #$0F
@@ -61,11 +61,11 @@ L1A58:
         ldaa    #$E1
         jsr     >SerialOutput1a                      ; Waits for the SCI transmitter and sends A.
         ldx     #$FE00
-        bset    <BitFlags6b,#$04
+        bset    <BitFlags6b,#$04                     ; factory mode: write the end mark
         bra     L1A95
 
 L1A65:
-        bclr    <SyncFlags74,#$20
+        bclr    <SyncFlags74,#$20                    ; crank or cam pulse seen since the relay test began
 L1A68:
         jsr     >SerialOutputZero                    ; Sends a zero byte on the SCI.
 L1A6B:
@@ -82,7 +82,7 @@ L1A7C:
         ldab    #$08
         ldaa    <BatteryVolts
         cmpa    #$B2
-        brset   <BitFlags67,#$80,L1A91
+        brset   <BitFlags67,#$80,L1A91               ; ASD relay is or was on
         bcc     L1A95
         cpx     #$005B
         bne     L1A95
@@ -111,6 +111,6 @@ L1AAC:
         ldab    <KeyOnOrEngineRunningTime
         cmpb    #$04
         bcs     L1AB9
-        bset    <BitFlags67,#$80
+        bset    <BitFlags67,#$80                     ; ASD relay is or was on
 L1AB9:
         rts

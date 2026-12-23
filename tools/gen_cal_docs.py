@@ -71,7 +71,8 @@ HDR = {
             "is in the table at the end. Curves are given as x→y points: x in the unit that is named, or raw, y always as a "
             "raw number (for spark and trims values above 127 are negative: value - 256). Between two points the ECU "
             "interpolates, outside them it holds the end value. \"Read by\" lists the first routines that use the item; `-` "
-            "means that no instruction of the ROM reads it."],
+            "means that no instruction of the ROM was found that reads it. Bytes between two items that nothing reads are "
+            "not listed."],
            ["Address", "Name", "What it is for", "5269718", "5007033", "Read by"], "same", "x = ", "Units and scales",
            ["Unit", "Bytes", "Scale", "Used"]),
     "ru": ("# Справочник калибровок",
@@ -83,7 +84,7 @@ HDR = {
             "таблице в конце. Кривые даны точками x→y: x в указанной единице или исходным числом, y всегда исходным числом (для "
             "УОЗ и коррекций значения больше 127 отрицательные: значение - 256). Между точками ЭБУ интерполирует, за краями держит "
             "крайнее значение. «Где читается» — первые процедуры, которые используют данные; `-` означает, что ни одна "
-            "инструкция ПЗУ их не читает."],
+            "инструкция ПЗУ, которая их читает, не найдена. Байты между элементами, которые никто не читает, не показаны."],
            ["Адрес", "Имя", "Для чего", "5269718", "5007033", "Где читается"], "то же", "x = ", "Единицы и масштабы",
            ["Единица", "Байт", "Масштаб", "Где"]),
 }
@@ -126,7 +127,16 @@ def references(rom_path):
                     if o.mn == "ldaa" and o.ops and o.ops[0][0] in ("dir", "ext") and o.ops[0][1] < 0x1000:
                         xvar[op[1]] = g.ram.get(o.ops[0][1], "")
                         break
-    return by, xvar
+    ptr = {}                            # pointer tables in the data areas of the program
+    covered = {b for a, i in g.an.insn.items() for b in range(a, a + i.size)}
+    for a in range(0x1200, 0xB4CC):
+        if a in covered or a + 1 in covered:
+            continue
+        w = g.rom.word(a)
+        if 0xB800 <= w < 0xE229 and (a in g.pwords or 0xC700 <= w < 0xC8F0):
+            ptr.setdefault(w, a)
+    index = {op[1] for i in g.an.insn.values() if i.mn in ("ldx", "ldy") for op in i.ops if op[0] == "imm"}
+    return by, xvar, ptr, index
 
 
 def value(img, a, unit, size, lang, xv=None):
@@ -166,7 +176,7 @@ def main():
     variants = load("variants.json")
     pa, pb = "5269718", "5007033"
     A, B = (open(os.path.join(args.roms, p + ".bin"), "rb").read() for p in (pa, pb))
-    by, xvar = references(os.path.join(args.roms, pa + ".bin"))
+    by, xvar, ptr, index = references(os.path.join(args.roms, pa + ".bin"))
     addrs = sorted(set(tables) | set(items))
     addrs = [a for a in addrs if not 0xD4E3 <= a < 0xDA0C]
     size = {a: min((addrs[i + 1] if i + 1 < len(addrs) else 0xE229) - a, 600) for i, a in enumerate(addrs)}
@@ -179,6 +189,19 @@ def main():
         if lang == "ru" and it.get("ru"):
             return it["ru"]
         return it.get("en") or clean(tables.get(a, {}).get("desc")) or tables.get(a, {}).get("lname", "").replace("_", " ")
+
+    def where(a, lang):
+        r = by.get(a, [])
+        if r:
+            return ", ".join("`%s`" % x for x in r[:2]) + (" …" if len(r) > 2 else "")
+        if a in ptr:
+            return ("pointer at `$%04X`" if lang == "en" else "указатель в `$%04X`") % ptr[a]
+        for k in range(1, 5):
+            if a - k in index:
+                return ("indexed from `$%04X`" if lang == "en" else "по индексу от `$%04X`") % (a - k)
+            if a - k in by or a - k in ptr:
+                break
+        return "-"
 
     def xof(a):
         return items.get(a, {}).get("x") or xvar.get(a)
@@ -211,10 +234,9 @@ def main():
                 n = XNAME[xv][0 if lang == "en" else 1] if xv in XNAME else "`%s`" % xv
                 u = UNITS[XUNIT[xv]][4 if lang == "en" else 5] if xv in XUNIT else ""
                 d += " (%s%s%s)" % (xeq, n, ", " + u if u else "")
-            r = by.get(a, [])
             out.append("| `$%04X` | `%s` | %s | %s | %s | %s |" % (
                 a, name(a), d.replace("|", "/"), cell(A, a, lang), eq if same(a) else cell(B, a, lang),
-                ", ".join("`%s`" % x for x in r[:2]) + (" …" if len(r) > 2 else "") or "-"))
+                where(a, lang)))
         out += ["", "## " + utitle, "", "| " + " | ".join(ucols) + " |", "|" + "---|" * 4]
         used = {}
         for a in items:
@@ -250,8 +272,8 @@ def main():
         out.append("")
         with open(os.path.join(ROOT, "docs", lang, "calibration_variants.md"), "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(out))
-    noread = [a for a in addrs if a not in by]
-    print("items %d (%d described), %d differ, %d bytes, not read by a direct reference: %d" % (
+    noread = [a for a in addrs if where(a, "en") == "-"]
+    print("items %d (%d described), %d differ, %d bytes, not read: %d" % (
         len(addrs), sum(1 for a in addrs if text(a, "ru")), len(diff), nb, len(noread)))
 
 

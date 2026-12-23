@@ -1,5 +1,91 @@
 {
  "_comment": "Meaning of individual bits of RAM flag bytes, keyed by B4CC RAM address and bit number: [English, Russian]. The English phrase is used in generated comments; both go to docs/*/ram_map.md.",
+ "000A": {
+  "2": [
+   "gear just changed, idle spark and valve steps held",
+   "передача только что сменилась, УОЗ и шаги РХХ удерживаются"
+  ],
+  "3": [
+   "gear engaged (automatic only)",
+   "передача включена (только автомат)"
+  ],
+  "5": [
+   "idle valve must be driven to its stop",
+   "РХХ надо довести до упора"
+  ],
+  "6": [
+   "power steering pressure switch debounced",
+   "датчик давления ГУР прошёл антидребезг"
+  ]
+ },
+ "0029": {
+  "0": [
+   "cylinder 3 trim has been learned",
+   "коррекция цилиндра 3 выучена"
+  ],
+  "1": [
+   "cylinder 1 trim has been learned",
+   "коррекция цилиндра 1 выучена"
+  ],
+  "2": [
+   "cylinder 2 trim has been learned",
+   "коррекция цилиндра 2 выучена"
+  ],
+  "3": [
+   "cylinder 3 trim above its limit",
+   "коррекция цилиндра 3 выше предела"
+  ],
+  "4": [
+   "cylinder 1 trim above its limit",
+   "коррекция цилиндра 1 выше предела"
+  ],
+  "5": [
+   "cylinder 2 trim above its limit",
+   "коррекция цилиндра 2 выше предела"
+  ],
+  "6": [
+   "adaptation not allowed now",
+   "адаптация сейчас запрещена"
+  ],
+  "7": [
+   "start of the engine, purge not started yet",
+   "пуск двигателя, продувка ещё не начиналась"
+  ]
+ },
+ "0036": {
+  "7": [
+   "stuck throttle rev limit active",
+   "действует ограничитель при заклинившем дросселе"
+  ]
+ },
+ "0037": {
+  "2": [
+   "cylinder trim phase finished in the idle cell",
+   "фаза обучения коррекции в ячейке холостого хода завершена"
+  ],
+  "3": [
+   "purge phase in a trim cell",
+   "в ячейке коррекции идёт фаза продувки"
+  ],
+  "4": [
+   "cell of the purge monitor reached",
+   "достигнута ячейка монитора продувки"
+  ],
+  "6": [
+   "trim learning phase active",
+   "идёт фаза обучения коррекции"
+  ],
+  "7": [
+   "adaptive cell has just changed",
+   "ячейка адаптации только что сменилась"
+  ]
+ },
+ "0039": {
+  "2": [
+   "start injection finished, sequential injection",
+   "пусковой впрыск закончен, впрыск последовательный"
+  ]
+ },
  "003A": {
   "0": [
    "A/C clutch relay",
@@ -22,8 +108,8 @@
    "реле топливного насоса"
   ],
   "5": [
-   "purge on/off output (secondary air with that option)",
-   "выход вкл/выкл продувки (с опцией — вторичный воздух)"
+   "secondary air pump output",
+   "выход насоса вторичного воздуха"
   ],
   "6": [
    "speed control solenoid",
@@ -32,6 +118,196 @@
   "7": [
    "speed control solenoid",
    "клапан круиз-контроля"
+  ]
+ },
+ "003D": {
+  "0": [
+   "set/coast button held",
+   "удерживается «set/накат»"
+  ],
+  "1": [
+   "resume/accelerate button held",
+   "удерживается «resume/разгон»"
+  ],
+  "2": [
+   "resume phase",
+   "фаза возобновления"
+  ],
+  "3": [
+   "accelerating",
+   "разгон"
+  ],
+  "4": [
+   "coasting",
+   "накат"
+  ],
+  "5": [
+   "no resume allowed",
+   "возобновление запрещено"
+  ],
+  "6": [
+   "speed control locked by a driver fault",
+   "круиз заблокирован из-за неисправности выхода"
+  ],
+  "7": [
+   "speed control not active",
+   "круиз не активен"
+  ]
+ },
+ "003E": {
+  "0": [
+   "learning: waiting for the observation",
+   "обучение: ожидание наблюдения"
+  ],
+  "1": [
+   "learning: observation running",
+   "обучение: идёт наблюдение"
+  ],
+  "2": [
+   "first phase after set or resume",
+   "первая фаза после set или resume"
+  ],
+  "3": [
+   "end of accelerating",
+   "конец разгона"
+  ]
+ },
+ "0041": {
+  "0": [
+   "speed control switched on",
+   "круиз включён"
+  ],
+  "1": [
+   "no set button, a request may start",
+   "кнопка set не нажата, запрос возможен"
+  ],
+  "2": [
+   "resume/accelerate pressed",
+   "нажата «resume/разгон»"
+  ],
+  "3": [
+   "cancel pressed",
+   "нажата «отмена»"
+  ],
+  "4": [
+   "on/off button already handled",
+   "нажатие кнопки вкл/выкл уже обработано"
+  ],
+  "5": [
+   "on/off button toggles off next",
+   "следующее нажатие выключит круиз"
+  ]
+ },
+ "0058": {
+  "0": [
+   "fault flag: intake air temperature sensor",
+   "флаг неисправности: датчик температуры впуска"
+  ],
+  "1": [
+   "fault flag: coolant temperature sensor",
+   "флаг неисправности: датчик ОЖ"
+  ],
+  "3": [
+   "fault flag: ignition coil",
+   "флаг неисправности: катушка зажигания"
+  ],
+  "4": [
+   "fault flag: torque converter clutch",
+   "флаг неисправности: блокировка гидротрансформатора"
+  ],
+  "5": [
+   "fault flag: MAP sensor voltage",
+   "флаг неисправности: напряжение датчика MAP"
+  ],
+  "6": [
+   "fault flag: throttle sensor",
+   "флаг неисправности: ДПДЗ"
+  ],
+  "7": [
+   "fault flag: MAP signal does not change",
+   "флаг неисправности: сигнал MAP не меняется"
+  ]
+ },
+ "0059": {
+  "1": [
+   "fault flag: battery or ambient temperature sensor",
+   "флаг неисправности: датчик температуры батареи или воздуха"
+  ],
+  "2": [
+   "fault flag: EEPROM write",
+   "флаг неисправности: запись EEPROM"
+  ],
+  "3": [
+   "fault flag: vehicle speed sensor",
+   "флаг неисправности: датчик скорости"
+  ],
+  "4": [
+   "fault flag: injector driver",
+   "флаг неисправности: драйвер форсунки"
+  ],
+  "5": [
+   "fault flag: purge solenoid",
+   "флаг неисправности: клапан продувки"
+  ],
+  "6": [
+   "fault flag: camshaft alignment",
+   "флаг неисправности: положение распредвала"
+  ],
+  "7": [
+   "fault flag: EGR solenoid",
+   "флаг неисправности: клапан EGR"
+  ]
+ },
+ "005A": {
+  "0": [
+   "fault flag: camshaft alignment, learned value",
+   "флаг неисправности: положение распредвала, выученное значение"
+  ],
+  "1": [
+   "fault flag: gear switch, also set for a manual gearbox",
+   "флаг неисправности: датчик передачи, ставится и для механики"
+  ],
+  "2": [
+   "fault flag: crankshaft sensor",
+   "флаг неисправности: датчик коленвала"
+  ],
+  "3": [
+   "fault flag: camshaft sensor",
+   "флаг неисправности: датчик распредвала"
+  ],
+  "4": [
+   "fault flag: idle valve",
+   "флаг неисправности: РХХ"
+  ],
+  "5": [
+   "fault flag: secondary air output",
+   "флаг неисправности: выход вторичного воздуха"
+  ],
+  "6": [
+   "fault flag: closed-loop temperature not reached",
+   "флаг неисправности: температура замкнутого контура не достигнута"
+  ],
+  "7": [
+   "fault flag: no messages from the transmission controller",
+   "флаг неисправности: нет сообщений от контроллера коробки"
+  ]
+ },
+ "005B": {
+  "0": [
+   "report: ignition coil A",
+   "доложить: катушка A"
+  ],
+  "1": [
+   "report: camshaft or crankshaft signal (code 54)",
+   "доложить: сигнал распредвала или коленвала (код 54)"
+  ],
+  "3": [
+   "report: ignition coil B",
+   "доложить: катушка B"
+  ],
+  "7": [
+   "report: MAP signal does not change (code 13)",
+   "доложить: сигнал MAP не меняется (код 13)"
   ]
  },
  "0065": {
@@ -68,6 +344,300 @@
    "дроссель открыт (не холостой ход)"
   ]
  },
+ "0066": {
+  "0": [
+   "EGR open long enough for its spark correction",
+   "EGR открыт достаточно долго для поправки УОЗ"
+  ],
+  "2": [
+   "long-term trim may not learn now",
+   "долговременная коррекция сейчас не обучается"
+  ],
+  "3": [
+   "rolling idle (closed throttle, car moving slowly)",
+   "холостой ход в движении (дроссель закрыт, медленное движение)"
+  ],
+  "4": [
+   "open loop forced (enrichment, lean-out)",
+   "принудительно разомкнутый контур (обогащение, обеднение)"
+  ],
+  "5": [
+   "O2 heater circuit test active",
+   "идёт проверка цепи ДК"
+  ],
+  "6": [
+   "deceleration (closed throttle, car moving)",
+   "замедление (дроссель закрыт, автомобиль движется)"
+  ]
+ },
+ "0067": {
+  "1": [
+   "input at $040E bit 0 is low",
+   "вход $040E бит 0 в нуле"
+  ],
+  "2": [
+   "no A/C request",
+   "нет запроса кондиционера"
+  ],
+  "3": [
+   "fault reported: downstream O2 sensor high",
+   "доложено: высокий сигнал ДК после катализатора"
+  ],
+  "4": [
+   "idle valve at zero, reference position not valid",
+   "РХХ в нуле, опорное положение недействительно"
+  ],
+  "5": [
+   "MAP default allowed after a start",
+   "после пуска разрешено замещающее значение MAP"
+  ],
+  "6": [
+   "barometric pressure has been read",
+   "атмосферное давление прочитано"
+  ],
+  "7": [
+   "ASD relay is or was on",
+   "реле ASD включено или уже включалось"
+  ]
+ },
+ "0068": {
+  "2": [
+   "power steering pressure high",
+   "высокое давление в ГУР"
+  ],
+  "3": [
+   "first CCD message sent",
+   "первое сообщение CCD отправлено"
+  ],
+  "5": [
+   "throttle has just closed",
+   "дроссель только что закрылся"
+  ],
+  "6": [
+   "coolant sensor: range change counter, low bit",
+   "датчик ОЖ: счётчик смены диапазона, младший бит"
+  ],
+  "7": [
+   "coolant sensor: range change counter, high bit",
+   "датчик ОЖ: счётчик смены диапазона, старший бит"
+  ]
+ },
+ "0069": {
+  "0": [
+   "first injection prepared at key-on",
+   "при включении подготовлен первый впрыск"
+  ],
+  "1": [
+   "idle valve driver checked in this step",
+   "драйвер РХХ проверяется на этом шаге"
+  ],
+  "2": [
+   "fuel cut",
+   "топливо отсечено"
+  ],
+  "3": [
+   "fuel cut on deceleration",
+   "топливо отсечено при замедлении"
+  ],
+  "4": [
+   "idle valve driver: error seen once",
+   "драйвер РХХ: ошибка замечена один раз"
+  ],
+  "5": [
+   "scheduler condition of the OBD-II monitors",
+   "условие планировщика мониторов OBD-II"
+  ],
+  "6": [
+   "lock-up: MAP fell with an open throttle",
+   "блокировка ГТ: падение MAP при открытом дросселе"
+  ],
+  "7": [
+   "lock-up: MAP fell with a small throttle opening",
+   "блокировка ГТ: падение MAP при малом открытии"
+  ]
+ },
+ "006A": {
+  "1": [
+   "closed-throttle fuel cut requested",
+   "запрошена отсечка на закрытом дросселе"
+  ],
+  "6": [
+   "intake air sensor: range change counter, low bit",
+   "датчик впуска: счётчик смены диапазона, младший бит"
+  ],
+  "7": [
+   "intake air sensor: range change counter, high bit",
+   "датчик впуска: счётчик смены диапазона, старший бит"
+  ]
+ },
+ "006B": {
+  "0": [
+   "factory mode: this start already counted",
+   "заводской режим: этот пуск уже сосчитан"
+  ],
+  "1": [
+   "factory mode of a new controller",
+   "заводской режим нового контроллера"
+  ],
+  "2": [
+   "factory mode: write the end mark",
+   "заводской режим: записать отметку конца"
+  ],
+  "3": [
+   "factory mode: leave it",
+   "заводской режим: выйти"
+  ],
+  "4": [
+   "DRB: minimum idle air mode",
+   "DRB: режим минимального воздуха холостого хода"
+  ],
+  "5": [
+   "DRB: basic timing mode",
+   "DRB: режим базового угла зажигания"
+  ]
+ },
+ "006C": {
+  "1": [
+   "theft alarm lamp state, counter",
+   "состояние лампы охраны, счётчик"
+  ],
+  "2": [
+   "theft alarm lamp state, wait",
+   "состояние лампы охраны, ожидание"
+  ],
+  "3": [
+   "theft alarm message bit 0",
+   "бит 0 сообщения охраны"
+  ],
+  "4": [
+   "theft alarm message bit 1",
+   "бит 1 сообщения охраны"
+  ],
+  "5": [
+   "theft alarm message pending",
+   "есть сообщение охраны"
+  ]
+ },
+ "006D": {
+  "0": [
+   "deceleration: fast phase of the idle valve",
+   "замедление: быстрая фаза РХХ"
+  ],
+  "1": [
+   "charge lamp test finished (CONFIG2 bit 5)",
+   "проверка лампы зарядки закончена (бит 5 CONFIG2)"
+  ],
+  "2": [
+   "A/C pressure outside its range",
+   "давление кондиционера вне диапазона"
+  ],
+  "5": [
+   "O2 sensor has gone rich in the response test",
+   "ДК дал богатый сигнал в тесте отклика"
+  ]
+ },
+ "006E": {
+  "0": [
+   "secondary air: delay after a start pending",
+   "вторичный воздух: ждёт задержки после пуска"
+  ],
+  "1": [
+   "A/C cut-out ended by time",
+   "отключение кондиционера снято по времени"
+  ],
+  "2": [
+   "A/C released after a start",
+   "кондиционер разрешён после пуска"
+  ],
+  "3": [
+   "EGR monitor: speed high enough",
+   "монитор EGR: скорость достаточна"
+  ],
+  "4": [
+   "downstream O2 check: rich side running",
+   "проверка ДК после катализатора: идёт богатая сторона"
+  ],
+  "5": [
+   "downstream O2 check: lean side done",
+   "проверка ДК после катализатора: бедная сторона закончена"
+  ],
+  "6": [
+   "downstream O2 check: rich side done",
+   "проверка ДК после катализатора: богатая сторона закончена"
+  ],
+  "7": [
+   "downstream O2 check finished",
+   "проверка ДК после катализатора закончена"
+  ]
+ },
+ "006F": {
+  "0": [
+   "alternator field: read-back differs",
+   "обмотка генератора: обратное чтение не совпало"
+  ],
+  "1": [
+   "catalyst warm",
+   "катализатор прогрет"
+  ],
+  "2": [
+   "knock sensor average valid",
+   "среднее датчика детонации действительно"
+  ],
+  "3": [
+   "gear event count ended",
+   "счёт событий передачи закончен"
+  ],
+  "4": [
+   "closed loop learning has started once",
+   "обучение в замкнутом контуре уже начиналось"
+  ],
+  "5": [
+   "fault flag: charging voltage low",
+   "флаг неисправности: низкое напряжение зарядки"
+  ],
+  "6": [
+   "fault flag: alternator field",
+   "флаг неисправности: обмотка генератора"
+  ],
+  "7": [
+   "fault flag: charging voltage high",
+   "флаг неисправности: высокое напряжение зарядки"
+  ]
+ },
+ "0070": {
+  "0": [
+   "driveline shock retard: phase, low bit",
+   "отскок при рывке трансмиссии: фаза, младший бит"
+  ],
+  "1": [
+   "driveline shock retard: phase, high bit",
+   "отскок при рывке трансмиссии: фаза, старший бит"
+  ],
+  "2": [
+   "gear switch check finished",
+   "проверка датчика передачи закончена"
+  ],
+  "3": [
+   "MAP above the high-load limit",
+   "MAP выше границы большой нагрузки"
+  ],
+  "4": [
+   "secondary air test uses its own O2 ramps",
+   "тест вторичного воздуха со своими шагами ДК"
+  ],
+  "5": [
+   "fault flag: ASD output voltage high",
+   "флаг неисправности: высокое напряжение на выходе ASD"
+  ],
+  "6": [
+   "fault flag: ASD output voltage low",
+   "флаг неисправности: низкое напряжение на выходе ASD"
+  ],
+  "7": [
+   "charge lamp request from a fault",
+   "запрос лампы зарядки из-за неисправности"
+  ]
+ },
  "0071": {
   "1": [
    "crank pulse seen since the last coil scheduling",
@@ -82,18 +652,380 @@
    "двигатель не работает (стоит или прокручивается стартером)"
   ]
  },
+ "0072": {
+  "0": [
+   "EEPROM write requested",
+   "запрошена запись EEPROM"
+  ],
+  "1": [
+   "EEPROM write belongs to a sequence",
+   "запись EEPROM входит в последовательность"
+  ],
+  "2": [
+   "alternator field on",
+   "обмотка генератора включена"
+  ],
+  "3": [
+   "low charging test: first time over",
+   "проверка зарядки: первое время вышло"
+  ],
+  "4": [
+   "low charging test: field forced off for a comparison",
+   "проверка зарядки: обмотка выключена для сравнения"
+  ],
+  "5": [
+   "low charging test: alternator works, test ended",
+   "проверка зарядки: генератор работает, проверка окончена"
+  ],
+  "6": [
+   "alternator control enabled (engine fast enough)",
+   "управление генератором разрешено (обороты достаточны)"
+  ],
+  "7": [
+   "DRB III fast data: the next byte is an address",
+   "быстрые данные DRB III: следующий байт — адрес"
+  ]
+ },
+ "0073": {
+  "0": [
+   "emission reminder due",
+   "наступил срок напоминания об обслуживании"
+  ],
+  "1": [
+   "new odometer entry needed",
+   "нужна новая запись одометра"
+  ],
+  "2": [
+   "O2 sensor fault already reported",
+   "неисправность ДК уже доложена"
+  ],
+  "3": [
+   "vehicle speed steady enough for speed control",
+   "скорость достаточно ровная для круиза"
+  ],
+  "4": [
+   "low vehicle speed (below about 30 km/h, 40 while set): other speed calculation",
+   "малая скорость (ниже примерно 30 км/ч, пока стоит — 40): другой расчёт скорости"
+  ]
+ },
+ "0074": {
+  "0": [
+   "cylinder phase, bit 0",
+   "фаза цилиндра, бит 0"
+  ],
+  "1": [
+   "cylinder phase, bit 1",
+   "фаза цилиндра, бит 1"
+  ],
+  "2": [
+   "injector pulse started, check the driver",
+   "импульс форсунки начат, проверить драйвер"
+  ],
+  "5": [
+   "crank or cam pulse seen since the relay test began",
+   "был импульс датчика с начала проверки реле"
+  ],
+  "6": [
+   "DRB III fast data: address table instead of RAM",
+   "быстрые данные DRB III: таблица адресов вместо ОЗУ"
+  ],
+  "7": [
+   "restart with nearly the same coolant temperature",
+   "повторный пуск почти с той же температурой ОЖ"
+  ]
+ },
+ "0075": {
+  "3": [
+   "crank event being handled",
+   "событие коленвала обрабатывается"
+  ],
+  "4": [
+   "coil dwell was raised or checked",
+   "накопление катушки увеличено или проверено"
+  ],
+  "5": [
+   "synchronised with the camshaft",
+   "есть синхронизация по распредвалу"
+  ],
+  "6": [
+   "cam pulse window, first half",
+   "окно импульса распредвала, первая половина"
+  ],
+  "7": [
+   "cam pulse window, second half",
+   "окно импульса распредвала, вторая половина"
+  ]
+ },
+ "0076": {
+  "0": [
+   "first event after a start",
+   "первое событие после пуска"
+  ],
+  "1": [
+   "new rpm value for the idle control",
+   "новое значение оборотов для регулятора холостого хода"
+  ],
+  "2": [
+   "engine speed is rising",
+   "обороты растут"
+  ],
+  "3": [
+   "idle control: restart the filter (throttle closed)",
+   "регулятор: перезапустить фильтр (дроссель закрылся)"
+  ],
+  "4": [
+   "idle control: restart the filter (after a fuel cut)",
+   "регулятор: перезапустить фильтр (после отсечки)"
+  ],
+  "5": [
+   "idle control waits for a load step",
+   "регулятор ждёт шага нагрузки"
+  ]
+ },
+ "0077": {
+  "0": [
+   "high idle: coolant limit B",
+   "повышенный холостой ход: порог ОЖ B"
+  ],
+  "1": [
+   "high idle: coolant limit A",
+   "повышенный холостой ход: порог ОЖ A"
+  ],
+  "2": [
+   "high idle: ambient temperature low",
+   "повышенный холостой ход: низкая температура воздуха"
+  ],
+  "3": [
+   "high idle: ambient temperature high",
+   "повышенный холостой ход: высокая температура воздуха"
+  ],
+  "4": [
+   "high idle: battery needs charging",
+   "повышенный холостой ход: батарее нужна зарядка"
+  ],
+  "6": [
+   "A/C clutch is being engaged",
+   "муфта кондиционера включается"
+  ],
+  "7": [
+   "high idle (clear: normal, lower idle)",
+   "повышенный холостой ход (сброшен: обычный)"
+  ]
+ },
+ "00CE": {
+  "6": [
+   "idle injection timing active",
+   "действует фаза впрыска холостого хода"
+  ],
+  "7": [
+   "idle injection timing allowed",
+   "фаза впрыска холостого хода разрешена"
+  ]
+ },
+ "00D5": {
+  "4": [
+   "SCI in the ISO 9141 or development mode, bit 0",
+   "SCI в режиме ISO 9141 или разработки, бит 0"
+  ],
+  "5": [
+   "SCI in the ISO 9141 or development mode, bit 1",
+   "SCI в режиме ISO 9141 или разработки, бит 1"
+  ],
+  "6": [
+   "code download active",
+   "идёт загрузка кода"
+  ],
+  "7": [
+   "fast data at 62500 baud",
+   "быстрые данные на 62500 бод"
+  ]
+ },
+ "00D6": {
+  "4": [
+   "answer to a theft message due",
+   "нужен ответ на сообщение охраны"
+  ],
+  "5": [
+   "theft state changed",
+   "состояние охраны изменилось"
+  ]
+ },
+ "00D7": {
+  "0": [
+   "idle valve reversal pause",
+   "пауза при смене направления РХХ"
+  ],
+  "4": [
+   "theft alarm: state for this start decided",
+   "охрана: состояние для этого пуска определено"
+  ],
+  "5": [
+   "theft alarm: fuel is blocked",
+   "охрана: топливо заблокировано"
+  ],
+  "6": [
+   "theft alarm message received",
+   "получено сообщение охраны"
+  ],
+  "7": [
+   "theft alarm: fuel allowed (no alarm fitted, disarmed, or message received)",
+   "охрана: топливо разрешено (охраны нет, снята или пришло сообщение)"
+  ]
+ },
+ "00DA": {
+  "5": [
+   "cylinder 2 cell: trim phase next",
+   "ячейка цилиндра 2: дальше фаза обучения"
+  ],
+  "6": [
+   "cylinder trims frozen for this start",
+   "коррекции цилиндров заморожены на этот пуск"
+  ],
+  "7": [
+   "first visit of a trim cell after a start",
+   "первый заход в ячейку коррекции после пуска"
+  ]
+ },
+ "00DB": {
+  "4": [
+   "short-term trim cleared for this trim phase",
+   "кратковременная коррекция обнулена для этой фазы"
+  ]
+ },
+ "00DD": {
+  "4": [
+   "EGR monitor: EGR switched during the test",
+   "монитор EGR: EGR переключился во время теста"
+  ]
+ },
+ "00E3": {
+  "0": [
+   "purge learning: switch of the O2 sensor counted",
+   "обучение продувки: переключение ДК учтено"
+  ],
+  "1": [
+   "purge valve: second duty scale",
+   "клапан продувки: вторая шкала скважности"
+  ],
+  "2": [
+   "purge learning started",
+   "обучение продувки начато"
+  ],
+  "3": [
+   "purge allowed (delay after the start over)",
+   "продувка разрешена (задержка после пуска вышла)"
+  ],
+  "4": [
+   "purge: slow phase",
+   "продувка: медленная фаза"
+  ],
+  "6": [
+   "purge learning: settling time over",
+   "обучение продувки: время установления вышло"
+  ],
+  "7": [
+   "cylinder trim ramp after the start active",
+   "идёт плавный ввод коррекций цилиндров"
+  ]
+ },
+ "00E5": {
+  "0": [
+   "misfire found, lamp hold time runs",
+   "найден пропуск, идёт удержание лампы"
+  ],
+  "1": [
+   "new sample for the crank wheel correction",
+   "новый отсчёт для поправки задающего диска"
+  ],
+  "2": [
+   "cold start, misfire test waits for warm-up",
+   "холодный пуск, тест пропусков ждёт прогрева"
+  ],
+  "3": [
+   "misfire counting blocked by another fault",
+   "счёт пропусков запрещён другой неисправностью"
+  ],
+  "5": [
+   "misfire fault pending from the last trip",
+   "пропуски были в прошлой поездке"
+  ],
+  "6": [
+   "throttle just changed, pause the misfire test",
+   "дроссель только что изменился, пауза теста пропусков"
+  ],
+  "7": [
+   "save the engine conditions of the misfire",
+   "сохранить условия, при которых был пропуск"
+  ]
+ },
+ "00EA": {
+  "4": [
+   "link: idle valve steps wait",
+   "линк: ждут шаги РХХ"
+  ],
+  "5": [
+   "link: start-up frame wait",
+   "линк: ждёт начальный кадр"
+  ],
+  "6": [
+   "link: register update wait",
+   "линк: ждёт обновление регистров"
+  ],
+  "7": [
+   "link: CCD message wait",
+   "линк: ждёт сообщение CCD"
+  ]
+ },
+ "00EB": {
+  "2": [
+   "link: error reported by the chip",
+   "линк: микросхема сообщила об ошибке"
+  ],
+  "5": [
+   "link: start-up frame done",
+   "линк: начальный кадр выполнен"
+  ],
+  "6": [
+   "link: register update done",
+   "линк: обновление регистров выполнено"
+  ],
+  "7": [
+   "link: CCD message done",
+   "линк: сообщение CCD выполнено"
+  ]
+ },
+ "00EC": {
+  "4": [
+   "charge lamp test over the link (CONFIG2 bit 5)",
+   "проверка лампы зарядки через линк (бит 5 CONFIG2)"
+  ]
+ },
+ "00ED": {
+  "5": [
+   "gear engaged (automatic: drive or reverse)",
+   "передача включена (автомат: D или R)"
+  ],
+  "6": [
+   "brake pressed",
+   "тормоз нажат"
+  ],
+  "7": [
+   "power steering pressure switch",
+   "датчик давления ГУР"
+  ]
+ },
  "00EE": {
   "0": [
-   "key-off power hold (O2 heater test)",
-   "удержание питания после выключения зажигания (тест подогрева O2)"
+   "O2 heater circuit test; key-off power hold",
+   "проверка цепи ДК; удержание питания после выключения"
   ],
   "3": [
    "O2 line load switch (heater test)",
    "ключ нагрузки на линиях O2 (тест подогрева)"
   ],
   "4": [
-   "charge lamp",
-   "лампа зарядки"
+   "charge lamp, or second fan relay with CONFIG2 bit 6",
+   "лампа зарядки, а при бите 6 CONFIG2 второе реле вентилятора"
   ],
   "5": [
    "TCC / PTU solenoid",
@@ -104,8 +1036,54 @@
    "лампа Check Engine"
   ],
   "7": [
-   "purge duty forced (DRB override target 1)",
-   "скважность продувки задана принудительно (цель 1 DRB)"
+   "purge valve off (duty in $0176/$0177)",
+   "клапан продувки закрыт (скважность в $0176/$0177)"
+  ]
+ },
+ "00EF": {
+  "4": [
+   "speed control lamp (CONFIG2 bit 5 clear)",
+   "лампа круиза (бит 5 CONFIG2 сброшен)"
+  ],
+  "7": [
+   "second fan relay (CONFIG2 bit 5)",
+   "второе реле вентилятора (бит 5 CONFIG2)"
+  ]
+ },
+ "00F3": {
+  "4": [
+   "camshaft angle measurement running",
+   "идёт измерение угла распредвала"
+  ],
+  "7": [
+   "crank to cam synchronisation lost",
+   "потеряна синхронизация коленвала и распредвала"
+  ]
+ },
+ "00FF": {
+  "2": [
+   "high idle at the last pass",
+   "повышенный холостой ход на прошлом проходе"
+  ],
+  "3": [
+   "A/C clutch state at the last pass",
+   "состояние муфты кондиционера на прошлом проходе"
+  ],
+  "4": [
+   "O2 response test: first sample taken",
+   "тест отклика ДК: первый отсчёт взят"
+  ],
+  "5": [
+   "O2 response test: block finished",
+   "тест отклика ДК: блок закончен"
+  ],
+  "6": [
+   "O2 response test: warm-up drive done",
+   "тест отклика ДК: прогревочная езда выполнена"
+  ],
+  "7": [
+   "O2 response test failed in the last trip",
+   "тест отклика ДК не прошёл в прошлой поездке"
   ]
  }
 }

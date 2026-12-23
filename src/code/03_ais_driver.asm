@@ -27,7 +27,7 @@
 ; BitFlags69 bit 4. Errors go to LinkError. See docs/en/ccd_and_link.md.
 ;---------------------------------------------------------------------------------------------------
 AisDriveRoutine:
-        brclr   <LinkRequestFlags,#$10,L15D9
+        brclr   <LinkRequestFlags,#$10,L15D9         ; link: idle valve steps wait
         ldx     #$0113
         brset   $00,x,#$04,L15D9
         ldx     #$0114
@@ -39,10 +39,10 @@ L1575:
         ldaa    <CountdownTimerFromKeyOn
         bne     L15D9
         ldab    <CurrentAisPosition
-        brclr   <BitFlags_GearSwitches,#$20,L1590
+        brclr   <BitFlags_GearSwitches,#$20,L1590    ; idle valve must be driven to its stop
         bne     L15A3
-        bclr    <BitFlags_GearSwitches,#$20
-        bclr    <CCDFlags5,#$01
+        bclr    <BitFlags_GearSwitches,#$20          ; idle valve must be driven to its stop
+        bclr    <CCDFlags5,#$01                      ; idle valve reversal pause
         bra     L15D9
 
 L1590:
@@ -50,10 +50,10 @@ L1590:
         cmpb    <DesiredNewAisPosition
         beq     L15D1
         bcs     L15AB
-        brclr   <CCDFlags5,#$01,L15A3
+        brclr   <CCDFlags5,#$01,L15A3                ; idle valve reversal pause
         tsta
         bne     L15D1
-        bclr    <CCDFlags5,#$01
+        bclr    <CCDFlags5,#$01                      ; idle valve reversal pause
 L15A3:
         decb
         stab    <CurrentAisPosition
@@ -62,10 +62,10 @@ L15A3:
         bra     L15BB
 
 L15AB:
-        brset   <CCDFlags5,#$01,L15B5
+        brset   <CCDFlags5,#$01,L15B5                ; idle valve reversal pause
         tsta
         bne     L15D1
-        bset    <CCDFlags5,#$01
+        bset    <CCDFlags5,#$01                      ; idle valve reversal pause
 L15B5:
         incb
         stab    <CurrentAisPosition
@@ -92,11 +92,11 @@ L15D6:
         staa    >AisStepDelay
 L15D9:
         ldab    #$B8
-        brclr   <BitFlags69,#$10,L15ED
+        brclr   <BitFlags69,#$10,L15ED               ; idle valve driver: error seen once
         brset   $03,y,#$01,L15ED
-        brset   <LinkRequestFlags,#$20,L15ED
+        brset   <LinkRequestFlags,#$20,L15ED         ; link: start-up frame wait
         ldab    #$95
-        bset    <BitFlags69,#$10
+        bset    <BitFlags69,#$10                     ; idle valve driver: error seen once
 L15ED:
         stab    >LinkCommandByte
         ldx     #REGS
@@ -193,7 +193,7 @@ L1689:
         ldab    <BatteryVolts
         cmpb    >BTVAIS_MinVoltageForAis             ; Lowest battery voltage for moving the idle valve
         bcs     L16A7
-        bset    <BitFlags69,#$02
+        bset    <BitFlags69,#$02                     ; idle valve driver checked in this step
         bra     L16A7
 
 L1699:
@@ -202,7 +202,7 @@ L1699:
         cmpa    #$07
         bne     L16A6
 L16A1:
-        bset    <BitFlags69,#$10
+        bset    <BitFlags69,#$10                     ; idle valve driver: error seen once
         bra     L16A7
 
 L16A6:

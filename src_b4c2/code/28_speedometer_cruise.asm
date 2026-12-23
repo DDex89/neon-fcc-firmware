@@ -40,7 +40,7 @@ LB010:
         addd    #$0002
         std     <Counter_SpeedSensorInterrupt
         bne     LB053
-        bset    <BitFlags73,#$02
+        bset    <BitFlags73,#$02                     ; new odometer entry needed
         bra     LB031
 
 LB025:
@@ -48,7 +48,7 @@ LB025:
         addd    #$0001
         std     <Counter_SpeedSensorInterrupt
         bne     LB053
-        bset    <BitFlags73,#$02
+        bset    <BitFlags73,#$02                     ; new odometer entry needed
 LB031:
         ldaa    >SystemStatusFlags
         bita    #$20
@@ -70,7 +70,7 @@ LB043:
         inc     >VssPulseCheck
 LB053:
         ldd     #$0640
-        brset   <BitFlags73,#$10,LB05D
+        brset   <BitFlags73,#$10,LB05D               ; low vehicle speed (below about 30 km/h, 40 while set): other speed calculation
         ldd     #$04C0
 LB05D:
         subd    <VehicleSpeed_HB
@@ -147,7 +147,7 @@ LB0C4:
 LB0CE:
         sba
         bcs     LB0DA
-        bset    <BitFlags73,#$08
+        bset    <BitFlags73,#$08                     ; vehicle speed steady enough for speed control
 LB0D4:
         ldab    >VssCamPulses
         stab    >VssCamPulses_Previous
@@ -249,7 +249,7 @@ ControlCruiseServo1_MM:
         ldaa    <Timer_CountdownFromStartRunForAisFeedback
         beq     LB170
         brclr   <BitFlags71,#$20,LB169
-        brclr   <BitFlags68,#$20,LB169
+        brclr   <BitFlags68,#$20,LB169               ; throttle has just closed
         clra
         ldab    >LC83C                               ; Idle feedback delay starts to count when rpm is within this distance of the target
         addd    <TargetIdleSpeedHB
@@ -272,13 +272,13 @@ LB170:
 LB173:
         brclr   <BitFlags65,#$80,LB17B               ; throttle open (off idle)
 LB177:
-        bclr    <BitFlags66,#$48
+        bclr    <BitFlags66,#$48                     ; deceleration (closed throttle, car moving); rolling idle (closed throttle, car moving slowly)
         rts
 
 LB17B:
         ldaa    >MPHREF_SwitchPointForDecelIdleAisControl ; MPHREF: Switch point between Decel or Idle AIS control. Note there is also a 1
-        brset   <BitFlags66,#$08,LB188
-        brset   <BitFlags66,#$40,LB188
+        brset   <BitFlags66,#$08,LB188               ; rolling idle (closed throttle, car moving slowly)
+        brset   <BitFlags66,#$40,LB188               ; deceleration (closed throttle, car moving)
         adda    #$03
 LB188:
         cmpa    <VehicleSpeedScaled
@@ -287,27 +287,27 @@ LB188:
         bita    #$20
         bne     LB1C0
         ldaa    >AISMPH_RollingAisMaxSpeed           ; AISMPH: Rolling idle, manual gearbox: highest speed
-        brclr   <BitFlags66,#$08,LB19C
+        brclr   <BitFlags66,#$08,LB19C               ; rolling idle (closed throttle, car moving slowly)
         adda    #$03
 LB19C:
         cmpa    <VehicleSpeedScaled
         bcs     LB1C0
         ldd     >RPMDLT_RollingAisMinRpm             ; RPMDLT: Rolling idle: rpm above target, high idle
-        brset   <BitFlags77,#$80,LB1AA
+        brset   <BitFlags77,#$80,LB1AA               ; high idle (clear: normal, lower idle)
         ldd     >LC880                               ; Rolling idle: rpm above target, normal idle
 LB1AA:
         addd    <TargetIdleSpeedHB
         cpd     <EngineRpm_HB
         bcs     LB1C0
-        brset   <BitFlags66,#$08,LB1B9
+        brset   <BitFlags66,#$08,LB1B9               ; rolling idle (closed throttle, car moving slowly)
         ldd     <EngineRpm_HB
         std     <TargetIdleSpeedHB
 LB1B9:
-        bclr    <BitFlags66,#$40
-        bset    <BitFlags66,#$08
+        bclr    <BitFlags66,#$40                     ; deceleration (closed throttle, car moving)
+        bset    <BitFlags66,#$08                     ; rolling idle (closed throttle, car moving slowly)
         rts
 
 LB1C0:
-        bset    <BitFlags66,#$40
-        bclr    <BitFlags66,#$08
+        bset    <BitFlags66,#$40                     ; deceleration (closed throttle, car moving)
+        bclr    <BitFlags66,#$08                     ; rolling idle (closed throttle, car moving slowly)
         rts

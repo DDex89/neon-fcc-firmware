@@ -23,14 +23,14 @@ Interrupt_DwellTimerA:
         ldx     #REGS
         ldaa    #$20
         staa    $23,x                                ; TFLG1: Timer interrupt flags 1 (write 1 to clear)
-        brclr   <SyncFlags75,#$20,LAC6B
+        brclr   <SyncFlags75,#$20,LAC6B              ; synchronised with the camshaft
         ldd     <TimerOverflowsBetweenCamPulses
         asld
         tsta
         bne     LAC6B
         brset   <BitFlags71,#$02,LAC6B               ; crank pulse seen since the last coil scheduling
         brclr   $20,x,#$10,LAC6B                     ; TCTL1: Timer control 1 (OC2-OC5 pin actions)
-        brclr   <SyncFlags74,#$01,LAC6B
+        brclr   <SyncFlags74,#$01,LAC6B              ; cylinder phase, bit 0
         ldaa    >AdvanceTemporary
         cmpa    #$62
         bcc     LAC5A
@@ -72,14 +72,14 @@ Interrupt_DwellTimerB:
         ldx     #REGS
         ldaa    #$08
         staa    $23,x                                ; TFLG1: Timer interrupt flags 1 (write 1 to clear)
-        brclr   <SyncFlags75,#$20,LACB9
+        brclr   <SyncFlags75,#$20,LACB9              ; synchronised with the camshaft
         ldd     <TimerOverflowsBetweenCamPulses
         asld
         tsta
         bne     LACB9
         brset   <BitFlags71,#$02,LACB9               ; crank pulse seen since the last coil scheduling
         brclr   $20,x,#$01,LACB9                     ; TCTL1: Timer control 1 (OC2-OC5 pin actions)
-        brset   <SyncFlags74,#$01,LACB9
+        brset   <SyncFlags74,#$01,LACB9              ; cylinder phase, bit 0
         ldaa    >AdvanceTemporary
         cmpa    #$62
         bcc     LACA8
@@ -120,7 +120,7 @@ LACB9:
 ; Called from: SubLoopE
 ;---------------------------------------------------------------------------------------------------
 CoilDwellDecay_SM:
-        brclr   <SyncFlags75,#$10,LACD8
+        brclr   <SyncFlags75,#$10,LACD8              ; coil dwell was raised or checked
         brset   <BitFlags71,#$02,LACD8               ; crank pulse seen since the last coil scheduling
         ldx     #$018F
         brclr   <Counter_MainLoop,#$20,LACCD
@@ -289,12 +289,12 @@ LADB8:
 LADC3:
         cmpb    >KNATPS_MinThrotPosForAverageKnockVoltCalc ; KNATPS: Average knock voltage: largest throttle movement
         bcc     LAE0C
-        brclr   <b58_IPL1,#$A0,LADCE
+        brclr   <b58_IPL1,#$A0,LADCE                 ; fault flag: MAP signal does not change; fault flag: MAP sensor voltage
 LADCC:
         bra     LAE0C
 
 LADCE:
-        bset    <IPL1,#$04
+        bset    <IPL1,#$04                           ; knock sensor average valid
         ldaa    >KNADFT_DefaultKnockVoltsAverage     ; KNADFT: Filter weight of the average knock voltage
         bne     LADDB
         ldaa    <KnockVolts
@@ -330,7 +330,7 @@ LAE08:
         bra     LAE0F
 
 LAE0C:
-        bclr    <IPL1,#$04
+        bclr    <IPL1,#$04                           ; knock sensor average valid
 LAE0F:
         rts
 
@@ -413,12 +413,12 @@ LAE50:
         ldaa    >ObdMonStatus_Misfire
         anda    #$10
         bne     LAE5A
-        bclr    <BitFlagsE5,#$20
+        bclr    <BitFlagsE5,#$20                     ; misfire fault pending from the last trip
 LAE5A:
         ldaa    >StartCoolantTemp
         cmpa    >LCBE0                               ; Misfire monitor: coolant at start that counts as warm
         bcc     LAE65
-        bset    <BitFlagsE5,#$04
+        bset    <BitFlagsE5,#$04                     ; cold start, misfire test waits for warm-up
 LAE65:
         adda    >LCBDF                               ; Misfire monitor: coolant rise after a cold start before the test
         bcc     LAE6C
@@ -426,7 +426,7 @@ LAE65:
 LAE6C:
         cmpa    <CoolantTemp
         bcc     LAE73
-        bclr    <BitFlagsE5,#$04
+        bclr    <BitFlagsE5,#$04                     ; cold start, misfire test waits for warm-up
 LAE73:
         ldaa    >MisfireEventCount
         cmpa    #$64
@@ -437,7 +437,7 @@ LAE7D:
         ldaa    >MisfireCount100
         cmpa    >LCBD2                               ; Misfire monitor: misfires per 100 events that count
         bls     LAEBB
-        bset    <BitFlagsE5,#$01
+        bset    <BitFlagsE5,#$01                     ; misfire found, lamp hold time runs
         sei
         ldaa    <MisfireCylBits
         anda    #$F0
@@ -483,7 +483,7 @@ LAEC8:
         oraa    #$48
         ldab    >MisfireCondCount
         andb    #$80
-        brclr   <BitFlagsE5,#$20,LAEF5
+        brclr   <BitFlagsE5,#$20,LAEF5               ; misfire fault pending from the last trip
         oraa    #$01
         orab    #$80
 LAEF5:
@@ -573,10 +573,10 @@ LAF95:
         bra     LAFAA
 
 LAF9D:
-        brclr   <BitFlagsE5,#$80,LAFAA
+        brclr   <BitFlagsE5,#$80,LAFAA               ; save the engine conditions of the misfire
         ldx     #$0129
         jsr     >ObdSaveConditions                   ; Stores the current RPM, MAP and closed-loop state in the similar-conditions record at X.
-        bclr    <BitFlagsE5,#$80
+        bclr    <BitFlagsE5,#$80                     ; save the engine conditions of the misfire
 LAFAA:
         rts
 

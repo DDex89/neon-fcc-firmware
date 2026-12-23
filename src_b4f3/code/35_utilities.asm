@@ -79,31 +79,31 @@ LF8DC:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 FactoryBreakInMode_MM:
-        brset   <BitFlags6b,#$01,LF90B
-        brclr   <BitFlags6b,#$02,LF90B
+        brset   <BitFlags6b,#$01,LF90B               ; factory mode: this start already counted
+        brclr   <BitFlags6b,#$02,LF90B               ; factory mode of a new controller
         brset   <BitFlags71,#$80,LF90B               ; engine not running (stopped or cranking)
         sei
         ldaa    <BitFlags72
         bita    #$03
         bne     LF909
-        bset    <BitFlags6b,#$01
+        bset    <BitFlags6b,#$01                     ; factory mode: this start already counted
         ldaa    >EEPROM5
         inca
         beq     LF909
         cmpa    #$07
         bcs     LF900
-        bset    <BitFlags6b,#$08
+        bset    <BitFlags6b,#$08                     ; factory mode: leave it
 LF900:
         staa    <DRBOffsetStored_LB
         ldaa    #$13
         staa    <DRBOffsetStored_HB
-        bset    <BitFlags72,#$01
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
 LF909:
         cli
         nop
 LF90B:
         sei
-        brset   <BitFlags72,#$01,LF966
+        brset   <BitFlags72,#$01,LF966               ; EEPROM write requested
         ldaa    >EEPROM11
         coma
         cmpa    >EEPROM10
@@ -111,31 +111,31 @@ LF90B:
         ldaa    #$08
 LF91B:
         staa    <BatteryVoltsTrim
-        brclr   <BitFlags6b,#$04,LF951
+        brclr   <BitFlags6b,#$04,LF951               ; factory mode: write the end mark
         ldaa    #$16
         ldab    #$4A
-        brclr   <BitFlags72,#$02,LF94A
+        brclr   <BitFlags72,#$02,LF94A               ; EEPROM write belongs to a sequence
         cmpa    <DRBOffsetStored_HB
         beq     LF943
         inca
         cmpa    <DRBOffsetStored_HB
         bne     LF951
-        bset    <BitFlags72,#$01
-        bclr    <BitFlags72,#$02
-        bclr    <BitFlags6b,#$04
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
+        bclr    <BitFlags72,#$02                     ; EEPROM write belongs to a sequence
+        bclr    <BitFlags6b,#$04                     ; factory mode: write the end mark
         ldaa    #$13
         clrb
         stab    >BreakInAcRunCounter
         bra     LF94D
 
 LF943:
-        bset    <BitFlags72,#$01
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
         inca
         comb
         bra     LF94D
 
 LF94A:
-        bset    <BitFlags72,#$03
+        bset    <BitFlags72,#$03                     ; EEPROM write belongs to a sequence; EEPROM write requested
 LF94D:
         staa    <DRBOffsetStored_HB
         stab    <DRBOffsetStored_LB
@@ -146,29 +146,29 @@ LF951:
         bne     LF963
         cmpa    #$4A
         bne     LF963
-        bset    <BitFlags6b,#$02
+        bset    <BitFlags6b,#$02                     ; factory mode of a new controller
         bra     LF966
 
 LF963:
-        bclr    <BitFlags6b,#$02
+        bclr    <BitFlags6b,#$02                     ; factory mode of a new controller
 LF966:
         cli
-        brclr   <BitFlags6b,#$08,LF990
+        brclr   <BitFlags6b,#$08,LF990               ; factory mode: leave it
         sei
-        brset   <BitFlags72,#$01,LF98F
+        brset   <BitFlags72,#$01,LF98F               ; EEPROM write requested
         ldaa    #$16
         ldab    #$EE
-        brclr   <BitFlags72,#$02,LF988
+        brclr   <BitFlags72,#$02,LF988               ; EEPROM write belongs to a sequence
         cmpa    <DRBOffsetStored_HB
         bne     LF98F
         inca
-        bset    <BitFlags72,#$01
-        bclr    <BitFlags72,#$02
-        bclr    <BitFlags6b,#$08
+        bset    <BitFlags72,#$01                     ; EEPROM write requested
+        bclr    <BitFlags72,#$02                     ; EEPROM write belongs to a sequence
+        bclr    <BitFlags6b,#$08                     ; factory mode: leave it
         bra     LF98B
 
 LF988:
-        bset    <BitFlags72,#$03
+        bset    <BitFlags72,#$03                     ; EEPROM write belongs to a sequence; EEPROM write requested
 LF98B:
         staa    <DRBOffsetStored_HB
         stab    <DRBOffsetStored_LB
@@ -191,7 +191,7 @@ ResetAverageValues_MM:
         sei
         ldaa    <TimerOverflowsBetweenCamPulses
         beq     LF9CE
-        bclr    <BitFlags76,#$02
+        bclr    <BitFlags76,#$02                     ; new rpm value for the idle control
         ldd     #$FFFF
         std     >CrankPeriodPrev
         ldd     >RpmHistory1
@@ -220,8 +220,8 @@ LF9CB:
         std     <EngineRpm_HB
 LF9CE:
         cli
-        brclr   <BitFlagsE5,#$02,LFA49
-        bclr    <BitFlagsE5,#$02
+        brclr   <BitFlagsE5,#$02,LFA49               ; new sample for the crank wheel correction
+        bclr    <BitFlagsE5,#$02                     ; new sample for the crank wheel correction
         ldd     >RoughRoadRpmFiltered_HB
         asra
         rorb
@@ -542,7 +542,7 @@ LFB57:
         stab    >OC1M
         ldy     #$0400
         bclr    $00,y,#$04
-        bclr    <BitFlags72,#$04
+        bclr    <BitFlags72,#$04                     ; alternator field on
         bset    $02,y,#$04
         ldaa    #$12
 LFB84:

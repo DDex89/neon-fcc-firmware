@@ -43,8 +43,8 @@ Isr_TOC1_Periodic:
         ldab    <LinkInitStep
         cmpb    #$07
         bcc     L1285
-        brset   <LinkRequestFlags,#$20,L128D
-        brclr   <LinkStatusFlags,#$20,L1262
+        brset   <LinkRequestFlags,#$20,L128D         ; link: start-up frame wait
+        brclr   <LinkStatusFlags,#$20,L1262          ; link: start-up frame done
         ldaa    >LinkInitReplyStep
         lsra
         lsra
@@ -78,8 +78,8 @@ LinkSendInitFrame:
 L1275:
         ldd     $00,x
         std     >LinkFrameCData1
-        bset    <LinkRequestFlags,#$20
-        bclr    <LinkStatusFlags,#$20
+        bset    <LinkRequestFlags,#$20               ; link: start-up frame wait
+        bclr    <LinkStatusFlags,#$20                ; link: start-up frame done
         ldx     #REGS
         bra     L12AE
 
@@ -87,24 +87,24 @@ L1285:
         bhi     L128D
         incb
         stab    <LinkInitStep
-        bset    <BitFlags69,#$10
+        bset    <BitFlags69,#$10                     ; idle valve driver: error seen once
 L128D:
         brset   <Timer_AlternatorDutyCycle,#$03,L1293
         bra     L1296
 
 L1293:
-        bset    <LinkRequestFlags,#$10
+        bset    <LinkRequestFlags,#$10               ; link: idle valve steps wait
 L1296:
         brset   $00,y,#$08,L12AE
-        brset   <LinkRequestFlags,#$80,L12AE
+        brset   <LinkRequestFlags,#$80,L12AE         ; link: CCD message wait
         ldd     #$D800
         std     >CcdTxHeader
         staa    >CcdTxData1
         staa    >CcdTxData2
-        bset    <LinkRequestFlags,#$80
+        bset    <LinkRequestFlags,#$80               ; link: CCD message wait
 L12AE:
         ldx     #REGS
-        brclr   <LinkRequestFlags,#$F0,L12C5
+        brclr   <LinkRequestFlags,#$F0,L12C5         ; link: CCD message wait; link: register update wait; link: start-up frame wait; link: idle valve steps wait
         bclr    $03,y,#$01
         bset    $00,y,#$08
         bset    $02,y,#$08
@@ -126,7 +126,7 @@ L12D6:
         clra
 L12E2:
         staa    >SpeedDecayDivider
-        brclr   <BitFlags73,#$10,L1314
+        brclr   <BitFlags73,#$10,L1314               ; low vehicle speed (below about 30 km/h, 40 while set): other speed calculation
         ldaa    >SpeedDecayDivider
         bne     L1314
         ldd     <VehicleSpeed_HB

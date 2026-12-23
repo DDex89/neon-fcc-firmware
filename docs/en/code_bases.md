@@ -72,7 +72,7 @@ The called routines are still in the B4CC ROM, byte for byte, but nothing reache
 | Routine | Called from (B559) | What B4CC loses |
 |---|---|---|
 | `ObdMonitorScheduler` | MainSubLoop | All ten OBD-II monitors (see [diagnostics.md](diagnostics.md#obd-ii-monitors)) |
-| `ControlPurgeSolenoid_MM` | MainSubLoop | Purge duty calculation: the on/off times sent to the companion chip in register frame $58 stay at their reset value. The separate on/off logic at $B290 (`OutputDriverBits` bit 5) still runs in B4CC; which of the two switches the solenoid at pin 16 is not confirmed yet |
+| `ControlPurgeSolenoid_MM` | MainSubLoop | Purge duty calculation: the on/off times sent to the companion chip in register frame $58 stay at their reset value. This is the routine that drives the purge solenoid (fault P0443), and `OutputBits2` bit 7 is set at reset, so B4CC keeps the purge valve closed. `ControlSecondaryAir_MM` ($B290, `OutputDriverBits` bit 5, fault P0412) still runs in B4CC, but it is the secondary air output, not purge |
 | `DetermineIndividualInjectorTrims_MM` | MainSubLoop | Individual cylinder fuel trims |
 | `CalculateVariableRevLimit_MM` | MainSubLoop | Variable rev limit; `VariableRevLimit` stays at $FF from reset, only the fixed limits act |
 | `CheckIfCheckEngineLightShouldBeOn_A_MM`, `_B_MM` | MainSubLoop | Charge-warning lamp logic (`OutputBits2` bit 4); despite the name not the MIL. Only the fan code (with CONFIG2 bit 6 set) and the DRB tests still touch the bit |

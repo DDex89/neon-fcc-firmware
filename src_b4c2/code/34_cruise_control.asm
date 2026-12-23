@@ -87,7 +87,7 @@ LF079:
         beq     LF099
         inx
         inx
-        brclr   <CruiseSwitchFlags,#$01,LF099
+        brclr   <CruiseSwitchFlags,#$01,LF099        ; speed control switched on
 LF090:
         ldaa    >CruiseControlSwitchStateAnalog
 LF093:
@@ -119,8 +119,8 @@ LF0AC:
 ; Cruise switch: control switched off. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_Off:
-        bclr    <CruiseSwitchFlags,#$0D
-        bset    <CruiseSwitchFlags,#$02
+        bclr    <CruiseSwitchFlags,#$0D              ; cancel pressed; resume/accelerate pressed; speed control switched on
+        bset    <CruiseSwitchFlags,#$02              ; no set button, a request may start
         bra     LF10A
 
 
@@ -130,8 +130,8 @@ CruiseSwitch_Off:
 ; Cruise switch: nothing pressed. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_Released:
-        brclr   <CruiseSwitchFlags,#$01,LF10A
-        bclr    <CruiseSwitchFlags,#$0E
+        brclr   <CruiseSwitchFlags,#$01,LF10A        ; speed control switched on
+        bclr    <CruiseSwitchFlags,#$0E              ; cancel pressed; resume/accelerate pressed; no set button, a request may start
         bra     LF10A
 
 
@@ -141,9 +141,9 @@ CruiseSwitch_Released:
 ; Cruise switch: sets CruiseSwitchFlags bits 1 and 2 (resume and accelerate). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_Bit2:
-        brclr   <CruiseSwitchFlags,#$01,LF10A
-        bset    <CruiseSwitchFlags,#$06
-        bclr    <CruiseSwitchFlags,#$08
+        brclr   <CruiseSwitchFlags,#$01,LF10A        ; speed control switched on
+        bset    <CruiseSwitchFlags,#$06              ; resume/accelerate pressed; no set button, a request may start
+        bclr    <CruiseSwitchFlags,#$08              ; cancel pressed
         bra     LF10A
 
 
@@ -153,9 +153,9 @@ CruiseSwitch_Bit2:
 ; Cruise switch: cancel. Sets CruiseSwitchFlags bits 1 and 3. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_Cancel:
-        brclr   <CruiseSwitchFlags,#$01,LF10A
-        bset    <CruiseSwitchFlags,#$0A
-        bclr    <CruiseSwitchFlags,#$04
+        brclr   <CruiseSwitchFlags,#$01,LF10A        ; speed control switched on
+        bset    <CruiseSwitchFlags,#$0A              ; cancel pressed; no set button, a request may start
+        bclr    <CruiseSwitchFlags,#$04              ; resume/accelerate pressed
         bra     LF10A
 
 
@@ -168,19 +168,19 @@ CruiseSwitch_OnOffButton:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$40
         beq     LF0EB
-        brset   <CruiseSwitchFlags,#$10,LF10A
-        bset    <CruiseSwitchFlags,#$10
-        brset   <CruiseSwitchFlags,#$20,LF0F6
+        brset   <CruiseSwitchFlags,#$10,LF10A        ; on/off button already handled
+        bset    <CruiseSwitchFlags,#$10              ; on/off button already handled
+        brset   <CruiseSwitchFlags,#$20,LF0F6        ; on/off button toggles off next
 LF0EB:
-        bset    <CruiseSwitchFlags,#$03
-        bclr    <CruiseSwitchFlags,#$0C
-        bset    <CruiseSwitchFlags,#$20
+        bset    <CruiseSwitchFlags,#$03              ; no set button, a request may start; speed control switched on
+        bclr    <CruiseSwitchFlags,#$0C              ; cancel pressed; resume/accelerate pressed
+        bset    <CruiseSwitchFlags,#$20              ; on/off button toggles off next
         bra     LF10A
 
 LF0F6:
-        bclr    <CruiseSwitchFlags,#$0D
-        bset    <CruiseSwitchFlags,#$02
-        bclr    <CruiseSwitchFlags,#$20
+        bclr    <CruiseSwitchFlags,#$0D              ; cancel pressed; resume/accelerate pressed; speed control switched on
+        bset    <CruiseSwitchFlags,#$02              ; no set button, a request may start
+        bclr    <CruiseSwitchFlags,#$20              ; on/off button toggles off next
         bra     LF10A
 
 
@@ -192,9 +192,9 @@ LF0F6:
 ; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_NoButton:
-        bclr    <CruiseSwitchFlags,#$0C
-        bset    <CruiseSwitchFlags,#$02
-        bclr    <CruiseSwitchFlags,#$10
+        bclr    <CruiseSwitchFlags,#$0C              ; cancel pressed; resume/accelerate pressed
+        bset    <CruiseSwitchFlags,#$02              ; no set button, a request may start
+        bclr    <CruiseSwitchFlags,#$10              ; on/off button already handled
 LF10A:
         ldaa    <TimerOverflowsBetweenCamPulses
         bne     LF13F
@@ -230,7 +230,7 @@ LF13C:
         stab    >SpeedToRpmRatio
 LF13F:
         bclr    <Counter_Cruise_1,#$0F
-        brset   <CruiseSwitchFlags,#$01,LF14B
+        brset   <CruiseSwitchFlags,#$01,LF14B        ; speed control switched on
         clrb
         stab    <CruiseSpeedSetpoint
         bra     LF1AF
@@ -245,8 +245,8 @@ LF14B:
         cmpa    >CRUZ22_UnknownConstForCruiseControl22 ; CRUZ22: Cruise: highest engine speed
         bcc     LF1A7
         inc     >Counter_Cruise_1
-        brset   <SwitchInputs,#$40,LF1A7
-        brclr   <CruiseSwitchFlags,#$08,LF172
+        brset   <SwitchInputs,#$40,LF1A7             ; brake pressed
+        brclr   <CruiseSwitchFlags,#$08,LF172        ; cancel pressed
         bset    <Counter_Cruise_1,#$0D
         bclr    <Counter_Cruise_1,#$02
         bra     LF1A7
@@ -256,7 +256,7 @@ LF172:
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
         beq     LF188
-        brclr   <SwitchInputs,#$20,LF1A7
+        brclr   <SwitchInputs,#$20,LF1A7             ; gear engaged (automatic: drive or reverse)
         inc     >Counter_Cruise_1
         inc     >Counter_Cruise_1
         bra     LF1DB
@@ -272,14 +272,14 @@ LF188:
         bcs     LF1A7
 LF19C:
         inc     >Counter_Cruise_1
-        brset   <CruiseStatus_1,#$80,LF1DB
-        brclr   <BitFlags73,#$08,LF1DB
+        brset   <CruiseStatus_1,#$80,LF1DB           ; speed control not active
+        brclr   <BitFlags73,#$08,LF1DB               ; vehicle speed steady enough for speed control
 LF1A7:
-        brclr   <CruiseStatus_1,#$18,LF1AF
+        brclr   <CruiseStatus_1,#$18,LF1AF           ; coasting; accelerating
         ldaa    <VehicleSpeedScaled
         staa    <CruiseSpeedSetpoint
 LF1AF:
-        brset   <CruiseStatus_1,#$80,LF1BC
+        brset   <CruiseStatus_1,#$80,LF1BC           ; speed control not active
         ldab    <Counter_Cruise_1
         andb    #$0F
         ldaa    #$11
@@ -295,19 +295,19 @@ LF1BC:
         stab    <CruiseControlVar4
         stab    <CruiseControlVar2
         stab    >CruiseHoldTimer
-        bclr    <CruiseStatus_1,#$1F
-        bset    <CruiseStatus_1,#$A0
-        bclr    <CruiseStatus_2,#$0F
+        bclr    <CruiseStatus_1,#$1F                 ; coasting; accelerating; resume phase; resume/accelerate button held; set/coast button held
+        bset    <CruiseStatus_1,#$A0                 ; speed control not active; no resume allowed
+        bclr    <CruiseStatus_2,#$0F                 ; end of accelerating; first phase after set or resume; learning: observation running; learning: waiting for the observation
         bset    <Counter_Cruise_2,#$80
         jmp     >LF407
 
 LF1DB:
         inc     >Counter_Cruise_1
-        brset   <CruiseStatus_1,#$40,LF1A7
+        brset   <CruiseStatus_1,#$40,LF1A7           ; speed control locked by a driver fault
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     LF1ED
-        brclr   <OutputBits2Lo,#$10,LF24C
+        brclr   <OutputBits2Lo,#$10,LF24C            ; speed control lamp (CONFIG2 bit 5 clear)
 LF1ED:
         ldab    >OutputDriverStatus
         eorb    <OutputDriverErrorBits
@@ -319,7 +319,7 @@ LF1ED:
         andb    <Temp1
         stab    <Temp1
         beq     LF234
-        brset   <CruiseStatus_1,#$80,LF228
+        brset   <CruiseStatus_1,#$80,LF228           ; speed control not active
         ldab    #$09
         ldy     #ErrBytes_CODE34
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -356,34 +356,34 @@ LF234:
         bra     LF249
 
 LF246:
-        bset    <CruiseStatus_1,#$40
+        bset    <CruiseStatus_1,#$40                 ; speed control locked by a driver fault
 LF249:
         jmp     >LF1A7
 
 LF24C:
         inc     >Counter_Cruise_1
-        brset   <CruiseSwitchFlags,#$02,LF2A8
+        brset   <CruiseSwitchFlags,#$02,LF2A8        ; no set button, a request may start
         ldab    <Counter_Cruise_2
         incb
         bne     LF259
         decb
 LF259:
         stab    <Counter_Cruise_2
-        brset   <CruiseStatus_1,#$01,LF277
+        brset   <CruiseStatus_1,#$01,LF277           ; set/coast button held
         brset   <Counter_Cruise_2,#$80,LF281
         cmpb    #$00
         bls     LF281
-        bset    <CruiseStatus_1,#$21
-        bclr    <CruiseStatus_1,#$0A
-        bset    <CruiseStatus_2,#$04
+        bset    <CruiseStatus_1,#$21                 ; no resume allowed; set/coast button held
+        bclr    <CruiseStatus_1,#$0A                 ; accelerating; resume/accelerate button held
+        bset    <CruiseStatus_2,#$04                 ; first phase after set or resume
         clra
         staa    <Counter_Cruise_3
         staa    <CruiseControlVar0
         bra     LF281
 
 LF277:
-        brset   <CruiseStatus_1,#$80,LF281
-        brset   <CruiseStatus_1,#$10,LF293
+        brset   <CruiseStatus_1,#$80,LF281           ; speed control not active
+        brset   <CruiseStatus_1,#$10,LF293           ; coasting
         bra     LF284
 
 LF281:
@@ -392,8 +392,8 @@ LF281:
 LF284:
         cmpb    >CRUZ46_UnknownConstForCruiseControl46 ; CRUZ46: Cruise: time the button must be held to start coasting
         bls     LF281
-        bset    <CruiseStatus_1,#$10
-        bclr    <CruiseStatus_2,#$03
+        bset    <CruiseStatus_1,#$10                 ; coasting
+        bclr    <CruiseStatus_2,#$03                 ; learning: observation running; learning: waiting for the observation
         ldaa    <VehicleSpeedScaled
         staa    <CruiseControlVar0
 LF293:
@@ -412,10 +412,10 @@ LF2A5:
         jmp     >LF358
 
 LF2A8:
-        brclr   <CruiseStatus_1,#$01,LF2A5
+        brclr   <CruiseStatus_1,#$01,LF2A5           ; set/coast button held
         ldaa    #$7F
-        brset   <CruiseStatus_1,#$80,LF32E
-        brset   <CruiseStatus_2,#$08,LF30C
+        brset   <CruiseStatus_1,#$80,LF32E           ; speed control not active
+        brset   <CruiseStatus_2,#$08,LF30C           ; end of accelerating
         ldab    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7: Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo c
         bitb    #$80
         beq     LF2C9
@@ -469,7 +469,7 @@ LF2FE:
         bra     LF343
 
 LF30C:
-        brset   <CruiseStatus_1,#$10,LF313
+        brset   <CruiseStatus_1,#$10,LF313           ; coasting
         clra
         bra     LF334
 
@@ -494,7 +494,7 @@ LF32A:
         bra     LF334
 
 LF32E:
-        bset    <CruiseStatus_2,#$01
+        bset    <CruiseStatus_2,#$01                 ; learning: waiting for the observation
         clrb
         stab    <CruiseControlVar4
 LF334:
@@ -508,9 +508,9 @@ LF33A:
         bhi     LF343
         tab
 LF343:
-        bclr    <CruiseStatus_1,#$91
-        bclr    <CruiseStatus_2,#$08
-        bclr    <BitFlags73,#$08
+        bclr    <CruiseStatus_1,#$91                 ; speed control not active; coasting; set/coast button held
+        bclr    <CruiseStatus_2,#$08                 ; end of accelerating
+        bclr    <BitFlags73,#$08                     ; vehicle speed steady enough for speed control
         clra
         staa    <Counter_Cruise_3
         staa    <Counter_Cruise_2
@@ -521,7 +521,7 @@ LF343:
 LF358:
         clrb
         stab    <Counter_Cruise_2
-        brset   <CruiseSwitchFlags,#$04,LF362
+        brset   <CruiseSwitchFlags,#$04,LF362        ; resume/accelerate pressed
         jmp     >LF47E
 
 LF362:
@@ -531,11 +531,11 @@ LF362:
         decb
 LF368:
         stab    <Counter_Cruise_3
-        brclr   <CruiseStatus_1,#$02,LF371
+        brclr   <CruiseStatus_1,#$02,LF371           ; resume/accelerate button held
         jmp     >LF42A
 
 LF371:
-        brclr   <CruiseStatus_1,#$20,LF378
+        brclr   <CruiseStatus_1,#$20,LF378           ; no resume allowed
         jmp     >LF4CA
 
 LF378:
@@ -544,14 +544,14 @@ LF378:
         jmp     >LF4E9
 
 LF37F:
-        bset    <CruiseStatus_1,#$06
-        bset    <CruiseStatus_2,#$04
+        bset    <CruiseStatus_1,#$06                 ; resume phase; resume/accelerate button held
+        bset    <CruiseStatus_2,#$04                 ; first phase after set or resume
         clra
         staa    <Counter_Cruise
-        brclr   <CruiseStatus_1,#$80,LF3C1
-        bset    <CruiseStatus_1,#$20
-        bclr    <CruiseStatus_1,#$80
-        bclr    <BitFlags73,#$08
+        brclr   <CruiseStatus_1,#$80,LF3C1           ; speed control not active
+        bset    <CruiseStatus_1,#$20                 ; no resume allowed
+        bclr    <CruiseStatus_1,#$80                 ; speed control not active
+        bclr    <BitFlags73,#$08                     ; vehicle speed steady enough for speed control
         jsr     >CruiseInitialDuty                   ; Cruise control: starting duty from the set speed (LCA0E), engine vacuum (LCA1D) and the le
         staa    <Temp2
         ldaa    <CruiseSpeedSetpoint
@@ -580,7 +580,7 @@ LF3BE:
         bra     LF418
 
 LF3C1:
-        bclr    <CruiseStatus_2,#$03
+        bclr    <CruiseStatus_2,#$03                 ; learning: observation running; learning: waiting for the observation
         ldab    <CruiseControlVar3
         ldaa    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7: Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo c
         bita    #$40
@@ -625,7 +625,7 @@ LF407:
         beq     LF41A
         cmpa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
         bls     LF41D
-        bclr    <CruiseStatus_2,#$03
+        bclr    <CruiseStatus_2,#$03                 ; learning: observation running; learning: waiting for the observation
         ldaa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
         staa    <CruiseSpeedSetpoint
 LF418:
@@ -642,12 +642,12 @@ LF41D:
         jmp     >LF1BA
 
 LF42A:
-        brset   <CruiseStatus_1,#$20,LF41A
-        brset   <CruiseStatus_1,#$08,LF448
+        brset   <CruiseStatus_1,#$20,LF41A           ; no resume allowed
+        brset   <CruiseStatus_1,#$08,LF448           ; accelerating
         cmpb    >CRUZ47_UnknownConstForCruiseControl47 ; CRUZ47: Cruise: time the button must be held to start accelerating
         bls     LF41A
-        bset    <CruiseStatus_1,#$08
-        bset    <CruiseStatus_2,#$08
+        bset    <CruiseStatus_1,#$08                 ; accelerating
+        bset    <CruiseStatus_2,#$08                 ; end of accelerating
         ldaa    <VehicleSpeedScaled
         adda    >CRUZ34_UnknownConstForCruiseControl34 ; CRUZ34: Cruise, accelerating: lead of the target over the vehicle speed at the start
         bcc     LF446
@@ -658,7 +658,7 @@ LF448:
         ldaa    <VehicleSpeedScaled
         cmpa    >MAXSET_CruiseControlMaxSetSpeedTimesTwo ; MAXSET: Cruise: highest set speed
         bcs     LF456
-        bset    <CruiseStatus_1,#$20
+        bset    <CruiseStatus_1,#$20                 ; no resume allowed
         ldab    <CruiseControlVar3
         bra     LF493
 
@@ -687,12 +687,12 @@ LF47A:
         bra     LF41A
 
 LF47E:
-        bclr    <CruiseStatus_1,#$02
+        bclr    <CruiseStatus_1,#$02                 ; resume/accelerate button held
         ldaa    <CruiseSpeedSetpoint
         beq     LF488
-        bclr    <CruiseStatus_1,#$20
+        bclr    <CruiseStatus_1,#$20                 ; no resume allowed
 LF488:
-        brclr   <CruiseStatus_1,#$08,LF4CA
+        brclr   <CruiseStatus_1,#$08,LF4CA           ; accelerating
         ldaa    >CRUZ7_UnknownTableForCruiseControl7 ; CRUZ7: Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo c
         bita    #$40
         bne     LF4A3
@@ -700,8 +700,8 @@ LF493:
         ldaa    <Counter_Cruise_3
         cmpa    #$5D
         bhi     LF4A3
-        bclr    <CruiseStatus_1,#$08
-        bclr    <CruiseStatus_2,#$08
+        bclr    <CruiseStatus_1,#$08                 ; accelerating
+        bclr    <CruiseStatus_2,#$08                 ; end of accelerating
         stab    <CruiseControlVar0
         bra     LF4CA
 
@@ -717,8 +717,8 @@ LF4AC:
         orab    #$80
         ldaa    <VehicleSpeedScaled
         staa    <CruiseSpeedSetpoint
-        bclr    <CruiseStatus_1,#$0C
-        bclr    <CruiseStatus_2,#$08
+        bclr    <CruiseStatus_1,#$0C                 ; accelerating; resume phase
+        bclr    <CruiseStatus_2,#$08                 ; end of accelerating
         clra
         staa    <CruiseControlVar0
         staa    <Counter_Cruise_3
@@ -741,7 +741,7 @@ LF4CA:
         incb
         cmpb    >CRUZ26_UnknownConstForCruiseControl26 ; CRUZ26: Cruise: time after which the resume phase ends
         bcs     LF4E5
-        bclr    <CruiseStatus_2,#$04
+        bclr    <CruiseStatus_2,#$04                 ; first phase after set or resume
         clrb
 LF4E5:
         stab    <Counter_Cruise
@@ -756,11 +756,11 @@ LF4E9:
         deca
         staa    >CruiseHoldTimer
 LF4F8:
-        brset   <CruiseStatus_1,#$80,LF50D
+        brset   <CruiseStatus_1,#$80,LF50D           ; speed control not active
         inc     >Counter_Cruise_1
-        brclr   <CruiseStatus_1,#$18,LF50D
+        brclr   <CruiseStatus_1,#$18,LF50D           ; coasting; accelerating
         inc     >Counter_Cruise_1
-        brset   <CruiseStatus_1,#$08,LF50D
+        brset   <CruiseStatus_1,#$08,LF50D           ; accelerating
         inc     >Counter_Cruise_1
 LF50D:
         ldaa    <CruiseStatus_2
@@ -776,7 +776,7 @@ LF517:
 
 LF520:
         clrb
-        brclr   <BitFlags73,#$10,LF528
+        brclr   <BitFlags73,#$10,LF528               ; low vehicle speed (below about 30 km/h, 40 while set): other speed calculation
         jmp     >LF62A
 
 LF528:
@@ -824,9 +824,9 @@ LF574:
         ldaa    #$FF
 LF576:
         staa    <VehicleSpeedScaled
-        brclr   <CruiseStatus_2,#$02,LF5E7
+        brclr   <CruiseStatus_2,#$02,LF5E7           ; learning: observation running
         ldaa    <Counter_Cruise
-        brclr   <CruiseStatus_2,#$01,LF592
+        brclr   <CruiseStatus_2,#$01,LF592           ; learning: waiting for the observation
         cmpa    >CRMASK_CruiseMask                   ; CRMASK: Cruise learning: wait before the observation
         bcc     LF58C
         inca
@@ -834,7 +834,7 @@ LF576:
         bra     LF5E7
 
 LF58C:
-        bclr    <CruiseStatus_2,#$01
+        bclr    <CruiseStatus_2,#$01                 ; learning: waiting for the observation
         clra
         staa    <Counter_Cruise
 LF592:
@@ -881,7 +881,7 @@ LF5DC:
         clra
         staa    $02,x
 LF5E1:
-        bclr    <CruiseStatus_2,#$02
+        bclr    <CruiseStatus_2,#$02                 ; learning: observation running
         clra
         staa    <Counter_Cruise
 LF5E7:
@@ -966,11 +966,11 @@ LF63D:
         rts
 
 LF63F:
-        brset   <CruiseStatus_1,#$80,LF693
+        brset   <CruiseStatus_1,#$80,LF693           ; speed control not active
         ldx     #VACREG_CruiseControlVacRegularGainGurve_FromDeltaSpeed ; VACREG: Cruise: vacuum time over the speed deficit, normal
         clrb
         ldaa    <CruiseSpeedSetpoint
-        brclr   <CruiseStatus_1,#$18,LF64F
+        brclr   <CruiseStatus_1,#$18,LF64F           ; coasting; accelerating
         ldaa    <CruiseControlVar0
 LF64F:
         lsrd
@@ -978,7 +978,7 @@ LF64F:
         lsrd
         subd    <VehicleSpeed_HB
         bcc     LF696
-        bclr    <CruiseStatus_1,#$04
+        bclr    <CruiseStatus_1,#$04                 ; resume phase
         ldx     #VENTRG_CruiseControlVentRegularGainCurve_FromDeltaSpeed ; VENTRG: Cruise: vent time over the speed excess, normal
         coma
         comb
@@ -990,7 +990,7 @@ LF64F:
 LF669:
         lsrd
         lsrd
-        brclr   <CruiseStatus_1,#$10,LF679
+        brclr   <CruiseStatus_1,#$10,LF679           ; coasting
         ldx     #CRUZ1_UnknownTableForCruiseControl1 ; CRUZ1: Cruise: vent time over the speed excess, coasting
         tsta
         beq     LF6AC
@@ -1018,7 +1018,7 @@ LF693:
         jmp     >LF7D7
 
 LF696:
-        brclr   <CruiseStatus_1,#$0C,LF69F
+        brclr   <CruiseStatus_1,#$0C,LF69F           ; accelerating; resume phase
         ldx     #VACACC_CruiseControlVacAcceleratedGainCurve_FromDeltaSpeed ; VACACC: Cruise: vacuum time over the speed deficit, resume or accelerate
         lsrd
         lsrd
@@ -1029,7 +1029,7 @@ LF69F:
 LF6A4:
         cmpb    >ACLRST_CruiseControlDeltaSpeedToResetAccFlag ; ACLRST: Cruise: speed deficit below which the resume phase ends
         bcc     LF6AC
-        bclr    <CruiseStatus_1,#$04
+        bclr    <CruiseStatus_1,#$04                 ; resume phase
 LF6AC:
         tba
 LF6AD:
@@ -1065,7 +1065,7 @@ LF6DC:
         asld
         addd    <Temp0
         std     <Temp0
-        brset   <CruiseStatus_2,#$04,LF70E
+        brset   <CruiseStatus_2,#$04,LF70E           ; first phase after set or resume
         bpl     LF6ED
         coma
         comb
@@ -1131,7 +1131,7 @@ LF740:
         tsta
         bpl     LF76C
         oraa    >CRUZ28_UnknownConstForCruiseControl28 ; CRUZ28: Cruise: smallest vent pulse bits
-        brclr   <CruiseStatus_1,#$10,LF751
+        brclr   <CruiseStatus_1,#$10,LF751           ; coasting
         adda    >LCA97                               ; Cruise, coasting: longer vent pulse
         bra     LF7A7
 
@@ -1167,12 +1167,12 @@ LF779:
         cmpb    <Temp4
         bcc     LF7A7
         oraa    >CRUZ27_UnknownConstForCruiseControl27 ; CRUZ27: Cruise: smallest vacuum pulse bits
-        brclr   <CruiseStatus_1,#$08,LF791
+        brclr   <CruiseStatus_1,#$08,LF791           ; accelerating
         adda    >CRUZ29_UnknownConstForCruiseControl29 ; CRUZ29: Cruise, accelerating: longer vacuum pulse
         bra     LF7A7
 
 LF791:
-        brset   <CruiseStatus_1,#$04,LF7A7
+        brset   <CruiseStatus_1,#$04,LF7A7           ; resume phase
         staa    <Temp4
         ldx     #CRUZ2_UnknownTableForCruiseControl2 ; CRUZ2: Cruise: vacuum limit over the speed error
         stx     <Temp2
@@ -1229,29 +1229,29 @@ LF7D7:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     LF7F0
-        brclr   <CruiseSwitchFlags,#$01,LF7E6
-        brclr   <CruiseStatus_1,#$40,LF7EB
+        brclr   <CruiseSwitchFlags,#$01,LF7E6        ; speed control switched on
+        brclr   <CruiseStatus_1,#$40,LF7EB           ; speed control locked by a driver fault
 LF7E6:
-        bclr    <OutputBits2Lo,#$10
+        bclr    <OutputBits2Lo,#$10                  ; speed control lamp (CONFIG2 bit 5 clear)
         bra     LF7FC
 
 LF7EB:
-        bset    <OutputBits2Lo,#$10
+        bset    <OutputBits2Lo,#$10                  ; speed control lamp (CONFIG2 bit 5 clear)
         bra     LF7FC
 
 LF7F0:
-        brset   <CruiseStatus_1,#$80,LF7F9
+        brset   <CruiseStatus_1,#$80,LF7F9           ; speed control not active
         bclr    <OutputBits2,#$20                    ; TCC / PTU solenoid
         bra     LF7FC
 
 LF7F9:
         bset    <OutputBits2,#$20                    ; TCC / PTU solenoid
 LF7FC:
-        brset   <CruiseStatus_1,#$80,LF811
+        brset   <CruiseStatus_1,#$80,LF811           ; speed control not active
         ldab    <CruiseControlVar3
         beq     LF816
         bpl     LF81E
-        brclr   <CruiseStatus_1,#$10,LF811
+        brclr   <CruiseStatus_1,#$10,LF811           ; coasting
         ldab    <Counter_Cruise_3
         incb
         beq     LF811
@@ -1297,8 +1297,8 @@ LF846:
         rts
 
 LF849:
-        brclr   <CruiseStatus_2,#$01,LF850
-        bset    <CruiseStatus_2,#$02
+        brclr   <CruiseStatus_2,#$01,LF850           ; learning: waiting for the observation
+        bset    <CruiseStatus_2,#$02                 ; learning: observation running
 LF850:
         rts
 

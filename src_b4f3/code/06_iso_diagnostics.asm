@@ -1376,7 +1376,7 @@ ObdPid11_Throttle:
 ; Service 1 PID $12: secondary air status from OutputDriverBits bit 5 (1 or 4). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdPid12_SecondaryAir:
-        brset   <OutputDriverBits,#$20,L22DA         ; purge on/off output (secondary air with that option)
+        brset   <OutputDriverBits,#$20,L22DA         ; secondary air pump output
         ldaa    #$01
         bra     L22DC
 

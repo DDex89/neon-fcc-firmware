@@ -24,13 +24,13 @@ CalculateTargetIdleSpeed_MM:
         ldaa    <ChargeTemp
         cmpa    >LC5D1                               ; Normal (lower) idle: intake air temperature below
         bcc     L32EF
-        brclr   <BitFlags68,#$04,L32F1
+        brclr   <BitFlags68,#$04,L32F1               ; power steering pressure high
         clr     >TimeSincePowerSteeringLoad
 L32EF:
         bra     L336E
 
 L32F1:
-        brclr   <BitFlags67,#$04,L32FE
+        brclr   <BitFlags67,#$04,L32FE               ; no A/C request
         ldaa    >AcState
         anda    #$0F
         cmpa    #$01
@@ -62,7 +62,7 @@ L331D:
         cmpb    >LC5D5                               ; Normal idle: time since the last power steering load
         bcs     L336E
         ldaa    >LC5E8                               ; Lowest target speed of the high idle, gear engaged
-        brset   <BitFlags_GearSwitches,#$08,L3337
+        brset   <BitFlags_GearSwitches,#$08,L3337    ; gear engaged (automatic only)
         ldaa    >LC5E9                               ; Lowest target speed of the high idle, park or neutral
 L3337:
         adda    #$06
@@ -73,11 +73,11 @@ L3337:
         ldaa    >AlternatorDutyFiltered
         cmpa    >LC5D9                               ; Normal idle: highest alternator duty
         bcc     L334C
-        bclr    <BitFlags77,#$10
+        bclr    <BitFlags77,#$10                     ; high idle: battery needs charging
         bra     L3376
 
 L334C:
-        brset   <BitFlags77,#$10,L336E
+        brset   <BitFlags77,#$10,L336E               ; high idle: battery needs charging
         ldaa    <BatteryVolts
         cmpa    >LC5D8                               ; Normal idle: lowest battery voltage
         bcs     L3360
@@ -92,7 +92,7 @@ L3360:
         staa    >IdleUpBatteryTimer
         bne     L3376
 L336B:
-        bset    <BitFlags77,#$10
+        bset    <BitFlags77,#$10                     ; high idle: battery needs charging
 L336E:
         bra     L33EF
 
@@ -102,50 +102,50 @@ L3370:
 L3376:
         ldab    <AmbientAirTemp
         ldaa    >LC5DA                               ; High idle: ambient temperature above, switch on
-        brclr   <BitFlags77,#$08,L3382
+        brclr   <BitFlags77,#$08,L3382               ; high idle: ambient temperature high
         ldaa    >LC5DB                               ; High idle: ambient temperature above, switch off
 L3382:
         cba
         bls     L338A
-        bset    <BitFlags77,#$08
+        bset    <BitFlags77,#$08                     ; high idle: ambient temperature high
         bra     L33EF
 
 L338A:
-        bclr    <BitFlags77,#$08
+        bclr    <BitFlags77,#$08                     ; high idle: ambient temperature high
         ldaa    >LC5DC                               ; High idle: ambient temperature below, switch on
-        brclr   <BitFlags77,#$04,L3397
+        brclr   <BitFlags77,#$04,L3397               ; high idle: ambient temperature low
         ldaa    >LC5DD                               ; High idle: ambient temperature below, switch off
 L3397:
         cba
         bcc     L339F
-        bset    <BitFlags77,#$04
+        bset    <BitFlags77,#$04                     ; high idle: ambient temperature low
         bra     L33EF
 
 L339F:
-        bclr    <BitFlags77,#$04
+        bclr    <BitFlags77,#$04                     ; high idle: ambient temperature low
         ldab    <CoolantTemp
         ldaa    >LC5DE                               ; High idle: coolant limit A, switch on
-        brclr   <BitFlags77,#$02,L33AE
+        brclr   <BitFlags77,#$02,L33AE               ; high idle: coolant limit A
         ldaa    >LC5DF                               ; High idle: coolant limit A, switch off
 L33AE:
         cba
         bls     L33B6
-        bset    <BitFlags77,#$02
+        bset    <BitFlags77,#$02                     ; high idle: coolant limit A
         bra     L33EF
 
 L33B6:
-        bclr    <BitFlags77,#$02
+        bclr    <BitFlags77,#$02                     ; high idle: coolant limit A
         ldaa    >LC5E0                               ; High idle: coolant limit B, switch on
-        brclr   <BitFlags77,#$01,L33C3
+        brclr   <BitFlags77,#$01,L33C3               ; high idle: coolant limit B
         ldaa    >LC5E1                               ; High idle: coolant limit B, switch off
 L33C3:
         cba
         bcc     L33CB
-        bset    <BitFlags77,#$01
+        bset    <BitFlags77,#$01                     ; high idle: coolant limit B
         bra     L33EF
 
 L33CB:
-        bclr    <BitFlags77,#$01
+        bclr    <BitFlags77,#$01                     ; high idle: coolant limit B
         ldaa    <KeyOnOrEngineRunningTime
         cmpa    >LC5D3                               ; Normal idle: lowest run time
         bcs     L33EF
@@ -158,11 +158,11 @@ L33CB:
         ldaa    <ChargeTemp
         cmpa    >LC5D2                               ; Normal idle while driving: intake air temperature below
         bcc     L33F2
-        bclr    <BitFlags77,#$80
+        bclr    <BitFlags77,#$80                     ; high idle (clear: normal, lower idle)
         bra     L33F2
 
 L33EF:
-        bset    <BitFlags77,#$80
+        bset    <BitFlags77,#$80                     ; high idle (clear: normal, lower idle)
 L33F2:
         ldaa    >GearChangeHoldTimer
         beq     L33FA
@@ -171,7 +171,7 @@ L33F7:
 
 L33FA:
         ldx     #AISCLD_IdleSpeedDrive_FromTemp      ; AISCLD: Idle Speed From temp in Drive, auto trans only
-        brset   <BitFlags_GearSwitches,#$08,L3445
+        brset   <BitFlags_GearSwitches,#$08,L3445    ; gear engaged (automatic only)
         ldaa    <DRBPointer1
         cmpa    #$19
         beq     L3413
@@ -184,7 +184,7 @@ L3413:
         ldaa    >SystemStatusFlags
         oraa    #$80
         staa    >SystemStatusFlags
-        brset   <DRBSerialMode,#$20,L33F7
+        brset   <DRBSerialMode,#$20,L33F7            ; SCI in the ISO 9141 or development mode, bit 1
         clr     >DRBPointer1
         ldaa    <DRBPointer2
         ldab    #$FC
@@ -195,18 +195,18 @@ L3429:
         anda    #$7F
         staa    >SystemStatusFlags
         ldaa    >IDLDEF_TargetIdleSpeedDefault       ; IDLDEF: Target idle speed while basic timing is set or the coolant sensor has failed
-        brset   <b58_IPL1,#$02,L34B6
-        brset   <BitFlags6b,#$20,L34B6
+        brset   <b58_IPL1,#$02,L34B6                 ; fault flag: coolant temperature sensor
+        brset   <BitFlags6b,#$20,L34B6               ; DRB: basic timing mode
         ldaa    #$30
-        brset   <BitFlags6b,#$10,L34B6
+        brset   <BitFlags6b,#$10,L34B6               ; DRB: minimum idle air mode
         ldx     #AISPN_IdleSpeedParkNeutral_FromTemp ; AISPN: Idle Speed From Temp in park/neutral or manual trans
 L3445:
         ldaa    <CoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        brclr   <BitFlags77,#$80,L346D
+        brclr   <BitFlags77,#$80,L346D               ; high idle (clear: normal, lower idle)
         ldx     #TABLEc5c6                           ; Target idle speed over intake air temperature, gear engaged, high idle
         ldab    >LC5E8                               ; Lowest target speed of the high idle, gear engaged
-        brset   <BitFlags_GearSwitches,#$08,L345E
+        brset   <BitFlags_GearSwitches,#$08,L345E    ; gear engaged (automatic only)
         ldx     #TABLEc5bb                           ; Target idle speed over intake air temperature, park or neutral, high idle
         ldab    >LC5E9                               ; Lowest target speed of the high idle, park or neutral
 L345E:
@@ -252,7 +252,7 @@ L348B:
         bra     L34B8
 
 L34A5:
-        brclr   <SwitchInputs,#$40,L34B8
+        brclr   <SwitchInputs,#$40,L34B8             ; brake pressed
         ldaa    <TPSOverMINTHR
         cmpa    #$05
         bhi     L34B8
@@ -266,12 +266,12 @@ L34B6:
 
 L34B8:
         ldaa    <Temp0
-        brclr   <BitFlags66,#$08,L34E2
+        brclr   <BitFlags66,#$08,L34E2               ; rolling idle (closed throttle, car moving slowly)
         ldab    <Counter_MainLoop
         andb    >DECAIS_RollingAisUpdateRate_01_03_07_0f_1f_3f_7f_ff ; DECAIS: Rolling idle: rate of that step (main loop mask)
         bne     L3500
         adda    >LC886                               ; Rolling idle: target offset, high idle
-        brset   <BitFlags77,#$80,L34D1
+        brset   <BitFlags77,#$80,L34D1               ; high idle (clear: normal, lower idle)
         ldaa    <Temp0
         adda    >LC887                               ; Rolling idle: target offset, normal idle
 L34D1:
@@ -286,12 +286,12 @@ L34D1:
 L34E0:
         ldaa    <Temp0
 L34E2:
-        brclr   <BitFlags6b,#$02,L34FB
+        brclr   <BitFlags6b,#$02,L34FB               ; factory mode of a new controller
         brset   <BitFlags71,#$80,L34FB               ; engine not running (stopped or cranking)
         ldx     <KeyOnOrEngineRunningTime
         cpx     #$0744
         bls     L34FB
-        brset   <BitFlags67,#$04,L34FB
+        brset   <BitFlags67,#$04,L34FB               ; no A/C request
         cmpa    #$77
         bls     L34FB
         ldaa    #$77
@@ -374,7 +374,7 @@ L3557:
         bra     L3565
 
 L355D:
-        brclr   <b58_IPL1,#$A0,L3567
+        brclr   <b58_IPL1,#$A0,L3567                 ; fault flag: MAP signal does not change; fault flag: MAP sensor voltage
         andb    #$F0
         orab    #$0F
 L3565:
@@ -450,7 +450,7 @@ AisState1_Cranking:
         ldaa    <DesiredNewAisPosition
         cmpa    <CurrentAisPosition
         bne     L35BE
-        brset   <BitFlags_GearSwitches,#$20,L35BE
+        brset   <BitFlags_GearSwitches,#$20,L35BE    ; idle valve must be driven to its stop
         jsr     >SelectAisStateA                     ; Picks the running AIS state from the set 12-14 and stores it in the low nibble of AISSubIn
 L35BE:
         ldaa    <CoolantTemp
@@ -481,7 +481,7 @@ L35DD:
         ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
 L35E0:
         staa    <DesiredNewAisPosition
-        bclr    <BitFlags6a,#$02
+        bclr    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested
         clra
         staa    <AisLoadFlagsRequested
         staa    <AisLoadFlagsApplied
@@ -500,7 +500,7 @@ AisState15_MapLimpIn:
         clra
         staa    <AisLoadFlagsRequested
         staa    <AisLoadFlagsApplied
-        brclr   <b58_IPL1,#$A0,L35FA
+        brclr   <b58_IPL1,#$A0,L35FA                 ; fault flag: MAP signal does not change; fault flag: MAP sensor voltage
         bra     L35FD
 
 L35FA:
@@ -518,8 +518,8 @@ L35FD:
 AisState4_ThrottleOpen:
         jsr     >AIS_Init00DF                        ; Loads the delay AisMapFollowDelay before the idle valve follows MAP during deceleration.
         jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
-        bclr    <BitFlags6a,#$02
-        brset   <BitFlags_GearSwitches,#$08,L3613
+        bclr    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested
+        brset   <BitFlags_GearSwitches,#$08,L3613    ; gear engaged (automatic only)
         bclr    <AisLoadFlagsRequested,#$08
         bclr    <AisLoadFlagsApplied,#$08
         bra     L3619
@@ -613,8 +613,8 @@ L368A:
 L369D:
         jsr     >AIS_Init00DF                        ; Loads the delay AisMapFollowDelay before the idle valve follows MAP during deceleration.
         jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
-        bclr    <BitFlags6a,#$02
-        brset   <BitFlags_GearSwitches,#$08,L36B2
+        bclr    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested
+        brset   <BitFlags_GearSwitches,#$08,L36B2    ; gear engaged (automatic only)
         bclr    <AisLoadFlagsRequested,#$08
         bclr    <AisLoadFlagsApplied,#$08
         bra     L36B8
@@ -680,7 +680,7 @@ L371A:
 AIS_Init00DF:
         ldaa    >LC83D                               ; Delay before the idle valve follows MAP during deceleration
         staa    >AisMapFollowDelay
-        bset    <BitFlags6D,#$01
+        bset    <BitFlags6D,#$01                     ; deceleration: fast phase of the idle valve
         rts
 
 
@@ -751,7 +751,7 @@ L3795:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L37C3
-        brset   <BitFlags67,#$10,AisOpenThrottle_ScaleAndStore
+        brset   <BitFlags67,#$10,AisOpenThrottle_ScaleAndStore ; idle valve at zero, reference position not valid
         ldab    >ObdMonStatus_EvapPurge
         bitb    #$04
         bne     L37DD
@@ -778,7 +778,7 @@ L37BE:
 L37C3:
         ldaa    >AISHLM_AisHighLimitMaxOpenSteps     ; AISHLM: Highest idle valve position
 L37C6:
-        brset   <BitFlags68,#$20,L37D8
+        brset   <BitFlags68,#$20,L37D8               ; throttle has just closed
         cmpa    <DesiredNewAisPosition
         bcc     L37DB
         ldab    <Counter_MainLoop
@@ -787,7 +787,7 @@ L37C6:
         ldaa    <DesiredNewAisPosition
         deca
 L37D8:
-        bclr    <BitFlags68,#$20
+        bclr    <BitFlags68,#$20                     ; throttle has just closed
 L37DB:
         staa    <DesiredNewAisPosition
 L37DD:
@@ -1118,8 +1118,8 @@ L3996:
 ; Called from: AisState13_ClosedThrottle, AisState5_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
 DecideToUseDecelFuelCut:
-        brset   <b58_IPL1,#$40,L39BD
-        brset   <BitFlags_GearSwitches,#$08,L39BD
+        brset   <b58_IPL1,#$40,L39BD                 ; fault flag: throttle sensor
+        brset   <BitFlags_GearSwitches,#$08,L39BD    ; gear engaged (automatic only)
         ldaa    <KeyOnOrEngineRunningTime
         cmpa    >DCLMER_MinTimeEngineRunningForDecelFuelShutoff ; DCLMER: Automatic deceleration cut at idle switch: lowest run time
         bls     L39BD
@@ -1131,11 +1131,11 @@ DecideToUseDecelFuelCut:
         bcc     L39B4
         clra
 L39B4:
-        brclr   <BitFlags6a,#$02,L39C2
+        brclr   <BitFlags6a,#$02,L39C2               ; closed-throttle fuel cut requested
         cmpa    >DCLRPL_EngineRPMLimitForDecelFuelShutoffLow ; DCLRPL: Low RPM to activate decel fuel shutoff. Should be lower than shutoff R
         bhi     L39DB
 L39BD:
-        bclr    <BitFlags6a,#$02
+        bclr    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested
         bra     L39DE
 
 L39C2:
@@ -1148,9 +1148,9 @@ L39C2:
         ldaa    >BYTEc57f                            ; A/C clutch delay after the closed-throttle cut
         staa    >AcClutchOnDelay
 L39D8:
-        bset    <BitFlags6a,#$02
+        bset    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested
 L39DB:
-        bset    <BitFlags76,#$10
+        bset    <BitFlags76,#$10                     ; idle control: restart the filter (after a fuel cut)
 L39DE:
         rts
 
@@ -1167,7 +1167,7 @@ CalculateAisPosition1:
         ldaa    <Timer_DacalCountdown
         lsra
         lsra
-        brclr   <BitFlags77,#$80,L39EC
+        brclr   <BitFlags77,#$80,L39EC               ; high idle (clear: normal, lower idle)
         adda    >DANOM_Base_nominalCal               ; DANOM: Idle air base value, high idle
         bra     L39EF
 
@@ -1236,9 +1236,9 @@ IdleAirLearning_ClosedThrottle:
         ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bitb    #$20
         beq     L3A2F
-        brclr   <SwitchInputs,#$20,L3A8A
+        brclr   <SwitchInputs,#$20,L3A8A             ; gear engaged (automatic: drive or reverse)
 L3A2F:
-        brset   <BitFlags66,#$08,L3A8A
+        brset   <BitFlags66,#$08,L3A8A               ; rolling idle (closed throttle, car moving slowly)
         ldab    <KeyOnOrEngineRunningTime
         cmpb    >DCALTM_DacalInhibitTimeAfterStartup ; DCALTM: Idle air learning: lowest run time
         bcs     L3A8A
@@ -1264,7 +1264,7 @@ L3A49:
         ldaa    <Counter_MainLoop
         bita    >DCALRT_DacalUpdateRate01_03_07_0f_1f_3f_7f_ff ; DCALRT: Learning rate of the A/C step (main loop mask)
         bne     L3A8A
-        brclr   <BitFlags77,#$80,L3A8A
+        brclr   <BitFlags77,#$80,L3A8A               ; high idle (clear: normal, lower idle)
         ldaa    >AisAlternatorLoadSteps
         ldx     #TABLEc7a0                           ; Idle valve steps over the alternator load steps
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -1321,7 +1321,7 @@ L3AAC:
         bitb    #$04
         bne     L3AF7
         ldab    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: AIS: Position electronics thinks motor is (at idle)
-        brclr   <BitFlags77,#$80,L3ACA
+        brclr   <BitFlags77,#$80,L3ACA               ; high idle (clear: normal, lower idle)
         ldab    >LC88D                               ; Reference valve position for learning, high idle
 L3ACA:
         stab    <Temp0
@@ -1366,7 +1366,7 @@ AisZeroPositionGuard:
         ldaa    <DesiredNewAisPosition
         cmpa    #$04
         bcs     L3B03
-        bclr    <BitFlags67,#$10
+        bclr    <BitFlags67,#$10                     ; idle valve at zero, reference position not valid
         bra     L3B18
 
 L3B03:
@@ -1379,7 +1379,7 @@ L3B03:
         ldaa    #$02
         staa    <DesiredNewAisPosition
         staa    <CurrentAisPosition
-        bset    <BitFlags67,#$10
+        bset    <BitFlags67,#$10                     ; idle valve at zero, reference position not valid
 L3B18:
         rts
 
@@ -1394,23 +1394,23 @@ L3B18:
 ; Called from: AisState13_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
 UpdateIdleRpmDelta:
-        brset   <BitFlags76,#$02,L3B20
+        brset   <BitFlags76,#$02,L3B20               ; new rpm value for the idle control
 L3B1D:
         jmp     >L3DA8
 
 L3B20:
         ldaa    <Timer_CountdownFromStartRunForAisFeedback
         bne     L3B1D
-        bclr    <BitFlags76,#$02
+        bclr    <BitFlags76,#$02                     ; new rpm value for the idle control
         ldd     <EngineRpm_HB
         subd    >RpmHistory0
         std     >IdleRpmDelta_HB
         bcs     L3B36
-        bset    <BitFlags76,#$04
+        bset    <BitFlags76,#$04                     ; engine speed is rising
         bra     L3B3B
 
 L3B36:
-        bclr    <BitFlags76,#$04
+        bclr    <BitFlags76,#$04                     ; engine speed is rising
         coma
         comb
 L3B3B:
@@ -1421,7 +1421,7 @@ L3B3B:
         ldaa    #$F4
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         xgdy
-        brset   <BitFlags76,#$04,L3B4F
+        brset   <BitFlags76,#$04,L3B4F               ; engine speed is rising
         coma
         comb
 L3B4F:
@@ -1448,17 +1448,17 @@ L3B6D:
 L3B73:
         staa    >IdleRpmErrorIndex
         ldx     #TABLEc6cd                           ; Idle control: error term over rpm error, park or neutral
-        brclr   <BitFlags_GearSwitches,#$08,L3B80
+        brclr   <BitFlags_GearSwitches,#$08,L3B80    ; gear engaged (automatic only)
         ldx     #TABLEc6ec                           ; Idle control: error term over rpm error, gear engaged
 L3B80:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >IdleRpmErrorTerm
-        brclr   <BitFlags6a,#$02,L3B8D
+        brclr   <BitFlags6a,#$02,L3B8D               ; closed-throttle fuel cut requested
         jmp     >L3DA8
 
 L3B8D:
-        brset   <BitFlags76,#$10,L3BA2
-        brset   <BitFlags76,#$08,L3BA5
+        brset   <BitFlags76,#$10,L3BA2               ; idle control: restart the filter (after a fuel cut)
+        brset   <BitFlags76,#$08,L3BA5               ; idle control: restart the filter (throttle closed)
         ldy     >IdleRpmChangeScaled_HB
         ldaa    >LC6CC                               ; Idle control: filter weight of the rpm change, 0 = no filter
         bne     L3BB7
@@ -1466,9 +1466,9 @@ L3B8D:
         bra     L3BCC
 
 L3BA2:
-        bclr    <BitFlags76,#$10
+        bclr    <BitFlags76,#$10                     ; idle control: restart the filter (after a fuel cut)
 L3BA5:
-        bclr    <BitFlags76,#$08
+        bclr    <BitFlags76,#$08                     ; idle control: restart the filter (throttle closed)
         clra
         ldab    >IdleRpmErrorTerm
         asld
@@ -1527,17 +1527,17 @@ L3C03:
         tab
         adda    #$80
         staa    >EngineIdleIncrDecrBit7
-        brset   <BitFlags_GearSwitches,#$04,L3C18
+        brset   <BitFlags_GearSwitches,#$04,L3C18    ; gear just changed, idle spark and valve steps held
         ldaa    <AisLoadFlagsRequested
         eora    <AisLoadFlagsApplied
         bita    #$F0
         beq     L3C1B
-        bset    <BitFlags76,#$20
+        bset    <BitFlags76,#$20                     ; idle control waits for a load step
 L3C18:
         jmp     >L3DA8
 
 L3C1B:
-        bclr    <BitFlags76,#$20
+        bclr    <BitFlags76,#$20                     ; idle control waits for a load step
         ldaa    >IdleRpmIntegral
         adda    #$80
         aba
@@ -1703,11 +1703,11 @@ L3D34:
 L3D37:
         staa    <DesiredNewAisPosition
 L3D39:
-        brclr   <BitFlags66,#$08,L3DA8
+        brclr   <BitFlags66,#$08,L3DA8               ; rolling idle (closed throttle, car moving slowly)
         ldaa    <CoolantTemp
         ldx     #CLDPOS_AisColdPosition_FromTemp     ; CLDPOS: Cold OffIdle AIS Positioning, Increases instantly, decreases after DLY
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        brset   <BitFlags67,#$10,L3D55
+        brset   <BitFlags67,#$10,L3D55               ; idle valve at zero, reference position not valid
         ldab    >ObdMonStatus_EvapPurge
         bitb    #$04
         bne     L3DA8
@@ -1725,7 +1725,7 @@ L3D67:
         ldaa    #$FF
 L3D69:
         staa    <Temp0
-        brclr   <BitFlags68,#$04,L3D78
+        brclr   <BitFlags68,#$04,L3D78               ; power steering pressure high
         adda    >LC77A                               ; Throttle closed: steps for power steering load on
         bcc     L3D76
         ldaa    #$FF
@@ -2043,7 +2043,7 @@ L3EAF:
 ; data flow]
 ;---------------------------------------------------------------------------------------------------
 AisState6_SpeedControl:
-        bclr    <BitFlags6a,#$02
+        bclr    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested
         jsr     >CalculateDecelMapReference          ; Reference MAP for deceleration with the throttle closed and the car moving: sum of the DAC
         jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
         ldaa    >AcState
@@ -2114,7 +2114,7 @@ Dead_3F15:
 ; State 14: as state 6, with the load-step records. [reviewed - data flow]
 ;---------------------------------------------------------------------------------------------------
 AisState14_SpeedControl:
-        bclr    <BitFlags6a,#$02
+        bclr    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested
         ldaa    >AcState
         anda    #$0F
         cmpa    #$05
@@ -2213,7 +2213,7 @@ CalculateDecelMapReference:
         bra     L3FDC
 
 L3FD0:
-        brclr   <BitFlags77,#$80,L3FD9
+        brclr   <BitFlags77,#$80,L3FD9               ; high idle (clear: normal, lower idle)
         adda    >DANOM_Base_nominalCal               ; DANOM: Idle air base value, high idle
         bra     L3FDC
 
@@ -2309,7 +2309,7 @@ CalculateAisPosition2:
         bra     L407F
 
 L4073:
-        brclr   <BitFlags77,#$80,L407C
+        brclr   <BitFlags77,#$80,L407C               ; high idle (clear: normal, lower idle)
         adda    >DANOM_Base_nominalCal               ; DANOM: Idle air base value, high idle
         bra     L407F
 
@@ -2397,9 +2397,9 @@ L40F1:
         cmpa    >LC87C                               ; Deceleration: rpm fall that starts the fast phase
         bcs     L40FD
 L40FA:
-        bclr    <BitFlags6D,#$01
+        bclr    <BitFlags6D,#$01                     ; deceleration: fast phase of the idle valve
 L40FD:
-        brclr   <BitFlags6D,#$01,L4144
+        brclr   <BitFlags6D,#$01,L4144               ; deceleration: fast phase of the idle valve
         ldab    <Timer_AisChanges
         cmpb    >LC83E                               ; Deceleration: shortest time between valve moves, fast phase
         bcs     L4114
@@ -2484,7 +2484,7 @@ L4185:
         bra     L4191
 
 L418E:
-        bset    <BitFlags6D,#$01
+        bset    <BitFlags6D,#$01                     ; deceleration: fast phase of the idle valve
 L4191:
         rts
 
@@ -2503,13 +2503,13 @@ L4191:
 ;---------------------------------------------------------------------------------------------------
 SelectAisStateA:
         ldaa    #$0C
-        brset   <BitFlags68,#$20,L41BC
+        brset   <BitFlags68,#$20,L41BC               ; throttle has just closed
         ldaa    #$0E
-        brset   <BitFlags66,#$40,L41BC
+        brset   <BitFlags66,#$40,L41BC               ; deceleration (closed throttle, car moving)
         ldaa    #$0D
         brclr   <BitFlags65,#$80,L41BC               ; throttle open (off idle)
         ldaa    #$0C
-        brclr   <SwitchInputs,#$40,L41BC
+        brclr   <SwitchInputs,#$40,L41BC             ; brake pressed
         ldx     #TABLEc681                           ; Number of steps by which the throttle must be open to change the idle state, curve
         ldaa    <TPSOverMINTHR
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -2540,13 +2540,13 @@ L41BC:
 ;---------------------------------------------------------------------------------------------------
 SelectAisStateB:
         ldaa    #$04
-        brset   <BitFlags68,#$20,L41EE
+        brset   <BitFlags68,#$20,L41EE               ; throttle has just closed
         ldaa    #$06
-        brset   <BitFlags66,#$40,L41EE
+        brset   <BitFlags66,#$40,L41EE               ; deceleration (closed throttle, car moving)
         ldaa    #$05
         brclr   <BitFlags65,#$80,L41EE               ; throttle open (off idle)
         ldaa    #$04
-        brclr   <SwitchInputs,#$40,L41EE
+        brclr   <SwitchInputs,#$40,L41EE             ; brake pressed
         ldx     #TABLEc681                           ; Number of steps by which the throttle must be open to change the idle state, curve
         ldaa    <TPSOverMINTHR
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -2743,18 +2743,18 @@ L42D9:
 L42E6:
         staa    >CatWarmupEstimate
 L42E9:
-        brclr   <IPL1,#$02,L42F7
+        brclr   <IPL1,#$02,L42F7                     ; catalyst warm
         cmpa    >LCB73                               ; Catalyst warm-up estimate: value that means cold again
         bcc     L42FF
-        bclr    <IPL1,#$02
+        bclr    <IPL1,#$02                           ; catalyst warm
         bra     L42FF
 
 L42F7:
         cmpa    >LCB71                               ; Catalyst warm-up estimate: value that means warm
         bcs     L42FF
-        bset    <IPL1,#$02
+        bset    <IPL1,#$02                           ; catalyst warm
 L42FF:
-        brset   <IPL1,#$02,L4306
+        brset   <IPL1,#$02,L4306                     ; catalyst warm
         jmp     >L4484
 
 L4306:
@@ -2777,7 +2777,7 @@ L431C:
         bcs     L433F
         bset    $00,x,#$10
         brclr   <BitFlags65,#$10,L433F               ; closed loop (O2 feedback in use)
-        brclr   <BitFlags66,#$10,L4342
+        brclr   <BitFlags66,#$10,L4342               ; open loop forced (enrichment, lean-out)
 L433F:
         jmp     >L4484
 
@@ -2797,7 +2797,7 @@ L4342:
 L4364:
         brset   $00,x,#$01,L4383
         bset    $00,y,#$04
-        bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
+        bset    <OutputDriverBits,#$20               ; secondary air pump output
         ldd     >CatSettleTimer
         addd    #$0001
         beq     L4380

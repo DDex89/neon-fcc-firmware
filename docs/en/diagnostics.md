@@ -26,23 +26,24 @@ calls `DRBFunctionTable[command - $10]`.
 
 | Cmd | Handler | Function | |
 |---|---|---|---|
-| `$10` | `OutputErrorCodes` | Sends the stored fault list (`$001B`-`$0022`, flash codes), `$FE` marks the end | [code] |
-| `$11` | `OutputErrorBits` | Sends fault bitmap bytes | [inferred] |
+| `$10` | `OutputErrorCodes` | Sends the stored fault list (`$001B`-`$0022`, flash codes), then `$FE` and the sum | [code] |
+| `$11` | `OutputErrorBits` | Sends the two faults that are maturing (`FaultMaturingSlot0`, `FaultMaturingSlot1`) | [code] |
 | `$12` | `SetupHiSpeedDataTransfer` | Switches the SCI to 62500 baud for fast logging | [code] |
-| `$13` | `SetupATM` | Starts actuator test *n* (parameter, up to `$40`); refused while the engine runs | [code] |
-| `$14` | `SendDiagnosticDataToSCI` | Sends a live data value by ID (parameter below `$40`) | [code] |
-| `$15` | `SendECUIDToSCI` | Reads one byte at a 16-bit address (including RAM and ROM); EEPROM-range reads are gated by PPROG bit 1 | [code] |
-| `$16` | `SendConstValues` | Constant / EEPROM values; parameter `$80` checks `PPROG` | [inferred] |
-| `$17` | `ClearErrorCodes` | Clears the stored faults and the freeze frame | [code] |
+| `$13` | `SetupATM` | Starts actuator test *n* (parameter, up to `$40`); only with a stopped engine. A number without an output is answered with zero | [code] |
+| `$14` | `SendDiagnosticDataToSCI` | Sends a live data value by ID: below `$40` from the pointer table at $4F39, `$40`-`$4A` from handlers. ID `$10` also starts the minimum idle air mode (throttle closed, no gear engaged) | [code] |
+| `$15` | `SendECUIDToSCI` | Reads one byte at a 16-bit address (including RAM and ROM); `$B600`-`$B7FF` waits until no EEPROM write runs (PPROG bit 1) | [code] |
+| `$16` | `SendConstValues` | Sends four identification bytes and their sum: `$80` part number (from EEPROM when `$B7EF` = `$55`), `$81` and `$82` the other identification groups | [code] |
+| `$17` | `ClearErrorCodes` | Clears the stored faults and the freeze frame; engine stopped, the request must be repeated until `$E0` comes back | [code] |
 | `$18`, `$19`, `$24` | `DRB_Return` | No function | [code] |
 | `$1A` | `SwitchTest` | Sends one of six input or output bytes: switch inputs, `OutputDriverBits`, `$00EE`, … | [code] |
 | `$1B` | `InitByteModeDownload` | Enters byte-mode code download | [code] |
-| `$1C` | `DRB_ResetEMR` | Stores an address for a later write (answers `$E2`); the original name says emission maintenance reminder reset | [inferred] |
+| `$1C` | `DRB_ResetEMR` | Queues one EEPROM write: offset from `$B600`, value. Answers `$E2`, or 0 when a write is pending. The original name says emission maintenance reminder reset | [code] |
 | `$1D`, `$1E` | `DRB_UseRAM…SpecialProgramRoutine` | Writes a byte into RAM at an offset from `$0000` or `$0438` (answers `$E5`) | [code] |
-| `$1F`, `$20` | `DRB_WriteProgramBuffer`, `DRB_RunProgramBuffer` | Builds and checks a block at `$021C` (`DrbRamBuffer`, `$021E` in B559) with a sum; part of the RAM program loader | [inferred] |
-| `$21`, `$22` | `DRB_SetTimingMode`, `DRB_SendWordValue` | Requests a special mode; `$21` answers `$02` (refused) with the throttle open, `$03` when `BitFlags_GearSwitches` bit 3 is set, otherwise `$01` | [code] |
-| `$23` | `DRB_ResetLearnedValues` | Sub-commands `$01`-`$04`, `$0B`, engine stopped only; function not decoded | |
-| `$25` | `DRB_OverrideOutput` | Output override: target 1-4 in `DrbOverrideTarget`, state in `DrbOverrideState`. Target 1 is the output in `$00EE` bit 7, target 3 is the purge solenoid | [code] |
+| `$1F`, `$20` | `DRB_WriteProgramBuffer`, `DRB_RunProgramBuffer` | `$1F` writes a program into RAM at `$021C` (`DrbRamBuffer`, `$021E` in B559); `$20` checks its length and sum, wants `$39` (RTS) as the last byte and runs it | [code] |
+| `$21` | `DRB_SetTimingMode` | Basic timing mode on or off (parameter 0 = off). Answers `$01` accepted, `$02` throttle open, `$03` gear engaged | [code] |
+| `$22` | `DRB_SendWordValue` | Sends a 16-bit value: `$01` engine speed, `$02` injector pulse width, `$03` target idle speed | [code] |
+| `$23` | `DRB_ResetLearnedValues` | Engine stopped only: `$01` clear fault codes, `$02` clear the adaptive fuel cells and cylinder trims, `$03` reset the idle valve position counter, `$04` reset the lowest throttle value, `$0B` clear the learned camshaft offset (EEPROM `$B61D`). Answers `$F0` done, `$02` EEPROM busy, `$01` unknown | [code] |
+| `$25` | `DRB_OverrideOutput` | Output override: target in `DrbOverrideTarget` (1 purge valve, 3 secondary air, 4 EGR; 2 is refused), state in `DrbOverrideState` (0 normal, 1 on, 2 off). Ends by itself after `$AE` passes without a new command | [code] |
 
 ## Actuator tests (command `$13`)
 
@@ -56,18 +57,20 @@ are listed in the [input / output map](io_map.md).
 | `$02` | Ignition coil on OC3 (PA5), single spark | [code] |
 | `$04`, `$05`, `$06`, `$1D` | Injector cylinder 4, 3, 2, 1 (500 µs pulse) | [code] |
 | `$07` | AIS motor, open / close | [code] |
-| `$08` | Radiator fan relay | [code] |
+| `$08` | Radiator fan relay A | [code] |
 | `$09` | A/C clutch relay | [code] |
-| `$0A` | ASD relay (coil outputs forced off) | [inferred] |
-| `$0C` | Speed control servo, vacuum and vent sequence | [code] |
-| `$0D` | Output on `$0400` bit 2, latched by a pulse on `$0402` bit 2 | [code], output unknown |
+| `$0A`, `$40` | ASD relay, cycling / on without cycling (coil outputs forced off with `$0A`) | [code] |
+| `$0B` | EVAP purge valve at 50 % duty; the test number is read by `ControlPurgeSolenoid_MM`, so it does nothing in B4CC | [code] |
+| `$0C` | Speed control servo, vacuum, hold and vent sequence | [code] |
+| `$0D` | Alternator field (`$0400` bit 2 with the strobe `$0402` bit 2) | [code] |
 | `$0E` | Tachometer | [code] |
 | `$0F`, `$17` | TCC / PTU solenoid (`$00EE` bit 5) | [code] |
 | `$10` | EGR solenoid | [code] |
-| `$14` | All solenoids and relays together | [code] |
-| `$15` | Purge solenoid | [inferred] |
+| `$14`, `$18` | All solenoids and relays together, with the idle valve and the alternator field | [code] |
+| `$15` | Secondary air output (`OutputDriverBits` bit 5) | [code] |
 | `$1A`, `$1B` | Speed control solenoids, one at a time | [code] |
-| `$1C` | Clears `OutputDriverBits` bit 4 (fuel pump relay) | [inferred] |
+| `$1C`, `$33` | Fuel pump relay, on without cycling / cycling | [code] |
+| `$2E`, `$2F` | Fan relay A alone / both fan relays | [code] |
 | other | No output | [code] |
 
 ## OBD-II monitors
