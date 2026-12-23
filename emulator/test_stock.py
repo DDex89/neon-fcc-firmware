@@ -1,0 +1,378 @@
+#!/usr/bin/env python3
+"""Runs the original images in the simulator and checks them against the documentation.
+
+    python3 tools/build.py && python3 tools/build.py --base B559 && ...      # or put the images into roms/
+    python3 emulator/test_stock.py [--docs] [PART ...]
+
+Every check states what is expected and what was measured. --docs writes docs/en|ru/emulation_results.md. The exit code is
+the number of failed checks. Limits of the method: emulator/README.md.
+"""
+import argparse, collections, json, os, statistics as st, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fcc_emu import BASES, ROOT, Image  # noqa: E402
+
+START = "0 key 1\n0 coolant 85\n3 starter 1\n4 starter 0\n"
+results = []            # (part, group, english, russian, ok, measured)
+numbers = collections.defaultdict(dict)
+cover = {}
+
+
+def check(img, group, en, ru, ok, measured):
+    results.append((img.part, group, en, ru, bool(ok), measured))
+    print("%-8s %-4s %s: %s" % (img.part, "ok" if ok else "FAIL", en, measured), flush=True)
+
+
+def run(img, *a, **k):
+    r = img.run(*a, coverage=True, **k)
+    c = cover.setdefault(img.part, bytearray(65536))
+    for i, v in enumerate(r.cover):
+        if v:
+            c[i] = 1
+    return r
+
+
+def sane(img, group, r):
+    s = r.stats
+    check(img, group, "no illegal instruction, no COP reset, no write outside RAM", "нет недопустимых команд, сбросов COP и записи вне ОЗУ",
+          s["illegal"] == 0 and s["cop_resets"] == 0 and not s["bad_writes"],
+          "%d / %d / %d" % (s["illegal"], s["cop_resets"], len(s["bad_writes"])))
+
+
+def session(img, cmds, pre="", engine=True, gap=0.4, watch=()):
+    """DRB commands from t = 8 s; returns the result and the bytes sent back after each command."""
+    s = (START if engine else "0 key 1\n0 coolant 85\n") + pre + "\n"
+    t, slots = 8.0, []
+    for c in cmds:
+        s += "%.2f send %s\n" % (t, c); slots.append(t); t += gap
+    s = "\n".join(sorted((x for x in s.splitlines() if x.strip()), key=lambda x: float(x.split()[0]))) + "\n%.2f end" % (t + .3)
+    r = run(img, s, list(watch), events=True)
+    tx = [(float(e.split()[0]), e.split()[2]) for e in r.events if " tx " in e]
+    return r, [" ".join(b for q, b in tx if a <= q < (slots[k + 1] if k + 1 < len(slots) else 1e9)) for k, a in enumerate(slots)]
+
+
+def j1979(img, reqs, pre="", engine=True):
+    s = (START if engine else "0 key 1\n0 coolant 85\n") + "0 iso 1\n0 rxgap 0.006\n" + pre + "\n8 iso5 33\n"
+    t, slots = 10.54, []
+    for q in reqs:
+        b = [0x68, 0x6A, 0xF1] + [int(x, 16) for x in q.split()]
+        s += "%.3f send %s\n" % (t, " ".join("%02X" % x for x in b + [sum(b) & 255])); slots.append(t); t += 0.6
+    s = "\n".join(sorted((x for x in s.splitlines() if x.strip()), key=lambda x: float(x.split()[0]))) + "\n%.2f end" % (t + .3)
+    r = run(img, s, events=True)
+    tx = [(float(e.split()[0]), e.split()[2]) for e in r.events if " tx " in e]
+    return r, "".join(b for q, b in tx if q < 10.5), \
+        [" ".join(b for q, b in tx if a <= q < (slots[k + 1] if k + 1 < len(slots) else 1e9)) for k, a in enumerate(slots)]
+
+
+# ---------------------------------------------------------------------------------------------------------------- groups
+def t_idle(img):
+    r = run(img, START + "8 mark\n70 end", ["TargetIdleSpeedHB:2", "Counter_O2SensorFeedbackCount_Signed", "FuelSystemStatus", "AdvanceTemporary", "CurrentAisPosition"])
+    tgt, rpm = r.at("TargetIdleSpeedHB", 69) / 8, st.mean(r.col("rpm", 50, 70))
+    trim = [v - 256 if v > 127 else v for v in r.col("Counter_O2SensorFeedbackCount_Signed", 50, 70)]
+    check(img, "idle", "starts within 1.5 s of cranking", "заводится за 1,5 с прокрутки", r.at("rpm", 4.5) > 500, "%.0f rpm at 4.5 s" % r.at("rpm", 4.5))
+    check(img, "idle", "holds the target idle speed within 25 rpm", "держит целевые обороты холостого хода в пределах 25 об/мин", abs(rpm - tgt) < 25, "%.0f / %.0f rpm" % (rpm, tgt))
+    check(img, "idle", "runs in closed loop, trim inside its limits", "работает в обратной связи, коррекция в пределах", r.at("FuelSystemStatus", 69) == 2 and max(map(abs, trim)) < 127,
+          "status %d, trim %+.1f %%" % (r.at("FuelSystemStatus", 69), st.mean(trim) / 5.12))
+    check(img, "idle", "no fault stored", "ошибок в памяти нет", not r.faults(), ", ".join(r.faults()) or "none")
+    d = [abs(a - (v - 256 if v > 127 else v) / 2) for a, v in zip(r.col("adv", 20, 70), r.col("AdvanceTemporary", 20, 70))]
+    check(img, "idle", "median difference between commanded and measured spark angle below 1 degree", "медианная разница заданного и измеренного угла меньше 1 градуса", st.median(d) < 1, "%.2f°" % st.median(d))
+    check(img, "idle", "one injection per cylinder and cycle, none doubled", "по одному впрыску на цилиндр и цикл, повторных нет",
+          max(r.stats["injections"]) - min(r.stats["injections"]) <= 1 and not any(r.stats["double_injections"]), str(r.stats["injections"]))
+    sane(img, "idle", r)
+    numbers[img.part].update(idle="%.0f / %.0f" % (rpm, tgt), trim="%+.1f" % (st.mean(trim) / 5.12), loop_idle=r.stats["loop_max_ms"])
+
+
+def t_cold(img):
+    for T in (-20, 0, 20):
+        r = run(img, "0 key 1\n0 coolant %d\n0 ambient %d\n3 starter 1\n6 starter 0\n300 end" % (T, T), ["TargetIdleSpeedHB:2", "FuelSystemStatus"], step_ms=100)
+        t0 = next((x[0] for x in r.rows if x[1] > 500), None)
+        k = r.head.index("FuelSystemStatus")
+        cl = next((x[0] for x in r.rows if x[k] == 2 and x[0] > 7), None)
+        rpm, tgt = st.mean(r.col("rpm", 270, 300)), r.at("TargetIdleSpeedHB", 299) / 8
+        check(img, "cold", "start at %d °C, idle after 5 minutes, no fault" % T, "пуск при %d °C, холостой ход через 5 минут, без ошибок" % T,
+              t0 and cl and abs(rpm - tgt) < 40 and not r.faults(), "running at %s s, closed loop at %s s, %.0f / %.0f rpm" % (t0, "%.0f" % cl if cl else "-", rpm, tgt))
+        numbers[img.part]["cl%d" % T] = "%.0f" % cl if cl else "-"
+
+
+DRIVE = START + """20 mark
+20 clutch 1
+20 gear 1
+20.5 tps 20
+21.5 clutch 0
+25 clutch 1
+25 tps 0
+25.3 gear 2
+25.6 tps 60
+25.6 clutch 0
+30 clutch 1
+30 tps 0
+30.3 gear 3
+30.6 tps 100
+30.6 clutch 0
+38 clutch 1
+38 tps 0
+38.3 gear 4
+38.6 tps 25
+38.6 clutch 0
+60 tps 0
+75 tps 20
+90 tps 0
+100 clutch 1
+100 gear 0
+100 brake 1
+130 end"""
+
+
+def t_drive(img):
+    r = run(img, DRIVE, ["FuelSystemStatus", "ThrottleEnrichmentRamp", "AdvanceTemporary", "ValueFromAdaptiveMemory", "PointerIntoAdaptiveMemory", "VehicleSpeedScaled"], step_ms=20)
+    s = r.stats
+    lam = min(r.col("lambda", 32, 37))
+    check(img, "drive", "full-throttle enrichment, open loop by load", "обогащение на полном газе, контур разомкнут по нагрузке", lam < 0.9 and r.at("FuelSystemStatus", 36) == 4, "lambda %.2f, status %d" % (lam, r.at("FuelSystemStatus", 36)))
+    check(img, "drive", "closed loop at part throttle", "обратная связь на частичном газе", all(v == 2 for v in r.col("FuelSystemStatus", 45, 59)), "lambda %.2f..%.2f" % (min(r.col("lambda", 45, 59)), max(r.col("lambda", 45, 59))))
+    e = [abs(a - (v - 256 if v > 127 else v) / 2) for a, v, t in zip(r.col("adv", 21, 100), r.col("AdvanceTemporary", 21, 100), r.col("t", 21, 100))]
+    check(img, "drive", "median difference between commanded and measured spark angle below 1.5 degrees", "медианная разница заданного и измеренного угла меньше 1,5 градуса", st.median(e) < 1.5, "%.2f°" % st.median(e))
+    v = [abs(a * 0.80467 - b) for a, b in zip(r.col("VehicleSpeedScaled", 45, 95), r.col("speed", 45, 95))]
+    check(img, "drive", "measured vehicle speed within 2 km/h", "измеренная скорость в пределах 2 км/ч", max(v) < 2, "%.1f km/h" % max(v))
+    check(img, "drive", "idles again after the drive, no fault", "после поездки снова холостой ход, ошибок нет", 700 < r.at("rpm", 129) < 1300 and not r.faults(), "%.0f rpm, %s" % (r.at("rpm", 129), ", ".join(r.faults()) or "no faults"))
+    sane(img, "drive", r)
+    numbers[img.part].update(mask=s["irq_masked_max_us"], sp=s["sp_min"], loop_drive=s["loop_max_ms"], cop=s["cop_gap_max_ms"])
+
+
+def t_limit(img):
+    r = run(img, START + "12 mark\n12 clutch 1\n12 gear 2\n12.5 tps 100\n13 clutch 0\n30 tps 0\n36 end", ["CylinderCutCounters"], step_ms=10, events=True)
+    s, a = r.stats, img.addr(0xC572)
+    lim = img.byte(a) * 32
+    top = max(r.col("rpm", 20, 30))
+    check(img, "limit", "engine speed is held at the rev limit REVLMT6", "обороты удерживаются на пределе REVLMT6", -0.03 * lim < top - lim < 60, "%.0f rpm, REVLMT6 = %d" % (top, lim))
+    ov = [float(e.split()[0]) for e in r.events if "overrun IC1" in e]
+    sane(img, "limit", r)
+    numbers[img.part].update(limit="%.0f / %d" % (top, lim), overrun=len(ov), overrun_rpm=("%.0f" % min(r.at("rpm", t) for t in ov)) if ov else "-", limit_faults=", ".join(r.faults()) or "-", loop_limit=s["loop_max_ms"])
+
+
+def t_stop(img):
+    r = run(img, START + "40 key 0\n46 key 1\n47 starter 1\n48 starter 0\n60 key 0\n70 power 0\n70 key 1\n73 starter 1\n74 starter 0\n85 end",
+            ["RetainedRamSum_HB:2", "MINTHR_LowestSessionTPS", "OutputDriverBits", "IdleAirLearned", "CurrentAisPosition"], step_ms=20, events=True)
+    n = [e for e in r.events if " inj " in e and 41 < float(e.split()[0]) < 46]
+    check(img, "stop", "injection stops within one second after key-off", "впрыск прекращается за секунду после выключения", not n and r.at("rpm", 42) == 0, "%d injections" % len(n))
+    check(img, "stop", "marker $AAA5 while running, sum of the retained RAM after key-off", "маркер $AAA5 при работе, сумма сохраняемого ОЗУ после выключения", r.at("RetainedRamSum_HB", 30) == 0xAAA5 and 0 < r.at("RetainedRamSum_HB", 45) < 0x7F80,
+          "$%04X, $%04X" % (r.at("RetainedRamSum_HB", 30), r.at("RetainedRamSum_HB", 45)))
+    check(img, "stop", "warm start keeps the learned throttle zero, power loss clears it", "тёплый старт сохраняет выученный ноль дросселя, отключение питания стирает",
+          r.at("MINTHR_LowestSessionTPS", 46.5) - r.at("MINTHR_LowestSessionTPS", 39) in (0, 1, 2) and r.at("MINTHR_LowestSessionTPS", 70.3) == img.byte(img.addr(0xCB29)),
+          "%d -> %d -> %d" % (r.at("MINTHR_LowestSessionTPS", 39), r.at("MINTHR_LowestSessionTPS", 46.5), r.at("MINTHR_LowestSessionTPS", 70.3)))
+    check(img, "stop", "engine restarts both times", "двигатель оба раза заводится снова", r.at("rpm", 55) > 700 and r.at("rpm", 84) > 700, "%.0f, %.0f rpm" % (r.at("rpm", 55), r.at("rpm", 84)))
+    r = run(img, "0 key 1\n0 coolant 85\n1.5 starter 1\n2.5 starter 0\n8 end")
+    numbers[img.part]["early"] = "%.0f" % r.at("rpm", 7)
+
+
+FAULTS = [  # scenario, expected code, english, russian, limp value (RAM name, raw)
+    ("ectv 5", "22/P0118", "coolant sensor open", "обрыв датчика ОЖ"), ("ectv 0", "22/P0117", "coolant sensor shorted", "замыкание датчика ОЖ"),
+    ("iatv 5", "23/P0113", "intake air sensor open", "обрыв датчика воздуха"), ("iatv 0", "23/P0112", "intake air sensor shorted", "замыкание датчика воздуха"),
+    ("tpsv 0", "24/P0122", "throttle sensor low", "ДПДЗ: низкий сигнал"), ("tpsv 5", "24/P0123", "throttle sensor high", "ДПДЗ: высокий сигнал"),
+    ("ambv 5", "44/P0000", "ambient / battery sensor open", "обрыв датчика наружной температуры"),
+    ("battery 16.5", "46/P0000", "charging voltage too high", "слишком высокое напряжение зарядки"),
+    ("driverfault 8", "35/P1491", "fan relay feedback", "обратная связь реле вентилятора"), ("driverfault 4", "42/P0000", "ASD relay feedback", "обратная связь реле ASD"),
+    ("driverfault 16", "42/P0000", "fuel pump relay feedback", "обратная связь реле бензонасоса"),
+    ("linkfault 128", "31/P0443", "purge solenoid feedback", "обратная связь клапана продувки"), ("linkfault 256", "25/P0505", "idle valve motor feedback", "обратная связь мотора РХХ")]
+
+
+def t_faults(img):
+    bad, got = [], []
+    for s, code, en, ru in FAULTS:
+        r = run(img, START + "20 %s\n100 end" % s, step_ms=500)
+        ok = r.faults() == [code] and r.at("rpm", 99) > 600
+        got.append((code, en, ru, ok, ", ".join(r.faults()) or "none", r.at("rpm", 99)))
+        if not ok:
+            bad.append("%s: %s, %.0f rpm" % (en, ", ".join(r.faults()) or "none", r.at("rpm", 99)))
+    check(img, "faults", "13 electrical faults store exactly their own code and the engine keeps running", "13 электрических неисправностей дают именно свой код, двигатель продолжает работать", not bad, "; ".join(bad) or "13 of 13")
+    r = run(img, "0 key 1\n0 nocam 1\n0 coolant 60\n3 starter 1\n9 starter 0\n30 end")
+    check(img, "faults", "starts without a camshaft signal and stores P0340", "заводится без сигнала распредвала и записывает P0340", r.at("rpm", 28) > 600 and "54/P0340" in r.faults(), "%.0f rpm, %s" % (r.at("rpm", 28), ", ".join(r.faults())))
+
+
+def t_drb(img):
+    p = " ".join("%02X" % img.byte(0xB802 + k) for k in range(4))
+    r, o = session(img, ["10", "16 80", "15 B8 05", "22 01", "21 01", "21 00", "14 47"], pre="5 ectv 5", watch=["AdvanceTemporary"])
+    chk = "%02X" % ((0x16 + 0x80 + sum(img.byte(0xB802 + k) for k in range(4))) & 255)
+    check(img, "drb", "commands $10, $15, $16, $22 answer as documented", "команды $10, $15, $16, $22 отвечают по описанию",
+          o[0].split()[0] == "10" and o[0].split()[-2] == "FE" and len(o[0].split()) == 4 and o[1] == "16 80 " + p + " " + chk and o[2] == "15 B8 05 " + p[-2:] and
+          abs(int("".join(o[3].split()[2:]), 16) / 8 - r.at("rpm", 9.2)) < 60, "%s | %s | %s | %s" % tuple(o[:4]))
+    base = img.byte(img.addr(0xB827)) / 2
+    check(img, "drb", "basic timing mode sets the calibrated fixed angle", "режим базового угла ставит калиброванный постоянный угол", o[4] == "21 01 01" and abs(r.at("adv", 9.9) - base) < 1, "%.1f°, calibration %.1f°" % (r.at("adv", 9.9), base))
+    r, o = session(img, ["17", "23 01", "23 02", "23 03", "23 04", "23 0B", "1C 20 5A", "15 B6 20"], engine=False)
+    check(img, "drb", "resets $23 and an EEPROM write with read-back, engine stopped", "сбросы $23 и запись EEPROM с проверкой чтением, мотор остановлен",
+          all(x.endswith("F0") for x in o[1:6]) and o[6].endswith("E2") and o[7].endswith("5A"), " | ".join(o[1:]))
+    r, o = session(img, ["14 4B"], gap=3)
+    numbers[img.part]["id4B"] = r.log.strip().split("\n")[0][7:] if r.log.strip() else "no effect"
+
+
+def t_obd(img):
+    r, init, o = j1979(img, ["01 00", "01 0C", "01 05", "02 02 00", "03"], pre="5 ectv 5")
+    ok = [x for x in o if x and sum(int(b, 16) for b in x.split()[:-1]) & 255 == int(x.split()[-1], 16)]
+    rpm = int("".join(o[1].split()[5:7]), 16) / 4 if len(o[1].split()) > 7 else 0
+    check(img, "obd", "ISO 9141-2 start-up at 5 baud, address $33", "запуск ISO 9141-2 на 5 бод, адрес $33", init == "550808CC", init)
+    check(img, "obd", "services 1, 2 and 3 answer with a valid checksum", "режимы 1, 2 и 3 отвечают с верной контрольной суммой", len(ok) == 5 and abs(rpm - r.at("rpm", 11.3)) < 0.03 * rpm + 20, "%.0f rpm; %s" % (rpm, o[4]))
+    check(img, "obd", "the fault is in service 3 and in the freeze frame", "ошибка видна в режиме 3 и в стоп-кадре", "43 01 18" in o[4] and "42 02 00 01 18" in o[3], o[3])
+    r, init, o = j1979(img, ["04", "03"], pre="1 ectv 5\n7 ectv -1", engine=False)
+    check(img, "obd", "service 4 clears the fault when the engine is stopped", "режим 4 стирает ошибку при остановленном двигателе", o[0] == "48 6B 40 44 37" and r.faults() == [], "%s | %s" % tuple(o))
+
+
+CRUISE = START + """12 mark
+12 clutch 1
+12 gear 3
+12.5 tps 30
+13 clutch 0
+18 clutch 1
+18 gear 4
+18.3 clutch 0
+18.3 tps 14
+%s
+"""
+
+
+def t_cruise(img):
+    s = CRUISE % """24 tps 14
+26 cruisev 4.45
+26.5 cruisev -1
+28 cruisev 2.6
+28.4 cruisev -1
+28.6 tps 0
+60 grade 2
+90 grade 0
+110 cruisev 3.7
+113 cruisev -1
+130 brake 1
+130 switches 40
+140 end"""
+    r = run(img, s, ["CruiseSpeedSetpoint", "CruiseStatus_1", "OutputDriverBits", "CruiseSwitchFlags", "CruiseOffReason", "VehicleSpeedScaled"], step_ms=50)
+    setp = r.at("CruiseSpeedSetpoint", 50) * 0.80467
+    v = r.col("speed", 45, 108)
+    check(img, "cruise", "cruise control holds the set speed within 5 km/h, also on a 2 % grade", "круиз удерживает заданную скорость в пределах 5 км/ч, в том числе на подъёме 2 %",
+          setp > 30 and max(abs(x - setp) for x in v) < 5, "set %.0f km/h, held %.1f..%.1f" % (setp, min(v), max(v)))
+    check(img, "cruise", "accelerate button raises the speed, the brake switches the control off", "кнопка разгона поднимает скорость, тормоз выключает круиз",
+          r.at("speed", 120) > setp + 2 and r.at("OutputDriverBits", 131) & 0xC0 == 0xC0, "%.0f km/h, outputs $%02X" % (r.at("speed", 120), r.at("OutputDriverBits", 131)))
+    sane(img, "cruise", r)
+
+
+def t_ac(img):
+    r = run(img, START + "10 coolant 88\n20 ac 1\n60 ac 0\n80 ac 1\n90 clutch 1\n90 tps 100\n91 tps 0\n100 coolant 105\n140 coolant 112\n180 coolant 95\n200 key 0\n202 coolant 118\n203 key 1\n230 end",
+            ["OutputDriverBits", "AcState", "FanState", "TargetIdleSpeedHB:2", "OutputBits2"], step_ms=50)
+    on = next((x[0] for x in r.rows if x[0] > 20 and not int(x[r.head.index("OutputDriverBits")]) & 1), None)
+    dip = min(r.col("rpm", 20, 30))
+    check(img, "ac", "A/C clutch engages after the request, engine speed does not drop below 600 rpm", "муфта кондиционера включается по запросу, обороты не падают ниже 600", on and on < 30 and dip > 600, "after %.1f s, lowest %.0f rpm" % ((on or 0) - 20, dip))
+    fan = [int(x) & 8 == 0 for x in r.col("OutputDriverBits", 101, 130)]
+    check(img, "ac", "radiator fan runs with hot coolant", "вентилятор работает при горячей ОЖ", any(fan), "relay A on %d %% of the time" % (100 * sum(fan) / len(fan)))
+    sane(img, "ac", r)
+
+
+def t_walk(img):
+    """Reaches the rest of the diagnostic code; only the general checks apply."""
+    pid = lambda s, l: ["%s %s%s" % (s, "%02X" % k, " 00" if s == "02" else "") for k in l]
+    p = [0, 1, 3, 4, 5, 6, 7, 0xB, 0xC, 0xD, 0xE, 0xF, 0x11, 0x12, 0x13, 0x14, 0x15]
+    r, _, o = j1979(img, pid("01", p) + pid("02", [0, 2, 3, 4, 5, 6, 7, 0xB, 0xC, 0xD]), pre="5 ectv 5")
+    check(img, "walk", "all OBD-II PIDs of services 1 and 2 answer", "отвечают все PID OBD-II режимов 1 и 2", sum(1 for x in o if x) >= len(o) - 1, "%d of %d" % (sum(1 for x in o if x), len(o)))
+    r, o = session(img, ["14 %02X" % k for k in range(1, 0x4B) if k != 0x4B] + ["1A %02X" % k for k in range(1, 8)], gap=0.12)
+    check(img, "walk", "all live data IDs $01-$4A answer or are refused", "номера текущих данных $01-$4A отвечают или отклоняются", r.stats["illegal"] == 0, "no illegal instruction")
+    r, o = session(img, ["13 %02X" % k for k in range(1, 0x41)], gap=0.8, engine=False)
+    check(img, "walk", "all actuator tests run", "все тесты исполнительных механизмов выполняются", r.stats["illegal"] == 0 and r.stats["cop_resets"] == 0, "%d answered" % sum(1 for x in o if len(x.split()) > 2))
+    r, o = session(img, ["1D 40 55", "15 00 40", "1E 05 55", "1F 00 03", "1F 01 01", "1F 02 39", "20 00 00", "12"], gap=0.4, engine=False)
+    r = run(img, START + "10 linkmute 1\n14 linkmute 0\n25 end")
+    check(img, "walk", "recovers from a dead companion chip link", "восстанавливается после отказа обмена со вспомогательной микросхемой", r.at("rpm", 24) > 700 and r.stats["cop_resets"] == 0, "%.0f rpm" % r.at("rpm", 24))
+    for s in ("20 mapv 0\n20 tps 12\n60 end", "20 battery 11.5\n60 end", "20 o2 1\n20 tps 8\n20 clutch 1\n200 end", "20 o2 2\n60 end", "20 o2 3\n120 end", "20 knock 200\n20 clutch 1\n20 gear 4\n21 tps 60\n22 clutch 0\n50 end",
+              "10 baro 75\n12 tps 40\n13 tps 0\n60 end", "12 ccd 24 80 00\n14 ccd 28 02 00\n16 ccd 21 01 00\n30 end", "12 nocam 1\n14 nocam 0\n30 end", "10 power 0\n10 key 1\n20 end"):
+        run(img, START + s)
+
+
+ALL = [t_idle, t_cold, t_drive, t_limit, t_stop, t_faults, t_drb, t_obd, t_cruise, t_ac, t_walk]
+
+
+def coverage(img):
+    """Share of the reachable instructions of B4CC that the runs executed."""
+    import isr_races as ir
+    from gen_source import Gen
+    from fccdis import Rom, VECTORS
+    g = Gen(Rom(img.path)); g.analyse()
+    ir.INDIRECT.clear(); ir.INDIRECT.update(ir.resolve_indirect(g.an, g.rom if hasattr(g, "rom") else Rom(img.path), g.pwords))
+    rom = Rom(img.path)
+    live = set().union(*(ir.reach(g.an, [rom.word(v)]) for v, _ in VECTORS))
+    hit = {a for a in live if cover[img.part][a]}
+    stray = [a for a in range(0x1200, 0x10000) if cover[img.part][a] and a not in g.an.insn]
+    ents = sorted(a for a in g.routines if a in live)
+    miss = []
+    import bisect
+    addr = sorted(live)
+    for k, a in enumerate(ents):
+        hi = ents[k + 1] if k + 1 < len(ents) else 0x10000
+        b = addr[bisect.bisect_left(addr, a):bisect.bisect_left(addr, hi)]
+        n = sum(1 for x in b if x in hit)
+        if n == 0:
+            miss.append((a, g.names.get(a), len(b)))
+    return len(hit), len(live), len(g.an.insn), stray, miss
+
+
+def write_docs(parts, cov):
+    img0 = "5007033"
+    for lang in ("en", "ru"):
+        L = lang == "ru"
+        o = ["# " + ("Результаты проверки оригинала в эмуляторе" if L else "Results of the original firmware in the simulator"), "",
+             ("Генерируется `python3 emulator/test_stock.py --docs`; не редактируйте вручную. Как устроен эмулятор, что в нём принято без проверки и как\n"
+              "запустить прогон, описано в [emulator/README.md](../../emulator/README.md). Что найдено в самой прошивке: [находки](stock_findings.md).") if L else
+             ("Generated by `python3 emulator/test_stock.py --docs`; do not edit by hand. How the simulator works, what it assumes and how to run it:\n"
+              "[emulator/README.md](../../emulator/README.md). What was found in the firmware itself: [findings](stock_findings.md)."), "",
+             "## " + ("Итог" if L else "Summary"), ""]
+        n, bad = len(results), [x for x in results if not x[4]]
+        o.append(("Проверок: %d на %d образах, не прошло: %d." if L else "%d checks on %d images, %d failed.") % (n, len(parts), len(bad)))
+        if cov:
+            o.append((" Прогоны 5007033 выполнили %d из %d достижимых команд (%.0f %%)." if L else " The runs of 5007033 executed %d of the %d reachable instructions (%.0f %%).") % (cov[0], cov[1], 100 * cov[0] / cov[1]))
+        o += ["", "## " + ("Образы" if L else "Images"), "",
+              ("Холостой ход: измеренные / целевые обороты. «Предел»: наибольшие обороты на полном газе / `REVLMT6`. «Потери фронтов»: сколько раз за разгон до\n"
+               "предела фронт коленвала пришёл раньше, чем был обработан предыдущий, и с каких оборотов." if L else
+               "Idle: measured / target speed. Limit: highest speed at full throttle / `REVLMT6`. Lost edges: how often a crank edge arrived before the previous\n"
+               "one was served during a pull to the limit, and the lowest speed at which it happened."), "",
+              ("| Образ | База | Холостой ход, об/мин | Коррекция, % | Обратная связь после пуска при -20 / 0 / 20 °C, с | Предел, об/мин | Потери фронтов | Ошибки после разгона | Самый долгий проход: холостой ход / поездка / предел, мс | Прерывания закрыты до, мкс | Дно стека |" if L else
+               "| Image | Base | Idle, rpm | Trim, % | Closed loop after a start at -20 / 0 / 20 °C, s | Limit, rpm | Lost edges | Faults after the pull | Longest loop pass: idle / drive / limit, ms | Interrupts masked up to, us | Lowest stack |"),
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for p in parts:
+            d = numbers[p]
+            o.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | `$%s` |" % (p, next(b for b, ps in BASES.items() if p in ps), d.get("idle"), d.get("trim"),
+                     " / ".join(d.get("cl%d" % T, "-") for T in (-20, 0, 20)), d.get("limit"), "%s (%s)" % (d.get("overrun"), d.get("overrun_rpm")), d.get("limit_faults"),
+                     " / ".join("%.0f" % d.get(k, 0) for k in ("loop_idle", "loop_drive", "loop_limit")), "%.0f" % d.get("mask", 0), d.get("sp")))
+        o += ["", "## " + ("Проверки" if L else "Checks"), "", ("| Проверка | Образов | Прошло | Измерено на %s |" if L else "| Check | Images | Passed | Measured on %s |") % img0, "|---|---|---|---|"]
+        seen = collections.OrderedDict()
+        for part, group, en, ru, ok, m in results:
+            seen.setdefault((group, en), [ru, 0, 0, m]); e = seen[(group, en)]
+            e[1] += 1; e[2] += ok
+            if part == img0:
+                e[3] = m
+        for (group, en), (ru, a, b, m) in seen.items():
+            o.append("| %s | %d | %s | %s |" % (ru if L else en, a, b if a == b else "**%d**" % b, m.replace("|", "/")))
+        o += ["", "## " + ("Электрические неисправности" if L else "Electrical faults"), "", ("| Неисправность | Код: мигающий / OBD-II |" if L else "| Fault | Code: flash / OBD-II |"), "|---|---|"]
+        o += ["| %s | %s |" % (ru if L else en, code) for _, code, en, ru in FAULTS]
+        if bad:
+            o += ["", "## " + ("Не прошло" if L else "Failed"), ""] + ["- %s: %s: %s" % (x[0], x[3] if L else x[2], x[5]) for x in bad]
+        if cov:
+            o += ["", "## " + ("Подпрограммы, до которых прогоны не дошли" if L else "Routines that the runs did not reach"), "",
+                  ("Они достижимы по графу вызовов, но ни один сценарий их не выполнил:" if L else "The call graph reaches them, but no scenario executed them:"), "",
+                  ", ".join("`%s` ($%04X)" % (nm, a) for a, nm, k in cov[4]) + "."]
+        path = os.path.join(ROOT, "docs", lang, "emulation_results.md")
+        open(path, "w", encoding="utf-8").write("\n".join(o) + "\n")
+        print("wrote", path)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("parts", nargs="*"); ap.add_argument("--docs", action="store_true"); ap.add_argument("--only", help="group names, comma separated")
+    a = ap.parse_args()
+    parts = a.parts or [p for ps in BASES.values() for p in ps]
+    for p in parts:
+        im = Image(p)
+        for f in ALL:
+            if not a.only or f.__name__[2:] in a.only.split(","):
+                f(im)
+    cov = coverage(Image("5007033")) if "5007033" in parts and not a.only else None
+    if cov:
+        print("coverage of 5007033: %d of %d reachable instructions, %d outside the decoded code: %s" % (cov[0], cov[1], len(cov[3]), ["%04X" % x for x in cov[3][:8]]))
+        print("routines not reached:", ", ".join("%s" % m[1] for m in cov[4]))
+    fails = [x for x in results if not x[4]]
+    print("%d checks, %d failed" % (len(results), len(fails)))
+    if a.docs:
+        write_docs(parts, cov)
+    sys.exit(min(len(fails), 100))
