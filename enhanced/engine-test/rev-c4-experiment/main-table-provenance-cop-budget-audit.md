@@ -52,7 +52,7 @@ Largest call upper envelopes:
 72F8 3888; 5F3B 3775; 58A1 3391; E4F7 3224; 6632 2958;
 1A1F 2752; 5E95 2004 E cycles.
 Subloop F remains 994..13196 cycles (0.497..6.598ms) conditional;
-BYTE00/sensor/trap, scratch and IRQ mask qualification open.
+TrapCause/sensor/trap, scratch and IRQ mask qualification open.
 
 ## COP CPU intervals
 audit_main_cop_cpu_budget.mjs

@@ -121,7 +121,7 @@ Next: SubLoop C I-state witness/HPRIO acceptance; reset/retained/shutdown delta;
 
 ### FCC-stock/S01/CRANK-SOURCE-12 — 2026-12-04
 
-[Primary source evidence](https://github.com/DDex89/ECU-Test-Bench/blob/3c1beaae5bb73fbd2dbb4929c36680cdd3ab4ac1/profiles/FCC_STOCK_S01_CRANK_SOURCE.md) (private bench repository): four stock families, 181 identical normalized lines each (724 total), CODE8059_MM through selected L8182 publication span; local SEI/check/publication/CLI distinction from selected CCD/DRB windows. Static only, no new execution or defect count. Calibration and continuous caller/IRQ reachability remain open. F04 only; F01–F03 unchanged. Reuse existing 630 fixtures. No firmware/calibration/XDF/CI/hardware changes.
+[Primary source evidence](https://github.com/DDex89/ECU-Test-Bench/blob/3c1beaae5bb73fbd2dbb4929c36680cdd3ab4ac1/profiles/FCC_STOCK_S01_CRANK_SOURCE.md) (private bench repository): four stock families, 181 identical normalized lines each (724 total), CheckCamCrankAlignment_SM through selected L8182 publication span; local SEI/check/publication/CLI distinction from selected CCD/DRB windows. Static only, no new execution or defect count. Calibration and continuous caller/IRQ reachability remain open. F04 only; F01–F03 unchanged. Reuse existing 630 fixtures. No firmware/calibration/XDF/CI/hardware changes.
 
 ### FCC-stock/S01/CRANK-PUBLISH-13 — 2026-12-04
 

@@ -25,13 +25,13 @@ DRBFunctionTable:
         dc.w    DRB_ResetEMR
         dc.w    DRB_UseRAMForSpecialProgramRoutine
         dc.w    DRB_UseRAM2ForSpecialProgramRoutine
-        dc.w    L52E9
-        dc.w    L5312
+        dc.w    DRB_WriteProgramBuffer
+        dc.w    DRB_RunProgramBuffer
         dc.w    DRB_Special1
         dc.w    DRB_Special2
-        dc.w    L53AB
+        dc.w    DRB_ResetLearnedValues
         dc.w    DRB_Return
-        dc.w    L54E4
+        dc.w    DRB_OverrideOutput
 
 DRBSerialToggles:
         dc.b    $20,$20,$30,$20,$00,$20,$20,$20
@@ -40,7 +40,7 @@ DRBSerialToggles:
 
 ATMFunctionTable:
         dc.w    ATM_IgnitionCoil1
-        dc.w    ATM_SerialOut_56AA
+        dc.w    ATM_IgnitionCoil2
         dc.w    ATM_SerialOut
         dc.w    ATM_InjBank1
         dc.w    ATM_InjBank2
@@ -49,12 +49,12 @@ ATMFunctionTable:
         dc.w    ATM_FanRelay
         dc.w    ATM_ACClutchRelay
         dc.w    ATM_ASDRelay
-        dc.w    ATM_PurgeSolenoid_5619
+        dc.w    ATM_Nothing
         dc.w    ATM_SCServoSolenoid
-        dc.w    L5653
+        dc.w    ATM_GeneratorField
         dc.w    ATM_Tachometer
         dc.w    ATM_PTUIndicator
-        dc.w    L55CA
+        dc.w    ATM_EgrSolenoid
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
@@ -64,10 +64,10 @@ ATMFunctionTable:
         dc.w    ATM_PTUIndicator
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
-        dc.w    L55FF
-        dc.w    ATM_InjBank4
+        dc.w    ATM_SCSolenoid_Bit6
+        dc.w    ATM_SCSolenoid_Bit7
         dc.w    L55BA
-        dc.w    L56D6
+        dc.w    ATM_InjBank4
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
@@ -84,12 +84,12 @@ ATMFunctionTable:
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
-        dc.w    L555A
-        dc.w    L5567
+        dc.w    ATM_FanRelayA_Only
+        dc.w    ATM_FanRelaysAB
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
-        dc.w    L55A5
+        dc.w    ATM_FuelPumpRelay
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
@@ -125,22 +125,22 @@ L4F97:
         dc.b    $01,$6F
 
 RealTimeDataTable:
-        dc.w    L52A7
-        dc.w    L52AB
-        dc.w    L52AF
-        dc.w    L52B3
+        dc.w    SwitchTest1_SwitchInputs
+        dc.w    SwitchTest2_OutputDrivers
+        dc.w    SwitchTest3_OutputBits2
+        dc.w    SwitchTest4_Port400
         dc.w    DRB_Return
-        dc.w    L52B8
-        dc.w    L5146
+        dc.w    SwitchTest5_CruiseSwitches
+        dc.w    SCI_ReadAdcPE0
         dc.w    SCI_Speed
         dc.w    SCI_O2SensorVolts
-        dc.w    L511F
-        dc.w    L511F
+        dc.w    DrbStream_Stop
+        dc.w    DrbStream_Stop
         dc.w    SCI_ManifoldVacuum
         dc.w    SCI_TPSOverMin
         dc.w    SCI_Advance
-        dc.w    L511F
-        dc.w    L511F
+        dc.w    DrbStream_Stop
+        dc.w    DrbStream_Stop
         dc.w    SCI_DSO2SensorVolts
 
 ;---------------------------------------------------------------------------------------------------
@@ -158,7 +158,7 @@ RealTimeDataTable:
 ;---------------------------------------------------------------------------------------------------
 DRBIISerialCommunications_MM:
         jsr     >AltSerialComsRoutine
-        jsr     >BYTE_MODE_SERIAL_CODE_DOWNLOAD_ROUTINE
+        jsr     >ByteModeDownload_SM
         ldab    <DRBSerialMode
         bitb    #$C0
         bne     L5060
@@ -366,7 +366,7 @@ L50E6:
 ATM_SerialOut:
         clra
         staa    <ATMOffset
-        jmp     >L525F
+        jmp     >SerialOutputZero
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -377,23 +377,23 @@ SendDiagnosticDataToSCI:
         stab    <Temp0
         stab    <DRBPointer1
         ldab    <DRBPointer2
-        beq     L511F
+        beq     DrbStream_Stop
         cmpb    #$40
         bcc     L5137
         cmpb    #$3F
-        bhi     L511F
+        bhi     DrbStream_Stop
         cmpb    #$10
         bne     L5126
-        brset   <BitFlags65,#$80,L511F               ; throttle open (off idle)
-        brset   <BitFlags_AIS,#$08,L511F
+        brset   <BitFlags65,#$80,DrbStream_Stop      ; throttle open (off idle)
+        brset   <BitFlags_GearSwitches,#$08,DrbStream_Stop
         bset    <BitFlags6b,#$10
         bra     L5126
 
 
 ;---------------------------------------------------------------------------------------------------
-; L511F  ($511F)
+; DrbStream_Stop  ($511F)
 ;---------------------------------------------------------------------------------------------------
-L511F:
+DrbStream_Stop:
         bclr    <BitFlags6b,#$10
         clra
         staa    <DRBPointer1
@@ -405,14 +405,14 @@ L5126:
         abx
         ldx     $00,x
         cpx     #$00F4
-        beq     L511F
+        beq     DrbStream_Stop
         ldaa    $00,x
         jmp     >SerialOutput1a
 
 L5137:
         subb    #$40
         cmpb    #$0B
-        bhi     L511F
+        bhi     DrbStream_Stop
         ldx     #$4FC5
         aslb
         abx
@@ -421,9 +421,9 @@ L5137:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L5146  ($5146)
+; SCI_ReadAdcPE0  ($5146)
 ;---------------------------------------------------------------------------------------------------
-L5146:
+SCI_ReadAdcPE0:
         sei
         ldaa    #$10
         staa    >ADCTL
@@ -625,11 +625,11 @@ L525C:
         staa    <DRBPointer1
 
 ;---------------------------------------------------------------------------------------------------
-; L525F  ($525F)
+; SerialOutputZero  ($525F)
 ;
 ; Called from: ControlAsdRelay_MM
 ;---------------------------------------------------------------------------------------------------
-L525F:
+SerialOutputZero:
         clra
 
 ;---------------------------------------------------------------------------------------------------
@@ -652,10 +652,10 @@ ClearErrorCodes:
         ldab    <TimerOverflowsBetweenCamPulses
         cmpb    #$50
         bhi     L5275
-        jmp     >L525F
+        jmp     >SerialOutputZero
 
 L5275:
-        ldaa    <BitFlags62
+        ldaa    <LastCamFallingEdgeTime_LB
         inca
         cmpa    #$18
         bls     L528D
@@ -664,12 +664,12 @@ L5275:
         bne     L528F
         jsr     >EraseErrorCodes                     ; Clears all stored fault codes.
         clra
-        staa    <BitFlags62
+        staa    <LastCamFallingEdgeTime_LB
         ldaa    #$E0
         bra     SerialOutput1a
 
 L528D:
-        staa    <BitFlags62
+        staa    <LastCamFallingEdgeTime_LB
 L528F:
         ldaa    #$FF
         bra     SerialOutput1a
@@ -692,42 +692,42 @@ SwitchTest:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L52A7  ($52A7)
+; SwitchTest1_SwitchInputs  ($52A7)
 ;---------------------------------------------------------------------------------------------------
-L52A7:
+SwitchTest1_SwitchInputs:
         ldaa    <SwitchInputs
         bra     SerialOutput1a
 
 
 ;---------------------------------------------------------------------------------------------------
-; L52AB  ($52AB)
+; SwitchTest2_OutputDrivers  ($52AB)
 ;---------------------------------------------------------------------------------------------------
-L52AB:
+SwitchTest2_OutputDrivers:
         ldaa    <OutputDriverBits
         bra     SerialOutput1a
 
 
 ;---------------------------------------------------------------------------------------------------
-; L52AF  ($52AF)
+; SwitchTest3_OutputBits2  ($52AF)
 ;---------------------------------------------------------------------------------------------------
-L52AF:
+SwitchTest3_OutputBits2:
         ldaa    <OutputBits2
         bra     SerialOutput1a
 
 
 ;---------------------------------------------------------------------------------------------------
-; L52B3  ($52B3)
+; SwitchTest4_Port400  ($52B3)
 ;---------------------------------------------------------------------------------------------------
-L52B3:
+SwitchTest4_Port400:
         ldaa    >SwitchPortAccessReg1
         bra     SerialOutput1a
 
 
 ;---------------------------------------------------------------------------------------------------
-; L52B8  ($52B8)
+; SwitchTest5_CruiseSwitches  ($52B8)
 ;---------------------------------------------------------------------------------------------------
-L52B8:
-        ldaa    <StartupSwitchMirror1
+SwitchTest5_CruiseSwitches:
+        ldaa    <CruiseSwitchFlags
         bra     SerialOutput1a
 
 
@@ -780,9 +780,9 @@ DRB_UseRAM2ForSpecialProgramRoutine:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L52E9  ($52E9)
+; DRB_WriteProgramBuffer  ($52E9)
 ;---------------------------------------------------------------------------------------------------
-L52E9:
+DRB_WriteProgramBuffer:
         ldaa    <DRBPointer2
         bne     L5300
         ldx     #$021C
@@ -809,9 +809,9 @@ L5303:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L5312  ($5312)
+; DRB_RunProgramBuffer  ($5312)
 ;---------------------------------------------------------------------------------------------------
-L5312:
+DRB_RunProgramBuffer:
         ldx     #$021C
         ldab    <DRBPointer3
         cmpb    $01,x
@@ -879,7 +879,7 @@ L536A:
         ldaa    #$02
         brset   <BitFlags65,#$80,L5364               ; throttle open (off idle)
         ldaa    #$03
-        brset   <BitFlags_AIS,#$08,L5364
+        brset   <BitFlags_GearSwitches,#$08,L5364
         bset    <BitFlags6b,#$20
         ldaa    #$01
         jmp     >SerialOutput1a
@@ -925,15 +925,15 @@ L53A7:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L53AB  ($53AB)
+; DRB_ResetLearnedValues  ($53AB)
 ;---------------------------------------------------------------------------------------------------
-L53AB:
+DRB_ResetLearnedValues:
         clra
         staa    <DRBPointer1
         ldaa    <TimerOverflowsBetweenCamPulses
         cmpa    #$50
         bhi     L53B7
-        jmp     >L525F
+        jmp     >SerialOutputZero
 
 L53B7:
         ldaa    <DRBPointer2
@@ -957,7 +957,7 @@ L53D2:
 
 L53D9:
         sei
-        bset    <BitFlags_AIS,#$20
+        bset    <BitFlags_GearSwitches,#$20
         ldaa    #$DF
         staa    <CurrentAisPosition
         cli
@@ -1013,7 +1013,7 @@ L5428:
 ;
 ; Clears all stored fault codes. [from name]
 ;
-; Called from: CODE1f17, ClearErrorCodes, L53AB, ResetInterrupt
+; Called from: ClearErrorCodes, DRB_ResetLearnedValues, IsoFinishResponse, ResetInterrupt
 ;---------------------------------------------------------------------------------------------------
 EraseErrorCodes:
         clra
@@ -1034,11 +1034,11 @@ EraseErrorCodes:
         staa    >ObdGoodTripCount
         staa    >LastEmissionFault
         staa    >ISO_ErrBitStatus
-        staa    >MonSecAir_0149
+        staa    >SecAirFaultPasses
         staa    >ObdDtcCount
         staa    <WarmupCycleCount
         staa    >ISO_ErrorBitRegisterStored4
-        staa    >Var_0128
+        staa    >ObdO2Test1Result
         ldx     #$0135
 L5465:
         staa    $00,x
@@ -1094,16 +1094,16 @@ L5470:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L54E4  ($54E4)
+; DRB_OverrideOutput  ($54E4)
 ;---------------------------------------------------------------------------------------------------
-L54E4:
+DRB_OverrideOutput:
         clr     >DRBPointer1
-        clr     >Var_0483
+        clr     >DrbOverrideTimer
         ldaa    <DRBPointer2
         bne     L54F7
         clr     >DrbOverrideTarget
         clr     >DrbOverrideState
-        jmp     >L525F
+        jmp     >SerialOutputZero
 
 L54F7:
         cmpa    #$04
@@ -1126,16 +1126,16 @@ L5506:
 
 
 ;---------------------------------------------------------------------------------------------------
-; IncrementCounter0483_MM  ($5519)
+; DrbOverrideTimeout_MM  ($5519)
 ;
 ; Called from: SubLoopD
 ;---------------------------------------------------------------------------------------------------
-IncrementCounter0483_MM:
-        ldaa    >Var_0483
+DrbOverrideTimeout_MM:
+        ldaa    >DrbOverrideTimer
         cmpa    #$AE
         bhi     L5526
         inca
-        staa    >Var_0483
+        staa    >DrbOverrideTimer
         bra     L552C
 
 L5526:
@@ -1195,9 +1195,9 @@ L5557:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L555A  ($555A)
+; ATM_FanRelayA_Only  ($555A)
 ;---------------------------------------------------------------------------------------------------
-L555A:
+ATM_FanRelayA_Only:
         ldaa    <OutputDriverBits
         oraa    #$08
         brset   <Counter_MainLoop,#$70,L5564
@@ -1208,9 +1208,9 @@ L5564:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L5567  ($5567)
+; ATM_FanRelaysAB  ($5567)
 ;---------------------------------------------------------------------------------------------------
-L5567:
+ATM_FanRelaysAB:
         ldaa    <OutputDriverBits
         oraa    #$08
         ldab    <OutputBits2Lo
@@ -1262,9 +1262,9 @@ L55A2:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L55A5  ($55A5)
+; ATM_FuelPumpRelay  ($55A5)
 ;---------------------------------------------------------------------------------------------------
-L55A5:
+ATM_FuelPumpRelay:
         ldab    >TCTL1
         andb    #$EE
         orab    #$22
@@ -1297,9 +1297,9 @@ L55C7:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L55CA  ($55CA)
+; ATM_EgrSolenoid  ($55CA)
 ;---------------------------------------------------------------------------------------------------
-L55CA:
+ATM_EgrSolenoid:
         oraa    #$02
         brset   <Counter_MainLoop,#$80,L55D2
         anda    #$FD
@@ -1344,9 +1344,9 @@ L55FC:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L55FF  ($55FF)
+; ATM_SCSolenoid_Bit6  ($55FF)
 ;---------------------------------------------------------------------------------------------------
-L55FF:
+ATM_SCSolenoid_Bit6:
         oraa    #$40
         ldab    <Counter_MainLoop
         cmpb    #$55
@@ -1358,9 +1358,9 @@ L5609:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ATM_InjBank4  ($560C)
+; ATM_SCSolenoid_Bit7  ($560C)
 ;---------------------------------------------------------------------------------------------------
-ATM_InjBank4:
+ATM_SCSolenoid_Bit7:
         oraa    #$80
         ldab    <Counter_MainLoop
         cmpb    #$55
@@ -1376,9 +1376,9 @@ ATM_SetOutputBits_PIA_B:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ATM_PurgeSolenoid_5619  ($5619)
+; ATM_Nothing  ($5619)
 ;---------------------------------------------------------------------------------------------------
-ATM_PurgeSolenoid_5619:
+ATM_Nothing:
         rts
 
 
@@ -1417,9 +1417,9 @@ L5651:
         staa    <DesiredNewAisPosition
 
 ;---------------------------------------------------------------------------------------------------
-; L5653  ($5653)
+; ATM_GeneratorField  ($5653)
 ;---------------------------------------------------------------------------------------------------
-L5653:
+ATM_GeneratorField:
         ldx     #$0400
         bclr    <OutputDriverBits,#$04               ; ASD relay
         sei
@@ -1448,7 +1448,7 @@ L5671:
 ATM_Tachometer:
         ldaa    >SwitchPortAccessReg2
         eora    #$02
-        staa    >IODev_0403
+        staa    >IODev_TachOut
         rts
 
 
@@ -1485,9 +1485,9 @@ ATM_IgnitionCoil1:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ATM_SerialOut_56AA  ($56AA)
+; ATM_IgnitionCoil2  ($56AA)
 ;---------------------------------------------------------------------------------------------------
-ATM_SerialOut_56AA:
+ATM_IgnitionCoil2:
         ldab    <Counter_MainLoop
         aslb
         bne     L56E3
@@ -1529,9 +1529,9 @@ ATM_InjBank3:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L56D6  ($56D6)
+; ATM_InjBank4  ($56D6)
 ;---------------------------------------------------------------------------------------------------
-L56D6:
+ATM_InjBank4:
         ldx     #$0424
 L56D9:
         ldaa    <Counter_MainLoop

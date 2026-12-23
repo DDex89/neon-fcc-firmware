@@ -292,7 +292,7 @@ LinkError:
         ldaa    #$0A
         bclr    $09,y,#$08
         bset    $09,y,#$08
-        clr     >Var_00F2
+        clr     >LinkInitStep
         clr     >LinkFrameCHeader
 L197E:
         staa    >LinkRetryCount
@@ -338,9 +338,9 @@ VerifyOperationOfBatteryVoltage_MM:
         brset   <IPL1,#$20,L19F5
 
 ;---------------------------------------------------------------------------------------------------
-; CODE1998  ($1991)
+; BatteryVoltage_LowChargeTest  ($1991)
 ;---------------------------------------------------------------------------------------------------
-CODE1998:
+BatteryVoltage_LowChargeTest:
         brset   <IPL1,#$40,L19F5
         ldaa    <TargetBatteryVolts
         suba    <BatteryVolts
@@ -401,7 +401,7 @@ DetermineTargetBatteryVoltage_MM:
         ldx     #BATVLT_BatteryVoltsTable            ; BATVLT (BatteryVoltsTable)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
-        ldab    <PointlessFuelFactor
+        ldab    <BatteryVoltsTrim
         addb    #$F8
         bcs     L1A11
         mul

@@ -80,13 +80,13 @@ L793E:
 L7944:
         ldaa    #$10
         staa    $25,x
-        ldaa    <Var_00F3
+        ldaa    <CamCrankBalance
         tab
         andb    #$0F
         cmpb    #$04
         bcs     L7955
         suba    #$04
-        staa    <Var_00F3
+        staa    <CamCrankBalance
 L7955:
         rti
 
@@ -99,7 +99,7 @@ L7955:
 Isr_PAOV:
         ldx     #REGS
         brclr   $24,x,#$20,L7960                     ; TMSK2: Timer interrupt mask 2 (TOI, RTII, PAOVI, PAII, prescaler)
-        inc     >Crank_047B
+        inc     >CamGateCount_HB
 L7960:
         ldaa    #$20
         staa    $25,x
@@ -118,14 +118,14 @@ L7960:
 ;---------------------------------------------------------------------------------------------------
 Isr_TIC3:
         ldx     #REGS
-        clr     >Crank_0478
+        clr     >CrankTimerOverflows
         ldaa    #$80
         staa    $25,x                                ; TFLG2: Timer interrupt flags 2
         bset    $24,x,#$80                           ; TMSK2: Timer interrupt mask 2 (TOI, RTII, PAOVI, PAII, prescaler)
         ldd     $0E,x                                ; TCNT: Free-running timer counter (16 bit)
         cpd     $14,x                                ; TIC3: Input capture 3 (16 bit)
         bcc     L797C
-        inc     >Crank_0478
+        inc     >CrankTimerOverflows
 L797C:
         rti
 
@@ -143,7 +143,7 @@ Isr_TOF:
         ldaa    $0E,x                                ; TCNT: Free-running timer counter (16 bit)
         cmpa    #$3F
         bcc     L798D
-        inc     >Crank_0478
+        inc     >CrankTimerOverflows
 L798D:
         rti
 
@@ -195,17 +195,17 @@ L79BC:
         brclr   <b5a_IPL3,#$08,L7A28
         brset   <SyncFlags75,#$20,L7A1A
         brclr   $22,x,#$01,L7A11
-        ldaa    >Crank_0478
+        ldaa    >CrankTimerOverflows
         cmpa    #$03
         bhi     L7A0C
         ldd     $10,x
         subd    $14,x
         bcc     L79DE
-        dec     >Crank_0478
+        dec     >CrankTimerOverflows
 L79DE:
-        tst     >Crank_0478
+        tst     >CrankTimerOverflows
         bne     L79FD
-        cpd     >Crank_0479
+        cpd     >CrankEdgePeriod_HB
         bcc     L79FD
         bclr    <SyncFlags75,#$06
         bset    <SyncFlags75,#$21
@@ -216,13 +216,13 @@ L79DE:
         bra     L7A14
 
 L79FD:
-        lsr     >Crank_0478
+        lsr     >CrankTimerOverflows
         rora
         rorb
-        lsr     >Crank_0478
+        lsr     >CrankTimerOverflows
         rora
         rorb
-        std     >Crank_0479
+        std     >CrankEdgePeriod_HB
         bra     L7A14
 
 L7A0C:
@@ -273,10 +273,10 @@ L7A28:
 L7A4E:
         bset    <BitFlags71,#$02                     ; crank pulse seen since the last coil scheduling
         brset   $24,x,#$10,L7A58
-        bset    <Var_00F3,#$80
+        bset    <CamCrankBalance,#$80
 L7A58:
         bclr    <SyncFlags75,#$60
-        bclr    <Var_00F3,#$10
+        bclr    <CamCrankBalance,#$10
 L7A5E:
         bclr    <SyncFlags75,#$07
 L7A61:
@@ -293,7 +293,7 @@ L7A71:
         stab    $25,x
         bclr    $26,x,#$20
         bset    $24,x,#$10
-        bclr    <Var_00F3,#$10
+        bclr    <CamCrankBalance,#$10
         brset   <SyncFlags75,#$20,L7A95
         ldaa    #$FF
         staa    >CrankActivityTimer
@@ -304,11 +304,11 @@ L7A71:
         bne     L7A95
         stab    <DRBPointer1
 L7A95:
-        ldaa    <Var_00F3
+        ldaa    <CamCrankBalance
         anda    #$0F
         cmpa    #$0C
         bhi     L7AA5
-        inc     >Var_00F3
+        inc     >CamCrankBalance
         bra     L7AA5
 
 L7AA2:
@@ -360,7 +360,7 @@ L7AD4:
         bcs     L7AE4
         bset    <BitFlags69,#$04
         bclr    <BitFlags69,#$08
-        clr     >Counter_FuelEngRunning_0450
+        clr     >FuelReturnEvents
 L7AE4:
         brset   <SyncFlags74,#$03,L7AED
         inc     >SyncFlags74
@@ -373,7 +373,7 @@ L7AED:
         ldaa    $27,x
         staa    <InjCylinderMask
         brclr   $25,x,#$20,L7B06
-        inc     >Crank_047B
+        inc     >CamGateCount_HB
         ldaa    $27,x
         staa    <InjCylinderMask
 L7B06:
@@ -384,30 +384,30 @@ L7B06:
         lsrd
         lsrd
         std     <Temp5
-        ldaa    >Crank_047B
+        ldaa    >CamGateCount_HB
         ldab    <InjCylinderMask
         subd    <Temp5
-        std     >Crank_047B
+        std     >CamGateCount_HB
         ldaa    #$20
         staa    $25,x
         bclr    $24,x,#$20
 L7B21:
         brclr   $22,x,#$01,L7B49
-        ldaa    >Crank_0478
+        ldaa    >CrankTimerOverflows
         cmpa    #$03
         bhi     L7B42
         ldd     $10,x
         subd    $14,x
         bcc     L7B35
-        dec     >Crank_0478
+        dec     >CrankTimerOverflows
 L7B35:
-        lsr     >Crank_0478
+        lsr     >CrankTimerOverflows
         rora
         rorb
-        lsr     >Crank_0478
+        lsr     >CrankTimerOverflows
         rora
         rorb
-        std     >Crank_0479
+        std     >CrankEdgePeriod_HB
 L7B42:
         bclr    $24,x,#$80
         ldaa    #$01
@@ -426,7 +426,7 @@ L7B49:
         clr     >Counter_TimerPastHalfwayBetweenCamPulses
         bset    <BitFlags76,#$01
         ldaa    <CalculatedSparkAdvance
-        ldab    <Var_00CA
+        ldab    <KnockRetardLimit
         cmpb    <KnockRetardSum_AllCyls
         bcs     L7B70
         suba    <KnockRetardSum_AllCyls
@@ -449,7 +449,7 @@ L7B75:
 ;---------------------------------------------------------------------------------------------------
 ScheduleIgnitionCoils:
         ldaa    <Temp5
-        jsr     >L6887
+        jsr     >DebugMode_SparkOverride
         cmpa    #$D8
         bge     L7B85
         ldaa    #$D8
@@ -464,7 +464,7 @@ L7B8B:
         ldab    <TimerOverflowsBetweenCamPulses
         beq     L7B9E
         bset    <BitFlags71,#$02                     ; crank pulse seen since the last coil scheduling
-        staa    <Ign_00C4
+        staa    <CoilSaturationCounter
         jmp     >L7CE8
 
 L7B9E:
@@ -476,7 +476,7 @@ L7B9E:
         bcs     L7BBD
         brclr   <BitFlags71,#$02,L7BB3               ; crank pulse seen since the last coil scheduling
         clra
-        staa    <Ign_00C4
+        staa    <CoilSaturationCounter
 L7BB3:
         cmpb    >LB822
         bcs     L7BDA
@@ -484,11 +484,11 @@ L7BB3:
         bra     L7BDA
 
 L7BBD:
-        ldaa    <Ign_00C4
+        ldaa    <CoilSaturationCounter
         inca
         beq     L7BD7
 L7BC2:
-        staa    <Ign_00C4
+        staa    <CoilSaturationCounter
         ldab    <CoolantTemp
         cmpb    >LB826
         bls     L7BD2
@@ -520,7 +520,7 @@ L7BE5:
         subd    #$000A
         std     <Temp5
         brset   <SyncFlags74,#$01,L7C76
-        ldab    >DistFETimeModified_A
+        ldab    >CoilDwellTime_A
         clra
         asld
         asld
@@ -549,7 +549,7 @@ L7BE5:
         bpl     L7C3F
         bset    $0B,x,#$08
 L7C3F:
-        ldab    >DistFETimeModified_B
+        ldab    >CoilDwellTime_B
         clra
         asld
         asld
@@ -577,7 +577,7 @@ L7C74:
         bra     L7CE8
 
 L7C76:
-        ldab    >DistFETimeModified_B
+        ldab    >CoilDwellTime_B
         clra
         asld
         asld
@@ -606,7 +606,7 @@ L7C76:
         bpl     L7CB3
         bset    $0B,x,#$20
 L7CB3:
-        ldab    >DistFETimeModified_A
+        ldab    >CoilDwellTime_A
         clra
         asld
         asld
@@ -639,12 +639,12 @@ L7CE8:
 L7CF3:
         stab    <MapVolts
         brclr   <BitFlags71,#$08,L7D5F
-        ldaa    >Ign_017E
+        ldaa    >MapNoChangeCount
         anda    #$0F
         inca
         cmpa    >LCED6
         bcc     L7D2A
-        inc     >Ign_017E
+        inc     >MapNoChangeCount
         jmp     >L7DBC
 
 
@@ -694,12 +694,12 @@ L7D7F:
         cpd     >MPRMPD_CheckMapAtZeroSpeedAndThisDeltaRpm ; MPRMPD: MP Tune definition lists it at $CECF; the code reads it at $CED1.
         bcs     L7DB6
 L7D85:
-        ldab    >Ign_017E
+        ldab    >MapNoChangeCount
         addb    #$10
         bcc     L7D8E
         orab    #$F0
 L7D8E:
-        stab    >Ign_017E
+        stab    >MapNoChangeCount
         ldab    >LCED6
         ldx     #POINTER7d0a
         abx
@@ -710,10 +710,10 @@ L7D8E:
         abx
 L7DA1:
         ldaa    $00,x
-        cmpa    >Ign_017E
+        cmpa    >MapNoChangeCount
         bcc     L7DBC
         brset   <b58_IPL1,#$80,L7DB1
-        bset    <Var_005B,#$80
+        bset    <CrankFaultRequests,#$80
         bra     L7DB6
 
 L7DB1:
@@ -723,16 +723,16 @@ L7DB6:
         ldx     #$017E
         bclr    $00,x,#$F0
 L7DBC:
-        ldaa    >Var_045F
+        ldaa    >EgrCamEvents
         inca
         beq     L7DC5
-        staa    >Var_045F
+        staa    >EgrCamEvents
 L7DC5:
-        ldaa    <Var_0039
+        ldaa    <StartInjectionStep
         beq     L7DD0
         cmpa    #$04
         bcc     L7DD0
-        inc     >Var_0039
+        inc     >StartInjectionStep
 L7DD0:
         jmp     >L7F35
 
@@ -749,13 +749,13 @@ L7DD0:
 CrankInterrupt_HandleCamSensorRisingEdgeA:
         bclr    <SyncFlags75,#$08
         ldd     <LastDistributorFallingEdgeTime
-        std     <Crank_0063
+        std     <LastRisingEdgeTimeA_HB
         brclr   $22,x,#$01,L7DF0
-        ldaa    >Crank_0478
+        ldaa    >CrankTimerOverflows
         bne     L7DF0
         ldd     $10,x
         subd    $14,x
-        cpd     >Crank_0479
+        cpd     >CrankEdgePeriod_HB
         bls     L7DF0
         bclr    <SyncFlags75,#$20
 L7DF0:
@@ -763,7 +763,7 @@ L7DF0:
         bclr    $22,x,#$01
         ldaa    #$01
         staa    $23,x
-        ldd     <Crank_0063
+        ldd     <LastRisingEdgeTimeA_HB
         subd    <LastCamFallingEdgeTime
         cpd     #$13F8
         bcs     L7E07
@@ -791,7 +791,7 @@ L7E18:
         subd    #$000A
         std     <Temp5
         brset   <SyncFlags74,#$01,L7E5D
-        ldab    >DistFETimeModified_A
+        ldab    >CoilDwellTime_A
         clra
         asld
         asld
@@ -864,7 +864,7 @@ L7EB9:
         bra     L7F35
 
 L7EBB:
-        ldab    >DistFETimeModified_B
+        ldab    >CoilDwellTime_B
         clra
         asld
         asld
@@ -926,7 +926,7 @@ L7F32:
 L7F35:
         ldaa    #$01
         staa    <LastDistributorFallingEdgeTime
-        ldaa    >Crank_0447
+        ldaa    >InjTimingCode
         ldab    >CrankEventCounter
         ldx     #$822D
         abx
@@ -949,7 +949,7 @@ L7F56:
         tba
         oraa    <InjMaskCD
         staa    <InjMaskCD
-        ldaa    >Crank_0447
+        ldaa    >InjTimingCode
         bita    #$F0
         bne     L7F6F
         comb
@@ -969,7 +969,7 @@ L7F7A:
         jmp     >L8004
 
 L7F81:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         bita    #$40
         bne     L7FC8
         brclr   <BitFlags69,#$08,L7FFE
@@ -995,7 +995,7 @@ L7F9D:
 L7FA8:
         ldaa    $01,x
         psha
-        ldaa    >Counter_FuelEngRunning_0450
+        ldaa    >FuelReturnEvents
         ldx     #$C554
         ldab    $00,x
         inx
@@ -1067,8 +1067,8 @@ L8005:
 L8007:
         brclr   <SyncFlags75,#$20,L8001
         brset   <SyncFlags74,#$80,L8020
-        brset   <Var_0039,#$04,L8020
-        ldaa    <Var_0039
+        brset   <StartInjectionStep,#$04,L8020
+        ldaa    <StartInjectionStep
         anda    #$07
         bne     L8001
         ldd     <InjectorPulsewidth_HB
@@ -1083,7 +1083,7 @@ L8026:
         bne     L802A
         subb    #$02
 L802A:
-        stab    >Var_044E
+        stab    >InjectorFaultIndex
         ldx     #PointerToCylXInjectorPW
         abx
         ldx     $00,x
@@ -1110,11 +1110,11 @@ L8058:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE8059_MM  ($8059)
+; CheckCamCrankAlignment_SM  ($8059)
 ;
 ; Called from: SubLoopB
 ;---------------------------------------------------------------------------------------------------
-CODE8059_MM:
+CheckCamCrankAlignment_SM:
         ldx     #REGS
         brclr   <BitFlags71,#$02,L8083               ; crank pulse seen since the last coil scheduling
         brclr   $00,x,#$80,L8069                     ; PORTA: Port A data (timer pins: IC1-IC3, OC2-OC5, PAI)
@@ -1131,7 +1131,7 @@ L806C:
         ldaa    #$10
         staa    $25,x
         bset    $24,x,#$10
-        bclr    <Var_00F3,#$10
+        bclr    <CamCrankBalance,#$10
         jmp     >L81D6
 
 L8083:
@@ -1169,7 +1169,7 @@ L80BB:
         cmpa    >LCC8A
         bcc     L809E
 L80C0:
-        ldaa    >Var_01E6
+        ldaa    >AsyncFuel_TpsRise
         bpl     L80C6
         nega
 L80C6:
@@ -1188,22 +1188,22 @@ L80D3:
         ldaa    <KeyOnOrEngineRunningTime
         cmpa    >LCC8D
         bls     L809E
-        brset   <Var_00F3,#$80,L809E
+        brset   <CamCrankBalance,#$80,L809E
         ldaa    <b5a_IPL3
         anda    #$0D
         bne     L809E
         brset   <b59_IPL2,#$40,L809E
-        brset   <Var_00F3,#$10,L8109
-        bset    <Var_00F3,#$10
+        brset   <CamCrankBalance,#$10,L8109
+        bset    <CamCrankBalance,#$10
         bclr    $26,x,#$10
         bset    $26,x,#$20
         ldaa    #$FF
-        staa    >Crank_047B
+        staa    >CamGateCount_HB
 L8106:
         jmp     >L81D6
 
 L8109:
-        ldaa    >Crank_047B
+        ldaa    >CamGateCount_HB
         cmpa    #$FF
         bcc     L8106
         brset   $24,x,#$20,L8106
@@ -1216,10 +1216,10 @@ L8109:
         inca
         bne     L8126
 L810C:
-        clr     >Code8059_0101
+        clr     >CamAlignConfirmCount
 L8126:
         cli
-        ldd     >Crank_047B
+        ldd     >CamGateCount_HB
         asld
         asld
         asld
@@ -1236,12 +1236,12 @@ L813A:
         ldab    #$B4
         mul
         asld
-        staa    >Code8059_0477
+        staa    >CamCrankAngle
         cmpa    >LCC87
         bhi     L81B4
         cmpa    >LCC86
         bcs     L81B4
-        ldaa    >Code8059_0101
+        ldaa    >CamAlignConfirmCount
         cmpa    >LCC88
         bhi     L8192
         brset   <BitFlags65,#$80,L81C5               ; throttle open (off idle)
@@ -1252,27 +1252,27 @@ L813A:
         ldaa    <BitFlags72
         bita    #$03
         bne     L818F
-        inc     >Code8059_0101
+        inc     >CamAlignConfirmCount
         ldaa    >EEPROM8
         tab
         subb    >LCC93
         bcc     L8171
         clrb
 L8171:
-        cmpb    >Code8059_0477
+        cmpb    >CamCrankAngle
         bhi     L8182
         adda    >LCC93
         bcc     L817D
         ldaa    #$FF
 L817D:
-        cmpa    >Code8059_0477
+        cmpa    >CamCrankAngle
         bcc     L818F
 L8182:
         bset    <BitFlags72,#$01
-        ldab    >Code8059_0477
+        ldab    >CamCrankAngle
         ldaa    #$1D
         std     <DRBOffsetStored_HB
-        clr     >Code8059_0101
+        clr     >CamAlignConfirmCount
 L818F:
         cli
         bra     L81C5
@@ -1288,13 +1288,13 @@ L8192:
         bcc     L81A3
         clrb
 L81A3:
-        cmpb    >Code8059_0477
+        cmpb    >CamCrankAngle
         bhi     L81B4
         adda    >LCC94
         bcc     L81AF
         ldaa    #$FF
 L81AF:
-        cmpa    >Code8059_0477
+        cmpa    >CamCrankAngle
         bcc     L81C4
 L81B4:
         brset   <b5a_IPL3,#$01,L81C4
@@ -1306,31 +1306,31 @@ L81C4:
         cli
 L81C5:
         ldaa    #$FF
-        staa    >Crank_047B
+        staa    >CamGateCount_HB
         bra     L81D6
 
 L81CC:
-        bclr    <Var_00F3,#$10
+        bclr    <CamCrankBalance,#$10
         ldaa    #$20
         staa    $25,x
         bclr    $24,x,#$20
 L81D6:
-        brclr   <Var_00F3,#$80,L81ED
-        bclr    <Var_00F3,#$80
+        brclr   <CamCrankBalance,#$80,L81ED
+        bclr    <CamCrankBalance,#$80
         brset   <b59_IPL2,#$40,L81ED
         ldy     #ErrBytes_CODE_D9D1
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L81ED
         bset    <b59_IPL2,#$40
 L81ED:
-        ldaa    <Var_00F3
+        ldaa    <CamCrankBalance
         tab
         anda    #$0F
         cmpa    #$0C
         bls     L820E
         andb    #$F0
         orab    #$08
-        stab    <Var_00F3
+        stab    <CamCrankBalance
         brset   <b5a_IPL3,#$08,L8228
         ldy     #ErrBytes_CODE54
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -1343,7 +1343,7 @@ L820E:
         bcc     L8228
         andb    #$F0
         orab    #$08
-        stab    <Var_00F3
+        stab    <CamCrankBalance
         brset   <b5a_IPL3,#$04,L8228
         ldy     #ErrBytes_CODE11
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -1376,7 +1376,7 @@ BYTE8230:
 CrankInterrupt_HandleCamSensorRisingEdgeB:
         bset    <SyncFlags75,#$08
         ldd     <LastDistributorFallingEdgeTime
-        subd    <Crank_0063
+        subd    <LastRisingEdgeTimeA_HB
         cpd     #$13F8
         bcs     L8285
         bset    <BitFlags71,#$02                     ; crank pulse seen since the last coil scheduling
@@ -1403,7 +1403,7 @@ L8296:
         subd    #$000A
         std     <Temp5
         brset   <SyncFlags74,#$01,L832A
-        ldab    >DistFETimeModified_A
+        ldab    >CoilDwellTime_A
         clra
         asld
         asld
@@ -1424,9 +1424,9 @@ L82C6:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE8235  ($82D5)
+; CrankFuel_ToCommonEnd  ($82D5)
 ;---------------------------------------------------------------------------------------------------
-CODE8235:
+CrankFuel_ToCommonEnd:
         jmp     >L83A1
 
 L82D8:
@@ -1470,7 +1470,7 @@ L8328:
         bra     L83A1
 
 L832A:
-        ldab    >DistFETimeModified_B
+        ldab    >CoilDwellTime_B
         clra
         asld
         asld
@@ -1578,8 +1578,8 @@ L83E1:
 ;   Isr_TOC4_KnockSample reads the sensor when it expires.
 ; - Forces the coil output of the active pair through CFORC (FOC3 or FOC5, chosen by SyncFlags74
 ;   bit 0) when BitFlags71 bit 1 requests it.
-; - Calculates the running fuel (MAPHI, PRTTBL, modifiers, transient factors), the per-cylinder
-;   knock retard (KNKMAP, KNKRPM, MAXRTD, RTRDRT) and writes the injector pulse-width registers.
+; - Calculates the running fuel (MAPHI, PRTTBL, modifiers, transient factors), the shared knock
+;   retard (KNKMAP, KNKRPM, MAXRTD, RTRDRT) and writes the injector pulse-width registers.
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_CalculateFuel:
         bclr    <SyncFlags75,#$08
@@ -1587,11 +1587,11 @@ CrankInterrupt_CalculateFuel:
         bra     L840E
 
 L83ED:
-        brclr   <Var_00F3,#$10,L8403
-        ldaa    >Crank_047B
+        brclr   <CamCrankBalance,#$10,L8403
+        ldaa    >CamGateCount_HB
         inca
         bne     L8403
-        staa    >Crank_047B
+        staa    >CamGateCount_HB
         clr     $27,x
         ldaa    #$20
         staa    $25,x
@@ -1650,8 +1650,8 @@ L843D:
         bcc     L848D
         ldd     <VehicleSpeed_HB
         bne     L848D
-        brset   <BitFlags_AIS,#$08,L8481
-        inc     >Var_047D
+        brset   <BitFlags_GearSwitches,#$08,L8481
+        inc     >EventsOutOfGear
 L8481:
         ldaa    <Counter_EPP_MaxFF
         cmpa    >LE00A
@@ -1667,10 +1667,10 @@ L8490:
         dec     >ObdTrimSettleTimer
 L8498:
         brclr   <BitFlags69,#$08,L84A5
-        ldaa    >Counter_FuelEngRunning_0450
+        ldaa    >FuelReturnEvents
         inca
         beq     L84A5
-        staa    >Counter_FuelEngRunning_0450
+        staa    >FuelReturnEvents
 L84A5:
         ldab    <Counter_FallingEdgeEPP_MaxFF
         incb
@@ -1678,22 +1678,22 @@ L84A5:
         bhi     L84AE
         stab    <Counter_FallingEdgeEPP_MaxFF
 L84AE:
-        ldaa    >Counter_SomethingWithCamSensor
+        ldaa    >VssCamPulses
         inca
         beq     L84B7
-        staa    >Counter_SomethingWithCamSensor
+        staa    >VssCamPulses
 L84B7:
-        ldaa    >Var_04AD
+        ldaa    >AirPumpDelayEvents
         beq     L84CB
         deca
-        staa    >Var_04AD
+        staa    >AirPumpDelayEvents
         bne     L84CB
         ldx     #$04AC
         bclr    $00,x,#$01
         ldx     #REGS
 L84CB:
         ldaa    <MapValue
-        staa    >Var_01AB
+        staa    >MapBeforeUpdate
         ldaa    $31,x
         ldab    <EngineRpm_HB
         cmpb    #$2E
@@ -1790,12 +1790,12 @@ L8567:
         ldab    <SyncFlags74
         andb    #$03
         bne     L85A2
-        ldaa    >Var_0456
+        ldaa    >MisfireLampHoldEvents
         beq     L8576
         deca
-        staa    >Var_0456
+        staa    >MisfireLampHoldEvents
 L8576:
-        ldaa    >MapRpm_01A5
+        ldaa    >MisfireInhibitEvents
         bne     L859E
         brset   <BitFlagsE5,#$08,L85A2
         ldab    >MisfireEventCount
@@ -1818,7 +1818,7 @@ L8599:
 
 L859E:
         deca
-        staa    >MapRpm_01A5
+        staa    >MisfireInhibitEvents
 L85A2:
         ldd     >RpmHistory0
         subd    <EngineRpm_HB
@@ -1829,12 +1829,12 @@ L85A9:
 L85AC:
         cpd     >LCBD0
         bls     L85A9
-        ldaa    >MapRpm_0457
+        ldaa    >RpmRiseEvents
         inca
         bne     L85B9
         deca
 L85B9:
-        staa    >MapRpm_0457
+        staa    >RpmRiseEvents
         cmpa    >LCBCF
         bhi     L85C4
 L85C1:
@@ -1854,7 +1854,7 @@ L85C4:
         cpd     <Temp5
         bcc     L85C1
         ldab    >MisfireCount100
-        subb    >MapRpm_0458
+        subb    >MisfireEventsElapsed
         bcs     L85EA
         stab    >MisfireCount100
         bra     L85F8
@@ -1873,7 +1873,7 @@ L85F8:
         anda    #$40
         beq     L8640
         ldab    >MisfireHealCount
-        subb    >MapRpm_0458
+        subb    >MisfireEventsElapsed
         bcs     L860C
 L8607:
         stab    >MisfireHealCount
@@ -1892,7 +1892,7 @@ L8617:
         staa    >MisfireHealSum
 L861A:
         ldaa    >MisfireHealEvents
-        ldab    >MapRpm_0458
+        ldab    >MisfireEventsElapsed
 L8620:
         lsrb
         sba
@@ -1924,20 +1924,20 @@ L8648:
         bclr    <MisfireCylBits,#$0F
 L8650:
         ldab    >LCBD4
-        cmpb    >MapRpm_01A5
+        cmpb    >MisfireInhibitEvents
         bls     L865E
-        stab    >MapRpm_01A5
+        stab    >MisfireInhibitEvents
         clra
         bra     L8662
 
 L865E:
         clra
-        staa    >MapRpm_0457
+        staa    >RpmRiseEvents
 L8662:
-        staa    >MapRpm_0458
+        staa    >MisfireEventsElapsed
 L8665:
-        ldaa    >MapRpm_01A5
-        ldab    >Var_01AB
+        ldaa    >MisfireInhibitEvents
+        ldab    >MapBeforeUpdate
         subb    <MapValue
         cmpb    >LCBE1
         blt     L867A
@@ -1969,7 +1969,7 @@ L8688:
         bhi     L86B8
 L86A9:
         ldab    <MapValue
-        cmpb    >Var_01CD
+        cmpb    >DecelMapLimit
         bcc     L86B8
         cmpa    >LCBD6
         bcc     L86B8
@@ -2020,13 +2020,13 @@ L870F:
         bcc     L871E
         ldaa    >LCBDC
 L871E:
-        ldab    >Var_0476
+        ldab    >MisfireRpmDropLimit
         subb    >LCBA6
         bcc     L8727
         clrb
 L8727:
         stab    <Temp5
-        ldab    >MapRpm_014B
+        ldab    >RoughRoadRpmFiltered_HB
         bpl     L872F
         negb
 L872F:
@@ -2036,20 +2036,20 @@ L872F:
         bcc     L873B
         ldaa    >LCBA7
 L873B:
-        staa    >MapRpm_01A5
-        ldab    >MapRpm_01A6
+        staa    >MisfireInhibitEvents
+        ldab    >MisfireRecoveryEvents
         beq     L8759
         decb
-        stab    >MapRpm_01A6
+        stab    >MisfireRecoveryEvents
         bne     L8759
         ldaa    <EngineRpm_HB
         ldx     #TABLEcc01
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        cmpa    >MapRpm_01A5
+        cmpa    >MisfireInhibitEvents
         bls     L8759
-        staa    >MapRpm_01A5
+        staa    >MisfireInhibitEvents
 L8759:
-        ldaa    >MapRpm_01A5
+        ldaa    >MisfireInhibitEvents
         bne     L8762
         brclr   <BitFlagsE5,#$08,L8765
 L8762:
@@ -2060,13 +2060,13 @@ L8765:
         subd    <EngineRpm_HB
         std     <Temp5
         bmi     L8795
-        ldaa    >MapRpm_01A7
+        ldaa    >MisfireRoadFilterDelay
         beq     L8776
 L8773:
         jmp     >L882A
 
 L8776:
-        ldd     >MapRpm_014B
+        ldd     >RoughRoadRpmFiltered_HB
         bpl     L8780
         comb
         coma
@@ -2074,7 +2074,7 @@ L8776:
 L8780:
         cpd     >LCBA4
         bge     L8773
-        ldab    >Var_0476
+        ldab    >MisfireRpmDropLimit
         clra
         asld
         asld
@@ -2091,14 +2091,14 @@ L879D:
         jmp     >L882A
 
 L87A0:
-        ldab    >MapRpm_01A6
+        ldab    >MisfireRecoveryEvents
         bne     L879D
         clra
         ldab    >LCBE6
         bpl     L87AC
         deca
 L87AC:
-        addb    >Var_0476
+        addb    >MisfireRpmDropLimit
         adca    #$00
         aslb
         rola
@@ -2128,7 +2128,7 @@ L87D9:
         staa    >MisfireSum500
 L87DC:
         ldaa    >LCBDE
-        staa    >MapRpm_01A5
+        staa    >MisfireInhibitEvents
         ldaa    >MisfireCondFlags
         anda    #$40
         beq     L882A
@@ -2172,9 +2172,9 @@ L8827:
         staa    >MisfireHealEvents
 L882A:
         brclr   <SyncFlags74,#$01,L8836
-        ldaa    >MapRpm_0475
+        ldaa    >MisfireRecheckEvents
         beq     L8838
-        dec     >MapRpm_0475
+        dec     >MisfireRecheckEvents
 L8836:
         bra     L88B2
 
@@ -2190,7 +2190,7 @@ L8838:
         rora
         rorb
         subd    >RpmHistory0
-        std     >MapRpm_01B8
+        std     >RoughRoadRpmChange_HB
         bset    <BitFlagsE5,#$02
         bra     L88B2
 
@@ -2213,20 +2213,20 @@ L886F:
         bset    <BitFlagsE5,#$80
 L8877:
         ldd     <Temp5
-        std     >MapRpm_01A8
+        std     >MisfireRpmDrop_HB
         ldaa    >MisfireCount100
         inca
         beq     L8885
         staa    >MisfireCount100
 L8885:
-        ldaa    >MapRpm_0458
+        ldaa    >MisfireEventsElapsed
         inca
         beq     L888E
-        staa    >MapRpm_0458
+        staa    >MisfireEventsElapsed
 L888E:
         brclr   <BitFlagsE5,#$01,L8898
         ldaa    >LCBDB
-        staa    >Var_0456
+        staa    >MisfireLampHoldEvents
 L8898:
         ldab    <SyncFlags74
         andb    #$03
@@ -2236,12 +2236,12 @@ L8898:
         oraa    $00,x
         staa    <MisfireCylBits
         ldaa    >LCBDD
-        staa    >MapRpm_0475
+        staa    >MisfireRecheckEvents
         ldaa    >LCBE4
-        staa    >MapRpm_01A6
+        staa    >MisfireRecoveryEvents
 L88B2:
         ldd     #$007D
-        std     >IODev_0418
+        std     >IODev_TachPulse
         inc     >AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
         inc     >Timer_O2ToggleDuration
         ldy     #$0400
@@ -2291,22 +2291,23 @@ L891A:
         brset   <b58_IPL1,#$08,L8929
         tstb
         beq     CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT
-        bset    <Var_005B,#$08
+        bset    <CrankFaultRequests,#$08
         bra     L8929
 
 
 ;---------------------------------------------------------------------------------------------------
 ; CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT  ($8926)
 ;
-; Per-cylinder knock retard update in the crank interrupt (part of the phase-3 code path).
-; [reviewed - data flow]
+; Shared knock-retard accumulator update in the crank interrupt (phase 3). [reviewed - data flow]
 ;
-; Increases the retard of the cylinder that knocked at RTRDRT, lets it recover otherwise (INCSRT,
-; INNBNK / INNBSK factors) and limits it per cylinder with MAXRTD (vs MAP). This code shares the
-; crank-synchronous path with the running fuel calculation.
+; Tests KNKMAP, KNKRPM, throttle and sensor voltage excess. RTRDRT uses the excess voltage;
+; INNBNK/INNBSK scale the increment. MAXRTD caps $00C9, and the scheduler subtracts
+; min($00C9,$00CA). No independent cylinder accumulator is demonstrated. Recovery occurs in the
+; main loop via INCSRT. This code shares the crank-synchronous path with the running fuel
+; calculation.
 ;---------------------------------------------------------------------------------------------------
 CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT:
-        bset    <Var_005B,#$01
+        bset    <CrankFaultRequests,#$01
 L8929:
         ldaa    #$02
         staa    >IODev_InjectorCommand
@@ -2353,7 +2354,7 @@ L897C:
 L897E:
         ldaa    <TpsVolts
         clrb
-        cmpa    >Knock_0191
+        cmpa    >TpsFilteredForRetard1_HB
         bcs     L89A8
         ldaa    >TPSFL1_TPSFilterForTPSRetard_NoAR   ; TPSFL1 (TPSFilterForTPSRetard_NoAR)
         bne     L898F
@@ -2361,7 +2362,7 @@ L897E:
         bra     L89A8
 
 L898F:
-        ldy     >Knock_0191
+        ldy     >TpsFilteredForRetard1_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
         ldaa    <TpsVolts
@@ -2370,12 +2371,12 @@ L898F:
         tsy
         subd    $00,y
         puly
-        addd    >Knock_0191
+        addd    >TpsFilteredForRetard1_HB
 L89A8:
-        std     >Knock_0191
+        std     >TpsFilteredForRetard1_HB
         ldaa    <TpsVolts
         clrb
-        cmpa    >Knock_0193
+        cmpa    >TpsFilteredForRetard2_HB
         bcs     L89D5
         ldaa    >TPSFL2_TPSFilterForTPSRetard_WithAR ; TPSFL2 (TPSFilterForTPSRetard_WithAR)
         bne     L89BC
@@ -2383,7 +2384,7 @@ L89A8:
         bra     L89D5
 
 L89BC:
-        ldy     >Knock_0193
+        ldy     >TpsFilteredForRetard2_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
         ldaa    <TpsVolts
@@ -2392,9 +2393,9 @@ L89BC:
         tsy
         subd    $00,y
         puly
-        addd    >Knock_0193
+        addd    >TpsFilteredForRetard2_HB
 L89D5:
-        std     >Knock_0193
+        std     >TpsFilteredForRetard2_HB
         ldaa    <TpsVolts
         cmpa    <TpsAverageValue_HB
         bcs     L89FF
@@ -2521,9 +2522,9 @@ L8A93:
 ;
 ; Speed-density calculation:
 ; 1. MAP is rescaled through MAPHI to the row coordinate of the 3D tables (MAPRescaledfor3D).
-; 2. Temp5 = (MAP - MAPMIN) x DFPART / 2: air mass proportional to manifold pressure.
-; 3. PRTTBL (RPM x MAP, 3D) adds a volumetric-efficiency style correction: base = Temp5 + Temp5 x
-;    PRTTBL / 256 (saturated at $FFFF) -> BaseInjectorPulsewidthX.
+; 2. T = max(MAP - MAPMIN, 0) x DFPART; Temp5 = floor(T/2). The full T is saved on the stack.
+; 3. PRTTBL (RPM x MAP, 3D) adds a correction to the half-product: base = min(65535, Temp5 +
+;    round(T x PRTTBL / 256)) -> BaseInjectorPulsewidthX.
 ; 4. The throttle-enrichment factor (part throttle / WOT blend, scaled by WOTMUL) is combined with
 ;    BaseFuelModifier, then multiplied by SumOfFuelModifiers (temperature, barometric, charge-air,
 ;    closed-loop and adaptive corrections) and by the base pulse width.
@@ -2569,7 +2570,7 @@ L8AD1:
 L8AD3:
         std     <BaseInjectorPulsewidthX
         ldaa    <ThrottleEnrichmentFactor
-        ldab    >WOTMUL_MultiplierForWOTENR          ; WOTMUL: WOT Factor multiplier
+        ldab    >WOTMUL_MultiplierForWOTENR          ; WOTMUL: Subtracts round(ThrottleEnrichmentFactor x WOTMUL / 256) from BaseFuel
         mul
         adca    #$00
         tab
@@ -2673,7 +2674,7 @@ IncludeInjectorLatency:
         ldaa    >FuelPressureFactor
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         xgdy
-        jsr     >TweakInjectorPW                     ; Diagnostic override of the injector pulse width.
+        jsr     >DebugMode_InjectorOverride          ; Diagnostic override of the injector pulse width.
         std     <InjectorPulsewidth_HB
         ldd     <Pulsewidth_AISEnrichment_HB
         subb    >AISEnleanmentPW
@@ -2683,10 +2684,10 @@ IncludeInjectorLatency:
         ldd     #$0000
 L8B6A:
         std     <Pulsewidth_AISEnrichment_HB
-        ldaa    >Crank_0447
-        brclr   <Var_0039,#$04,L8B79
-        ldaa    >Var_0448
-        staa    >Crank_0447
+        ldaa    >InjTimingCode
+        brclr   <StartInjectionStep,#$04,L8B79
+        ldaa    >InjTimingCode_Next
+        staa    >InjTimingCode
 L8B79:
         bmi     L8BAE
         ldab    #$08
@@ -2747,18 +2748,18 @@ L8BD6:
         jmp     >L8C85
 
 L8BE4:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         bita    #$40
         bne     L8BEF
         brclr   <BitFlags69,#$08,L8C16
 L8BEF:
         ldaa    <Counter_FuelEngRunning
         bne     L8BF6
-        jsr     >L8D1F
+        jsr     >CylinderCutPattern
 L8BF6:
         bita    #$0F
         beq     L8C1C
-        ldab    >Crank_0447
+        ldab    >InjTimingCode
         bmi     L8C19
         deca
         staa    <Counter_FuelEngRunning
@@ -2769,7 +2770,7 @@ L8C05:
         lsra
         bcc     L8C05
         beq     L8C19
-        jsr     >L8D0A                               ; Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderClearMasks.
+        jsr     >NextCylinderMask                    ; Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderClearMasks.
         andb    $00,x
         stab    <InjCylinderMask
         ldaa    <Counter_FuelEngRunning
@@ -2781,7 +2782,7 @@ L8C19:
         jmp     >L8D03
 
 L8C1C:
-        ldab    >Crank_0447
+        ldab    >InjTimingCode
         bmi     L8C87
         suba    #$10
         staa    <Counter_FuelEngRunning
@@ -2795,13 +2796,13 @@ L8C28:
         std     <LastDistributorFallingEdgeTime
         ldaa    <Counter_FuelEngRunning
         bne     L8C59
-        jsr     >L8D1F
+        jsr     >CylinderCutPattern
         bita    #$0F
         beq     L8C7F
         deca
         staa    <Counter_FuelEngRunning
         ldd     <LastDistributorFallingEdgeTime
-        jsr     >L8D0A                               ; Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderClearMasks.
+        jsr     >NextCylinderMask                    ; Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderClearMasks.
         andb    $01,x
         stab    <InjCylinderMask
         deca
@@ -2823,13 +2824,13 @@ L8C59:
         beq     L8C87
         ldaa    <Counter_FuelEngRunning
         bne     L8C83
-        jsr     >L8D1F
+        jsr     >CylinderCutPattern
         bita    #$0F
         beq     L8C7F
         deca
         staa    <Counter_FuelEngRunning
         ldd     <LastDistributorFallingEdgeTime
-        jsr     >L8D0A                               ; Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderClearMasks.
+        jsr     >NextCylinderMask                    ; Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderClearMasks.
 L8C79:
         andb    $02,x
         stab    <InjCylinderMask
@@ -2845,8 +2846,8 @@ L8C85:
         staa    <Counter_FuelEngRunning
 L8C87:
         brclr   <SyncFlags75,#$20,L8C19
-        brset   <Var_0039,#$04,L8CBE
-        ldaa    >Crank_0447
+        brset   <StartInjectionStep,#$04,L8CBE
+        ldaa    >InjTimingCode
         beq     L8C9F
         ldx     #$822D
         cmpa    $03,x
@@ -2854,15 +2855,15 @@ L8C87:
         cmpa    $07,x
         bne     L8CA3
 L8C9F:
-        brclr   <Var_0039,#$07,L8CA6
+        brclr   <StartInjectionStep,#$07,L8CA6
 L8CA3:
         jmp     >L8D03
 
 L8CA6:
         bset    <InjCylinderMask,#$0F
-        inc     >Var_0039
+        inc     >StartInjectionStep
         bclr    <InjMaskCD,#$0F
-        ldaa    >Crank_0447
+        ldaa    >InjTimingCode
         bita    #$0F
         bne     L8CBB
         bclr    <InjMaskCE,#$0F
@@ -2910,7 +2911,7 @@ InjCylinderClearMasks:
         dc.b    $FE,$FD,$FB,$F7,$FE,$FD
 
 ;---------------------------------------------------------------------------------------------------
-; L8D0A  ($8D0A)
+; NextCylinderMask  ($8D0A)
 ;
 ; Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderClearMasks.
 ; [reviewed]
@@ -2921,7 +2922,7 @@ InjCylinderClearMasks:
 ;
 ; Called from: IncludeInjectorLatency
 ;---------------------------------------------------------------------------------------------------
-L8D0A:
+NextCylinderMask:
         ldx     #InjCylinderClearMasks
         decb
         bne     L8D1B
@@ -2938,12 +2939,12 @@ L8D1B:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L8D1F  ($8D1F)
+; CylinderCutPattern  ($8D1F)
 ;
 ; Called from: IncludeInjectorLatency
 ;---------------------------------------------------------------------------------------------------
-L8D1F:
-        ldaa    >SystemStatusFlag_4b6
+CylinderCutPattern:
+        ldaa    >SystemStatusFlags
         bita    #$40
         bne     L8D5E
         ldaa    <EngineRpm_HB
@@ -2966,7 +2967,7 @@ L8D33:
 L8D3E:
         ldaa    $01,x
         psha
-        ldaa    >Counter_FuelEngRunning_0450
+        ldaa    >FuelReturnEvents
         ldx     #$C554
         ldab    $00,x
         inx

@@ -22,13 +22,13 @@
 Interrupt_SpeedometerSignal:
         ldd     >TIC2
         std     <Temp5
-        bsr     LAFF0
+        bsr     ReadVssPin
         beq     LB010
         fdiv
-        bsr     LAFF0
+        bsr     ReadVssPin
         beq     LB010
         fdiv
-        bsr     LAFF0
+        bsr     ReadVssPin
         beq     LB010
         jmp     >LB093
 
@@ -50,24 +50,24 @@ LB025:
         bne     LB053
         bset    <BitFlags73,#$02
 LB031:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         bita    #$20
         beq     LB043
-        ldaa    <Var_000C
+        ldaa    <VssPulsesWithHighAsdVolts
         cmpa    #$FF
         beq     LB053
         inca
-        staa    <Var_000C
+        staa    <VssPulsesWithHighAsdVolts
         bra     LB053
 
 LB043:
-        ldaa    >Vss_014D
+        ldaa    >VssPulseCheck
         bita    #$04
         beq     LB053
         anda    #$03
         cmpa    #$03
         bcc     LB053
-        inc     >Vss_014D
+        inc     >VssPulseCheck
 LB053:
         ldd     #$0640
         brset   <BitFlags73,#$10,LB05D
@@ -86,8 +86,8 @@ LB06B:
         oraa    #$08
         staa    <BitFlags73
         clra
-        staa    >CruiseControlVar4_01CE
-        staa    >Counter_SomethingWithCamSensor
+        staa    >VssCamPulses_Previous
+        staa    >VssCamPulses
         staa    <Counter_TimerRegHalfOverflowBetweenSpeedoPulses
         ldd     <VehicleSpeed_HB
         addd    #$005C
@@ -128,7 +128,7 @@ LB0A6:
 
 LB0AE:
         staa    <BitFlags73
-        ldab    >CruiseControlVar4_01CE
+        ldab    >VssCamPulses_Previous
         beq     LB0D4
         bita    #$08
         bne     LB0D4
@@ -140,8 +140,8 @@ LB0AE:
         ldaa    #$02
 LB0C4:
         tab
-        ldaa    >Counter_SomethingWithCamSensor
-        suba    >CruiseControlVar4_01CE
+        ldaa    >VssCamPulses
+        suba    >VssCamPulses_Previous
         bcc     LB0CE
         nega
 LB0CE:
@@ -149,11 +149,11 @@ LB0CE:
         bcs     LB0DA
         bset    <BitFlags73,#$08
 LB0D4:
-        ldab    >Counter_SomethingWithCamSensor
-        stab    >CruiseControlVar4_01CE
+        ldab    >VssCamPulses
+        stab    >VssCamPulses_Previous
 LB0DA:
         clra
-        staa    >Counter_SomethingWithCamSensor
+        staa    >VssCamPulses
         ldd     <Temp5
         bsr     DetermineNumberOfOverflowsBetweenSpeedoPulses_MM
         ldaa    <Counter_TimerRegHalfOverflowBetweenSpeedoPulses

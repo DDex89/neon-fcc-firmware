@@ -42,13 +42,13 @@ L9BC5:
         ldaa    <Counter_MainLoop
         bita    #$07
         bne     L9BC2
-        inc     >DsO2_045B
-        ldaa    >DsO2_045B
+        inc     >DsO2FaultTimer
+        ldaa    >DsO2FaultTimer
         cmpa    >LCCCB
         bcs     L9BC2
-        inc     >Var_045C
-        clr     >DsO2_045B
-        ldab    >Var_045C
+        inc     >DsO2FaultCount
+        clr     >DsO2FaultTimer
+        ldab    >DsO2FaultCount
         cmpb    >LCCCA
         bcs     L9BC2
         ldy     #ErrBytes_CODE21_f
@@ -63,7 +63,7 @@ L9C0C:
         bset    <BitFlags6E,#$40
 L9C0F:
         brclr   <BitFlags6E,#$10,L9C19
-        clr     >DsO2_045B
+        clr     >DsO2FaultTimer
         bclr    <BitFlags6E,#$10
 L9C19:
         brset   <BitFlags6E,#$20,L9C69
@@ -80,13 +80,13 @@ L9C19:
         ldaa    <Counter_MainLoop
         bita    #$07
         bne     L9C69
-        inc     >DsO2_045B
-        ldaa    >DsO2_045B
+        inc     >DsO2FaultTimer
+        ldaa    >DsO2FaultTimer
         cmpa    >LCCCC
         bcs     L9C69
-        inc     >Var_045C
-        clr     >DsO2_045B
-        ldab    >Var_045C
+        inc     >DsO2FaultCount
+        clr     >DsO2FaultTimer
+        ldab    >DsO2FaultCount
         cmpb    >LCCCA
         bcs     L9C69
         ldy     #ErrBytes_CODE21_f
@@ -97,7 +97,7 @@ L9C60:
 L9C63:
         bset    <BitFlags6E,#$20
 L9C66:
-        clr     >DsO2_045B
+        clr     >DsO2FaultTimer
 L9C69:
         rts
 
@@ -173,10 +173,10 @@ L9CCB:
         brset   <BitFlagsE3,#$08,L9CF0
         ldaa    <Counter_MainLoop
         bne     L9CEA
-        ldaa    >Var_01EB
+        ldaa    >CylTrimSettleTime
         beq     L9CED
         deca
-        staa    >Var_01EB
+        staa    >CylTrimSettleTime
 L9CEA:
         jmp     >L9DB4
 
@@ -304,40 +304,40 @@ L9DB0:
         brclr   <BitFlags65,#$01,L9DBB               ; wide-open throttle
 L9DB4:
         clrb
-        clr     >Purge_01EC
+        clr     >PurgeO2SwitchCount
         jmp     >L9EFF
 
 L9DBB:
-        jsr     >LA0DB
+        jsr     >CalculatePurgeFlowFactors
         brset   <BitFlagsE3,#$04,L9E15
         brset   <BitFlagsE3,#$10,L9DE1
         ldaa    >LC8EA
         ldab    <Counter_MainLoop
         cmpb    #$DC
         bne     L9DF6
-        ldab    >Var_01EB
+        ldab    >CylTrimSettleTime
         incb
         cmpb    >LC8EB
         bcs     L9DDC
         bset    <BitFlagsE3,#$10
         tab
 L9DDC:
-        stab    >Var_01EB
+        stab    >CylTrimSettleTime
         bra     L9DF6
 
 L9DE1:
-        ldaa    >Var_01EB
+        ldaa    >CylTrimSettleTime
         beq     L9DF3
         ldab    <Counter_MainLoop
         andb    >LC8EC
         bne     L9DF6
         inca
-        staa    >Var_01EB
+        staa    >CylTrimSettleTime
         bne     L9DF6
 L9DF3:
         bset    <BitFlagsE3,#$04
 L9DF6:
-        staa    >Purge_01EA
+        staa    >PurgeLearnFactor
         ldaa    <Temp1
         ldab    <Temp2
         mul
@@ -345,7 +345,7 @@ L9DF6:
         adda    <Temp1
         bcs     L9E10
         staa    <Temp1
-        ldab    >Purge_01EA
+        ldab    >PurgeLearnFactor
         beq     L9E12
         mul
         adca    #$00
@@ -358,7 +358,7 @@ L9E12:
 L9E15:
         brclr   <BitFlags65,#$04,L9E25               ; O2 rich/lean state, flips on each O2 switch
         brset   <BitFlagsE3,#$01,L9E28
-        inc     >Purge_01EC
+        inc     >PurgeO2SwitchCount
         bset    <BitFlagsE3,#$01
         bra     L9E28
 
@@ -376,7 +376,7 @@ L9E28:
         cmpa    >LC986
         bcc     L9E45
 L9E3F:
-        clr     >Purge_01EC
+        clr     >PurgeO2SwitchCount
         jmp     >L9E8F
 
 L9E45:
@@ -387,18 +387,18 @@ L9E45:
         ldaa    <Counter_MainLoop
         cmpa    #$DC
         bne     L9E67
-        ldaa    >Var_01EB
+        ldaa    >CylTrimSettleTime
         inca
-        staa    >Var_01EB
+        staa    >CylTrimSettleTime
         cmpa    >LC98A
         bcs     L9E67
         bset    <BitFlagsE3,#$40
 L9E67:
         ldaa    >LC988
 L9E6A:
-        cmpa    >Purge_01EC
+        cmpa    >PurgeO2SwitchCount
         bhi     L9E8F
-        clr     >Purge_01EC
+        clr     >PurgeO2SwitchCount
         ldaa    <Counter_O2SensorFeedbackCount_Signed
         cmpa    >LC987
         blt     L9E8F
@@ -406,12 +406,12 @@ L9E6A:
         tst     >LC983
         beq     L9EAF
 L9E82:
-        ldaa    >Purge_01EA
+        ldaa    >PurgeLearnFactor
         aba
         bcc     L9E8A
         ldaa    #$FF
 L9E8A:
-        staa    >Purge_01EA
+        staa    >PurgeLearnFactor
         bra     L9EAF
 
 L9E8F:
@@ -425,10 +425,10 @@ L9E8F:
         tst     >LC983
         beq     L9EAF
 L9EA6:
-        ldaa    >Purge_01EA
+        ldaa    >PurgeLearnFactor
         beq     L9EAF
         deca
-        staa    >Purge_01EA
+        staa    >PurgeLearnFactor
 L9EAF:
         ldaa    <Temp1
         ldab    <Temp2
@@ -441,7 +441,7 @@ L9EAF:
         beq     L9ED1
 L9EC3:
         staa    <Temp1
-        ldab    >Purge_01EA
+        ldab    >PurgeLearnFactor
         mul
         adca    #$00
         adda    <Temp1
@@ -499,7 +499,7 @@ L9F23:
 L9F28:
         ldab    >EvapPurgeDuty
 L9F2B:
-        stab    <Var_00E4
+        stab    <PurgeDuty
         brclr   <OutputBits2,#$80,L9F3C              ; purge duty forced (DRB override target 1)
         ldaa    #$C3
         staa    >LinkReg58Data
@@ -513,7 +513,7 @@ L9F3C:
         ldaa    #$62
 L9F44:
         psha
-        ldab    <Var_00E4
+        ldab    <PurgeDuty
         mul
         adca    #$00
         brset   <BitFlagsE3,#$02,L9F56
@@ -632,7 +632,7 @@ IncludeCylTrimWithAdaptiveCells:
 L9FF5:
         ldaa    >LC8EF
 L9FF8:
-        staa    >Var_01EB
+        staa    >CylTrimSettleTime
         bne     LA000
         bset    <BitFlagsE3,#$08
 LA000:
@@ -656,20 +656,20 @@ LA016:
         beq     LA028
         cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
         beq     LA028
-        jsr     >LA0D0
+        jsr     >LimitAdaptiveCell
 LA028:
         incb
         cmpb    #$0E
         bcs     LA016
         ldaa    <Cyl2_InjPWTrim
         ldab    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
-        jsr     >LA0D0
+        jsr     >LimitAdaptiveCell
         ldaa    <Cyl1_InjPWTrim
         ldab    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
-        jsr     >LA0D0
+        jsr     >LimitAdaptiveCell
         ldaa    <Cyl3_InjPWTrim
         ldab    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
-        jsr     >LA0D0
+        jsr     >LimitAdaptiveCell
         bclr    <CylTrimFlags,#$38
 LA048:
         ldaa    <CoolantTemp
@@ -709,7 +709,7 @@ LA070:
 LA090:
         clra
 LA091:
-        staa    >Var_0471
+        staa    >CylTrimRampA
         ldaa    <Cyl1_InjPWTrim
         ldx     #$000D
         ldab    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
@@ -738,10 +738,10 @@ LA0B8:
         bcc     LA0BE
         clra
 LA0BE:
-        staa    >Var_0472
+        staa    >CylTrimRampB
         bset    <BitFlagsE3,#$80
         ldaa    >LC4F8
-        staa    >Var_0470
+        staa    >CylTrimRampTimer
         bra     LA0CF
 
 LA0CC:
@@ -751,11 +751,11 @@ LA0CF:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LA0D0  ($A0D0)
+; LimitAdaptiveCell  ($A0D0)
 ;
 ; Called from: IncludeCylTrimWithAdaptiveCells
 ;---------------------------------------------------------------------------------------------------
-LA0D0:
+LimitAdaptiveCell:
         ldx     #$000D
         abx
         cmpa    $00,x
@@ -766,11 +766,11 @@ LA0DA:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LA0DB  ($A0DB)
+; CalculatePurgeFlowFactors  ($A0DB)
 ;
 ; Called from: ControlPurgeSolenoid_MM
 ;---------------------------------------------------------------------------------------------------
-LA0DB:
+CalculatePurgeFlowFactors:
         ldd     <BaseInjectorPulsewidthX
         lsrd
         lsrd
@@ -790,7 +790,7 @@ LA0E5:
         adca    #$00
 LA0F9:
         staa    <Temp0
-        staa    >Var_01ED
+        staa    >PurgeAirFlow
         ldx     #CylTrimTable1
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
@@ -837,7 +837,7 @@ LA129:
         jmp     >LA2EA
 
 LA136:
-        jmp     >CODEa344
+        jmp     >EvapMon_Abort
 
 LA139:
         brclr   <BitFlags37,#$04,LA136
@@ -846,10 +846,10 @@ LA139:
         cmpa    >LCD39
         bne     LA136
         brset   <BitFlags68,#$04,LA136
-        ldaa    >MonEvap_0463
+        ldaa    >EvapTestFlags
         brset   <BitFlags77,#$80,LA15A
         oraa    #$02
-        staa    >MonEvap_0463
+        staa    >EvapTestFlags
         bra     LA15E
 
 LA15A:
@@ -858,21 +858,21 @@ LA15A:
 LA15E:
         ldaa    <Counter_O2SensorFeedbackCount_Signed
         adda    #$80
-        staa    >MonEvap_020C
-        ldaa    >MonEvap_0463
+        staa    >EvapO2TrimNow
+        ldaa    >EvapTestFlags
         bita    #$10
         bne     LA193
         oraa    #$10
-        staa    >MonEvap_0463
+        staa    >EvapTestFlags
         ldaa    >LCD3A
         staa    >EvapStartDelay
         ldaa    >LCD30
         staa    >EvapBaselineTime
-        ldaa    >MonEvap_020C
+        ldaa    >EvapO2TrimNow
         staa    >EvapBaseO2Trim
         ldd     <EngineRpm_HB
         std     >EvapBaseRpm
-        ldaa    >Var_0183
+        ldaa    >AlternatorDutyFiltered
         staa    >EvapStartVar0183
         ldaa    <BatteryVolts
         staa    >EvapStartBattVolts
@@ -880,10 +880,10 @@ LA193:
         ldaa    >ObdStatusFlags
         bita    #$01
         beq     LA19D
-        jmp     >CODEa344
+        jmp     >EvapMon_Abort
 
 LA19D:
-        ldaa    >Var_0183
+        ldaa    >AlternatorDutyFiltered
         suba    >EvapStartVar0183
         bcc     LA1A6
         nega
@@ -897,12 +897,12 @@ LA1A6:
 LA1B3:
         cmpa    >LCD40
         bhi     LA1C0
-        ldaa    <AisLoadFlagsA
-        eora    <AisLoadFlagsB
+        ldaa    <AisLoadFlagsRequested
+        eora    <AisLoadFlagsApplied
         anda    #$E0
         beq     LA1C3
 LA1C0:
-        jmp     >CODEa344
+        jmp     >EvapMon_Abort
 
 LA1C3:
         ldaa    >EvapStartDelay
@@ -922,11 +922,11 @@ LA1D6:
         ldaa    >EvapBaselineTime
         beq     LA249
         ldaa    >LCD2F
-        ldab    >MonEvap_020C
+        ldab    >EvapO2TrimNow
         mul
         adca    #$00
         psha
-        ldaa    >MonEvap_0201
+        ldaa    >EvapFilterWeight
         ldab    >EvapBaseO2Trim
         mul
         adca    #$00
@@ -940,7 +940,7 @@ LA1FC:
         ldy     <EngineRpm_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
-        ldaa    >MonEvap_0201
+        ldaa    >EvapFilterWeight
         ldy     >EvapBaseRpm
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         sty     <Temp0
@@ -962,16 +962,16 @@ LA22A:
         stx     >EvapTestRpm
         ldab    <CurrentAisPosition
         stab    >EvapBaseAisPos
-        ldab    <Var_00E4
+        ldab    <PurgeDuty
         stab    >EvapPurgeDuty
 LA243:
         staa    >EvapBaselineTime
         jmp     >LA335
 
 LA249:
-        ldaa    >MonEvap_0463
+        ldaa    >EvapTestFlags
         oraa    #$80
-        staa    >MonEvap_0463
+        staa    >EvapTestFlags
         ldaa    <Counter_MainLoop
         bita    #$03
         bne     LA264
@@ -985,15 +985,15 @@ LA264:
         ldaa    >EvapPurgeDuty
         cmpa    >LCD35
         bcs     LA26F
-        jmp     >CODEa373
+        jmp     >EvapMon_FailedPass
 
 LA26F:
         ldaa    >LCD2F
-        ldab    >MonEvap_020C
+        ldab    >EvapO2TrimNow
         mul
         adca    #$00
         psha
-        ldaa    >MonEvap_0201
+        ldaa    >EvapFilterWeight
         ldab    >EvapTestO2Trim
         mul
         adca    #$00
@@ -1007,7 +1007,7 @@ LA288:
         ldy     <EngineRpm_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
-        ldaa    >MonEvap_0201
+        ldaa    >EvapFilterWeight
         ldy     >EvapTestRpm
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         sty     <Temp0
@@ -1037,9 +1037,9 @@ LA2D0:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEa344  ($A2D3)
+; EvapMon_Abort  ($A2D3)
 ;---------------------------------------------------------------------------------------------------
-CODEa344:
+EvapMon_Abort:
         ldx     #$0463
         brclr   $00,x,#$80,LA2DD
         bset    $00,x,#$40
@@ -1063,14 +1063,14 @@ LA2F4:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEa373  ($A302)
+; EvapMon_FailedPass  ($A302)
 ;---------------------------------------------------------------------------------------------------
-CODEa373:
-        ldaa    >Var_046C
+EvapMon_FailedPass:
+        ldaa    >EvapFailCount
         inca
-        staa    >Var_046C
+        staa    >EvapFailCount
         cmpa    >LCD49
-        bcs     CODEa344
+        bcs     EvapMon_Abort
         ldx     #$0463
         bset    $00,x,#$40
         bclr    $00,x,#$10
@@ -1115,21 +1115,21 @@ MonitorFuelSystemRich:
         jmp     >LA515
 
 LA345:
-        ldaa    >MonFuelSys_0187
+        ldaa    >FuelSysMonFlags
         bita    #$40
         beq     LA366
-        ldaa    >MonFuelSys_0210
+        ldaa    >FuelSysMonHoldTimer
         bne     LA35B
-        ldaa    >MonFuelSys_0187
+        ldaa    >FuelSysMonFlags
         anda    #$BF
-        staa    >MonFuelSys_0187
+        staa    >FuelSysMonFlags
         bra     LA366
 
 LA35B:
         ldab    <Counter_MainLoop
         bne     LA363
         deca
-        staa    >MonFuelSys_0210
+        staa    >FuelSysMonHoldTimer
 LA363:
         jmp     >LA55E
 
@@ -1172,7 +1172,7 @@ LA399:
         ldaa    <CoolantTemp
         ldx     #TABLEcd00
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        ldaa    >MonFuelSys_0187
+        ldaa    >FuelSysMonFlags
         anda    #$08
         bne     LA3B5
         addb    >LCD29
@@ -1219,9 +1219,9 @@ LA404:
         brclr   $02,x,#$20,LA40E
         clr     >FuelSysHealCounter
 LA40E:
-        ldaa    >MonFuelSys_0187
+        ldaa    >FuelSysMonFlags
         oraa    #$08
-        staa    >MonFuelSys_0187
+        staa    >FuelSysMonFlags
         inc     >FuelSysRichCount
         ldaa    >FuelSysRichCount
         cmpa    >LCD2A
@@ -1292,10 +1292,10 @@ LA480:
         std     <Temp0
         cpd     >FuelSysTrimSum
         bls     LA4A7
-        ldaa    >MonFuelSys_0462
+        ldaa    >FuelSysHighTrimCount
         inca
         beq     LA4A2
-        staa    >MonFuelSys_0462
+        staa    >FuelSysHighTrimCount
 LA4A2:
         cmpa    >LCD2C
         bcc     LA4E8
@@ -1366,21 +1366,21 @@ LA530:
         anda    #$7F
         staa    >ObdMonStatus_FuelRich
 LA538:
-        ldaa    >MonFuelSys_0187
+        ldaa    >FuelSysMonFlags
         oraa    #$40
-        staa    >MonFuelSys_0187
+        staa    >FuelSysMonFlags
         ldaa    >LCD2D
-        staa    >MonFuelSys_0210
+        staa    >FuelSysMonHoldTimer
 LA546:
         ldaa    >ObdMonStatus_FuelRich
         anda    #$FB
         staa    >ObdMonStatus_FuelRich
         ldaa    #$00
         staa    >FuelSysRichCount
-        staa    >MonFuelSys_0462
-        ldaa    >MonFuelSys_0187
+        staa    >FuelSysHighTrimCount
+        ldaa    >FuelSysMonFlags
         anda    #$F7
-        staa    >MonFuelSys_0187
+        staa    >FuelSysMonFlags
 LA55E:
         rts
 
@@ -1482,9 +1482,9 @@ LA5FC:
         brclr   $02,x,#$10,LA606
         clr     >FuelSysHealCounter
 LA606:
-        ldaa    >MonFuelSys_0187
+        ldaa    >FuelSysMonFlags
         oraa    #$02
-        staa    >MonFuelSys_0187
+        staa    >FuelSysMonFlags
 LA60E:
         inc     >FuelSysLeanCount
         ldaa    >FuelSysLeanCount
@@ -1493,9 +1493,9 @@ LA60E:
         ldaa    >ObdMonStatus_FuelLean
 
 ;---------------------------------------------------------------------------------------------------
-; CODEa68d  ($A61C)
+; FuelSysLean_FailedPass  ($A61C)
 ;---------------------------------------------------------------------------------------------------
-CODEa68d:
+FuelSysLean_FailedPass:
         oraa    #$48
         staa    >ObdMonStatus_FuelLean
         ldx     #$012D
@@ -1531,8 +1531,8 @@ LA661:
 LA669:
         ldaa    #$00
         staa    >FuelSysLeanCount
-        ldaa    >MonFuelSys_0187
+        ldaa    >FuelSysMonFlags
         anda    #$FD
-        staa    >MonFuelSys_0187
+        staa    >FuelSysMonFlags
 LA676:
         rts

@@ -77,7 +77,7 @@ L7344:
         ldab    <EngineRpm_HB
         cmpb    >LC08E
         bhi     L7363
-        ldab    >Pte_04B1
+        ldab    >PteRampHighMap
         cmpb    >LC08F
         bcs     L7372
 L7363:
@@ -93,11 +93,11 @@ L7372:
         ldab    <MapValue
         cmpb    <Temp1
         bls     L739D
-        ldab    >Pte_04B1
+        ldab    >PteRampHighMap
         cmpb    >LC090
         bcc     L739D
         addb    $01,x
-        stab    >Pte_04B1
+        stab    >PteRampHighMap
         bra     L739D
 
 L7387:
@@ -107,13 +107,13 @@ L7387:
         clrb
 L738E:
         stab    <TempA
-        ldab    >Pte_04B1
+        ldab    >PteRampHighMap
         addb    $01,x
         cmpb    #$FF
         bne     L739A
         clrb
 L739A:
-        stab    >Pte_04B1
+        stab    >PteRampHighMap
 L739D:
         brset   <IPL2,#$08,L73A7
         clrb
@@ -165,7 +165,7 @@ L73F1:
         ldaa    <MapValue
         cmpa    <Temp1
         bls     L73FF
-        ldaa    >Pte_04B1
+        ldaa    >PteRampHighMap
         cmpa    >LC08F
         bcc     L7400
 L73FF:
@@ -181,7 +181,7 @@ L7402:
         ldx     #WOTENR_WOTEnrichmentFromRPMAndMAP   ; WOTENR (WOTEnrichmentFromRPMAndMAP)
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         psha
-        ldd     >Var_0211
+        ldd     >HotHighRpmTime_HB
         cpd     >LC0B7
         bls     L7404
         ldaa    <EngineRpm_HB
@@ -262,7 +262,7 @@ L748D:
         bclr    <InjMaskCE,#$40
         clrb
         ldaa    <EngineRpm_HB
-        cmpa    >Pte_044D
+        cmpa    >AsyncFuel_RpmAtTipIn
         beq     L74D6
         ldaa    >LBD8C                               ; RETSPD: Retard from Speed.
         adda    >LBD8B                               ; RETSPD: Retard from Speed.
@@ -271,7 +271,7 @@ L748D:
         adda    >LBD8B                               ; RETSPD: Retard from Speed.
         staa    <Temp1
         ldaa    <EngineRpm_HB
-        cmpa    >Pte_044D
+        cmpa    >AsyncFuel_RpmAtTipIn
         bcs     L74C2
         cmpa    <Temp0
         bcs     L74D6
@@ -298,11 +298,11 @@ L74CD:
         cmpa    >LBD8D                               ; RETSPD: Retard from Speed.
         bcc     L74D6
 L74D3:
-        stab    >Pte_044A
+        stab    >InjTimingRpmBand
 L74D6:
         clrb
         ldaa    <MapValue
-        cmpa    >MAPTemp44c
+        cmpa    >AsyncFuel_MapAtTipIn
         beq     L751F
         ldaa    >LBD8F                               ; RETSPD: Retard from Speed.
         adda    >LBD8E                               ; RETSPD: Retard from Speed.
@@ -311,7 +311,7 @@ L74D6:
         adda    >LBD8E                               ; RETSPD: Retard from Speed.
         staa    <Temp1
         ldaa    <MapValue
-        cmpa    >MAPTemp44c
+        cmpa    >AsyncFuel_MapAtTipIn
         bcs     L750A
         cmpa    <Temp0
         bcs     L751F
@@ -338,11 +338,11 @@ L7515:
         cmpa    >LBD90                               ; RETSPD: Retard from Speed.
         bcc     L751F
 L751C:
-        stab    >Pte_044B
+        stab    >InjTimingMapBand
 L751F:
         ldx     #LBD91                               ; RETSPD: Retard from Speed.
-        ldab    >Pte_044A
-        addb    >Pte_044B
+        ldab    >InjTimingRpmBand
+        addb    >InjTimingMapBand
         abx
         ldaa    $00,x
 L752B:
@@ -355,11 +355,11 @@ L752E:
         bls     L752E
         clra
 L7539:
-        staa    >Var_0448
+        staa    >InjTimingCode_Next
         ldaa    <EngineRpm_HB
-        staa    >Pte_044D
+        staa    >AsyncFuel_RpmAtTipIn
         ldaa    <MapValue
-        staa    >MAPTemp44c
+        staa    >AsyncFuel_MapAtTipIn
         bra     L7552
 
 L7548:
@@ -367,16 +367,16 @@ L7548:
 L754C:
         clra
         clrb
-        std     >Var_01E3
+        std     >AsyncFuelPulse_HB
         rts
 
 L7552:
         ldaa    <TpsVolts
-        ldab    >Pte_01E5
-        staa    >Pte_01E5
+        ldab    >AsyncFuel_PreviousTps
+        staa    >AsyncFuel_PreviousTps
         sba
         bcs     L754C
-        staa    >Var_01E6
+        staa    >AsyncFuel_TpsRise
         staa    <Temp0
         suba    >LC362
         bcs     L754C
@@ -470,7 +470,7 @@ L75EA:
         asld
         addd    <Temp0
         asld
-        std     >Var_01E3
+        std     >AsyncFuelPulse_HB
         ldab    #$03
         sei
         andb    <SyncFlags74
@@ -490,7 +490,7 @@ L7627:
         clrb
 L7629:
         std     <Temp2
-        ldd     >Var_01E3
+        ldd     >AsyncFuelPulse_HB
         cpd     <Temp2
         bcs     L7636
         std     >InjectorPulsewidth_HB_Cyl4
@@ -507,7 +507,7 @@ L764A:
         clrb
 L764C:
         std     <Temp2
-        ldd     >Var_01E3
+        ldd     >AsyncFuelPulse_HB
         cpd     <Temp2
         bcs     L7659
         std     >InjectorPulsewidth_HB_Cyl2
@@ -524,7 +524,7 @@ L766D:
         clrb
 L766F:
         std     <Temp2
-        ldd     >Var_01E3
+        ldd     >AsyncFuelPulse_HB
         cpd     <Temp2
         bcs     L767C
         std     >InjectorPulsewidth_HB_Cyl1
@@ -541,7 +541,7 @@ L7690:
         clrb
 L7692:
         std     <Temp2
-        ldd     >Var_01E3
+        ldd     >AsyncFuelPulse_HB
         cpd     <Temp2
         bcs     L769F
         std     >InjectorPulsewidth_HB_Cyl3
@@ -568,32 +568,32 @@ CalculateSumOfAllFuelModifiers_MM:
         brset   <b58_IPL1,#$02,L76E5
         brclr   <BitFlagsE3,#$80,L76E5
         brset   <BitFlags65,#$01,L76E5               ; wide-open throttle
-        ldaa    >Var_0470
+        ldaa    >CylTrimRampTimer
         beq     L76BD
         deca
-        staa    >Var_0470
+        staa    >CylTrimRampTimer
         bra     L76D5
 
 L76BD:
         ldaa    >LC4F8
-        staa    >Var_0470
-        ldaa    >Var_0471
+        staa    >CylTrimRampTimer
+        ldaa    >CylTrimRampA
         beq     L76CC
         deca
-        staa    >Var_0471
+        staa    >CylTrimRampA
 L76CC:
-        ldaa    >Var_0472
+        ldaa    >CylTrimRampB
         beq     L76D5
         deca
-        staa    >Var_0472
+        staa    >CylTrimRampB
 L76D5:
-        ldaa    >Var_0471
+        ldaa    >CylTrimRampA
         ldab    <PointerIntoAdaptiveMemory
         cmpb    #$0C
         beq     L76E5
         cmpb    #$0D
         beq     L76E5
-        ldaa    >Var_0472
+        ldaa    >CylTrimRampB
 L76E5:
         adda    <ValueFromAdaptiveMemory
         bvc     L76F2
@@ -605,7 +605,7 @@ L76E5:
 L76F0:
         ldaa    #$80
 L76F2:
-        staa    >ValueFromAdaptiveMemory_0474
+        staa    >FuelTrimSum
         ldaa    <MapValue
         ldx     #MAPHIP_HiMAP3DInputModifierFromMAPPart ; MAPHIP: HiMAP3DInputModifierFromMAPPart
         brset   <BitFlags65,#$80,L7701               ; throttle open (off idle)
@@ -716,7 +716,7 @@ L77C4:
         clra
         ldab    <Timer_OffThrottleFuelEnrich
         bne     L77DB
-        ldab    >ValueFromAdaptiveMemory_0474
+        ldab    >FuelTrimSum
         bmi     L77D3
 L77D2:
         inca
@@ -727,7 +727,7 @@ L77D3:
         bra     L77E0
 
 L77DB:
-        ldab    >ValueFromAdaptiveMemory_0474
+        ldab    >FuelTrimSum
         bpl     L77D2
 L77E0:
         clra
@@ -768,7 +768,7 @@ L781B:
         bcc     L7822
         clra
 L7822:
-        ldx     #MAPFAC_FuelPressureFactor           ; MAPFAC: Compensates for MAP pressure effect on differential fuel pressure.
+        ldx     #MAPFAC_FuelPressureFactor           ; MAPFAC: Unsigned Q8 injector pressure factor from max(BARO minus MAP, 0); appl
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >FuelPressureFactor
         ldy     <Temp0
@@ -791,9 +791,9 @@ AllowForHeatSoakAfterStall:
         ldaa    <EngineRunningTimeBeforeStall
 
 ;---------------------------------------------------------------------------------------------------
-; CODE783b  ($783B)
+; ColdStartTempCompensation  ($783B)
 ;---------------------------------------------------------------------------------------------------
-CODE783b:
+ColdStartTempCompensation:
         ldx     #RUNTMP_ModifierOf_ENGTMP_FromStalltime ; RUNTMP: Delta modifier added to engine temp after a stall before key on. This
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <CoolantTemp
@@ -855,22 +855,22 @@ L7878:
         ldaa    <CoolantTemp
 
 ;---------------------------------------------------------------------------------------------------
-; CODE7886  ($7886)
+; HotHighRpmTimer_Update  ($7886)
 ;---------------------------------------------------------------------------------------------------
-CODE7886:
+HotHighRpmTimer_Update:
         cmpa    >LC0B5
         bls     L78A8
         ldaa    <EngineRpm_HB
         cmpa    >LC0B6
         bls     L78A8
-        ldd     >Var_0211
+        ldd     >HotHighRpmTime_HB
         addd    #$0001
         bcc     L789D
         ldd     #$FFFF
 L789D:
-        std     >Var_0211
+        std     >HotHighRpmTime_HB
         ldd     >LC0B9
-        std     >Code7886_0213
+        std     >HotHighRpmHoldTime_HB
         bra     L78DB
 
 L78A8:
@@ -880,23 +880,23 @@ L78A8:
         cmpa    <MapValue
         bhi     L78C3
         ldd     >LC0B9
-        std     >Code7886_0213
+        std     >HotHighRpmHoldTime_HB
         ldaa    <CoolantTemp
         cmpa    >LC0B5
         bls     L78D0
         bra     L78DB
 
 L78C3:
-        ldd     >Code7886_0213
+        ldd     >HotHighRpmHoldTime_HB
         beq     L78D8
         subd    #$0001
-        std     >Code7886_0213
+        std     >HotHighRpmHoldTime_HB
         beq     L78D8
 L78D0:
-        ldd     >Var_0211
+        ldd     >HotHighRpmTime_HB
         beq     L78DB
         subd    #$0001
 L78D8:
-        std     >Var_0211
+        std     >HotHighRpmTime_HB
 L78DB:
         rts

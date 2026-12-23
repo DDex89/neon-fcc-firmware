@@ -19,7 +19,7 @@ inherited this error.
 Actual absolute JMP predecessors to $8058: $7F53, $7FF7, $8001.
 To $8D03: $8C19, $8CA3. The conditional short branches in
 the two command suffixes also reach the shared returns.
-$8059 is CODE8059_MM, a main-loop subroutine; $8D04 begins the
+$8059 is CheckCamCrankAlignment_SM, a main-loop subroutine; $8D04 begins the
 injector clear-mask data table. Falling through into either is
 invalid. The C3/C2 guard-entry tests alone could not catch it.
 

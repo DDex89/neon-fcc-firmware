@@ -31,7 +31,7 @@ No direct writes overlapping F4..F8 in explored normal IRQ
 graph. This does NOT exclude indexed aliases, unresolved
 targets, nonlocal transfers, or ISR interleavings. Phase-specific
 nodes 735/363/370/1495; P0 direct COP writes FBE4/FBE9.
-Three direct Var_005B BSET writers 7DAC mask80, 8921 mask08,
+Three direct CrankFaultRequests BSET writers 7DAC mask80, 8921 mask08,
 8926 mask01, consistent with prior mask89 sensitivity result.
 Do not assume only these writers until indexed alias and
 remaining target resolution. 5C2F Temp3/4 lifetime not closed.

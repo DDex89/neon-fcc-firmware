@@ -39,9 +39,9 @@ L1575:
         ldaa    <CountdownTimerFromKeyOn
         bne     L15D9
         ldab    <CurrentAisPosition
-        brclr   <BitFlags_AIS,#$20,L1590
+        brclr   <BitFlags_GearSwitches,#$20,L1590
         bne     L15A3
-        bclr    <BitFlags_AIS,#$20
+        bclr    <BitFlags_GearSwitches,#$20
         bclr    <CCDFlags5,#$01
         bra     L15D9
 
@@ -220,7 +220,7 @@ L16AF:
 ; Third long frame type: header LinkFrameCHeader, data LinkFrameCData1/2; reply into
 ; LinkFrameCReply1/2. [reviewed]
 ;
-; Requested by LinkRequestFlags bit 5 (set in CODE1265). Purpose not decoded.
+; Requested by LinkRequestFlags bit 5 (set in LinkSendInitFrame). Purpose not decoded.
 ;---------------------------------------------------------------------------------------------------
 LinkSendFrameC:
         ldab    >LinkCommandByte

@@ -157,7 +157,7 @@ pw_total = pw x fuel-pressure factor + InjectorLatencyPW x 4      (microseconds)
   - charge-air temperature enrichment `AIRTMP x AIRMAP x AIRRPM`;
   - the O2 closed-loop and adaptive memory factor.
 - `KNNRCH` / `MAXKNR` add fuel in proportion to the total knock retard.
-- `TweakInjectorPW` lets the diagnostic link override the pulse width (enabled by calibration byte
+- `DebugMode_InjectorOverride` lets the diagnostic link override the pulse width (enabled by calibration byte
   `$D03E`); it is inactive in normal operation.
 
 ### Cranking (`CalculateInjectorPulsewidthForStarting_MM`)
@@ -257,8 +257,8 @@ per pass (`AISSubroutineTable`). While the engine is not running it forces state
 
 The 12-14 versions also apply the **load-step records** (`AisLoadStepRecords`, eight 10-byte
 records at $37DE) through `AdjustAISPosition_A/B`. Each record adds or removes a step from a
-calibration byte when its conditions match, and remembers that in `AisLoadFlagsA`. Which state set
-is used depends on whether `AisLoadFlagsA` and `AisLoadFlagsB` agree. [code] Which load each record
+calibration byte when its conditions match, and remembers that in `AisLoadFlagsRequested`. Which state set
+is used depends on whether `AisLoadFlagsRequested` and `AisLoadFlagsApplied` agree. [code] Which load each record
 stands for (A/C, fan, power steering …) is not decoded yet.
 
 ## Limiters (`ControlEngineCutout_MM`, `CalculateVariableRevLimit_MM`)

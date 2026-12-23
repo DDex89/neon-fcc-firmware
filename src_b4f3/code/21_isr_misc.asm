@@ -89,24 +89,23 @@ Trap_TOC2:
 ;
 ; Common trap handler; the IRQ pin itself enters here with cause code $80. [reviewed]
 ;
-; ORs the cause bit into BYTE00 and copies a word from the interrupt stack frame (intended as the
-; interrupted program counter) to BYTE01/BYTE02, so the fault can be read out later. It then
-; resets the stack and repeats the hardware initialisation of ResetInterrupt; because RAM is not
-; cleared on this path, the warm-start check keeps adaptive memory and fault codes. (The original
-; disassembly called this routine "Interrupt_CrankSensor_Signal"; the crank sensor is handled by
-; Isr_TIC1_CrankEvent.)
+; ORs the cause into TrapCause. TSX sets X=SP+1; LDD 08,X reads the saved PCL and adjacent byte,
+; not full PC, for a standard 9-byte interrupt frame. COP/clock reset entries have no ordinary
+; interrupt frame. Resets SP and enters common init; warm retention requires existing
+; RetainedRamSum_HB=$AACC, without computing the checksum. The crank sensor is handled by
+; Isr_TIC1_CrankEvent.
 ;---------------------------------------------------------------------------------------------------
 Trap_IRQ:
         ldab    #$80
 L8D9D:
         sei
         stab    <Temp0
-        orab    <BYTE00
-        stab    <BYTE00
+        orab    <TrapCause
+        stab    <TrapCause
         tsx
         ldd     $08,x
         std     <Temp1
-        std     <BYTE01
+        std     <TrapStackWord_HB
         lds     #$04FF
         ldx     #REGS
         ldd     #$B911
@@ -127,11 +126,11 @@ L8DC5:
         ldaa    #$38
         staa    $0B,x
         ldab    #$02
-        stab    <BitFlags_AIS
-        ldd     <BYTE03
+        stab    <BitFlags_GearSwitches
+        ldd     <RetainedRamSum_HB
         std     <Temp3
         ldd     #$AAA5
-        cpd     <BYTE03
+        cpd     <RetainedRamSum_HB
         beq     L8E47
         decb
         stab    <Temp4

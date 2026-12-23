@@ -33,11 +33,11 @@ EnhancedKnockLegacy:
         pula
         jmp     >Lookup4ByteTable
 
-; Replace JSR L6887 at ScheduleIgnitionCoils; perform stock diagnostic
+; Replace JSR DebugMode_SparkOverride at ScheduleIgnitionCoils; perform stock diagnostic
 ; override first, then a signed upper bound before the existing D8..6C clamp.
 ; No effect at MAP16 <=255. Never increase the input advance.
 EnhancedFinalSpark:
-        jsr     >L6887
+        jsr     >DebugMode_SparkOverride
         psha
         ldaa    >MapPressure16
         beq     EnhancedFinalSparkLegacy

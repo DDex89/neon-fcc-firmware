@@ -24,24 +24,24 @@ HanldeISODiagnosticComs:
 
 
 DiagnosticRoutineTable:
-        dc.w    ISODiagnosticComs_14
-        dc.w    ISODiagnosticComs_13
-        dc.w    ISODiagnosticComs_11
-        dc.w    ISODiagnosticComs_12
-        dc.w    ISODiagnosticComs_3
-        dc.w    ISODiagnosticComs_10
-        dc.w    ISODiagnosticComs_4
-        dc.w    ISODiagnosticComs_15
-        dc.w    ISODiagnosticComs_16
-        dc.w    ISODiagnosticComs_17
-        dc.w    ISODiagnosticComs_5
-        dc.w    ISODiagnosticComs_6
-        dc.w    ISODiagnosticComs_7
-        dc.w    ISODiagnosticComs_8
-        dc.w    ISODiagnosticComs_2
-        dc.w    ISODiagnosticComs_1
-        dc.w    ISODiagnosticComs_18
-        dc.w    ISODiagnosticComs_9
+        dc.w    IsoState00_WaitBreak
+        dc.w    IsoState01
+        dc.w    IsoState02
+        dc.w    IsoState03
+        dc.w    IsoState04_Wait
+        dc.w    IsoState05_SendSync55
+        dc.w    IsoState06_Wait
+        dc.w    IsoState07_SendKey08
+        dc.w    IsoState08_Wait
+        dc.w    IsoState09_SendKey08
+        dc.w    IsoState10_WaitKeyReply
+        dc.w    IsoState11_CheckKeyReply
+        dc.w    IsoState12_Wait
+        dc.w    IsoState13_SendAddressCC
+        dc.w    IsoState14_Listen
+        dc.w    IsoState15_FirstByte
+        dc.w    IsoState16_ReceiveRequest
+        dc.w    IsoState17_SendResponse
         dc.w    ObdPid00_Supported
         dc.w    ObdPid01_MonitorStatus
 
@@ -67,23 +67,23 @@ Pointer1aee:
         dc.w    ObdFfPid00_Supported
         dc.b    $00,$00
 L1B1A:
-        dc.w    ErrorCodeRoutine_Unused
-        dc.w    CODE2395
+        dc.w    ObdFfPid02_StoredCode
+        dc.w    ObdFfPid03_FuelSystem
 L1B1E:
-        dc.w    CODE23a6
-        dc.w    CODE23b2
-        dc.w    CODE23c3
-        dc.w    CODE23d6
+        dc.w    ObdFfPid04_Load
+        dc.w    ObdFfPid05_Coolant
+        dc.w    ObdFfPid06_ShortTermTrim
+        dc.w    ObdFfPid07_LongTermTrim
         dc.b    $00,$00,$00,$00,$00,$00
 L1B2C:
-        dc.w    CODE23e9
-        dc.w    CODE23fa
-        dc.w    CODE2408
+        dc.w    ObdFfPid0B_Map
+        dc.w    ObdFfPid0C_Rpm
+        dc.w    ObdFfPid0D_Speed
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_14  ($1B32)
+; IsoState00_WaitBreak  ($1B32)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_14:
+IsoState00_WaitBreak:
         ldy     #$0400
         brset   $0E,y,#$08,L1B52
         ldaa    >BitFlags049E
@@ -117,9 +117,9 @@ L1B76:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_13  ($1B77)
+; IsoState01  ($1B77)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_13:
+IsoState01:
         dec     >IsoStep
         bne     L1BAE
         ldy     #$0400
@@ -150,9 +150,9 @@ L1BAE:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_11  ($1BAF)
+; IsoState02  ($1BAF)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_11:
+IsoState02:
         dec     >IsoStep
         bne     L1BF0
         ldy     #$0400
@@ -169,7 +169,7 @@ L1BC0:
         staa    >IsoReqSource
         staa    >IsoReqService
         staa    >IsoReqPid
-        staa    >Iso_049A
+        staa    >IsoDtcRemaining
         ldaa    #$62
         staa    >IsoStep
         inc     >ISODiagTestOffset
@@ -187,9 +187,9 @@ L1BF0:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_12  ($1BF1)
+; IsoState03  ($1BF1)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_12:
+IsoState03:
         dec     >IsoStep
         bne     L1C53
         ldy     #$0400
@@ -244,9 +244,9 @@ L1C53:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_3  ($1C54)
+; IsoState04_Wait  ($1C54)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_3:
+IsoState04_Wait:
         dec     >IsoStep
         bne     L1C5C
         inc     >ISODiagTestOffset
@@ -255,9 +255,9 @@ L1C5C:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_10  ($1C5D)
+; IsoState05_SendSync55  ($1C5D)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_10:
+IsoState05_SendSync55:
         ldab    #$12
         ldaa    >BAUD
         anda    #$37
@@ -281,9 +281,9 @@ L1C6A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_4  ($1C8B)
+; IsoState06_Wait  ($1C8B)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_4:
+IsoState06_Wait:
         dec     >IsoStep
         bne     L1C93
         inc     >ISODiagTestOffset
@@ -292,9 +292,9 @@ L1C93:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_15  ($1C94)
+; IsoState07_SendKey08  ($1C94)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_15:
+IsoState07_SendKey08:
         ldaa    >SCSR
         ldaa    >SCDR
         ldaa    #$08
@@ -306,9 +306,9 @@ ISODiagnosticComs_15:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_16  ($1CA8)
+; IsoState08_Wait  ($1CA8)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_16:
+IsoState08_Wait:
         dec     >IsoStep
         bne     L1CB0
         inc     >ISODiagTestOffset
@@ -317,9 +317,9 @@ L1CB0:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_17  ($1CB1)
+; IsoState09_SendKey08  ($1CB1)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_17:
+IsoState09_SendKey08:
         ldaa    >SCSR
         ldaa    >SCDR
         ldaa    #$08
@@ -331,9 +331,9 @@ ISODiagnosticComs_17:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_5  ($1CC5)
+; IsoState10_WaitKeyReply  ($1CC5)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_5:
+IsoState10_WaitKeyReply:
         ldaa    >SCSR
         ldaa    >SCDR
         dec     >IsoStep
@@ -346,9 +346,9 @@ L1CD8:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_6  ($1CD9)
+; IsoState11_CheckKeyReply  ($1CD9)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_6:
+IsoState11_CheckKeyReply:
         ldaa    >SCSR
         bita    #$0E
         beq     L1CE5
@@ -380,9 +380,9 @@ L1D05:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_7  ($1D06)
+; IsoState12_Wait  ($1D06)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_7:
+IsoState12_Wait:
         dec     >IsoStep
         bne     L1D0E
         inc     >ISODiagTestOffset
@@ -391,9 +391,9 @@ L1D0E:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_8  ($1D0F)
+; IsoState13_SendAddressCC  ($1D0F)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_8:
+IsoState13_SendAddressCC:
         ldaa    >SCSR
         ldaa    >SCDR
         ldaa    #$33
@@ -406,9 +406,9 @@ ISODiagnosticComs_8:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_2  ($1D24)
+; IsoState14_Listen  ($1D24)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_2:
+IsoState14_Listen:
         ldaa    >SCSR
         ldaa    >SCDR
         dec     >IsoStep
@@ -421,9 +421,9 @@ L1D37:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_1  ($1D38)
+; IsoState15_FirstByte  ($1D38)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_1:
+IsoState15_FirstByte:
         ldaa    >SCSR
         bita    #$0E
         beq     L1D44
@@ -451,9 +451,9 @@ L1D65:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_18  ($1D66)
+; IsoState16_ReceiveRequest  ($1D66)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_18:
+IsoState16_ReceiveRequest:
         ldaa    >SCSR
         bita    #$0E
         beq     L1D72
@@ -507,26 +507,26 @@ L1DC2:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ISODiagnosticComs_9  ($1DC3)
+; IsoState17_SendResponse  ($1DC3)
 ;---------------------------------------------------------------------------------------------------
-ISODiagnosticComs_9:
+IsoState17_SendResponse:
         dec     >IsoStep
         bne     L1E0D
         ldaa    >SCSR
         ldaa    >SCDR
-        ldx     >Iso_0489
+        ldx     >IsoTxPtr_HB
         ldaa    $00,x
         staa    >SCDR
-        cpx     >Iso_048B
+        cpx     >IsoTxEndPtr_HB
         beq     L1DE6
         inx
-        stx     >Iso_0489
+        stx     >IsoTxPtr_HB
         ldaa    #$01
         staa    >IsoStep
         bra     L1E0D
 
 L1DE6:
-        ldaa    >Iso_049A
+        ldaa    >IsoDtcRemaining
         beq     L1DFA
         ldaa    #$03
         staa    >IsoReqService
@@ -548,11 +548,11 @@ L1E0D:
 
 
 ;---------------------------------------------------------------------------------------------------
-; DecrementCounter048D_SM  ($1E0E)
+; UpdateIsoSessionTimer_SM  ($1E0E)
 ;
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------
-DecrementCounter048D_SM:
+UpdateIsoSessionTimer_SM:
         ldaa    >IsoTimer
         beq     L1E17
         deca
@@ -572,7 +572,7 @@ L1E17:
 ; only with the engine stopped. Service 5: test IDs for O2 sensors 1 and 2. Returns carry set when
 ; the request is valid.
 ;
-; Called from: ISODiagnosticComs_18
+; Called from: IsoState16_ReceiveRequest
 ;---------------------------------------------------------------------------------------------------
 IsoValidateRequest:
         ldaa    >IsoReqHeader1
@@ -695,7 +695,7 @@ L1ED2:
 ;
 ; Service 4 calls EraseErrorCodes. See docs/en/diagnostics.md.
 ;
-; Called from: ISODiagnosticComs_18
+; Called from: IsoState16_ReceiveRequest
 ;---------------------------------------------------------------------------------------------------
 IsoBuildResponse:
         ldaa    #$48
@@ -722,22 +722,22 @@ L1F10:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE1f17  ($1F17)
+; IsoFinishResponse  ($1F17)
 ;---------------------------------------------------------------------------------------------------
-CODE1f17:
-        stx     >Iso_048B
+IsoFinishResponse:
+        stx     >IsoTxEndPtr_HB
         ldx     #$048E
         clra
-        cpx     >Iso_048B
+        cpx     >IsoTxEndPtr_HB
         beq     L1F33
 L1F23:
         adda    $00,x
         inx
-        cpx     >Iso_048B
+        cpx     >IsoTxEndPtr_HB
         bne     L1F23
         staa    $00,x
         ldx     #$048E
-        stx     >Iso_0489
+        stx     >IsoTxPtr_HB
 L1F33:
         rts
 
@@ -773,40 +773,40 @@ L1F62:
         std     >IsoRespData2
         std     >IsoRespData4
         ldaa    >ObdDtcCount
-        ldab    >Iso_049A
+        ldab    >IsoDtcRemaining
         bne     L1F91
         tab
         cmpb    #$03
         bls     L1F89
         subb    #$03
-        stab    >Iso_049A
+        stab    >IsoDtcRemaining
         ldab    #$03
         bra     L1F8C
 
 L1F89:
-        clr     >Iso_049A
+        clr     >IsoDtcRemaining
 L1F8C:
-        stab    >Iso_0499
+        stab    >IsoDtcCursor
         bra     L1FE3
 
 L1F91:
         cmpb    #$03
         bls     L1F9E
         subb    #$03
-        stab    >Iso_049A
+        stab    >IsoDtcRemaining
         ldab    #$03
         bra     L1FA1
 
 L1F9E:
-        clr     >Iso_049A
+        clr     >IsoDtcRemaining
 L1FA1:
-        ldaa    >Iso_0499
+        ldaa    >IsoDtcCursor
         anda    #$0F
         psha
-        ldaa    >Iso_0499
+        ldaa    >IsoDtcCursor
         anda    #$F0
         aba
-        staa    >Iso_0499
+        staa    >IsoDtcCursor
         ldx     #$0135
         ldy     #ToggleBits
         anda    #$F0
@@ -874,9 +874,9 @@ L2014:
         inx
         iny
         iny
-        ldaa    >Iso_0499
+        ldaa    >IsoDtcCursor
         adda    #$10
-        staa    >Iso_0499
+        staa    >IsoDtcCursor
         cpx     #$0149
         bcc     L20A1
         bra     L1FEA
@@ -884,7 +884,7 @@ L2014:
 L2029:
         psha
         pshb
-        ldaa    >Iso_0499
+        ldaa    >IsoDtcCursor
         anda    #$F0
         aba
         ldab    #$08
@@ -892,7 +892,7 @@ L2029:
         addd    #$D4E9
         pshy
         xgdy
-        ldaa    >Iso_0499
+        ldaa    >IsoDtcCursor
         anda    #$03
         cmpa    #$03
         bne     L204C
@@ -912,25 +912,25 @@ L2058:
         std     >IsoRespData4
 L205E:
         puly
-        ldaa    >Iso_0499
+        ldaa    >IsoDtcCursor
         tab
         anda    #$03
 L2066:
         deca
         andb    #$F0
         aba
-        staa    >Iso_0499
+        staa    >IsoDtcCursor
         pulb
-        ldaa    >Iso_0499
+        ldaa    >IsoDtcCursor
         anda    #$0F
         beq     L2078
         pula
         bra     L2009
 
 L2078:
-        ldaa    >Iso_0499
+        ldaa    >IsoDtcCursor
         aba
-        staa    >Iso_0499
+        staa    >IsoDtcCursor
         pula
         ldx     #$0492
         ldd     $00,x
@@ -949,14 +949,14 @@ L2078:
         std     $02,x
 L20A1:
         ldx     #$0498
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 L20A7:
         oraa    #$40
         staa    >IsoReqService
         jsr     >EraseErrorCodes                     ; Clears all stored fault codes.
         ldx     #$0492
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 L20B5:
         oraa    #$40
@@ -1064,7 +1064,7 @@ L217A:
 
 L218D:
         staa    >IsoRespData1
-        ldaa    >Var_0128
+        ldaa    >ObdO2Test1Result
         bita    #$40
         beq     L2147
         anda    #$7F
@@ -1081,7 +1081,7 @@ L218D:
 
 L21B0:
         staa    >IsoRespData1
-        ldaa    >Var_045C
+        ldaa    >DsO2FaultCount
         staa    >IsoRespData2
         ldaa    #$00
         staa    >IsoRespData3
@@ -1093,7 +1093,7 @@ L21C6:
         staa    >IsoRespData4
         ldx     #$0497
 L21CC:
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1119,7 +1119,7 @@ L21E6:
         ldaa    #$00
         staa    >IsoRespData4
         ldx     #$0497
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1147,7 +1147,7 @@ L2206:
         ldaa    >ObdMonitorsComplete
         staa    >IsoRespData4
         ldx     #$0497
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1161,7 +1161,7 @@ ObdPid03_FuelSystem:
         ldaa    #$00
         staa    >IsoRespData2
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1173,7 +1173,7 @@ ObdPid04_Load:
         ldaa    >MaxRPMxMaxMAPFraction
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1189,7 +1189,7 @@ ObdPid05_Coolant:
 L2246:
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1207,13 +1207,13 @@ L2256:
         lsrd
         stab    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdPid07_LongTermTrim  ($2261)
 ;
-; Service 1 PID $07: long-term fuel trim (ValueFromAdaptiveMemory). [reviewed]
+; Service 1 PID $07: long-term fuel trim (FuelTrimSum). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdPid07_LongTermTrim:
         ldaa    #$01
@@ -1225,7 +1225,7 @@ L2268:
         lsrd
         stab    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1240,7 +1240,7 @@ ObdPid0B_Map:
         adca    #$00
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1253,7 +1253,7 @@ ObdPid0C_Rpm:
         lsrd
         std     >IsoRespData1
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1274,7 +1274,7 @@ L2299:
         adca    #$00
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1287,7 +1287,7 @@ ObdPid0E_Advance:
         adda    #$80
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1303,7 +1303,7 @@ ObdPid0F_IntakeAirTemp:
 L22BD:
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1315,7 +1315,7 @@ ObdPid11_Throttle:
         ldaa    >LastTpsVolts
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1333,7 +1333,7 @@ L22DA:
 L22DC:
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1345,7 +1345,7 @@ ObdPid13_O2Present:
         ldaa    #$03
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1377,7 +1377,7 @@ L2312:
         lsrd
         stab    >IsoRespData2
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1409,7 +1409,7 @@ L233F:
         lsrd
         stab    >IsoRespData2
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -1427,4 +1427,4 @@ ObdFfPid00_Supported:
         ldaa    #$00
         staa    >IsoRespData5
         ldx     #$0498
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse

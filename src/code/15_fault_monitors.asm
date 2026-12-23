@@ -10,9 +10,9 @@
 
 
 ;---------------------------------------------------------------------------------------------------
-; MUCK_WITH_CEL  ($5741)
+; FlashFaultCodes_MM  ($5741)
 ;---------------------------------------------------------------------------------------------------
-MUCK_WITH_CEL:
+FlashFaultCodes_MM:
         ldaa    <Counter_MainLoop
         asla
         asla
@@ -143,14 +143,14 @@ L57F7:
         dc.b    $00,$57,$F7,$00,$57,$F7,$00,$D6
         dc.b    $13,$80
 L5811:
-        dc.w    L5A86
-        dc.w    L5ABA
-        dc.w    CODE5ac8
-        dc.w    CODE5ae4
-        dc.w    CODE5acf
-        dc.w    CODE5ad6
-        dc.w    L5AB9
-        dc.w    L5AB9
+        dc.w    CheckOutputDriver_AcClutch
+        dc.w    CheckOutputDriver_Egr
+        dc.w    CheckOutputDriver_FuelPumpRelay
+        dc.w    CheckOutputDriver_FanRelayA
+        dc.w    CheckOutputDriver_AsdRelay
+        dc.w    CheckOutputDriver_Purge
+        dc.w    CheckOutputDriver_Return
+        dc.w    CheckOutputDriver_Return
 L5821:
         dc.w    ErrBytes_CODE33
         dc.w    ErrBytes_CODE32
@@ -168,26 +168,26 @@ L5831:
         dc.w    ErrBytes_CODE36_a
         dc.b    $00,$00,$00,$00
 L5841:
-        dc.w    L5945
-        dc.w    L5945
-        dc.w    L5945
-        dc.w    L5945
-        dc.w    L5945
-        dc.w    L5945
-        dc.w    L5945
-        dc.w    L5945
+        dc.w    CheckLinkReply_HighByte
+        dc.w    CheckLinkReply_HighByte
+        dc.w    CheckLinkReply_HighByte
+        dc.w    CheckLinkReply_HighByte
+        dc.w    CheckLinkReply_HighByte
+        dc.w    CheckLinkReply_HighByte
+        dc.w    CheckLinkReply_HighByte
+        dc.w    CheckLinkReply_HighByte
 L5851:
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00
 L5861:
-        dc.w    L597E
-        dc.w    L597E
-        dc.w    L597E
-        dc.w    L597E
-        dc.w    CODE59da
-        dc.w    CODE59ea
-        dc.w    L597E
-        dc.w    CODE59fd
+        dc.w    CheckLinkReply_LowByte
+        dc.w    CheckLinkReply_LowByte
+        dc.w    CheckLinkReply_LowByte
+        dc.w    CheckLinkReply_LowByte
+        dc.w    CheckLinkReply_FanRelayB
+        dc.w    CheckLinkReply_TccSolenoid
+        dc.w    CheckLinkReply_LowByte
+        dc.w    CheckLinkReply_OutputBit7
 L5871:
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00
         dc.w    ErrBytes_CODE35_d
@@ -195,14 +195,14 @@ L5871:
         dc.b    $00,$00
         dc.w    ErrBytes_CODE31
 L5881:
-        dc.w    CODE59c2
+        dc.w    CheckLinkReply_Stepper
         dc.w    SendOutputDriverByte
         dc.w    SendOutputDriverByte
         dc.w    SendOutputDriverByte
         dc.w    SendOutputDriverByte
         dc.w    SendOutputDriverByte
         dc.w    SendOutputDriverByte
-        dc.w    CODE59b9
+        dc.w    CheckLinkReply_Bit7
 L5891:
         dc.w    ErrBytes_CODE25
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00
@@ -220,7 +220,7 @@ L5891:
 ; $48 ($00EC, 0), and LinkRequestFlags bit 6 is set. Original name
 ; ErrorCodeProcessingSomething_MM.
 ;
-; Called from: MainSubLoop, O2LoadTestSample, ShutDownSubroutineA
+; Called from: KeyOffO2HeaterTest, MainSubLoop, O2LoadTestSample
 ;---------------------------------------------------------------------------------------------------
 LinkRegisterUpdate:
         brclr   <LinkStatusFlags,#$40,L58C1
@@ -306,15 +306,15 @@ L5924:
         ldy     $00,y
         ldab    $03,y
         bitb    #$80
-        beq     L5945
+        beq     CheckLinkReply_HighByte
         ldx     $00,x
         jmp     $00,x
 
 
 ;---------------------------------------------------------------------------------------------------
-; L5945  ($5945)
+; CheckLinkReply_HighByte  ($5945)
 ;---------------------------------------------------------------------------------------------------
-L5945:
+CheckLinkReply_HighByte:
         ldx     #$0113
         brset   $00,x,#$04,L59B7
         ldx     #$0114
@@ -336,15 +336,15 @@ L5945:
         ldy     $00,y
         ldab    $03,y
         bitb    #$80
-        beq     L597E
+        beq     CheckLinkReply_LowByte
         ldx     $00,x
         jmp     $00,x
 
 
 ;---------------------------------------------------------------------------------------------------
-; L597E  ($597E)
+; CheckLinkReply_LowByte  ($597E)
 ;---------------------------------------------------------------------------------------------------
-L597E:
+CheckLinkReply_LowByte:
         ldx     #$0113
         brset   $00,x,#$04,L59B7
         ldx     #$0114
@@ -375,9 +375,9 @@ L59B7:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE59b9  ($59B9)
+; CheckLinkReply_Bit7  ($59B9)
 ;---------------------------------------------------------------------------------------------------
-CODE59b9:
+CheckLinkReply_Bit7:
         anda    #$80
         beq     SendOutputDriverByte
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
@@ -385,9 +385,9 @@ CODE59b9:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE59c2  ($59C2)
+; CheckLinkReply_Stepper  ($59C2)
 ;---------------------------------------------------------------------------------------------------
-CODE59c2:
+CheckLinkReply_Stepper:
         anda    #$0F
         bne     L59CD
         brclr   <BitFlags69,#$02,SendOutputDriverByte
@@ -402,49 +402,49 @@ L59D8:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE59da  ($59DA)
+; CheckLinkReply_FanRelayB  ($59DA)
 ;---------------------------------------------------------------------------------------------------
-CODE59da:
+CheckLinkReply_FanRelayB:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$40
-        beq     L597E
+        beq     CheckLinkReply_LowByte
         anda    #$10
-        beq     L597E
+        beq     CheckLinkReply_LowByte
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
-        bra     L597E
+        bra     CheckLinkReply_LowByte
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE59ea  ($59EA)
+; CheckLinkReply_TccSolenoid  ($59EA)
 ;---------------------------------------------------------------------------------------------------
-CODE59ea:
+CheckLinkReply_TccSolenoid:
         brset   <b58_IPL1,#$10,L59FA
         anda    #$20
-        beq     L597E
+        beq     CheckLinkReply_LowByte
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L59FA
         bset    <b58_IPL1,#$10
 L59FA:
-        jmp     >L597E
+        jmp     >CheckLinkReply_LowByte
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE59fd  ($59FD)
+; CheckLinkReply_OutputBit7  ($59FD)
 ;---------------------------------------------------------------------------------------------------
-CODE59fd:
+CheckLinkReply_OutputBit7:
         anda    #$80
         beq     L5A09
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5A09
         bset    <b59_IPL2,#$20
 L5A09:
-        jmp     >L597E
+        jmp     >CheckLinkReply_LowByte
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE5a0c  ($5A0C)
+; CheckCompanionChip_Unused  ($5A0C)
 ;---------------------------------------------------------------------------------------------------
-CODE5a0c:
+CheckCompanionChip_Unused:
         brclr   <LinkStatusFlags,#$04,L5A28
         bclr    <LinkStatusFlags,#$04
         ldy     #ErrBytes_CODE53_a
@@ -482,21 +482,21 @@ SendOutputDriverByte:
         cmpa    $29,x                                ; SPSR: SPI status
         ldaa    $2A,x                                ; SPDR: SPI data
         staa    >OutputDriverStatus
-        eora    <Var_003B
-        ldab    <Var_003B
-        stab    <CCDFlags3
+        eora    <OutputDriverSentLast
+        ldab    <OutputDriverSentLast
+        stab    <OutputDriverErrorBits
         ldab    <OutputDriverBits
-        stab    <Var_003B
+        stab    <OutputDriverSentLast
         cli
         ldx     #$0113
-        brset   $00,x,#$04,L5AB9
+        brset   $00,x,#$04,CheckOutputDriver_Return
         ldx     #$0114
-        brset   $00,x,#$04,L5AB9
+        brset   $00,x,#$04,CheckOutputDriver_Return
         ldab    <BatteryVolts
         cmpb    #$A2
-        bcs     L5AB9
+        bcs     CheckOutputDriver_Return
         ldab    <CountdownTimerFromKeyOn
-        bne     L5AB9
+        bne     CheckOutputDriver_Return
         ldx     #L5811
         ldy     #L5821
         ldab    <Counter_MainLoop
@@ -507,21 +507,21 @@ SendOutputDriverByte:
         ldy     $00,y
         ldab    $03,y
         bitb    #$80
-        beq     L5AB9
+        beq     CheckOutputDriver_Return
         ldx     $00,x
         jmp     $00,x
 
 
 ;---------------------------------------------------------------------------------------------------
-; L5A86  ($5A86)
+; CheckOutputDriver_AcClutch  ($5A86)
 ;---------------------------------------------------------------------------------------------------
-L5A86:
+CheckOutputDriver_AcClutch:
         anda    #$01
-        beq     L5AB9
+        beq     CheckOutputDriver_Return
         ldab    <KeyOnOrEngineRunningTime
         cmpb    #$0A
-        bcs     L5AB9
-        brset   <BitFlags71,#$80,L5AB9               ; engine not running (stopped or cranking)
+        bcs     CheckOutputDriver_Return
+        brset   <BitFlags71,#$80,CheckOutputDriver_Return ; engine not running (stopped or cranking)
         ldx     #$0400
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$40
@@ -532,72 +532,72 @@ L5AA2:
         bita    #$20
         bne     L5AAF
         brclr   $09,x,#$04,L5AB5
-        bra     L5AB9
+        bra     CheckOutputDriver_Return
 
 L5AAF:
         brset   $09,x,#$04,L5AB5
-        bra     L5AB9
+        bra     CheckOutputDriver_Return
 
 L5AB5:
         brclr   <OutputDriverBits,#$08,L5AFA         ; radiator fan relay
 
 ;---------------------------------------------------------------------------------------------------
-; L5AB9  ($5AB9)
+; CheckOutputDriver_Return  ($5AB9)
 ;---------------------------------------------------------------------------------------------------
-L5AB9:
+CheckOutputDriver_Return:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L5ABA  ($5ABA)
+; CheckOutputDriver_Egr  ($5ABA)
 ;---------------------------------------------------------------------------------------------------
-L5ABA:
+CheckOutputDriver_Egr:
         anda    #$02
-        beq     L5AB9
+        beq     CheckOutputDriver_Return
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5AC6
         bset    <b59_IPL2,#$80
 L5AC6:
-        bra     L5AB9
+        bra     CheckOutputDriver_Return
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE5ac8  ($5AC8)
+; CheckOutputDriver_FuelPumpRelay  ($5AC8)
 ;---------------------------------------------------------------------------------------------------
-CODE5ac8:
+CheckOutputDriver_FuelPumpRelay:
         anda    #$10
-        beq     L5AB9
+        beq     CheckOutputDriver_Return
         jmp     >ThrowNonCriticalError
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE5acf  ($5ACF)
+; CheckOutputDriver_AsdRelay  ($5ACF)
 ;---------------------------------------------------------------------------------------------------
-CODE5acf:
+CheckOutputDriver_AsdRelay:
         anda    #$04
-        beq     L5AB9
+        beq     CheckOutputDriver_Return
         jmp     >ThrowNonCriticalError
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE5ad6  ($5AD6)
+; CheckOutputDriver_Purge  ($5AD6)
 ;---------------------------------------------------------------------------------------------------
-CODE5ad6:
+CheckOutputDriver_Purge:
         anda    #$20
-        beq     L5AB9
+        beq     CheckOutputDriver_Return
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L5AE2
         bset    <b5a_IPL3,#$20
 L5AE2:
-        bra     L5AB9
+        bra     CheckOutputDriver_Return
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE5ae4  ($5AE4)
+; CheckOutputDriver_FanRelayA  ($5AE4)
 ;---------------------------------------------------------------------------------------------------
-CODE5ae4:
+CheckOutputDriver_FanRelayA:
         anda    #$08
-        beq     L5AB9
+        beq     CheckOutputDriver_Return
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$20
         beq     L5AF5
@@ -606,7 +606,7 @@ CODE5ae4:
 
 L5AF5:
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
-        bra     L5AB9
+        bra     CheckOutputDriver_Return
 
 L5AFA:
         jmp     >ThrowNonCriticalError
@@ -642,7 +642,7 @@ L5B05:
 ; increments ObdDtcCount on first setting and captures a freeze frame (CaptureFreezeFrame).
 ; Returns carry set when the fault was stored. See docs/en/fault_codes.md.
 ;
-; Called from: CODE1998, CODE59b9, CODE59c2, CODE59da, CODE59ea, CODE59fd, CODE5a0c, CODE5ad6 ... (45 total)
+; Called from: BatteryVoltage_LowChargeTest, CaculateChecksum, CheckAnalog0170Limits2_SM, CheckAnalog0170Limits_SM, CheckCamCrankAlignment_SM, CheckCompanionChip_Unused, CheckErrorMaskingAndSetCodes_MM, CheckForErrorsAndSetCodes_MM ... (45 total)
 ;---------------------------------------------------------------------------------------------------
 ThrowNonCriticalError:
         ldaa    $00,y
@@ -711,7 +711,7 @@ L5B7F:
         clr     $02,x
 L5B83:
         pshy
-        bsr     L5BDD
+        bsr     StoreFlashCodeInList
         puly
         clr     >WarmupCycleCount
         ldx     #$0135
@@ -737,7 +737,7 @@ L5BB3:
         ldaa    $00,y
         staa    >LastEmissionFault
         pshy
-        jsr     >LEC31
+        jsr     >ObdClearGoodTrips
         puly
         ldaa    $00,y
         ldab    $03,y
@@ -752,11 +752,11 @@ L5BDC:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L5BDD  ($5BDD)
+; StoreFlashCodeInList  ($5BDD)
 ;
 ; Called from: ThrowNonCriticalError
 ;---------------------------------------------------------------------------------------------------
-L5BDD:
+StoreFlashCodeInList:
         ldx     #$001B
 L5BE0:
         cmpa    $00,x
@@ -812,7 +812,7 @@ L5C2B:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 ProcessErrorBits_WorkWithData_MM:
-        brclr   <Var_005B,#$FF,L5CA3
+        brclr   <CrankFaultRequests,#$FF,L5CA3
         ldaa    <CountdownTimerFromKeyOn
         bne     L5CA3
         clra
@@ -822,15 +822,15 @@ L5C3A:
         rola
         bcs     L5CA3
         addb    #$03
-        bita    <Var_005B
+        bita    <CrankFaultRequests
         beq     L5C3A
         ldx     #$57F6
         abx
         std     <Temp3
         coma
         sei
-        anda    <Var_005B
-        staa    <Var_005B
+        anda    <CrankFaultRequests
+        staa    <CrankFaultRequests
         cli
         ldy     $00,x
         ldd     $00,y
@@ -1011,7 +1011,7 @@ CheckIfCheckEngineLightShouldBeOn_MM:
         ldaa    <DRBPointer1
         cmpa    #$0A
         bne     L5D54
-        jmp     >MUCK_WITH_CEL
+        jmp     >FlashFaultCodes_MM
 
 L5D54:
         cmpa    #$18
@@ -1051,7 +1051,7 @@ L5D86:
 ;
 ; Despite the original name this drives the charge lamp, not the MIL. The lamp output follows
 ; KeyOnOrEngineRunningTime, BitFlags71 bit 7 (engine not running) and the charging fault flags
-; (IPL2 bit 7, SystemStatusFlag_4b6 bit 0). Not called in B4CC; B559, B4F3 and B4C2 call it from
+; (IPL2 bit 7, SystemStatusFlags bit 0). Not called in B4CC; B559, B4F3 and B4C2 call it from
 ; MainSubLoop.
 ;---------------------------------------------------------------------------------------------------
 CheckIfCheckEngineLightShouldBeOn_A_MM:
@@ -1093,8 +1093,7 @@ L5DB6:
 ; Same job as the A routine for the other configuration: a start-up phase (also switching
 ; LinkReg48Data bit 4) that ends when KeyOnOrEngineRunningTime or engine speed passes a fixed
 ; limit (BitFlags6D bit 1 marks the end), then the lamp follows the charging fault flags (IPL2 bit
-; 7, SystemStatusFlag_4b6 bit 0). Not called in B4CC; B559, B4F3 and B4C2 call it from
-; MainSubLoop.
+; 7, SystemStatusFlags bit 0). Not called in B4CC; B559, B4F3 and B4C2 call it from MainSubLoop.
 ;---------------------------------------------------------------------------------------------------
 CheckIfCheckEngineLightShouldBeOn_B_MM:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
@@ -1147,14 +1146,14 @@ L5E01:
         bne     L5E0C
         clr     >FaultMaturingSlot1
 L5E0C:
-        ldaa    <ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR
+        ldaa    <FaultClearTimer
         beq     L5E19
         suba    #$10
         bita    #$F0
         bne     L5E17
         clra
 L5E17:
-        staa    <ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR
+        staa    <FaultClearTimer
 L5E19:
         ldaa    <BitFlags71
         bita    #$81
@@ -1197,7 +1196,7 @@ DetectAlternatorFault_MM:
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
         bita    #$20
         beq     L5E5E
-        brclr   <BitFlags_AIS,#$08,L5E8C
+        brclr   <BitFlags_GearSwitches,#$08,L5E8C
 L5E5E:
         ldd     <KeyOnOrEngineRunningTime
         cmpa    #$0B
@@ -1256,7 +1255,7 @@ L5EB5:
         bne     L5EDC
         cli
         ldx     #POINTER5e8d
-        ldab    >Var_044E
+        ldab    >InjectorFaultIndex
         abx
         ldy     $00,x
         ldab    #$89
@@ -1409,16 +1408,16 @@ L5FBD:
 ;---------------------------------------------------------------------------------------------------
 ResetErrorCodeIfTimerExpired:
         anda    #$0F
-        ldab    <ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR
+        ldab    <FaultClearTimer
         beq     L5FD0
         andb    #$0F
         cba
         bne     L5FD6
-        ldaa    <ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR
+        ldaa    <FaultClearTimer
 L5FD0:
         adda    #$10
         bcs     SELECT_ERROR_BIT_POSITION_ROUT
-        staa    <ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR
+        staa    <FaultClearTimer
 L5FD6:
         rts
 
@@ -1435,7 +1434,7 @@ L5FD9:
         bra     L5FD9
 
 L5FDF:
-        clr     >ERRORCODERESETTIMERIN_UN_ERRORCODEIN_LN_VAR
+        clr     >FaultClearTimer
         tba
         comb
         sei
@@ -1480,19 +1479,19 @@ L6007:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE600e_SM  ($600E)
+; CheckHighAsdVoltsCondition_SM  ($600E)
 ;
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
-CODE600e_SM:
+CheckHighAsdVoltsCondition_SM:
         ldx     #$014D
         brclr   $00,x,#$04,L601E
         brset   <BitFlags71,#$80,L6059               ; engine not running (stopped or cranking)
-        ldaa    >Var_0218
+        ldaa    >AsdVoltsCheckDelay
         bne     L607A
 L601E:
         ldx     #$014D
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         bita    #$08
         bne     L602E
         ldab    <IPL2
@@ -1503,7 +1502,7 @@ L602E:
         bra     L607A
 
 L6033:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         bita    #$20
         beq     L6046
         brset   $00,x,#$04,L607A
@@ -1535,55 +1534,55 @@ L607A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CheckStuffAndSetStatusFlags_SM  ($607B)
+; DetectHighAsdVolts_SM  ($607B)
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-CheckStuffAndSetStatusFlags_SM:
+DetectHighAsdVolts_SM:
         brset   <BitFlags71,#$80,L60D9               ; engine not running (stopped or cranking)
-        ldaa    >Var_0218
+        ldaa    >AsdVoltsCheckDelay
         bne     L60D9
-        ldaa    <AsdVolts_000B
-        suba    >AsdVolts_04BD
+        ldaa    <AsdVoltsFiltered
+        suba    >AsdVoltsCorrected_AtStart
         bcs     L6090
         cmpa    >LCEA7
         bhi     L60A5
 L6090:
-        ldaa    >AsdVolts_04BC
-        suba    >AsdVolts_04BB
+        ldaa    >AsdVoltsCorrected_Previous
+        suba    >AsdVoltsCorrected
         bpl     L6099
         nega
 L6099:
         cmpa    >LCEA6
         bhi     L60A5
-        ldaa    <AsdVolts_000B
+        ldaa    <AsdVoltsFiltered
         cmpa    >LCEA4
         bcc     L60A8
 L60A5:
-        clr     >Var_000C
+        clr     >VssPulsesWithHighAsdVolts
 L60A8:
-        ldaa    <Var_000C
+        ldaa    <VssPulsesWithHighAsdVolts
         cmpa    >LCEA5
         bcs     L60D1
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         bita    #$08
         bne     L60C7
         ldy     #ErrBytes_CODE_D99B
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L60D9
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         oraa    #$08
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
 L60C7:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         anda    #$DF
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
         bra     L60D9
 
 L60D1:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         anda    #$F7
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
 L60D9:
         rts
 
@@ -1617,12 +1616,12 @@ L6105:
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L6121
         bset    <IPL2,#$40
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         oraa    #$08
-        staa    >SystemStatusFlag_4b6
-        ldaa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
+        ldaa    >SystemStatusFlags
         anda    #$DF
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
 L6121:
         rts
 
@@ -1656,9 +1655,9 @@ L614D:
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L6161
         bset    <IPL2,#$20
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         anda    #$DF
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
 L6161:
         rts
 
@@ -1696,10 +1695,10 @@ CalculateMaxRPMxMaxMAPFraction_MM:
 ;
 ; Torque converter clutch system monitor (code 37, P0740, descriptor $D983). [reviewed]
 ;
-; Filters ScaledDistPWForCruiseControl (FaultMask_01D2) and TPS (FaultMask_01D6) with LCDB5 /
-; LCDB6. It only runs for the configuration with CONFIG bit 5 set, with no fault 11, 15, 24, 37 or
-; 54 maturing, no related IPL fault bits and battery voltage above LCDBD. While the TCC solenoid
-; is on (OutputBits2 bit 5) and the car is above LCDB9, it watches the filtered value against the
+; Filters SpeedToRpmRatio (TccRatioFiltered_HB) and TPS (TccTpsFiltered_HB) with LCDB5 / LCDB6. It
+; only runs for the configuration with CONFIG bit 5 set, with no fault 11, 15, 24, 37 or 54
+; maturing, no related IPL fault bits and battery voltage above LCDBD. While the TCC solenoid is
+; on (OutputBits2 bit 5) and the car is above LCDB9, it watches the filtered value against the
 ; throttle (above MINTHR + LCDB3): when the value keeps changing by LCDB4 or more over LCDB1
 ; passes, LCDBC times, it reports the fault and sets IPL1 bit 4. Not called in B4CC; B559, B4F3
 ; and B4C2 call it from SubLoopA.
@@ -1707,23 +1706,23 @@ CalculateMaxRPMxMaxMAPFraction_MM:
 CheckErrorMaskingAndSetCodes_MM:
         ldaa    >LCDB5
         bne     L618B
-        ldaa    >ScaledDistPWForCruiseControl
+        ldaa    >SpeedToRpmRatio
         clrb
         bra     L61A5
 
 L618B:
-        ldy     >FaultMask_01D2
+        ldy     >TccRatioFiltered_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
-        ldaa    >ScaledDistPWForCruiseControl
+        ldaa    >SpeedToRpmRatio
         ldab    >LCDB5
         mul
         tsy
         subd    $00,y
         puly
-        addd    >FaultMask_01D2
+        addd    >TccRatioFiltered_HB
 L61A5:
-        std     >FaultMask_01D2
+        std     >TccRatioFiltered_HB
         ldaa    >LCDB6
         bne     L61B2
         ldaa    <TpsVolts
@@ -1731,7 +1730,7 @@ L61A5:
         bra     L61CB
 
 L61B2:
-        ldy     >FaultMask_01D6
+        ldy     >TccTpsFiltered_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         pshy
         ldaa    <TpsVolts
@@ -1740,9 +1739,9 @@ L61B2:
         tsy
         subd    $00,y
         puly
-        addd    >FaultMask_01D6
+        addd    >TccTpsFiltered_HB
 L61CB:
-        std     >FaultMask_01D6
+        std     >TccTpsFiltered_HB
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$20
         bne     L61DC
@@ -1806,23 +1805,23 @@ L61FA:
         ldaa    <VehicleSpeedScaled
         cmpa    >LCDB9
         bhi     L62DB
-        tst     >FaultMask_01D4
+        tst     >TccSlipPasses
         beq     L6273
-        clr     >FaultMask_01D9
+        clr     >TccSteadyPasses
         bra     L6273
 
 L6270:
         jmp     >L6345
 
 L6273:
-        ldaa    >FaultMask_01D9
+        ldaa    >TccSteadyPasses
         cmpa    >LCDB2
         bcc     L627E
-        inc     >FaultMask_01D9
+        inc     >TccSteadyPasses
 L627E:
-        ldaa    >FaultMask_01D5
-        ldab    >FaultMask_01D8
-        subd    >FaultMask_01D2
+        ldaa    >TccReference_HB
+        ldab    >TccReference_LB
+        subd    >TccRatioFiltered_HB
         bcc     L628E
         coma
         comb
@@ -1830,44 +1829,44 @@ L627E:
 L628E:
         cpd     >LCDBA
         bcs     L6297
-        clr     >FaultMask_01D9
+        clr     >TccSteadyPasses
 L6297:
-        ldaa    >FaultMask_01D2
-        ldab    >FaultMask_01D3
-        staa    >FaultMask_01D5
-        stab    >FaultMask_01D8
-        clr     >FaultMask_01D4
+        ldaa    >TccRatioFiltered_HB
+        ldab    >TccRatioFiltered_LB
+        staa    >TccReference_HB
+        stab    >TccReference_LB
+        clr     >TccSlipPasses
         jmp     >L634E
 
 L62A9:
         brclr   $00,x,#$04,L62D2
         clrb
-        ldaa    >ScaledDistPWForCruiseControl
-        cmpa    >FaultMask_01D2
+        ldaa    >SpeedToRpmRatio
+        cmpa    >TccRatioFiltered_HB
         bhi     L62B9
-        std     >FaultMask_01D2
+        std     >TccRatioFiltered_HB
 L62B9:
-        ldaa    >FaultMask_01D2
-        staa    >FaultMask_01D5
-        ldaa    >FaultMask_01D6
+        ldaa    >TccRatioFiltered_HB
+        staa    >TccReference_HB
+        ldaa    >TccTpsFiltered_HB
         cmpa    #$FF
         beq     L62CC
-        tst     >FaultMask_01D7
+        tst     >TccTpsFiltered_LB
         bpl     L62CC
         inca
 L62CC:
-        staa    >FaultMask_01D8
+        staa    >TccReference_LB
         bclr    $00,x,#$04
 L62D2:
-        ldd     >FaultMask_01D2
+        ldd     >TccRatioFiltered_HB
         cpd     >LCDB7
         bcc     L62E1
 L62DB:
-        clr     >FaultMask_01D4
+        clr     >TccSlipPasses
         jmp     >L634B
 
 L62E1:
-        ldaa    >FaultMask_01D9
+        ldaa    >TccSteadyPasses
         cmpa    >LCDB2
         bcs     L634B
         ldaa    <MINTHR_LowestSessionTPS
@@ -1875,36 +1874,36 @@ L62E1:
         bcc     L62F2
         ldaa    #$FF
 L62F2:
-        cmpa    >FaultMask_01D8
+        cmpa    >TccReference_LB
         bcc     L634B
-        ldaa    >FaultMask_01D2
+        ldaa    >TccRatioFiltered_HB
         cmpa    #$FF
         beq     L6304
-        tst     >FaultMask_01D3
+        tst     >TccRatioFiltered_LB
         bpl     L6304
         inca
 L6304:
         staa    <Temp0
-        suba    >FaultMask_01D5
+        suba    >TccReference_HB
         bcs     L6315
         cmpa    >LCDB4
         bcs     L631A
-        clr     >FaultMask_01DA
+        clr     >TccSlipEvents
         bra     L634B
 
 L6315:
         ldaa    <Temp0
-        staa    >FaultMask_01D5
+        staa    >TccReference_HB
 L631A:
-        ldaa    >FaultMask_01D4
+        ldaa    >TccSlipPasses
         cmpa    #$FF
         beq     L6325
         inca
-        staa    >FaultMask_01D4
+        staa    >TccSlipPasses
 L6325:
         cmpa    >LCDB1
         bcs     L634E
-        ldaa    >FaultMask_01DA
+        ldaa    >TccSlipEvents
         cmpa    >LCDBC
         bcs     L6340
         ldy     #ErrBytes_CODE
@@ -1914,14 +1913,14 @@ L6325:
         bra     L634E
 
 L6340:
-        inc     >FaultMask_01DA
+        inc     >TccSlipEvents
         bra     L634B
 
 L6345:
-        clr     >FaultMask_01D4
-        clr     >FaultMask_01DA
+        clr     >TccSlipPasses
+        clr     >TccSlipEvents
 L634B:
-        clr     >FaultMask_01D9
+        clr     >TccSteadyPasses
 L634E:
         rts
 
@@ -1969,7 +1968,7 @@ IncrementOrClearDiagFaultCounter_SM:
         brset   <BitFlags71,#$80,L640C               ; engine not running (stopped or cranking)
         brset   <BitFlags71,#$02,L640C               ; crank pulse seen since the last coil scheduling
         brset   <BitFlags65,#$80,L640C               ; throttle open (off idle)
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         bita    #$80
         bne     L640C
         cmpa    #$25
@@ -1998,7 +1997,7 @@ L63CE:
 L63D0:
         cmpb    >LCED5
         bls     L640C
-        ldaa    >IODev_0409
+        ldaa    >IODev_SwitchesAndWatchdog
         bita    #$04
         beq     L640C
         brset   <BitFlags68,#$04,L640C
@@ -2036,8 +2035,8 @@ L6410:
 ;
 ; At low rpm and speed with MAP close to baro (engine not pulling vacuum) and the throttle between
 ; LE004 and THRHIG, or at higher rpm and speed with high vacuum and the throttle above THRLOW, it
-; reports the fault, and clears it again after Var_04A0 good passes. Not called in B4CC; B559
-; calls it from SubLoopC.
+; reports the fault, and clears it again after BaroFaultHealTimer good passes. Not called in B4CC;
+; B559 calls it from SubLoopC.
 ;---------------------------------------------------------------------------------------------------
 FurtherMAPAndBaroDiagnostics2_SM:
         brset   <b58_IPL1,#$20,L6420
@@ -2106,12 +2105,12 @@ L6482:
         oraa    #$20
         staa    >BitFlags049E
         ldaa    >LE008+1
-        staa    >Var_04A0
+        staa    >BaroFaultHealTimer
         bra     L64B8
 
 L64A2:
         brclr   <b58_IPL1,#$40,L64B8
-        dec     >Var_04A0
+        dec     >BaroFaultHealTimer
         bne     L64B8
         ldaa    #$84
         jsr     >ResetErrorCodeIfTimerExpired
@@ -2164,11 +2163,11 @@ L64E9:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE64ea_SM  ($64EA)
+; CheckGeneratorFieldFeedback_SM  ($64EA)
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-CODE64ea_SM:
+CheckGeneratorFieldFeedback_SM:
         brset   <BitFlags71,#$80,L6554               ; engine not running (stopped or cranking)
         sei
         ldy     #$0400
@@ -2222,14 +2221,14 @@ L6554:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Set_ErrorBits_20_MM  ($6555)
+; CheckParkNeutralSwitch_MM  ($6555)
 ;
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------
-Set_ErrorBits_20_MM:
+CheckParkNeutralSwitch_MM:
         brset   <IPL2,#$04,L6578
         brset   <b5a_IPL3,#$02,L6578
-        ldaa    >Var_047D
+        ldaa    >EventsOutOfGear
         cmpa    >LE00B
         bcc     L6575
         brclr   <IPL1,#$08,L6578
@@ -2273,7 +2272,7 @@ IncrementOrClearNormalOpCounter_SM:
         adca    #$00
         cmpa    <MapValue
         bhi     L65C9
-        brset   <BitFlags_AIS,#$08,L65CC
+        brset   <BitFlags_GearSwitches,#$08,L65CC
         inc     >CounterOperatingNormal
         ldaa    >CounterOperatingNormal
         cmpa    >LCDAD+1
@@ -2290,15 +2289,15 @@ L65CC:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CheckSpeedAndSomething_SM  ($65CD)
+; CheckPowerSteeringSwitch_SM  ($65CD)
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-CheckSpeedAndSomething_SM:
+CheckPowerSteeringSwitch_SM:
         ldaa    >BitFlags049E
         bita    #$02
         bne     L65FA
-        brclr   <BitFlags_AIS,#$40,L65FA
+        brclr   <BitFlags_GearSwitches,#$40,L65FA
         brset   <BitFlags71,#$80,L65FA               ; engine not running (stopped or cranking)
         ldd     >VehicleSpeed_HB
         cpd     #$0E00

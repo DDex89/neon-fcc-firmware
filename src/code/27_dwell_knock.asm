@@ -49,7 +49,7 @@ LAC51:
         bcs     LAC6B
 LAC5A:
         bclr    $20,x,#$10
-        ldab    >DistFETimeModified_B
+        ldab    >CoilDwellTime_B
         clra
         asld
         asld
@@ -98,7 +98,7 @@ LAC9F:
         bcs     LACB9
 LACA8:
         bclr    $20,x,#$01
-        ldab    >DistFETimeModified_A
+        ldab    >CoilDwellTime_A
         clra
         asld
         asld
@@ -112,11 +112,11 @@ LACB9:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LACBD  ($ACBD)
+; CoilDwellDecay_SM  ($ACBD)
 ;
 ; Called from: SubLoopE
 ;---------------------------------------------------------------------------------------------------
-LACBD:
+CoilDwellDecay_SM:
         brclr   <SyncFlags75,#$10,LACD8
         brset   <BitFlags71,#$02,LACD8               ; crank pulse seen since the last coil scheduling
         ldx     #$018F
@@ -173,7 +173,7 @@ LAD01:
         ldx     #RETMAX_MaxKnockRetardFromMap        ; RETMAX: Maximum Knock Retard from Map
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
 LAD07:
-        staa    <Var_00CA
+        staa    <KnockRetardLimit
         ldaa    <EngineRpm_HB
         ldx     #DLTKNK_KnockSensorVoltageForKnockFromRpm ; DLTKNK: Input from the knock sensor that is above this voltage is considered K
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -274,13 +274,13 @@ CalculateAverageKnockVolts_SM:
         bne     LAE0C
         ldaa    <TpsVolts
         tab
-        suba    >Knock_0191
+        suba    >TpsFilteredForRetard1_HB
         bpl     LADB8
         nega
 LADB8:
         cmpa    >KNATPS_MinThrotPosForAverageKnockVoltCalc ; KNATPS (MinThrotPosForAverageKnockVoltCalc)
         bcc     LAE0C
-        subb    >Knock_0193
+        subb    >TpsFilteredForRetard2_HB
         bpl     LADC3
         negb
 LADC3:
@@ -581,7 +581,8 @@ LAFAA:
 ;---------------------------------------------------------------------------------------------------
 ; LookupValueFor0476_SM  ($AFAB)
 ;
-; Threshold Var_0476 for the per-event RPM and MAP change checks in CrankMapRpmUpdate. [reviewed]
+; Threshold MisfireRpmDropLimit for the per-event RPM and MAP change checks in CrankMapRpmUpdate.
+; [reviewed]
 ;
 ; In a light-load window (speed below LCC6F, rpm between LCC6C and LCC6D, MAP below LCC6E, coolant
 ; above LCC72) it is the constant LCC71; otherwise the 3D table TABLEcc18 with rpm and MAP
@@ -619,16 +620,16 @@ LAFD2:
         ldx     #TABLEcc18
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
 LAFEC:
-        staa    >Var_0476
+        staa    >MisfireRpmDropLimit
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; LAFF0  ($AFF0)
+; ReadVssPin  ($AFF0)
 ;
 ; Called from: Interrupt_SpeedometerSignal
 ;---------------------------------------------------------------------------------------------------
-LAFF0:
+ReadVssPin:
         ldaa    >TCTL2
         lsra
         eora    >PORTA

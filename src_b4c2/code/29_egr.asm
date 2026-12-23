@@ -52,12 +52,12 @@ LB1F4:
         bra     LB213
 
 LB1FF:
-        ldaa    >Egr_0460
+        ldaa    >EgrStartDelay
         beq     LB20F
         ldab    <Counter_MainLoop
         bitb    #$FF
         bne     LB213
-        dec     >Egr_0460
+        dec     >EgrStartDelay
         bra     LB213
 
 LB20F:
@@ -102,10 +102,10 @@ LB256:
         bset    <EGRVar2,#$10
         brclr   <OutputDriverBits,#$02,LB261         ; EGR solenoid
         clra
-        staa    >Var_045F
+        staa    >EgrCamEvents
 LB261:
         brclr   <BitFlags66,#$01,LB270
-        ldaa    >Var_045F
+        ldaa    >EgrCamEvents
         cmpa    >LCB42
         bcs     LB270
         bclr    <BitFlags66,#$01
@@ -116,10 +116,10 @@ LB270:
 LB275:
         brset   <OutputDriverBits,#$02,LB27D         ; EGR solenoid
         clra
-        staa    >Var_045F
+        staa    >EgrCamEvents
 LB27D:
         brset   <BitFlags66,#$01,LB28C
-        ldaa    >Var_045F
+        ldaa    >EgrCamEvents
         cmpa    >LCB42+1
         bcs     LB28C
         bset    <BitFlags66,#$01
@@ -130,11 +130,11 @@ LB28F:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LB290  ($B286)
+; ControlSecondaryAir_MM  ($B286)
 ;
 ; Called from: SubLoopG
 ;---------------------------------------------------------------------------------------------------
-LB290:
+ControlSecondaryAir_MM:
         ldaa    >DrbOverrideTarget
         cmpa    #$03
         bne     LB2AD
@@ -153,15 +153,15 @@ LB2AA:
 
 LB2AD:
         brclr   <BitFlags71,#$80,LB2BA               ; engine not running (stopped or cranking)
-        clr     >Egr_01E8
-        clr     >Egr_01E9
+        clr     >SecAirWindowFlags
+        clr     >SecAirRestartFlag
 LB2B7:
         jmp     >LB3C3
 
 LB2BA:
         ldx     #$0111
         brset   $00,x,#$04,LB2B7
-        ldab    >Egr_01E8
+        ldab    >SecAirWindowFlags
         ldaa    <CoolantTemp
         cmpa    >LCAB6
         bhi     LB2D2
@@ -173,21 +173,21 @@ LB2D2:
         ldaa    >LCABB
         orab    #$01
 LB2D7:
-        stab    >Egr_01E8
-        tst     >Var_01E7
+        stab    >SecAirWindowFlags
+        tst     >SecAirRunTimer
         bne     LB2F0
         bitb    #$80
         bne     LB2F0
-        staa    >Var_01E7
+        staa    >SecAirRunTimer
         bne     LB2ED
         orab    #$80
-        stab    >Egr_01E8
+        stab    >SecAirWindowFlags
 LB2ED:
         jmp     >LB3BE
 
 LB2F0:
         ldaa    <MapValue
-        ldab    >Egr_01E8
+        ldab    >SecAirWindowFlags
         bitb    #$08
         bne     LB302
         cmpa    >LCABE
@@ -266,47 +266,47 @@ LB36E:
         bcc     LB375
         andb    #$BF
 LB375:
-        ldaa    >Egr_01E9
+        ldaa    >SecAirRestartFlag
         bitb    #$7E
         beq     LB385
         bita    #$01
         bne     LB385
         oraa    #$01
-        staa    >Egr_01E9
+        staa    >SecAirRestartFlag
 LB385:
-        stab    >Egr_01E8
-        ldab    >Egr_01E8
-        tst     >Var_01E7
+        stab    >SecAirWindowFlags
+        ldab    >SecAirWindowFlags
+        tst     >SecAirRunTimer
         beq     LB3A8
         bitb    #$80
         beq     LB398
         bitb    #$7E
         bne     LB3C3
 LB398:
-        dec     >Var_01E7
+        dec     >SecAirRunTimer
         bne     LB3C9
         bitb    #$80
         bne     LB3A8
         orab    #$80
-        stab    >Egr_01E8
+        stab    >SecAirWindowFlags
         bra     LB3C6
 
 LB3A8:
         bitb    #$7E
         bne     LB3C6
-        ldab    >Egr_01E9
+        ldab    >SecAirRestartFlag
         bitb    #$01
         beq     LB3C6
         andb    #$FE
-        stab    >Egr_01E9
+        stab    >SecAirRestartFlag
         ldaa    >LCABC+1
-        staa    >Var_01E7
+        staa    >SecAirRunTimer
 LB3BE:
         bclr    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
         bra     LB3C9
 
 LB3C3:
-        clr     >Var_01E7
+        clr     >SecAirRunTimer
 LB3C6:
         bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
 LB3C9:
@@ -408,7 +408,7 @@ LB41A:
 ; intervals; the four neighbouring cells are interpolated with InterpSigned or InterpUnsigned.
 ; Result in A.
 ;
-; Called from: CalculateAISPosition3, CalculateIdleAdvance, CalculateInjectorPulsewidthForEngineRunning, CalculatePartThrottleEnrichmentAndLatency_MM, CheckConditionsForDeltaRPMRetard, ControlAIS_MM, LookupNormalAdvance, LookupValueFor0476_SM ... (9 total)
+; Called from: CalculateAisOpenThrottlePosition, CalculateIdleAdvance, CalculateInjectorPulsewidthForEngineRunning, CalculatePartThrottleEnrichmentAndLatency_MM, CheckConditionsForDeltaRPMRetard, ControlAIS_MM, LookupNormalAdvance, LookupValueFor0476_SM ... (9 total)
 ;---------------------------------------------------------------------------------------------------
 Lookup3DTableRoutine_2:
         ldy     #InterpUnsigned

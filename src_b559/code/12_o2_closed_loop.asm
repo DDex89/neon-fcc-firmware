@@ -46,7 +46,7 @@ L4907:
         anda    #$04
 L4914:
         beq     O2_UsingFeedback
-        ldaa    >Var_0456
+        ldaa    >MisfireLampHoldEvents
         beq     O2_UsingFeedback
 L491B:
         ldaa    #$04
@@ -144,7 +144,7 @@ L49A4:
         asla
         asla
         asla
-        staa    >Var_0484
+        staa    >O2LoopFlagsCopy
         rts
 
 L49AD:
@@ -296,10 +296,10 @@ L4ABD:
         brclr   $00,x,#$04,L4AE8
         ldx     #$043D
         brclr   $00,x,#$01,L4AE8
-        ldd     >Var_0445
+        ldd     >CatDownstreamSwitches_HB
         addd    #$0001
         beq     L4AE8
-        std     >Var_0445
+        std     >CatDownstreamSwitches_HB
 L4AE8:
         ldab    <Temp0
         eorb    <BitFlags65
@@ -309,17 +309,17 @@ L4AE8:
         stab    <BitFlags65
         ldx     #$010E
         brclr   $00,x,#$04,L4AFE
-        inc     >Var_01F3
+        inc     >O2SwitchSeen
 L4AFE:
         brclr   <BitFlags65,#$04,L4B1B               ; O2 rich/lean state, flips on each O2 switch
         ldx     #$0111
         brclr   $00,x,#$04,L4B1B
         ldx     #$043D
         brclr   $00,x,#$01,L4B1B
-        ldd     >Var_0443
+        ldd     >CatUpstreamSwitches_HB
         addd    #$0001
         beq     L4B1B
-        std     >Var_0443
+        std     >CatUpstreamSwitches_HB
 L4B1B:
         clrb
         ldaa    <Timer_OutOfClosedLoopMode
@@ -411,7 +411,7 @@ L4BA1:
         beq     L4BA8
         nega
 L4BA8:
-        jsr     >L4C24
+        jsr     >O2StoreFeedbackLimited
 
 ;---------------------------------------------------------------------------------------------------
 ; ModifyO2FeedbackCountVarToMaintainStoich_MM  ($4BAB)
@@ -507,11 +507,11 @@ O2_SensorStuckOnOneSideTooLong:
         ldaa    $00,x
 
 ;---------------------------------------------------------------------------------------------------
-; L4C24  ($4C24)
+; O2StoreFeedbackLimited  ($4C24)
 ;
 ; Called from: WorkWithPrimaryRamp
 ;---------------------------------------------------------------------------------------------------
-L4C24:
+O2StoreFeedbackLimited:
         ldab    >O2LIMH_O2RangeLimitHigh             ; O2LIMH: O2 Range Of Authority MaxMultiplier=1+O2LIMH/512 (cannot be above $7f)
         adda    <Counter_O2SensorFeedbackCount_Signed
         bvc     DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1
@@ -547,9 +547,9 @@ L4C51:
         bitb    #$04
         beq     L4C66
         tab
-        cmpb    >Var_04B2
+        cmpb    >SecAirTrimStep_NeverWritten
         blt     L4C66
-        subb    >Var_04B2
+        subb    >SecAirTrimStep_NeverWritten
         cmpb    >LCCE8
         bhi     DontUpdateO2FeedbackCount
 L4C66:
@@ -766,8 +766,8 @@ L4D8A:
 ; Selects the adaptive memory cell for the current operating point. [reviewed]
 ;
 ; - Closed throttle and RPM below target idle + IDLOFS (+ HYTRPM hysteresis when already in an
-;   idle cell): idle cell 12, or cell 13 when BitFlags_AIS bit 3 is set (a second idle load
-;   state).
+;   idle cell): idle cell 12, or cell 13 when BitFlags_GearSwitches bit 3 is set (a second idle
+;   load state).
 ; - Otherwise: six MAP bands separated by MP1..MP5 (hysteresis DLTMAP) times two RPM bands
 ;   separated by R1 (hysteresis DLTRPM) give cells 0-11. When the cell changes, BitFlags37 bit 7
 ;   is set so the controller restarts its averaging.
@@ -789,7 +789,7 @@ L4DA3:
         cmpa    <EngineRpm_HB
         bcs     ONTHROTTLE_OR_RPMTOOHIGHFORIDLE
         ldab    #$0C
-        brset   <BitFlags_AIS,#$08,L4DDA
+        brset   <BitFlags_GearSwitches,#$08,L4DDA
         incb
         bra     L4DDA
 

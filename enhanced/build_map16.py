@@ -586,7 +586,7 @@ def patch_knock16(src, variants, config_path):
             if n!=1:
                 raise RuntimeError("knock lookup anchor mismatch "+label)
         if name=="20_crank_cam_fuel.asm":
-            pattern=r"(^ScheduleIgnitionCoils:\n[ \t]*ldaa[ \t]+<Temp5[^\n]*\n[ \t]*jsr[ \t]+>)L6887\b"
+            pattern=r"(^ScheduleIgnitionCoils:\n[ \t]*ldaa[ \t]+<Temp5[^\n]*\n[ \t]*jsr[ \t]+>)DebugMode_SparkOverride\b"
             s,n=re.subn(pattern,r"\g<1>EnhancedFinalSpark",s,flags=re.M)
             if n!=1:
                 raise RuntimeError("spark ceiling anchor mismatch")

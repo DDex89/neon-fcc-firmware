@@ -14,7 +14,7 @@
 ;
 ; Spark advance calculation (main loop). [reviewed]
 ;
-; Every fourth main-loop pass it counts down AdvanceDownCounter_A. Then BitFlags65 bit 7 (throttle
+; Every fourth main-loop pass it counts down GearChangeHoldTimer. Then BitFlags65 bit 7 (throttle
 ; open / off idle - the same flag that selects the idle O2 cell) chooses the path:
 ; - **off idle:** a temperature/charge correction is built first: BASADV (coolant temperature x
 ;   MAPMOD) plus BASMAP x BASRPM plus BASMAP x BASCHG (charge-air temperature), saturated to a
@@ -28,10 +28,10 @@ CalculateSparkAdvance_MM:
         ldaa    <Counter_MainLoop
         bita    #$03
         bne     LA75A
-        ldaa    >AdvanceDownCounter_A
+        ldaa    >GearChangeHoldTimer
         beq     LA75A
         deca
-        staa    >AdvanceDownCounter_A
+        staa    >GearChangeHoldTimer
 LA75A:
         brclr   <BitFlags65,#$80,CalculateIdleAdvance ; throttle open (off idle)
         ldaa    <MapValue
@@ -126,17 +126,17 @@ LA7E2:
         ldaa    #$80
 LA7E4:
         staa    <Temp0
-        brset   <BitFlags_AIS,#$04,LA7F0
-        brset   <BitFlags_AIS,#$08,LA819
+        brset   <BitFlags_GearSwitches,#$04,LA7F0
+        brset   <BitFlags_GearSwitches,#$08,LA819
         bra     LA812
 
 LA7F0:
-        ldaa    >AdvanceDownCounter_A
+        ldaa    >GearChangeHoldTimer
         beq     LA80F
         ldaa    <Counter_IdleControl
         bne     LA812
         ldab    >ModifiedDeltaRPMFractionReducing
-        brset   <BitFlags_AIS,#$08,LA807
+        brset   <BitFlags_GearSwitches,#$08,LA807
         cmpb    >MDRPMB_ModifiedDeltaRPMFractionReducing_ThresholdB ; MDRPMB (ModifiedDeltaRPMFractionReducing_ThresholdB)
         bcs     LA819
         bra     LA80C
@@ -145,9 +145,9 @@ LA807:
         cmpb    >MDRPMA_ModifiedDeltaRPMFractionReducing_ThresholdA ; MDRPMA (ModifiedDeltaRPMFractionReducing_ThresholdA)
         bhi     LA812
 LA80C:
-        clr     >AdvanceDownCounter_A
+        clr     >GearChangeHoldTimer
 LA80F:
-        bclr    <BitFlags_AIS,#$04
+        bclr    <BitFlags_GearSwitches,#$04
 LA812:
         ldaa    <EngineRpm_HB
         cmpa    >IDLADR_RPMBreakPointForIdleAdvanceTable ; IDLADR (RPMBreakPointForIdleAdvanceTable)
@@ -182,12 +182,12 @@ LA833:
         cmpa    >ADO2CH_AdvanceAddedFromO2FeedbackCounterLimitHi ; ADO2CH (AdvanceAddedFromO2FeedbackCounterLimitHi)
         ble     SparkAdvance_BadO2
         ldx     #ADO2C2_AdvanceAddedFromO2FeedbackCounter2 ; ADO2C2 (AdvanceAddedFromO2FeedbackCounter2)
-        brset   <BitFlags_AIS,#$08,LA857
+        brset   <BitFlags_GearSwitches,#$08,LA857
         ldx     #ADO2C1_AdvanceAddedFromO2FeedbackCounter1 ; ADO2C1 (AdvanceAddedFromO2FeedbackCounter1)
 LA857:
         adda    #$80
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        staa    >O2AdvanceIncrement_018D
+        staa    >O2SwitchAdvance
         adda    <Temp0
         bvc     STORE_SPARK_ADV
         tsta
@@ -211,9 +211,9 @@ STORE_SPARK_ADV:
 ;---------------------------------------------------------------------------------------------------
 SparkAdvance_BadO2:
         clra
-        staa    >O2AdvanceIncrement_018D
+        staa    >O2SwitchAdvance
 LA874:
-        clr     >SparkDrpm_0198
+        clr     >DeltaRpmRetardHeld
         bclr    <IPL2,#$03
         ldab    >Counter_DeltaEngineRPM_1
         cmpb    >MNCNRP_Minimum_CounterForDeltaRPMRetard ; MNCNRP (Minimum_CounterForDeltaRPMRetard)
@@ -281,7 +281,7 @@ LA8C5:
 ;    $80).
 ;---------------------------------------------------------------------------------------------------
 LookupNormalAdvance:
-        bclr    <BitFlags_AIS,#$04
+        bclr    <BitFlags_GearSwitches,#$04
         ldaa    <MapValue
         ldx     #MAPWOT_ModifiedMAPforWOTEnrichment  ; MAPWOT: Output is used as the input to the WOT Enrich 3D table
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -396,7 +396,7 @@ CheckForOtherRetardFactors:
         ldaa    <TpsVolts
         cmpa    >TPSLM1_TPSLimitForTPSRetard_NoAR    ; TPSLM1 (TPSLimitForTPSRetard_NoAR)
         bcs     CheckRetardFromSpeed
-        suba    >Knock_0191
+        suba    >TpsFilteredForRetard1_HB
         bcc     LA99B
         clra
 LA99B:
@@ -429,7 +429,7 @@ CheckForTPSRetard_NoAR:
         ldaa    <TpsVolts
         cmpa    >TPSLM2_TPSLimitForTPSRetard_WithAR  ; TPSLM2 (TPSLimitForTPSRetard_WithAR)
         bcs     CheckRetardFromSpeed
-        suba    >Knock_0193
+        suba    >TpsFilteredForRetard2_HB
         bcc     LA9CD
         clra
 LA9CD:
@@ -514,7 +514,7 @@ LAA3A:
 LAA3D:
         ldaa    <SignedDeltaRPM
         bmi     LAA94
-        ldaa    >ScaledDistPWForCruiseControl
+        ldaa    >SpeedToRpmRatio
         ldx     #TABLEbcef
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpb    <SignedDeltaRPM
@@ -558,17 +558,17 @@ LAA83:
 LAA94:
         clr     >Temp3
 LAA97:
-        ldaa    >SparkDrpm_0198
+        ldaa    >DeltaRpmRetardHeld
         staa    <Temp2
         ldaa    <IPL2
         anda    #$03
         bne     LAAB5
-        ldaa    >ScaledDistPWForCruiseControl
+        ldaa    >SpeedToRpmRatio
         ldx     #TABLEbc46                           ; ICCNT2 (IdleControlCounterInit2)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    <SignedDeltaRPM
         bgt     LAAB5
-        clr     >SparkDrpm_0199
+        clr     >DeltaRpmRetardTime
         inc     >IPL2
 LAAB5:
         ldaa    <IPL2
@@ -582,7 +582,7 @@ LAAB5:
         ldx     #TABLEbc9e
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    <Temp1
-        ldaa    >ScaledDistPWForCruiseControl
+        ldaa    >SpeedToRpmRatio
         ldx     #TABLEbc5d                           ; ICCNT2 (IdleControlCounterInit2)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp1
@@ -602,12 +602,12 @@ LAAB5:
         ldab    <Temp1
         mul
         adca    #$00
-        staa    >SparkDrpm_0198
+        staa    >DeltaRpmRetardHeld
         staa    <Temp2
-        ldaa    >SparkDrpm_0199
+        ldaa    >DeltaRpmRetardTime
         inca
         beq     LAB09
-        staa    >SparkDrpm_0199
+        staa    >DeltaRpmRetardTime
 LAB09:
         cmpa    >LBC3A
         bcc     LAB17
@@ -616,7 +616,7 @@ LAB09:
         cmpb    >LBC39
         bgt     LAB1D
 LAB17:
-        clr     >SparkDrpm_0199
+        clr     >DeltaRpmRetardTime
         inc     >IPL2
 LAB1D:
         ldaa    <IPL2
@@ -625,20 +625,20 @@ LAB1D:
         bne     LAB52
         ldab    <Temp3
         negb
-        ldaa    >SparkDrpm_0199
+        ldaa    >DeltaRpmRetardTime
         inca
         beq     LAB5E
-        staa    >SparkDrpm_0199
+        staa    >DeltaRpmRetardTime
         ldx     #TABLEd029
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
-        ldaa    >ScaledDistPWForCruiseControl
+        ldaa    >SpeedToRpmRatio
         ldx     #TABLEd016
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp1
         ldx     #TABLEbcba
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
-        ldaa    >SparkDrpm_0198
+        ldaa    >DeltaRpmRetardHeld
         mul
         adca    #$00
         staa    <Temp2
@@ -654,7 +654,7 @@ LAB5A:
 LAB5D:
         clrb
 LAB5E:
-        clr     >SparkDrpm_0198
+        clr     >DeltaRpmRetardHeld
         brclr   <IPL2,#$03,StoreKnockVoltsAvgCounter
         bset    <IPL2,#$03
 
@@ -670,7 +670,7 @@ StoreKnockVoltsAvgCounter:
         ldaa    <CoolantTemp
         cmpa    >LB9D2
         bls     CheckAndSetMinSparkAdvance
-        ldaa    >Var_020D
+        ldaa    >IdleStepResidue
         aba
         tab
         bra     LAB85
@@ -680,7 +680,7 @@ StoreKnockVoltsAvgCounter:
 ; CheckAndSetMinSparkAdvance  ($AB82)
 ;---------------------------------------------------------------------------------------------------
 CheckAndSetMinSparkAdvance:
-        clr     >Var_020D
+        clr     >IdleStepResidue
 LAB85:
         bvc     LAB90
         tstb
@@ -763,7 +763,7 @@ CalculateSparkScatter:
         ldaa    >EngineIdleIncrDecrBit7
         bpl     LAC03
         ldx     #SPKRET_SparkAdvanceRetardedWhenRpmAboveControl_FromDeltaRpm ; SPKRET: This is how much advance is added to increase engine speed.
-        brset   <BitFlags_AIS,#$08,LABED
+        brset   <BitFlags_GearSwitches,#$08,LABED
         ldx     #SPKRT2_SparkAdvanceRetardedWhenRpmAboveControl2_FromDeltaRpm ; SPKRT2: This is how much advance is added to increase engine speed.
 LABED:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -783,7 +783,7 @@ LAC01:
 
 LAC03:
         ldx     #SPKADD_SparkAdvanceAddedWhenRpmBelowControl_FromDeltaRpm ; SPKADD: This is how much advance is added to increase engine speed.
-        brset   <BitFlags_AIS,#$08,LAC0D
+        brset   <BitFlags_GearSwitches,#$08,LAC0D
         ldx     #SPKAD2_SparkAdvanceAddedWhenRpmBelowControl2_FromDeltaRpm ; SPKAD2: This is how much advance is added to increase engine speed.
 LAC0D:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).

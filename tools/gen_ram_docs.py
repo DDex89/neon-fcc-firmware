@@ -28,7 +28,7 @@ T = {
         "bytes); the routine lists show up to five routines. Accesses through an index register (for example `ldx #$0135` then `brset 6,x`) are "
         "not counted, so a low count does not mean an address is unused.\n\n"
         "Naming conventions: a descriptive name means the meaning is known. `Owner_xxxx` (for example "
-        "`MonEvap_0205`, `Iso_0489`) is private state of one routine or module whose meaning is not decoded; "
+        "`MonEvap_0205`, `IsoTxPtr_HB`) is private state of one routine or module whose meaning is not decoded; "
         "`Var_xxxx` is shared by several unrelated routines; `BitFlagsxx` is a byte used only (or mostly) "
         "through bit instructions; `Unref_xxxx` has no direct access in the code. Unnamed rows are low "
         "bytes reached only through a 16-bit access to the address before."),
@@ -45,7 +45,7 @@ T = {
         "через индексный регистр (например, `ldx #$0135`, затем `brset 6,x`) не учитываются, так что "
         "малый счёт не значит, что адрес не используется.\n\n"
         "Соглашения об именах: описательное имя значит, что смысл известен. `Владелец_xxxx` (например, "
-        "`MonEvap_0205`, `Iso_0489`) — внутреннее состояние одной подпрограммы или модуля, смысл которого не "
+        "`MonEvap_0205`, `IsoTxPtr_HB`) — внутреннее состояние одной подпрограммы или модуля, смысл которого не "
         "расшифрован; `Var_xxxx` — переменная, общая для нескольких несвязанных подпрограмм; `BitFlagsxx` — "
         "байт, с которым работают только (или в основном) битовыми командами; `Unref_xxxx` — прямых обращений "
         "в коде нет. Строки без имени — младшие байты, к которым обращаются только 16-битной командой через "

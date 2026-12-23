@@ -10,9 +10,9 @@
 
 
 ;---------------------------------------------------------------------------------------------------
-; ErrorCodeRoutine_Unused  ($2333)
+; ObdFfPid02_StoredCode  ($2333)
 ;---------------------------------------------------------------------------------------------------
-ErrorCodeRoutine_Unused:
+ObdFfPid02_StoredCode:
         ldaa    >ISO_ErrBitStatus
         cmpa    #$02
         bhi     L2373
@@ -26,43 +26,43 @@ L2373:
         ldy     #ErrBytes_CODE12
         ldaa    #$08
         mul
-        std     >Iso_0498
+        std     >IsoDtcTemp_HB
         xgdy
-        addd    >Iso_0498
+        addd    >IsoDtcTemp_HB
         xgdy
         ldd     $06,y
         std     >IsoRespData2
 L238F:
         ldx     #$0496
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2395  ($2364)
+; ObdFfPid03_FuelSystem  ($2364)
 ;---------------------------------------------------------------------------------------------------
-CODE2395:
+ObdFfPid03_FuelSystem:
         ldaa    >ISO_ErrorBitRegister1
         staa    >IsoRespData2
         ldaa    #$00
         staa    >IsoRespData3
         ldx     #$0496
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE23a6  ($2375)
+; ObdFfPid04_Load  ($2375)
 ;---------------------------------------------------------------------------------------------------
-CODE23a6:
+ObdFfPid04_Load:
         ldaa    >ISO_ErrorBitRegister2
         staa    >IsoRespData2
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE23b2  ($2381)
+; ObdFfPid05_Coolant  ($2381)
 ;---------------------------------------------------------------------------------------------------
-CODE23b2:
+ObdFfPid05_Coolant:
         ldaa    >ISO_ErrorBitRegister3
         suba    #$58
         bcc     L23BA
@@ -70,13 +70,13 @@ CODE23b2:
 L23BA:
         staa    >IsoRespData2
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE23c3  ($2392)
+; ObdFfPid06_ShortTermTrim  ($2392)
 ;---------------------------------------------------------------------------------------------------
-CODE23c3:
+ObdFfPid06_ShortTermTrim:
         ldaa    #$01
         ldab    >ISO_ErrorBitRegister4
         bmi     L23CB
@@ -86,13 +86,13 @@ L23CB:
         lsrd
         stab    >IsoRespData2
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE23d6  ($23A5)
+; ObdFfPid07_LongTermTrim  ($23A5)
 ;---------------------------------------------------------------------------------------------------
-CODE23d6:
+ObdFfPid07_LongTermTrim:
         ldaa    #$01
         ldab    >ISO_ErrorBitRegisterStored0
         bmi     L23DE
@@ -102,38 +102,38 @@ L23DE:
         lsrd
         stab    >IsoRespData2
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE23e9  ($23B8)
+; ObdFfPid0B_Map  ($23B8)
 ;---------------------------------------------------------------------------------------------------
-CODE23e9:
+ObdFfPid0B_Map:
         ldaa    >ISO_ErrorBitRegisterStored1
         ldab    #$69
         mul
         adca    #$00
         staa    >IsoRespData2
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE23fa  ($23C9)
+; ObdFfPid0C_Rpm  ($23C9)
 ;---------------------------------------------------------------------------------------------------
-CODE23fa:
+ObdFfPid0C_Rpm:
         clrb
         ldaa    >ISO_ErrorBitRegisterStored2
         lsrd
         std     >IsoRespData2
         ldx     #$0496
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2408  ($23D7)
+; ObdFfPid0D_Speed  ($23D7)
 ;---------------------------------------------------------------------------------------------------
-CODE2408:
+ObdFfPid0D_Speed:
         ldaa    >ISO_ErrorBitRegisterStored3
 L240B:
         asla
@@ -147,26 +147,26 @@ L2412:
         adca    #$00
         staa    >IsoRespData2
         ldx     #$0495
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 
 ACControlSubroutineTable:
-        dc.w    AC_Rout1
-        dc.w    AC_Rout2
-        dc.w    AC_Rout3
-        dc.w    AR_Rout4
-        dc.w    AC_Rout1
-        dc.w    AC_Rout5
-        dc.w    AC_Rout5_25BF
-        dc.w    AR_Rout4
-        dc.w    AC_Rout6
-        dc.w    AC_Rout7
-        dc.w    AC_Rout8
-        dc.w    AC_Rout9
-        dc.w    AC_Rout10
-        dc.w    AC_Rout7
-        dc.w    AC_Rout8
-        dc.w    AC_Rout11
+        dc.w    AcState0_4_WaitLoadReleased
+        dc.w    AcState1_ClutchOff
+        dc.w    AcState2_MinimumOffTime
+        dc.w    AcState3_7_Off
+        dc.w    AcState0_4_WaitLoadReleased
+        dc.w    AcState5_ThrottleCutout
+        dc.w    AcState6_ThrottleCutoutHold
+        dc.w    AcState3_7_Off
+        dc.w    AcState8_WaitLoadAdded
+        dc.w    AcState9_13_ClutchOn
+        dc.w    AcState10_14_SettleOn
+        dc.w    AcState11_On_LowDemand
+        dc.w    AcState12_WaitLoadAdded
+        dc.w    AcState9_13_ClutchOn
+        dc.w    AcState10_14_SettleOn
+        dc.w    AcState15_On_HighDemand
 
 CoolantTempThresholdTable_2:
         dc.b    $C8,$A5,$00,$C0,$C8,$A7,$00,$80
@@ -181,12 +181,12 @@ L2454:
         dc.b    $00,$00,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
-; CheckCoolantTempStatus2_SM  ($244F)
+; UpdateAcCoolantBand_SM  ($244F)
 ;
 ; Called from: StoreMAPVoltsAndCalcMAPValue, TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-CheckCoolantTempStatus2_SM:
-        ldab    >CoolantTempStatusFlags
+UpdateAcCoolantBand_SM:
+        ldab    >CoolingDemandFlags
         andb    #$C0
         lsrb
         lsrb
@@ -201,10 +201,10 @@ L248D:
         ldy     $00,x
         cmpa    $00,y
         bcs     L248D
-        ldaa    >CoolantTempStatusFlags
+        ldaa    >CoolingDemandFlags
         anda    #$3F
         oraa    $03,x
-        staa    >CoolantTempStatusFlags
+        staa    >CoolingDemandFlags
         rts
 
 L01DCThresholdTable:
@@ -218,19 +218,19 @@ L01DCThresholdTable:
         dc.b    $C8,$B0,$00,$10,$00,$00,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
-; Check01DCStatus_SM  ($24B3)
+; UpdateAcPressureBand_SM  ($24B3)
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-Check01DCStatus_SM:
+UpdateAcPressureBand_SM:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$40
         beq     L250D
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$30
         ldx     #$246F
         abx
-        ldaa    >Var_01DC
+        ldaa    >AcPressureVolts
 L24F7:
         inx
         inx
@@ -239,10 +239,10 @@ L24F7:
         ldy     $00,x
         cmpa    $00,y
         bcs     L24F7
-        ldaa    >CoolantTempStatusFlags
+        ldaa    >CoolingDemandFlags
         anda    #$CF
         oraa    $03,x
-        staa    >CoolantTempStatusFlags
+        staa    >CoolingDemandFlags
 L250D:
         rts
 
@@ -284,11 +284,11 @@ L252E:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout1  ($250C)
+; AcState0_4_WaitLoadReleased  ($250C)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout1:
-        ldaa    >AisLoadFlagsA
-        oraa    >AisLoadFlagsB
+AcState0_4_WaitLoadReleased:
+        ldaa    >AisLoadFlagsRequested
+        oraa    >AisLoadFlagsApplied
         bita    #$20
         bne     L254A
         inc     >AcState
@@ -297,20 +297,20 @@ L254A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout2  ($251A)
+; AcState1_ClutchOff  ($251A)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout2:
+AcState1_ClutchOff:
         bset    <OutputDriverBits,#$01               ; A/C clutch relay
         ldaa    >LC8C0
-        staa    <Ac_00E9
+        staa    <AcMinOffTimer
         inc     >AcState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout3  ($2526)
+; AcState2_MinimumOffTime  ($2526)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout3:
+AcState2_MinimumOffTime:
         ldd     <Pulsewidth_PartThrottleEnrichment_HB
         beq     L2561
         ldaa    >LC8C1
@@ -319,10 +319,10 @@ L2561:
         ldab    <Counter_MainLoop
         bitb    #$3F
         beq     L256E
-        ldaa    <Ac_00E9
+        ldaa    <AcMinOffTimer
         beq     L256E
         deca
-        staa    <Ac_00E9
+        staa    <AcMinOffTimer
 L256E:
         ldaa    >AcTimer
         beq     L2579
@@ -331,7 +331,7 @@ L256E:
         bra     L2580
 
 L2579:
-        ldaa    <Ac_00E9
+        ldaa    <AcMinOffTimer
         bne     L2580
         inc     >AcState
 L2580:
@@ -339,9 +339,9 @@ L2580:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AR_Rout4  ($2550)
+; AcState3_7_Off  ($2550)
 ;---------------------------------------------------------------------------------------------------
-AR_Rout4:
+AcState3_7_Off:
         ldd     <Pulsewidth_PartThrottleEnrichment_HB
         beq     L2596
         ldaa    >LC8C1
@@ -368,7 +368,7 @@ L25AF:
         bcs     L25C4
 L25B4:
         ldx     #ACSubroutineTable2
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$F0
         lsrb
         lsrb
@@ -381,27 +381,27 @@ L25C4:
 
 
 ACSubroutineTable2:
-        dc.w    AC_Rout12
-        dc.w    AC_Rout12
-        dc.w    AC_Rout12
-        dc.w    AC_Rout13
-        dc.w    AC_Rout12
-        dc.w    AC_Rout12
-        dc.w    AC_Rout12
-        dc.w    AC_Rout13
-        dc.w    AC_Rout13
-        dc.w    AC_Rout12
-        dc.w    AC_Rout13
-        dc.w    AC_Rout13
-        dc.w    AC_Rout14
-        dc.w    AC_Rout14
-        dc.w    AC_Rout14
-        dc.w    AC_Rout14
+        dc.w    AcRequest_OnLowDemand
+        dc.w    AcRequest_OnLowDemand
+        dc.w    AcRequest_OnLowDemand
+        dc.w    AcRequest_OnHighDemand
+        dc.w    AcRequest_OnLowDemand
+        dc.w    AcRequest_OnLowDemand
+        dc.w    AcRequest_OnLowDemand
+        dc.w    AcRequest_OnHighDemand
+        dc.w    AcRequest_OnHighDemand
+        dc.w    AcRequest_OnLowDemand
+        dc.w    AcRequest_OnHighDemand
+        dc.w    AcRequest_OnHighDemand
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_NoChange
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout5  ($25B4)
+; AcState5_ThrottleCutout  ($25B4)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout5:
+AcState5_ThrottleCutout:
         bset    <OutputDriverBits,#$01               ; A/C clutch relay
         clra
         staa    >AcTimer
@@ -410,9 +410,9 @@ AC_Rout5:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout5_25BF  ($25BF)
+; AcState6_ThrottleCutoutHold  ($25BF)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout5_25BF:
+AcState6_ThrottleCutoutHold:
         ldab    <Counter_MainLoop
         bitb    #$3F
         bne     L25F9
@@ -424,14 +424,14 @@ L25F9:
         ldab    <TPSOverMINTHR
 L2602:
         cmpb    >LC8C7
-        bcc     CODE2609
+        bcc     AcState6_CutoutTimeout
         bra     L2613
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2609  ($25D8)
+; AcState6_CutoutTimeout  ($25D8)
 ;---------------------------------------------------------------------------------------------------
-CODE2609:
+AcState6_CutoutTimeout:
         ldab    >AcTimer
         cmpb    >LC8C8
         bcs     L264D
@@ -470,11 +470,11 @@ L264D:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout6  ($261D)
+; AcState8_WaitLoadAdded  ($261D)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout6:
-        ldaa    >AisLoadFlagsA
-        anda    >AisLoadFlagsB
+AcState8_WaitLoadAdded:
+        ldaa    >AisLoadFlagsRequested
+        anda    >AisLoadFlagsApplied
         tab
         anda    #$A0
         cmpa    #$A0
@@ -489,10 +489,10 @@ L2664:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout7  ($2634)
+; AcState9_13_ClutchOn  ($2634)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout7:
-        ldaa    >Var_04AE
+AcState9_13_ClutchOn:
+        ldaa    >AcClutchOnDelay
         bne     L2679
         bclr    <OutputDriverBits,#$01               ; A/C clutch relay
         ldaa    >LC8B1
@@ -504,9 +504,9 @@ L2679:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout8  ($2649)
+; AcState10_14_SettleOn  ($2649)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout8:
+AcState10_14_SettleOn:
         ldab    <Counter_MainLoop
         bitb    #$0F
         bne     L26AF
@@ -540,13 +540,13 @@ L26B7:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout9  ($2687)
+; AcState11_On_LowDemand  ($2687)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout9:
+AcState11_On_LowDemand:
         ldd     <EngineRpm_HB
         cpd     >LC8BB
         bcc     L26C3
-        jmp     >AC_Rout15
+        jmp     >AcRequest_Off
 
 L26C3:
         ldaa    >LC8C8
@@ -573,9 +573,9 @@ L26EA:
         ldaa    >AcState
 
 ;---------------------------------------------------------------------------------------------------
-; CODE26ed  ($26BC)
+; AcSelectNextState  ($26BC)
 ;---------------------------------------------------------------------------------------------------
-CODE26ed:
+AcSelectNextState:
         anda    #$EF
         staa    >AcState
         bra     L2704
@@ -613,22 +613,22 @@ L2720:
 
 L2730:
         brclr   <BitFlags67,#$04,L2737
-        jmp     >AC_Rout15
+        jmp     >AcRequest_Off
 
 L2737:
         brclr   <BitFlags6b,#$02,L275A
         ldab    <EngineRpm_HB
         cmpb    #$1F
         bls     L2744
-        jmp     >AC_Rout15
+        jmp     >AcRequest_Off
 
 L2744:
         ldab    <Counter_MainLoop
         bitb    #$03
         bne     L2758
-        ldab    >Counter_ACControl1
+        ldab    >BreakInAcRunCounter
         incb
-        stab    >Counter_ACControl1
+        stab    >BreakInAcRunCounter
         cmpb    #$5D
         bcs     L2758
         bset    <BitFlags6b,#$08
@@ -637,7 +637,7 @@ L2758:
 
 L275A:
         ldx     #ACSubroutineTable4
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$F0
         lsrb
         lsrb
@@ -651,29 +651,29 @@ L276A:
 
 
 ACSubroutineTable4:
-        dc.w    AC_Rout14
-        dc.w    AC_Rout14
-        dc.w    AC_Rout14
-        dc.w    AC_Rout18
-        dc.w    AC_Rout14
-        dc.w    AC_Rout14
-        dc.w    AC_Rout14
-        dc.w    AC_Rout18
-        dc.w    AC_Rout18
-        dc.w    AC_Rout14
-        dc.w    AC_Rout18
-        dc.w    AC_Rout18
-        dc.w    AC_Rout15
-        dc.w    AC_Rout15
-        dc.w    AC_Rout15
-        dc.w    AC_Rout15
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_RaiseToHighDemand
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_RaiseToHighDemand
+        dc.w    AcRequest_RaiseToHighDemand
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_RaiseToHighDemand
+        dc.w    AcRequest_RaiseToHighDemand
+        dc.w    AcRequest_Off
+        dc.w    AcRequest_Off
+        dc.w    AcRequest_Off
+        dc.w    AcRequest_Off
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout10  ($275A)
+; AcState12_WaitLoadAdded  ($275A)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout10:
-        ldaa    >AisLoadFlagsA
-        anda    >AisLoadFlagsB
+AcState12_WaitLoadAdded:
+        ldaa    >AisLoadFlagsRequested
+        anda    >AisLoadFlagsApplied
         anda    #$60
         cmpa    #$60
         bne     L279A
@@ -683,9 +683,9 @@ L279A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout11  ($276A)
+; AcState15_On_HighDemand  ($276A)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout11:
+AcState15_On_HighDemand:
         ldaa    >LC8C8
         beq     L27CC
         ldaa    >AcState
@@ -745,22 +745,22 @@ L27F8:
 
 L2808:
         brclr   <BitFlags67,#$04,L280F
-        jmp     >AC_Rout15
+        jmp     >AcRequest_Off
 
 L280F:
         brclr   <BitFlags6b,#$02,L2832
         ldab    <EngineRpm_HB
         cmpb    #$1F
         bls     L281C
-        jmp     >AC_Rout15
+        jmp     >AcRequest_Off
 
 L281C:
         ldab    <Counter_MainLoop
         bitb    #$03
         bne     L2830
-        ldab    >Counter_ACControl1
+        ldab    >BreakInAcRunCounter
         incb
-        stab    >Counter_ACControl1
+        stab    >BreakInAcRunCounter
         cmpb    #$5D
         bcs     L2830
         bset    <BitFlags6b,#$08
@@ -769,7 +769,7 @@ L2830:
 
 L2832:
         ldx     #ACSubroutineTable3
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$F0
         lsrb
         lsrb
@@ -783,29 +783,29 @@ L2842:
 
 
 ACSubroutineTable3:
-        dc.w    AC_Rout16
-        dc.w    AC_Rout16
-        dc.w    AC_Rout16
-        dc.w    AC_Rout14
-        dc.w    AC_Rout16
-        dc.w    AC_Rout16
-        dc.w    AC_Rout16
-        dc.w    AC_Rout14
-        dc.w    AC_Rout14
-        dc.w    AC_Rout16
-        dc.w    AC_Rout14
-        dc.w    AC_Rout14
-        dc.w    AC_Rout15
-        dc.w    AC_Rout15
-        dc.w    AC_Rout15
-        dc.w    AC_Rout15
+        dc.w    AcRequest_BackToLowDemand
+        dc.w    AcRequest_BackToLowDemand
+        dc.w    AcRequest_BackToLowDemand
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_BackToLowDemand
+        dc.w    AcRequest_BackToLowDemand
+        dc.w    AcRequest_BackToLowDemand
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_BackToLowDemand
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_NoChange
+        dc.w    AcRequest_Off
+        dc.w    AcRequest_Off
+        dc.w    AcRequest_Off
+        dc.w    AcRequest_Off
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout12  ($2832)
+; AcRequest_OnLowDemand  ($2832)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout12:
-        ldaa    >AisLoadFlagsA
-        eora    >AisLoadFlagsB
+AcRequest_OnLowDemand:
+        ldaa    >AisLoadFlagsRequested
+        eora    >AisLoadFlagsApplied
         bne     L2875
         ldaa    >AcState
         anda    #$10
@@ -816,11 +816,11 @@ L2875:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout13  ($2845)
+; AcRequest_OnHighDemand  ($2845)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout13:
-        ldaa    >AisLoadFlagsA
-        eora    >AisLoadFlagsB
+AcRequest_OnHighDemand:
+        ldaa    >AisLoadFlagsRequested
+        eora    >AisLoadFlagsApplied
         bne     L2888
         ldaa    >AcState
         anda    #$10
@@ -831,11 +831,11 @@ L2888:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout15  ($2858)
+; AcRequest_Off  ($2858)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout15:
-        ldaa    >AisLoadFlagsA
-        eora    >AisLoadFlagsB
+AcRequest_Off:
+        ldaa    >AisLoadFlagsRequested
+        eora    >AisLoadFlagsApplied
         bne     L289B
         ldaa    >AcState
         anda    #$10
@@ -846,11 +846,11 @@ L289B:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout17_Unused  ($286B)
+; AcRequest_Off4_Unused  ($286B)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout17_Unused:
-        ldaa    >AisLoadFlagsA
-        eora    >AisLoadFlagsB
+AcRequest_Off4_Unused:
+        ldaa    >AisLoadFlagsRequested
+        eora    >AisLoadFlagsApplied
         bne     L28AE
         ldaa    >AcState
         anda    #$10
@@ -861,11 +861,11 @@ L28AE:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout16  ($287E)
+; AcRequest_BackToLowDemand  ($287E)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout16:
-        ldaa    >AisLoadFlagsA
-        eora    >AisLoadFlagsB
+AcRequest_BackToLowDemand:
+        ldaa    >AisLoadFlagsRequested
+        eora    >AisLoadFlagsApplied
         bne     L28C1
         ldaa    >AcState
         anda    #$10
@@ -876,11 +876,11 @@ L28C1:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout18  ($2891)
+; AcRequest_RaiseToHighDemand  ($2891)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout18:
-        ldaa    >AisLoadFlagsA
-        eora    >AisLoadFlagsB
+AcRequest_RaiseToHighDemand:
+        ldaa    >AisLoadFlagsRequested
+        eora    >AisLoadFlagsApplied
         bne     L28D4
         ldaa    >AcState
         anda    #$10
@@ -891,11 +891,11 @@ L28D4:
 
 
 ;---------------------------------------------------------------------------------------------------
-; DecrementCounter01ff_SM  ($28A4)
+; UpdateAcTimer_SM  ($28A4)
 ;
 ; Called from: SubLoopH
 ;---------------------------------------------------------------------------------------------------
-DecrementCounter01ff_SM:
+UpdateAcTimer_SM:
         brset   <BitFlags6E,#$04,L28E5
         brset   <BitFlags71,#$80,L28E5               ; engine not running (stopped or cranking)
         dec     >AcTimer
@@ -907,18 +907,18 @@ L28E5:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AC_Rout14  ($28B8)
+; AcRequest_NoChange  ($28B8)
 ;---------------------------------------------------------------------------------------------------
-AC_Rout14:
+AcRequest_NoChange:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; IncrementCounter01fc_SM  ($28B9)
+; AcStateCountdown_SM  ($28B9)
 ;
 ; Called from: SubLoopG
 ;---------------------------------------------------------------------------------------------------
-IncrementCounter01fc_SM:
+AcStateCountdown_SM:
         ldaa    >AcState
         bita    #$E0
         beq     L2902
@@ -935,36 +935,36 @@ L2902:
 
 
 ;---------------------------------------------------------------------------------------------------
-; DecrementCounter04ae_SM  ($28D2)
+; UpdateAcClutchOnDelay_SM  ($28D2)
 ;
 ; Called from: SubLoopH
 ;---------------------------------------------------------------------------------------------------
-DecrementCounter04ae_SM:
+UpdateAcClutchOnDelay_SM:
         brclr   <BitFlags6a,#$02,L2910
-        ldaa    >Var_04AE
+        ldaa    >AcClutchOnDelay
         beq     L2910
         deca
-        staa    >Var_04AE
+        staa    >AcClutchOnDelay
 L2910:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CheckCoolantTempStatus_SM  ($28E0)
+; UpdateFanCoolantBand_SM  ($28E0)
 ;
 ; Called from: StoreMAPVoltsAndCalcMAPValue, TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-CheckCoolantTempStatus_SM:
+UpdateFanCoolantBand_SM:
         ldaa    <CoolantTemp
         ldy     #CoolantTempThresholdTable
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$0C
         aslb
         aby
         ldx     $00,y
         cmpa    $00,x
         bls     L292D
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         orab    #$0C
         bra     L2952
 
@@ -972,7 +972,7 @@ L292D:
         ldx     $02,y
         cmpa    $00,x
         bls     L293D
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$F3
         orab    #$08
         bra     L2952
@@ -981,16 +981,16 @@ L293D:
         ldx     $04,y
         cmpa    $00,x
         bls     L294D
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$F3
         orab    #$04
         bra     L2952
 
 L294D:
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$F3
 L2952:
-        stab    >CoolantTempStatusFlags
+        stab    >CoolingDemandFlags
         rts
 
 
@@ -1013,11 +1013,11 @@ CoolantTempThresholdTable:
         dc.w    CoolantTempThresholdE
 
 ;---------------------------------------------------------------------------------------------------
-; CheckSpeedStatus_SM  ($2945)
+; UpdateFanSpeedBand_SM  ($2945)
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-CheckSpeedStatus_SM:
+UpdateFanSpeedBand_SM:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$20
         beq     L298F
@@ -1037,7 +1037,7 @@ L2992:
         ldd     <VehicleSpeed_HB
         asld
         asld
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$03
         aslb
         aslb
@@ -1045,7 +1045,7 @@ L2992:
         ldy     $00,x
         cmpa    $00,y
         bls     L29AF
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$FC
         orab    #$02
         bra     L29C7
@@ -1054,18 +1054,18 @@ L29AF:
         ldy     $02,x
         cmpa    $00,y
         bls     L29C0
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$FC
         orab    #$01
         bra     L29C7
 
 L29C0:
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$FC
         bra     L29C7
 
 L29C7:
-        stab    >CoolantTempStatusFlags
+        stab    >CoolingDemandFlags
         rts
 
 

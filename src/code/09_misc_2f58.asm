@@ -12,7 +12,7 @@
 ;---------------------------------------------------------------------------------------------------
 ; MonitorSecondaryAir  ($2F58)
 ;
-; OBD-II monitor. Secondary air (P0411). State machine (MonSecAir_04A5, table POINTER2f3a); runs
+; OBD-II monitor. Secondary air (P0411). State machine (SecAirTestState, table POINTER2f3a); runs
 ; only with CONFIG2 bit 7 clear. Drives OutputDriverBits bit 5, which is the purge solenoid on
 ; cars without secondary air. The descriptor is disabled in both Neon images. [reviewed - data
 ; flow]
@@ -33,29 +33,29 @@ MonitorSecondaryAir:
 L2F6D:
         ldx     #LCCF0
         brclr   $00,x,#$01,L2FCC
-        ldaa    >Var_04AD
+        ldaa    >AirPumpDelayEvents
         bne     L2FCC
         brclr   <BitFlags6E,#$01,L2F88
         ldaa    >LCCF1
-        staa    >Var_04AD
+        staa    >AirPumpDelayEvents
         bclr    <BitFlags6E,#$01
         bra     L2FCC
 
 L2F88:
-        ldaa    >MonSecAir_04A5
+        ldaa    >SecAirTestState
         cmpa    #$05
         bls     L2F9D
         ldy     #$011A
         brset   $00,y,#$01,L2FB1
-        jsr     >L308A
+        jsr     >SecAirTest_CheckConditions
         bra     L2FA4
 
 L2F9D:
         cmpa    #$01
         bls     L2FA4
-        jsr     >L2FCD
+        jsr     >SecAirTest_CheckFuelSteady
 L2FA4:
-        ldab    >MonSecAir_04A5
+        ldab    >SecAirTestState
         aslb
         ldx     #POINTER2f3a
         abx
@@ -72,20 +72,20 @@ L2FB1:
         anda    #$EF
         staa    >BitFlags049E
         ldaa    #$06
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         bset    <BitFlags6E,#$01
 L2FCC:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2FCD  ($2FCD)
+; SecAirTest_CheckFuelSteady  ($2FCD)
 ;
 ; Called from: MonitorSecondaryAir
 ;---------------------------------------------------------------------------------------------------
-L2FCD:
+SecAirTest_CheckFuelSteady:
         brset   <BitFlags71,#$80,L3007               ; engine not running (stopped or cranking)
-        ldaa    >MonSecAir_04AB
+        ldaa    >SecAirTestRetries
         bne     L2FFF
         ldaa    >Timer_OffThrottleFuelEnrich
         bne     L2FFF
@@ -95,7 +95,7 @@ L2FCD:
         bne     L2FFF
         ldaa    >Factor_DecelLeanoutWhenMAPDecreasing_Temp
         bne     L2FFF
-        ldaa    >Var_01E3
+        ldaa    >AsyncFuelPulse_HB
         bne     L2FFF
         ldd     <InjectorPulsewidth_HB
         subd    >PreviousInjectorPWMaybe
@@ -108,119 +108,119 @@ L2FF9:
 
 L2FFF:
         ldaa    #$06
-        staa    >MonSecAir_04A5
-        jsr     >L308A
+        staa    >SecAirTestState
+        jsr     >SecAirTest_CheckConditions
 L3007:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3008  ($3008)
+; SecAirTest0_Start  ($3008)
 ;---------------------------------------------------------------------------------------------------
-L3008:
-        inc     >MonSecAir_04A5
+SecAirTest0_Start:
+        inc     >SecAirTestState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L300C  ($300C)
+; SecAirTest1_WaitPumpOn  ($300C)
 ;---------------------------------------------------------------------------------------------------
-L300C:
-        ldaa    >Var_01E7
+SecAirTest1_WaitPumpOn:
+        ldaa    >SecAirRunTimer
         beq     L3024
         cmpa    >LCCEE
         bhi     L3024
         ldd     #$0000
-        std     >MonSecAir_04A6
+        std     >SecAirTestTime_HB
         ldd     <InjectorPulsewidth_HB
         std     >PreviousInjectorPWMaybe
-        inc     >MonSecAir_04A5
+        inc     >SecAirTestState
 L3024:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3025  ($3025)
+; SecAirTest2_WaitLeanA  ($3025)
 ;---------------------------------------------------------------------------------------------------
-L3025:
+SecAirTest2_WaitLeanA:
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD3
         bhi     L303D
-        ldd     >MonSecAir_04A6
+        ldd     >SecAirTestTime_HB
         cpd     >LCCDD
         bhi     L3043
         addd    #$0001
-        std     >MonSecAir_04A6
+        std     >SecAirTestTime_HB
         rts
 
 L303D:
         ldaa    #$05
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         rts
 
 L3043:
-        inc     >MonSecAir_04A5
+        inc     >SecAirTestState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3047  ($3047)
+; SecAirTest3_WaitPumpOff  ($3047)
 ;---------------------------------------------------------------------------------------------------
-L3047:
+SecAirTest3_WaitPumpOff:
         ldaa    <KeyOnOrEngineRunningTime
-        cmpa    >Var_01E7
+        cmpa    >SecAirRunTimer
         bcc     L304F
         rts
 
 L304F:
-        inc     >MonSecAir_04A5
-        clr     >MonSecAir_04A6
+        inc     >SecAirTestState
+        clr     >SecAirTestTime_HB
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3056  ($3056)
+; SecAirTest4_WaitLeanB  ($3056)
 ;---------------------------------------------------------------------------------------------------
-L3056:
+SecAirTest4_WaitLeanB:
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD3
         bhi     L3074
-        ldd     >MonSecAir_04A6
+        ldd     >SecAirTestTime_HB
         cpd     >LCCDD
         bhi     L306E
         addd    #$0001
-        std     >MonSecAir_04A6
+        std     >SecAirTestTime_HB
         rts
 
 L306E:
         ldaa    #$05
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         rts
 
 L3074:
         ldx     #$0112
         bset    $00,x,#$40
         bclr    $00,x,#$80
-        clr     >MonSecAir_04A5
+        clr     >SecAirTestState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3081  ($3081)
+; SecAirTest5_Retry  ($3081)
 ;---------------------------------------------------------------------------------------------------
-L3081:
-        inc     >MonSecAir_04AB
+SecAirTest5_Retry:
+        inc     >SecAirTestRetries
         ldaa    #$06
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L308A  ($308A)
+; SecAirTest_CheckConditions  ($308A)
 ;
-; Called from: L2FCD, MonitorSecondaryAir
+; Called from: MonitorSecondaryAir, SecAirTest_CheckFuelSteady
 ;---------------------------------------------------------------------------------------------------
-L308A:
+SecAirTest_CheckConditions:
         brclr   <BitFlags65,#$10,L30C2               ; closed loop (O2 feedback in use)
         brset   <BitFlags65,#$80,L30C2               ; throttle open (off idle)
         ldaa    <VehicleSpeedScaled
@@ -229,7 +229,7 @@ L308A:
         ldaa    <EngineRpm_HB
         cmpa    >LCCD4
         bcs     L30C2
-        brset   <BitFlags_AIS,#$08,L30C2
+        brset   <BitFlags_GearSwitches,#$08,L30C2
         ldaa    <Timer_CountdownFromStartRunForAisFeedback
         bne     L30C2
         ldaa    <CoolantTemp
@@ -247,7 +247,7 @@ L30BC:
 
 L30C2:
         ldaa    #$06
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
         ldaa    >ObdMonStatus_SecondaryAir
         anda    #$FB
@@ -260,15 +260,15 @@ L30DA:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L30DB  ($30DB)
+; SecAirTest6_Begin  ($30DB)
 ;---------------------------------------------------------------------------------------------------
-L30DB:
+SecAirTest6_Begin:
         brclr   <OutputDriverBits,#$20,L30F7         ; purge on/off output (secondary air with that option)
-        inc     >MonSecAir_04A5
+        inc     >SecAirTestState
         ldd     #$0000
-        std     >MonSecAir_04A3
-        std     >MonSecAir_04A6
-        staa    >MonSecAir_04A8
+        std     >SecAirTestDelay_HB
+        std     >SecAirTestTime_HB
+        staa    >SecAirTestStepSaved
         ldaa    >DSO2NT_DS02DiagnosticCounterInit
         staa    >DiagCounter_DSO2SensorDiagnostics
         bclr    <IPL2,#$10
@@ -277,25 +277,25 @@ L30F7:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L30F8  ($30F8)
+; SecAirTest7_Delay  ($30F8)
 ;---------------------------------------------------------------------------------------------------
-L30F8:
-        ldx     >MonSecAir_04A3
+SecAirTest7_Delay:
+        ldx     >SecAirTestDelay_HB
         cpx     >LCCD5
         beq     L3105
         inx
-        stx     >MonSecAir_04A3
+        stx     >SecAirTestDelay_HB
         rts
 
 L3105:
-        inc     >MonSecAir_04A5
+        inc     >SecAirTestState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3109  ($3109)
+; SecAirTest8_SetTrim  ($3109)
 ;---------------------------------------------------------------------------------------------------
-L3109:
+SecAirTest8_SetTrim:
         ldaa    >ObdMonStatus_SecondaryAir
         oraa    #$04
         staa    >ObdMonStatus_SecondaryAir
@@ -311,53 +311,53 @@ L311F:
         ldaa    #$80
 L3121:
         staa    >DiagCounter_DSO2SensorSigned
-        ldaa    >MonSecAir_04A8
+        ldaa    >SecAirTestStepSaved
         beq     L3132
-        staa    >MonSecAir_04A2
+        staa    >SecAirTestStep
         inca
-        staa    >MonSecAir_04A1
+        staa    >SecAirTestTries
         bra     L313E
 
 L3132:
         ldaa    >LCCEC
-        staa    >MonSecAir_04A2
+        staa    >SecAirTestStep
         ldaa    >LCCED
-        staa    >MonSecAir_04A1
+        staa    >SecAirTestTries
 L313E:
-        inc     >MonSecAir_04A5
+        inc     >SecAirTestState
         ldd     #$0000
-        std     >MonSecAir_04A3
+        std     >SecAirTestDelay_HB
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3148  ($3148)
+; SecAirTest9_Delay  ($3148)
 ;---------------------------------------------------------------------------------------------------
-L3148:
-        ldx     >MonSecAir_04A3
+SecAirTest9_Delay:
+        ldx     >SecAirTestDelay_HB
         cpx     >LCCD7
         bcc     L3155
         inx
-        stx     >MonSecAir_04A3
+        stx     >SecAirTestDelay_HB
         rts
 
 L3155:
-        inc     >MonSecAir_04A5
+        inc     >SecAirTestState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3159  ($3159)
+; SecAirTest10_WaitRich  ($3159)
 ;---------------------------------------------------------------------------------------------------
-L3159:
+SecAirTest10_WaitRich:
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD2
         bls     L317E
-        ldd     >MonSecAir_04A6
+        ldd     >SecAirTestTime_HB
         cpd     >LCCDB
         bhi     L3182
         addd    #$0001
-        std     >MonSecAir_04A6
+        std     >SecAirTestTime_HB
         ldaa    >DiagCounter_DSO2SensorSigned
         staa    <Counter_O2SensorFeedbackCount_Signed
         ldaa    >BitFlags049E
@@ -366,56 +366,56 @@ L3159:
         rts
 
 L317E:
-        inc     >MonSecAir_04A5
+        inc     >SecAirTestState
         rts
 
 L3182:
         ldaa    #$0D
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         ldd     #$0000
-        std     >MonSecAir_04A3
+        std     >SecAirTestDelay_HB
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L318E  ($318E)
+; SecAirTest11_NextStep  ($318E)
 ;---------------------------------------------------------------------------------------------------
-L318E:
+SecAirTest11_NextStep:
         bset    <IPL2,#$10
-        ldaa    >MonSecAir_04A2
+        ldaa    >SecAirTestStep
         inca
-        staa    >MonSecAir_04A2
-        staa    >MonSecAir_04A8
-        ldaa    >MonSecAir_04A1
+        staa    >SecAirTestStep
+        staa    >SecAirTestStepSaved
+        ldaa    >SecAirTestTries
         adda    #$01
-        staa    >MonSecAir_04A1
+        staa    >SecAirTestTries
         cmpa    >LCCEF
         bcs     L31AB
         jmp     >L3263
 
 L31AB:
-        inc     >MonSecAir_04A5
+        inc     >SecAirTestState
         ldd     #$0000
-        std     >MonSecAir_04A6
-        std     >MonSecAir_04A3
+        std     >SecAirTestTime_HB
+        std     >SecAirTestDelay_HB
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L31B8  ($31B8)
+; SecAirTest12_HoldRich  ($31B8)
 ;---------------------------------------------------------------------------------------------------
-L31B8:
-        ldx     >MonSecAir_04A3
+SecAirTest12_HoldRich:
+        ldx     >SecAirTestDelay_HB
         cpx     >LCCD7
         bcc     L31D8
         inx
-        stx     >MonSecAir_04A3
+        stx     >SecAirTestDelay_HB
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD2
         bls     L31D7
         bclr    <IPL2,#$10
         ldd     >LCCD7
-        std     >MonSecAir_04A3
+        std     >SecAirTestDelay_HB
         bra     L31D8
 
 L31D7:
@@ -425,11 +425,11 @@ L31D8:
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD2
         bls     L31FD
-        ldd     >MonSecAir_04A6
+        ldd     >SecAirTestTime_HB
         cpd     >LCCF8
         bhi     L3203
         addd    #$0001
-        std     >MonSecAir_04A6
+        std     >SecAirTestTime_HB
         ldaa    >DiagCounter_DSO2SensorSigned
         staa    <Counter_O2SensorFeedbackCount_Signed
         ldaa    >BitFlags049E
@@ -439,41 +439,41 @@ L31D8:
 
 L31FD:
         ldaa    #$0B
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         rts
 
 L3203:
         ldaa    #$0A
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3209  ($3209)
+; SecAirTest13_PumpOnWaitLean  ($3209)
 ;---------------------------------------------------------------------------------------------------
-L3209:
+SecAirTest13_PumpOnWaitLean:
         bclr    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD3
         bcs     L3221
-        ldx     >MonSecAir_04A3
+        ldx     >SecAirTestDelay_HB
         cpx     >LCCD9
         bcc     L3231
         inx
-        stx     >MonSecAir_04A3
+        stx     >SecAirTestDelay_HB
         rts
 
 L3221:
-        inc     >MonSecAir_04A5
-        clr     >MonSecAir_04A6
+        inc     >SecAirTestState
+        clr     >SecAirTestTime_HB
         ldaa    >BitFlags049E
         anda    #$EF
         staa    >BitFlags049E
-        bra     L3241
+        bra     SecAirTest14_Pass
 
 L3231:
-        inc     >MonSecAir_04A5
-        clr     >MonSecAir_04A6
+        inc     >SecAirTestState
+        clr     >SecAirTestTime_HB
         ldaa    >BitFlags049E
         anda    #$EF
         staa    >BitFlags049E
@@ -481,37 +481,37 @@ L3231:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3241  ($3241)
+; SecAirTest14_Pass  ($3241)
 ;---------------------------------------------------------------------------------------------------
-L3241:
+SecAirTest14_Pass:
         ldx     #$0112
         bclr    $00,x,#$80
         bset    $00,x,#$40
         bclr    <IPL2,#$10
-        clr     >MonSecAir_04AB
-        clr     >MonSecAir_0149
+        clr     >SecAirTestRetries
+        clr     >SecAirFaultPasses
         bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
         bclr    $00,x,#$04
         clra
-        staa    >MonSecAir_04A8
+        staa    >SecAirTestStepSaved
         ldaa    #$06
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         rts
 
 L3263:
-        inc     >MonSecAir_04AB
-        ldaa    >MonSecAir_04AB
+        inc     >SecAirTestRetries
+        ldaa    >SecAirTestRetries
         cmpa    >LCCF2
         bcs     L32A0
         ldx     #$0112
         bset    $00,x,#$08
         bset    $00,x,#$40
         bclr    <IPL2,#$10
-        ldaa    >MonSecAir_0149
+        ldaa    >SecAirFaultPasses
         cmpa    >LCCF3
         bcc     L328B
         inca
-        staa    >MonSecAir_0149
+        staa    >SecAirFaultPasses
         bclr    $00,x,#$80
         bra     L32A0
 
@@ -523,12 +523,12 @@ L328B:
         bita    #$02
         bne     L32A0
         bclr    $00,x,#$80
-        clr     >MonSecAir_0149
+        clr     >SecAirFaultPasses
 L32A0:
         ldaa    #$06
-        staa    >MonSecAir_04A5
+        staa    >SecAirTestState
         clra
-        staa    >MonSecAir_04A8
+        staa    >SecAirTestStepSaved
         bclr    $00,x,#$04
         bset    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
         rts

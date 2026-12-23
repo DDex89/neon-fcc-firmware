@@ -67,7 +67,7 @@ L1A58:
 L1A65:
         bclr    <SyncFlags74,#$20
 L1A68:
-        jsr     >L525F
+        jsr     >SerialOutputZero
 L1A6B:
         clra
         staa    <DRBPointer1

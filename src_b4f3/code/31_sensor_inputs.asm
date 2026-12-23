@@ -124,7 +124,7 @@ LE28F:
 ; A/D of multiplexer input 11: the ambient / battery temperature sensor. [reviewed]
 ;
 ; Stores ADR1/ADR2 in AnalogMux11_AN4 and the byte after it. The conversion to AmbientAirTemp and
-; BatteryTemp (table TMPAMB) is done in SomethingWithAmbientSensor_SM.
+; BatteryTemp (table TMPAMB) is done in UpdateBatteryAndAmbientTemp_SM.
 ;
 ; Called from: StoreMAPVoltsAndCalcMAPValue, TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
@@ -144,11 +144,11 @@ LE2AB:
         cli
 
 ;---------------------------------------------------------------------------------------------------
-; SomethingWithAmbientSensor_SM  ($E2B7)
+; UpdateBatteryAndAmbientTemp_SM  ($E2B7)
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-SomethingWithAmbientSensor_SM:
+UpdateBatteryAndAmbientTemp_SM:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$20
         bne     LE2E0

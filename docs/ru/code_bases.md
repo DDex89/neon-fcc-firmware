@@ -76,7 +76,7 @@ $D4E9, а в B4CC — по $D4E3), поэтому таблицы нельзя к
 | `DetermineIndividualInjectorTrims_MM` | MainSubLoop | Индивидуальные коррекции топлива по цилиндрам |
 | `CalculateVariableRevLimit_MM` | MainSubLoop | Переменный ограничитель оборотов; `VariableRevLimit` остаётся $FF после сброса, работают только постоянные ограничители |
 | `CheckIfCheckEngineLightShouldBeOn_A_MM`, `_B_MM` | MainSubLoop | Логика лампы зарядки (`OutputBits2` бит 4); несмотря на название, это не MIL. Бит ещё трогают только код вентилятора (при бите 6 CONFIG2) и тесты DRB |
-| `EmmissionMaintenanceRemider1_MM` | MainSubLoop | Запись напоминания о ТО систем снижения токсичности в EEPROM, код 62 |
+| `OdometerInitAndEmrCheck_MM` | MainSubLoop | Запись напоминания о ТО систем снижения токсичности в EEPROM, код 62 |
 | `VerifyOperationOfDownstreamO2Sensor_MM` | MainSubLoop | Проверка заднего датчика O2 (код 21) |
 | `DecrementDSO2SensorDiagnosticCounter_MM` | MainSubLoop | Диагностический счётчик заднего O2 |
 | `VerifyOperationOfAmbientTempSensor_MM` | MainSubLoop | Проверка достоверности датчиков температуры воздуха при включении зажигания (код 23) |

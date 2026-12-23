@@ -21,7 +21,7 @@ Disables interrupts, puts the stack at $04FF and programs the 68HC11 system regi
 BPROT (EEPROM unprotected), PACTL, HPRIO, OC1M, TCTL1/TCTL2 (output-compare pin actions and input
 capture edges) and CFORC.
 
-RESET sums retained RAM with CountRamValuesFrom05to38 and compares BYTE03/04. A match generates marker $AAA5 and selects warm retention; otherwise cold defaults are loaded. $AAA5 is not a valid sum (maximum $7F80). Trap recovery tests the existing marker separately.
+RESET sums retained RAM with CountRamValuesFrom05to38 and compares RetainedRamSum_HB/LB. A match generates marker $AAA5 and selects warm retention; otherwise cold defaults are loaded. $AAA5 is not a valid sum (maximum $7F80). Trap recovery tests the existing marker separately.
 
 Next it initialises the external I/O device at $0400 from the (offset, value) table that follows
 the code, sets up the SCI/SPI pins on port D, kicks the COP watchdog, starts the first A/D
@@ -54,7 +54,7 @@ Output compare 2 interrupt trap (cause code $40). OC2 is used as an output, not 
 ## 8D9B Trap_IRQ
 Common trap handler; the IRQ pin itself enters here with cause code $80. [reviewed]
 
-ORs the cause into BYTE00. TSX sets X=SP+1; LDD 08,X reads the saved PCL and adjacent byte, not full PC, for a standard 9-byte interrupt frame. COP/clock reset entries have no ordinary interrupt frame. Resets SP and enters common init; warm retention requires existing BYTE03=$AAA5, without computing the checksum. The crank sensor is handled by Isr_TIC1_CrankEvent.
+ORs the cause into TrapCause. TSX sets X=SP+1; LDD 08,X reads the saved PCL and adjacent byte, not full PC, for a standard 9-byte interrupt frame. COP/clock reset entries have no ordinary interrupt frame. Resets SP and enters common init; warm retention requires existing RetainedRamSum_HB=$AAA5, without computing the checksum. The crank sensor is handled by Isr_TIC1_CrankEvent.
 
 ## 1219 Isr_TOC1_Periodic
 Output compare 1 interrupt: periodic tick every $03B9 timer counts (about 1.9 ms). [reviewed]
@@ -144,27 +144,27 @@ source).
 ## 93A1 SubLoopA
 Sub-loop A of the round-robin scheduler, requested every 21.5 ms (at most one sub-loop per main-loop pass). [reviewed]
 
-Calls ResetCOPTimer, PrepareCCDDataForXmit_MM_1, CODEe74f_MM, Set_ErrorBits_20_MM, DecrementCounter048D_SM (B559, B4F3, B4C2 add CheckErrorMaskingAndSetCodes_MM).
+Calls ResetCOPTimer, PrepareCCDDataForXmit_MM_1, DebounceAcAndPowerSteeringSwitches_SM, CheckParkNeutralSwitch_MM, UpdateIsoSessionTimer_SM (B559, B4F3, B4C2 add CheckErrorMaskingAndSetCodes_MM).
 
 ## 93B1 SubLoopB
 Sub-loop B of the round-robin scheduler, requested every 43 ms (at most one sub-loop per main-loop pass). [reviewed]
 
-Calls ResetCOPTimer, IncrementDeltaRPMCounter_SM, LookupValueFor0476_SM, CODE8059_MM, CalculateAverageKnockVolts_SM.
+Calls ResetCOPTimer, IncrementDeltaRPMCounter_SM, LookupValueFor0476_SM, CheckCamCrankAlignment_SM, CalculateAverageKnockVolts_SM.
 
 ## 93C1 SubLoopC
 Sub-loop C of the round-robin scheduler, requested every 86 ms (at most one sub-loop per main-loop pass). [reviewed]
 
-Calls ResetCOPTimer, CalculateMaxRPMxMaxMAPFraction_MM, CODE600e_SM, coolant and charge temperature A/D and limp-in, Set_ErrorBits_16_MM, IncrementOrClearDiagFaultCounter_SM, and Set_ErrorBits_3_MM when CONFIG2 bit 5 is set (B559, B4F3, B4C2 add the MAP and knock signal checks).
+Calls ResetCOPTimer, CalculateMaxRPMxMaxMAPFraction_MM, CheckHighAsdVoltsCondition_SM, coolant and charge temperature A/D and limp-in, Set_ErrorBits_16_MM, IncrementOrClearDiagFaultCounter_SM, and CheckTcmMessages_MM when CONFIG2 bit 5 is set (B559, B4F3, B4C2 add the MAP and knock signal checks).
 
 ## 93E4 SubLoopD
 Sub-loop D of the round-robin scheduler, requested every 172 ms (at most one sub-loop per main-loop pass). [reviewed]
 
-Calls ResetCOPTimer, Load05Into0167_SM, IncrementCounter0483_MM, IncrementBatteryVoltsOKCounter_MM.
+Calls ResetCOPTimer, Load05Into0167_SM, DrbOverrideTimeout_MM, IncrementBatteryVoltsOKCounter_MM.
 
 ## 93F1 SubLoopE
 Sub-loop E of the round-robin scheduler, requested every 344 ms (at most one sub-loop per main-loop pass). [reviewed]
 
-Calls ResetCOPTimer and LACBD.
+Calls ResetCOPTimer and CoilDwellDecay_SM.
 
 ## 93F8 TempSensorSubLoop_F
 Sub-loop F of the round-robin scheduler, requested every 0.69 s (at most one sub-loop per main-loop pass). [reviewed]
@@ -174,7 +174,7 @@ Calls ResetCOPTimer, the coolant, charge and ambient temperature filters and che
 ## 9429 SubLoopG
 Sub-loop G of the round-robin scheduler, requested every 1.38 s (at most one sub-loop per main-loop pass). [reviewed]
 
-Calls ResetCOPTimer, the purge on/off logic at $B290, two counters and the ASD voltage processing CODE7242_SM.
+Calls ResetCOPTimer, the purge on/off logic at $B290, two counters and the ASD voltage processing FilterAsdVolts_SM.
 
 ## 9439 SubLoopH
 Sub-loop H of the round-robin scheduler, requested every 2.75 s (at most one sub-loop per main-loop pass). [reviewed]
@@ -298,7 +298,7 @@ decaying start pulse width (InjectorPulsewidth_HB minus Factor_StartFuelDecayInt
 When the decaying start pulse falls below the running value the flag is cleared and only running fuel
 remains. Falls through into IncludeInjectorLatency.
 
-## 689B TweakInjectorPW
+## 689B DebugMode_InjectorOverride
 Diagnostic override of the injector pulse width. [reviewed]
 
 If calibration byte $D03E is non-zero and DebugRAM bit 2 is set (through the diagnostic link), the
@@ -326,7 +326,7 @@ the offset of the cell's (rich kick, lean kick) pair in PRIRMP or SECRMP.
 Selects the adaptive memory cell for the current operating point. [reviewed]
 
 - Closed throttle and RPM below target idle + IDLOFS (+ HYTRPM hysteresis when already in an idle
-  cell): idle cell 12, or cell 13 when BitFlags_AIS bit 3 is set (a second idle load state).
+  cell): idle cell 12, or cell 13 when BitFlags_GearSwitches bit 3 is set (a second idle load state).
 - Otherwise: six MAP bands separated by MP1..MP5 (hysteresis DLTMAP) times two RPM bands separated by
   R1 (hysteresis DLTRPM) give cells 0-11.
 When the cell changes, BitFlags37 bit 7 is set so the controller restarts its averaging.
@@ -334,7 +334,7 @@ When the cell changes, BitFlags37 bit 7 is set so the controller restarts its av
 ## A74B CalculateSparkAdvance_MM
 Spark advance calculation (main loop). [reviewed]
 
-Every fourth main-loop pass it counts down AdvanceDownCounter_A. Then BitFlags65 bit 7 (throttle
+Every fourth main-loop pass it counts down GearChangeHoldTimer. Then BitFlags65 bit 7 (throttle
 open / off idle - the same flag that selects the idle O2 cell) chooses the path:
 - **off idle:** a temperature/charge correction is built first: BASADV (coolant temperature x
   MAPMOD) plus BASMAP x BASRPM plus BASMAP x BASCHG (charge-air temperature), saturated to a signed
@@ -533,7 +533,7 @@ The sum saturates at $FFFF. Used to apply fuel modifiers as a fraction or as an 
 ## FBD5 ResetCOPTimer
 Kicks both watchdogs. [reviewed]
 
-Pulls IODev_0409 bit 4 low for a short delay (the external heartbeat), writes $55, $AA to COPRST
+Pulls IODev_SwitchesAndWatchdog bit 4 low for a short delay (the external heartbeat), writes $55, $AA to COPRST
 (the 68HC11 COP) and sets bit 4 again. Every sub-loop starts with it.
 
 ## E229 A2DAndStoreBatteryVolts_MM
@@ -620,11 +620,11 @@ docs/en/diagnostics.md.
 Stores an OBD-II freeze frame for fault A at $011E-$0126 if its priority B is higher than the stored one. [reviewed]
 
 Saves the fault index, $043B, MaxRPMxMaxMAPFraction (load), CoolantTempUnfiltered, the O2 feedback
-counter (short-term trim), ValueFromAdaptiveMemory (long-term trim), $0219, EngineRpm_HB and
+counter (short-term trim), FuelTrimSum (long-term trim), $0219, EngineRpm_HB and
 VehicleSpeed_HB. The priority is kept in ISO_ErrBitStatus. EraseErorrCodes clears the frame.
 
 ## 9449 MonitorO2HeaterUp
-OBD-II monitor. Upstream O2 heater (P0135). The test itself runs after key-off in ShutDownSubroutineA; this routine only disables the monitor (status bit 7) while related faults are stored and the MIL is on. [reviewed - data flow]
+OBD-II monitor. Upstream O2 heater (P0135). The test itself runs after key-off in KeyOffO2HeaterTest; this routine only disables the monitor (status bit 7) while related faults are stored and the MIL is on. [reviewed - data flow]
 
 Status byte ObdMonStatus_O2HeaterUp: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
 
@@ -639,7 +639,7 @@ OBD-II monitor. Upstream O2 response (P0133). Enabled after a time at speed (LCC
 Status byte ObdMonStatus_O2Response: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
 
 ## 2F58 MonitorSecondaryAir
-OBD-II monitor. Secondary air (P0411). State machine (MonSecAir_04A5, table POINTER2f3a); runs only with CONFIG2 bit 7 clear. Drives OutputDriverBits bit 5, which is the purge solenoid on cars without secondary air. The descriptor is disabled in both Neon images. [reviewed - data flow]
+OBD-II monitor. Secondary air (P0411). State machine (SecAirTestState, table POINTER2f3a); runs only with CONFIG2 bit 7 clear. Drives OutputDriverBits bit 5, which is the purge solenoid on cars without secondary air. The descriptor is disabled in both Neon images. [reviewed - data flow]
 
 Status byte ObdMonStatus_SecondaryAir: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
 
@@ -704,7 +704,7 @@ State 0, key on with the engine stopped: holds BYTEc580 + CALPOS (with BaroAISCo
 State 1, cranking / start: AISTRT (coolant temperature) + CALPOS with baro compensation; hands over to the running states through SelectAisStateA when the motor has reached its target. [reviewed - data flow]
 
 ## 35FE AisState4_ThrottleOpen
-State 4, throttle open: position from CalculateAISPosition3 (speed MPHPOS, RPM RPMPOS, 3D table, cold CLDPOS, throttle THRPOS). [reviewed - data flow]
+State 4, throttle open: position from CalculateAisOpenThrottlePosition (speed MPHPOS, RPM RPMPOS, 3D table, cold CLDPOS, throttle THRPOS). [reviewed - data flow]
 
 ## 3864 AisState5_ClosedThrottle
 State 5, throttle closed: closed-loop idle speed control (CalculateAisPosition1), A/C compensation, decel fuel cut decision, load steps. [reviewed - data flow]
@@ -734,20 +734,20 @@ and RPM is above TABLEc681(TPS), otherwise 12.
 ## 41C4 SelectAisStateB
 Same as SelectAisStateA, but picks from the set 4-6. [reviewed]
 
-The running state routines call A when AisLoadFlagsA equals AisLoadFlagsB and B when they
+The running state routines call A when AisLoadFlagsRequested equals AisLoadFlagsApplied and B when they
 differ.
 
 ## 41F6 AdjustAISPosition_A
 Applies one AIS load-step record (X): adds the step returned by the record's getter. [reviewed]
 
 Record (10 bytes, eight of them at $37DE-$382D): +0 value that A must match, +1 mask of
-AisLoadFlagsA|B bits that block the step, +2 mask of bits that must already be set, +3 bits to
-set in AisLoadFlagsA, +4 getter routine (returns the step in A, $382E-$3863), +6 calibration byte
+AisLoadFlagsRequested|B bits that block the step, +2 mask of bits that must already be set, +3 bits to
+set in AisLoadFlagsRequested, +4 getter routine (returns the step in A, $382E-$3863), +6 calibration byte
 added to the scaled position, +8 RAM result (always $01C8). The step is added to
 DesiredNewAisPosition, limited by AISHLM. Returns carry set when the record applied.
 
 ## 4241 AdjustAISPosition_B
-Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA. [reviewed]
+Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsRequested. [reviewed]
 
 ## 3F15 Dead_3F15
 Lone RTS just before AisState14_SpeedControl; nothing references it (dead). [reviewed]
@@ -779,7 +779,7 @@ bit 2 unless one of the O2 heater monitors is active.
 ## 16B7 LinkSendFrameC
 Third long frame type: header LinkFrameCHeader, data LinkFrameCData1/2; reply into LinkFrameCReply1/2. [reviewed]
 
-Requested by LinkRequestFlags bit 5 (set in CODE1265). Purpose not decoded.
+Requested by LinkRequestFlags bit 5 (set in LinkSendInitFrame). Purpose not decoded.
 
 ## 1961 LinkError
 Error exit of the link exchange: flushes the SPI, raises PD5 and counts LinkRetryCount down. [reviewed]
@@ -806,25 +806,25 @@ TOC1 tick sends the frame. Message list: docs/en/ccd_and_link.md.
 ## 4602 PrepareCCDDataForXmit_MM_2
 Handles a received CCD message: calls CCDDataStream_2[CcdRxId & $0F]. [reviewed]
 
-Handlers exist for low nibbles 1 (CcdRx_1), 4 (CcdRx_4) and 8 (CcdRx_8). Afterwards, if the
+Handlers exist for low nibbles 1 (CcdRx1_TheftAlarm), 4 (CcdRx4_TcmLoad) and 8 (CcdRx8_TcmGear). Afterwards, if the
 theft alarm is not disabled (CONFIG bit 2), it runs CCD_HandleAlarm.
 
-## 4703 CcdRx_1
+## 4703 CcdRx1_TheftAlarm
 Received CCD message with ID low nibble 1: sets CCDFlags5 bit 6 (and CCDFlags4 bit 4 unless CCDFlags6 bit 7). Used by the theft alarm logic. [reviewed]
 
-## 4710 CcdRx_4
-Received CCD message with ID low nibble 4: stores data byte 1 in CcdRxValueA and restarts the CCD time-out (CcdRxTimeout). [reviewed]
+## 4710 CcdRx4_TcmLoad
+Received CCD message with ID low nibble 4: stores data byte 1 in TcmLoadByte and restarts the CCD time-out (TcmMessageTimeout). [reviewed]
 
-Set_ErrorBits_3_MM counts CcdRxTimeout up; at $75 it reports code 66 (no CCD messages).
+CheckTcmMessages_MM counts TcmMessageTimeout up; at $75 it reports code 66 (no CCD messages).
 
-## 4728 CcdRx_8
-Received CCD message with ID low nibble 8: stores data byte 1 in CcdRxValueB. [reviewed]
+## 4728 CcdRx8_TcmGear
+Received CCD message with ID low nibble 8: stores data byte 1 in TcmGearByte. [reviewed]
 
 ## 4629 CCD_HandleAlarm
 Vehicle theft alarm logic over CCD, kept in EEPROM4 bits 0-1. [reviewed - data flow]
 
 Runs only when the alarm is not disabled by CONFIG bit 2. Counts in CCDFlags6 and arms or disarms
-using the messages handled by CcdRx_1.
+using the messages handled by CcdRx1_TheftAlarm.
 
 ## 476E CCD_EngineRPM
 CCD message $E4: EngineRpm_HB, MapValue. [reviewed]
@@ -891,7 +891,7 @@ Service 1 PID $05: coolant temperature (CoolantTempUnfiltered - $58). [reviewed]
 Service 1 PID $06: short-term fuel trim from the O2 feedback counter. [reviewed]
 
 ## 2261 ObdPid07_LongTermTrim
-Service 1 PID $07: long-term fuel trim (ValueFromAdaptiveMemory). [reviewed]
+Service 1 PID $07: long-term fuel trim (FuelTrimSum). [reviewed]
 
 ## 2273 ObdPid0B_Map
 Service 1 PID $0B: MAP ($0219 × $69 / 256). [reviewed]
@@ -956,7 +956,7 @@ Status bit 3 = failed this trip. First failure: sets status bit 4 (pending) and 
 frame with priority 1 (2 for the misfire / fuel system records). A failure while pending (or a
 one-trip monitor, mask bit 6): sets ObdStatusFlags bit 7 (MIL), status bit 5 (confirmed),
 clears WarmupCycleCount, stores LastEmissionFault, captures a freeze frame with priority 3 (4)
-and calls ThrowNonCriticalError with the record's descriptor. A pass goes to LEC18 (pass /
+and calls ThrowNonCriticalError with the record's descriptor. A pass goes to ObdCountGoodTrip (pass /
 healing).
 
 ## ED24 ObdMisfireMilLogic
@@ -997,11 +997,11 @@ Stores the current RPM, MAP and closed-loop state in the similar-conditions reco
 ## 97D9 O2LoadTestSample
 Samples both O2 sensors twice for the after-key-off O2 heater test: once with OutputBits2 bit 3 set and once with it cleared, waiting for the companion chip to confirm through LinkInputWordHi bit 3. [reviewed]
 
-Results: upstream in Temp1/Temp0, downstream in Temp3/Temp2, battery volts in Shutdown_010C.
+Results: upstream in Temp1/Temp0, downstream in Temp3/Temp2, battery volts in HeaterTestBatteryVolts.
 Bit 3 most likely switches a load onto the sensor lines; a hot sensor has a low internal
 resistance and moves less under load.
 
-## 947B ShutDownSubroutineA
+## 947B KeyOffO2HeaterTest
 After-key-off sequence, including the O2 heater test. [reviewed - data flow]
 
 Holds the controller powered (OutputBits2 bit 0, confirmed by LinkInputWordHi bit 0), turns the
@@ -1016,17 +1016,17 @@ Charge-warning lamp control when CONFIG2 bit 5 is clear (OutputBits2 bit 4). [re
 
 Despite the original name this drives the charge lamp, not the MIL. The lamp output follows
 KeyOnOrEngineRunningTime, BitFlags71 bit 7 (engine not running) and the charging fault flags (IPL2 bit 7,
-SystemStatusFlag_4b6 bit 0). Not called in B4CC; B559, B4F3 and B4C2 call it from MainSubLoop.
+SystemStatusFlags bit 0). Not called in B4CC; B559, B4F3 and B4C2 call it from MainSubLoop.
 
 ## 5DB7 CheckIfCheckEngineLightShouldBeOn_B_MM
 Charge-warning lamp control when CONFIG2 bit 5 is set (OutputBits2 bit 4). [reviewed]
 
 Same job as the A routine for the other configuration: a start-up phase (also switching
 LinkReg48Data bit 4) that ends when KeyOnOrEngineRunningTime or engine speed passes a fixed limit
-(BitFlags6D bit 1 marks the end), then the lamp follows the charging fault flags (IPL2 bit 7, SystemStatusFlag_4b6 bit 0). Not called in B4CC; B559, B4F3 and B4C2 call it from
+(BitFlags6D bit 1 marks the end), then the lamp follows the charging fault flags (IPL2 bit 7, SystemStatusFlags bit 0). Not called in B4CC; B559, B4F3 and B4C2 call it from
 MainSubLoop.
 
-## 68BE EmmissionMaintenanceRemider1_MM
+## 68BE OdometerInitAndEmrCheck_MM
 Emission maintenance reminder (EMR): keeps a mileage record in the internal EEPROM. [reviewed]
 
 Works through the EEPROM words from EEPROM1 up to EEPROM3 (with $5AA5 as a validity mark), finds the
@@ -1061,7 +1061,7 @@ for LCCCB x LCCCA counts it reports the fault. Not called in B4CC; B559, B4F3 an
 ## 6180 CheckErrorMaskingAndSetCodes_MM
 Torque converter clutch system monitor (code 37, P0740, descriptor $D983). [reviewed]
 
-Filters ScaledDistPWForCruiseControl (FaultMask_01D2) and TPS (FaultMask_01D6) with LCDB5 / LCDB6. It
+Filters SpeedToRpmRatio (TccRatioFiltered_HB) and TPS (TccTpsFiltered_HB) with LCDB5 / LCDB6. It
 only runs for the configuration with CONFIG bit 5 set, with no fault 11, 15, 24, 37 or 54 maturing, no
 related IPL fault bits and battery voltage above LCDBD. While the TCC solenoid is on (OutputBits2 bit 5)
 and the car is above LCDB9, it watches the filtered value against the throttle (above MINTHR + LCDB3):
@@ -1073,7 +1073,7 @@ MAP sensor rationality check against TPS (fault code 24, the ErrBytes_CODE24_b d
 
 At low rpm and speed with MAP close to baro (engine not pulling vacuum) and the throttle between
 LE004 and THRHIG, or at higher rpm and speed with high vacuum and the throttle above THRLOW, it
-reports the fault, and clears it again after Var_04A0 good passes. Not called in B4CC; B559 calls it
+reports the fault, and clears it again after BaroFaultHealTimer good passes. Not called in B4CC; B559 calls it
 from SubLoopC.
 
 ## 64B9 IncrementOrClearKnockDiagCounter_SM
@@ -1108,12 +1108,12 @@ While the engine is not running it loads the AM timer from AMTPSW(coolant) and t
 timer CLTIME from coolant temperature, clears BitFlags65 bit 5 and sets FuelSystemStatus to 1 (open
 loop).
 
-## 7242 CODE7242_SM
+## 7242 FilterAsdVolts_SM
 ASD supply voltage processing. [reviewed]
 
 Converts AsdOutputVolts and BatteryVolts through TABLEce82 and TABLEce95, combines them and filters
-the result into AsdVolts_000B with weight LCE94 (with a start-up delay Var_0218). Sets
-SystemStatusFlag_4b6 bit 5 above LCEA3 and clears it below LCEA4. Runs in SubLoopG.
+the result into AsdVoltsFiltered with weight LCE94 (with a start-up delay AsdVoltsCheckDelay). Sets
+SystemStatusFlags bit 5 above LCEA3 and clears it below LCEA4. Runs in SubLoopG.
 
 ## 784D DealWithSpecialIdle_SetBasicTiming_MM
 Open-loop enrichment for the DRB set-up modes at closed throttle. [reviewed]
@@ -1136,7 +1136,7 @@ set, it calculates the scatter unless IPL1 bits 7 or 5 are set.
 AdaptiveRetardIndex -= ARSUBC, not below zero (the adaptive knock retard decays). Runs in SubLoopH. [reviewed]
 
 ## AFAB LookupValueFor0476_SM
-Threshold Var_0476 for the per-event RPM and MAP change checks in CrankMapRpmUpdate. [reviewed]
+Threshold MisfireRpmDropLimit for the per-event RPM and MAP change checks in CrankMapRpmUpdate. [reviewed]
 
 In a light-load window (speed below LCC6F, rpm between LCC6C and LCC6D, MAP below LCC6E, coolant
 above LCC72) it is the constant LCC71; otherwise the 3D table TABLEcc18 with rpm and MAP coordinates
@@ -1165,7 +1165,7 @@ AsdOutputVolts and ADR2 in the byte after it.
 A/D of multiplexer input 11: the ambient / battery temperature sensor. [reviewed]
 
 Stores ADR1/ADR2 in AnalogMux11_AN4 and the byte after it. The conversion to AmbientAirTemp and
-BatteryTemp (table TMPAMB) is done in SomethingWithAmbientSensor_SM.
+BatteryTemp (table TMPAMB) is done in UpdateBatteryAndAmbientTemp_SM.
 
 ## E37E UseDefaultCoolantTempLimpIn_MM
 Coolant sensor out-of-range fault and limp-in value (code 22). [reviewed]
@@ -1211,11 +1211,11 @@ two or more timer overflows pass between cam pulses the engine has stopped: it s
 Key-off shutdown sequence. [reviewed]
 
 While SwitchPortAccessReg1 bit 6 is clear it only resets CountdownTimerFromKeyOn. Once it is set the
-countdown runs (from $17, or $09 when the engine is turning); at zero it runs ShutDownSubroutineA
+countdown runs (from $17, or $09 when the engine is turning); at zero it runs KeyOffO2HeaterTest
 (the key-off tests), the ROM checksum, waits for $0400 bit 6, sets the coil outputs to a safe state,
 releases the power hold and then only kicks the COP until the supply drops.
 
-## 8D0A L8D0A
+## 8D0A NextCylinderMask
 Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderClearMasks. [reviewed]
 
 The table at $8D04 holds the bytes FE FD FB F7 FE FD: the callers AND InjCylinderMask with the byte

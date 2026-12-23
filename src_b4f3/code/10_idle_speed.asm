@@ -25,7 +25,7 @@ CalculateTargetIdleSpeed_MM:
         cmpa    >LC5D1
         bcc     L32EF
         brclr   <BitFlags68,#$04,L32F1
-        clr     >IdleTarget_01CB
+        clr     >TimeSincePowerSteeringLoad
 L32EF:
         bra     L336E
 
@@ -36,7 +36,7 @@ L32F1:
         cmpa    #$01
         bne     L3303
 L32FE:
-        clr     >IdleTarget_01CA
+        clr     >TimeSinceAcOff
         bra     L336E
 
 L3303:
@@ -55,14 +55,14 @@ L3314:
         bra     L3306
 
 L331D:
-        ldab    >IdleTarget_01CA
+        ldab    >TimeSinceAcOff
         cmpb    >LC5D4
         bcs     L336E
-        ldab    >IdleTarget_01CB
+        ldab    >TimeSincePowerSteeringLoad
         cmpb    >LC5D5
         bcs     L336E
         ldaa    >LC5E8
-        brset   <BitFlags_AIS,#$08,L3337
+        brset   <BitFlags_GearSwitches,#$08,L3337
         ldaa    >LC5E9
 L3337:
         adda    #$06
@@ -70,7 +70,7 @@ L3337:
         lsra
         cmpa    <EngineRpm_HB
         bls     L334C
-        ldaa    >Var_0183
+        ldaa    >AlternatorDutyFiltered
         cmpa    >LC5D9
         bcc     L334C
         bclr    <BitFlags77,#$10
@@ -86,10 +86,10 @@ L334C:
         cmpa    <TargetBatteryVolts
         bcc     L3370
 L3360:
-        ldaa    >IdleTarget_01DF
+        ldaa    >IdleUpBatteryTimer
         beq     L336B
         deca
-        staa    >IdleTarget_01DF
+        staa    >IdleUpBatteryTimer
         bne     L3376
 L336B:
         bset    <BitFlags77,#$10
@@ -98,7 +98,7 @@ L336E:
 
 L3370:
         ldaa    >LC5D7
-        staa    >IdleTarget_01DF
+        staa    >IdleUpBatteryTimer
 L3376:
         ldab    <AmbientAirTemp
         ldaa    >LC5DA
@@ -164,14 +164,14 @@ L33CB:
 L33EF:
         bset    <BitFlags77,#$80
 L33F2:
-        ldaa    >AdvanceDownCounter_A
+        ldaa    >GearChangeHoldTimer
         beq     L33FA
 L33F7:
         jmp     >L3500
 
 L33FA:
         ldx     #AISCLD_IdleSpeedDrive_FromTemp      ; AISCLD: Idle Speed From temp in Drive, auto trans only
-        brset   <BitFlags_AIS,#$08,L3445
+        brset   <BitFlags_GearSwitches,#$08,L3445
         ldaa    <DRBPointer1
         cmpa    #$19
         beq     L3413
@@ -181,9 +181,9 @@ L33FA:
         jmp     >L34FE
 
 L3413:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         oraa    #$80
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
         brset   <DRBSerialMode,#$20,L33F7
         clr     >DRBPointer1
         ldaa    <DRBPointer2
@@ -191,9 +191,9 @@ L3413:
         jmp     >L34FC
 
 L3429:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         anda    #$7F
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
         ldaa    >IDLDEF_TargetIdleSpeedDefault       ; IDLDEF: MP Tune definition lists it at $802D; the code reads it at $C44A.
         brset   <b58_IPL1,#$02,L34B6
         brset   <BitFlags6b,#$20,L34B6
@@ -206,7 +206,7 @@ L3445:
         brclr   <BitFlags77,#$80,L346D
         ldx     #TABLEc5c6
         ldab    >LC5E8
-        brset   <BitFlags_AIS,#$08,L345E
+        brset   <BitFlags_GearSwitches,#$08,L345E
         ldx     #TABLEc5bb
         ldab    >LC5E9
 L345E:
@@ -222,7 +222,7 @@ L3462:
         bhi     L346D
         tba
 L346D:
-        ldab    >CcdRxValueB
+        ldab    >TcmGearByte
         cmpb    #$02
         bne     L347B
         ldab    >LC5EA
@@ -239,10 +239,10 @@ L347B:
         ldaa    #$FF
 L348B:
         staa    <Temp0
-        ldab    >CcdRxValueA
+        ldab    >TcmLoadByte
         andb    #$80
         beq     L34B8
-        ldab    >CcdRxValueA
+        ldab    >TcmLoadByte
         andb    #$7F
         bne     L34A5
         ldab    >LC5EB
@@ -307,20 +307,20 @@ L3500:
 
 
 ;---------------------------------------------------------------------------------------------------
-; IncrementCounters01cb_01ca_MM  ($3501)
+; CountIdleLoadTimes_MM  ($3501)
 ;
 ; Called from: SubLoopH
 ;---------------------------------------------------------------------------------------------------
-IncrementCounters01cb_01ca_MM:
-        ldaa    >IdleTarget_01CA
+CountIdleLoadTimes_MM:
+        ldaa    >TimeSinceAcOff
         inca
         beq     L350A
-        staa    >IdleTarget_01CA
+        staa    >TimeSinceAcOff
 L350A:
-        ldaa    >IdleTarget_01CB
+        ldaa    >TimeSincePowerSteeringLoad
         inca
         beq     L3513
-        staa    >IdleTarget_01CB
+        staa    >TimeSincePowerSteeringLoad
 L3513:
         rts
 
@@ -345,13 +345,13 @@ ControlAIS_MM:
         ldx     #RPMTHS_RPMThresholdForIdleControl   ; RPMTHS: AISPos from RPM
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
-        ldaa    >Var_046F
+        ldaa    >AlternatorLoadFiltered
         ldx     #TABLEcff4
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <Temp1
         ldx     #TABLEc7af
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
-        staa    >Ais_046E
+        staa    >AisAlternatorLoadSteps
         ldaa    <ATMOffset
         cmpa    #$07
         beq     L3572
@@ -447,7 +447,7 @@ AisState1_Cranking:
         ldaa    <DesiredNewAisPosition
         cmpa    <CurrentAisPosition
         bne     L35BE
-        brset   <BitFlags_AIS,#$20,L35BE
+        brset   <BitFlags_GearSwitches,#$20,L35BE
         jsr     >SelectAisStateA                     ; Picks the running AIS state from the set 12-14 and stores it in the low nibble of AISSubIn
 L35BE:
         ldaa    <CoolantTemp
@@ -477,8 +477,8 @@ L35E0:
         staa    <DesiredNewAisPosition
         bclr    <BitFlags6a,#$02
         clra
-        staa    <AisLoadFlagsA
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsRequested
+        staa    <AisLoadFlagsApplied
         rts
 
 
@@ -492,8 +492,8 @@ AisState15_MapLimpIn:
         ldaa    #$20
         staa    <DesiredNewAisPosition
         clra
-        staa    <AisLoadFlagsA
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsRequested
+        staa    <AisLoadFlagsApplied
         brclr   <b58_IPL1,#$A0,L35FA
         bra     L35FD
 
@@ -506,29 +506,29 @@ L35FD:
 ;---------------------------------------------------------------------------------------------------
 ; AisState4_ThrottleOpen  ($35FE)
 ;
-; State 4, throttle open: position from CalculateAISPosition3 (speed MPHPOS, RPM RPMPOS, 3D table,
-; cold CLDPOS, throttle THRPOS). [reviewed - data flow]
+; State 4, throttle open: position from CalculateAisOpenThrottlePosition (speed MPHPOS, RPM
+; RPMPOS, 3D table, cold CLDPOS, throttle THRPOS). [reviewed - data flow]
 ;---------------------------------------------------------------------------------------------------
 AisState4_ThrottleOpen:
         jsr     >AIS_Init00DF
         jsr     >CalculateAisPosition2
         bclr    <BitFlags6a,#$02
-        brset   <BitFlags_AIS,#$08,L3613
-        bclr    <AisLoadFlagsA,#$08
-        bclr    <AisLoadFlagsB,#$08
+        brset   <BitFlags_GearSwitches,#$08,L3613
+        bclr    <AisLoadFlagsRequested,#$08
+        bclr    <AisLoadFlagsApplied,#$08
         bra     L3619
 
 L3613:
-        bset    <AisLoadFlagsA,#$08
-        bset    <AisLoadFlagsB,#$08
+        bset    <AisLoadFlagsRequested,#$08
+        bset    <AisLoadFlagsApplied,#$08
 L3619:
-        clr     >Ais_01C9
-        ldab    <AisLoadFlagsA
+        clr     >AisLoadDelay_PowerSteering
+        ldab    <AisLoadFlagsRequested
         andb    #$EF
-        stab    <AisLoadFlagsA
-        ldaa    <AisLoadFlagsB
+        stab    <AisLoadFlagsRequested
+        ldaa    <AisLoadFlagsApplied
         anda    #$EF
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
         ldab    >AcState
         andb    #$0F
         cmpb    #$05
@@ -537,39 +537,39 @@ L3619:
         bne     L3648
 L3635:
         clrb
-        stab    >Ais_01C9
-        stab    >Ais_01C8
-        ldab    <AisLoadFlagsA
+        stab    >AisLoadDelay_PowerSteering
+        stab    >AisLoadDelay_FanAc
+        ldab    <AisLoadFlagsRequested
         andb    #$DF
-        stab    <AisLoadFlagsA
-        ldab    <AisLoadFlagsB
+        stab    <AisLoadFlagsRequested
+        ldab    <AisLoadFlagsApplied
         andb    #$DF
-        stab    <AisLoadFlagsB
+        stab    <AisLoadFlagsApplied
 L3648:
-        ldab    >Ais_01C8
+        ldab    >AisLoadDelay_FanAc
         beq     L3653
         decb
-        stab    >Ais_01C8
+        stab    >AisLoadDelay_FanAc
         bne     L365C
 L3653:
         anda    #$1F
-        ldab    <AisLoadFlagsA
+        ldab    <AisLoadFlagsRequested
         andb    #$E0
         aba
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L365C:
-        eora    <AisLoadFlagsA
+        eora    <AisLoadFlagsRequested
         tab
-        andb    <AisLoadFlagsA
+        andb    <AisLoadFlagsRequested
         bitb    #$20
         bne     L3669
         bita    #$F0
         bne     L366C
 L3669:
-        jsr     >CalculateAISPosition3
+        jsr     >CalculateAisOpenThrottlePosition
 L366C:
-        ldaa    <AisLoadFlagsA
-        eora    <AisLoadFlagsB
+        ldaa    <AisLoadFlagsRequested
+        eora    <AisLoadFlagsApplied
         anda    #$F0
         bne     L3679
         jsr     >SelectAisStateA                     ; Picks the running AIS state from the set 12-14 and stores it in the low nibble of AISSubIn
@@ -596,28 +596,28 @@ AisState12_ThrottleOpen:
         bne     L369D
 L368A:
         clra
-        staa    >Ais_01C9
-        staa    >Ais_01C8
-        ldaa    <AisLoadFlagsA
+        staa    >AisLoadDelay_PowerSteering
+        staa    >AisLoadDelay_FanAc
+        ldaa    <AisLoadFlagsRequested
         anda    #$DF
-        staa    <AisLoadFlagsA
-        ldaa    <AisLoadFlagsB
+        staa    <AisLoadFlagsRequested
+        ldaa    <AisLoadFlagsApplied
         anda    #$DF
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L369D:
         jsr     >AIS_Init00DF
         jsr     >CalculateAisPosition2
         bclr    <BitFlags6a,#$02
-        brset   <BitFlags_AIS,#$08,L36B2
-        bclr    <AisLoadFlagsA,#$08
-        bclr    <AisLoadFlagsB,#$08
+        brset   <BitFlags_GearSwitches,#$08,L36B2
+        bclr    <AisLoadFlagsRequested,#$08
+        bclr    <AisLoadFlagsApplied,#$08
         bra     L36B8
 
 L36B2:
-        bset    <AisLoadFlagsA,#$08
-        bset    <AisLoadFlagsB,#$08
+        bset    <AisLoadFlagsRequested,#$08
+        bset    <AisLoadFlagsApplied,#$08
 L36B8:
-        ldaa    >CounterX
+        ldaa    >FanState
         anda    #$0F
         ldx     #AisLoadStepRecords
         jsr     >AdjustAISPosition_A                 ; Applies one AIS load-step record (X): adds the step returned by the record's getter.
@@ -635,24 +635,24 @@ L36B8:
         jsr     >AdjustAISPosition_A                 ; Applies one AIS load-step record (X): adds the step returned by the record's getter.
         bcs     L3709
         ldx     #BYTE3806
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L370C
-        ldaa    >CounterX
+        ldaa    >FanState
         anda    #$0F
         ldx     #BYTE381a
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L370C
         ldx     #BYTE3824
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L370C
         ldx     #BYTE3810
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L370C
 L3709:
-        jsr     >CalculateAISPosition3
+        jsr     >CalculateAisOpenThrottlePosition
 L370C:
-        ldaa    <AisLoadFlagsA
-        eora    <AisLoadFlagsB
+        ldaa    <AisLoadFlagsRequested
+        eora    <AisLoadFlagsApplied
         bne     L3717
         jsr     >SelectAisStateA                     ; Picks the running AIS state from the set 12-14 and stores it in the low nibble of AISSubIn
         bra     L371A
@@ -670,17 +670,17 @@ L371A:
 ;---------------------------------------------------------------------------------------------------
 AIS_Init00DF:
         ldaa    >LC83D
-        staa    >Ais_00DF
+        staa    >AisMapFollowDelay
         bset    <BitFlags6D,#$01
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CalculateAISPosition3  ($3725)
+; CalculateAisOpenThrottlePosition  ($3725)
 ;
 ; Called from: AisState12_ThrottleOpen, AisState4_ThrottleOpen
 ;---------------------------------------------------------------------------------------------------
-CalculateAISPosition3:
+CalculateAisOpenThrottlePosition:
         ldaa    <VehicleSpeed_HB
         ldx     #MPHPOS_AisPosition_FromSpeed        ; MPHPOS: AisPosition FromSpeed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -706,13 +706,13 @@ L374F:
         bls     L375D
         staa    <Temp0
 L375D:
-        ldaa    >Ais_046E
+        ldaa    >AisAlternatorLoadSteps
         ldx     #TABLEc7a0
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L37C3
         staa    <Temp0
-        ldaa    <AisLoadFlagsA
+        ldaa    <AisLoadFlagsRequested
         bita    #$20
         beq     L3795
         ldaa    <AISACCompensation
@@ -722,7 +722,7 @@ L375D:
         ldaa    <VehicleSpeedScaled
         ldx     #ACCTBL_ACOffIdleDelta_FromSpeed     ; ACCTBL (ACOffIdleDelta_FromSpeed)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        ldab    <AisLoadFlagsB
+        ldab    <AisLoadFlagsApplied
         bitb    #$20
         bne     L378F
         ldab    >PERKCK_AcClutchAisAdjustmentConstant ; PERKCK (AcClutchAisAdjustmentConstant)
@@ -780,87 +780,87 @@ L37DD:
 
 AisLoadStepRecords:
         dc.b    $04,$C0,$00,$80
-        dc.w    L382E
+        dc.w    AisLoadStep_FanA_On
         dc.w    LC76A
         dc.b    $01,$C8
 
 BYTE37e8:
         dc.b    $08,$40,$80,$C0
-        dc.w    L3832
+        dc.w    AisLoadStep_FanAB_On
         dc.w    LC76C
         dc.b    $01,$C8
 
 BYTE37f2:
         dc.b    $08,$80,$00,$C0
-        dc.w    L3836
+        dc.w    AisLoadStep_FanB_On
         dc.w    LC76B
         dc.b    $01,$C8
 
 BYTE37fc:
         dc.b    $08,$20,$00,$20
-        dc.w    L383A
+        dc.w    AisLoadStep_Zero
         dc.b    $C7,$68,$01,$C8
 
 BYTE3806:
         dc.b    $00,$00,$20,$DF
-        dc.w    L383C
+        dc.w    AisLoadStep_BySpeed
         dc.w    LC766
         dc.b    $01,$C8
 
 BYTE3810:
         dc.b    $00,$00,$80,$7F
-        dc.w    L3858
+        dc.w    AisLoadStep_FanOff_C778
         dc.w    LC76A
         dc.b    $01,$C8
 
 BYTE381a:
         dc.b    $00,$00,$40,$3F
-        dc.w    L385C
+        dc.w    AisLoadStep_FanOff_C777
         dc.w    LC76B
         dc.b    $01,$C8
 
 BYTE3824:
         dc.b    $04,$00,$40,$BF
-        dc.w    L3860
+        dc.w    AisLoadStep_FanDown_C776
         dc.w    LC76C
         dc.b    $01,$C8
 
 ;---------------------------------------------------------------------------------------------------
-; L382E  ($382E)
+; AisLoadStep_FanA_On  ($382E)
 ;---------------------------------------------------------------------------------------------------
-L382E:
+AisLoadStep_FanA_On:
         ldaa    >LC773
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3832  ($3832)
+; AisLoadStep_FanAB_On  ($3832)
 ;---------------------------------------------------------------------------------------------------
-L3832:
+AisLoadStep_FanAB_On:
         ldaa    >LC775
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3836  ($3836)
+; AisLoadStep_FanB_On  ($3836)
 ;---------------------------------------------------------------------------------------------------
-L3836:
+AisLoadStep_FanB_On:
         ldaa    >LC774
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L383A  ($383A)
+; AisLoadStep_Zero  ($383A)
 ;---------------------------------------------------------------------------------------------------
-L383A:
+AisLoadStep_Zero:
         clra
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L383C  ($383C)
+; AisLoadStep_BySpeed  ($383C)
 ;---------------------------------------------------------------------------------------------------
-L383C:
+AisLoadStep_BySpeed:
         pshx
         ldaa    <VehicleSpeedScaled
         ldx     #ACCTBL_ACOffIdleDelta_FromSpeed     ; ACCTBL (ACOffIdleDelta_FromSpeed)
@@ -885,25 +885,25 @@ L3856:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3858  ($3858)
+; AisLoadStep_FanOff_C778  ($3858)
 ;---------------------------------------------------------------------------------------------------
-L3858:
+AisLoadStep_FanOff_C778:
         ldaa    >LC778
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L385C  ($385C)
+; AisLoadStep_FanOff_C777  ($385C)
 ;---------------------------------------------------------------------------------------------------
-L385C:
+AisLoadStep_FanOff_C777:
         ldaa    >LC777
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3860  ($3860)
+; AisLoadStep_FanDown_C776  ($3860)
 ;---------------------------------------------------------------------------------------------------
-L3860:
+AisLoadStep_FanDown_C776:
         ldaa    >LC776
         rts
 
@@ -919,7 +919,7 @@ AisState5_ClosedThrottle:
         jsr     >CalculateAisPosition1
         jsr     >CalculateAisPosition2
         jsr     >IncDecAISACCompensationCounter
-        jsr     >AIS_Subroutine_12
+        jsr     >IdleSpeedControl_ClosedThrottle
         ldaa    >AcState
         anda    #$0F
         cmpa    #$05
@@ -928,47 +928,47 @@ AisState5_ClosedThrottle:
         bne     L3893
 L3880:
         clra
-        staa    >Ais_01C9
-        staa    >Ais_01C8
-        ldaa    <AisLoadFlagsA
+        staa    >AisLoadDelay_PowerSteering
+        staa    >AisLoadDelay_FanAc
+        ldaa    <AisLoadFlagsRequested
         anda    #$DF
-        staa    <AisLoadFlagsA
-        ldaa    <AisLoadFlagsB
+        staa    <AisLoadFlagsRequested
+        ldaa    <AisLoadFlagsApplied
         anda    #$DF
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L3893:
-        ldaa    <AisLoadFlagsB
-        ldab    >Ais_01C9
+        ldaa    <AisLoadFlagsApplied
+        ldab    >AisLoadDelay_PowerSteering
         beq     L38A0
         decb
-        stab    >Ais_01C9
+        stab    >AisLoadDelay_PowerSteering
         bne     L38A9
 L38A0:
         anda    #$EF
-        ldab    <AisLoadFlagsA
+        ldab    <AisLoadFlagsRequested
         andb    #$10
         aba
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L38A9:
-        ldab    >Ais_01C8
+        ldab    >AisLoadDelay_FanAc
         beq     L38B4
         decb
-        stab    >Ais_01C8
+        stab    >AisLoadDelay_FanAc
         bne     L38BD
 L38B4:
         anda    #$1F
-        ldab    <AisLoadFlagsA
+        ldab    <AisLoadFlagsRequested
         andb    #$E0
         aba
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L38BD:
-        ldab    >AdvanceDownCounter_A
+        ldab    >GearChangeHoldTimer
         bne     L38CB
         anda    #$F7
-        ldab    <AisLoadFlagsA
+        ldab    <AisLoadFlagsRequested
         andb    #$08
         aba
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L38CB:
         jmp     >L3967
 
@@ -983,7 +983,7 @@ AisState13_ClosedThrottle:
         jsr     >CalculateAisPosition1
         jsr     >CalculateAisPosition2
         jsr     >IncDecAISACCompensationCounter
-        jsr     >AIS_Subroutine_12
+        jsr     >IdleSpeedControl_ClosedThrottle
         ldaa    >AcState
         anda    #$0F
         cmpa    #$05
@@ -992,14 +992,14 @@ AisState13_ClosedThrottle:
         bne     L38FD
 L38EA:
         clra
-        staa    >Ais_01C9
-        staa    >Ais_01C8
-        ldaa    <AisLoadFlagsA
+        staa    >AisLoadDelay_PowerSteering
+        staa    >AisLoadDelay_FanAc
+        ldaa    <AisLoadFlagsRequested
         anda    #$DF
-        staa    <AisLoadFlagsA
-        ldaa    <AisLoadFlagsB
+        staa    <AisLoadFlagsRequested
+        ldaa    <AisLoadFlagsApplied
         anda    #$DF
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L38FD:
         ldaa    <BitFlags68
         anda    #$04
@@ -1011,9 +1011,9 @@ L38FD:
         bcs     L3967
 L3910:
         ldx     #L3DB3
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L3967
-        ldaa    >CounterX
+        ldaa    >FanState
         anda    #$0F
         ldx     #L3DBD
         jsr     >AdjustAISPosition_A                 ; Applies one AIS load-step record (X): adds the step returned by the record's getter.
@@ -1031,36 +1031,36 @@ L3910:
         jsr     >AdjustAISPosition_A                 ; Applies one AIS load-step record (X): adds the step returned by the record's getter.
         bcs     L3967
         ldx     #L3DE5
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L3967
-        ldaa    >CounterX
+        ldaa    >FanState
         anda    #$0F
         ldx     #L3DF9
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L3967
         ldx     #L3E03
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L3967
         ldx     #L3DEF
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
 L3967:
         ldaa    <Counter_IdleControl
         cmpa    #$01
         bne     L3982
         clra
         staa    <Counter_IdleControl
-        ldaa    <BitFlags_AIS
+        ldaa    <BitFlags_GearSwitches
         anda    #$08
         ldx     #L3E0D
         jsr     >AdjustAISPosition_A                 ; Applies one AIS load-step record (X): adds the step returned by the record's getter.
         bcs     L3982
         ldx     #L3E17
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
 L3982:
-        jsr     >L3AF8
-        jsr     >L3B19
-        ldaa    <AisLoadFlagsA
-        eora    <AisLoadFlagsB
+        jsr     >AisZeroPositionGuard
+        jsr     >UpdateIdleRpmDelta
+        ldaa    <AisLoadFlagsRequested
+        eora    <AisLoadFlagsApplied
         bne     L3993
         jsr     >SelectAisStateA                     ; Picks the running AIS state from the set 12-14 and stores it in the low nibble of AISSubIn
         bra     L3996
@@ -1084,7 +1084,7 @@ L3996:
 ;---------------------------------------------------------------------------------------------------
 DecideToUseDecelFuelCut:
         brset   <b58_IPL1,#$40,L39BD
-        brset   <BitFlags_AIS,#$08,L39BD
+        brset   <BitFlags_GearSwitches,#$08,L39BD
         ldaa    <KeyOnOrEngineRunningTime
         cmpa    >DCLMER_MinTimeEngineRunningForDecelFuelShutoff ; DCLMER (MinTimeEngineRunningForDecelFuelShutoff)
         bls     L39BD
@@ -1111,7 +1111,7 @@ L39C2:
         bne     L39D8
         brclr   <OutputDriverBits,#$01,L39DB         ; A/C clutch relay
         ldaa    >BYTEc57f
-        staa    >Var_04AE
+        staa    >AcClutchOnDelay
 L39D8:
         bset    <BitFlags6a,#$02
 L39DB:
@@ -1148,7 +1148,7 @@ L39F3:
 L39FC:
         ldaa    #$FF
 L39FE:
-        adda    >Ais_046E
+        adda    >AisAlternatorLoadSteps
         bcc     L3A05
         ldaa    #$FF
 L3A05:
@@ -1163,8 +1163,8 @@ L3A05:
 ;---------------------------------------------------------------------------------------------------
 IncDecAISACCompensationCounter:
         clrb
-        ldab    <AisLoadFlagsA
-        andb    <AisLoadFlagsB
+        ldab    <AisLoadFlagsRequested
+        andb    <AisLoadFlagsApplied
         bitb    #$20
         beq     L3A1D
         ldab    <Counter_MainLoop
@@ -1181,11 +1181,11 @@ L3A1F:
 
 
 ;---------------------------------------------------------------------------------------------------
-; AIS_Subroutine_12  ($3A20)
+; IdleSpeedControl_ClosedThrottle  ($3A20)
 ;
 ; Called from: AisState13_ClosedThrottle, AisState5_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
-AIS_Subroutine_12:
+IdleSpeedControl_ClosedThrottle:
         ldab    <Timer_CountdownFromStartRunForAisFeedback
         bne     L3A8A
         ldab    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
@@ -1209,8 +1209,8 @@ L3A49:
         asld
         cmpa    >DADRPM_DeltaRpmFromIdleSpeedForDacalUpdate ; DADRPM (DeltaRpmFromIdleSpeedForDacalUpdate)
         bcc     L3A8A
-        ldaa    <AisLoadFlagsA
-        anda    <AisLoadFlagsB
+        ldaa    <AisLoadFlagsRequested
+        anda    <AisLoadFlagsApplied
         bita    #$20
         beq     L3A8C
         ldab    <Counter_AISACCompensation
@@ -1220,7 +1220,7 @@ L3A49:
         bita    >DCALRT_DacalUpdateRate01_03_07_0f_1f_3f_7f_ff ; DCALRT (DacalUpdateRate01_03_07_0f_1f_3f_7f_ff)
         bne     L3A8A
         brclr   <BitFlags77,#$80,L3A8A
-        ldaa    >Ais_046E
+        ldaa    >AisAlternatorLoadSteps
         ldx     #TABLEc7a0
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <DesiredNewAisPosition
@@ -1246,8 +1246,8 @@ L3A8A:
         bra     L3AF7
 
 L3A8C:
-        ldaa    <AisLoadFlagsA
-        oraa    <AisLoadFlagsB
+        ldaa    <AisLoadFlagsRequested
+        oraa    <AisLoadFlagsApplied
         bita    #$20
         bne     L3AF7
         ldaa    <Counter_MainLoop
@@ -1280,14 +1280,14 @@ L3AAC:
         ldab    >LC88D
 L3ACA:
         stab    <Temp0
-        ldaa    >Ais_046E
+        ldaa    >AisAlternatorLoadSteps
         ldx     #TABLEc7a0
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         tab
         bcs     L3AE7
-        ldaa    <AisLoadFlagsA
-        oraa    <AisLoadFlagsB
+        ldaa    <AisLoadFlagsRequested
+        oraa    <AisLoadFlagsApplied
         bita    #$10
         beq     L3AE9
         addb    >AISINC_AISPOSIncrementForSW2b7      ; AISINC (AISPOSIncrementForSW2b7)
@@ -1310,11 +1310,11 @@ L3AF7:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3AF8  ($3AF8)
+; AisZeroPositionGuard  ($3AF8)
 ;
 ; Called from: AisState13_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
-L3AF8:
+AisZeroPositionGuard:
         ldaa    <DesiredNewAisPosition
         cmpa    #$04
         bcs     L3B03
@@ -1337,11 +1337,11 @@ L3B18:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3B19  ($3B19)
+; UpdateIdleRpmDelta  ($3B19)
 ;
 ; Called from: AisState13_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
-L3B19:
+UpdateIdleRpmDelta:
         brset   <BitFlags76,#$02,L3B20
 L3B1D:
         jmp     >L3DA8
@@ -1352,7 +1352,7 @@ L3B20:
         bclr    <BitFlags76,#$02
         ldd     <EngineRpm_HB
         subd    >RpmHistory0
-        std     >Ais_01BE
+        std     >IdleRpmDelta_HB
         bcs     L3B36
         bset    <BitFlags76,#$04
         bra     L3B3B
@@ -1374,7 +1374,7 @@ L3B3B:
         comb
 L3B4F:
         adda    #$80
-        std     >Ais_01BC
+        std     >IdleRpmChangeScaled_HB
         ldd     <EngineRpm_HB
         subd    <TargetIdleSpeedHB
         bcs     L3B64
@@ -1394,20 +1394,20 @@ L3B6D:
         asld
         adda    #$40
 L3B73:
-        staa    >Ais_01C1
+        staa    >IdleRpmErrorIndex
         ldx     #TABLEc6cd                           ; AMBAIS (AmbientTempAISCompensation)
-        brclr   <BitFlags_AIS,#$08,L3B80
+        brclr   <BitFlags_GearSwitches,#$08,L3B80
         ldx     #TABLEc6ec                           ; AMBAIS (AmbientTempAISCompensation)
 L3B80:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        staa    >Ais_01C2
+        staa    >IdleRpmErrorTerm
         brclr   <BitFlags6a,#$02,L3B8D
         jmp     >L3DA8
 
 L3B8D:
         brset   <BitFlags76,#$10,L3BA2
         brset   <BitFlags76,#$08,L3BA5
-        ldy     >Ais_01BC
+        ldy     >IdleRpmChangeScaled_HB
         ldaa    >LC6CC                               ; AMBAIS (AmbientTempAISCompensation)
         bne     L3BB7
         xgdy
@@ -1418,7 +1418,7 @@ L3BA2:
 L3BA5:
         bclr    <BitFlags76,#$08
         clra
-        ldab    >Ais_01C2
+        ldab    >IdleRpmErrorTerm
         asld
         asld
         asld
@@ -1430,7 +1430,7 @@ L3BA5:
 L3BB7:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         sty     <Temp0
-        ldy     >Ais_01BA
+        ldy     >IdleRpmChangeFiltered_HB
         ldaa    >LC6CC                               ; AMBAIS (AmbientTempAISCompensation)
         nega
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
@@ -1438,7 +1438,7 @@ L3BB7:
 L3BCA:
         addd    <Temp0
 L3BCC:
-        std     >Ais_01BA
+        std     >IdleRpmChangeFiltered_HB
         cpd     #$87E8
         bcs     L3BD2
         ldab    #$FF
@@ -1459,7 +1459,7 @@ L3BE2:
         addb    #$80
 L3BEB:
         stab    >ModifiedDeltaRPMFractionReducing
-        ldab    >Ais_01C2
+        ldab    >IdleRpmErrorTerm
         addb    #$80
         ldaa    >ModifiedDeltaRPMFractionReducing
         adda    #$80
@@ -1475,9 +1475,9 @@ L3C03:
         tab
         adda    #$80
         staa    >EngineIdleIncrDecrBit7
-        brset   <BitFlags_AIS,#$04,L3C18
-        ldaa    <AisLoadFlagsA
-        eora    <AisLoadFlagsB
+        brset   <BitFlags_GearSwitches,#$04,L3C18
+        ldaa    <AisLoadFlagsRequested
+        eora    <AisLoadFlagsApplied
         bita    #$F0
         beq     L3C1B
         bset    <BitFlags76,#$20
@@ -1486,7 +1486,7 @@ L3C18:
 
 L3C1B:
         bclr    <BitFlags76,#$20
-        ldaa    >Ais_01C4
+        ldaa    >IdleRpmIntegral
         adda    #$80
         aba
         bvc     L3C2E
@@ -1498,7 +1498,7 @@ L3C2C:
         ldaa    #$80
 L3C2E:
         adda    #$80
-        staa    >Ais_01C4
+        staa    >IdleRpmIntegral
         ldaa    <MapValue
         ldx     #TABLEc71a
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -1513,7 +1513,7 @@ L3C2E:
 L3C4D:
         ldab    #$7F
 L3C4F:
-        ldaa    >Ais_01C4
+        ldaa    >IdleRpmIntegral
         adda    #$80
         bpl     L3C57
         nega
@@ -1521,13 +1521,13 @@ L3C57:
         cba
         bcs     L3C18
         ldaa    #$80
-        staa    >Ais_01C4
+        staa    >IdleRpmIntegral
         ldaa    >EngineIdleIncrDecrBit7
         bpl     L3CCD
         ldx     #TABLEc747
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
-        ldaa    >Ais_01C1
+        ldaa    >IdleRpmErrorIndex
         ldx     #TABLEc756
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp0
@@ -1540,7 +1540,7 @@ L3C57:
         ldab    <CoolantTemp
         cmpb    >LB9D2
         bls     L3CBC
-        ldab    >Var_020D
+        ldab    >IdleStepResidue
         subb    >LB9AA
         bvc     L3C9C
         tstb
@@ -1570,11 +1570,11 @@ L3CAB:
 L3CB6:
         pulb
 L3CB7:
-        stab    >Var_020D
+        stab    >IdleStepResidue
         bra     L3CBF
 
 L3CBC:
-        clr     >Var_020D
+        clr     >IdleStepResidue
 L3CBF:
         nega
         tsta
@@ -1591,7 +1591,7 @@ L3CCD:
         ldx     #TABLEc729
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
-        ldaa    >Ais_01C1
+        ldaa    >IdleRpmErrorIndex
         ldx     #TABLEc738
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp0
@@ -1604,7 +1604,7 @@ L3CCD:
         ldab    <CoolantTemp
         cmpb    >LB9D2
         bls     L3D28
-        ldab    >Var_020D
+        ldab    >IdleStepResidue
         addb    >LB9BD
         bvc     L3D05
         tstb
@@ -1636,11 +1636,11 @@ L3D14:
 L3D22:
         pulb
 L3D23:
-        stab    >Var_020D
+        stab    >IdleStepResidue
         bra     L3D2B
 
 L3D28:
-        clr     >Var_020D
+        clr     >IdleStepResidue
 L3D2B:
         adda    <DesiredNewAisPosition
         bcs     L3D34
@@ -1719,138 +1719,132 @@ L3DA8:
 L3DA9:
         dc.b    $04,$10,$00,$10
 L3DAD:
-        dc.w    L3E22
-        dc.w    L3E21
+        dc.w    AisLoadStep_PowerSteeringOn
+        dc.b    $3E,$21
 L3DB1:
         dc.b    $01,$C9
 L3DB3:
         dc.b    $00,$00,$10,$EF
 L3DB7:
-        dc.w    L3E26
-        dc.w    L3E21
+        dc.w    AisLoadStep_PowerSteeringOff
+        dc.b    $3E,$21
 L3DBB:
         dc.b    $01,$C9
 L3DBD:
         dc.b    $04,$C0,$00,$80
 L3DC1:
-        dc.w    L3E2A
+        dc.w    AisLoadStep_FanA_On_Closed
         dc.w    LC76A
 L3DC5:
         dc.b    $01,$C8
 L3DC7:
         dc.b    $08,$40,$80,$C0
 L3DCB:
-        dc.w    L3E2E
+        dc.w    AisLoadStep_FanAB_On_Closed
         dc.w    LC76C
 L3DCF:
         dc.b    $01,$C8
 L3DD1:
         dc.b    $08,$80,$00,$C0
 L3DD5:
-        dc.w    L3E32
+        dc.w    AisLoadStep_FanB_On_Closed
         dc.w    LC76B
 L3DD9:
         dc.b    $01,$C8
 L3DDB:
         dc.b    $08,$20,$00,$20
 L3DDF:
-        dc.w    L3E36
+        dc.w    AisLoadStep_AcOn
         dc.w    LC767
 L3DE3:
         dc.b    $01,$C8
 L3DE5:
         dc.b    $00,$00,$20,$DF
 L3DE9:
-        dc.w    L3E4E
+        dc.w    AisLoadStep_AcOff
         dc.w    LC766
 L3DED:
         dc.b    $01,$C8
 L3DEF:
         dc.b    $00,$00,$80,$7F
 L3DF3:
-        dc.w    L3E74
-        dc.w    L3E21
+        dc.w    AisLoadStep_FanOff_C772
+        dc.b    $3E,$21
 L3DF7:
         dc.b    $01,$C8
 L3DF9:
         dc.b    $00,$00,$40,$3F
 L3DFD:
-        dc.w    L3E78
-        dc.w    L3E21
+        dc.w    AisLoadStep_FanOff_C771
+        dc.b    $3E,$21
 L3E01:
         dc.b    $01,$C8
 L3E03:
         dc.b    $04,$00,$40,$BF
 L3E07:
-        dc.w    L3E7C
-        dc.w    L3E21
+        dc.w    AisLoadStep_FanDown_C770
+        dc.b    $3E,$21
 L3E0B:
         dc.b    $01,$C8
 L3E0D:
         dc.b    $08,$08,$00,$08
 L3E11:
-        dc.w    L3E80
-        dc.w    L3E21
+        dc.w    AisLoadStep_GearOn
+        dc.b    $3E,$21
 L3E15:
         dc.b    $00,$F8
 L3E17:
         dc.b    $00,$00,$08,$F7
 L3E1B:
-        dc.w    L3E98
-        dc.w    L3E21
+        dc.w    AisLoadStep_GearOff
+        dc.b    $3E,$21
 L3E1F:
-        dc.b    $00,$F8
+        dc.b    $00,$F8,$00
 
 ;---------------------------------------------------------------------------------------------------
-; L3E21  ($3E21)
+; AisLoadStep_PowerSteeringOn  ($3E22)
 ;---------------------------------------------------------------------------------------------------
-L3E21:
-        test
-
-;---------------------------------------------------------------------------------------------------
-; L3E22  ($3E22)
-;---------------------------------------------------------------------------------------------------
-L3E22:
+AisLoadStep_PowerSteeringOn:
         ldaa    >LC77A
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E26  ($3E26)
+; AisLoadStep_PowerSteeringOff  ($3E26)
 ;---------------------------------------------------------------------------------------------------
-L3E26:
+AisLoadStep_PowerSteeringOff:
         ldaa    >LC77B
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E2A  ($3E2A)
+; AisLoadStep_FanA_On_Closed  ($3E2A)
 ;---------------------------------------------------------------------------------------------------
-L3E2A:
+AisLoadStep_FanA_On_Closed:
         ldaa    >LC76D
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E2E  ($3E2E)
+; AisLoadStep_FanAB_On_Closed  ($3E2E)
 ;---------------------------------------------------------------------------------------------------
-L3E2E:
+AisLoadStep_FanAB_On_Closed:
         ldaa    >LC76F
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E32  ($3E32)
+; AisLoadStep_FanB_On_Closed  ($3E32)
 ;---------------------------------------------------------------------------------------------------
-L3E32:
+AisLoadStep_FanB_On_Closed:
         ldaa    >LC76E
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E36  ($3E36)
+; AisLoadStep_AcOn  ($3E36)
 ;---------------------------------------------------------------------------------------------------
-L3E36:
+AisLoadStep_AcOn:
         pshx
         ldaa    <AISACCompensation
         ldx     #TABLEc77d
@@ -1868,9 +1862,9 @@ L3E4C:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E4E  ($3E4E)
+; AisLoadStep_AcOff  ($3E4E)
 ;---------------------------------------------------------------------------------------------------
-L3E4E:
+AisLoadStep_AcOff:
         pshx
         ldaa    <AISACCompensation
         ldx     #$C78C
@@ -1895,33 +1889,33 @@ L3E72:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E74  ($3E74)
+; AisLoadStep_FanOff_C772  ($3E74)
 ;---------------------------------------------------------------------------------------------------
-L3E74:
+AisLoadStep_FanOff_C772:
         ldaa    >LC772
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E78  ($3E78)
+; AisLoadStep_FanOff_C771  ($3E78)
 ;---------------------------------------------------------------------------------------------------
-L3E78:
+AisLoadStep_FanOff_C771:
         ldaa    >LC771
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E7C  ($3E7C)
+; AisLoadStep_FanDown_C770  ($3E7C)
 ;---------------------------------------------------------------------------------------------------
-L3E7C:
+AisLoadStep_FanDown_C770:
         ldaa    >LC770
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E80  ($3E80)
+; AisLoadStep_GearOn  ($3E80)
 ;---------------------------------------------------------------------------------------------------
-L3E80:
+AisLoadStep_GearOn:
         pshx
         ldaa    <CoolantTemp
         ldx     #TABLEc628                           ; ADCINT (AdvanceDownCoutnerInitial)
@@ -1939,9 +1933,9 @@ L3E96:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3E98  ($3E98)
+; AisLoadStep_GearOff  ($3E98)
 ;---------------------------------------------------------------------------------------------------
-L3E98:
+AisLoadStep_GearOff:
         pshx
         ldaa    <CoolantTemp
         ldx     #TABLEc619                           ; ADCINT (AdvanceDownCoutnerInitial)
@@ -1967,7 +1961,7 @@ L3EAF:
 ;---------------------------------------------------------------------------------------------------
 AisState6_SpeedControl:
         bclr    <BitFlags6a,#$02
-        jsr     >L3FC0
+        jsr     >CalculateDecelMapReference
         jsr     >CalculateAisPosition2
         ldaa    >AcState
         anda    #$0F
@@ -1977,47 +1971,47 @@ AisState6_SpeedControl:
         bne     L3EDA
 L3EC7:
         clra
-        staa    >Ais_01C9
-        staa    >Ais_01C8
-        ldaa    <AisLoadFlagsA
+        staa    >AisLoadDelay_PowerSteering
+        staa    >AisLoadDelay_FanAc
+        ldaa    <AisLoadFlagsRequested
         anda    #$DF
-        staa    <AisLoadFlagsA
-        ldaa    <AisLoadFlagsB
+        staa    <AisLoadFlagsRequested
+        ldaa    <AisLoadFlagsApplied
         anda    #$DF
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L3EDA:
-        ldaa    <AisLoadFlagsB
-        ldab    >Ais_01C9
+        ldaa    <AisLoadFlagsApplied
+        ldab    >AisLoadDelay_PowerSteering
         beq     L3EE7
         decb
-        stab    >Ais_01C9
+        stab    >AisLoadDelay_PowerSteering
         bne     L3EF0
 L3EE7:
         anda    #$EF
-        ldab    <AisLoadFlagsA
+        ldab    <AisLoadFlagsRequested
         andb    #$10
         aba
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L3EF0:
-        ldab    >Ais_01C8
+        ldab    >AisLoadDelay_FanAc
         beq     L3EFB
         decb
-        stab    >Ais_01C8
+        stab    >AisLoadDelay_FanAc
         bne     L3F04
 L3EFB:
         anda    #$1F
-        ldab    <AisLoadFlagsA
+        ldab    <AisLoadFlagsRequested
         andb    #$E0
         aba
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L3F04:
-        ldab    >AdvanceDownCounter_A
+        ldab    >GearChangeHoldTimer
         bne     L3F12
         anda    #$F7
-        ldab    <AisLoadFlagsA
+        ldab    <AisLoadFlagsRequested
         andb    #$08
         aba
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L3F12:
         jmp     >L3FAE
 
@@ -2046,16 +2040,16 @@ AisState14_SpeedControl:
         bne     L3F39
 L3F26:
         clra
-        staa    >Ais_01C9
-        staa    >Ais_01C8
-        ldaa    <AisLoadFlagsA
+        staa    >AisLoadDelay_PowerSteering
+        staa    >AisLoadDelay_FanAc
+        ldaa    <AisLoadFlagsRequested
         anda    #$DF
-        staa    <AisLoadFlagsA
-        ldaa    <AisLoadFlagsB
+        staa    <AisLoadFlagsRequested
+        ldaa    <AisLoadFlagsApplied
         anda    #$DF
-        staa    <AisLoadFlagsB
+        staa    <AisLoadFlagsApplied
 L3F39:
-        jsr     >L3FC0
+        jsr     >CalculateDecelMapReference
         jsr     >CalculateAisPosition2
         ldaa    <BitFlags68
         anda    #$04
@@ -2067,9 +2061,9 @@ L3F39:
         bcs     L3FAE
 L3F52:
         ldx     #L3DB3
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L3FAE
-        ldaa    >CounterX
+        ldaa    >FanState
         anda    #$0F
         ldx     #L3DBD
         jsr     >AdjustAISPosition_A                 ; Applies one AIS load-step record (X): adds the step returned by the record's getter.
@@ -2089,22 +2083,22 @@ L3F52:
         ldaa    >AcState
         anda    #$0B
         ldx     #L3DE5
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L3FAE
-        ldaa    >CounterX
+        ldaa    >FanState
         anda    #$0F
         ldx     #L3DF9
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L3FAE
         ldx     #L3E03
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L3FAE
         ldx     #L3DEF
-        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
+        jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
 L3FAE:
-        jsr     >L40CA
-        ldaa    <AisLoadFlagsA
-        eora    <AisLoadFlagsB
+        jsr     >AdjustAisToDecelMapReference
+        ldaa    <AisLoadFlagsRequested
+        eora    <AisLoadFlagsApplied
         bne     L3FBC
         jsr     >SelectAisStateA                     ; Picks the running AIS state from the set 12-14 and stores it in the low nibble of AISSubIn
         bra     L3FBF
@@ -2116,15 +2110,15 @@ L3FBF:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L3FC0  ($3FC0)
+; CalculateDecelMapReference  ($3FC0)
 ;
 ; Called from: AisState14_SpeedControl, AisState6_SpeedControl
 ;---------------------------------------------------------------------------------------------------
-L3FC0:
+CalculateDecelMapReference:
         ldaa    <Timer_DacalCountdown
         lsra
         lsra
-        ldab    >CcdRxValueA
+        ldab    >TcmLoadByte
         andb    #$80
         beq     L3FD0
         adda    >LC7DC
@@ -2151,8 +2145,8 @@ L3FDC:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L4019
-        ldab    <AisLoadFlagsA
-        andb    <AisLoadFlagsB
+        ldab    <AisLoadFlagsRequested
+        andb    <AisLoadFlagsApplied
         bitb    #$20
         beq     L4010
         staa    <Temp0
@@ -2194,7 +2188,7 @@ L401B:
         adda    <Temp0
         bcs     L4056
         staa    <Temp0
-        adda    >Ais_046E
+        adda    >AisAlternatorLoadSteps
         bcc     L4058
         staa    <Temp0
 L4056:
@@ -2217,7 +2211,7 @@ CalculateAisPosition2:
         ldaa    <Timer_DacalCountdown
         lsra
         lsra
-        ldab    >CcdRxValueA
+        ldab    >TcmLoadByte
         andb    #$80
         beq     L4073
         adda    >LC7DC
@@ -2270,33 +2264,33 @@ L40BE:
         bcc     L40C6
         ldaa    >DCLMIN_MinLimitOnDecelAisControlledMap ; DCLMIN (MinLimitOnDecelAisControlledMap)
 L40C6:
-        staa    >Var_01CD
+        staa    >DecelMapLimit
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L40CA  ($40CA)
+; AdjustAisToDecelMapReference  ($40CA)
 ;
 ; Called from: AisState14_SpeedControl
 ;---------------------------------------------------------------------------------------------------
-L40CA:
+AdjustAisToDecelMapReference:
         ldaa    <Timer_CountdownFromStartRunForAisFeedback
         bne     L40D6
-        ldab    <AisLoadFlagsA
-        eorb    <AisLoadFlagsB
+        ldab    <AisLoadFlagsRequested
+        eorb    <AisLoadFlagsApplied
         bitb    #$F0
         beq     L40D9
 L40D6:
         jmp     >L418E
 
 L40D9:
-        ldaa    >Ais_00DF
+        ldaa    >AisMapFollowDelay
         beq     L40E8
         ldab    <Counter_MainLoop
         andb    #$03
         bne     L40E8
         deca
-        staa    >Ais_00DF
+        staa    >AisMapFollowDelay
 L40E8:
         beq     L40FA
         ldd     <EngineRpm_HB
@@ -2445,8 +2439,8 @@ L41BC:
 ;
 ; Same as SelectAisStateA, but picks from the set 4-6. [reviewed]
 ;
-; The running state routines call A when AisLoadFlagsA equals AisLoadFlagsB and B when they
-; differ.
+; The running state routines call A when AisLoadFlagsRequested equals AisLoadFlagsApplied and B
+; when they differ.
 ;
 ; Called from: AisState12_ThrottleOpen, AisState13_ClosedThrottle, AisState14_SpeedControl, AisState4_ThrottleOpen
 ;---------------------------------------------------------------------------------------------------
@@ -2483,29 +2477,29 @@ L41EE:
 ; Applies one AIS load-step record (X): adds the step returned by the record's getter. [reviewed]
 ;
 ; Record (10 bytes, eight of them at $37DE-$382D): +0 value that A must match, +1 mask of
-; AisLoadFlagsA|B bits that block the step, +2 mask of bits that must already be set, +3 bits to
-; set in AisLoadFlagsA, +4 getter routine (returns the step in A, $382E-$3863), +6 calibration
-; byte added to the scaled position, +8 RAM result (always $01C8). The step is added to
-; DesiredNewAisPosition, limited by AISHLM. Returns carry set when the record applied.
+; AisLoadFlagsRequested|B bits that block the step, +2 mask of bits that must already be set, +3
+; bits to set in AisLoadFlagsRequested, +4 getter routine (returns the step in A, $382E-$3863), +6
+; calibration byte added to the scaled position, +8 RAM result (always $01C8). The step is added
+; to DesiredNewAisPosition, limited by AISHLM. Returns carry set when the record applied.
 ;
 ; Called from: AisState12_ThrottleOpen, AisState13_ClosedThrottle, AisState14_SpeedControl
 ;---------------------------------------------------------------------------------------------------
 AdjustAISPosition_A:
         cmpa    $00,x
         bne     L423F
-        ldab    <AisLoadFlagsA
-        orab    <AisLoadFlagsB
+        ldab    <AisLoadFlagsRequested
+        orab    <AisLoadFlagsApplied
         andb    $01,x
         bne     L423F
         ldab    $02,x
         beq     L420C
-        andb    <AisLoadFlagsA
-        andb    <AisLoadFlagsB
+        andb    <AisLoadFlagsRequested
+        andb    <AisLoadFlagsApplied
         beq     L423F
 L420C:
-        ldaa    <AisLoadFlagsA
+        ldaa    <AisLoadFlagsRequested
         oraa    $03,x
-        staa    <AisLoadFlagsA
+        staa    <AisLoadFlagsRequested
         ldy     $04,x
         jsr     $00,y
         tab
@@ -2539,27 +2533,27 @@ L4240:
 ;---------------------------------------------------------------------------------------------------
 ; AdjustAISPosition_B  ($4241)
 ;
-; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsA.
-; [reviewed]
+; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in
+; AisLoadFlagsRequested. [reviewed]
 ;
 ; Called from: AisState12_ThrottleOpen, AisState13_ClosedThrottle, AisState14_SpeedControl
 ;---------------------------------------------------------------------------------------------------
 AdjustAISPosition_B:
         cmpa    $00,x
         bne     L4288
-        ldab    <AisLoadFlagsA
-        orab    <AisLoadFlagsB
+        ldab    <AisLoadFlagsRequested
+        orab    <AisLoadFlagsApplied
         andb    $01,x
         bne     L4288
         ldab    $02,x
         beq     L4257
-        andb    <AisLoadFlagsA
-        andb    <AisLoadFlagsB
+        andb    <AisLoadFlagsRequested
+        andb    <AisLoadFlagsApplied
         beq     L4288
 L4257:
-        ldaa    <AisLoadFlagsA
+        ldaa    <AisLoadFlagsRequested
         anda    $03,x
-        staa    <AisLoadFlagsA
+        staa    <AisLoadFlagsRequested
         ldy     $04,x
         jsr     $00,y
         tab
@@ -2729,7 +2723,7 @@ L4394:
         jmp     >L449E
 
 L4397:
-        ldd     >Var_0445
+        ldd     >CatDownstreamSwitches_HB
         ldx     #$0000
         ldy     #$0443
         jsr     >CalculateVehicleSpeedOrEngineRpms
@@ -2799,8 +2793,8 @@ L4411:
 L442E:
         ldd     #$0000
         std     >CatTestTimer
-        std     >Var_0443
-        std     >Var_0445
+        std     >CatUpstreamSwitches_HB
+        std     >CatDownstreamSwitches_HB
         bra     L449E
 
 L443C:

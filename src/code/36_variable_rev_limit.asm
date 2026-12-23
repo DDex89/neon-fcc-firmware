@@ -20,7 +20,7 @@
 ; never trigger and only the fixed rev limits act. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CalculateVariableRevLimit_MM:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         bita    #$80
         bne     JumpTo_VarRevLimit_Return
         ldd     <VehicleSpeed_HB
@@ -104,7 +104,7 @@ StoreVariableRevLimit:
         ldaa    #$FF
 LFCF1:
         psha
-        ldaa    >Var_0183
+        ldaa    >AlternatorDutyFiltered
         ldx     #RevLimitFrom0183
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula

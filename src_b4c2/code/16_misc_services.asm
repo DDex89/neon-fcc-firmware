@@ -23,14 +23,14 @@ AltSerialComsRoutine:
         ldaa    >BAUD
         cmpa    #$25
         beq     L6796
-        ldaa    >BYTE_MODE_SERIAL_CODE_DOWNLOAD_ROUTINE
+        ldaa    >ByteModeDownload_SM
         cmpa    #$39
         bne     L67EB
         ldab    >SCDR
         ldaa    >SCSR
         bita    #$20
         beq     L67EB
-        jmp     >L6865
+        jmp     >DebugMode_EnterFastSerial
 
 L6796:
         ldab    >SCDR
@@ -150,11 +150,11 @@ L685C:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L6865  ($6834)
+; DebugMode_EnterFastSerial  ($6834)
 ;
-; Called from: BYTE_MODE_SERIAL_CODE_DOWNLOAD_ROUTINE
+; Called from: ByteModeDownload_SM
 ;---------------------------------------------------------------------------------------------------
-L6865:
+DebugMode_EnterFastSerial:
         cmpb    #$14
         beq     L686A
         rts
@@ -162,7 +162,7 @@ L6865:
 L686A:
         ldab    >LD03E
         beq     L6886
-        clr     >AltSerial_0480
+        clr     >DownloadState
         ldab    #$25
         stab    >BAUD
         ldab    >DebugTemp3
@@ -176,11 +176,11 @@ L6886:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L6887  ($6856)
+; DebugMode_SparkOverride  ($6856)
 ;
 ; Called from: ScheduleIgnitionCoils
 ;---------------------------------------------------------------------------------------------------
-L6887:
+DebugMode_SparkOverride:
         psha
         ldaa    >LD03E
         beq     L6894
@@ -198,7 +198,7 @@ L6896:
 
 
 ;---------------------------------------------------------------------------------------------------
-; TweakInjectorPW  ($686A)
+; DebugMode_InjectorOverride  ($686A)
 ;
 ; Diagnostic override of the injector pulse width. [reviewed]
 ;
@@ -208,7 +208,7 @@ L6896:
 ;
 ; Called from: IncludeInjectorLatency, ThrottleFlooredWhileStarting_UnloadFuel
 ;---------------------------------------------------------------------------------------------------
-TweakInjectorPW:
+DebugMode_InjectorOverride:
         psha
         ldaa    >LD03E
         beq     L68A8
@@ -247,7 +247,7 @@ Dead_68BD:
 
 
 ;---------------------------------------------------------------------------------------------------
-; EmmissionMaintenanceRemider1_MM  ($688D)
+; OdometerInitAndEmrCheck_MM  ($688D)
 ;
 ; Emission maintenance reminder (EMR): keeps a mileage record in the internal EEPROM. [reviewed]
 ;
@@ -258,7 +258,7 @@ Dead_68BD:
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
-EmmissionMaintenanceRemider1_MM:
+OdometerInitAndEmrCheck_MM:
         ldaa    >PPROG
         bne     L68C9
         ldd     >EEPROM3
@@ -355,7 +355,7 @@ L695C:
         subb    #$10
 L6966:
         stab    <DRBOffsetStored_HB
-        bsr     L699B
+        bsr     ReadPreviousOdometerEntry
         staa    <DRBOffsetStored_LB
         bset    <BitFlags72,#$02
         rts
@@ -366,7 +366,7 @@ L6970:
         bhi     L6958
         cmpb    #$00
         bcs     L6958
-        bsr     L699B
+        bsr     ReadPreviousOdometerEntry
         stab    <DRBOffsetStored_LB
         inc     >DRBOffsetStored_HB
         bclr    <BitFlags73,#$02
@@ -385,11 +385,11 @@ L699A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L699B  ($696A)
+; ReadPreviousOdometerEntry  ($696A)
 ;
-; Called from: EmmissionMaintenanceRemider1_MM
+; Called from: OdometerInitAndEmrCheck_MM
 ;---------------------------------------------------------------------------------------------------
-L699B:
+ReadPreviousOdometerEntry:
         ldx     #EEPROM1
         subb    #$02
         cmpb    #$00
@@ -407,11 +407,11 @@ L69AD:
 
 
 ;---------------------------------------------------------------------------------------------------
-; EmmissionMaintenanceRemider2_MM  ($697E)
+; EepromWriteStep_MM  ($697E)
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
-EmmissionMaintenanceRemider2_MM:
+EepromWriteStep_MM:
         brset   <Counter_MainLoop,#$01,L6A21
         brclr   <BitFlags72,#$01,L6A1D
         ldaa    <CountdownTimerFromKeyOn
@@ -591,7 +591,7 @@ L6AD6:
         bra     L6B07
 
 L6ADE:
-        bra     CODE6b1d
+        bra     EgrMon_Accumulate
 
 L6AE0:
         bmi     L6AD1
@@ -607,7 +607,7 @@ L6AE2:
 ; Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outside.
 ; [reviewed]
 ;
-; Called from: CODE6b1d, MonitorEgrFlow
+; Called from: EgrMon_Accumulate, MonitorEgrFlow
 ;---------------------------------------------------------------------------------------------------
 EGR_CheckHiLoLimits:
         cmpa    $00,x
@@ -645,11 +645,11 @@ EGR_ResetEGRVars:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE6b1d  ($6AEC)
+; EgrMon_Accumulate  ($6AEC)
 ;---------------------------------------------------------------------------------------------------
-CODE6b1d:
+EgrMon_Accumulate:
         cpx     >EGR15A_EgrMonSampleCount2           ; EGR15A: EGR flow monitor: samples (EgrMonSampleCount, word) before the result
-        bcc     CODE6b91
+        bcc     EgrMon_FailedPass
 L6B22:
         inx
         stx     >EgrMonSampleCount
@@ -712,9 +712,9 @@ L6B6B:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE6b91  ($6B60)
+; EgrMon_FailedPass  ($6B60)
 ;---------------------------------------------------------------------------------------------------
-CODE6b91:
+EgrMon_FailedPass:
         ldd     #$0000
         std     >EgrMonSampleCount
         ldaa    >ObdMonStatus_Egr
@@ -743,11 +743,11 @@ L6BC2:
 
 
 ;---------------------------------------------------------------------------------------------------
-; BYTE_MODE_SERIAL_CODE_DOWNLOAD_ROUTINE  ($6B92)
+; ByteModeDownload_SM  ($6B92)
 ;
 ; Called from: DRBIISerialCommunications_MM
 ;---------------------------------------------------------------------------------------------------
-BYTE_MODE_SERIAL_CODE_DOWNLOAD_ROUTINE:
+ByteModeDownload_SM:
         brset   <DRBSerialMode,#$40,L6BCB
         rts
 
@@ -773,8 +773,8 @@ L6BE6:
         cmpb    #$F8
         bcc     L6BF1
 L6BEA:
-        jsr     >L6865
-        jsr     >L6D56
+        jsr     >DebugMode_EnterFastSerial
+        jsr     >Download_ResetState
         rts
 
 L6BF1:
@@ -823,11 +823,11 @@ L6C2D:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE6c36  ($6C05)
+; DownloadHandler_Start  ($6C05)
 ;---------------------------------------------------------------------------------------------------
-CODE6c36:
+DownloadHandler_Start:
         ldd     #$0017
-        jsr     >L6D56
+        jsr     >Download_ResetState
         jmp     >L6D4F
 
 L6C3F:
@@ -847,18 +847,18 @@ L6C49:
         bcs     L6C66
         asla
         bcs     L6C5C
-        stab    >AltSerial_016B
+        stab    >DownloadAddress_LB
         ldaa    #$10
         bra     L6C84
 
 L6C5C:
-        stab    >AltSerial_016A
-        jsr     >L6D66
+        stab    >DownloadAddress_HB
+        jsr     >Download_CheckAddress
         ldaa    #$20
         bra     L6C84
 
 L6C66:
-        ldy     >AltSerial_016A
+        ldy     >DownloadAddress_HB
         ldab    $00,y
         ldaa    #$40
         bra     L6C84
@@ -867,7 +867,7 @@ L6C71:
         cmpb    #$FE
         beq     L6C82
 L6C75:
-        jsr     >L6D56
+        jsr     >Download_ResetState
         cmpb    #$1B
         bne     L6C7F
         bset    <DRBSerialMode,#$40
@@ -882,19 +882,19 @@ L6C84:
 
 L6C89:
         sei
-        ldy     >AltSerial_016A
+        ldy     >DownloadAddress_HB
         cpy     #IDENT1_IDCode_1                     ; IDCODE_1 (IDCODE_1)
         bcs     L6CA1
         stab    $00,y
 L6C97:
         ldab    $00,y
-        jsr     >L6D56
+        jsr     >Download_ResetState
         cli
         jmp     >L6D51
 
 L6CA1:
         ldx     #$04B0
-        ldy     #CODE6cc4
+        ldy     #ExternalFlashWriteByte
 L6CA8:
         ldaa    $00,y
         staa    $00,x
@@ -903,16 +903,16 @@ L6CA8:
         cpy     #L6CE1
         bne     L6CA8
         ldx     #$04B0
-        ldy     >AltSerial_016A
+        ldy     >DownloadAddress_HB
         jsr     $00,x
         ldx     #$0480
         bra     L6C97
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE6cc4  ($6C93)
+; ExternalFlashWriteByte  ($6C93)
 ;---------------------------------------------------------------------------------------------------
-CODE6cc4:
+ExternalFlashWriteByte:
         ldaa    #$AA
         staa    >LD555
         lsra
@@ -940,23 +940,23 @@ L6CE1:
         bcs     L6CFE
         asla
         bcs     L6CF7
-        stab    >AltSerial_0169
+        stab    >DownloadCount_LB
         ldaa    #$08
         bra     L6D18
 
 L6CF7:
-        stab    >AltSerial_0168
+        stab    >DownloadCount_HB
         ldaa    #$10
         bra     L6D18
 
 L6CFE:
-        stab    >AltSerial_016B
+        stab    >DownloadAddress_LB
         ldaa    #$20
         bra     L6D18
 
 L6D05:
-        stab    >AltSerial_016A
-        jsr     >L6D66
+        stab    >DownloadAddress_HB
+        jsr     >Download_CheckAddress
         ldaa    #$C0
         bra     L6D18
 
@@ -972,8 +972,8 @@ L6D18:
         jmp     >L6D4F
 
 L6D1D:
-        ldx     >AltSerial_016A
-        ldy     >AltSerial_0168
+        ldx     >DownloadAddress_HB
+        ldy     >DownloadCount_HB
         ldab    >SCDR
         ldaa    $00,x
         staa    >SCDR
@@ -981,22 +981,22 @@ L6D1D:
         dey
         bne     L6D39
         ldx     #$0480
-        jsr     >L6D56
+        jsr     >Download_ResetState
         pulx
         rts
 
 L6D39:
-        stx     >AltSerial_016A
-        sty     >AltSerial_0168
+        stx     >DownloadAddress_HB
+        sty     >DownloadCount_HB
         cba
         bne     L6D45
         pulx
         rts
 
 L6D45:
-        ldaa    >AltSerial_0480
+        ldaa    >DownloadState
         anda    #$7F
-        staa    >AltSerial_0480
+        staa    >DownloadState
         pulx
         rts
 
@@ -1009,11 +1009,11 @@ L6D51:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L6D56  ($6D25)
+; Download_ResetState  ($6D25)
 ;
-; Called from: BYTE_MODE_SERIAL_CODE_DOWNLOAD_ROUTINE, CODE6c36, CODE6cc4, L6D66
+; Called from: ByteModeDownload_SM, DownloadHandler_Start, Download_CheckAddress, ExternalFlashWriteByte
 ;---------------------------------------------------------------------------------------------------
-L6D56:
+Download_ResetState:
         clr     $00,x
         bclr    <DRBSerialMode,#$40
         rts
@@ -1022,7 +1022,7 @@ L6D56:
 ;---------------------------------------------------------------------------------------------------
 ; EchoSerialData  ($6D2B)
 ;
-; Called from: CODE6cc4
+; Called from: ExternalFlashWriteByte
 ;---------------------------------------------------------------------------------------------------
 EchoSerialData:
         ldaa    >SCSR
@@ -1032,13 +1032,13 @@ EchoSerialData:
 
 
 ;---------------------------------------------------------------------------------------------------
-; L6D66  ($6D35)
+; Download_CheckAddress  ($6D35)
 ;
-; Called from: CODE6c36, CODE6cc4
+; Called from: DownloadHandler_Start, ExternalFlashWriteByte
 ;---------------------------------------------------------------------------------------------------
-L6D66:
+Download_CheckAddress:
         pshx
-        ldx     >AltSerial_016A
+        ldx     >DownloadAddress_HB
         cpx     #L1200
         bcs     L6D7E
         cpx     #$FFFF
@@ -1050,7 +1050,7 @@ L6D66:
 L6D7E:
         pulx
         ldx     #$0480
-        jsr     >L6D56
+        jsr     >Download_ResetState
 L6D85:
         pulx
         rts

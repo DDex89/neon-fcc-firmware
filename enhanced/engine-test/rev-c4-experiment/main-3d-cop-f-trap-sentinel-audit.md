@@ -48,9 +48,9 @@ combines mutually exclusive maxima; not certified WCET.
 
 verify_subloop_f_trap_sentinel.mjs
 (c08ebf238e7126943a1d36a31ccbd747ade7c895).
-8D9D stores trap bit in Temp0 and ORs into BYTE00. Common reset
-8E95 branches on AAA5: warm path retains BYTE00, nonvalidated
-path copies Temp0 into BYTE00 (trap bit, not zero). Clearing
+8D9D stores trap bit in Temp0 and ORs into TrapCause. Common reset
+8E95 branches on AAA5: warm path retains TrapCause, nonvalidated
+path copies Temp0 into TrapCause (trap bit, not zero). Clearing
 ranges start 0037/014E or 000B/0102, excludes 0000; 01FD coolant
 status cleared. Normal reset initializes Temp0=0 but warm path
 can retain earlier causes. Need full reset path and actual ADC

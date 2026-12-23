@@ -24,7 +24,7 @@
 ControlEngineCutout_MM:
         brclr   <TimerOverflowsBetweenCamPulses,#$FF,L705E
         bclr    <BitFlags69,#$0C
-        clr     >Counter_FuelEngRunning_0450
+        clr     >FuelReturnEvents
         brset   <BitFlags6a,#$08,L705D
         clr     >Counter_FuelEngRunning
 L705D:
@@ -75,7 +75,7 @@ ShutOffEngineForThisRotation:
         bset    <BitFlags69,#$04
 L7095:
         bclr    <BitFlags69,#$08
-        clr     >Counter_FuelEngRunning_0450
+        clr     >FuelReturnEvents
         rts
 
 
@@ -83,14 +83,14 @@ L7095:
 ; Cutout_BeginOverboostTimerCountdown  ($709C)
 ;---------------------------------------------------------------------------------------------------
 Cutout_BeginOverboostTimerCountdown:
-        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Overboost shutoff duration - $ff to disable - stock $5a
+        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Countdown reload value for timed overboost cut; decremented on qualify
         staa    <Timer_OverboostCountdown
         bra     L70BF
 
 L70A3:
-        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM.
+        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown
         bcs     Cutout_BeginOverboostTimerCountdown
-        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM.
+        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP
         bhi     Cutout_SetOBCodeAndShutdown
         ldaa    <Timer_OverboostCountdown
         beq     Cutout_SetOBCodeAndShutdown
@@ -111,9 +111,9 @@ L70BF:
         ldaa    <EngineRpm_HB
         cmpa    >VariableRevLimit
         bcs     Cutout_CheckRevLimiters
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         oraa    #$40
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
         bra     ShutOffEngineForThisRotation
 
 
@@ -170,7 +170,7 @@ Cutout_CheckRevLimitingValues:
 L7116:
         brset   <BitFlags66,#$40,Cutout_CheckMPHLimitingValues
         bclr    <BitFlags69,#$08
-        clr     >Counter_FuelEngRunning_0450
+        clr     >FuelReturnEvents
         brset   <BitFlags6a,#$08,L7127
         clr     >Counter_FuelEngRunning
 L7127:
@@ -233,7 +233,7 @@ L7176:
         ldx     #DFRPM1_DecelFuelShutoffTurnonLimitFromCoolantTemp ; DFRPM1: DecelFuelShutoffTurnonLimitFromCoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
-        ldaa    >Var_046F
+        ldaa    >AlternatorLoadFiltered
         ldx     #DFRPMX_DecelFuelShutoffTurnonLimitFrom0x046f ; DFRPMX: DecelFuelShutoffTurnonLimitFrom0x046f
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pulb
@@ -278,14 +278,14 @@ L71C3:
 ; Cutout_BeginOverboostTimerCountdownAgain  ($71CB)
 ;---------------------------------------------------------------------------------------------------
 Cutout_BeginOverboostTimerCountdownAgain:
-        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Overboost shutoff duration - $ff to disable - stock $5a
+        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Countdown reload value for timed overboost cut; decremented on qualify
         staa    <Timer_OverboostCountdown
         bra     Cutout_DetermineLimpModeCutoutRPM
 
 L71D2:
-        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM.
+        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown
         bcs     Cutout_BeginOverboostTimerCountdownAgain
-        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: If MAP + BARO exceeds MPSHOF, wait SHFDLT, then kill engine for TRNTM.
+        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP
         bhi     L71E5
         ldaa    <Timer_OverboostCountdown
         beq     L71E5
@@ -305,9 +305,9 @@ Cutout_DetermineLimpModeCutoutRPM:
         ldaa    <EngineRpm_HB
         cmpa    >VariableRevLimit
         bcc     L7241
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         anda    #$BF
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
         ldx     #REVLMT_MapLimpinAndThrAbove25PercentLower1850 ; REVLMT: Fuel Off RPM for bad MAP
         brclr   <b58_IPL1,#$A0,L720B
         ldab    >THRTHR_25PctThrValueFromShutoff     ; THRTHR (25PctThrValueFromShutoff)
@@ -352,21 +352,22 @@ L7241:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE7242_SM  ($7242)
+; FilterAsdVolts_SM  ($7242)
 ;
 ; ASD supply voltage processing. [reviewed]
 ;
 ; Converts AsdOutputVolts and BatteryVolts through TABLEce82 and TABLEce95, combines them and
-; filters the result into AsdVolts_000B with weight LCE94 (with a start-up delay Var_0218). Sets
-; SystemStatusFlag_4b6 bit 5 above LCEA3 and clears it below LCEA4. Runs in SubLoopG.
+; filters the result into AsdVoltsFiltered with weight LCE94 (with a start-up delay
+; AsdVoltsCheckDelay). Sets SystemStatusFlags bit 5 above LCEA3 and clears it below LCEA4. Runs in
+; SubLoopG.
 ;
 ; Called from: SubLoopG
 ;---------------------------------------------------------------------------------------------------
-CODE7242_SM:
-        ldaa    >Var_0218
+FilterAsdVolts_SM:
+        ldaa    >AsdVoltsCheckDelay
         beq     L7284
         deca
-        staa    >Var_0218
+        staa    >AsdVoltsCheckDelay
         beq     L7250
         jmp     >L72F7
 
@@ -392,25 +393,25 @@ L726D:
         bcc     L7272
         ldaa    #$FF
 L7272:
-        staa    >AsdVolts_04BD
-        staa    >AsdVolts_04BB
-        staa    >AsdVolts_04BC
-        ldab    >SystemStatusFlag_4b6
+        staa    >AsdVoltsCorrected_AtStart
+        staa    >AsdVoltsCorrected
+        staa    >AsdVoltsCorrected_Previous
+        ldab    >SystemStatusFlags
         bitb    #$10
         beq     L7284
-        staa    <AsdVolts_000B
+        staa    <AsdVoltsFiltered
 L7284:
-        ldaa    >AsdVolts_04BB
-        staa    >AsdVolts_04BC
+        ldaa    >AsdVoltsCorrected
+        staa    >AsdVoltsCorrected_Previous
         ldaa    >AsdOutputVolts
         ldx     #TABLEce82
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        staa    >AsdVolts_04BB
+        staa    >AsdVoltsCorrected
         ldaa    <BatteryVolts
         ldx     #TABLEce95
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
-        ldaa    >AsdVolts_04BB
+        ldaa    >AsdVoltsCorrected
         ldab    <Temp0
         bpl     L72AE
         negb
@@ -424,15 +425,15 @@ L72AE:
         bcc     L72B3
         ldaa    #$FF
 L72B3:
-        staa    >AsdVolts_04BB
+        staa    >AsdVoltsCorrected
         ldaa    #$FF
         suba    >LCE94
-        ldab    <AsdVolts_000B
+        ldab    <AsdVoltsFiltered
         mul
         adca    #$00
         psha
         ldaa    >LCE94
-        ldab    >AsdVolts_04BB
+        ldab    >AsdVoltsCorrected
         mul
         adca    #$00
         pulb
@@ -440,23 +441,23 @@ L72B3:
         bcc     L72D0
         ldaa    #$FF
 L72D0:
-        staa    <AsdVolts_000B
-        ldaa    >SystemStatusFlag_4b6
+        staa    <AsdVoltsFiltered
+        ldaa    >SystemStatusFlags
         bita    #$08
         bne     L72F7
-        ldaa    <AsdVolts_000B
+        ldaa    <AsdVoltsFiltered
         cmpa    >LCEA3
         bls     L72EA
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         oraa    #$20
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
         bra     L72F7
 
 L72EA:
         cmpa    >LCEA4
         bcc     L72F7
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         anda    #$DF
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
 L72F7:
         rts

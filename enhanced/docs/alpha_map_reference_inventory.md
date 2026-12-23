@@ -22,7 +22,7 @@ Generated from the six-point read-only audit, CI run 46328323929. This is a lexi
 | 340 | `ControlAIS_MM` | `ldaa    <BaroPressure` |
 | 1258 | `L3A8C` | `cmpa    <MapValue` |
 | 1502 | `L3C2E` | `ldaa    <MapValue` |
-| 1880 | `L3E4E` | `cmpb    <MapValue` |
+| 1880 | `AisLoadStep_AcOff` | `cmpb    <MapValue` |
 | 2191 | `L401B` | `ldaa    <BaroPressure` |
 | 2321 | `L40FD` | `ldab    <MapValue` |
 | 2326 | `L4116` | `suba    <MapValue` |

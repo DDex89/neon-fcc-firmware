@@ -12,12 +12,9 @@ L16E8                                        equ $16E8
 L1A83                                        equ $1A83
 L1AA3                                        equ $1AA3
 L2008                                        equ $2008
-CODE2303                                     equ $2303
 L2403                                        equ $2403
 L2619                                        equ $2619
 L2648                                        equ $2648
-CODE2e85                                     equ $2E85
-CODE2f7c                                     equ $2F7C
 L39B6                                        equ $39B6
 L3BCE                                        equ $3BCE
 L3D89                                        equ $3D89

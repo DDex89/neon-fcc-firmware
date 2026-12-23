@@ -43,8 +43,8 @@ byte and RAM[0] -> 130505 pass beyond group, conditional
 on selected synthetic values, not probability. If RAM[0]=0,
 all terminate <=4; 64..142 cycles. Example group0 sensor=0,
 RAM[0]=1 passes sentinel; following data may be interpreted
-as table entries. Trap 8D9D ORs fault cause into BYTE00;
-reset init restores Temp0 to BYTE00 on cold/nonvalidated
+as table entries. Trap 8D9D ORs fault cause into TrapCause;
+reset init restores Temp0 to TrapCause on cold/nonvalidated
 branch and warm path may retain it. Need trace actual
 post-reset and sensor states before claiming reachability
 or out-of-range read sequence. Do not silently force zero.
@@ -78,7 +78,7 @@ F max dominated by unresolved FA9D count-zero envelope,
 not realistic operating timing. All 8 structural roots
 conditional, not certified WCET. Main 21 calls remain open.
 Mask sites inventory not complete dynamic I-state proof.
-Next: qualify table pointer provenance, BYTE00 and error timer
+Next: qualify table pointer provenance, TrapCause and error timer
 writers, then remaining Main dispatcher/loops (253A,2A22,
 3570,6CBD,5078,554D,5943/597C/59B5/5A84,F0AE,
 3306,4C78/4C8B/4DBE,5260,5C3A,5EB5,752E,B3EA,B528,

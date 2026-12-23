@@ -82,7 +82,7 @@ requires for the protected registers. It then checks whether RAM survived:
 - if the sum matches the stored copy, RESET generates the `$AAA5` marker and selects warm start (retained data);
 - otherwise RAM is cleared and default values are loaded (cold start).
 
-The `Trap_*` stubs record a cause in `BYTE00` and use a separate recovery path: only an existing `$AAA5` marker selects warm retention, without recalculating the sum. The main loop writes this marker; key-off publishes the actual sum (maximum `$7F80`). A normal RESET with `$AAA5` therefore selects cold defaults. COP and clock monitor use their own reset vectors into the trap path. The trap's `TSX; LDD $08,X` does not read the complete saved PC in a standard HC11 interrupt frame; reset-type sources have no ordinary interrupt frame. See the [source audit](https://github.com/DDex89/neon-fcc-firmware/blob/f4a3976f4b8af1babd5b2150606e732004eec4a3/docs/en/reset-retention-audit.md).
+The `Trap_*` stubs record a cause in `TrapCause` and use a separate recovery path: only an existing `$AAA5` marker selects warm retention, without recalculating the sum. The main loop writes this marker; key-off publishes the actual sum (maximum `$7F80`). A normal RESET with `$AAA5` therefore selects cold defaults. COP and clock monitor use their own reset vectors into the trap path. The trap's `TSX; LDD $08,X` does not read the complete saved PC in a standard HC11 interrupt frame; reset-type sources have no ordinary interrupt frame. See the [source audit](https://github.com/DDex89/neon-fcc-firmware/blob/f4a3976f4b8af1babd5b2150606e732004eec4a3/docs/en/reset-retention-audit.md).
 
 | Cause bit | Trap |
 |---|---|

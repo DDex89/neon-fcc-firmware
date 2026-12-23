@@ -17,7 +17,7 @@ the zero output flag. Eight records:
 24B0->24B2, 24C0->24C2, 24D0->24D2, 24E0->24E2.
 No instruction, threshold value, flags field, RAM allocation,
 stack depth, code cave, vector, IRQ mask or watchdog change.
-This removes BYTE00 dereference without erasing the trap log.
+This removes TrapCause dereference without erasing the trap log.
 The second routine 24E4 is disabled in CONFIG2=80, but tested
 as enabled in selected abstract fixtures.
 
@@ -44,7 +44,7 @@ verify_temp_sentinel_candidate.mjs
 7d0e3a90ade153f953b0627bbec81b959b8f2b18, re-executed corrected core).
 Byte signatures of entire 2480 and 24E4 routines verified.
 For each enabled routine 65536 temp/status pairs compared against
-original BYTE00=0 with candidate BYTE00=FF. Additionally 262144
+original TrapCause=0 with candidate TrapCause=FF. Additionally 262144
 cause/group/temp fixtures with varied preserved flag bits per
 routine. Total 655360 paired fixtures, zero mismatches in status,
 A/B/X, selected NZVC, iteration count or modeled cycle count for
@@ -64,7 +64,7 @@ Nominal E=2MHz. Initial verifier 2480 prefix mistakenly used
 21 rather than 19 E cycles; fixed and re-executed. This agrees
 with prior 2480 bound 64..142. The established F bound
 994..13196 E (0.497..6.598 ms) remains numerically unchanged
-under remaining prior conditions; sentinel BYTE00=0 premise
+under remaining prior conditions; sentinel TrapCause=0 premise
 removed by design. No full CFG rerun for new image yet.
 Prior cause80/ADC196/cold scale/temp127/group0/low flags0
 witness: candidate terminates at 244C after 4 comparisons,

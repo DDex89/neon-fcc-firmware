@@ -60,7 +60,7 @@ the likely places are the two AN4 inputs that are read but never used.
 | Switch byte from the companion chip (reply decoded as register `$48`) | `SwitchInputs` ($00ED). Bit 6 is used by the idle speed target, the AIS state choice, the rev limiter, speed control and the CCD switch message, so it is the park / neutral switch. Bit 5 is used by speed control and the AIS; its meaning is not known | 50 (bit 6) | [inferred] |
 | Second input word from the companion chip (reply decoded as register `$50`) | `LinkInputWordHi/Lo` ($00F0/$00F1); bits 0 and 3 confirm `OutputBits2` bits 0 and 3 during the key-off O2 heater test | ? | [code] |
 | `$0409` bit 1 | Alternate speed control switch input, used when CONFIG2 bit 5 is set | ? | [code] |
-| `$0409` bit 2 | Debounced input in `CODEe74f_MM` (polarity set by CONFIG2 bit 5) and in the idle speed check | ? | [code] |
+| `$0409` bit 2 | Debounced input in `DebounceAcAndPowerSteeringSwitches_SM` (polarity set by CONFIG2 bit 5) and in the idle speed check | ? | [code] |
 | `$0400` bit 6 | Read by the shutdown routine (`GetControlFeedback_DetermineIfShutdownRequired_MM`) | ? | [code] |
 
 The brake (32), A/C request (33), reverse lamp (55) and power steering pressure (56) switches are

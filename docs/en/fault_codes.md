@@ -42,22 +42,22 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 
 | # | Addr | Flash | OBD-II | Meaning | Enabled | Flags | Count | Bit | Reported by |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | `$D4E3` | 12 |  | *Battery disconnected (memory lost)* | yes | `83` P3 | 0 | 01.0 | `ErrorCodeRoutine_Unused` |
-| 1 | `$D4EB` | 54 | P0340 | Camshaft position sensor circuit | yes | `D3` E C P3 | 10 | 01.1 | `CODE8059_MM` |
+| 0 | `$D4E3` | 12 |  | *Battery disconnected (memory lost)* | yes | `83` P3 | 0 | 01.0 | `ObdFfPid02_StoredCode` |
+| 1 | `$D4EB` | 54 | P0340 | Camshaft position sensor circuit | yes | `D3` E C P3 | 10 | 01.1 | `CheckCamCrankAlignment_SM` |
 | 2 | `$D4F3` | 53 | P0605 | Internal controller failure | — | `03` P3 | 1 | 01.2 | `CaculateChecksum` |
 | 3 | `$D4FB` | 52 |  | *Fuel system rich* | — | `00`  | 1 | 01.3 |  |
 | 4 | `$D503` | 51 |  | *Fuel system lean* | — | `00`  | 1 | 01.4 |  |
-| 5 | `$D50B` | 47 |  | *Charging voltage low* | yes | `A0` L | 10 | 01.5 | `CODE1998` |
+| 5 | `$D50B` | 47 |  | *Charging voltage low* | yes | `A0` L | 10 | 01.5 | `BatteryVoltage_LowChargeTest` |
 | 6 | `$D513` | 46 |  | *Charging voltage high* | yes | `A0` L | 32 | 01.6 | `CheckForErrorsAndSetCodes_MM` |
 | 7 | `$D51B` | 45 |  | *Overboost / overdrive* | — | `00`  | 8 | 01.7 | `Cutout_BeginOverboostTimerCountdownAgain`, `Cutout_SetOBCodeAndShutdown` |
 | 8 | `$D523` | 52 |  | *Fuel system rich* | — | `00`  | 1 | 00.0 |  |
 | 9 | `$D52B` | 51 |  | *Fuel system lean* | — | `00`  | 1 | 00.1 |  |
 | 10 | `$D533` | 42 |  | *ASD relay / supply* | yes | `83` P3 | 32 | 00.2 |  |
-| 11 | `$D53B` | 41 |  | *Generator field* | yes | `A0` L | 20 | 00.3 | `CODE64ea_SM`, `VerifyOperationOfFuelInjectorDrivers_MM` |
+| 11 | `$D53B` | 41 |  | *Generator field* | yes | `A0` L | 20 | 00.3 | `CheckGeneratorFieldFeedback_SM`, `VerifyOperationOfFuelInjectorDrivers_MM` |
 | 12 | `$D543` | 37 | P0743 | Torque converter clutch solenoid circuit | — | `13` C P3 | 32 | 00.4 |  |
 | 13 | `$D54B` | 36 |  |  | — | `00`  | 1 | 00.5 |  |
 | 14 | `$D553` | 35 | P1491 | Radiator fan relay circuit | yes | `C3` E P3 | 32 | 00.6 |  |
-| 15 | `$D55B` | 34 |  | *Speed control* | yes | `90` C | 0 | 00.7 | `CODEf101` |
+| 15 | `$D55B` | 34 |  | *Speed control* | yes | `90` C | 0 | 00.7 | `CruiseSwitch_NoButton` |
 | 16 | `$D563` | 33 |  | *A/C clutch relay* | yes | `80`  | 32 | 03.0 |  |
 | 17 | `$D56B` | 32 | P0403 | EGR solenoid circuit | yes | `C3` E P3 | 32 | 03.1 |  |
 | 18 | `$D573` | 31 | P0443 | EVAP purge solenoid circuit | yes | `C3` E P3 | 32 | 03.2 |  |
@@ -82,7 +82,7 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 37 | `$D60B` | 14 | P0108 | MAP sensor voltage high | yes | `D3` E C P3 | 20 | 05.5 | `VerifyOperationOfMapSensor_MM` |
 | 38 | `$D613` | 13 |  | *MAP: no change in vacuum* | — | `13` C P3 | 10 | 05.6 |  |
 | 39 | `$D61B` | 13 | P1297 | No change in MAP from start to run | yes | `D3` E C P3 | 20 | 05.7 | `ResetInterrupt`, `VerifyOperationOfMapSensor_MM` |
-| 40 | `$D623` | 11 | P0335 | Crankshaft position sensor circuit | yes | `83` P3 | 10 | 04.0 | `CODE8059_MM` |
+| 40 | `$D623` | 11 | P0335 | Crankshaft position sensor circuit | yes | `83` P3 | 10 | 04.0 | `CheckCamCrankAlignment_SM` |
 | 41 | `$D62B` | 43 | P0353 | Ignition coil C primary circuit | — | `03` P3 | 9 | 04.1 |  |
 | 42 | `$D633` | 43 | P0352 | Ignition coil B primary circuit | yes | `C3` E P3 | 9 | 04.2 |  |
 | 43 | `$D63B` | 43 | P0351 | Ignition coil A primary circuit | yes | `C3` E P3 | 9 | 04.3 |  |
@@ -90,8 +90,8 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 45 | `$D64B` | 52 |  | *Fuel system rich* | — | `03` P3 | 1 | 04.5 |  |
 | 46 | `$D653` | 32 | P0401 | EGR system: insufficient flow | yes | `CB` E I P3 | 1 | 04.6 |  |
 | 47 | `$D65B` | 61 |  | *Baro read solenoid* | — | `03` P3 | 1 | 04.7 |  |
-| 48 | `$D663` | 62 |  | *Emission maintenance reminder mileage* | yes | `83` P3 | 3 | 07.0 | `EmmissionMaintenanceRemider1_MM` |
-| 49 | `$D66B` | 63 |  | *EEPROM write failure* | yes | `83` P3 | 10 | 07.1 | `EmmissionMaintenanceRemider2_MM` |
+| 48 | `$D663` | 62 |  | *Emission maintenance reminder mileage* | yes | `83` P3 | 3 | 07.0 | `OdometerInitAndEmrCheck_MM` |
+| 49 | `$D66B` | 63 |  | *EEPROM write failure* | yes | `83` P3 | 10 | 07.1 | `EepromWriteStep_MM` |
 | 50 | `$D673` | 45 | P0750 | Shift solenoid A (overdrive) circuit | — | `03` P3 | 1 | 07.2 |  |
 | 51 | `$D67B` | 36 | P0412 | Secondary air switching solenoid circuit | — | `03` P3 | 32 | 07.3 |  |
 | 52 | `$D683` | 35 |  | *Radiator fan relay* | — | `03` P3 | 1 | 07.4 |  |
@@ -110,10 +110,10 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 65 | `$D6EB` | 21 | P0154 | Bank 2 O2 sensor stays at center | — | `03` P3 | 1 | 09.1 |  |
 | 66 | `$D6F3` | 21 | P0152 | Bank 2 O2 sensor shorted to voltage | — | `03` P3 | 30 | 09.2 |  |
 | 67 | `$D6FB` | 51 |  | *Fuel system lean* | — | `03` P3 | 1 | 09.3 |  |
-| 68 | `$D703` | 53 | P0605 | Internal controller failure | yes | `C3` E P3 | 8 | 09.4 | `CODE5a0c` |
+| 68 | `$D703` | 53 | P0605 | Internal controller failure | yes | `C3` E P3 | 8 | 09.4 | `CheckCompanionChip_Unused` |
 | 69 | `$D70B` | 27 | P0205 | Injector 5 control circuit | — | `03` P3 | 1 | 09.5 |  |
 | 70 | `$D713` | 27 | P0206 | Injector 6 control circuit | — | `03` P3 | 1 | 09.6 |  |
-| 71 | `$D71B` | 44 |  | *Battery temperature sensor* | yes | `A0` L | 14 | 09.7 | `SomethingWithAmbientSensor_SM` |
+| 71 | `$D71B` | 44 |  | *Battery temperature sensor* | yes | `A0` L | 14 | 09.7 | `UpdateBatteryAndAmbientTemp_SM` |
 | 72 | `$D723` | 54 |  | *Camshaft sync signal* | — | `03` P3 | 1 | 08.0 |  |
 | 73 | `$D72B` | 11 |  | *No crank reference / timing* | — | `03` P3 | 1 | 08.1 |  |
 | 74 | `$D733` | 37 | P0712 | Transmission fluid temperature sensor voltage low | — | `00`  | 1 | 08.2 |  |
@@ -134,11 +134,11 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 89 | `$D7AB` | 66 |  | *No CCD bus messages* | — | `03` P3 | 1 | 0A.1 |  |
 | 90 | `$D7B3` | 33 |  | *A/C clutch relay* | — | `00`  | 1 | 0A.2 |  |
 | 91 | `$D7BB` | 33 |  | *A/C clutch relay* | — | `00`  | 1 | 0A.3 |  |
-| 92 | `$D7C3` | 35 | P1490 | Low speed fan relay circuit | — | `03` P3 | 32 | 0A.4 | `CODE5ae4` |
+| 92 | `$D7C3` | 35 | P1490 | Low speed fan relay circuit | — | `03` P3 | 32 | 0A.4 | `CheckOutputDriver_FanRelayA` |
 | 93 | `$D7CB` | 35 | P1489 | High speed fan relay circuit | — | `03` P3 | 32 | 0A.5 |  |
 | 94 | `$D7D3` | 64 | P0182 | Fuel temperature sensor voltage low | — | `03` P3 | 1 | 0A.6 |  |
 | 95 | `$D7DB` | 64 | P0183 | Fuel temperature sensor voltage high | — | `03` P3 | 1 | 0A.7 |  |
-| 96 | `$D7E3` | 66 | P1698 | No CCD messages from the transmission controller | — | `03` P3 | 1 | 0D.0 | `Set_ErrorBits_3_MM` |
+| 96 | `$D7E3` | 66 | P1698 | No CCD messages from the transmission controller | — | `03` P3 | 1 | 0D.0 | `CheckTcmMessages_MM` |
 | 97 | `$D7EB` | 66 |  | *No CCD bus messages* | — | `00`  | 1 | 0D.1 |  |
 | 98 | `$D7F3` | 64 | P1292 | CNG pressure sensor voltage high | — | `03` P3 | 1 | 0D.2 |  |
 | 99 | `$D7FB` | 64 | P1293 | CNG pressure sensor voltage low | — | `03` P3 | 1 | 0D.3 |  |
@@ -156,8 +156,8 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 111 | `$D85B` | 36 | P0411 | Secondary air: incorrect flow | — | `0B` I P3 | 1 | 0C.7 |  |
 | 112 | `$D863` | 64 | P0422 | Catalyst efficiency below threshold | yes | `CB` E I P3 | 1 | 0F.0 |  |
 | 113 | `$D86B` | 31 | P0441 | EVAP purge flow | — | `0B` I P3 | 1 | 0F.1 |  |
-| 114 | `$D873` | 37 | P1899 | Park/neutral switch stuck | — | `03` P3 | 1 | 0F.2 | `IncrementOrClearNormalOpCounter_SM`, `Set_ErrorBits_20_MM` |
-| 115 | `$D87B` | 65 | P0551 | Power steering pressure switch | yes | `C3` E P3 | 43 | 0F.3 | `CheckSpeedAndSomething_SM` |
+| 114 | `$D873` | 37 | P1899 | Park/neutral switch stuck | — | `03` P3 | 1 | 0F.2 | `IncrementOrClearNormalOpCounter_SM`, `CheckParkNeutralSwitch_MM` |
+| 115 | `$D87B` | 65 | P0551 | Power steering pressure switch | yes | `C3` E P3 | 43 | 0F.3 | `CheckPowerSteeringSwitch_SM` |
 | 116 | `$D883` | 27 |  | *Injector control circuit* | — | `03` P3 | 1 | 0F.4 |  |
 | 117 | `$D88B` | 43 |  | *Ignition coil / misfire* | — | `03` P3 | 1 | 0F.5 |  |
 | 118 | `$D893` | 52 | P0172 | Fuel system rich | yes | `CC` E I P4 | 1 | 0F.6 | `ObdTripEndLogic` |
@@ -175,7 +175,7 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 130 | `$D8F3` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 11.2 |  |
 | 131 | `$D8FB` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 11.3 |  |
 | 132 | `$D903` | 24 | P0121 | TPS voltage does not agree with MAP | yes | `D3` E C P3 | 32 | 11.4 | `FurtherMAPAndBaroDiagnostics2_SM` |
-| 133 | `$D90B` | 11 | P1390 | Timing belt skipped a tooth or more | yes | `D3` E C P3 | 10 | 11.5 | `CODE8059_MM` |
+| 133 | `$D90B` | 11 | P1390 | Timing belt skipped a tooth or more | yes | `D3` E C P3 | 10 | 11.5 | `CheckCamCrankAlignment_SM` |
 | 134 | `$D913` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 11.6 |  |
 | 135 | `$D91B` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 11.7 |  |
 | 136 | `$D923` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 10.0 |  |
@@ -193,13 +193,13 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 148 | `$D983` | 37 | P0740 | Torque converter clutch system | — | `03` P3 | 5 | 13.4 | `CheckErrorMaskingAndSetCodes_MM` |
 | 149 | `$D98B` | 42 |  | *ASD relay / supply* | — | `03` P3 | 5 | 13.5 | `CheckAnalog0170Limits_SM` |
 | 150 | `$D993` | 42 |  | *ASD relay / supply* | — | `03` P3 | 1 | 13.6 | `CheckAnalog0170Limits2_SM` |
-| 151 | `$D99B` | 42 |  | *ASD relay / supply* | yes | `83` P3 | 1 | 13.7 | `CheckStuffAndSetStatusFlags_SM` |
+| 151 | `$D99B` | 42 |  | *ASD relay / supply* | yes | `83` P3 | 1 | 13.7 | `DetectHighAsdVolts_SM` |
 | 152 | `$D9A3` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 12.0 |  |
 | 153 | `$D9AB` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 12.1 |  |
 | 154 | `$D9B3` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 12.2 |  |
 | 155 | `$D9BB` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 12.3 |  |
 | 156 | `$D9C3` | 53 |  | *Internal controller failure* | — | `10` C | 1 | 12.4 |  |
-| 157 | `$D9CB` | 11 | P1391 | Intermittent loss of cam or crank signal | yes | `D3` E C P3 | 10 | 12.5 | `CODE8059_MM` |
+| 157 | `$D9CB` | 11 | P1391 | Intermittent loss of cam or crank signal | yes | `D3` E C P3 | 10 | 12.5 | `CheckCamCrankAlignment_SM` |
 | 158 | `$D9D3` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 12.6 |  |
 | 159 | `$D9DB` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 12.7 |  |
 

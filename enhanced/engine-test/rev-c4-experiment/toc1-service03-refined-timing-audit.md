@@ -61,7 +61,7 @@ checksum (3 back edges), fixed ten-byte response checksum (9 back
 edges), service03 dispatch and continuation gate. Compare inherited
 maximum shared companion wait budget with ready-immediate profile.
 Offset values 16/17 refer to dispatcher index, not routine name
-(ISODiagnosticComs_18 / ISODiagnosticComs_9 respectively).
+(IsoState16_ReceiveRequest / IsoState17_SendResponse respectively).
 Other CFG branches remain overapproximated and may be mutually
 incompatible. Max E cycles including nominal IRQ entry and RTI:
 

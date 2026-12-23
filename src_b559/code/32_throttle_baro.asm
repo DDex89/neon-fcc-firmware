@@ -101,12 +101,12 @@ LE578:
 CheckThrottle_AtFullThrottle:
         bset    <BitFlags65,#$01                     ; wide-open throttle
 LE583:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         bita    #$02
         bne     LE5B4
-        ldaa    >Var_020F
+        ldaa    >MinthrStartDelay
         beq     LE594
-        dec     >Var_020F
+        dec     >MinthrStartDelay
         bra     LE5B4
 
 LE594:
@@ -122,9 +122,9 @@ LE594:
         bhi     LE5AC
         stab    <MINTHR_LowestSessionTPS
 LE5AC:
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         oraa    #$02
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
 LE5B4:
         ldaa    <TpsVolts
         ldab    <BitFlags65
@@ -254,11 +254,11 @@ LE68B:
 
 
 ;---------------------------------------------------------------------------------------------------
-; SomethingWithAIS_MM  ($E68E)
+; UpdateGearSwitch_MM  ($E68E)
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
-SomethingWithAIS_MM:
+UpdateGearSwitch_MM:
         ldaa    <Counter_IdleControl
         beq     LE697
         deca
@@ -270,22 +270,22 @@ LE697:
         deca
         staa    >Counter_IdleControl2
         beq     LE6CC
-        brclr   <BitFlags_AIS,#$04,LE6CC
-        brset   <BitFlags_AIS,#$08,LE6BB
-        ldaa    >Var_01EF
+        brclr   <BitFlags_GearSwitches,#$04,LE6CC
+        brset   <BitFlags_GearSwitches,#$08,LE6BB
+        ldaa    >TcmGearMessageTimer
         inca
         beq     LE6E0
-        ldaa    >CcdRxValueB
+        ldaa    >TcmGearByte
         anda    #$05
         cmpa    #$01
         beq     LE6CC
         bra     LE6E0
 
 LE6BB:
-        ldaa    >Var_01EF
+        ldaa    >TcmGearMessageTimer
         inca
         beq     LE6E0
-        ldaa    >CcdRxValueB
+        ldaa    >TcmGearByte
         anda    #$05
         cmpa    #$01
         bne     LE6CC
@@ -294,7 +294,7 @@ LE6BB:
 LE6CC:
         ldaa    <CoolantTemp
         ldx     #ICCNT5_IdleControlCounterInit5      ; ICCNT5 (IdleControlCounterInit5)
-        brset   <BitFlags_AIS,#$08,LE6D8
+        brset   <BitFlags_GearSwitches,#$08,LE6D8
         ldx     #ICCNT1_IdleControlCounterInit1      ; ICCNT1 (IdleControlCounterInit1)
 LE6D8:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -306,21 +306,21 @@ LE6E0:
         bita    #$20
         beq     LE737
         brset   <SwitchInputs,#$20,LE6FA
-        brclr   <BitFlags_AIS,#$08,LE744
-        bclr    <BitFlags_AIS,#$08
+        brclr   <BitFlags_GearSwitches,#$08,LE744
+        bclr    <BitFlags_GearSwitches,#$08
         ldaa    #$FF
-        staa    >Var_01EF
+        staa    >TcmGearMessageTimer
         bra     LE704
 
 LE6FA:
         bclr    <BitFlags6b,#$30
-        brset   <BitFlags_AIS,#$08,LE744
-        bset    <BitFlags_AIS,#$08
+        brset   <BitFlags_GearSwitches,#$08,LE744
+        bset    <BitFlags_GearSwitches,#$08
 LE704:
         bclr    <BitFlags66,#$40
         brset   <BitFlags71,#$80,LE73F               ; engine not running (stopped or cranking)
         brset   <BitFlags65,#$80,LE73F               ; throttle open (off idle)
-        bset    <BitFlags_AIS,#$04
+        bset    <BitFlags_GearSwitches,#$04
         ldaa    <CoolantTemp
         ldx     #ICCNT2_IdleControlCounterInit2      ; ICCNT2 (IdleControlCounterInit2)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -328,26 +328,26 @@ LE704:
         ldaa    <CoolantTemp
         ldx     #ADCINT_AdvanceDownCoutnerInitial    ; ADCINT (AdvanceDownCoutnerInitial)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        ldab    >AdvanceDownCounter_A
+        ldab    >GearChangeHoldTimer
         bra     LE732
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEe72a  ($E72A)
+; GearSwitch_UpdateHoldTimer  ($E72A)
 ;---------------------------------------------------------------------------------------------------
-CODEe72a:
+GearSwitch_UpdateHoldTimer:
         ldaa    >Counter_IdleControl2
         suba    #$02
         bcc     LE732
         clra
 LE732:
-        staa    >AdvanceDownCounter_A
+        staa    >GearChangeHoldTimer
         bra     LE744
 
 LE737:
-        bclr    <BitFlags_AIS,#$08
+        bclr    <BitFlags_GearSwitches,#$08
         ldaa    #$FF
-        staa    >Var_01EF
+        staa    >TcmGearMessageTimer
 LE73F:
         stab    <Counter_IdleControl
         stab    >Counter_IdleControl2
@@ -360,15 +360,15 @@ LE74E:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEe74f_MM  ($E74F)
+; DebounceAcAndPowerSteeringSwitches_SM  ($E74F)
 ;
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------
-CODEe74f_MM:
+DebounceAcAndPowerSteeringSwitches_SM:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$40
         beq     LE795
-        ldaa    >Var_01DC
+        ldaa    >AcPressureVolts
         brset   <b58_IPL1,#$04,LE782
         brclr   <BitFlags6D,#$08,LE782
         brset   <BitFlags6a,#$10,LE782
@@ -389,7 +389,7 @@ LE778:
 LE782:
         bset    <BitFlags6D,#$04
 LE785:
-        ldab    <CounterForSomething
+        ldab    <AcSwitchDebounce
         ldaa    <BitFlags6D
         eora    <BitFlags67
         bita    #$04
@@ -405,7 +405,7 @@ LE795:
         beq     LE7A2
         coma
 LE7A2:
-        ldab    <CounterForSomething
+        ldab    <AcSwitchDebounce
         eora    <BitFlags67
         bita    #$04
         beq     LE7ED
@@ -421,7 +421,7 @@ LE7BB:
         cmpb    #$30
         bcs     LE7C5
         bset    <BitFlags67,#$04
-        bclr    <CounterForSomething,#$07
+        bclr    <AcSwitchDebounce,#$07
 LE7C5:
         ldaa    <Counter_MainLoop
         bita    #$1E
@@ -431,7 +431,7 @@ LE7C5:
         bra     LE802
 
 LE7D1:
-        brclr   <CounterForSomething,#$07,LE7DC
+        brclr   <AcSwitchDebounce,#$07,LE7DC
         tba
         anda    #$07
         cmpa    #$05
@@ -448,9 +448,9 @@ LE7EA:
         bra     LE800
 
 LE7ED:
-        brset   <CounterForSomething,#$07,LE7F4
+        brset   <AcSwitchDebounce,#$07,LE7F4
         incb
-        stab    <CounterForSomething
+        stab    <AcSwitchDebounce
 LE7F4:
         brset   <BitFlags67,#$04,LE7C5
         cmpb    #$60
@@ -458,10 +458,10 @@ LE7F4:
         andb    #$07
         orab    #$60
 LE800:
-        stab    <CounterForSomething
+        stab    <AcSwitchDebounce
 LE802:
-        brset   <BitFlags_AIS,#$40,LE841
-        ldab    >Var_0217
+        brset   <BitFlags_GearSwitches,#$40,LE841
+        ldab    >PowerSteeringSwitchDebounce
         cmpb    >LCDB0
         bcc     LE83E
         ldab    >SwitchPortAccessReg1
@@ -481,20 +481,20 @@ LE824:
         bra     LE836
 
 LE82A:
-        ldab    >Var_0217
+        ldab    >PowerSteeringSwitchDebounce
         cmpb    #$FF
         beq     LE834
-        inc     >Var_0217
+        inc     >PowerSteeringSwitchDebounce
 LE834:
         bra     LE85C
 
 LE836:
-        bclr    <BitFlags_AIS,#$40
-        clr     >Var_0217
+        bclr    <BitFlags_GearSwitches,#$40
+        clr     >PowerSteeringSwitchDebounce
         bra     LE85C
 
 LE83E:
-        bset    <BitFlags_AIS,#$40
+        bset    <BitFlags_GearSwitches,#$40
 LE841:
         ldaa    <SwitchInputs
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.

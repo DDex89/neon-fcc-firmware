@@ -28,7 +28,7 @@ The names MAXRTD_MaximumKnockRetardPerCylinder and KnockRetardSum_AllCyls are re
 
 ## Final scheduling path
 
-B4CC: CalculatedSparkAdvance ($00C8) -> subtract min($00C9,$00CA) -> signed overflow handling -> HandleSparkScatter -> ScheduleIgnitionCoils ($7B7A) -> L6887 diagnostic override -> signed D8..6C clamp -> AdvanceTemporary ($018E) -> timing calculation and OC3/OC5 dwell/fire scheduling.
+B4CC: CalculatedSparkAdvance ($00C8) -> subtract min($00C9,$00CA) -> signed overflow handling -> HandleSparkScatter -> ScheduleIgnitionCoils ($7B7A) -> DebugMode_SparkOverride diagnostic override -> signed D8..6C clamp -> AdvanceTemporary ($018E) -> timing calculation and OC3/OC5 dwell/fire scheduling.
 
 CheckAndSetMinSparkAdvance ($AB82) performs signed-byte saturation, not a documented physical minimum angle. MaxAdvanceLookup ($0195) is not the final ceiling. The scheduler has a real signed clamp (raw -40..108, nominal -20..54 degrees on the half-degree scale); timer/coil behavior remains unchanged.
 

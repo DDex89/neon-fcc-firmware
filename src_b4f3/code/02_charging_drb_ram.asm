@@ -98,7 +98,7 @@ L13A4:
 TurnAlternatorOn:
         bset    $00,y,#$04
         bset    <BitFlags72,#$04
-        inc     >Alt_0182
+        inc     >AlternatorOnCount
 L13B2:
         bra     L13BB
 
@@ -119,25 +119,25 @@ L13C1:
         ldaa    <Timer_AlternatorDutyCycle
         anda    #$7F
         bne     L1402
-        ldab    >Alt_0182
+        ldab    >AlternatorOnCount
         aslb
-        ldaa    >Var_0183
+        ldaa    >AlternatorDutyFiltered
         lsra
         aba
-        adda    >Var_0183
+        adda    >AlternatorDutyFiltered
         rora
         bcc     L13DE
         inca
 L13DE:
-        staa    >Var_0183
-        clr     >Alt_0182
+        staa    >AlternatorDutyFiltered
+        clr     >AlternatorOnCount
         ldaa    #$FF
         suba    >LC79F
-        ldab    >Var_046F
+        ldab    >AlternatorLoadFiltered
         mul
         adca    #$00
         psha
-        ldaa    >Var_0183
+        ldaa    >AlternatorDutyFiltered
         ldab    >LC79F
         mul
         adca    #$00
@@ -146,7 +146,7 @@ L13DE:
         bcc     L13FF
         ldaa    #$FF
 L13FF:
-        staa    >Var_046F
+        staa    >AlternatorLoadFiltered
 L1402:
         sei
         clr     >ADCTL
@@ -297,13 +297,13 @@ L14E9:
         beq     AisDriveRoutine
         ldab    >SCDR
         brset   <BitFlags72,#$80,L1541
-        cmpb    >DrbIII_049B
+        cmpb    >DrbFastEcho
         beq     L1549
-        stab    >DrbIII_049B
-        inc     >DrbIII_049B
+        stab    >DrbFastEcho
+        inc     >DrbFastEcho
         cmpb    #$F2
         bne     L150E
-        clr     >DrbIII_049C
+        clr     >DrbFastAddress
         bclr    <SyncFlags74,#$40
         bclr    <BitFlags72,#$80
         bra     L1560
@@ -331,20 +331,20 @@ L1526:
 
 L1532:
         brset   <SyncFlags74,#$40,L1551
-        ldaa    >DrbIII_049C
+        ldaa    >DrbFastAddress
         xgdx
         ldab    $00,x
-        stab    >DrbIII_049D
+        stab    >DrbFastData
         bra     L1560
 
 L1541:
-        stab    >DrbIII_049C
+        stab    >DrbFastAddress
         bclr    <BitFlags72,#$80
         bra     L1560
 
 L1549:
-        ldaa    >DrbIII_049D
-        clr     >DrbIII_049B
+        ldaa    >DrbFastData
+        clr     >DrbFastEcho
         bra     L1560
 
 L1551:

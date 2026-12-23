@@ -87,7 +87,7 @@ TransFuel_CalculateDecreasingMAPTransientFuel:
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
         bita    #$20
         beq     L6DF6
-        brclr   <BitFlags_AIS,#$08,L6E2C
+        brclr   <BitFlags_GearSwitches,#$08,L6E2C
 L6DF6:
         brclr   <KeyOnOrEngineRunningTime,#$FF,L6E2C
         ldd     <VehicleSpeed_HB
@@ -448,7 +448,7 @@ L7033:
 ThrottleFlooredWhileStarting_UnloadFuel:
         ldd     #$0000
 L703B:
-        jsr     >TweakInjectorPW                     ; Diagnostic override of the injector pulse width.
+        jsr     >DebugMode_InjectorOverride          ; Diagnostic override of the injector pulse width.
         std     <InjectorPulsewidth_HB
         cli
         ldx     #SFDCAY_FuelStartDecayIntoRun        ; SFDCAY: Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL +

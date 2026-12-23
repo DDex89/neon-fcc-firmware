@@ -48,7 +48,7 @@ PTU_CheckThrottleForLock:
         ldaa    <CoolantTemp
         cmpa    >PTUMTP_PTUMinLockTemperature        ; PTUMTP: Min temp for PTU lock
         bcs     PTU_SetPTUBits
-        brclr   <BitFlags_AIS,#$08,PTU_SetPTUBits
+        brclr   <BitFlags_GearSwitches,#$08,PTU_SetPTUBits
         ldd     <VehicleSpeed_HB
         asld
         asld
@@ -98,14 +98,14 @@ PTU_SetPTUBits:
         bclr    <BitFlags69,#$C0
         clrb
 LA6F2:
-        stab    >DownCounterUnknown
+        stab    >PtuHoldCounter
 LA6F5:
         rts
 
 LA6F6:
         bclr    <BitFlags69,#$C0
 LA6F9:
-        ldab    >DownCounterUnknown
+        ldab    >PtuHoldCounter
         cmpb    #$01
         bls     LA703
         decb
@@ -124,7 +124,7 @@ LA70D:
 LA71B:
         bsr     LookupTableFromVehSpdAndCompareToTPS
         bhi     PTU_SetPTUBits
-        ldaa    >DownCounterUnknown
+        ldaa    >PtuHoldCounter
         beq     PTU_LookupPTUParam
         bclr    <OutputBits2,#$20                    ; TCC / PTU solenoid
         rts

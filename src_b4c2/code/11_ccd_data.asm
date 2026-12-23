@@ -11,14 +11,14 @@
 
 CCDDataStream_2:
         dc.w    CCD_Return_A
-        dc.w    CcdRx_1
+        dc.w    CcdRx1_TheftAlarm
         dc.w    CCD_Return_B
         dc.w    CCD_Return_C
-        dc.w    CcdRx_4
+        dc.w    CcdRx4_TcmLoad
         dc.w    CCD_Return_D
         dc.w    CCD_Return_A
         dc.w    CCD_Return_A
-        dc.w    CcdRx_8
+        dc.w    CcdRx8_TcmGear
         dc.w    CCD_Return_A
         dc.w    CCD_Return_A
         dc.w    CCD_Return_A
@@ -206,8 +206,8 @@ L4601:
 ;
 ; Handles a received CCD message: calls CCDDataStream_2[CcdRxId & $0F]. [reviewed]
 ;
-; Handlers exist for low nibbles 1 (CcdRx_1), 4 (CcdRx_4) and 8 (CcdRx_8). Afterwards, if the
-; theft alarm is not disabled (CONFIG bit 2), it runs CCD_HandleAlarm.
+; Handlers exist for low nibbles 1 (CcdRx1_TheftAlarm), 4 (CcdRx4_TcmLoad) and 8 (CcdRx8_TcmGear).
+; Afterwards, if the theft alarm is not disabled (CONFIG bit 2), it runs CCD_HandleAlarm.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -240,7 +240,7 @@ L4628:
 ; Vehicle theft alarm logic over CCD, kept in EEPROM4 bits 0-1. [reviewed - data flow]
 ;
 ; Runs only when the alarm is not disabled by CONFIG bit 2. Counts in CCDFlags6 and arms or
-; disarms using the messages handled by CcdRx_1.
+; disarms using the messages handled by CcdRx1_TheftAlarm.
 ;---------------------------------------------------------------------------------------------------
 CCD_HandleAlarm:
         ldaa    >PPROG
@@ -366,12 +366,12 @@ L4702:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CcdRx_1  ($46D2)
+; CcdRx1_TheftAlarm  ($46D2)
 ;
 ; Received CCD message with ID low nibble 1: sets CCDFlags5 bit 6 (and CCDFlags4 bit 4 unless
 ; CCDFlags6 bit 7). Used by the theft alarm logic. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-CcdRx_1:
+CcdRx1_TheftAlarm:
         bset    <CCDFlags5,#$40
         brset   <CCDFlags6,#$80,CCD_Return_A
         bset    <CCDFlags4,#$10
@@ -398,23 +398,23 @@ CCD_Return_C:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CcdRx_4  ($46DF)
+; CcdRx4_TcmLoad  ($46DF)
 ;
-; Received CCD message with ID low nibble 4: stores data byte 1 in CcdRxValueA and restarts the
-; CCD time-out (CcdRxTimeout). [reviewed]
+; Received CCD message with ID low nibble 4: stores data byte 1 in TcmLoadByte and restarts the
+; CCD time-out (TcmMessageTimeout). [reviewed]
 ;
-; Set_ErrorBits_3_MM counts CcdRxTimeout up; at $75 it reports code 66 (no CCD messages).
+; CheckTcmMessages_MM counts TcmMessageTimeout up; at $75 it reports code 66 (no CCD messages).
 ;---------------------------------------------------------------------------------------------------
-CcdRx_4:
-        clr     >CcdRxTimeout
+CcdRx4_TcmLoad:
+        clr     >TcmMessageTimeout
         ldaa    >CcdRxData2
         bita    #$08
         beq     L471D
-        clr     >Var_01EF
+        clr     >TcmGearMessageTimer
 L471D:
         bclr    <b5a_IPL3,#$80
         ldaa    >CcdRxData1
-        staa    >CcdRxValueA
+        staa    >TcmLoadByte
         rts
 
 
@@ -426,36 +426,36 @@ CCD_Return_D:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CcdRx_8  ($46F7)
+; CcdRx8_TcmGear  ($46F7)
 ;
-; Received CCD message with ID low nibble 8: stores data byte 1 in CcdRxValueB. [reviewed]
+; Received CCD message with ID low nibble 8: stores data byte 1 in TcmGearByte. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-CcdRx_8:
+CcdRx8_TcmGear:
         ldaa    >CcdRxData1
-        staa    >CcdRxValueB
+        staa    >TcmGearByte
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; Set_ErrorBits_3_MM  ($46FE)
+; CheckTcmMessages_MM  ($46FE)
 ;
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
-Set_ErrorBits_3_MM:
-        brclr   <BitFlags_AIS,#$08,L4766
+CheckTcmMessages_MM:
+        brclr   <BitFlags_GearSwitches,#$08,L4766
         brset   <BitFlags71,#$80,L4766               ; engine not running (stopped or cranking)
-        ldaa    >Var_01EF
+        ldaa    >TcmGearMessageTimer
         inca
         bne     L473E
         deca
 L473E:
-        staa    >Var_01EF
-        ldaa    >CcdRxTimeout
+        staa    >TcmGearMessageTimer
+        ldaa    >TcmMessageTimeout
         inca
         bne     L4748
         deca
 L4748:
-        staa    >CcdRxTimeout
+        staa    >TcmMessageTimeout
         cmpa    #$75
         bcs     L4766
         brset   <b5a_IPL3,#$80,L4766
@@ -464,7 +464,7 @@ L4748:
         bcc     L4766
         bset    <b5a_IPL3,#$80
         ldaa    #$80
-        staa    >CcdRxValueA
+        staa    >TcmLoadByte
         bra     L4766
 
 L4766:
@@ -534,21 +534,21 @@ CCD_BatVolts:
         ldab    #$D4
         std     >CcdTxHeader
         ldaa    <BatteryVolts
-        bsr     L47A3
+        bsr     CcdTx_ScaleBatteryVolts
         pshb
         ldaa    <TargetBatteryVolts
-        bsr     L47A3
+        bsr     CcdTx_ScaleBatteryVolts
         pula
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L47A3  ($4772)
+; CcdTx_ScaleBatteryVolts  ($4772)
 ;
 ; Called from: CCD_BatVolts
 ;---------------------------------------------------------------------------------------------------
-L47A3:
-        ldab    <PointlessFuelFactor
+CcdTx_ScaleBatteryVolts:
+        ldab    <BatteryVoltsTrim
         cmpb    #$10
         bhi     L47BC
         comb
@@ -691,7 +691,7 @@ L484F:
 L485B:
         oraa    #$01
 L485D:
-        brclr   <BitFlags_AIS,#$08,L4863
+        brclr   <BitFlags_GearSwitches,#$08,L4863
         oraa    #$40
 L4863:
         brclr   <SwitchInputs,#$40,L4869
@@ -743,7 +743,7 @@ L48B3:
         brset   <AutoCalCell4,#$20,L48BC
         orab    #$80
 L48BC:
-        brclr   <StartupSwitchMirror1,#$01,L48C4
+        brclr   <CruiseSwitchFlags,#$01,L48C4
         orab    #$04
         bra     L48C6
 

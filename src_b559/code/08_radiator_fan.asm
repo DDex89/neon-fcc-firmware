@@ -22,7 +22,7 @@ ControlFan_MM:
         beq     L2A24
         cmpa    #$14
         beq     L2A24
-        ldab    >CounterX
+        ldab    >FanState
         brclr   <BitFlags71,#$80,L2A00               ; engine not running (stopped or cranking)
         andb    #$F0
         orab    #$01
@@ -39,7 +39,7 @@ L2A00:
 L2A14:
         orab    #$10
 L2A16:
-        stab    >CounterX
+        stab    >FanState
         andb    #$1F
         ldx     #POINTER2a25
         aslb
@@ -51,43 +51,43 @@ L2A24:
 
 
 POINTER2a25:
-        dc.w    L2A65
-        dc.w    L2A96
-        dc.w    L2AA3
-        dc.w    L2AB2
-        dc.w    CODE2bb4
-        dc.w    CODE2bca
-        dc.w    L2AA3
-        dc.w    CODE2bd7
-        dc.w    CODE2df2
-        dc.w    CODE2cbb
-        dc.w    CODE2dd6
-        dc.w    CODE2cc8
-        dc.w    CODE2df2
-        dc.w    CODE2d51
-        dc.w    L2AA3
-        dc.w    CODE2d5e
-        dc.w    L2A65
-        dc.w    L2A96
-        dc.w    L2AA3
-        dc.w    L2B00
-        dc.w    CODE2bb4
-        dc.w    CODE2bca
-        dc.w    L2AA3
-        dc.w    CODE2c0d
-        dc.w    CODE2df2
-        dc.w    CODE2cbb
-        dc.w    CODE2dd6
-        dc.w    CODE2ce5
-        dc.w    CODE2df2
-        dc.w    CODE2d51
-        dc.w    L2AA3
-        dc.w    CODE2d7b
+        dc.w    FanState0_16_WaitLoadReleased
+        dc.w    FanState1_17_Off
+        dc.w    FanState_Settle
+        dc.w    FanState3_OffStopped
+        dc.w    FanState4_20_WaitLoadAdded
+        dc.w    FanState5_21_RelayA
+        dc.w    FanState_Settle
+        dc.w    FanState7_RelayA_Stopped
+        dc.w    FanState_WaitHighLoadAdded
+        dc.w    FanState9_25_RelayAB
+        dc.w    FanState10_26_Settle
+        dc.w    FanState11_RelayAB_Stopped
+        dc.w    FanState_WaitHighLoadAdded
+        dc.w    FanState13_29_RelayB
+        dc.w    FanState_Settle
+        dc.w    FanState15_RelayB_Stopped
+        dc.w    FanState0_16_WaitLoadReleased
+        dc.w    FanState1_17_Off
+        dc.w    FanState_Settle
+        dc.w    FanState19_OffRunning
+        dc.w    FanState4_20_WaitLoadAdded
+        dc.w    FanState5_21_RelayA
+        dc.w    FanState_Settle
+        dc.w    FanState23_RelayA_Running
+        dc.w    FanState_WaitHighLoadAdded
+        dc.w    FanState9_25_RelayAB
+        dc.w    FanState10_26_Settle
+        dc.w    FanState27_RelayAB_Running
+        dc.w    FanState_WaitHighLoadAdded
+        dc.w    FanState13_29_RelayB
+        dc.w    FanState_Settle
+        dc.w    FanState31_RelayB_Running
 
 ;---------------------------------------------------------------------------------------------------
-; L2A65  ($2A65)
+; FanState0_16_WaitLoadReleased  ($2A65)
 ;---------------------------------------------------------------------------------------------------
-L2A65:
+FanState0_16_WaitLoadReleased:
         ldab    >AcState
         andb    #$0F
         cmpb    #$05
@@ -95,72 +95,72 @@ L2A65:
         cmpb    #$06
         bne     L2A84
 L2A72:
-        ldab    >AisLoadFlagsA
+        ldab    >AisLoadFlagsRequested
         andb    #$3F
-        stab    >AisLoadFlagsA
-        ldab    >AisLoadFlagsB
+        stab    >AisLoadFlagsRequested
+        ldab    >AisLoadFlagsApplied
         andb    #$3F
-        stab    >AisLoadFlagsB
+        stab    >AisLoadFlagsApplied
         bra     L2A92
 
 L2A84:
-        ldab    >AisLoadFlagsA
+        ldab    >AisLoadFlagsRequested
         bitb    #$C0
         bne     L2A95
-        ldab    >AisLoadFlagsB
+        ldab    >AisLoadFlagsApplied
         bitb    #$C0
         bne     L2A95
 L2A92:
-        inc     >CounterX
+        inc     >FanState
 L2A95:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2A96  ($2A96)
+; FanState1_17_Off  ($2A96)
 ;---------------------------------------------------------------------------------------------------
-L2A96:
-        jsr     >CODE2e08
+FanState1_17_Off:
+        jsr     >FanRelays_Off
         ldab    >LC8A2
-        stab    >Fan_01FE
-        inc     >CounterX
+        stab    >FanStateTimer
+        inc     >FanState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2AA3  ($2AA3)
+; FanState_Settle  ($2AA3)
 ;---------------------------------------------------------------------------------------------------
-L2AA3:
-        ldab    >Fan_01FE
+FanState_Settle:
+        ldab    >FanStateTimer
         beq     L2AAB
         decb
         bne     L2AAE
 L2AAB:
-        inc     >CounterX
+        inc     >FanState
 L2AAE:
-        stab    >Fan_01FE
+        stab    >FanStateTimer
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2AB2  ($2AB2)
+; FanState3_OffStopped  ($2AB2)
 ;---------------------------------------------------------------------------------------------------
-L2AB2:
+FanState3_OffStopped:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         brclr   <b58_IPL1,#$02,L2AD0
         bitb    #$20
         beq     L2AC2
-        jsr     >CODE2e57
+        jsr     >FanGoTo8_Stopped
         bra     L2AFF
 
 L2AC2:
         bitb    #$40
         beq     L2ACB
-        jsr     >CODE2e65
+        jsr     >FanGoTo12_Stopped
         bra     L2AFF
 
 L2ACB:
-        jsr     >CODE2e49
+        jsr     >FanGoTo4_Stopped
         bra     L2AFF
 
 L2AD0:
@@ -168,7 +168,7 @@ L2AD0:
         anda    #$0C
         cmpa    #$08
         bne     L2ADE
-        jsr     >CODE2e49
+        jsr     >FanGoTo4_Stopped
         bra     L2AFF
 
 L2ADE:
@@ -176,15 +176,15 @@ L2ADE:
         bne     L2AF0
         bitb    #$40
         beq     L2AFF
-        jsr     >CODE2e65
+        jsr     >FanGoTo12_Stopped
         bra     L2AFF
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2aeb  ($2AEB)
+; FanState3_RequestAB  ($2AEB)
 ;---------------------------------------------------------------------------------------------------
-CODE2aeb:
-        jsr     >CODE2e57
+FanState3_RequestAB:
+        jsr     >FanGoTo8_Stopped
         bra     L2AFF
 
 L2AF0:
@@ -194,30 +194,30 @@ L2AF0:
         ldab    <CoolantTemp
         cmpb    #$D2
         bcs     L2AFF
-        jsr     >CODE2e49
+        jsr     >FanGoTo4_Stopped
 L2AFF:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2B00  ($2B00)
+; FanState19_OffRunning  ($2B00)
 ;---------------------------------------------------------------------------------------------------
-L2B00:
+FanState19_OffRunning:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         brclr   <b58_IPL1,#$02,L2B1E
         bitb    #$20
         beq     L2B10
-        jsr     >CODE2eab
+        jsr     >FanGoTo24_Running
         bra     L2B49
 
 L2B10:
         bitb    #$40
         beq     L2B19
-        jsr     >CODE2eb9
+        jsr     >FanGoTo28_Running
         bra     L2B49
 
 L2B19:
-        jsr     >L2E9D
+        jsr     >FanGoTo20_Running
         bra     L2B49
 
 L2B1E:
@@ -228,12 +228,12 @@ L2B1E:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$20
         beq     L2B37
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$0F
         cmpb    #$02
         beq     L2B3A
 L2B37:
-        jsr     >L2E9D
+        jsr     >FanGoTo20_Running
 L2B3A:
         bra     L2B49
 
@@ -242,48 +242,48 @@ L2B3C:
         bne     L2B50
         bitb    #$40
         beq     L2B4B
-        jsr     >CODE2eb9
+        jsr     >FanGoTo28_Running
         bra     L2B49
 
 L2B49:
         bra     L2B93
 
 L2B4B:
-        jsr     >CODE2eab
+        jsr     >FanGoTo24_Running
         bra     L2B93
 
 L2B50:
         ldx     #POINTER2b94
         ldd     <VehicleSpeed_HB
         cpd     >LC8B9
-        bhi     CODE2b88
-        ldab    >Fan_0473
+        bhi     FanSelectByDemandFlags
+        ldab    >FanDelayTimer
         cmpb    >LC8B6
-        bhi     CODE2b88
+        bhi     FanSelectByDemandFlags
         ldab    <EngineRpm_HB
         cmpb    >LC8B7
-        bhi     CODE2b88
+        bhi     FanSelectByDemandFlags
         ldab    <CoolantTemp
         cmpb    >FanTempA
-        bhi     CODE2b88
+        bhi     FanSelectByDemandFlags
         ldab    <TPSOverMINTHR
         cmpb    >LC8B8
-        bcs     CODE2b88
+        bcs     FanSelectByDemandFlags
         ldaa    <Counter_MainLoop
         bita    #$3F
         bne     L2B81
-        inc     >Fan_0473
+        inc     >FanDelayTimer
 L2B81:
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$00
         bra     L2B8D
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2b88  ($2B88)
+; FanSelectByDemandFlags  ($2B88)
 ;---------------------------------------------------------------------------------------------------
-CODE2b88:
-        ldab    >CoolantTempStatusFlags
+FanSelectByDemandFlags:
+        ldab    >CoolingDemandFlags
         andb    #$0F
 L2B8D:
         aslb
@@ -300,50 +300,50 @@ POINTER2b94:
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
-        dc.w    L2E9D
+        dc.w    FanGoTo20_Running
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
-        dc.w    L2E9D
-        dc.w    L2E9D
+        dc.w    FanGoTo20_Running
+        dc.w    FanGoTo20_Running
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
-        dc.w    L2EF1
-        dc.w    L2EF1
-        dc.w    L2EF1
+        dc.w    FanDemand_High
+        dc.w    FanDemand_High
+        dc.w    FanDemand_High
         dc.w    ControlFan_Return
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2bb4  ($2BB4)
+; FanState4_20_WaitLoadAdded  ($2BB4)
 ;---------------------------------------------------------------------------------------------------
-CODE2bb4:
-        ldab    >AisLoadFlagsA
+FanState4_20_WaitLoadAdded:
+        ldab    >AisLoadFlagsRequested
         andb    #$C0
         cmpb    #$80
         bne     L2BC9
-        ldab    >AisLoadFlagsB
+        ldab    >AisLoadFlagsApplied
         andb    #$C0
         cmpb    #$80
         bne     L2BC9
-        inc     >CounterX
+        inc     >FanState
 L2BC9:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2bca  ($2BCA)
+; FanState5_21_RelayA  ($2BCA)
 ;---------------------------------------------------------------------------------------------------
-CODE2bca:
-        jsr     >TurnOnCEL_C
+FanState5_21_RelayA:
+        jsr     >FanRelays_A
         ldab    >LC8A1
-        stab    >Fan_01FE
-        inc     >CounterX
+        stab    >FanStateTimer
+        inc     >FanState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2bd7  ($2BD7)
+; FanState7_RelayA_Stopped  ($2BD7)
 ;---------------------------------------------------------------------------------------------------
-CODE2bd7:
+FanState7_RelayA_Stopped:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         brclr   <b58_IPL1,#$02,L2BEB
         bitb    #$20
@@ -351,7 +351,7 @@ CODE2bd7:
         bitb    #$40
         beq     L2C0C
 L2BE6:
-        jsr     >CODE2ec7
+        jsr     >FanGoTo24_RunningB
         bra     L2C0C
 
 L2BEB:
@@ -359,7 +359,7 @@ L2BEB:
         anda    #$0C
         cmpa    #$0C
         bne     L2BF9
-        jsr     >L2E73
+        jsr     >FanGoTo8_StoppedB
         bra     L2C0C
 
 L2BF9:
@@ -372,26 +372,26 @@ L2BF9:
         cmpb    #$D2
         bcc     L2C0C
 L2C09:
-        jsr     >CODE2e8f
+        jsr     >FanGoTo0_Stopped
 L2C0C:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2c0d  ($2C0D)
+; FanState23_RelayA_Running  ($2C0D)
 ;---------------------------------------------------------------------------------------------------
-CODE2c0d:
+FanState23_RelayA_Running:
         brclr   <b58_IPL1,#$02,L2C26
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$20
         beq     L2C1D
-        jsr     >CODE2ec7
+        jsr     >FanGoTo24_RunningB
         bra     L2C7A
 
 L2C1D:
         bitb    #$40
         beq     L2C7A
-        jsr     >CODE2ec7
+        jsr     >FanGoTo24_RunningB
         bra     L2C7A
 
 L2C26:
@@ -399,7 +399,7 @@ L2C26:
         anda    #$0C
         cmpa    #$0C
         bne     L2C32
-        jsr     >CODE2ec7
+        jsr     >FanGoTo24_RunningB
 L2C32:
         ldx     #POINTER2c7b
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
@@ -410,7 +410,7 @@ L2C3F:
         ldd     <VehicleSpeed_HB
         cpd     >LC8B9
         bls     L2C4A
-        clr     >Fan_0473
+        clr     >FanDelayTimer
 L2C4A:
         cpd     >LC8B4
         bcc     L2C6F
@@ -423,13 +423,13 @@ L2C4A:
         ldab    <EngineRpm_HB
         cmpb    >LC8B7
         bhi     L2C6F
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$00
-        clr     >Fan_0473
+        clr     >FanDelayTimer
         bra     L2C74
 
 L2C6F:
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$0F
 L2C74:
         aslb
@@ -441,54 +441,54 @@ L2C7A:
 
 
 POINTER2c7b:
-        dc.w    L2F13
-        dc.w    L2F13
-        dc.w    L2F13
+        dc.w    FanDemand_OffUnlessAc
+        dc.w    FanDemand_OffUnlessAc
+        dc.w    FanDemand_OffUnlessAc
         dc.w    ControlFan_Return
-        dc.w    L2F13
+        dc.w    FanDemand_OffUnlessAc
         dc.w    ControlFan_Return
-        dc.w    L2F13
-        dc.w    ControlFan_Return
-        dc.w    ControlFan_Return
-        dc.w    ControlFan_Return
-        dc.w    L2F13
-        dc.w    ControlFan_Return
-        dc.w    CODE2ec7
-        dc.w    CODE2ec7
-        dc.w    CODE2ec7
-        dc.w    ControlFan_Return
-        dc.w    L2F13
-        dc.w    L2F13
-        dc.w    L2EE3
-        dc.w    ControlFan_Return
-        dc.w    L2F13
-        dc.w    ControlFan_Return
-        dc.w    L2F13
+        dc.w    FanDemand_OffUnlessAc
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
-        dc.w    L2F13
+        dc.w    FanDemand_OffUnlessAc
         dc.w    ControlFan_Return
-        dc.w    CODE2ec7
-        dc.w    CODE2ec7
-        dc.w    CODE2ec7
+        dc.w    FanGoTo24_RunningB
+        dc.w    FanGoTo24_RunningB
+        dc.w    FanGoTo24_RunningB
+        dc.w    ControlFan_Return
+        dc.w    FanDemand_OffUnlessAc
+        dc.w    FanDemand_OffUnlessAc
+        dc.w    FanGoTo16_Running
+        dc.w    ControlFan_Return
+        dc.w    FanDemand_OffUnlessAc
+        dc.w    ControlFan_Return
+        dc.w    FanDemand_OffUnlessAc
+        dc.w    ControlFan_Return
+        dc.w    ControlFan_Return
+        dc.w    ControlFan_Return
+        dc.w    FanDemand_OffUnlessAc
+        dc.w    ControlFan_Return
+        dc.w    FanGoTo24_RunningB
+        dc.w    FanGoTo24_RunningB
+        dc.w    FanGoTo24_RunningB
         dc.w    ControlFan_Return
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2cbb  ($2CBB)
+; FanState9_25_RelayAB  ($2CBB)
 ;---------------------------------------------------------------------------------------------------
-CODE2cbb:
-        jsr     >TurnOffCEL_C
+FanState9_25_RelayAB:
+        jsr     >FanRelays_AB
         ldab    >LC8A3
-        stab    >Fan_01FE
-        inc     >CounterX
+        stab    >FanStateTimer
+        inc     >FanState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2cc8  ($2CC8)
+; FanState11_RelayAB_Stopped  ($2CC8)
 ;---------------------------------------------------------------------------------------------------
-CODE2cc8:
+FanState11_RelayAB_Stopped:
         brset   <b58_IPL1,#$02,L2CE4
         ldab    >AcState
         andb    #$0C
@@ -501,15 +501,15 @@ CODE2cc8:
         cmpb    #$D2
         bcc     L2CE4
 L2CE1:
-        jsr     >CODE2e8f
+        jsr     >FanGoTo0_Stopped
 L2CE4:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2ce5  ($2CE5)
+; FanState27_RelayAB_Running  ($2CE5)
 ;---------------------------------------------------------------------------------------------------
-CODE2ce5:
+FanState27_RelayAB_Running:
         brset   <b58_IPL1,#$02,L2D30
         ldab    >AcState
         andb    #$0C
@@ -519,7 +519,7 @@ CODE2ce5:
         ldd     <VehicleSpeed_HB
         cpd     >LC8B9
         bls     L2D00
-        clr     >Fan_0473
+        clr     >FanDelayTimer
 L2D00:
         cpd     >LC8B4
         bcc     L2D25
@@ -532,13 +532,13 @@ L2D00:
         ldab    <EngineRpm_HB
         cmpb    >LC8B7
         bhi     L2D25
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$00
-        clr     >Fan_0473
+        clr     >FanDelayTimer
         bra     L2D2A
 
 L2D25:
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$0F
 L2D2A:
         aslb
@@ -550,17 +550,17 @@ L2D30:
 
 
 POINTER2d31:
-        dc.w    CODE2f01
-        dc.w    CODE2f01
-        dc.w    CODE2f01
+        dc.w    FanDemand_LowIfAc
+        dc.w    FanDemand_LowIfAc
+        dc.w    FanDemand_LowIfAc
         dc.w    ControlFan_Return
-        dc.w    CODE2ed5
-        dc.w    CODE2f01
-        dc.w    CODE2f01
+        dc.w    FanGoTo20_RunningB
+        dc.w    FanDemand_LowIfAc
+        dc.w    FanDemand_LowIfAc
         dc.w    ControlFan_Return
-        dc.w    CODE2ed5
-        dc.w    CODE2ed5
-        dc.w    CODE2f01
+        dc.w    FanGoTo20_RunningB
+        dc.w    FanGoTo20_RunningB
+        dc.w    FanDemand_LowIfAc
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
@@ -568,20 +568,20 @@ POINTER2d31:
         dc.w    ControlFan_Return
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2d51  ($2D51)
+; FanState13_29_RelayB  ($2D51)
 ;---------------------------------------------------------------------------------------------------
-CODE2d51:
-        jsr     >TurnOffCEL_D
+FanState13_29_RelayB:
+        jsr     >FanRelays_B
         ldab    >LC8A4
-        stab    >Fan_01FE
-        inc     >CounterX
+        stab    >FanStateTimer
+        inc     >FanState
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2d5e  ($2D5E)
+; FanState15_RelayB_Stopped  ($2D5E)
 ;---------------------------------------------------------------------------------------------------
-CODE2d5e:
+FanState15_RelayB_Stopped:
         brset   <b58_IPL1,#$02,L2D7A
         ldab    >AcState
         andb    #$0C
@@ -594,15 +594,15 @@ CODE2d5e:
         cmpb    #$D2
         bcc     L2D7A
 L2D77:
-        jsr     >CODE2e8f
+        jsr     >FanGoTo0_Stopped
 L2D7A:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2d7b  ($2D7B)
+; FanState31_RelayB_Running  ($2D7B)
 ;---------------------------------------------------------------------------------------------------
-CODE2d7b:
+FanState31_RelayB_Running:
         brset   <b58_IPL1,#$02,L2DB5
         ldab    >AcState
         andb    #$0C
@@ -619,12 +619,12 @@ CODE2d7b:
         ldd     <VehicleSpeed_HB
         cpd     >LC8B4
         bcc     L2DAA
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$00
         bra     L2DAF
 
 L2DAA:
-        ldab    >CoolantTempStatusFlags
+        ldab    >CoolingDemandFlags
         andb    #$0F
 L2DAF:
         aslb
@@ -636,17 +636,17 @@ L2DB5:
 
 
 POINTER2db6:
-        dc.w    CODE2f01
-        dc.w    CODE2f01
-        dc.w    CODE2f01
+        dc.w    FanDemand_LowIfAc
+        dc.w    FanDemand_LowIfAc
+        dc.w    FanDemand_LowIfAc
         dc.w    ControlFan_Return
-        dc.w    CODE2ed5
-        dc.w    CODE2f01
-        dc.w    CODE2f01
+        dc.w    FanGoTo20_RunningB
+        dc.w    FanDemand_LowIfAc
+        dc.w    FanDemand_LowIfAc
         dc.w    ControlFan_Return
-        dc.w    CODE2ed5
-        dc.w    CODE2ed5
-        dc.w    CODE2f01
+        dc.w    FanGoTo20_RunningB
+        dc.w    FanGoTo20_RunningB
+        dc.w    FanDemand_LowIfAc
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
         dc.w    ControlFan_Return
@@ -654,58 +654,58 @@ POINTER2db6:
         dc.w    ControlFan_Return
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2dd6  ($2DD6)
+; FanState10_26_Settle  ($2DD6)
 ;---------------------------------------------------------------------------------------------------
-CODE2dd6:
-        ldab    >Fan_01FE
+FanState10_26_Settle:
+        ldab    >FanStateTimer
         beq     L2DDE
         decb
         bne     L2DEE
 L2DDE:
-        inc     >CounterX
+        inc     >FanState
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$40
         beq     L2DEE
-        inc     >CounterX
-        inc     >CounterX
+        inc     >FanState
+        inc     >FanState
 L2DEE:
-        stab    >Fan_01FE
+        stab    >FanStateTimer
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2df2  ($2DF2)
+; FanState_WaitHighLoadAdded  ($2DF2)
 ;---------------------------------------------------------------------------------------------------
-CODE2df2:
-        ldab    >AisLoadFlagsA
+FanState_WaitHighLoadAdded:
+        ldab    >AisLoadFlagsRequested
         andb    #$40
         cmpb    #$40
         bne     L2E07
-        ldab    >AisLoadFlagsB
+        ldab    >AisLoadFlagsApplied
         andb    #$40
         cmpb    #$40
         bne     L2E07
-        inc     >CounterX
+        inc     >FanState
 L2E07:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2e08  ($2E08)
+; FanRelays_Off  ($2E08)
 ;
-; Called from: L2A96, StoreMAPVoltsAndCalcMAPValue
+; Called from: FanState1_17_Off, StoreMAPVoltsAndCalcMAPValue
 ;---------------------------------------------------------------------------------------------------
-CODE2e08:
+FanRelays_Off:
         bset    <OutputDriverBits,#$08               ; radiator fan relay
         bra     L2E10
 
 
 ;---------------------------------------------------------------------------------------------------
-; TurnOnCEL_C  ($2E0D)
+; FanRelays_A  ($2E0D)
 ;
-; Called from: CODE2bca
+; Called from: FanState5_21_RelayA
 ;---------------------------------------------------------------------------------------------------
-TurnOnCEL_C:
+FanRelays_A:
         bclr    <OutputDriverBits,#$08               ; radiator fan relay
 L2E10:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
@@ -723,11 +723,11 @@ L2E23:
 
 
 ;---------------------------------------------------------------------------------------------------
-; TurnOffCEL_C  ($2E24)
+; FanRelays_AB  ($2E24)
 ;
-; Called from: CODE2cbb
+; Called from: FanState9_25_RelayAB
 ;---------------------------------------------------------------------------------------------------
-TurnOffCEL_C:
+FanRelays_AB:
         bclr    <OutputDriverBits,#$08               ; radiator fan relay
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$20
@@ -744,11 +744,11 @@ L2E3A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; TurnOffCEL_D  ($2E3B)
+; FanRelays_B  ($2E3B)
 ;
-; Called from: CODE2d51
+; Called from: FanState13_29_RelayB
 ;---------------------------------------------------------------------------------------------------
-TurnOffCEL_D:
+FanRelays_B:
         bset    <OutputDriverBits,#$08               ; radiator fan relay
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$40
@@ -759,246 +759,246 @@ L2E48:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2e49  ($2E49)
+; FanGoTo4_Stopped  ($2E49)
 ;
-; Called from: CODE2aeb, L2AB2
+; Called from: FanState3_OffStopped, FanState3_RequestAB
 ;---------------------------------------------------------------------------------------------------
-CODE2e49:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo4_Stopped:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2E56
         ldaa    #$E4
-        staa    >CounterX
+        staa    >FanState
 L2E56:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2e57  ($2E57)
+; FanGoTo8_Stopped  ($2E57)
 ;
-; Called from: CODE2aeb, L2AB2
+; Called from: FanState3_OffStopped, FanState3_RequestAB
 ;---------------------------------------------------------------------------------------------------
-CODE2e57:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo8_Stopped:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2E64
         ldaa    #$E8
-        staa    >CounterX
+        staa    >FanState
 L2E64:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2e65  ($2E65)
+; FanGoTo12_Stopped  ($2E65)
 ;
-; Called from: L2AB2
+; Called from: FanState3_OffStopped
 ;---------------------------------------------------------------------------------------------------
-CODE2e65:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo12_Stopped:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2E72
         ldaa    #$EC
-        staa    >CounterX
+        staa    >FanState
 L2E72:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2E73  ($2E73)
+; FanGoTo8_StoppedB  ($2E73)
 ;
-; Called from: CODE2bd7
+; Called from: FanState7_RelayA_Stopped
 ;---------------------------------------------------------------------------------------------------
-L2E73:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo8_StoppedB:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2E80
         ldaa    #$E8
-        staa    >CounterX
+        staa    >FanState
 L2E80:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2e81  ($2E81)
+; FanGoTo4_StoppedB_Unused  ($2E81)
 ;---------------------------------------------------------------------------------------------------
-CODE2e81:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo4_StoppedB_Unused:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2E8E
         ldaa    #$E4
-        staa    >CounterX
+        staa    >FanState
 L2E8E:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2e8f  ($2E8F)
+; FanGoTo0_Stopped  ($2E8F)
 ;
-; Called from: CODE2bd7, CODE2cc8, CODE2d5e
+; Called from: FanState11_RelayAB_Stopped, FanState15_RelayB_Stopped, FanState7_RelayA_Stopped
 ;---------------------------------------------------------------------------------------------------
-CODE2e8f:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo0_Stopped:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2E9C
         ldaa    #$E0
-        staa    >CounterX
+        staa    >FanState
 L2E9C:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2E9D  ($2E9D)
+; FanGoTo20_Running  ($2E9D)
 ;
-; Called from: L2B00
+; Called from: FanState19_OffRunning
 ;---------------------------------------------------------------------------------------------------
-L2E9D:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo20_Running:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2EAA
         ldaa    #$F4
-        staa    >CounterX
+        staa    >FanState
 L2EAA:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2eab  ($2EAB)
+; FanGoTo24_Running  ($2EAB)
 ;
-; Called from: L2B00, L2EF1
+; Called from: FanDemand_High, FanState19_OffRunning
 ;---------------------------------------------------------------------------------------------------
-CODE2eab:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo24_Running:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2EB8
         ldaa    #$F8
-        staa    >CounterX
+        staa    >FanState
 L2EB8:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2eb9  ($2EB9)
+; FanGoTo28_Running  ($2EB9)
 ;
-; Called from: L2B00, L2EF1
+; Called from: FanDemand_High, FanState19_OffRunning
 ;---------------------------------------------------------------------------------------------------
-CODE2eb9:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo28_Running:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2EC6
         ldaa    #$FC
-        staa    >CounterX
+        staa    >FanState
 L2EC6:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2ec7  ($2EC7)
+; FanGoTo24_RunningB  ($2EC7)
 ;
-; Called from: CODE2bd7, CODE2c0d
+; Called from: FanState23_RelayA_Running, FanState7_RelayA_Stopped
 ;---------------------------------------------------------------------------------------------------
-CODE2ec7:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo24_RunningB:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2ED4
         ldaa    #$F8
-        staa    >CounterX
+        staa    >FanState
 L2ED4:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2ed5  ($2ED5)
+; FanGoTo20_RunningB  ($2ED5)
 ;
-; Called from: CODE2f01
+; Called from: FanDemand_LowIfAc
 ;---------------------------------------------------------------------------------------------------
-CODE2ed5:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo20_RunningB:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2EE2
         ldaa    #$F4
-        staa    >CounterX
+        staa    >FanState
 L2EE2:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2EE3  ($2EE3)
+; FanGoTo16_Running  ($2EE3)
 ;
-; Called from: CODE2f01, L2F13
+; Called from: FanDemand_LowIfAc, FanDemand_OffUnlessAc
 ;---------------------------------------------------------------------------------------------------
-L2EE3:
-        ldab    >AisLoadFlagsA
-        eorb    >AisLoadFlagsB
+FanGoTo16_Running:
+        ldab    >AisLoadFlagsRequested
+        eorb    >AisLoadFlagsApplied
         bne     L2EF0
         ldaa    #$F0
-        staa    >CounterX
+        staa    >FanState
 L2EF0:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2EF1  ($2EF1)
+; FanDemand_High  ($2EF1)
 ;---------------------------------------------------------------------------------------------------
-L2EF1:
+FanDemand_High:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$40
         beq     L2EFD
-        jsr     >CODE2eb9
+        jsr     >FanGoTo28_Running
         bra     L2F00
 
 L2EFD:
-        jsr     >CODE2eab
+        jsr     >FanGoTo24_Running
 L2F00:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODE2f01  ($2F01)
+; FanDemand_LowIfAc  ($2F01)
 ;---------------------------------------------------------------------------------------------------
-CODE2f01:
+FanDemand_LowIfAc:
         ldab    >AcState
         andb    #$0C
         cmpb    #$08
         bne     L2F0F
-        jsr     >CODE2ed5
+        jsr     >FanGoTo20_RunningB
         bra     L2F12
 
 L2F0F:
-        jsr     >L2EE3
+        jsr     >FanGoTo16_Running
 L2F12:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; L2F13  ($2F13)
+; FanDemand_OffUnlessAc  ($2F13)
 ;---------------------------------------------------------------------------------------------------
-L2F13:
+FanDemand_OffUnlessAc:
         ldab    >AcState
         andb    #$0C
         cmpb    #$08
         beq     L2F1F
-        jsr     >L2EE3
+        jsr     >FanGoTo16_Running
 L2F1F:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
-; IncrementCounter01fb_MM  ($2F20)
+; FanStateCountdown_MM  ($2F20)
 ;
 ; Called from: SubLoopG
 ;---------------------------------------------------------------------------------------------------
-IncrementCounter01fb_MM:
-        ldab    >CounterX
+FanStateCountdown_MM:
+        ldab    >FanState
         bitb    #$E0
         beq     L2F38
         subb    #$20
-        stab    >CounterX
+        stab    >FanState
         bitb    #$03
         bne     L2F38
         bitb    #$E0
         bne     L2F38
         incb
-        stab    >CounterX
+        stab    >FanState
 L2F38:
         rts
 
@@ -1011,18 +1011,18 @@ ControlFan_Return:
 
 
 POINTER2f3a:
-        dc.w    L3008
-        dc.w    L300C
-        dc.w    L3025
-        dc.w    L3047
-        dc.w    L3056
-        dc.w    L3081
-        dc.w    L30DB
-        dc.w    L30F8
-        dc.w    L3109
-        dc.w    L3148
-        dc.w    L3159
-        dc.w    L318E
-        dc.w    L31B8
-        dc.w    L3209
-        dc.w    L3241
+        dc.w    SecAirTest0_Start
+        dc.w    SecAirTest1_WaitPumpOn
+        dc.w    SecAirTest2_WaitLeanA
+        dc.w    SecAirTest3_WaitPumpOff
+        dc.w    SecAirTest4_WaitLeanB
+        dc.w    SecAirTest5_Retry
+        dc.w    SecAirTest6_Begin
+        dc.w    SecAirTest7_Delay
+        dc.w    SecAirTest8_SetTrim
+        dc.w    SecAirTest9_Delay
+        dc.w    SecAirTest10_WaitRich
+        dc.w    SecAirTest11_NextStep
+        dc.w    SecAirTest12_HoldRich
+        dc.w    SecAirTest13_PumpOnWaitLean
+        dc.w    SecAirTest14_Pass

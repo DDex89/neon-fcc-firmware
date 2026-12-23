@@ -38,7 +38,7 @@ of the reply go to `LinkStatusFlags` bits 2-3. [code]
 | Command (1 byte) | Default, every tick | `LinkCommandByte`: stepper phase `$B1`, `$AA`, `$A3`, `$9C` (field 6, 5, 4, 3), hold `$B8` (field 7), `$95` once after start | Status in bits 2-0: 6 sets `BitFlags69` bit 1 (battery volts OK), 5 or 7 set `BitFlags69` bit 4 |
 | CCD (5 bytes) | `LinkRequestFlags` bit 7 (`PrepareCCDDataForXmit_MM_1`) | `$D0` (send) or `$D8` (nothing), message ID, 2 data bytes, check | The last received CCD message: ID, 2 data bytes, check |
 | Register (4 bytes) | `LinkRequestFlags` bit 6 (`LinkRegisterUpdate`) | `$48`, `$50` or `$58`, 16-bit value, check | 16-bit value of the register |
-| Frame C (4 bytes) | `LinkRequestFlags` bit 5 (`CODE1265`) | `LinkFrameCHeader`, 2 data bytes, check | 2 bytes; purpose not decoded |
+| Frame C (4 bytes) | `LinkRequestFlags` bit 5 (`LinkSendInitFrame`) | `LinkFrameCHeader`, 2 data bytes, check | 2 bytes; purpose not decoded |
 
 The check byte is the complement of the sum of the bytes before it; the reply is checked the same
 way. After ten failed exchanges in a row `LinkError` pulses `$0409` bit 3, which most likely resets
@@ -86,12 +86,12 @@ zero data. [code]
 
 | ID low nibble | Handler | Action |
 |---|---|---|
-| 1 | `CcdRx_1` | Theft alarm input (sets `CCDFlags5` bit 6, `CCDFlags4` bit 4) |
-| 4 | `CcdRx_4` | Stores data byte 1 in `CcdRxValueA`, restarts the CCD time-out |
-| 8 | `CcdRx_8` | Stores data byte 1 in `CcdRxValueB` |
+| 1 | `CcdRx1_TheftAlarm` | Theft alarm input (sets `CCDFlags5` bit 6, `CCDFlags4` bit 4) |
+| 4 | `CcdRx4_TcmLoad` | Stores data byte 1 in `TcmLoadByte`, restarts the CCD time-out |
+| 8 | `CcdRx8_TcmGear` | Stores data byte 1 in `TcmGearByte` |
 | other | — | Ignored |
 
-If no message with low nibble 4 arrives, `CcdRxTimeout` counts up and at `$75` fault code 66 ("no
+If no message with low nibble 4 arrives, `TcmMessageTimeout` counts up and at `$75` fault code 66 ("no
 CCD messages") is reported. `CCD_HandleAlarm` keeps the theft alarm state in EEPROM4 bits 0-1 and
 is skipped when CONFIG bit 2 (alarm disable) is set. Which module sends IDs ending in 4 and 8, and what
-`CcdRxValueA/B` mean, is not decoded yet. [code] / [inferred]
+`TcmLoadByte/B` mean, is not decoded yet. [code] / [inferred]

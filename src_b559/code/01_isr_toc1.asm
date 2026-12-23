@@ -40,12 +40,12 @@ Isr_TOC1_Periodic:
         ldx     #$0114
         brset   $00,x,#$04,L12AE
         ldx     #REGS
-        ldab    <Var_00F2
+        ldab    <LinkInitStep
         cmpb    #$07
         bcc     L1285
         brset   <LinkRequestFlags,#$20,L128D
         brclr   <LinkStatusFlags,#$20,L1262
-        ldaa    >Var_0162
+        ldaa    >LinkInitReplyStep
         lsra
         lsra
         lsra
@@ -53,19 +53,19 @@ Isr_TOC1_Periodic:
         cba
         bne     L1262
         incb
-        stab    <Var_00F2
+        stab    <LinkInitStep
         cmpb    #$07
         bcc     L1285
 L1262:
         ldaa    >LinkFrameCHeader
 
 ;---------------------------------------------------------------------------------------------------
-; CODE1265  ($1265)
+; LinkSendInitFrame  ($1265)
 ;---------------------------------------------------------------------------------------------------
-CODE1265:
-        staa    >Var_0162
+LinkSendInitFrame:
+        staa    >LinkInitReplyStep
         aslb
-        addb    <Var_00F2
+        addb    <LinkInitStep
         ldx     #L1204
         abx
         ldaa    $00,x
@@ -82,7 +82,7 @@ L1275:
 L1285:
         bhi     L128D
         incb
-        stab    <Var_00F2
+        stab    <LinkInitStep
         bset    <BitFlags69,#$10
 L128D:
         brset   <Timer_AlternatorDutyCycle,#$03,L1293
@@ -115,15 +115,15 @@ L12D3:
 
 L12D6:
         ldx     #REGS
-        ldaa    >Toc1_0453
+        ldaa    >SpeedDecayDivider
         inca
         cmpa    #$05
         bcs     L12E2
         clra
 L12E2:
-        staa    >Toc1_0453
+        staa    >SpeedDecayDivider
         brclr   <BitFlags73,#$10,L1314
-        ldaa    >Toc1_0453
+        ldaa    >SpeedDecayDivider
         bne     L1314
         ldd     <VehicleSpeed_HB
         ldx     #CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
@@ -137,7 +137,7 @@ L12F8:
         lsrd
         std     <InjCylinderMask
         bne     L1304
-        inc     >Toc1_00FE
+        inc     >IsrTemp_LB
 L1304:
         ldd     <VehicleSpeed_HB
         beq     L130A

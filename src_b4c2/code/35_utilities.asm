@@ -46,7 +46,7 @@ LF895:
         inc     >KeyOnOrEngineRunningTime
 LF8B3:
         brset   <BitFlags71,#$80,LF8C1               ; engine not running (stopped or cranking)
-        bclr    <BitFlags_AIS,#$03
+        bclr    <BitFlags_GearSwitches,#$03
         cmpa    <EngineRunningTimeMaxFF
         beq     LF8C1
         inc     >EngineRunningTimeMaxFF
@@ -70,11 +70,11 @@ LF8DC:
 
 
 ;---------------------------------------------------------------------------------------------------
-; DRB_SomethingLikeEMR_MM  ($F8DD)
+; FactoryBreakInMode_MM  ($F8DD)
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
-DRB_SomethingLikeEMR_MM:
+FactoryBreakInMode_MM:
         brset   <BitFlags6b,#$01,LF90B
         brclr   <BitFlags6b,#$02,LF90B
         brset   <BitFlags71,#$80,LF90B               ; engine not running (stopped or cranking)
@@ -106,7 +106,7 @@ LF90B:
         beq     LF91B
         ldaa    #$08
 LF91B:
-        staa    <PointlessFuelFactor
+        staa    <BatteryVoltsTrim
         brclr   <BitFlags6b,#$04,LF951
         ldaa    #$16
         ldab    #$4A
@@ -121,7 +121,7 @@ LF91B:
         bclr    <BitFlags6b,#$04
         ldaa    #$13
         clrb
-        stab    >Counter_ACControl1
+        stab    >BreakInAcRunCounter
         bra     LF94D
 
 LF943:
@@ -214,7 +214,7 @@ LF9CE:
         cli
         brclr   <BitFlagsE5,#$02,LFA49
         bclr    <BitFlagsE5,#$02
-        ldd     >MapRpm_014B
+        ldd     >RoughRoadRpmFiltered_HB
         asra
         rorb
         asra
@@ -226,16 +226,16 @@ LF9CE:
         asra
         rorb
         std     <Temp0
-        ldd     >MapRpm_014B
-        addd    >MapRpm_01B8
+        ldd     >RoughRoadRpmFiltered_HB
+        addd    >RoughRoadRpmChange_HB
         subd    <Temp0
-        std     >MapRpm_014B
-        ldaa    >MapRpm_01A7
+        std     >RoughRoadRpmFiltered_HB
+        ldaa    >MisfireRoadFilterDelay
         beq     LF9F9
         deca
-        staa    >MapRpm_01A7
+        staa    >MisfireRoadFilterDelay
 LF9F9:
-        ldaa    >MapRpm_01A7
+        ldaa    >MisfireRoadFilterDelay
         bne     LFA05
         ldaa    <MapValue
         cmpa    >LCBA2
@@ -244,7 +244,7 @@ LFA05:
         jmp     >LFA86
 
 LFA08:
-        ldd     >MapRpm_014B
+        ldd     >RoughRoadRpmFiltered_HB
         asra
         rorb
         asra
@@ -318,7 +318,7 @@ LFA86:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateVehicleSpeedOrEngineRpms  ($FA87)
 ;
-; Called from: CODEf101, MonitorCatalyst
+; Called from: CruiseSwitch_NoButton, MonitorCatalyst
 ;---------------------------------------------------------------------------------------------------
 CalculateVehicleSpeedOrEngineRpms:
         pshx
@@ -346,7 +346,7 @@ LFA9C:
 ; final (x_n, y_n). Returns y_0 for x <= x_0; otherwise finds the segment with x_i <= x < x_(i+1)
 ; and returns y_i + (x - x_i) x slope / 256 in A (and B). Slope is a 16-bit value in 1/256 units.
 ;
-; Called from: AIS_Subroutine_12, AMTimer_EngineRunning, AisState1_Cranking, CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT, CODE7242_SM, CODE783b, CODE7886, CODEf101 ... (76 total)
+; Called from: AMTimer_EngineRunning, AdjustAisToDecelMapReference, AisLoadStep_AcOff, AisLoadStep_AcOn, AisLoadStep_BySpeed, AisLoadStep_GearOff, AisLoadStep_GearOn, AisState1_Cranking ... (76 total)
 ;---------------------------------------------------------------------------------------------------
 Lookup4ByteTable:
         ldy     #$0000
@@ -390,7 +390,7 @@ LFACB:
 ;
 ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply). [reviewed]
 ;
-; Called from: CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT, CODEf101, CODEfbfa, CalculateAverageKnockVolts_SM, CalculateInjectorPulsewidthForEngineRunning, CalculateInjectorPulsewidthForStarting_MM, CalculateSumOfAllFuelModifiers_MM, CheckErrorMaskingAndSetCodes_MM ... (22 total)
+; Called from: CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT, CalculateAverageKnockVolts_SM, CalculateInjectorPulsewidthForEngineRunning, CalculateInjectorPulsewidthForStarting_MM, CalculatePurgeFlowFactors, CalculateSumOfAllFuelModifiers_MM, CheckErrorMaskingAndSetCodes_MM, CrankInterrupt_CalculateFuel ... (22 total)
 ;---------------------------------------------------------------------------------------------------
 ScaleYbyA:
         psha
@@ -466,7 +466,7 @@ LFB0F:
 ;
 ; While SwitchPortAccessReg1 bit 6 is clear it only resets CountdownTimerFromKeyOn. Once it is set
 ; the countdown runs (from $17, or $09 when the engine is turning); at zero it runs
-; ShutDownSubroutineA (the key-off tests), the ROM checksum, waits for $0400 bit 6, sets the coil
+; KeyOffO2HeaterTest (the key-off tests), the ROM checksum, waits for $0400 bit 6, sets the coil
 ; outputs to a safe state, releases the power hold and then only kicks the COP until the supply
 ; drops.
 ;
@@ -497,7 +497,7 @@ LFB2A:
         rts
 
 LFB30:
-        jsr     >ShutDownSubroutineA                 ; After-key-off sequence, including the O2 heater test.
+        jsr     >KeyOffO2HeaterTest                  ; After-key-off sequence, including the O2 heater test.
         sei
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >CaculateChecksum                    ; ROM self test: 8-bit sum of $1200-$B5FF and $B800-$FFFF must equal the byte at $B805.
@@ -542,7 +542,7 @@ LFB8B:
         bclr    $00,x,#$04
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >CountRamValuesFrom05to38            ; 16-bit sum of RAM $0005-$0036 and $0100-$014D, used to validate RAM on a warm start.
-        std     <BYTE03
+        std     <RetainedRamSum_HB
         ldx     #$0400
         ldaa    #$10
         tap
@@ -583,15 +583,15 @@ LFBCB:
 ;
 ; Kicks both watchdogs. [reviewed]
 ;
-; Pulls IODev_0409 bit 4 low for a short delay (the external heartbeat), writes $55, $AA to COPRST
-; (the 68HC11 COP) and sets bit 4 again. Every sub-loop starts with it.
+; Pulls IODev_SwitchesAndWatchdog bit 4 low for a short delay (the external heartbeat), writes
+; $55, $AA to COPRST (the 68HC11 COP) and sets bit 4 again. Every sub-loop starts with it.
 ;
-; Called from: CaculateChecksum, CrankInterrupt_FallingEdge, GetControlFeedback_DetermineIfShutdownRequired_MM, MainSubLoop, O2LoadTestSample, ResetInterrupt, ShutDownSubroutineA, StoreMAPVoltsAndCalcMAPValue ... (16 total)
+; Called from: CaculateChecksum, CrankInterrupt_FallingEdge, GetControlFeedback_DetermineIfShutdownRequired_MM, KeyOffO2HeaterTest, MainSubLoop, O2LoadTestSample, ResetInterrupt, StoreMAPVoltsAndCalcMAPValue ... (16 total)
 ;---------------------------------------------------------------------------------------------------
 ResetCOPTimer:
-        ldaa    >IODev_0409
+        ldaa    >IODev_SwitchesAndWatchdog
         anda    #$EF
-        staa    >IODev_0409
+        staa    >IODev_SwitchesAndWatchdog
         ldab    #$0E
 LFBDF:
         decb
@@ -601,7 +601,7 @@ LFBDF:
         ldab    #$AA
         stab    >COPRST
         oraa    #$10
-        staa    >IODev_0409
+        staa    >IODev_SwitchesAndWatchdog
         rts
 
 
@@ -617,9 +617,9 @@ Lookup5ByteTable:
         ldd     $01,x
 
 ;---------------------------------------------------------------------------------------------------
-; CODEfbfa  ($FBFA)
+; Lookup5ByteTable_Enter  ($FBFA)
 ;---------------------------------------------------------------------------------------------------
-CODEfbfa:
+Lookup5ByteTable_Enter:
         bra     LFC0D
 
 LFBFC:
@@ -643,7 +643,7 @@ LFC0D:
 ;
 ; Used to chain the 16-bit fuel factors.
 ;
-; Called from: CalculateInjectorPulsewidthForEngineRunning, CalculateInjectorPulsewidthForStarting_MM, CalculateSumOfAllFuelModifiers_MM, LA0DB
+; Called from: CalculateInjectorPulsewidthForEngineRunning, CalculateInjectorPulsewidthForStarting_MM, CalculatePurgeFlowFactors, CalculateSumOfAllFuelModifiers_MM
 ;---------------------------------------------------------------------------------------------------
 ScaleYbyD_resultD:
         psha

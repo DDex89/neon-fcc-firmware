@@ -19,11 +19,9 @@
 ; interrupt enable, timer prescaler /4), BPROT (EEPROM unprotected), PACTL, HPRIO, OC1M,
 ; TCTL1/TCTL2 (output-compare pin actions and input capture edges) and CFORC.
 ;
-; It then decides between a cold and a warm start. CountRamValuesFrom05to38 sums the RAM that
-; holds adaptive memory, fault codes and learned values; if that sum matches the stored copy and
-; the signature $AB16 is present, the RAM is kept (warm start after a trap). Otherwise RAM is
-; cleared and defaults are loaded (MINTHR from MTHRMX, default knock average, AIS position, fault
-; codes erased).
+; RESET sums retained RAM with CountRamValuesFrom05to38 and compares RetainedRamSum_HB/LB. A match
+; generates marker $AB16 and selects warm retention; otherwise cold defaults are loaded. $AB16 is
+; not a valid sum (maximum $7F80). Trap recovery tests the existing marker separately.
 ;
 ; Next it initialises the external I/O device at $0400 from the (offset, value) table that follows
 ; the code, sets up the SCI/SPI pins on port D, kicks the COP watchdog, starts the first A/D
@@ -56,7 +54,7 @@ L8E06:
         std     <Temp1
         jsr     >CountRamValuesFrom05to38            ; 16-bit sum of RAM $0005-$0036 and $0100-$014D, used to validate RAM on a warm start.
         ldx     #$AAA5
-        cpd     <BYTE03
+        cpd     <RetainedRamSum_HB
         beq     L8E2B
         ldx     #$0000
 L8E2B:
@@ -95,27 +93,27 @@ L8E7B:
         deca
         bne     L8E7B
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        bclr    <BitFlags_AIS,#$2C
+        bclr    <BitFlags_GearSwitches,#$2C
         ldd     <Temp3
-        std     <BYTE03
+        std     <RetainedRamSum_HB
         ldx     #$0037
         ldy     #$014E
-        ldd     <BYTE03
+        ldd     <RetainedRamSum_HB
         cpd     #$AAA5
         beq     L8ED5
         ldaa    <Temp0
-        staa    <BYTE00
+        staa    <TrapCause
         ldd     <Temp1
-        std     <BYTE01
+        std     <TrapStackWord_HB
         ldaa    >MTHRMX_ValueOf_MINTHR_WhenBatteryDisconnected ; MTHRMX (ValueOf_MINTHR_WhenBatteryDisconnected)
         staa    <MINTHR_LowestSessionTPS
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         oraa    #$02
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
         ldaa    >LB820
         staa    >ObdMonitorsComplete
-        bclr    <BitFlags_AIS,#$40
-        bset    <BitFlags_AIS,#$20
+        bclr    <BitFlags_GearSwitches,#$40
+        bset    <BitFlags_GearSwitches,#$20
         ldab    #$DF
         stab    <CurrentAisPosition
         ldaa    #$80
@@ -125,7 +123,7 @@ L8E7B:
         clrb
         std     <AverageKnockVolts
         ldaa    #$FF
-        staa    >Code8059_0101
+        staa    >CamAlignConfirmCount
         ldx     #$000B
         ldy     #$0102
 L8ED5:
@@ -207,7 +205,7 @@ StoreMAPVoltsAndCalcMAPValue:
         jsr     >ConvertMAPVoltsToValue              ; MAP transfer function: A = (A x $F4 + $15DC) / 256, saturating at $FF.
         staa    <MapValue
         staa    <MapPrevious
-        staa    >MAPTemp44c
+        staa    >AsyncFuel_MapAtTipIn
 L8F6A:
         ldab    <BaroPressure
         beq     L8F73
@@ -242,14 +240,14 @@ L8FA4:
         bclr    $00,x,#$40
 L8FAB:
         bclr    <SyncFlags75,#$20
-        ldaa    <Var_00F3
+        ldaa    <CamCrankBalance
         anda    #$E0
         oraa    #$08
-        staa    <Var_00F3
-        ldaa    >Code8059_0101
+        staa    <CamCrankBalance
+        ldaa    >CamAlignConfirmCount
         cmpa    >LCC88
         bcc     L8FC1
-        clr     >Code8059_0101
+        clr     >CamAlignConfirmCount
 L8FC1:
         ldaa    #$BE
         staa    $22,x
@@ -271,10 +269,10 @@ L8FC1:
         bne     L8FEB
         bset    <BitFlags6b,#$02
 L8FEB:
-        ldaa    <BYTE04
+        ldaa    <RetainedRamSum_LB
         cmpa    #$A4
         beq     L8FFA
-        ldaa    <BitFlags_AIS
+        ldaa    <BitFlags_GearSwitches
         tab
         andb    #$03
         cmpb    #$02
@@ -288,7 +286,7 @@ L8FFA:
         bra     L900D
 
 L9008:
-        inc     >BitFlags_AIS
+        inc     >BitFlags_GearSwitches
         ldab    #$EB
 L900D:
         stab    <OutputDriverBits
@@ -365,13 +363,13 @@ L90AB:
         bne     L90C3
         inca
 L90C3:
-        staa    >Var_0218
-        ldx     <BYTE03
+        staa    >AsdVoltsCheckDelay
+        ldx     <RetainedRamSum_HB
         cpx     #$AAA5
         beq     L90D5
-        ldaa    >SystemStatusFlag_4b6
+        ldaa    >SystemStatusFlags
         oraa    #$10
-        staa    >SystemStatusFlag_4b6
+        staa    >SystemStatusFlags
 L90D5:
         ldab    >AmbientAirTempVolts
         ldx     #REGS
@@ -390,9 +388,9 @@ L90D5:
         bset    $00,y,#$01
         ldaa    #$14
         staa    $30,x                                ; ADCTL: A/D control and status
-        jsr     >CheckCoolantTempStatus_SM
+        jsr     >UpdateFanCoolantBand_SM
         ldaa    #$03
-        staa    >CounterX
+        staa    >FanState
         ldaa    #$40
         staa    >Timer_RadSteamingCountdown
         ldaa    <CoolantTemp
@@ -403,13 +401,13 @@ L90D5:
         bls     L9125
 L9120:
         ldaa    #$13
-        staa    >CounterX
+        staa    >FanState
 L9125:
-        jsr     >CODE2e08
+        jsr     >FanRelays_Off
         ldaa    <CoolantTemp
         ldx     #LCB37
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        staa    >Egr_0460
+        staa    >EgrStartDelay
         cmpa    >TTEMPL_TstatDiagnosticsMinTempToArmDiagnosticsAtStartup ; TTEMPL (TstatDiagnosticsMinTempToArmDiagnosticsAtStartup)
         bcs     L9140
         cmpa    >TTEMPH_TstatDiagnosticsMaxTempToArmDiagnosticsAtStartup ; TTEMPH (TstatDiagnosticsMaxTempToArmDiagnosticsAtStartup)
@@ -425,9 +423,9 @@ L914D:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         cmpa    #$80
         ldaa    #$FF
-        staa    >Var_01EF
+        staa    >TcmGearMessageTimer
         ldaa    >LCBA0
-        staa    >MapRpm_01A7
+        staa    >MisfireRoadFilterDelay
         ldaa    <AmbientAirTemp
         ldx     #AMBAIS_AmbientTempAISCompensation   ; AMBAIS (AmbientTempAISCompensation)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -449,7 +447,7 @@ L917E:
         staa    <AISACCompensation
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         ldaa    >LBD76                               ; RETSPD: Retard from Speed.
-        staa    >Crank_0447
+        staa    >InjTimingCode
         ldx     #PRSHOT_KeyOnPrimePW                 ; PRSHOT: Prime Fuel Shot before cranking
         ldaa    <CoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -477,8 +475,8 @@ L91AD:
 L91BD:
         bset    <BitFlags69,#$01
         ldaa    #$3E
-        staa    >DistFETimeModified_A
-        staa    >DistFETimeModified_B
+        staa    >CoilDwellTime_A
+        staa    >CoilDwellTime_B
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         ldx     #REGS
         ldab    #$0C
@@ -496,14 +494,14 @@ L91DD:
         tab
         stab    <TpsVolts
         stab    <TpsAverageValue_HB
-        jsr     >CheckCoolantTempStatus2_SM
+        jsr     >UpdateAcCoolantBand_SM
         bset    <BitFlags67,#$04
         ldaa    >LC8BF
         staa    >AcTimer
         jsr     >IncludeCylTrimWithAdaptiveCells
         clra
         suba    >LCD2F
-        staa    >MonEvap_0201
+        staa    >EvapFilterWeight
         ldaa    <BatteryTemp                         ; B559 only: start temperature for the purge delay (battery, or ambient when CONFIG2 bit 5 is set)
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$20
@@ -540,9 +538,9 @@ L9216:
 L9222:
         cba
         bcs     L922E
-        ldaa    <Var_0039
+        ldaa    <StartInjectionStep
         adda    #$02
-        staa    <Var_0039
+        staa    <StartInjectionStep
         bset    <SyncFlags74,#$80
 L922E:
         ldaa    >ObdMonStatus_Misfire
@@ -553,13 +551,13 @@ L9238:
         ldaa    >ISO_ErrorBitRegisterStored4
         anda    #$7F
         staa    >ISO_ErrorBitRegisterStored4
-        ldaa    >Var_0128
+        ldaa    >ObdO2Test1Result
         anda    #$7F
-        staa    >Var_0128
+        staa    >ObdO2Test1Result
         ldaa    >MAXCNT_ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR ; MAXCNT (ProgramLoopsWithThrottleBelow_MINTHR_ToDecrement_MINTHR)
         staa    >Timer_DelayBeforeUpdating_MINTHR
         ldaa    #$07
-        staa    >Var_020F
+        staa    >MinthrStartDelay
         ldx     #$010E
         brclr   $00,x,#$10,L925D
         bset    <BitFlagsFF,#$80
@@ -572,7 +570,7 @@ L925D:
         bclr    <BitFlags36,#$80
 L926C:
         ldd     >LC0B9
-        std     >Code7886_0213
+        std     >HotHighRpmHoldTime_HB
         ldx     #REGS
         ldd     $0E,x                                ; TCNT: Free-running timer counter (16 bit)
         addd    #$000A

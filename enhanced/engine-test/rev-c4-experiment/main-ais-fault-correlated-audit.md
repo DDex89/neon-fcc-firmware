@@ -45,7 +45,7 @@ Flags without 80 take carry-clear short path, not worst-case
 DTC publication. 5C2F 11..3627 E, prior max8228, reduction4601 E.
 Assume Temp3/4 and caller context intact, stable ROM; no full
 indirect writer or ISR scratch preservation proof. Known direct
-Var_005B producers in crank/fuel source OR 80/08/01; restricted
+CrankFaultRequests producers in crank/fuel source OR 80/08/01; restricted
 mask89 bound 2191 E (1.0955ms) is separate sensitivity result,
 not substituted in main due incomplete writer inventory.
 No change to count/bitmap publication or DTC ordering.

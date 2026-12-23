@@ -320,8 +320,8 @@ LEAB7:
 ; freeze frame with priority 1 (2 for the misfire / fuel system records). A failure while pending
 ; (or a one-trip monitor, mask bit 6): sets ObdStatusFlags bit 7 (MIL), status bit 5 (confirmed),
 ; clears WarmupCycleCount, stores LastEmissionFault, captures a freeze frame with priority 3 (4)
-; and calls ThrowNonCriticalError with the record's descriptor. A pass goes to LEC18 (pass /
-; healing).
+; and calls ThrowNonCriticalError with the record's descriptor. A pass goes to ObdCountGoodTrip
+; (pass / healing).
 ;
 ; Called from: ObdMonitorScheduler
 ;---------------------------------------------------------------------------------------------------
@@ -337,7 +337,7 @@ LEAC4:
         ldx     $06,y
         ldaa    $00,x
         pshy
-        jsr     >LEC31
+        jsr     >ObdClearGoodTrips
         puly
 LEADB:
         ldx     $02,y
@@ -411,14 +411,14 @@ LEB71:
         staa    >LastEmissionFault
         cmpa    >ErrBytes_CODE43_e
         bne     LEB90
-        jsr     >LEC3B
+        jsr     >ObdMisfireSelectCode
 LEB90:
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         puly
         ldx     $06,y
         ldaa    $00,x
         pshy
-        jsr     >LEC31
+        jsr     >ObdClearGoodTrips
         puly
 LEBA1:
         jmp     >LEC11
@@ -430,7 +430,7 @@ LEBA7:
         ldx     $06,y
         ldaa    $00,x
         pshy
-        jsr     >LEC18
+        jsr     >ObdCountGoodTrip
         puly
         ldx     $02,y
         brclr   $00,x,#$30,LEBA1
@@ -481,11 +481,11 @@ LEC17:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LEC18  ($EC18)
+; ObdCountGoodTrip  ($EC18)
 ;
 ; Called from: ObdProcessMonitorResult, ObdTripEndLogic
 ;---------------------------------------------------------------------------------------------------
-LEC18:
+ObdCountGoodTrip:
         ldx     #$011A
         brset   $00,x,#$04,LEC30
         cmpa    >LastEmissionFault
@@ -500,11 +500,11 @@ LEC30:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LEC31  ($EC31)
+; ObdClearGoodTrips  ($EC31)
 ;
 ; Called from: ObdProcessMonitorResult, ThrowNonCriticalError
 ;---------------------------------------------------------------------------------------------------
-LEC31:
+ObdClearGoodTrips:
         ldx     #$011A
         bset    $00,x,#$04
         clr     >ObdGoodTripCount
@@ -512,11 +512,11 @@ LEC31:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LEC3B  ($EC3B)
+; ObdMisfireSelectCode  ($EC3B)
 ;
 ; Called from: ObdProcessMonitorResult
 ;---------------------------------------------------------------------------------------------------
-LEC3B:
+ObdMisfireSelectCode:
         ldab    >MisfireCylConfirmed
         lsrb
         lsrb
@@ -571,9 +571,8 @@ LEC82:
 ; stored one. [reviewed]
 ;
 ; Saves the fault index, $043B, MaxRPMxMaxMAPFraction (load), CoolantTempUnfiltered, the O2
-; feedback counter (short-term trim), ValueFromAdaptiveMemory (long-term trim), $0219,
-; EngineRpm_HB and VehicleSpeed_HB. The priority is kept in ISO_ErrBitStatus. EraseErorrCodes
-; clears the frame.
+; feedback counter (short-term trim), FuelTrimSum (long-term trim), $0219, EngineRpm_HB and
+; VehicleSpeed_HB. The priority is kept in ISO_ErrBitStatus. EraseErorrCodes clears the frame.
 ;
 ; Called from: ObdProcessMonitorResult, ThrowNonCriticalError
 ;---------------------------------------------------------------------------------------------------
@@ -672,7 +671,7 @@ LED04:
 ; Stores the current RPM, MAP and closed-loop state in the similar-conditions record at X.
 ; [reviewed]
 ;
-; Called from: CODEa68d, MonitorFuelSystemRich, MonitorMisfire
+; Called from: FuelSysLean_FailedPass, MonitorFuelSystemRich, MonitorMisfire
 ;---------------------------------------------------------------------------------------------------
 ObdSaveConditions:
         ldaa    <MapValue
@@ -693,7 +692,7 @@ LED1A:
 ;---------------------------------------------------------------------------------------------------
 ; ClearXtoXPlus3  ($ED1B)
 ;
-; Called from: CODE600e_SM, ObdProcessMonitorResult, ObdTripEndLogic
+; Called from: CheckHighAsdVoltsCondition_SM, ObdProcessMonitorResult, ObdTripEndLogic
 ;---------------------------------------------------------------------------------------------------
 ClearXtoXPlus3:
         clra
@@ -723,11 +722,11 @@ ObdMisfireMilLogic:
         ldx     #$011A
         ldy     #$0129
         brset   $02,y,#$02,LED37
-        clr     >MonMisfire_0439
+        clr     >MisfireMilHoldCount
         bra     LED73
 
 LED37:
-        ldaa    >MonMisfire_0438
+        ldaa    >MisfireMilFlasher
         tab
         andb    #$80
         anda    #$7F
@@ -738,34 +737,34 @@ LED37:
 LED44:
         bitb    #$80
         bne     LED6F
-        ldab    >MonMisfire_0439
+        ldab    >MisfireMilHoldCount
         beq     LED51
         decb
-        stab    >MonMisfire_0439
+        stab    >MisfireMilHoldCount
 LED51:
         brclr   $00,x,#$10,LED68
         bclr    $00,x,#$10
         ldaa    <EngineRpm_HB
         ldx     #TABLEcc79
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        cmpb    >MonMisfire_0439
+        cmpb    >MisfireMilHoldCount
         bls     LED68
-        stab    >MonMisfire_0439
+        stab    >MisfireMilHoldCount
 LED68:
         ldab    #$80
-        tst     >MonMisfire_0439
+        tst     >MisfireMilHoldCount
         bne     LED70
 LED6F:
         clrb
 LED70:
         ldaa    >LED23
 LED73:
-        staa    >MonMisfire_0438
-        orab    >MonMisfire_0438
-        stab    >MonMisfire_0438
+        staa    >MisfireMilFlasher
+        orab    >MisfireMilFlasher
+        stab    >MisfireMilFlasher
         ldx     #$011A
         brclr   $00,x,#$80,LEDAC
-        ldaa    >MonMisfire_0438
+        ldaa    >MisfireMilFlasher
         bita    #$80
         bne     LEDA4
         ldaa    >ObdGoodTripCount
@@ -880,7 +879,7 @@ ObdUpdateReadiness:
 LEE1E:
         brclr   $00,x,#$01,LEE31
         ldy     #$E97F
-        jsr     >LEEB9
+        jsr     >ObdTestTripResult
         bcc     LEE31
         ldx     #$0100
         bclr    $00,x,#$01
@@ -893,7 +892,7 @@ LEE33:
         ldx     #$0100
         brclr   $00,x,#$04,LEE4F
         ldy     #$E971
-        jsr     >LEEB9
+        jsr     >ObdTestTripResult
         bcc     LEE4F
         ldx     #$0100
         bclr    $00,x,#$04
@@ -901,7 +900,7 @@ LEE4F:
         ldx     #$0100
         brclr   $00,x,#$08,LEE65
         ldy     #$E963
-        jsr     >LEEB9
+        jsr     >ObdTestTripResult
         bcc     LEE65
         ldx     #$0100
         bclr    $00,x,#$08
@@ -914,7 +913,7 @@ LEE67:
         ldx     #$0100
         brclr   $00,x,#$20,LEE83
         ldy     #$E955
-        jsr     >LEEB9
+        jsr     >ObdTestTripResult
         bcc     LEE83
         ldx     #$0100
         bclr    $00,x,#$20
@@ -922,10 +921,10 @@ LEE83:
         ldx     #$0100
         brclr   $00,x,#$40,LEEA2
         ldy     #ObdMonitorTable
-        jsr     >LEEB9
+        jsr     >ObdTestTripResult
         bcc     LEEA2
         ldy     #$E947
-        jsr     >LEEB9
+        jsr     >ObdTestTripResult
         bcc     LEEA2
         ldx     #$0100
         bclr    $00,x,#$40
@@ -933,7 +932,7 @@ LEEA2:
         ldx     #$0100
         brclr   $00,x,#$80,LEEB8
         ldy     #$E98D
-        jsr     >LEEB9
+        jsr     >ObdTestTripResult
         bcc     LEEB8
         ldx     #$0100
         bclr    $00,x,#$80
@@ -942,11 +941,11 @@ LEEB8:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LEEB9  ($EEB9)
+; ObdTestTripResult  ($EEB9)
 ;
 ; Called from: ObdUpdateReadiness
 ;---------------------------------------------------------------------------------------------------
-LEEB9:
+ObdTestTripResult:
         ldx     $02,y
         ldab    $00,x
         andb    #$32
@@ -1024,7 +1023,7 @@ LEF2D:
         brset   $02,x,#$02,LEF37
 LEF31:
         ldaa    >LastEmissionFault
-        jsr     >LEC18
+        jsr     >ObdCountGoodTrip
 LEF37:
         ldaa    >ObdGoodTripCount
         cmpa    #$50

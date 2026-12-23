@@ -67,7 +67,7 @@ EnhancedObdSupported80:
 EnhancedObdBitmapTail:
         std     >IsoRespData3
         ldx     #$0497
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 ; 0B: standard 1 kPa per byte, never wrap above 255 kPa.
 EnhancedObdMap0B:
@@ -91,7 +91,7 @@ EnhancedObdBaro:
 EnhancedObdByteResponse:
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 ; 87: support sensor A only. 5 payload bytes, A=01, B:C=MAP*32,
 ; D:E=0 (unsupported B). Nominal scale 105/256 kPa per pressure count.
@@ -126,5 +126,5 @@ EnhancedObdMap87:
         ldd     #$0000
         std     >IsoRespData4
         ldx     #$0498
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 EnhancedObdEnd:

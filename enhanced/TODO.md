@@ -174,7 +174,7 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 
 ### OEM main-loop/ISR race inventory (Claude, src/ unchanged) — 2026-12-01
 
-- [x] `tools/isr_races.py` on the original 5007033 code: 58 static candidates (53 RAM, 5 I/O registers), validated by rediscovering the $C9 lost update ($AD20/$AD25 vs TIC1 $897C). Same LDAA/DECA/STAA pattern found for CrankActivityTimer ($F88C/$F892 vs reloads $7930 PAI, $7A87 TIC1) and Timer_CountdownFromStartRunForAisFeedback ($B14A/$B16C vs $83C8); also Var_0039 ($9225/$9229 vs $7DCD, $8CA9). See [docs/en/isr_races.md](../docs/en/isr_races.md). Static only: no executed test, I/O ownership (ADCTL) not modelled.
+- [x] `tools/isr_races.py` on the original 5007033 code: 58 static candidates (53 RAM, 5 I/O registers), validated by rediscovering the $C9 lost update ($AD20/$AD25 vs TIC1 $897C). Same LDAA/DECA/STAA pattern found for CrankActivityTimer ($F88C/$F892 vs reloads $7930 PAI, $7A87 TIC1) and Timer_CountdownFromStartRunForAisFeedback ($B14A/$B16C vs $83C8); also StartInjectionStep ($9225/$9229 vs $7DCD, $8CA9). See [docs/en/isr_races.md](../docs/en/isr_races.md). Static only: no executed test, I/O ownership (ADCTL) not modelled.
 - [ ] Review the remaining candidates (fault list and OBD status RMW in routines shared by main and TOC1, VehicleSpeed ownership, KeyOnOrEngineRunningTime pair) and decide which become OEM Bugfix items for enhanced/ (not for src/).
 
 ### TOC4 scheduling audit — 2026-12-01
@@ -433,7 +433,7 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] CCD 128 TX/16 RX slots, 65536 TX arithmetic fixtures; resolve 45F9/4615. 5FD7 error reset loop up to 256 iterations (A=0 conditional), C4 tail included. 6508/6530 fixed 18 iterations; selected diagnostic mask 266..278 E cycles from SEI end to CLI end. [Audit](engine-test/rev-c4-experiment/main-subloop-dispatch-bounds-audit.md).
 - [x] 2480 threshold scan: four iterations only with valid sentinel condition, RAM[0000] is trap cause byte, 262144 selected inputs, 130505 cross group if sentinel comparison fails; actual reachability open. 24E4 disabled under CONFIG2=80.
 - [x] Conditional CFG: all eight subloop roots bounded under assumptions, Main 34/55; F envelope dominated by unresolved FA9D zero count. [Verifier](engine-test/rev-c4-experiment/audit_main_subloop_dispatch_cfg.mjs).
-- [ ] Resolve remaining 21 main calls, table provenance, BYTE00 sentinel and error timer producer reachability, full mask/COP timing and current regression. No firmware/OEM/calibration changes, CI or BIN/XDF; AIS/RPM separate.
+- [ ] Resolve remaining 21 main calls, table provenance, TrapCause sentinel and error timer producer reachability, full mask/COP timing and current regression. No firmware/OEM/calibration changes, CI or BIN/XDF; AIS/RPM separate.
 
 ### Main priority loops / nested dispatch — 2026-12-04
 
@@ -447,13 +447,13 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 - [x] Resolve FA9D tail paths; separate key-on FB10 return and healthy SCI TDRE bound; conditional main 47/55, key-on 49/55. Cruise, fault-bit scan and link tables resolved under scratch/pointer assumptions; key-on 52/55. [Audit](engine-test/rev-c4-experiment/main-mode-f-closure-audit.md).
 - [x] Selected key-on / no-active-DRB pass: 55/55 direct-call structural closure; 6514..30161742 E cycle envelope (generic FA9D maxima, NOT normal WCET). 4FDB 75..112, 552D 11, 5061 21 cycles; active diagnostic/shutdown modes remain open. [Verifier](engine-test/rev-c4-experiment/audit_main_idle_drb_cfg.mjs).
 - [x] Mandatory F numerical refinement: E3D5/E422/E487/E4E4 X provenance E1FF (7) or E21A (4), nonzero counts; F 994..13196 cycles (0.497..6.598ms), conditional. No firmware speedup claim.
-- [ ] Complete F qualification: BYTE00 sentinel and sensor/trap state reachability, masks/COP and remaining pointer assumptions. Main refine nine dominant table-dependent roots, active DRB and shutdown, real I-state and COP gaps, integrated scheduler, DTC atomic/packet and full latest-image regression. No firmware/OEM/calibration changes, CI or BIN/XDF; C4 guard retained; AIS/RPM separate.
+- [ ] Complete F qualification: TrapCause sentinel and sensor/trap state reachability, masks/COP and remaining pointer assumptions. Main refine nine dominant table-dependent roots, active DRB and shutdown, real I-state and COP gaps, integrated scheduler, DTC atomic/packet and full latest-image regression. No firmware/OEM/calibration changes, CI or BIN/XDF; C4 guard retained; AIS/RPM separate.
 
 ### Main table provenance / COP CPU intervals — 2026-12-04
 
 - [x] Refine 27 FA9D calls + DDA7 tail, 10752 selected input/table index fixtures, all nonzero sizes and ordered axes; no generic FA9D fallback reported in selected idle-DRB CFG. Main 55/55, 6514..93895 E cycles (3.257..46.9475ms), conditional structural envelope, not WCET. [Audit](engine-test/rev-c4-experiment/main-table-provenance-cop-budget-audit.md).
 - [x] COP CPU intervals: first AA to second 2956..46165 cycles, second to main RTS 3414..47586, second to H AA max 47890 (incl dispatcher). No interrupt latency/pacing or real reset prediction. [Verifier](engine-test/rev-c4-experiment/audit_main_cop_cpu_budget.mjs).
-- [ ] Refine B3EA/3D table dimensions, correlated paths and error-scan limits, full F BYTE00/trap/mask qualification (mandatory); then dynamic IRQ/main/COP/pacing, active DRB/shutdown, DTC atomic/packet and latest regression. No firmware/OEM/calibration changes or CI/BIN/XDF; guard retained, AIS/RPM separate.
+- [ ] Refine B3EA/3D table dimensions, correlated paths and error-scan limits, full F TrapCause/trap/mask qualification (mandatory); then dynamic IRQ/main/COP/pacing, active DRB/shutdown, DTC atomic/packet and latest regression. No firmware/OEM/calibration changes or CI/BIN/XDF; guard retained, AIS/RPM separate.
 
 ### Axis-based 3D / COP refinement / F trap sentinel — 2026-12-04
 
@@ -464,7 +464,7 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 ### Temperature sentinel experiment — 2026-12-04
 
 - [x] Table-only candidate: eight null terminators point at own ROM zero; 17 changed bytes vs C4+DTC incl checksum, all 145 manifest entries and vectors unchanged. Independent SHA-256 matches expected C3/C4; candidate 7ad64a152073fbb62fd5013cf31b3364c9e2d48e202a53ab40e2ca53ea9a0578. No code cave, RAM, stack or cycle overhead. [Builder](engine-test/rev-c4-experiment/build_temp_sentinel_experiment.py), [audit](engine-test/rev-c4-experiment/temp-sentinel-candidate-audit.md).
-- [x] 655360 selected paired fixtures across both enabled routines; no output/iteration mismatches, no RAM00 dereference; 2480 64..142 E, 24E4 70..148 E. Y differs at terminal; three known direct callers verified no Y read before overwrite in selected CFG. F 994..13196 E previous conditional bound unchanged, BYTE00=0 premise removed for candidate; full new-image CFG, IRQ ABI and reset hardware trace remain open.
+- [x] 655360 selected paired fixtures across both enabled routines; no output/iteration mismatches, no RAM00 dereference; 2480 64..142 E, 24E4 70..148 E. Y differs at terminal; three known direct callers verified no Y read before overwrite in selected CFG. F 994..13196 E previous conditional bound unchanged, TrapCause=0 premise removed for candidate; full new-image CFG, IRQ ABI and reset hardware trace remain open.
 - [ ] Refine AIS/fault timing and scratch state, actual Main/IRQ/COP/pacing, active DRB/shutdown, DTC atomic/packet and full candidate regression including separate AIS option. No firmware/OEM/calibration changes or CI/BIN/XDF; guard retained, no engine approval.
 
 ### AIS / fault carry correlation — 2026-12-04
@@ -476,7 +476,7 @@ See [C3 follow-up audit](engine-test/rev-c3/followup-audit.md).
 
 ### IRQ scratch / reset I-state — 2026-12-04
 
-- [x] Inventory 10 normal vectors and 4 TIC1 phases on sentinel candidate; no direct F4..F8 writes in explored graph, Var_005B direct writers 7DAC/8921/8926 mask89. Indexed writes and 1AC4/B47A/B490/B4A1 remain open. [Audit](engine-test/rev-c4-experiment/irq-scratch-reset-i-audit.md).
+- [x] Inventory 10 normal vectors and 4 TIC1 phases on sentinel candidate; no direct F4..F8 writes in explored graph, CrankFaultRequests direct writers 7DAC/8921/8926 mask89. Indexed writes and 1AC4/B47A/B490/B4A1 remain open. [Audit](engine-test/rev-c4-experiment/irq-scratch-reset-i-audit.md).
 - [x] Reset call/return I-state 1909 states: E2B6 CLI before 92BD; first main entry I=0 in selected normal path. Reset HPRIO22, main HPRIO2B write at6745 with I=0 cannot update PSEL under HC11E documented rules; PAI priority remains conditional on MCU variant/no intervening writer. Actual readback/subsequent pass proof open. P0 tail FEE0/FEEF I-aware; no nesting claim.
 - [ ] Resolve indexed write aliases and remaining IRQ dispatch, prove Temp3/4 preservation, subsequent Main I-state and HPRIO, COP/heartbeat interleaving incl P0 and dynamic elapsed scheduler. Active DRB/shutdown, DTC atomic, full regression and bench remain open. No working ROM/OEM/calibration changes or CI/BIN/XDF; AIS/RPM separate.
 

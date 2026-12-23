@@ -39,10 +39,10 @@ calls `DRBFunctionTable[command - $10]`.
 | `$1B` | `InitByteModeDownload` | Enters byte-mode code download | [code] |
 | `$1C` | `DRB_ResetEMR` | Stores an address for a later write (answers `$E2`); the original name says emission maintenance reminder reset | [inferred] |
 | `$1D`, `$1E` | `DRB_UseRAM…SpecialProgramRoutine` | Writes a byte into RAM at an offset from `$0000` or `$0438` (answers `$E5`) | [code] |
-| `$1F`, `$20` | `L52E9`, `L5312` | Builds and checks a block at `$021C` (`DrbRamBuffer`, `$021E` in B559) with a sum; part of the RAM program loader | [inferred] |
-| `$21`, `$22` | `DRB_Special1`, `DRB_Special2` | Requests a special mode; `$21` answers `$02` (refused) with the throttle open, `$03` when `BitFlags_AIS` bit 3 is set, otherwise `$01` | [code] |
-| `$23` | `L53AB` | Sub-commands `$01`-`$04`, `$0B`, engine stopped only; function not decoded | |
-| `$25` | `L54E4` | Output override: target 1-4 in `DrbOverrideTarget`, state in `DrbOverrideState`. Target 1 is the output in `$00EE` bit 7, target 3 is the purge solenoid | [code] |
+| `$1F`, `$20` | `DRB_WriteProgramBuffer`, `DRB_RunProgramBuffer` | Builds and checks a block at `$021C` (`DrbRamBuffer`, `$021E` in B559) with a sum; part of the RAM program loader | [inferred] |
+| `$21`, `$22` | `DRB_Special1`, `DRB_Special2` | Requests a special mode; `$21` answers `$02` (refused) with the throttle open, `$03` when `BitFlags_GearSwitches` bit 3 is set, otherwise `$01` | [code] |
+| `$23` | `DRB_ResetLearnedValues` | Sub-commands `$01`-`$04`, `$0B`, engine stopped only; function not decoded | |
+| `$25` | `DRB_OverrideOutput` | Output override: target 1-4 in `DrbOverrideTarget`, state in `DrbOverrideState`. Target 1 is the output in `$00EE` bit 7, target 3 is the purge solenoid | [code] |
 
 ## Actuator tests (command `$13`)
 
@@ -126,7 +126,7 @@ Each monitor's status byte uses the same bits: 7 enabled this trip, 6 completed,
 
 | Monitor | Runs when | Method | Verdict |
 |---|---|---|---|
-| O2 heaters (P0135, P0141) | After key-off, power held (`ShutDownSubroutineA`) | ASD on to heat the sensors; samples both sensors with and without a load switched onto the lines (`O2LoadTestSample`) | Passes when the readings rise by `LCCA0`/`LCCA1`. This test **does run** at each key-off; in B4CC its result is never reported because the scheduler is dormant |
+| O2 heaters (P0135, P0141) | After key-off, power held (`KeyOffO2HeaterTest`) | ASD on to heat the sensors; samples both sensors with and without a load switched onto the lines (`O2LoadTestSample`) | Passes when the readings rise by `LCCA0`/`LCCA1`. This test **does run** at each key-off; in B4CC its result is never reported because the scheduler is dormant |
 | O2 response (P0133) | Warm engine, time at speed, adaptive cell `LCCB4`, closed loop, steady state, RPM window | Counts large voltage steps (`LCCC1`) and lean/rich switches | Pass on `LCCC2` steps or `LCCC4` switches; fail when `LCCC5` elapses first |
 | Catalyst (P0422) | Warm engine, catalyst warm estimate (driving above `LCB6E`), MAP/RPM windows, closed loop | Purge forced off, settle `LCB6C`, measure `LCB74` | Result against `LCB76` (stricter after earlier fails) |
 | EGR flow (P0401) | Warm engine, speed, closed loop, steady state, vacuum and MAP/TPS/RPM windows | Short-term fuel trim averaged with EGR normal, then with EGR switched | Difference inside the window at `$CB59/$CB5A` = flow; fault after `LCB5B` fails |
@@ -167,7 +167,7 @@ Service `$01` PIDs (handlers `ObdPid…`):
 | `$04` | Calculated load | `MaxRPMxMaxMAPFraction` |
 | `$05` | Coolant temperature | `CoolantTempUnfiltered` − `$58` |
 | `$06` | Short-term fuel trim | O2 feedback counter |
-| `$07` | Long-term fuel trim | `ValueFromAdaptiveMemory` |
+| `$07` | Long-term fuel trim | `FuelTrimSum` |
 | `$0B` | MAP | `$0219` × `$69` / 256 |
 | `$0C` | Engine RPM | `EngineRpm_HB` |
 | `$0D` | Vehicle speed | `VehicleSpeed_HB` |

@@ -76,7 +76,7 @@ The called routines are still in the B4CC ROM, byte for byte, but nothing reache
 | `DetermineIndividualInjectorTrims_MM` | MainSubLoop | Individual cylinder fuel trims |
 | `CalculateVariableRevLimit_MM` | MainSubLoop | Variable rev limit; `VariableRevLimit` stays at $FF from reset, only the fixed limits act |
 | `CheckIfCheckEngineLightShouldBeOn_A_MM`, `_B_MM` | MainSubLoop | Charge-warning lamp logic (`OutputBits2` bit 4); despite the name not the MIL. Only the fan code (with CONFIG2 bit 6 set) and the DRB tests still touch the bit |
-| `EmmissionMaintenanceRemider1_MM` | MainSubLoop | Emission maintenance reminder record in EEPROM, code 62 |
+| `OdometerInitAndEmrCheck_MM` | MainSubLoop | Emission maintenance reminder record in EEPROM, code 62 |
 | `VerifyOperationOfDownstreamO2Sensor_MM` | MainSubLoop | Downstream O2 sensor check (code 21) |
 | `DecrementDSO2SensorDiagnosticCounter_MM` | MainSubLoop | Downstream O2 diagnostic counter |
 | `VerifyOperationOfAmbientTempSensor_MM` | MainSubLoop | Key-on plausibility check of the air temperature sensors (code 23) |

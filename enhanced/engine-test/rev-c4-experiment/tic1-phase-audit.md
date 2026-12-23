@@ -59,7 +59,7 @@ obtained yet.
 
 ## Phase-3 mask invariant and conditional hang
 Exact signatures at 8B79,8229,8D04,8C05,8C28,8D73 verified on C3.
-Normal positive Crank_0447 route initializes FB=8 and rotates
+Normal positive InjTimingCode route initializes FB=8 and rotates
 four times until the original set bit shifts into carry.
 RORB/ASRB x3 produces F0..FF; OR with CD then COMB (not COMA)
 produces 0..0F. Zero exits through BEQ before storing FD.

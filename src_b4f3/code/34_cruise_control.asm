@@ -13,46 +13,46 @@ DiagStuff1:
         dc.b    $16,$01,$56,$02,$A1,$03,$E0,$04
         dc.b    $FF,$05,$FF,$FF
 LF00A:
-        dc.w    CODEf0b0
-        dc.w    CODEf0b8
-        dc.w    CODEf0c1
-        dc.w    CODEf0d9
-        dc.w    CODEf101
-        dc.w    CODEf101
+        dc.w    CruiseSwitch_Off
+        dc.w    CruiseSwitch_Released
+        dc.w    CruiseSwitch_Bit2
+        dc.w    CruiseSwitch_OnOffButton
+        dc.w    CruiseSwitch_NoButton
+        dc.w    CruiseSwitch_NoButton
 
 CruiseSwitchAnalogValueTbl1:
         dc.b    $1F,$01,$63,$06,$A3,$02,$D3,$03
         dc.b    $F1,$04,$FF,$05
 LF022:
-        dc.w    CODEf0b0
-        dc.w    CODEf0cd
-        dc.w    CODEf0b8
-        dc.w    CODEf0c1
-        dc.w    CODEf0d9
-        dc.w    CODEf101
+        dc.w    CruiseSwitch_Off
+        dc.w    CruiseSwitch_Cancel
+        dc.w    CruiseSwitch_Released
+        dc.w    CruiseSwitch_Bit2
+        dc.w    CruiseSwitch_OnOffButton
+        dc.w    CruiseSwitch_NoButton
         dc.b    $00,$01
 
 CruiseSwitchAnalogValueTbl1_F030:
         dc.b    $00,$04,$1C,$06,$6B,$03,$C9,$02
         dc.b    $FF,$05
 LF03A:
-        dc.w    CODEf0b0
-        dc.w    CODEf0d9
-        dc.w    CODEf0cd
-        dc.w    CODEf0c1
-        dc.w    CODEf0b8
-        dc.w    CODEf101
+        dc.w    CruiseSwitch_Off
+        dc.w    CruiseSwitch_OnOffButton
+        dc.w    CruiseSwitch_Cancel
+        dc.w    CruiseSwitch_Bit2
+        dc.w    CruiseSwitch_Released
+        dc.w    CruiseSwitch_NoButton
 
 CruiseSwitchAnalogValueTbl2:
         dc.b    $2F,$06,$58,$04,$8E,$02,$DD,$03
         dc.b    $FF,$05,$FF,$FF
 LF052:
-        dc.w    CODEf0cd
-        dc.w    CODEf0d9
-        dc.w    CODEf0b8
-        dc.w    CODEf0c1
-        dc.w    CODEf101
-        dc.w    CODEf101
+        dc.w    CruiseSwitch_Cancel
+        dc.w    CruiseSwitch_OnOffButton
+        dc.w    CruiseSwitch_Released
+        dc.w    CruiseSwitch_Bit2
+        dc.w    CruiseSwitch_NoButton
+        dc.w    CruiseSwitch_NoButton
 
 ;---------------------------------------------------------------------------------------------------
 ; ControlCruiseServo0_MM  ($F05E)
@@ -79,12 +79,12 @@ LF079:
         bita    #$20
         beq     LF090
         ldx     #$F02E
-        ldaa    >IODev_0409
+        ldaa    >IODev_SwitchesAndWatchdog
         anda    #$02
         beq     LF099
         inx
         inx
-        brclr   <StartupSwitchMirror1,#$01,LF099
+        brclr   <CruiseSwitchFlags,#$01,LF099
 LF090:
         ldaa    >CruiseControlSwitchStateAnalog
 LF093:
@@ -94,15 +94,15 @@ LF093:
         bhi     LF093
 LF099:
         ldab    $01,x
-        ldaa    <Cruise_0040
+        ldaa    <CruiseSwitchDebounce
         anda    #$07
         cba
         bne     LF0A8
-        ldab    <Cruise_0040
+        ldab    <CruiseSwitchDebounce
         addb    #$40
         bcs     LF0AC
 LF0A8:
-        stab    <Cruise_0040
+        stab    <CruiseSwitchDebounce
         bra     LF10A
 
 LF0AC:
@@ -111,73 +111,73 @@ LF0AC:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEf0b0  ($F0B0)
+; CruiseSwitch_Off  ($F0B0)
 ;---------------------------------------------------------------------------------------------------
-CODEf0b0:
-        bclr    <StartupSwitchMirror1,#$0D
-        bset    <StartupSwitchMirror1,#$02
+CruiseSwitch_Off:
+        bclr    <CruiseSwitchFlags,#$0D
+        bset    <CruiseSwitchFlags,#$02
         bra     LF10A
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEf0b8  ($F0B8)
+; CruiseSwitch_Released  ($F0B8)
 ;---------------------------------------------------------------------------------------------------
-CODEf0b8:
-        brclr   <StartupSwitchMirror1,#$01,LF10A
-        bclr    <StartupSwitchMirror1,#$0E
+CruiseSwitch_Released:
+        brclr   <CruiseSwitchFlags,#$01,LF10A
+        bclr    <CruiseSwitchFlags,#$0E
         bra     LF10A
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEf0c1  ($F0C1)
+; CruiseSwitch_Bit2  ($F0C1)
 ;---------------------------------------------------------------------------------------------------
-CODEf0c1:
-        brclr   <StartupSwitchMirror1,#$01,LF10A
-        bset    <StartupSwitchMirror1,#$06
-        bclr    <StartupSwitchMirror1,#$08
+CruiseSwitch_Bit2:
+        brclr   <CruiseSwitchFlags,#$01,LF10A
+        bset    <CruiseSwitchFlags,#$06
+        bclr    <CruiseSwitchFlags,#$08
         bra     LF10A
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEf0cd  ($F0CD)
+; CruiseSwitch_Cancel  ($F0CD)
 ;---------------------------------------------------------------------------------------------------
-CODEf0cd:
-        brclr   <StartupSwitchMirror1,#$01,LF10A
-        bset    <StartupSwitchMirror1,#$0A
-        bclr    <StartupSwitchMirror1,#$04
+CruiseSwitch_Cancel:
+        brclr   <CruiseSwitchFlags,#$01,LF10A
+        bset    <CruiseSwitchFlags,#$0A
+        bclr    <CruiseSwitchFlags,#$04
         bra     LF10A
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEf0d9  ($F0D9)
+; CruiseSwitch_OnOffButton  ($F0D9)
 ;---------------------------------------------------------------------------------------------------
-CODEf0d9:
+CruiseSwitch_OnOffButton:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$40
         beq     LF0EB
-        brset   <StartupSwitchMirror1,#$10,LF10A
-        bset    <StartupSwitchMirror1,#$10
-        brset   <StartupSwitchMirror1,#$20,LF0F6
+        brset   <CruiseSwitchFlags,#$10,LF10A
+        bset    <CruiseSwitchFlags,#$10
+        brset   <CruiseSwitchFlags,#$20,LF0F6
 LF0EB:
-        bset    <StartupSwitchMirror1,#$03
-        bclr    <StartupSwitchMirror1,#$0C
-        bset    <StartupSwitchMirror1,#$20
+        bset    <CruiseSwitchFlags,#$03
+        bclr    <CruiseSwitchFlags,#$0C
+        bset    <CruiseSwitchFlags,#$20
         bra     LF10A
 
 LF0F6:
-        bclr    <StartupSwitchMirror1,#$0D
-        bset    <StartupSwitchMirror1,#$02
-        bclr    <StartupSwitchMirror1,#$20
+        bclr    <CruiseSwitchFlags,#$0D
+        bset    <CruiseSwitchFlags,#$02
+        bclr    <CruiseSwitchFlags,#$20
         bra     LF10A
 
 
 ;---------------------------------------------------------------------------------------------------
-; CODEf101  ($F101)
+; CruiseSwitch_NoButton  ($F101)
 ;---------------------------------------------------------------------------------------------------
-CODEf101:
-        bclr    <StartupSwitchMirror1,#$0C
-        bset    <StartupSwitchMirror1,#$02
-        bclr    <StartupSwitchMirror1,#$10
+CruiseSwitch_NoButton:
+        bclr    <CruiseSwitchFlags,#$0C
+        bset    <CruiseSwitchFlags,#$02
+        bclr    <CruiseSwitchFlags,#$10
 LF10A:
         ldaa    <TimerOverflowsBetweenCamPulses
         bne     LF13F
@@ -210,10 +210,10 @@ LF137:
         beq     LF13C
         ldab    #$FF
 LF13C:
-        stab    >ScaledDistPWForCruiseControl
+        stab    >SpeedToRpmRatio
 LF13F:
         bclr    <Counter_Cruise_1,#$0F
-        brset   <StartupSwitchMirror1,#$01,LF14B
+        brset   <CruiseSwitchFlags,#$01,LF14B
         clrb
         stab    <CruiseSpeedSetpoint
         bra     LF1AF
@@ -229,7 +229,7 @@ LF14B:
         bcc     LF1A7
         inc     >Counter_Cruise_1
         brset   <SwitchInputs,#$40,LF1A7
-        brclr   <StartupSwitchMirror1,#$08,LF172
+        brclr   <CruiseSwitchFlags,#$08,LF172
         bset    <Counter_Cruise_1,#$0D
         bclr    <Counter_Cruise_1,#$02
         bra     LF1A7
@@ -248,7 +248,7 @@ LF188:
         inc     >Counter_Cruise_1
         ldaa    <TimerOverflowsBetweenCamPulses
         bne     LF19C
-        ldab    >ScaledDistPWForCruiseControl
+        ldab    >SpeedToRpmRatio
         cmpb    >SCNVHI_CruiseControlForBrakeFlagManualTransmissionClutchDisableHi ; SCNVHI (CruiseControlForBrakeFlagManualTransmissionClutchDisableHi)
         bcc     LF1A7
         cmpb    >SCNVLO_CruiseControlForBrakeFlagManualTransmissionClutchDisableLo ; SCNVLO (CruiseControlForBrakeFlagManualTransmissionClutchDisableLo)
@@ -277,7 +277,7 @@ LF1BC:
         stab    <Counter_Cruise
         stab    <CruiseControlVar4
         stab    <CruiseControlVar2
-        stab    >SomethingForCruise
+        stab    >CruiseHoldTimer
         bclr    <CruiseStatus_1,#$1F
         bset    <CruiseStatus_1,#$A0
         bclr    <CruiseStatus_2,#$0F
@@ -293,7 +293,7 @@ LF1DB:
         brclr   <OutputBits2Lo,#$10,LF24C
 LF1ED:
         ldab    >OutputDriverStatus
-        eorb    <CCDFlags3
+        eorb    <OutputDriverErrorBits
         andb    #$C0
         beq     LF24C
         tba
@@ -345,7 +345,7 @@ LF249:
 
 LF24C:
         inc     >Counter_Cruise_1
-        brset   <StartupSwitchMirror1,#$02,LF2A8
+        brset   <CruiseSwitchFlags,#$02,LF2A8
         ldab    <Counter_Cruise_2
         incb
         bne     LF259
@@ -415,7 +415,7 @@ LF2C9:
         ldab    <Counter_Cruise_2
         cmpb    >LCAA7
         bcc     LF30C
-        ldab    >SomethingForCruise
+        ldab    >CruiseHoldTimer
         bne     LF33A
         ldd     <VehicleSpeed_HB
         lsrd
@@ -446,7 +446,7 @@ LF2F6:
 LF2FE:
         staa    <CruiseSpeedSetpoint
         ldaa    #$1C
-        staa    >SomethingForCruise
+        staa    >CruiseHoldTimer
         ldab    >LCAA6
         orab    #$80
         bra     LF343
@@ -485,7 +485,7 @@ LF334:
         stab    <CruiseSpeedSetpoint
         staa    <Temp2
 LF33A:
-        jsr     >LF851
+        jsr     >CruiseInitialDuty
         ldab    <Temp2
         cba
         bhi     LF343
@@ -504,7 +504,7 @@ LF343:
 LF358:
         clrb
         stab    <Counter_Cruise_2
-        brset   <StartupSwitchMirror1,#$04,LF362
+        brset   <CruiseSwitchFlags,#$04,LF362
         jmp     >LF47E
 
 LF362:
@@ -535,7 +535,7 @@ LF37F:
         bset    <CruiseStatus_1,#$20
         bclr    <CruiseStatus_1,#$80
         bclr    <BitFlags73,#$08
-        jsr     >LF851
+        jsr     >CruiseInitialDuty
         staa    <Temp2
         ldaa    <CruiseSpeedSetpoint
         suba    <VehicleSpeedScaled
@@ -734,10 +734,10 @@ LF4E9:
         ldaa    <Counter_MainLoop
         bita    #$01
         bne     LF4F8
-        ldaa    >SomethingForCruise
+        ldaa    >CruiseHoldTimer
         beq     LF4F8
         deca
-        staa    >SomethingForCruise
+        staa    >CruiseHoldTimer
 LF4F8:
         brset   <CruiseStatus_1,#$80,LF50D
         inc     >Counter_Cruise_1
@@ -917,18 +917,18 @@ LF624:
         addd    <Temp0
         asra
         rorb
-        bsr     LF62E
+        bsr     CruiseScaleSaturate
 LF62A:
         stab    <CruiseControlVar1
         bra     LF63F
 
 
 ;---------------------------------------------------------------------------------------------------
-; LF62E  ($F62E)
+; CruiseScaleSaturate  ($F62E)
 ;
-; Called from: CODEf101, LF7AB
+; Called from: CruiseErrorToDuty, CruiseSwitch_NoButton
 ;---------------------------------------------------------------------------------------------------
-LF62E:
+CruiseScaleSaturate:
         asld
         bcs     LF637
         tsta
@@ -1124,7 +1124,7 @@ LF751:
         ldx     #CRUZ4_UnknownTableForCruiseControl4 ; CRUZ4 (UnknownTableForCruiseControl4)
         stx     <Temp2
         ldx     #CRUZ5_UnknownTableForCruiseControl5 ; CRUZ5 (UnknownTableForCruiseControl5)
-        bsr     LF7AB
+        bsr     CruiseErrorToDuty
         oraa    #$80
         ldab    <Temp4
         cba
@@ -1158,7 +1158,7 @@ LF791:
         ldx     #CRUZ2_UnknownTableForCruiseControl2 ; CRUZ2 (UnknownTableForCruiseControl2)
         stx     <Temp2
         ldx     #CRUZ3_UnknownTableForCruiseControl3 ; CRUZ3 (UnknownTableForCruiseControl3)
-        bsr     LF7AB
+        bsr     CruiseErrorToDuty
         ldab    <Temp4
         cba
         bcc     LF7A7
@@ -1170,11 +1170,11 @@ LF7A7:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LF7AB  ($F7AB)
+; CruiseErrorToDuty  ($F7AB)
 ;
-; Called from: LF62E
+; Called from: CruiseScaleSaturate
 ;---------------------------------------------------------------------------------------------------
-LF7AB:
+CruiseErrorToDuty:
         clrb
         ldaa    <CruiseSpeedSetpoint
         lsrd
@@ -1187,14 +1187,14 @@ LF7AB:
         rorb
         asra
         rorb
-        jsr     >LF62E
+        jsr     >CruiseScaleSaturate
         tba
         adda    #$80
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldx     <Temp2
         staa    <Temp2
         ldd     <Temp0
-        jsr     >LF62E
+        jsr     >CruiseScaleSaturate
         tba
         adda    #$80
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -1207,7 +1207,7 @@ LF7D7:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$20
         bne     LF7F0
-        brclr   <StartupSwitchMirror1,#$01,LF7E6
+        brclr   <CruiseSwitchFlags,#$01,LF7E6
         brclr   <CruiseStatus_1,#$40,LF7EB
 LF7E6:
         bclr    <OutputBits2Lo,#$10
@@ -1282,11 +1282,11 @@ LF850:
 
 
 ;---------------------------------------------------------------------------------------------------
-; LF851  ($F851)
+; CruiseInitialDuty  ($F851)
 ;
-; Called from: CODEf101
+; Called from: CruiseSwitch_NoButton
 ;---------------------------------------------------------------------------------------------------
-LF851:
+CruiseInitialDuty:
         ldaa    <CruiseSpeedSetpoint
         ldx     #SETPW_CruiseControlSetupPulseForSet_FromSpeed ; SETPW (CruiseControlSetupPulseForSet_FromSpeed)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).

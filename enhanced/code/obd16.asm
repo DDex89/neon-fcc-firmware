@@ -5,7 +5,7 @@ EnhancedObdMap0B:
         ldaa    >ObdMapKpa
         staa    >IsoRespData1
         ldx     #$0494
-        jmp     >CODE1f17
+        jmp     >IsoFinishResponse
 
 ; Input A=raw ADC, IRQ masked by existing sampling routine.
 ; Return A=legacy saturated count, preserve X/Y. No write to engine MAP16.

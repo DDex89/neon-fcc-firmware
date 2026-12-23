@@ -15,8 +15,6 @@ L2008                                        equ $2001
 L2403                                        equ $23D2
 L2619                                        equ $25E8
 L2648                                        equ $2617
-CODE2e85                                     equ $2E54
-CODE2f7c                                     equ $2F4B
 L39B6                                        equ $3985
 L3BCE                                        equ $3B9D
 L3D89                                        equ $3D58

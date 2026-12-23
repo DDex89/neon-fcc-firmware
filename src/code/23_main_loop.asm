@@ -94,9 +94,9 @@ MainSubLoop:
         ldd     #$55AA
         staa    >COPRST
         stab    >COPRST
-        ldaa    >IODev_0409
+        ldaa    >IODev_SwitchesAndWatchdog
         eora    #$10
-        staa    >IODev_0409
+        staa    >IODev_SwitchesAndWatchdog
         sei
         ldd     >TCNT
         std     <Temp0
@@ -106,12 +106,12 @@ MainSubLoop:
         cli
         jsr     >A2DAndStoreBatteryVolts_MM          ; Battery voltage A/D.
         jsr     >A2DAndStoreTPS_and_CruiseVolts_MM   ; A/D of TPS and the cruise switches, plus multiplexer input 01.
-        jsr     >DRB_SomethingLikeEMR_MM
-        jsr     >EmmissionMaintenanceRemider2_MM
+        jsr     >FactoryBreakInMode_MM
+        jsr     >EepromWriteStep_MM
         jsr     >CheckThrottleRoutine_MM             ; Throttle position processing: minimum-throttle learning (MINTHR), idle / WOT detection, TP
         jsr     >HandleBaroReadRequirement_MM        ; Barometric pressure: key-on reading and slow tracking while running.
         jsr     >CalculateInjectorPulsewidthForStarting_MM ; Cranking fuel: pulse width from coolant temperature, engine position pulses, RPM and baro.
-        jsr     >SomethingWithAIS_MM
+        jsr     >UpdateGearSwitch_MM
         jsr     >ResetAverageValues_MM
         jsr     >RescaleEngineRPM_MM                 ; Converts engine RPM to the 3D-table column coordinate RPMRescaledfor3D.
         jsr     >IncrementBadMAPCounter_MM
@@ -146,7 +146,7 @@ MainSubLoop:
         jsr     >VerifyOperationOfThermostat_MM
         sei
         ldd     #$AAA5
-        std     <BYTE03
+        std     <RetainedRamSum_HB
         cli
         jsr     >DetermineTargetBatteryVoltage_MM
         jsr     >ControlPTU_MM                       ; Torque converter lock-up (part-throttle unlock, PTU) control for automatic transmissions.
@@ -169,15 +169,16 @@ MainSubLoop:
 ; Sub-loop A of the round-robin scheduler, requested every 21.5 ms (at most one sub-loop per main-
 ; loop pass). [reviewed]
 ;
-; Calls ResetCOPTimer, PrepareCCDDataForXmit_MM_1, CODEe74f_MM, Set_ErrorBits_20_MM,
-; DecrementCounter048D_SM (B559, B4F3, B4C2 add CheckErrorMaskingAndSetCodes_MM).
+; Calls ResetCOPTimer, PrepareCCDDataForXmit_MM_1, DebounceAcAndPowerSteeringSwitches_SM,
+; CheckParkNeutralSwitch_MM, UpdateIsoSessionTimer_SM (B559, B4F3, B4C2 add
+; CheckErrorMaskingAndSetCodes_MM).
 ;---------------------------------------------------------------------------------------------------
 SubLoopA:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >PrepareCCDDataForXmit_MM_1          ; Builds the next CCD message from the 128-slot schedule CCDDataStream_1 (index CcdTxSlot).
-        jsr     >CODEe74f_MM
-        jsr     >Set_ErrorBits_20_MM
-        jsr     >DecrementCounter048D_SM
+        jsr     >DebounceAcAndPowerSteeringSwitches_SM
+        jsr     >CheckParkNeutralSwitch_MM
+        jsr     >UpdateIsoSessionTimer_SM
         rts
 
 
@@ -187,14 +188,14 @@ SubLoopA:
 ; Sub-loop B of the round-robin scheduler, requested every 43 ms (at most one sub-loop per main-
 ; loop pass). [reviewed]
 ;
-; Calls ResetCOPTimer, IncrementDeltaRPMCounter_SM, LookupValueFor0476_SM, CODE8059_MM,
-; CalculateAverageKnockVolts_SM.
+; Calls ResetCOPTimer, IncrementDeltaRPMCounter_SM, LookupValueFor0476_SM,
+; CheckCamCrankAlignment_SM, CalculateAverageKnockVolts_SM.
 ;---------------------------------------------------------------------------------------------------
 SubLoopB:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >IncrementDeltaRPMCounter_SM         ; Counts Counter_DeltaEngineRPM_1 up (saturating) while the throttle is closed.
-        jsr     >LookupValueFor0476_SM               ; Threshold Var_0476 for the per-event RPM and MAP change checks in CrankMapRpmUpdate.
-        jsr     >CODE8059_MM
+        jsr     >LookupValueFor0476_SM               ; Threshold MisfireRpmDropLimit for the per-event RPM and MAP change checks in CrankMapRpmUp
+        jsr     >CheckCamCrankAlignment_SM
         jsr     >CalculateAverageKnockVolts_SM       ; Running average of the knock sensor background level (window: KNAMAP, KNARPM, KNACLT ...).
         rts
 
@@ -205,15 +206,15 @@ SubLoopB:
 ; Sub-loop C of the round-robin scheduler, requested every 86 ms (at most one sub-loop per main-
 ; loop pass). [reviewed]
 ;
-; Calls ResetCOPTimer, CalculateMaxRPMxMaxMAPFraction_MM, CODE600e_SM, coolant and charge
-; temperature A/D and limp-in, Set_ErrorBits_16_MM, IncrementOrClearDiagFaultCounter_SM, and
-; Set_ErrorBits_3_MM when CONFIG2 bit 5 is set (B559, B4F3, B4C2 add the MAP and knock signal
-; checks).
+; Calls ResetCOPTimer, CalculateMaxRPMxMaxMAPFraction_MM, CheckHighAsdVoltsCondition_SM, coolant
+; and charge temperature A/D and limp-in, Set_ErrorBits_16_MM,
+; IncrementOrClearDiagFaultCounter_SM, and CheckTcmMessages_MM when CONFIG2 bit 5 is set (B559,
+; B4F3, B4C2 add the MAP and knock signal checks).
 ;---------------------------------------------------------------------------------------------------
 SubLoopC:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >CalculateMaxRPMxMaxMAPFraction_MM
-        jsr     >CODE600e_SM
+        jsr     >CheckHighAsdVoltsCondition_SM
         jsr     >A2DAndStoreCoolantAndChargeTempVolts_SM ; A/D of the coolant and charge temperature sensors.
         jsr     >UseDefaultCoolantTempLimpIn_MM      ; Coolant sensor out-of-range fault and limp-in value (code 22).
         jsr     >UseDefaultChargeTempLimpIn_MM       ; Charge (intake air) temperature sensor out-of-range fault and limp-in value (code 23).
@@ -222,7 +223,7 @@ SubLoopC:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$20
         beq     L93E3
-        jsr     >Set_ErrorBits_3_MM
+        jsr     >CheckTcmMessages_MM
 L93E3:
         rts
 
@@ -233,13 +234,13 @@ L93E3:
 ; Sub-loop D of the round-robin scheduler, requested every 172 ms (at most one sub-loop per main-
 ; loop pass). [reviewed]
 ;
-; Calls ResetCOPTimer, Load05Into0167_SM, IncrementCounter0483_MM,
+; Calls ResetCOPTimer, Load05Into0167_SM, DrbOverrideTimeout_MM,
 ; IncrementBatteryVoltsOKCounter_MM.
 ;---------------------------------------------------------------------------------------------------
 SubLoopD:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >Load05Into0167_SM
-        jsr     >IncrementCounter0483_MM
+        jsr     >DrbOverrideTimeout_MM
         jsr     >IncrementBatteryVoltsOKCounter_MM
         rts
 
@@ -250,11 +251,11 @@ SubLoopD:
 ; Sub-loop E of the round-robin scheduler, requested every 344 ms (at most one sub-loop per main-
 ; loop pass). [reviewed]
 ;
-; Calls ResetCOPTimer and LACBD.
+; Calls ResetCOPTimer and CoilDwellDecay_SM.
 ;---------------------------------------------------------------------------------------------------
 SubLoopE:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        jsr     >LACBD
+        jsr     >CoilDwellDecay_SM
         rts
 
 
@@ -273,15 +274,15 @@ TempSensorSubLoop_F:
         jsr     >CheckAndFilterChargeTempSensor_SM   ; Charge temperature: conversion, pull-up range switching and filter.
         jsr     >A2DAndStoreAmbientTempVolts_SM      ; A/D of multiplexer input 10: the ASD output voltage.
         jsr     >CheckAndFilterAmbientTempSensor_SM  ; A/D of multiplexer input 11: the ambient / battery temperature sensor.
-        jsr     >CheckCoolantTempStatus_SM
-        jsr     >CheckSpeedStatus_SM
-        jsr     >CheckCoolantTempStatus2_SM
-        jsr     >Check01DCStatus_SM
-        jsr     >SomethingWithAmbientSensor_SM
+        jsr     >UpdateFanCoolantBand_SM
+        jsr     >UpdateFanSpeedBand_SM
+        jsr     >UpdateAcCoolantBand_SM
+        jsr     >UpdateAcPressureBand_SM
+        jsr     >UpdateBatteryAndAmbientTemp_SM
         jsr     >IncrementOrClearNormalOpCounter_SM
-        jsr     >CODE64ea_SM
-        jsr     >CheckSpeedAndSomething_SM
-        jsr     >CheckStuffAndSetStatusFlags_SM
+        jsr     >CheckGeneratorFieldFeedback_SM
+        jsr     >CheckPowerSteeringSwitch_SM
+        jsr     >DetectHighAsdVolts_SM
         jsr     >CheckAnalog0170Limits_SM
         jsr     >CheckAnalog0170Limits2_SM
         rts
@@ -294,14 +295,14 @@ TempSensorSubLoop_F:
 ; loop pass). [reviewed]
 ;
 ; Calls ResetCOPTimer, the purge on/off logic at $B290, two counters and the ASD voltage
-; processing CODE7242_SM.
+; processing FilterAsdVolts_SM.
 ;---------------------------------------------------------------------------------------------------
 SubLoopG:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        jsr     >LB290
-        jsr     >IncrementCounter01fc_SM
-        jsr     >IncrementCounter01fb_MM
-        jsr     >CODE7242_SM                         ; ASD supply voltage processing.
+        jsr     >ControlSecondaryAir_MM
+        jsr     >AcStateCountdown_SM
+        jsr     >FanStateCountdown_MM
+        jsr     >FilterAsdVolts_SM                   ; ASD supply voltage processing.
         rts
 
 
@@ -316,9 +317,9 @@ SubLoopG:
 SubLoopH:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >DecrementAdaptiveRetardFactor       ; AdaptiveRetardIndex -= ARSUBC, not below zero (the adaptive knock retard decays).
-        jsr     >DecrementCounter01ff_SM
-        jsr     >IncrementCounters01cb_01ca_MM
-        jsr     >DecrementCounter04ae_SM
+        jsr     >UpdateAcTimer_SM
+        jsr     >CountIdleLoadTimes_MM
+        jsr     >UpdateAcClutchOnDelay_SM
         rts
 
 
@@ -326,7 +327,7 @@ SubLoopH:
 ; MonitorO2HeaterUp  ($9449)
 ;
 ; OBD-II monitor. Upstream O2 heater (P0135). The test itself runs after key-off in
-; ShutDownSubroutineA; this routine only disables the monitor (status bit 7) while related faults
+; KeyOffO2HeaterTest; this routine only disables the monitor (status bit 7) while related faults
 ; are stored and the MIL is on. [reviewed - data flow]
 ;
 ; Status byte ObdMonStatus_O2HeaterUp: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
@@ -368,7 +369,7 @@ L947A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ShutDownSubroutineA  ($947B)
+; KeyOffO2HeaterTest  ($947B)
 ;
 ; After-key-off sequence, including the O2 heater test. [reviewed - data flow]
 ;
@@ -382,11 +383,11 @@ L947A:
 ;
 ; Called from: GetControlFeedback_DetermineIfShutdownRequired_MM
 ;---------------------------------------------------------------------------------------------------
-ShutDownSubroutineA:
-        clr     >Shutdown_0104
-        clr     >Shutdown_0105
-        clr     >Shutdown_0108
-        ldaa    >Shutdown_0109
+KeyOffO2HeaterTest:
+        clr     >HeaterFallCount_Up
+        clr     >HeaterFallCount_Down
+        clr     >HeaterMeasureCount
+        ldaa    >HeaterTestState
         anda    #$00
         ldx     #$0113
         bclr    $00,x,#$40
@@ -402,9 +403,9 @@ L949B:
         brclr   $00,x,#$80,L94AD
         oraa    #$40
 L94AD:
-        staa    >Shutdown_0109
+        staa    >HeaterTestState
         oraa    #$01
-        staa    >Shutdown_0109
+        staa    >HeaterTestState
         bita    #$C0
         beq     L94C7
         ldaa    <BatteryVolts
@@ -460,14 +461,14 @@ L9526:
         bne     L9526
         brclr   <LinkInputWordHi,#$01,L9512
 L952D:
-        ldaa    >Shutdown_0109
+        ldaa    >HeaterTestState
         anda    #$F0
         oraa    #$02
-        staa    >Shutdown_0109
+        staa    >HeaterTestState
         bset    <OutputDriverBits,#$04               ; ASD relay
         jsr     >LinkRegisterUpdate                  ; Processes the reply of a register frame and prepares the next one.
         ldx     #$FFFF
-        stx     >Shutdown_010A
+        stx     >HeaterTestTimer_HB
 L9543:
         ldy     #REGS
         bset    $23,y,#$40                           ; TFLG1: Timer interrupt flags 1 (write 1 to clear)
@@ -478,7 +479,7 @@ L9543:
         ldd     #$0001
         addd    $00,x
         std     $00,x
-        ldaa    >Shutdown_0109
+        ldaa    >HeaterTestState
         anda    #$0F
         cmpa    #$02
         beq     L9593
@@ -493,7 +494,7 @@ L9576:
 
 L9579:
         jsr     >O2LoadTestSample                    ; Samples both O2 sensors twice for the after-key-off O2 heater test: once with OutputBits2
-        ldaa    >Shutdown_0109
+        ldaa    >HeaterTestState
         anda    #$0F
         cmpa    #$03
         beq     L95DB
@@ -510,22 +511,22 @@ L9593:
         ldd     >LCC97
         cpd     $00,x
         bcc     L95D8
-        ldaa    >Shutdown_0109
+        ldaa    >HeaterTestState
         anda    #$F0
         oraa    #$03
-        staa    >Shutdown_0109
+        staa    >HeaterTestState
         jsr     >O2LoadTestSample                    ; Samples both O2 sensors twice for the after-key-off O2 heater test: once with OutputBits2
         ldd     <Temp0
         sba
         bcc     L95AE
         clra
 L95AE:
-        staa    >Shutdown_0102
+        staa    >HeaterStartVolts_Up
         cmpa    >LCC9E
         bls     L95C0
-        ldaa    >Shutdown_0109
+        ldaa    >HeaterTestState
         anda    #$3F
-        staa    >Shutdown_0109
+        staa    >HeaterTestState
         bra     L9576
 
 L95C0:
@@ -534,12 +535,12 @@ L95C0:
         bcc     L95C6
         clra
 L95C6:
-        staa    >Shutdown_0103
+        staa    >HeaterStartVolts_Down
         cmpa    >LCC9F
         bls     L95D8
-        ldaa    >Shutdown_0109
+        ldaa    >HeaterTestState
         anda    #$3F
-        staa    >Shutdown_0109
+        staa    >HeaterTestState
         bra     L9576
 
 L95D8:
@@ -553,7 +554,7 @@ L95DB:
         bcc     L95EA
         clra
 L95EA:
-        suba    >Shutdown_0102
+        suba    >HeaterStartVolts_Up
         bcc     L95F0
         clra
 L95F0:
@@ -567,7 +568,7 @@ L95F9:
         bcc     L9604
         clra
 L9604:
-        suba    >Shutdown_0103
+        suba    >HeaterStartVolts_Down
         bcc     L960A
         clra
 L960A:
@@ -605,14 +606,14 @@ L963C:
         bra     L965B
 
 L964D:
-        ldd     >Shutdown_010A
+        ldd     >HeaterTestTimer_HB
         cpd     >LCC9B
         bcs     L9698
         brclr   $00,y,#$30,L969B
 L965B:
         ldaa    <Temp0
         brclr   $00,y,#$20,L9667
-        staa    >Shutdown_0102
+        staa    >HeaterStartVolts_Up
         bra     L966B
 
 L9667:
@@ -620,22 +621,22 @@ L9667:
 L966B:
         ldaa    <Temp2
         brclr   $00,y,#$10,L9677
-        staa    >Shutdown_0103
+        staa    >HeaterStartVolts_Down
         bra     L967B
 
 L9677:
         bclr    $00,y,#$40
 L967B:
         brclr   $00,y,#$C0,L969B
-        ldaa    >Shutdown_010C
+        ldaa    >HeaterTestBatteryVolts
         cmpa    >LCC95
         bcs     L969B
         bclr    <OutputDriverBits,#$04               ; ASD relay
         jsr     >LinkRegisterUpdate                  ; Processes the reply of a register frame and prepares the next one.
-        ldaa    >Shutdown_0109
+        ldaa    >HeaterTestState
         anda    #$F0
         oraa    #$04
-        staa    >Shutdown_0109
+        staa    >HeaterTestState
 L9698:
         jmp     >L9779
 
@@ -655,35 +656,35 @@ L96AD:
         bclr    $02,x,#$04
         cli
         ldaa    <Temp0
-        staa    >Shutdown_0106
+        staa    >HeaterPrevVolts_Up
         ldaa    <Temp2
-        staa    >Shutdown_0107
-        ldaa    >Shutdown_0109
+        staa    >HeaterPrevVolts_Down
+        ldaa    >HeaterTestState
         anda    #$F0
         oraa    #$05
-        staa    >Shutdown_0109
+        staa    >HeaterTestState
         bra     L9698
 
 L96CA:
-        ldaa    >Shutdown_0108
+        ldaa    >HeaterMeasureCount
         inca
-        staa    >Shutdown_0108
+        staa    >HeaterMeasureCount
         ldy     #$0109
         brclr   $00,y,#$80,L9719
         ldy     #$0113
         brset   $00,y,#$40,L9719
         ldaa    <Temp0
-        cmpa    >Shutdown_0106
+        cmpa    >HeaterPrevVolts_Up
         bcc     L96F1
-        ldab    >Shutdown_0104
+        ldab    >HeaterFallCount_Up
         incb
-        stab    >Shutdown_0104
+        stab    >HeaterFallCount_Up
 L96F1:
-        staa    >Shutdown_0106
-        ldab    >Shutdown_0104
+        staa    >HeaterPrevVolts_Up
+        ldab    >HeaterFallCount_Up
         cmpb    >LCCA6
         bcc     L9709
-        ldaa    >Shutdown_0102
+        ldaa    >HeaterStartVolts_Up
         suba    <Temp0
         bcc     L9704
         clra
@@ -701,17 +702,17 @@ L9719:
         ldy     #$0114
         brset   $00,y,#$40,L9761
         ldaa    <Temp2
-        cmpa    >Shutdown_0107
+        cmpa    >HeaterPrevVolts_Down
         bcc     L9739
-        ldab    >Shutdown_0105
+        ldab    >HeaterFallCount_Down
         incb
-        stab    >Shutdown_0105
+        stab    >HeaterFallCount_Down
 L9739:
-        staa    >Shutdown_0107
-        ldab    >Shutdown_0105
+        staa    >HeaterPrevVolts_Down
+        ldab    >HeaterFallCount_Down
         cmpb    >LCCA7
         bcc     L9751
-        ldaa    >Shutdown_0103
+        ldaa    >HeaterStartVolts_Down
         suba    <Temp2
         bcc     L974C
         clra
@@ -724,7 +725,7 @@ L9751:
         ldy     #$0109
         bclr    $00,y,#$40
 L9761:
-        ldaa    >Shutdown_0108
+        ldaa    >HeaterMeasureCount
         cmpa    >LCC9D
         bcc     L9798
         ldy     #$0109
@@ -778,11 +779,11 @@ L97D8:
 ; set and once with it cleared, waiting for the companion chip to confirm through LinkInputWordHi
 ; bit 3. [reviewed]
 ;
-; Results: upstream in Temp1/Temp0, downstream in Temp3/Temp2, battery volts in Shutdown_010C. Bit
-; 3 most likely switches a load onto the sensor lines; a hot sensor has a low internal resistance
-; and moves less under load.
+; Results: upstream in Temp1/Temp0, downstream in Temp3/Temp2, battery volts in
+; HeaterTestBatteryVolts. Bit 3 most likely switches a load onto the sensor lines; a hot sensor
+; has a low internal resistance and moves less under load.
 ;
-; Called from: ShutDownSubroutineA
+; Called from: KeyOffO2HeaterTest
 ;---------------------------------------------------------------------------------------------------
 O2LoadTestSample:
         ldx     #$0400
@@ -794,7 +795,7 @@ L97E7:
         ldy     #REGS
         brclr   $30,y,#$80,L97E7                     ; ADCTL: A/D control and status
         ldab    >ADR2
-        stab    >Shutdown_010C
+        stab    >HeaterTestBatteryVolts
         ldab    >ADR3
         stab    <Temp1
         ldaa    #$14
@@ -891,7 +892,7 @@ L9897:
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
         bita    #$20
         beq     L98AB
-        brset   <BitFlags_AIS,#$08,L98AB
+        brset   <BitFlags_GearSwitches,#$08,L98AB
         bclr    <BitFlagsFF,#$40
         clr     >O2RespSpeedTimer
         jmp     >L9B23
@@ -1042,16 +1043,16 @@ L99CA:
         cmpa    >LCCA9+1
         bls     L99EA
         bset    <BitFlags6D,#$20
-        ldaa    >Var_0128
+        ldaa    >ObdO2Test1Result
         bita    #$80
         bne     L99EA
         ldaa    >O2RespElapsed
         lsra
         lsra
-        staa    >Var_0128
+        staa    >ObdO2Test1Result
         oraa    #$80
         oraa    #$40
-        staa    >Var_0128
+        staa    >ObdO2Test1Result
 L99EA:
         brset   <BitFlagsFF,#$10,L99F9
         bset    <BitFlagsFF,#$10
@@ -1095,16 +1096,16 @@ L9A3A:
         ldaa    >O2RespElapsed
         cmpa    >LCCC5
         bcs     L9A61
-        ldaa    >Var_0128
+        ldaa    >ObdO2Test1Result
         bita    #$80
         bne     L9A5E
         ldaa    #$FF
         lsra
         lsra
-        staa    >Var_0128
+        staa    >ObdO2Test1Result
         oraa    #$80
         oraa    #$40
-        staa    >Var_0128
+        staa    >ObdO2Test1Result
 L9A5E:
         jmp     >L9ADD
 
@@ -1133,9 +1134,9 @@ L9A77:
 L9A8D:
         ldaa    <O2SensorVolts
         staa    >O2RespLastVolts
-        ldab    >Var_01F3
+        ldab    >O2SwitchSeen
         beq     L9AB9
-        clr     >Var_01F3
+        clr     >O2SwitchSeen
         ldab    >O2RespSwitches
         incb
         beq     L9AA3
@@ -1211,9 +1212,9 @@ L9B23:
         ldaa    >ISO_ErrorBitRegisterStored4
         anda    #$7F
         staa    >ISO_ErrorBitRegisterStored4
-        ldaa    >Var_0128
+        ldaa    >ObdO2Test1Result
         anda    #$7F
-        staa    >Var_0128
+        staa    >ObdO2Test1Result
 L9B3F:
         ldx     #$010E
         brclr   $00,x,#$04,L9B5B
@@ -1229,7 +1230,7 @@ L9B52:
         bls     L9B5B
         stab    <Counter_O2SensorFeedbackCount_Signed
 L9B5B:
-        clr     >Var_01F3
+        clr     >O2SwitchSeen
         bclr    <BitFlagsFF,#$10
 L9B61:
         bclr    <BitFlagsFF,#$20
@@ -1258,7 +1259,7 @@ L9B8E:
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
         bita    #$20
         beq     L9B99
-        brclr   <BitFlags_AIS,#$08,L98D1_9BAA
+        brclr   <BitFlags_GearSwitches,#$08,L98D1_9BAA
 L9B99:
         brset   <BitFlags66,#$40,L9BA4
         ldab    <PointerIntoAdaptiveMemory

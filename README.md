@@ -109,7 +109,7 @@ No ROM dump is needed to build. Dumps are only needed to regenerate the source w
 - 460 calibration tables named and formatted; 3D maps and curves are laid out row by row.
 - RAM map with readers and writers of every address; every directly accessed address is named.
   Where the meaning is not decoded, the name says who owns the variable (`MonEvap_0205`) or that it
-  is shared (`Var_0183`).
+  is shared (`AlternatorDutyFiltered`).
 
 Help is welcome: improving the knowledge base means editing `annotations/routines.md` or
 `annotations/comments.txt`, regenerating and checking that the build is still byte-identical.
