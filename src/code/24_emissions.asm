@@ -33,7 +33,7 @@ L9BC2:
 L9BC5:
         brclr   <BitFlags65,#$01,L9C0F               ; wide-open throttle
         ldaa    >O2SensorVolts
-        cmpa    >O2HIGH_HighLimitForImmediateSwitchToClosedLoop ; O2HIGH: HighLimitForImmediateSwitchToClosedLoop $26 = 0.73v
+        cmpa    >O2HIGH_HighLimitForImmediateSwitchToClosedLoop ; O2HIGH: Immediate entry to closed loop: O2 signal above this limit
         bcs     L9C0F
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD0                               ; Downstream O2 sensor: rich above
@@ -72,7 +72,7 @@ L9C19:
         bcs     L9C69
         brclr   <BitFlags69,#$04,L9C66               ; fuel cut
         ldaa    >O2SensorVolts
-        cmpa    >O2LOW_LowLimitForImmediateSwitchToClosedLoop ; O2LOW: LowLimitForImmediateSwitchToClosedLoop
+        cmpa    >O2LOW_LowLimitForImmediateSwitchToClosedLoop ; O2LOW: Immediate entry to closed loop: O2 signal below this limit
         bcc     L9C66
         ldaa    >DownstreamO2Volts
         cmpa    >LCCD1                               ; Downstream O2 sensor: lean below
@@ -220,7 +220,7 @@ L9D1F:
         bra     L9D60
 
 L9D36:
-        ldaa    <CylTrim_Adaptive_Var1
+        ldaa    <PurgePhaseTimer
         cmpa    $00,x
         bcc     L9D4F
         tsta
@@ -231,7 +231,7 @@ L9D36:
 L9D45:
         inca
         beq     L9D4A
-        staa    <CylTrim_Adaptive_Var1
+        staa    <PurgePhaseTimer
 L9D4A:
         bset    <OutputBits2,#$80                    ; purge valve off (duty in $0176/$0177)
         bra     L9DB4
@@ -250,7 +250,7 @@ L9D54:
         orab    <CylTrimFlags
         stab    <CylTrimFlags
 L9D60:
-        clr     >CylTrim_Adaptive_Var1
+        clr     >PurgePhaseTimer
         bclr    <OutputBits2,#$80                    ; purge valve off (duty in $0176/$0177)
         bra     L9DB0
 
@@ -270,7 +270,7 @@ L9D68:
 
 L9D7B:
         bset    <BitFlags37,#$08                     ; purge phase in a trim cell
-        ldaa    <CylTrim_Adaptive_Var1
+        ldaa    <PurgePhaseTimer
         cmpa    $00,x
         bcc     L9D97
         tsta
@@ -281,7 +281,7 @@ L9D7B:
 L9D8D:
         inca
         beq     L9DB0
-        staa    <CylTrim_Adaptive_Var1
+        staa    <PurgePhaseTimer
         bset    <BitFlags37,#$40                     ; trim learning phase active
         bra     L9DB0
 
@@ -299,7 +299,7 @@ L9D97:
         bne     L9DAD
         bset    <BitFlags37,#$10                     ; cell of the purge monitor reached
 L9DAD:
-        clr     >CylTrim_Adaptive_Var1
+        clr     >PurgePhaseTimer
 L9DB0:
         brclr   <BitFlags65,#$01,L9DBB               ; wide-open throttle
 L9DB4:
@@ -887,7 +887,7 @@ LA15E:
         ldd     <EngineRpm_HB
         std     >EvapBaseRpm
         ldaa    >AlternatorDutyFiltered
-        staa    >EvapStartVar0183
+        staa    >EvapStartAlternatorDuty
         ldaa    <BatteryVolts
         staa    >EvapStartBattVolts
 LA193:
@@ -898,7 +898,7 @@ LA193:
 
 LA19D:
         ldaa    >AlternatorDutyFiltered
-        suba    >EvapStartVar0183
+        suba    >EvapStartAlternatorDuty
         bcc     LA1A6
         nega
 LA1A6:

@@ -16,7 +16,7 @@
 ; P-code word from the descriptor table at $D4E9. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid02_StoredCode:
-        ldaa    >ISO_ErrBitStatus
+        ldaa    >FreezeFrame_Priority
         cmpa    #$02
         bhi     L2373
         ldd     #$0000
@@ -46,7 +46,7 @@ L238F:
 ; Freeze frame PID $03: stored fuel system status. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid03_FuelSystem:
-        ldaa    >ISO_ErrorBitRegister1
+        ldaa    >FreezeFrame_FuelStatus
         staa    >IsoRespData2
         ldaa    #$00
         staa    >IsoRespData3
@@ -60,7 +60,7 @@ ObdFfPid03_FuelSystem:
 ; Freeze frame PID $04: stored calculated load. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid04_Load:
-        ldaa    >ISO_ErrorBitRegister2
+        ldaa    >FreezeFrame_Load
         staa    >IsoRespData2
         ldx     #$0495
         jmp     >IsoFinishResponse
@@ -72,7 +72,7 @@ ObdFfPid04_Load:
 ; Freeze frame PID $05: stored coolant temperature, minus $58, not below zero. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid05_Coolant:
-        ldaa    >ISO_ErrorBitRegister3
+        ldaa    >FreezeFrame_Coolant
         suba    #$58
         bcc     L23BA
         clra
@@ -89,7 +89,7 @@ L23BA:
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid06_ShortTermTrim:
         ldaa    #$01
-        ldab    >ISO_ErrorBitRegister4
+        ldab    >FreezeFrame_ShortTrim
         bmi     L23CB
         inca
 L23CB:
@@ -107,7 +107,7 @@ L23CB:
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid07_LongTermTrim:
         ldaa    #$01
-        ldab    >ISO_ErrorBitRegisterStored0
+        ldab    >FreezeFrame_LongTrim
         bmi     L23DE
         inca
 L23DE:
@@ -124,7 +124,7 @@ L23DE:
 ; Freeze frame PID $0B: stored MAP times $69/256 (kPa). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid0B_Map:
-        ldaa    >ISO_ErrorBitRegisterStored1
+        ldaa    >FreezeFrame_Map
         ldab    #$69
         mul
         adca    #$00
@@ -140,7 +140,7 @@ ObdFfPid0B_Map:
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid0C_Rpm:
         clrb
-        ldaa    >ISO_ErrorBitRegisterStored2
+        ldaa    >FreezeFrame_Rpm
         lsrd
         std     >IsoRespData2
         ldx     #$0496
@@ -153,7 +153,7 @@ ObdFfPid0C_Rpm:
 ; Freeze frame PID $0D: stored vehicle speed, scaled to km/h with factor $CE/256. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid0D_Speed:
-        ldaa    >ISO_ErrorBitRegisterStored3
+        ldaa    >FreezeFrame_Speed
 L240B:
         asla
         asla
@@ -255,7 +255,7 @@ UpdateAcPressureBand_SM:
         andb    #$30
         ldx     #$24A0
         abx
-        ldaa    >AcPressureVolts
+        ldaa    >AcPressureVolts_NeverWritten
 L24F7:
         inx
         inx

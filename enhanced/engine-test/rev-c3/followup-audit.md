@@ -72,7 +72,7 @@ nested-interrupt bounds; no arbitrary new RAM allocation.
 | RPMRescaledfor3D $97 | RescaleEngineRPM_MM in MainSubLoop | distinct main-loop generation; derive from same RPM if needed, not blindly copy |
 | Coolant $90 / charge $91 | temperature sub-loop F, main-loop limp-in and reset | normally sequential, not automatically an ISR race; prove indirect writers |
 | BARO $33 | SaveBaroPressure, main-loop/reset | validate physical and retained-reset trust separately |
-| TimeEngineRunningAlt $93 | CalculatePartThrottleEnrichmentAndLatency_MM | normally sequential |
+| AfterStartEnrichmentTime $93 | CalculatePartThrottleEnrichmentAndLatency_MM | normally sequential |
 | Decel factor $A4 | CalculatePartThrottleTransientFuel | normally sequential |
 | Temp0 $F4/$F5 | main-loop scratch | crank normally uses Temp5; trap paths write Temp0; no complete scratch or nested proof |
 

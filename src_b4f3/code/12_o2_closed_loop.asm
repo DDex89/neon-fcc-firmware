@@ -24,12 +24,12 @@
 HandleO2Processing_MM:
         clra
         ldab    <MapValue
-        cmpb    >MAPDEC_NoCellUpdateAndO2CNTRHeldBelowThisMap ; MAPDEC: No Cell Update And O2CNTR Held Below This Map. Set to 0xff to disable
+        cmpb    >MAPDEC_NoCellUpdateAndO2CNTRHeldBelowThisMap ; MAPDEC: MAP below which learning stops and the trim is held; $FF switches O2 control o
         bls     L4902
         ldab    <Timer_O2InhibitSwitchingRichIdleToClosedLoop
-        orab    <Factor_DecelLeanoutWhenMAPDecreasing
+        orab    <TransientLeanoutFactor
         bne     L4902
-        ldab    <Timer_OffThrottleFuelEnrich
+        ldab    <ThrottleEnrichmentRamp
         beq     L48FD
         brset   <BitFlags65,#$80,L4902               ; throttle open (off idle)
 L48FD:
@@ -38,7 +38,7 @@ L48FD:
 
 L4902:
         bset    <BitFlags66,#$10                     ; open loop forced (enrichment, lean-out)
-        staa    <Timer_OutOfClosedLoopMode
+        staa    <O2RampCounter
 L4907:
         brclr   <BitFlags65,#$10,L4922               ; closed loop (O2 feedback in use)
         brset   <BitFlags65,#$01,L491B               ; wide-open throttle
@@ -55,7 +55,7 @@ L491B:
 
 L4922:
         ldab    <CoolantTemp
-        cmpb    >CLTEMP_TempToStartCLTIMETimer       ; CLTEMP: Temperature to start CLTIME Timer - $94 = 70degreesF
+        cmpb    >CLTEMP_TempToStartCLTIMETimer       ; CLTEMP: Coolant temperature at which the closed-loop delay starts to run
         bcs     O2_StopUsingFeedback
         brset   <BitFlags65,#$20,L493D               ; closed-loop timer CLTIME expired
         ldab    <Counter_MainLoop
@@ -69,9 +69,9 @@ L493A:
         bset    <BitFlags65,#$20                     ; closed-loop timer CLTIME expired
 L493D:
         ldab    <O2SensorVolts
-        cmpb    >O2HIGH_HighLimitForImmediateSwitchToClosedLoop ; O2HIGH: HighLimitForImmediateSwitchToClosedLoop $26 = 0.73v
+        cmpb    >O2HIGH_HighLimitForImmediateSwitchToClosedLoop ; O2HIGH: Immediate entry to closed loop: O2 signal above this limit
         bcc     O2_ValidSignal_OutsideMiddleRange
-        cmpb    >O2LOW_LowLimitForImmediateSwitchToClosedLoop ; O2LOW: LowLimitForImmediateSwitchToClosedLoop
+        cmpb    >O2LOW_LowLimitForImmediateSwitchToClosedLoop ; O2LOW: Immediate entry to closed loop: O2 signal below this limit
         bcc     O2_InvalidSignal_InMiddleRange
 
 ;---------------------------------------------------------------------------------------------------
@@ -95,9 +95,9 @@ O2_ValidSignal_OutsideMiddleRange:
 ;---------------------------------------------------------------------------------------------------
 O2_InvalidSignal_InMiddleRange:
         brset   <Timer_CLTIME_ClosedLoopTimer,#$80,L4964
-        cmpb    >O2TLMH_HighLimitForDelayedSwitchToClosedLoop ; O2TLMH: HighLimitForDelayedSwitchToClosedLoop
+        cmpb    >O2TLMH_HighLimitForDelayedSwitchToClosedLoop ; O2TLMH: Delayed entry to closed loop: O2 signal above this limit
         bcc     L4961
-        cmpb    >O2TLML_LowLimitForDelayedSwitchToClosedLoop ; O2TLML: LowLimitForDelayedSwitchToClosedLoop
+        cmpb    >O2TLML_LowLimitForDelayedSwitchToClosedLoop ; O2TLML: Delayed entry to closed loop: O2 signal below this limit
         bcc     O2_StopUsingFeedback
 L4961:
         bset    <Timer_CLTIME_ClosedLoopTimer,#$80
@@ -105,7 +105,7 @@ L4964:
         ldab    <Counter_MainLoop
         bne     O2_StopUsingFeedback
         ldab    <Timer_CLTIME_ClosedLoopTimer
-        cmpb    >O2TIME_DelayTimeToClosedLoop        ; O2TIME: DelayTimeWhenGoingClosedLoop. o2 voltage must trigger timer, ie must g
+        cmpb    >O2TIME_DelayTimeToClosedLoop        ; O2TIME: Delay of the entry to closed loop
         bmi     O2_ValidSignal_OutsideMiddleRange
         incb
 L4970:
@@ -119,7 +119,7 @@ L4970:
 O2_StopUsingFeedback:
         clra
         staa    <Counter_O2SensorFeedbackCount_Signed
-        staa    <Timer_OutOfClosedLoopMode
+        staa    <O2RampCounter
         bset    <BitFlags66,#$14                     ; open loop forced (enrichment, lean-out); long-term trim may not learn now
         bra     L49A4
 
@@ -136,9 +136,9 @@ O2_UsingFeedback:
         ldab    <O2SensorVolts
         cmpb    >O2MIDX_HighLimitForInMiddleDeterminationX ; O2MIDX: O2 sensor: voltage above which it is shorted high
         bcc     L4993
-        cmpb    >O2MIDH_HighLimitForInMiddleDetermination ; O2MIDH: HighLimitForInMiddleDetermination
+        cmpb    >O2MIDH_HighLimitForInMiddleDetermination ; O2MIDH: Middle range of the O2 signal: upper limit
         bcc     L49B3
-        cmpb    >O2MIDL_LowLimitForInMiddleDetermination ; O2MIDL: LowLimitForInMiddleDetermination. Used for Reverting to openLoop, Sett
+        cmpb    >O2MIDL_LowLimitForInMiddleDetermination ; O2MIDL: Middle range of the O2 signal: lower limit
         bcs     L49B3
         ldaa    <KeyOnOrEngineRunningTime
         cmpa    #$2C
@@ -147,7 +147,7 @@ L4993:
         ldaa    <Timer_CLTIME_ClosedLoopTimer
         inca
         bne     L49AD
-        staa    <AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
+        staa    <AdaptiveCellEventCounter
         staa    <Timer_CLTIME_ClosedLoopTimer
         ldaa    #$08
         staa    >FuelSystemStatus
@@ -217,7 +217,7 @@ L4A14:
         ldaa    >BitFlags049E
         bita    #$04
         beq     L4A2C
-        cmpb    >RPMLIM_NoCellUpdateAboveThisRPMInRPMOver32 ; RPMLIM: No Cell Update Above This RPM - in rpms/32
+        cmpb    >RPMLIM_NoCellUpdateAboveThisRPMInRPMOver32 ; RPMLIM: Adaptive cells: engine speed below which learning may resume
         bhi     L4A11
         ldaa    >BitFlags049E
         anda    #$FB
@@ -225,7 +225,7 @@ L4A14:
         bra     L4A3B
 
 L4A2C:
-        cmpb    >RPMLM2_NoCellUpdateAboveThisRPMInRPMOver32_2 ; RPMLM2: No Cell Update Above This RPM - in rpms/32
+        cmpb    >RPMLM2_NoCellUpdateAboveThisRPMInRPMOver32_2 ; RPMLM2: Adaptive cells: engine speed above which learning stops
         bls     L4A3B
         ldaa    >BitFlags049E
         oraa    #$04
@@ -233,31 +233,31 @@ L4A2C:
         bra     L4A11
 
 L4A3B:
-        ldab    <Timer_FuelEnrich
+        ldab    <Timer_RichIdle
         orab    <Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop
         bne     L4A92
         ldx     #$010E
         ldab    <MapValue
-        cmpb    >MAPLIM_NoCellUpdateAboveThisMAP     ; MAPLIM: No Cell Update Above This MAP
+        cmpb    >MAPLIM_NoCellUpdateAboveThisMAP     ; MAPLIM: Adaptive cells: no learning above this MAP
         bhi     L4A92
-        cmpb    >MAPDEC_NoCellUpdateAndO2CNTRHeldBelowThisMap ; MAPDEC: No Cell Update And O2CNTR Held Below This Map. Set to 0xff to disable
+        cmpb    >MAPDEC_NoCellUpdateAndO2CNTRHeldBelowThisMap ; MAPDEC: MAP below which learning stops and the trim is held; $FF switches O2 control o
         bls     SwitchOrStayOpenLoop
-        cmpb    >BOOSTP_AdjustO2ResponseForPTEWhenMapAboveThis ; BOOSTP: Zero percent limit on lean O2CNTR if MAP gt BOOSTP and no PTE
+        cmpb    >BOOSTP_AdjustO2ResponseForPTEWhenMapAboveThis ; BOOSTP: MAP above which, without enrichment, the trim may not go lean
         bcc     SwitchOrStayOpenLoop
-        ldab    <Factor_DecelLeanoutWhenMAPDecreasing
-        orab    <Timer_OffThrottleFuelEnrich
+        ldab    <TransientLeanoutFactor
+        orab    <ThrottleEnrichmentRamp
         bne     SwitchOrStayOpenLoop
-        ldab    <CylTrim_Adaptive_Var1
+        ldab    <PurgePhaseTimer
         beq     L4A6C
         brclr   <BitFlags37,#$40,L4A6C               ; trim learning phase active
         brset   <BitFlags37,#$08,L4A6C               ; purge phase in a trim cell
         cmpb    >CLTRMN_MinimumCylinderTrim          ; CLTRMN: Shortest settling count before trims are learned
         bcs     SwitchOrStayOpenLoop
 L4A6C:
-        ldab    >CALTHP_O2ControllerDeadbandLimitForUpdatingCellsPos ; CALTHP: O2 Controller Deadband Limit For Updating Cells
+        ldab    >CALTHP_O2ControllerDeadbandLimitForUpdatingCellsPos ; CALTHP: Adaptive cells: smallest short-term trim that is learned, open throttle or mov
         brset   <BitFlags65,#$80,L4A7A               ; throttle open (off idle)
         brset   <BitFlags66,#$40,L4A7A               ; deceleration (closed throttle, car moving)
-        ldab    >CALTHN_O2ControllerDeadbandLimitForUpdatingCellsNeg ; CALTHN: O2 Controller Deadband Limit For Updating Cells
+        ldab    >CALTHN_O2ControllerDeadbandLimitForUpdatingCellsNeg ; CALTHN: Adaptive cells: smallest short-term trim that is learned, idle
 L4A7A:
         brset   <Temp0,#$FF,L4A7F
         negb
@@ -339,8 +339,8 @@ L4AFE:
         std     >CatUpstreamSwitches_HB
 L4B1B:
         clrb
-        ldaa    <Timer_OutOfClosedLoopMode
-        stab    <Timer_OutOfClosedLoopMode
+        ldaa    <O2RampCounter
+        stab    <O2RampCounter
         stab    <Timer_O2ToggleDuration
         bclr    <BitFlags73,#$04                     ; O2 sensor fault already reported
         bra     L4B2F
@@ -352,7 +352,7 @@ L4B1B:
 ; The upstream O2 sensor has not switched since the last pass: continues the ramp. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 O2HasNotToggled:
-        ldab    <Timer_OutOfClosedLoopMode
+        ldab    <O2RampCounter
         bne     L4B2E
         jmp     >L4BB6
 
@@ -401,10 +401,10 @@ L4B77:
 ; ramp value. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 WorkWithPrimaryRamp:
-        ldx     #PRIRMP_PrimaryRamp                  ; PRIRMP: Lower RPM Boundary - RPM/32
+        ldx     #PRIRMP_PrimaryRamp                  ; PRIRMP: First O2 loop step: cells over engine speed and MAP
         jsr     >DetermineRampCellFromRPMandMAP      ; Selects the O2 ramp cell: 3 RPM bands x 3 MAP bands, or the idle cell.
 L4B81:
-        ldab    <Timer_OutOfClosedLoopMode
+        ldab    <O2RampCounter
         addb    $00,x
         sba
         bhi     L4B92
@@ -413,14 +413,14 @@ L4B81:
         clra
 L4B8D:
         clrb
-        stab    <Timer_OutOfClosedLoopMode
+        stab    <O2RampCounter
         bra     L4B99
 
 L4B92:
         ldaa    $00,x
         tab
-        addb    <Timer_OutOfClosedLoopMode
-        stab    <Timer_OutOfClosedLoopMode
+        addb    <O2RampCounter
+        stab    <O2RampCounter
 L4B99:
         ldab    <Temp0
         beq     L4BA1
@@ -500,14 +500,14 @@ L4BFF:
 ; Second ramp: larger steps when the sensor stays on one side longer. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 WorkWithSecondaryRamp:
-        ldx     #SECRMP_SecondaryRamp                ; SECRMP: Lower RPM Boundary - RPM/32
+        ldx     #SECRMP_SecondaryRamp                ; SECRMP: Second O2 loop step (sensor long on one side): cells over engine speed and MAP
         bsr     DetermineRampCellFromRPMandMAP       ; Selects the O2 ramp cell: 3 RPM bands x 3 MAP bands, or the idle cell.
 L4C09:
         sei
         ldaa    <Timer_O2ToggleDuration
         ldy     #$0115
         brclr   $00,y,#$04,L4C1A
-        suba    >SCRMP1_SecondaryRampSubtractor1     ; SCRMP1: Subtracted from the O2 toggle time in the secondary ramp (WorkWithSeco
+        suba    >SCRMP1_SecondaryRampSubtractor1     ; SCRMP1: Second O2 loop step: subtracted from the time on one side
         bra     O2_FullThrottle
 
 L4C1A:
@@ -542,11 +542,11 @@ O2_SensorStuckOnOneSideTooLong:
 ; Called from: WorkWithPrimaryRamp
 ;---------------------------------------------------------------------------------------------------
 O2StoreFeedbackLimited:
-        ldab    >O2LIMH_O2RangeLimitHigh             ; O2LIMH: O2 Range Of Authority MaxMultiplier=1+O2LIMH/512 (cannot be above $7f)
+        ldab    >O2LIMH_O2RangeLimitHigh             ; O2LIMH: Upper limit of the short-term trim (signed)
         adda    <Counter_O2SensorFeedbackCount_Signed
         bvc     DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1
         brclr   <Counter_O2SensorFeedbackCount_Signed,#$80,L4C3D
-        ldab    >O2LIML_O2RangeLimitLow              ; O2LIML: O2 Range Of Authority MinMultiplier=.5+O2LIML/512 (cannot be below $80
+        ldab    >O2LIML_O2RangeLimitLow              ; O2LIML: Lower limit of the short-term trim (signed)
         bra     L4C3D
 
 
@@ -559,7 +559,7 @@ O2StoreFeedbackLimited:
 DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1:
         cba
         bge     L4C3D
-        ldab    >O2LIML_O2RangeLimitLow              ; O2LIML: O2 Range Of Authority MinMultiplier=.5+O2LIML/512 (cannot be below $80
+        ldab    >O2LIML_O2RangeLimitLow              ; O2LIML: Lower limit of the short-term trim (signed)
         cba
         bge     L4C3E
 L4C3D:
@@ -673,7 +673,7 @@ AdaptiveMemory_UpdateCellIfRequired:
         ldx     #$000D
         ldab    <PointerIntoAdaptiveMemory
         abx
-        ldaa    <CylTrim_Adaptive_Var1
+        ldaa    <PurgePhaseTimer
         bne     L4CB8
         bclr    <CylTrim_Flags_2,#$10                ; short-term trim cleared for this trim phase
         bra     L4CE0
@@ -696,9 +696,9 @@ L4CD3:
         clr     >Counter_O2SensorFeedbackCount_Signed
         bset    <CylTrim_Flags_2,#$10                ; short-term trim cleared for this trim phase
 L4CE0:
-        ldab    >AMUPDT_EPPsBetweenCalChangeUpdateOpenThrottle ; AMUPDT: EPPs Between Cal Change Update (Open Throttle)
+        ldab    >AMUPDT_EPPsBetweenCalChangeUpdateOpenThrottle ; AMUPDT: Adaptive cells: crank events between changes, open throttle
         brset   <BitFlags65,#$80,L4CEA               ; throttle open (off idle)
-        ldab    >AMUPDI_EPPsBetweenCalChangeUpdateClosedThrottle ; AMUPDI: EPPs Between Cal Change Update (Closed Throttle)
+        ldab    >AMUPDI_EPPsBetweenCalChangeUpdateClosedThrottle ; AMUPDI: Adaptive cells: crank events between changes, closed throttle
 L4CEA:
         brset   <BitFlags66,#$04,L4D3E               ; long-term trim may not learn now
         ldaa    >BitFlags049E
@@ -707,32 +707,32 @@ L4CEA:
         stab    <Temp0
         ldd     <InjectorPulsewidth_HB
         addd    <Pulsewidth_PartThrottleEnrichment_HB
-        subd    >PWMIN_NoCellUpdateBelow_PWMIN_Pulsewidth ; PWMIN: No Cell Update below PWMIN - this value times 4 uSec
+        subd    >PWMIN_NoCellUpdateBelow_PWMIN_Pulsewidth ; PWMIN: Adaptive cells: shortest pulse width for learning (x 4 us)
         ldab    <Temp0
         bcs     L4D3E
         sei
-        ldaa    <AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
+        ldaa    <AdaptiveCellEventCounter
         sba
         bcs     L4D2F
-        staa    <AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
+        staa    <AdaptiveCellEventCounter
         cli
-        ldaa    >CELCHG_BitsChangePerUpdateWithinACell ; CELCHG: Number of Bits Change Per Update Within A Cell
+        ldaa    >CELCHG_BitsChangePerUpdateWithinACell ; CELCHG: Adaptive cells: size of one change
         ldab    <Counter_O2SensorFeedbackCount_Signed
         bpl     L4D13
         nega
 L4D13:
-        ldab    >AMLIMH_MaxMultiplierCannotBeAbove7F ; AMLIMH: AutoCal Range Of Authority where MaxMultiplier=1+AMLIMH/512 (cannot ex
+        ldab    >AMLIMH_MaxMultiplierCannotBeAbove7F ; AMLIMH: Upper limit of the long-term trim (signed)
         adda    $00,x
         bvc     L4D23
         ldaa    $00,x
         bpl     L4D2C
-        ldab    >AMLIML_MinMultiplierCannotBeBelow80 ; AMLIML: AutoCal Range Of Authority where MinMultiplier=.5+AMLIML/512 (cannot b
+        ldab    >AMLIML_MinMultiplierCannotBeBelow80 ; AMLIML: Lower limit of the long-term trim (signed)
         bra     L4D2C
 
 L4D23:
         cba
         bge     L4D2C
-        ldab    >AMLIML_MinMultiplierCannotBeBelow80 ; AMLIML: AutoCal Range Of Authority where MinMultiplier=.5+AMLIML/512 (cannot b
+        ldab    >AMLIML_MinMultiplierCannotBeBelow80 ; AMLIML: Lower limit of the long-term trim (signed)
         cba
         bge     L4D2D
 L4D2C:
@@ -787,10 +787,10 @@ L4D76:
         ldaa    <Cyl2_InjPWTrim
         staa    <ValueFromAdaptiveMemory
 L4D83:
-        ldaa    <AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
+        ldaa    <AdaptiveCellEventCounter
         cba
         bcs     L4D8A
-        stab    <AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
+        stab    <AdaptiveCellEventCounter
 L4D8A:
         rts
 
@@ -816,10 +816,10 @@ AdaptiveMemory_DetermineWhichCellApplies_MM:
         ldab    <PointerIntoAdaptiveMemory
         brset   <BitFlags65,#$80,AdaptiveCell_SelectNotIdle ; throttle open (off idle)
         ldaa    <TargetIdleSpeedHB
-        adda    >IDLOFS_DeltaForIdleRPMForClosedThrottleCell ; IDLOFS: RPM Delta for Idle RPM For Closed Throttle Cell
+        adda    >IDLOFS_DeltaForIdleRPMForClosedThrottleCell ; IDLOFS: Idle cell: allowed speed above the target
         cmpb    #$0C
         bcs     L4DA3
-        adda    >HYTRPM_HysteresisFor_IDLOFS         ; HYTRPM: Hysteresis for IDLOFS
+        adda    >HYTRPM_HysteresisFor_IDLOFS         ; HYTRPM: Idle cell: hysteresis
 L4DA3:
         cmpa    <EngineRpm_HB
         bcs     AdaptiveCell_SelectNotIdle
@@ -832,7 +832,7 @@ L4DB0:
         ldaa    $00,x
         cmpb    <Temp0
         bcc     L4DB9
-        adda    >DLTMAP_MapHysteresisAtMapCellBoundaries ; DLTMAP: Map Hysteresis At Map Cell Boundaries
+        adda    >DLTMAP_MapHysteresisAtMapCellBoundaries ; DLTMAP: Adaptive cells: hysteresis of the MAP limits
 L4DB9:
         cmpa    <MapValue
         bcc     L4DC9
@@ -852,10 +852,10 @@ AdaptiveCell_SelectNotIdle:
         cpx     #MP5_AutoCalMapCellBoundary5         ; MP5: Adaptive fuel cells: MAP limit 5
         bls     L4DB0
 L4DC9:
-        ldaa    >R1_RPMCellBoundaryInRPMover32       ; R1: RPM Cell Boundary
+        ldaa    >R1_RPMCellBoundaryInRPMover32       ; R1: Adaptive cells: engine speed limit
         lsrb
         bcs     L4DD2
-        adda    >DLTRPM_DeltaRPMAtRPMBoundariesInRPMOver32 ; DLTRPM: Delta RPM at RPM Boundaries
+        adda    >DLTRPM_DeltaRPMAtRPMBoundariesInRPMOver32 ; DLTRPM: Adaptive cells: hysteresis of the engine speed limit
 L4DD2:
         ldab    <Temp0
         cmpa    <EngineRpm_HB
@@ -869,8 +869,8 @@ L4DDA:
         beq     L4E00
         bset    <BitFlags37,#$80                     ; adaptive cell has just changed
         clra
-        staa    <AdaptiveCellUpdateTimer_IncrementedEveryCamRisingEdge
-        staa    <CylTrim_Adaptive_Var1
+        staa    <AdaptiveCellEventCounter
+        staa    <PurgePhaseTimer
         ldaa    #$20
         cmpb    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR: Adaptive cell that belongs to the trim of cylinder 2
         beq     L4DFC
@@ -893,9 +893,9 @@ L4E00:
 ;
 ; Resets the closed-loop feedback counter in a defined condition. [reviewed]
 ;
-; Clears Counter_O2SensorFeedbackCount_Signed when it is below LC46E, Temp1_X is above LC46F, MAP
-; is within LC470 of baro, coolant is above LC471, the car is slower than LC472 (VehicleSpeed_HB),
-; the engine has run longer than LC473 and BitFlags37 bit 7 is set.
+; Clears Counter_O2SensorFeedbackCount_Signed when it is below LC46E, TpsRiseNow is above LC46F,
+; MAP is within LC470 of baro, coolant is above LC471, the car is slower than LC472
+; (VehicleSpeed_HB), the engine has run longer than LC473 and BitFlags37 bit 7 is set.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -903,7 +903,7 @@ ClearO2SensorFeedbackCounterSigned_MM:
         ldaa    <Counter_O2SensorFeedbackCount_Signed
         cmpa    >LC46E                               ; Reset of the short-term trim on overrun: trim limit (signed)
         bcc     L4E3B
-        ldaa    >Temp1_X
+        ldaa    >TpsRiseNow
         cmpa    >LC46F                               ; Reset of the short-term trim: throttle change since the average
         ble     L4E3B
         ldaa    <MapValue
@@ -943,11 +943,11 @@ L4E3B:
 HandleAmTimer_MM:
         brclr   <BitFlags71,#$80,AMTimer_EngineRunning ; engine not running (stopped or cranking)
         ldaa    <CoolantTemp
-        ldx     #AMTPSW_TempPointToEnableSelectedAMTimer ; AMTPSW: AM temp inhibit time from coolant temp
+        ldx     #AMTPSW_TempPointToEnableSelectedAMTimer ; AMTPSW: Time to long-term learning over the coolant temperature at the start (x 2.75 s
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop
         ldaa    <CoolantTemp
-        ldx     #CLTIME_ClosedLoopTimeFromEngTempAtStartup_FromTemp ; CLTIME: Leave at one - 2.8 sec
+        ldx     #CLTIME_ClosedLoopTimeFromEngTempAtStartup_FromTemp ; CLTIME: Time to closed loop over the coolant temperature at the start (x 2.75 s)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Timer_CLTIME_ClosedLoopTimer
         bclr    <BitFlags65,#$20                     ; closed-loop timer CLTIME expired
@@ -964,7 +964,7 @@ AMTimer_EngineRunning:
         ldaa    <CoolantTemp
         ldab    <Counter_MainLoop
         bne     L4E7B
-        cmpa    >AMTEMP_StartTempToSelectHotOrColdAMTimer ; AMTEMP: Starting Temp to select hot or cold AM timer
+        cmpa    >AMTEMP_StartTempToSelectHotOrColdAMTimer ; AMTEMP: Coolant temperature at which the delay before learning starts to run
         bcs     L4E6F
         ldab    <Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop
         beq     L4E7B
@@ -975,7 +975,7 @@ AMTimer_EngineRunning:
 L4E6F:
         bne     L4E7B
         ldaa    <CoolantTemp
-        ldx     #AMTPSW_TempPointToEnableSelectedAMTimer ; AMTPSW: AM temp inhibit time from coolant temp
+        ldx     #AMTPSW_TempPointToEnableSelectedAMTimer ; AMTPSW: Time to long-term learning over the coolant temperature at the start (x 2.75 s
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop
 L4E7B:

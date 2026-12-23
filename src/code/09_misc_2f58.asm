@@ -13,9 +13,8 @@
 ; MonitorSecondaryAir  ($2F58)
 ;
 ; OBD-II monitor. Secondary air (P0411). State machine (SecAirTestState, table POINTER2f3a); runs
-; only with CONFIG2 bit 7 clear. Drives OutputDriverBits bit 5, which is the purge solenoid on
-; cars without secondary air. The descriptor is disabled in both Neon images. [reviewed - data
-; flow]
+; only with CONFIG2 bit 7 clear. Drives OutputDriverBits bit 5, the secondary air output. The
+; descriptor is disabled in both Neon images. [reviewed - data flow]
 ;
 ; Status byte ObdMonStatus_SecondaryAir: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
 ; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
@@ -91,18 +90,18 @@ SecAirTest_CheckFuelSteady:
         brset   <BitFlags71,#$80,L3007               ; engine not running (stopped or cranking)
         ldaa    >SecAirTestRetries
         bne     L2FFF
-        ldaa    >Timer_OffThrottleFuelEnrich
+        ldaa    >ThrottleEnrichmentRamp
         bne     L2FFF
-        ldaa    >Factor_DecelLeanoutWhenMAPDecreasing
+        ldaa    >TransientLeanoutFactor
         bne     L2FFF
-        ldaa    >Timer_OffThrottleFuelEnrich2
+        ldaa    >TransientLeanoutFactor_Tps
         bne     L2FFF
-        ldaa    >Factor_DecelLeanoutWhenMAPDecreasing_Temp
+        ldaa    >TransientLeanoutFactor_Map
         bne     L2FFF
         ldaa    >AsyncFuelPulse_HB
         bne     L2FFF
         ldd     <InjectorPulsewidth_HB
-        subd    >PreviousInjectorPWMaybe
+        subd    >SecAirPulsewidthRef_HB
         bcc     L2FF9
         ldd     #$0000
 L2FF9:
@@ -142,7 +141,7 @@ SecAirTest1_WaitPumpOn:
         ldd     #$0000
         std     >SecAirTestTime_HB
         ldd     <InjectorPulsewidth_HB
-        std     >PreviousInjectorPWMaybe
+        std     >SecAirPulsewidthRef_HB
         inc     >SecAirTestState
 L3024:
         rts
@@ -248,7 +247,7 @@ SecAirTest_CheckConditions:
         brclr   <BitFlags65,#$10,L30C2               ; closed loop (O2 feedback in use)
         brset   <BitFlags65,#$80,L30C2               ; throttle open (off idle)
         ldaa    <VehicleSpeedScaled
-        cmpa    >MPHREF_SwitchPointForDecelIdleAisControl ; MPHREF: Switch point between Decel or Idle AIS control. Note there is also a 1
+        cmpa    >MPHREF_SwitchPointForDecelIdleAisControl ; MPHREF: Vehicle speed between deceleration and idle modes
         bhi     L30C2
         ldaa    <EngineRpm_HB
         cmpa    >LCCD4                               ; Secondary air test: lowest rpm
@@ -257,7 +256,7 @@ SecAirTest_CheckConditions:
         ldaa    <Timer_CountdownFromStartRunForAisFeedback
         bne     L30C2
         ldaa    <CoolantTemp
-        cmpa    >CLTEMP_TempToStartCLTIMETimer       ; CLTEMP: Temperature to start CLTIME Timer - $94 = 70degreesF
+        cmpa    >CLTEMP_TempToStartCLTIMETimer       ; CLTEMP: Coolant temperature at which the closed-loop delay starts to run
         bcs     L30C2
         ldaa    >ObdMonStatus_SecondaryAir
         bita    #$04

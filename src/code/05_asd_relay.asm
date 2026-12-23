@@ -34,7 +34,7 @@ L1A2B:
         ldaa    <DRBSerialMode
         bita    #$30
         bne     L1A70
-        ldab    <TimerOverflowsBetweenCamPulses
+        ldab    <TimerOverflowsBetweenCrankEvents
         cmpb    #$50
         bls     L1A65
         brset   <SyncFlags74,#$20,L1A65              ; crank or cam pulse seen since the relay test began
@@ -93,7 +93,7 @@ L1A91:
         bcs     L1A95
         ldab    #$05
 L1A95:
-        cmpb    <Counter_TimerPastHalfwayBetweenCamPulses
+        cmpb    <Counter_TimerPastHalfwayBetweenCrankEvents
         bhi     L1AA9
         cpx     <KeyOnOrEngineRunningTime
         bhi     L1AA9

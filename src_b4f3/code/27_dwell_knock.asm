@@ -24,7 +24,7 @@ Interrupt_DwellTimerA:
         ldaa    #$20
         staa    $23,x                                ; TFLG1: Timer interrupt flags 1 (write 1 to clear)
         brclr   <SyncFlags75,#$20,LAC6B              ; synchronised with the camshaft
-        ldd     <TimerOverflowsBetweenCamPulses
+        ldd     <TimerOverflowsBetweenCrankEvents
         asld
         tsta
         bne     LAC6B
@@ -73,7 +73,7 @@ Interrupt_DwellTimerB:
         ldaa    #$08
         staa    $23,x                                ; TFLG1: Timer interrupt flags 1 (write 1 to clear)
         brclr   <SyncFlags75,#$20,LACB9              ; synchronised with the camshaft
-        ldd     <TimerOverflowsBetweenCamPulses
+        ldd     <TimerOverflowsBetweenCrankEvents
         asld
         tsta
         bne     LACB9
@@ -154,7 +154,7 @@ LACD8:
 CalculateKnockRetard_MM:
         clra
         ldab    <EngineRpm_HB
-        cmpb    >KNKRPM_MinRpmforKnockRetard         ; KNKRPM: Minimum RPM for Knock Retard
+        cmpb    >KNKRPM_MinRpmforKnockRetard         ; KNKRPM: Lowest engine speed for knock retard
         bcs     LAD07
         deca
         ldab    <b58_IPL1
@@ -164,28 +164,28 @@ CalculateKnockRetard_MM:
         ldab    <TpsVolts
         subb    <MINTHR_LowestSessionTPS
         bcs     LAD01
-        cmpb    >THRKNK_DeltaAbove_MINTHR            ; THRKNK: Delta above MINTHR for knock detect
+        cmpb    >THRKNK_DeltaAbove_MINTHR            ; THRKNK: Throttle opening above which knock is evaluated
         bcs     LAD01
         ldab    <EngineRpm_HB
-        cmpb    >KLMRPM_MinKnockDetectRpm            ; KLMRPM: RPMS for Knock
+        cmpb    >KLMRPM_MinKnockDetectRpm            ; KLMRPM: Engine speed limit for KNKLIM
         bcc     LAD01
-        ldaa    >KNKLIM_MaxKnockRetard               ; KNKLIM: Knock Limit in 1/2 degrees. MaxRetard = KNKLIM if throttle is above TH
+        ldaa    >KNKLIM_MaxKnockRetard               ; KNKLIM: Largest knock retard with an open throttle below KLMRPM
         bra     LAD07
 
 LAD01:
-        ldx     #RETMAX_MaxKnockRetardFromMap        ; RETMAX: Maximum Knock Retard from Map
+        ldx     #RETMAX_MaxKnockRetardFromMap        ; RETMAX: Largest knock retard over MAP
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
 LAD07:
         staa    <KnockRetardLimit
         ldaa    <EngineRpm_HB
-        ldx     #DLTKNK_KnockSensorVoltageForKnockFromRpm ; DLTKNK: Input from the knock sensor that is above this voltage is considered K
+        ldx     #DLTKNK_KnockSensorVoltageForKnockFromRpm ; DLTKNK: Knock threshold voltage over engine speed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <AverageKnockVolts
         bcc     LAD17
         ldaa    #$FF
 LAD17:
         staa    <KnockSensorThreshold
-        ldaa    >INCSRT_KnockRetardIncreaseRate      ; INCSRT: Increase Rate. Recovery from Knock Retard. Rate is 1/2 engine degree e
+        ldaa    >INCSRT_KnockRetardIncreaseRate      ; INCSRT: Return rate of the spark after knock (loop counter mask)
         bita    <Counter_MainLoop
         bne     LAD27
         ldaa    <KnockRetardSum_AllCyls
@@ -198,7 +198,7 @@ LAD27:
         cmpa    >ARMINT_AdaptiveRetardMinimumTemp    ; ARMINT: Lowest coolant temperature for knock retard learning
         bls     LAD6D
         ldaa    <MapValue
-        cmpa    >ARMPIC_AdaptiveRetard_MinMAPForAdjustment ; ARMPIC: ff disables the Adaptive Knock Retard
+        cmpa    >ARMPIC_AdaptiveRetard_MinMAPForAdjustment ; ARMPIC: Lowest MAP at which adaptive retard is learned; $FF switches learning off
         bcs     LAD6D
         ldab    <KnockRetardSum_AllCyls
         aslb
@@ -213,7 +213,7 @@ LAD43:
         ldaa    <Counter_MainLoop
         anda    >ARCMSK_AdaptiveRetardCounterMask    ; ARCMSK: Learning rate of the knock retard index (main loop mask)
         bne     LAD7E
-        ldaa    <Timer_Over5PsiBoostMaxFF
+        ldaa    <AdaptiveRetardCounter
         inca
         cmpa    >ARTM5P_AdaptiveRetardTimeOver5psiBoost ; ARTM5P: Time in boost before the index may grow
         bcs     LAD7C
@@ -235,13 +235,13 @@ LAD6D:
         ldaa    <Counter_MainLoop
         bita    >ARCMS2_AdaptiveRetardCounterMask2_00 ; ARCMS2: Rate of the boost timer, counting up
         bne     LAD7E
-        ldaa    <Timer_Over5PsiBoostMaxFF
+        ldaa    <AdaptiveRetardCounter
         suba    >ARCMS3_AdaptiveRetardCounterMask3_FF ; ARCMS3: Step of the boost timer, counting down
         bcc     LAD7C
 LAD7B:
         clra
 LAD7C:
-        staa    <Timer_Over5PsiBoostMaxFF
+        staa    <AdaptiveRetardCounter
 LAD7E:
         rts
 
@@ -273,7 +273,7 @@ CalculateAverageKnockVolts_SM:
         ldaa    <KeyOnOrEngineRunningTime
         cmpa    >KNAERT_MinEngRunTImeForAverageKnockVoltCalc ; KNAERT: Average knock voltage: lowest run time
         bls     LAE0C
-        ldaa    <Counter_KnockVoltsAvg
+        ldaa    <DeltaRpmSparkChange
         bne     LAE0C
         ldaa    <TpsVolts
         tab

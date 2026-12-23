@@ -249,7 +249,7 @@ LA8A2:
         bcc     LA8A7
         ldaa    #$FF
 LA8A7:
-        suba    <EngineRpmDouble_HB
+        suba    <EngineRpmFilteredX2_HB
         bcs     LA8B9
         cmpa    >LBD3E                               ; Idle spark from rpm change: dead zone for rising rpm
         bcs     ClearKnockVoltsAvgCounter
@@ -289,7 +289,7 @@ LA8C5:
 LookupNormalAdvance:
         bclr    <BitFlags_GearSwitches,#$04          ; gear just changed, idle spark and valve steps held
         ldaa    <MapValue
-        ldx     #MAPWOT_ModifiedMAPforWOTEnrichment  ; MAPWOT: Output is used as the input to the WOT Enrich 3D table
+        ldx     #MAPWOT_ModifiedMAPforWOTEnrichment  ; MAPWOT: MAP coordinate for the full-throttle tables
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <RPMRescaledfor3D
         ldx     #WOTMRP_AdvanceFromMAPAndRPMWarmFull ; WOTMRP: Largest spark advance over rpm and MAP (knock limit)
@@ -301,7 +301,7 @@ LookupNormalAdvance:
         ldx     #HOTMRP_AdvanceFromMAPAndRPMWarmIdlePart ; HOTMRP: Base spark advance over rpm and MAP, warm engine, idle and part throttle
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    <Temp1
-        ldaa    <Timer_OffThrottleFuelEnrich
+        ldaa    <ThrottleEnrichmentRamp
         ldx     #ADOTFN_AdvanceAddedFromOffThrotFuelEnrichTimer ; ADOTFN: Spark advance added over the part throttle enrichment timer
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp1
@@ -409,7 +409,7 @@ CheckForOtherRetardFactors:
         bcc     LA99B
         clra
 LA99B:
-        ldx     #TPSRT1_RetardFromDeltaTPSOverMINTHR_NoAR ; TPSRT1: Retard from deltaTPS.
+        ldx     #TPSRT1_RetardFromDeltaTPSOverMINTHR_NoAR ; TPSRT1: Spark retard over the throttle opening rate, without learned knock
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp1
         bvc     LA9AE
@@ -445,7 +445,7 @@ CheckForTPSRetard_NoAR:
         bcc     LA9CD
         clra
 LA9CD:
-        ldx     #TPSRT2_RetardFromDeltaTPSOverMINTHR_WithAR2 ; TPSRT2: Retard from deltaTPS.
+        ldx     #TPSRT2_RetardFromDeltaTPSOverMINTHR_WithAR2 ; TPSRT2: Spark retard over the throttle opening rate, with learned knock
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp1
         bvc     StoreRetardValue
@@ -481,7 +481,7 @@ CheckRetardFromSpeed:
         asld
         aslb
         adca    #$00
-        ldx     #RETSPD_RetardFromSpeed              ; RETSPD: Retard from Speed.
+        ldx     #RETSPD_RetardFromSpeed              ; RETSPD: Spark retard over vehicle speed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp1
         bvc     LAA04
@@ -633,7 +633,7 @@ LAB09:
         cmpa    >LBC3A                               ; Driveline shock retard: longest hold time
         bcc     LAB17
         ldab    <SignedDeltaRPM
-        subb    <AverageRPMIncremental
+        subb    <DeltaRpmFiltered_HB
         cmpb    >LBC39                               ; Driveline shock retard: rpm change that ends the hold phase
         bgt     LAB1D
 LAB17:
@@ -686,7 +686,7 @@ LAB5E:
 ; to the spark advance. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 StoreKnockVoltsAvgCounter:
-        stab    <Counter_KnockVoltsAvg
+        stab    <DeltaRpmSparkChange
         addb    <Temp0
         brset   <BitFlags65,#$80,CheckAndSetMinSparkAdvance ; throttle open (off idle)
         ldaa    <VehicleSpeed_HB
@@ -756,7 +756,7 @@ HandleSparkScatter:
         brset   <BitFlags6b,#$20,LABAF               ; DRB: basic timing mode
         brclr   <b58_IPL1,#$02,LABB6                 ; fault flag: coolant temperature sensor
 LABAF:
-        ldab    >SPKSET_ConstantSparkAdvanceWhenSettingBasicTiming ; SPKSET: Constant spark advance setting when setting basic timing (stock 12 deg
+        ldab    >SPKSET_ConstantSparkAdvanceWhenSettingBasicTiming ; SPKSET: Fixed spark advance in the basic timing mode
         stab    <Temp5
         bra     LABBE
 
@@ -780,13 +780,13 @@ LABBF:
 ;---------------------------------------------------------------------------------------------------
 CalculateSparkScatter:
         ldab    <CoolantTemp
-        cmpb    >SSTEMP_TempAboveWhichSparkScatterIsActive ; SSTEMP: Temperature above which spark scatter is active. For road racing, the
+        cmpb    >SSTEMP_TempAboveWhichSparkScatterIsActive ; SSTEMP: Coolant temperature above which idle speed is steadied with spark
         bls     LAC17
         ldx     <KeyOnOrEngineRunningTime
-        cpx     >SSITIM_ScatterInhibitTime           ; SSITIM: Spark Scatter Inhibit Time in 11ms per bit
+        cpx     >SSITIM_ScatterInhibitTime           ; SSITIM: Time after the start without idle spark control
         bcs     LAC17
-        ldx     <TimerOverflowsBetweenCamPulses
-        cpx     >SSIPRD_ScatterInhibitBelowThisSpeed ; SSIPRD: Spark Scatter inhibited below this speed. The MP MTX cal has this valu
+        ldx     <TimerOverflowsBetweenCrankEvents
+        cpx     >SSIPRD_ScatterInhibitBelowThisSpeed ; SSIPRD: Crank period above which idle spark control is off (speed too low)
         bcc     LAC17
         brset   <BitFlags6a,#$02,LAC17               ; closed-throttle fuel cut requested
         ldaa    >EngineIdleIncrDecrBit7
@@ -822,7 +822,7 @@ LAC15:
         staa    <Temp5
 LAC17:
         brclr   <BitFlags6b,#$10,LAC20               ; DRB: minimum idle air mode
-        ldab    >IDLSET_ConstantSparkAdvanceWhenSettingMinThrottleOpening ; IDLSET: Constant spark advance setting when setting min throttle blade opening
+        ldab    >IDLSET_ConstantSparkAdvanceWhenSettingMinThrottleOpening ; IDLSET: Fixed spark advance in the minimum idle air mode (scan tool ID $10)
         stab    <Temp5
 LAC20:
         rts

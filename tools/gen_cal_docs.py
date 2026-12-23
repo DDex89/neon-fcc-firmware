@@ -54,7 +54,7 @@ SECTIONS = [
 ]
 XUNIT = {"CoolantTemp": "C", "ChargeTemp": "C", "AmbientAirTemp": "C", "BatteryTemp": "C", "StartCoolantTemp": "C",
          "EngineRpm_HB": "rpm", "MapValue": "map", "BaroPressure": "map", "vacuum": "map", "BatteryVolts": "V",
-         "TPSOverMINTHR": "tps", "TpsVolts": "tps", "KeyOnOrEngineRunningTime": "t275", "TimeEngineRunningAlt": "t275",
+         "TPSOverMINTHR": "tps", "TpsVolts": "tps", "KeyOnOrEngineRunningTime": "t275", "AfterStartEnrichmentTime": "t275",
          "VehicleSpeedScaled": "mphS", "CruiseSpeedSetpoint": "mphS", "speedS": "mphS", "KnockVolts": "adc"}
 XNAME = {"speedS": ("vehicle speed", "скорость"), "vacuum": ("vacuum", "разрежение"), "speed error": ("speed error", "ошибка скорости"),
          "rpm change": ("rpm change", "изменение оборотов"), "MAP difference": ("MAP difference", "разность MAP"),

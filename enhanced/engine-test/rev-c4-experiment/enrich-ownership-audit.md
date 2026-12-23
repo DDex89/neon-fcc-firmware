@@ -11,7 +11,7 @@ verified unchanged after reconstructing both overlay lists. No claim of
 full combined-image regression.
 
 ## Correct the semantics, not the OEM source
-$94 Timer_FuelEnrich is a special-idle enrichment coefficient, not
+$94 Timer_RichIdle is a special-idle enrichment coefficient, not
 a conventional countdown. DealWithSpecialIdle_SetBasicTiming_MM
 ($784D-$7877) loads 0, RICHSA ($C44B=32) or RIDLST ($C44C=64).
 On closed throttle leaving nonzero service enrichment, the separate
@@ -22,7 +22,7 @@ Thus stock special-mode coefficients give +12.5% or +25% before
 rounding/saturation, not 32 or 64 main-loop ticks. Execute 16,384
 mode/old-state fixtures and 262,144 numerical fixtures (all 65,536
 W values, coefficients 0,32,64,255; 255 synthetic). No deviations.
-$A6 Timer_OffThrottleFuelEnrich is the PTE fraction/state. $7400
+$A6 ThrottleEnrichmentRamp is the PTE fraction/state. $7400
 publishes B after the PTE ramp/threshold logic; $7336-$7346
 atomically subtracts the calibration interval from engine-event
 counter $AC. $A6 is read in modifier composition and by crank

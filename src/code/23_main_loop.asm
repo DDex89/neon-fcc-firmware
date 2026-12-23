@@ -100,7 +100,7 @@ MainSubLoop:
         sei
         ldd     >TCNT
         std     <Temp0
-        jsr     >DetermineNumberOfOverflowsBetweenCamSensorPulses_MM ; Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCamPulses).
+        jsr     >DetermineNumberOfOverflowsBetweenCamSensorPulses_MM ; Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCrankEvents).
         ldd     <Temp0
         jsr     >DetermineNumberOfOverflowsBetweenSpeedoPulses_MM ; Counts timer half-overflows between vehicle speed pulses.
         cli
@@ -1017,7 +1017,7 @@ L9989:
         inc     >Temp0
         inc     >Temp0
         brset   <OutputBits2,#$80,L99A9              ; purge valve off (duty in $0176/$0177)
-        ldaa    <CylTrim_Adaptive_Var1
+        ldaa    <PurgePhaseTimer
         beq     L99A9
         brclr   <BitFlags37,#$08,L99BA               ; purge phase in a trim cell
 L99A9:
@@ -1160,16 +1160,16 @@ L9AB9:
 L9AC4:
         ldaa    #$0B
         staa    <Temp0
-        ldaa    >ISO_ErrorBitRegisterStored4
+        ldaa    >ObdO2Test2Result
         bita    #$80
         bne     L9ADD
         ldaa    #$FF
         lsra
         lsra
-        staa    >ISO_ErrorBitRegisterStored4
+        staa    >ObdO2Test2Result
         oraa    #$80
         oraa    #$40
-        staa    >ISO_ErrorBitRegisterStored4
+        staa    >ObdO2Test2Result
 L9ADD:
         ldx     #$010E
         bset    $00,x,#$48
@@ -1182,16 +1182,16 @@ L9ADD:
         bra     L9B23
 
 L9AF6:
-        ldaa    >ISO_ErrorBitRegisterStored4
+        ldaa    >ObdO2Test2Result
         bita    #$80
         bne     L9B0C
         ldaa    >O2RespElapsed
         lsra
         lsra
-        staa    >ISO_ErrorBitRegisterStored4
+        staa    >ObdO2Test2Result
         oraa    #$80
         oraa    #$40
-        staa    >ISO_ErrorBitRegisterStored4
+        staa    >ObdO2Test2Result
 L9B0C:
         ldaa    >O2RespElapsed
         cmpa    #$1E
@@ -1209,9 +1209,9 @@ L9B23:
         ldd     #$0000
         std     >O2RespStepsTotal
         clr     >O2RespSwitchesTotal
-        ldaa    >ISO_ErrorBitRegisterStored4
+        ldaa    >ObdO2Test2Result
         anda    #$7F
-        staa    >ISO_ErrorBitRegisterStored4
+        staa    >ObdO2Test2Result
         ldaa    >ObdO2Test1Result
         anda    #$7F
         staa    >ObdO2Test1Result

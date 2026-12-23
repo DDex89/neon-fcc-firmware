@@ -209,6 +209,7 @@ class Gen:
         self.inline = load_inline()
         self.bits = {int(k, 16): {int(b): t[0] for b, t in v.items()}
                      for k, v in load_json("ram_bits.json", {}).items() if not k.startswith("_")}
+        self.ram_desc = {int(k, 16): v for k, v in load_json("ram_desc.json", {}).items()}
         self.lost = {}
         if base:
             self.translate(base)
@@ -227,6 +228,7 @@ class Gen:
         self.inline, self.lost["comments"] = _xlat({a: base.text(c) for a, c in self.inline.items()},
                                                    base, base.rom)
         self.ram = {base.ram(a): n for a, n in self.ram.items()}
+        self.ram_desc = {base.ram(a): n for a, n in self.ram_desc.items()}
         rt, self.lost["routines"] = _xlat(self.routines, base, base.rom)
         self.routines = {a: {"name": r["name"], "text": [base.text(l) for l in r["text"]]}
                          for a, r in rt.items()}
@@ -699,11 +701,13 @@ def main():
     for off, (n, d) in sorted(HC11_REGS.items()):
         inc.append("%-8s equ     $%04X        ; %s" % (n, 0x1000 + off, d))
     write(os.path.join(src, "inc", "hc11_regs.inc"), inc)
-    ram = banner + ["", "; RAM variables. Names come from the original disassembly; many are still tentative.", ""]
+    ram = banner + ["", "; RAM variables and external I/O registers. Meanings: annotations/ram_desc.json, see also",
+                    "; docs/en/ram_map.md (units, readers, writers, flag bits).", ""]
     for v, n in sorted(g.ram.items()):
         if 0x1000 <= v < 0x1040:
             continue
-        ram.append("%-44s equ $%04X" % (n, v))
+        d = g.ram_desc.get(v)
+        ram.append(("%-44s equ $%04X" % (n, v)) + ("  ; " + d["en"].replace("`", "") if d else ""))
     write(os.path.join(src, "inc", "ram.inc"), ram)
     orph = banner + ["", "; Labels that point inside another instruction or data object.", ""]
     for a, n in sorted(g.names.items()):

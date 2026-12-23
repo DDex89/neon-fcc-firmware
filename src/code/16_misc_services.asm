@@ -574,15 +574,15 @@ L6A86:
         cpx     >EgrMonSampleCount1                  ; EGR monitor: number of samples with EGR on
         bhi     EGR_ResetEGRVars
         ldaa    <MapValue
-        ldx     #EGR18_EgrMonMapLow1                 ; EGR18: EGR flow monitor (MonitorEgrFlow), first phase: MAP window low limit (
+        ldx     #EGR18_EgrMonMapLow1                 ; EGR18: EGR monitor, first phase: MAP, lower limit (upper in $CB47)
         bsr     EGR_CheckHiLoLimits                  ; Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outsi
         ldaa    <TpsVolts
         suba    <MINTHR_LowestSessionTPS
         bls     L6AF1
-        ldx     #EGR9_EgrMonTpsLow1                  ; EGR9: EGR flow monitor, first phase: throttle above MINTHR, window low limit
+        ldx     #EGR9_EgrMonTpsLow1                  ; EGR9: EGR monitor, first phase: throttle, lower limit (upper in $CB4B)
         bsr     EGR_CheckHiLoLimits                  ; Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outsi
         ldaa    <EngineRpm_HB
-        ldx     #EGR15_ExhGasRecircConstFromRPMLoLimit15 ; EGR15: EGR flow monitor, first phase: engine rpm window low limit (high limit
+        ldx     #EGR15_ExhGasRecircConstFromRPMLoLimit15 ; EGR15: EGR monitor, first phase: engine speed, lower limit (upper in $CB49)
         bsr     EGR_CheckHiLoLimits                  ; Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outsi
         ldaa    <Counter_O2SensorFeedbackCount_Signed
         cmpa    >EgrMonO2CountMax                    ; EGR monitor: highest short-term trim at the start
@@ -667,21 +667,21 @@ EGR_ResetEGRVars:
 ; fail at the end. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 EgrMon_Accumulate:
-        cpx     >EGR15A_EgrMonSampleCount2           ; EGR15A: EGR flow monitor: samples (EgrMonSampleCount, word) before the result
+        cpx     >EGR15A_EgrMonSampleCount2           ; EGR15A: EGR monitor: samples before the result is evaluated
         bcc     EgrMon_FailedPass
 L6B22:
         inx
         stx     >EgrMonSampleCount
         ldaa    <MapValue
-        ldx     #EGR16_ExhGasRecircConstLoLimit16    ; EGR16: EGR flow monitor, second phase (EGR switched): MAP window low limit.
+        ldx     #EGR16_ExhGasRecircConstLoLimit16    ; EGR16: EGR monitor, second phase: MAP, lower limit
         bsr     EGR_CheckHiLoLimits                  ; Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outsi
         ldaa    <TpsVolts
         suba    <MINTHR_LowestSessionTPS
         bls     L6AF1
-        ldx     #EGR19A_EgrMonTpsLow2                ; EGR19A: EGR flow monitor, second phase: throttle above MINTHR, window low limi
+        ldx     #EGR19A_EgrMonTpsLow2                ; EGR19A: EGR monitor, second phase: throttle, lower limit
         bsr     EGR_CheckHiLoLimits                  ; Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outsi
         ldaa    <EngineRpm_HB
-        ldx     #EGR17A_EgrMonRpmLow2                ; EGR17A: EGR flow monitor, second phase: engine rpm window low limit. MP Tune l
+        ldx     #EGR17A_EgrMonRpmLow2                ; EGR17A: EGR monitor, second phase: engine speed, lower limit
         bsr     EGR_CheckHiLoLimits                  ; Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outsi
         ldaa    <Counter_O2SensorFeedbackCount_Signed
         ldab    >EgrMonFilterWeight                  ; EGR monitor: filter weight of the trim
@@ -718,7 +718,7 @@ L6B6B:
         cmpa    >EgrMonResultMax                     ; EGR monitor: largest trim change that is accepted
         bgt     L6BC2
         ldx     >EgrMonSampleCount
-        cpx     >EGR15A_EgrMonSampleCount2           ; EGR15A: EGR flow monitor: samples (EgrMonSampleCount, word) before the result
+        cpx     >EGR15A_EgrMonSampleCount2           ; EGR15A: EGR monitor: samples before the result is evaluated
         bcs     L6BC2
         ldaa    >EgrMonSettleTime                    ; EGR monitor: settling time of the trims after the test
         staa    >ObdTrimSettleTimer

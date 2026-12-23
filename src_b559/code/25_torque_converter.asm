@@ -31,13 +31,13 @@ ControlPTU_MM:
 ; Torque converter lock-up: remembers MAP for the change check. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 PTU_Main:
-        ldaa    >PreviousMAPTemp
+        ldaa    >PtuPreviousMap
         staa    <Temp0
         ldaa    <Counter_MainLoop
         bita    >PTUCNI_PTUCounterTimerIntervalForLoop ; PTUCNI: Lock-up: interval of the MAP change check (main loop mask)
         bne     PTU_CheckThrottleForLock
         ldaa    <MapValue
-        staa    >PreviousMAPTemp
+        staa    >PtuPreviousMap
 
 ;---------------------------------------------------------------------------------------------------
 ; PTU_CheckThrottleForLock  ($A707)
@@ -50,7 +50,7 @@ PTU_CheckThrottleForLock:
         bls     PTU_SetPTUBits
         staa    <Temp4
         ldaa    <CoolantTemp
-        cmpa    >PTUMTP_PTUMinLockTemperature        ; PTUMTP: Min temp for PTU lock
+        cmpa    >PTUMTP_PTUMinLockTemperature        ; PTUMTP: Lock-up: lowest coolant temperature
         bcs     PTU_SetPTUBits
         brclr   <BitFlags_GearSwitches,#$08,PTU_SetPTUBits ; gear engaged (automatic only)
         ldd     <VehicleSpeed_HB
@@ -58,12 +58,12 @@ PTU_CheckThrottleForLock:
         asld
         asld
         bcs     PTU_CheckMAPThresholdsForLock
-        cmpa    >PTUMSP_PTUMinLockSpeed              ; PTUMSP: Min Speed for PTU lock
+        cmpa    >PTUMSP_PTUMinLockSpeed              ; PTUMSP: Lock-up: lowest vehicle speed
         bcc     PTU_CheckMAPThresholdsForLock
         ldaa    <MapValue
         suba    <Temp0
         bcs     PTU_CheckMAPThresholdsForLock
-        cmpa    >PTUMP3_PTUMAPThresholdForLock3      ; PTUMP3: Delta MAP for PTU unlock
+        cmpa    >PTUMP3_PTUMAPThresholdForLock3      ; PTUMP3: Lock-up: MAP rise that releases it
         bcc     PTU_SetPTUBits
         bra     LA6F6
 
@@ -82,7 +82,7 @@ PTU_CheckMAPThresholdsForLock:
         brset   <BitFlags69,#$40,LA6E5               ; lock-up: MAP fell with an open throttle
         brset   <BitFlags69,#$80,LA6E4               ; lock-up: MAP fell with a small throttle opening
         ldaa    <Temp4
-        cmpa    >PTUDTP_PTUDeltaTPSForUnlock         ; PTUDTP: Min TPS for PTU unlock
+        cmpa    >PTUDTP_PTUDeltaTPSForUnlock         ; PTUDTP: Lock-up: throttle value between the two MAP limits
         bcs     LA6E1
         bset    <BitFlags69,#$40                     ; lock-up: MAP fell with an open throttle
         bra     LA6E5
@@ -120,15 +120,15 @@ LA6F9:
         bra     LA6F2
 
 LA703:
-        ldx     #PTUUUL_UpperLimitForPTUUnlock       ; PTUUUL: Primary engagnement point for PTU
+        ldx     #PTUUUL_UpperLimitForPTUUnlock       ; PTUUUL: Lock-up on: upper throttle limit over speed
         brclr   <OutputBits2,#$20,LA70D              ; TCC / PTU solenoid
-        ldx     #PTULUL_UpperLimitForPTULock         ; PTULUL: Secondary engagnement point for PTU
+        ldx     #PTULUL_UpperLimitForPTULock         ; PTULUL: Lock-up off: upper throttle limit over speed
 LA70D:
         bsr     LookupTableFromVehSpdAndCompareToTPS ; Lock-up: compares the throttle with a table over vehicle speed.
         bls     PTU_SetPTUBits
-        ldx     #PTUULL_LowerLimitForPTUUnlock       ; PTUULL: Primary disengagnement point for PTU
+        ldx     #PTUULL_LowerLimitForPTUUnlock       ; PTUULL: Lock-up on: lower throttle limit over speed
         brclr   <OutputBits2,#$20,LA71B              ; TCC / PTU solenoid
-        ldx     #PTULLL_LowerLimitForPTULock         ; PTULLL: Secondary disengagnement point for PTU
+        ldx     #PTULLL_LowerLimitForPTULock         ; PTULLL: Lock-up off: lower throttle limit over speed
 LA71B:
         bsr     LookupTableFromVehSpdAndCompareToTPS ; Lock-up: compares the throttle with a table over vehicle speed.
         bhi     PTU_SetPTUBits
@@ -150,7 +150,7 @@ PTU_LookupPTUParam:
         asld
         ldab    >PTUCNH_PTUCounterHiSpeed            ; PTUCNH: Lock-up: hold time after a release, high speed
         bcs     LA6F2
-        cmpa    >PTUMSP_PTUMinLockSpeed              ; PTUMSP: Min Speed for PTU lock
+        cmpa    >PTUMSP_PTUMinLockSpeed              ; PTUMSP: Lock-up: lowest vehicle speed
         bcc     LA6F2
         ldab    >PTUCNL_PTUCounterLoSpeed            ; PTUCNL: Lock-up: hold time after a release, low speed
         bra     LA6F2

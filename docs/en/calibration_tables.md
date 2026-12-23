@@ -74,9 +74,9 @@ The text says what the code does with the item, not what an old definition file 
 | `$B814` | `CCDCF2` | CCD: second byte of that message | `$D0` (208) | same | - |
 | `$B815` | `CCDCF3` | CCD: options of the lamp message, bits 0-1 are masked off | `$04` | same | `CCD_ToggleFlags` |
 | `$B816` | `CCDCF4` | Injector size code: 1 selects another conversion in the fuel used message | `$01` (1) | same | `CrankInterrupt_CalculateFuel` |
-| `$B817` | `IPLMSK1` | Illuminate PowerLoss Light Mask1. These errors alert the driver. | `$FF` | `$05` | - |
-| `$B818` | `IPLMSK2` | Illuminate PowerLoss Light Mask2. These errors alert the driver. | `$0D` | `$13` | - |
-| `$B819` | `IPLMSK3` | Illuminate PowerLoss Light Mask3. These errors alert the driver. | `$07` | `$05` | - |
+| `$B817` | `IPLMSK1` | Check-engine lamp mask 1. Not read by the program | `$FF` | `$05` | - |
+| `$B818` | `IPLMSK2` | Check-engine lamp mask 2. Not read by the program | `$0D` | `$13` | - |
+| `$B819` | `IPLMSK3` | Check-engine lamp mask 3. Not read by the program | `$07` | `$05` | - |
 | `$B81F` | `LB81F` | OBD-II PID $01, second byte: continuous monitors reported as supported | `$07` | `$00` | `ObdPid01_MonitorStatus` |
 | `$B820` | `LB820` | OBD-II PID $01, third byte: other monitors reported as supported; also the start value of ObdMonitorsComplete | `$61` | `$E1` | `ObdPid01_MonitorStatus`, `EraseErrorCodes` … |
 
@@ -86,14 +86,14 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$B821` | `LB821` | Coil scheduling: cam period high byte, middle limit. Below it the engine is fast enough for timed scheduling after a delay | `$62` (98) | same | `ScheduleIgnitionCoils` |
-| `$B822` | `LB822` | Coil scheduling: cam period above which the direct (slow engine) mode returns | `$8E` (142) | same | `ScheduleIgnitionCoils` |
-| `$B823` | `LB823` | Coil scheduling: cam period below which timed scheduling starts at once | `$48` (72) | same | `ScheduleIgnitionCoils` |
+| `$B821` | `LB821` | Coil scheduling: crank event period high byte, middle limit. Below it the engine is fast enough for timed scheduling after a delay | `$62` (98) | same | `ScheduleIgnitionCoils` |
+| `$B822` | `LB822` | Coil scheduling: crank event period above which the direct (slow engine) mode returns | `$8E` (142) | same | `ScheduleIgnitionCoils` |
+| `$B823` | `LB823` | Coil scheduling: crank event period below which timed scheduling starts at once | `$48` (72) | same | `ScheduleIgnitionCoils` |
 | `$B824` | `LB824` | Number of events before timed scheduling starts, warm engine | `$04` (4) | same | `ScheduleIgnitionCoils` |
 | `$B825` | `LB825` | Number of events before timed scheduling starts, cold engine | `$04` (4) | same | `ScheduleIgnitionCoils` |
 | `$B826` | `LB826` | Coolant limit between the warm and the cold event count | `$B0` = 48 °C | same | `ScheduleIgnitionCoils` |
-| `$B827` | `SPKSET` | Constant spark advance setting when setting basic timing (stock 12 degrees) | `$18` = 12.0° | same | `HandleSparkScatter` |
-| `$B828` | `IDLSET` | Constant spark advance setting when setting min throttle blade opening (actuator test #70) | `$30` = 24.0° | same | `CalculateSparkScatter` |
+| `$B827` | `SPKSET` | Fixed spark advance in the basic timing mode | `$18` = 12.0° | same | `HandleSparkScatter` |
+| `$B828` | `IDLSET` | Fixed spark advance in the minimum idle air mode (scan tool ID $10) | `$30` = 24.0° | same | `CalculateSparkScatter` |
 | `$B829` | `HOTMRP` | Base spark advance over rpm and MAP, warm engine, idle and part throttle | 17 x 17 | 17 x 17 | `CalculateIdleAdvance`, `LookupNormalAdvance` |
 | `$B94D` | `BASADV` | Spark advance correction over coolant and MAP, open throttle | 9 x 9 | 9 x 9 | `CalculateSparkAdvance_MM` |
 | `$B9AA` | `LB9AA` | Idle: spark taken back for a downward idle error, curve over the rest of the valve step (x = `IdleStepResidue`) | 255→255 | same | `UpdateIdleRpmDelta` |
@@ -106,9 +106,9 @@ The text says what the code does with the item, not what an old definition file 
 | `$B9D5` | `MDRPMB` | Gear change: rpm trend above which the spark change ends, park or neutral | `$88` (136) | same | `CalculateIdleAdvance` |
 | `$B9D6` | `IDLADV` | Idle spark correction over coolant, normal case (x = `CoolantTemp`, °C) | -18→4, 49→242 | -18→12, 49→238 | `CalculateIdleAdvance` |
 | `$B9E5` | `IDLAD2` | Idle spark correction over coolant, low rpm or just after a gear change (x = `CoolantTemp`, °C) | 127→0 | -18→12, 49→234 | `CalculateIdleAdvance` |
-| `$B9F4` | `SSTEMP` | Temperature above which spark scatter is active. For road racing, the MP cal has this set to 0xfe. This keeps the revs higher during shifts. | `$58` = -40 °C | same | `CalculateSparkScatter` |
-| `$B9F5` | `SSITIM` | Spark Scatter Inhibit Time in 11ms per bit | `$0088` (136) | same | `CalculateSparkScatter` |
-| `$B9F7` | `SSIPRD` | Spark Scatter inhibited below this speed. The MP MTX cal has this value set to 0xfe33 to keep the revs high during shifts. | `$0082` (130) | same | `CalculateSparkScatter` |
+| `$B9F4` | `SSTEMP` | Coolant temperature above which idle speed is steadied with spark | `$58` = -40 °C | same | `CalculateSparkScatter` |
+| `$B9F5` | `SSITIM` | Time after the start without idle spark control | `$0088` (136) | same | `CalculateSparkScatter` |
+| `$B9F7` | `SSIPRD` | Crank period above which idle spark control is off (speed too low) | `$0082` (130) | same | `CalculateSparkScatter` |
 | `$B9F9` | `SPKADD` | Idle spark added when the engine speed is below the target, gear engaged (x = `EngineIdleIncrDecrBit7`) | 255→0 | 108→18, 118→3, 123→1, 126→0 | `CalculateSparkScatter` |
 | `$BA0C` | `SPKRET` | Idle spark taken back when the engine speed is above the target, gear engaged (x = `EngineIdleIncrDecrBit7`) | 255→0 | 130→0, 133→1, 138→3, 148→18 | `CalculateSparkScatter` |
 | `$BA1F` | `SPKAD2` | Idle spark added when the engine speed is below the target, park or neutral (x = `EngineIdleIncrDecrBit7`) | 112→18, 115→8, 123→2, 126→0 | 108→18, 118→3, 123→1, 126→0 | `CalculateSparkScatter` |
@@ -123,7 +123,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$BAAA` | `BASRPM` | Factor over rpm for the intake air spark correction (x = `EngineRpm_HB`, rpm) | 1504→205, 2496→255 | 544→255, 608→102, 896→102, 1216→182, 4992→255, 6016→182 | `CalculateSparkAdvance_MM` |
 | `$BAC1` | `IDLIAT` | Idle spark correction over intake air temperature (x = `ChargeTemp`, °C) | 127→0 | same | `CalculateIdleAdvance` |
 | `$BAC8` | `ILDMAP` | Factor over MAP for the intake air correction of the idle spark (x = `MapValue`, kPa) | 66.4→96, 73.0→255 | 104.6→255 | `CalculateIdleAdvance` |
-| `$BACF` | `ADOTFN` | Spark advance added over the part throttle enrichment timer (x = `Timer_OffThrottleFuelEnrich`) | 0→0, 21→6, 48→8 | 21→2, 48→8 | `LookupNormalAdvance` |
+| `$BACF` | `ADOTFN` | Spark advance added over the part throttle enrichment timer (x = `ThrottleEnrichmentRamp`) | 0→0, 21→6, 48→8 | 21→2, 48→8 | `LookupNormalAdvance` |
 | `$BAE6` | `WOTMRP` | Largest spark advance over rpm and MAP (knock limit) | 9 x 17 | 9 x 17 | `LookupNormalAdvance` |
 
 <a id="sBB86"></a>
@@ -145,21 +145,21 @@ The text says what the code does with the item, not what an old definition file 
 | `$BB90` | `KNAMIN` | Lower limit of the average knock voltage | `$14` (20) | same | `CalculateAverageKnockVolts_SM` |
 | `$BB91` | `KNADF2` | Start value of the average knock voltage | `$33` (51) | same | `ResetInterrupt` |
 | `$BB92` | `KNATPS` | Average knock voltage: largest throttle movement | `$02` = 0.04 V | same | `CalculateAverageKnockVolts_SM` |
-| `$BB93` | `DLTKNK` | Input from the knock sensor that is above this voltage is considered Knock. (x = `EngineRpm_HB`, rpm) | 992→20, 2016→31, 3008→47, 4512→91, 5600→138, 6208→178 | 992→254 | `CalculateKnockRetard_MM` |
-| `$BBAA` | `RTRDRT` | Retard rate from Knock, no boost. In half degreesn. MP Tune definition lists it at $1BB9; the code reads it at $BBAA. (x = `KnockVolts`, V) | 5.00→255 | same | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
-| `$BBB1` | `KNKLIM` | Knock Limit in 1/2 degrees. MaxRetard = KNKLIM if throttle is above THRKNK and RPM is below KLMRPM | `$00` = 0.0° | same | `CalculateKnockRetard_MM` |
-| `$BBB2` | `THRKNK` | Delta above MINTHR for knock detect | `$53` = 1.63 V | same | `CalculateKnockRetard_MM` |
-| `$BBB3` | `KLMRPM` | RPMS for Knock | `$20` = 1024 rpm | same | `CalculateKnockRetard_MM` |
-| `$BBB4` | `KNKRPM` | Minimum RPM for Knock Retard | `$26` = 1216 rpm | same | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT`, `CalculateKnockRetard_MM` |
+| `$BB93` | `DLTKNK` | Knock threshold voltage over engine speed (x = `EngineRpm_HB`, rpm) | 992→20, 2016→31, 3008→47, 4512→91, 5600→138, 6208→178 | 992→254 | `CalculateKnockRetard_MM` |
+| `$BBAA` | `RTRDRT` | Knock retard per volt of knock signal (x = `KnockVolts`, V) | 5.00→255 | same | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
+| `$BBB1` | `KNKLIM` | Largest knock retard with an open throttle below KLMRPM | `$00` = 0.0° | same | `CalculateKnockRetard_MM` |
+| `$BBB2` | `THRKNK` | Throttle opening above which knock is evaluated | `$53` = 1.63 V | same | `CalculateKnockRetard_MM` |
+| `$BBB3` | `KLMRPM` | Engine speed limit for KNKLIM | `$20` = 1024 rpm | same | `CalculateKnockRetard_MM` |
+| `$BBB4` | `KNKRPM` | Lowest engine speed for knock retard | `$26` = 1216 rpm | same | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT`, `CalculateKnockRetard_MM` |
 | `$BBB6` | `INNBNK` | Knock retard gain, no boost, no retard so far | `$0A` (10) | `$06` (6) | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
 | `$BBB7` | `INNBSK` | Knock retard gain, no boost, some retard already present | `$06` (6) | same | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
-| `$BBBC` | `INCSRT` | Increase Rate. Recovery from Knock Retard. Rate is 1/2 engine degree every INCSRT+1 * 11ms. Use ONLY 0,1,3,7,f,1f,3f,7f or ff | `$1F` | same | `CalculateKnockRetard_MM` |
-| `$BBBD` | `INCSR2` | Increase Rate. Recovery from Knock Retard. Rate is 1/2 engine degree every INCSRT+1 * 11ms. Use ONLY 0,1,3,7,f,1f,3f,7f or ff | `$1F` | same | - |
+| `$BBBC` | `INCSRT` | Return rate of the spark after knock (loop counter mask) | `$1F` | same | `CalculateKnockRetard_MM` |
+| `$BBBD` | `INCSR2` | Return rate of the spark, second version. Not read by the program | `$1F` | same | - |
 | `$BBBE` | `MAXRTD` | Largest knock retard over MAP (x = `MapValue`, kPa) | 104.6→0 | 66.4→6, 73.0→12 | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
-| `$BBC9` | `RETMAX` | Maximum Knock Retard from Map (x = `EngineRpm_HB`, rpm) | 4160→0 | 5184→6, 5696→12 | `CalculateKnockRetard_MM` |
+| `$BBC9` | `RETMAX` | Largest knock retard over MAP (x = `EngineRpm_HB`, rpm) | 4160→0 | 5184→6, 5696→12 | `CalculateKnockRetard_MM` |
 | `$BBD4` | `ARMAP` | Learned knock retard over MAP, scaled with AdaptiveRetardIndex (x = `MapValue`, kPa) | 104.6→0 | 66.4→0, 73.0→4 | `LookupNormalAdvance` |
 | `$BBEF` | `ARRPM` | Learned knock retard over rpm, scaled with AdaptiveRetardIndex (x = `MapValue`, kPa) | 104.6→0 | 20.5→10, 25.4→4 | `LookupNormalAdvance` |
-| `$BC0A` | `ARMPIC` | ff disables the Adaptive Knock Retard | `$00` = 0.0 kPa | `$FE` = 104.2 kPa | `CalculateKnockRetard_MM` |
+| `$BC0A` | `ARMPIC` | Lowest MAP at which adaptive retard is learned; $FF switches learning off | `$00` = 0.0 kPa | `$FE` = 104.2 kPa | `CalculateKnockRetard_MM` |
 | `$BC0B` | `ARINDX` | Step by which the learned knock retard index grows | `$C0` (192) | `$FF` (255) | `CalculateKnockRetard_MM` |
 | `$BC0C` | `ARSUB2` | Amount taken from the learned knock retard index at engine stop | `$40` (64) | same | `CrankFuel_ToCommonEnd` |
 | `$BC0D` | `ARCMSK` | Learning rate of the knock retard index (main loop mask) | `$3F` | same | `CalculateKnockRetard_MM` |
@@ -173,12 +173,12 @@ The text says what the code does with the item, not what an old definition file 
 | `$BC15` | `RPMRT1` | Throttle-opening retard without learned knock: lowest rpm | `$FF` = 8160 rpm | same | `CheckForOtherRetardFactors` |
 | `$BC16` | `TPSLM1` | Throttle-opening retard without learned knock: lowest throttle | `$FF` = 5.00 V | same | `CheckForOtherRetardFactors` |
 | `$BC17` | `TPSFL1` | Throttle filter weight for this retard, 0 = no filter | `$00` = 0 % | same | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
-| `$BC18` | `TPSRT1` | Retard from deltaTPS. (x = `TpsVolts`, V) | 5.00→0 | same | `CheckForOtherRetardFactors` |
+| `$BC18` | `TPSRT1` | Spark retard over the throttle opening rate, without learned knock (x = `TpsVolts`, V) | 5.00→0 | same | `CheckForOtherRetardFactors` |
 | `$BC23` | `MAPLM2` | Throttle-opening retard with learned knock: lowest MAP | `$20` = 13.1 kPa | same | `CheckForTPSRetard_NoAR` |
 | `$BC24` | `RPMRT2` | Throttle-opening retard with learned knock: lowest rpm | `$FF` = 8160 rpm | `$13` = 608 rpm | `CheckForTPSRetard_NoAR` |
 | `$BC25` | `TPSLM2` | Throttle-opening retard with learned knock: lowest throttle | `$03` = 0.06 V | same | `CheckForTPSRetard_NoAR` |
 | `$BC26` | `TPSFL2` | Throttle filter weight for this retard | `$63` = 39 % | same | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` |
-| `$BC27` | `TPSRT2` | Retard from deltaTPS. (x = `TpsVolts`, V) | 5.00→0 | 0.04→0, 0.31→24 | `CheckForTPSRetard_NoAR` |
+| `$BC27` | `TPSRT2` | Spark retard over the throttle opening rate, with learned knock (x = `TpsVolts`, V) | 5.00→0 | 0.04→0, 0.31→24 | `CheckForTPSRetard_NoAR` |
 | `$BC32` | `MCTDRE` | Driveline shock retard: lowest coolant temperature | `$FE` = 126 °C | same | `SparkAdvance_BadO2`, `CheckConditionsForDeltaRPMRetard` |
 | `$BC33` | `MMPDRE` | Driveline shock retard: lowest MAP | `$FE` = 104.2 kPa | `$20` = 13.1 kPa | `SparkAdvance_BadO2`, `CheckConditionsForDeltaRPMRetard` |
 | `$BC34` | `LBC34` | Driveline shock retard: lowest rpm. $FE switches the function off | `$FE` = 8128 rpm | same | `SparkAdvance_BadO2`, `CheckConditionsForDeltaRPMRetard` |
@@ -204,7 +204,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$BD40` | `LBD40` | Idle spark added for falling rpm (x = rpm change) | 2→0, 4→56 | 0→0, 3→38 | `ClearKnockVoltsAvgCounter` |
 | `$BD4B` | `LBD4B` | Idle spark taken back for rising rpm (x = rpm change) | 2→0, 4→56 | 0→0, 3→38 | `ClearKnockVoltsAvgCounter` |
 | `$BD69` | `RTSPMP` | Retard over vehicle speed only above this MAP, $FF = off | `$FF` = 104.6 kPa | same | `CheckRetardFromSpeed` |
-| `$BD6A` | `RETSPD` | Retard from Speed. | 255→0 | same | `CheckRetardFromSpeed` |
+| `$BD6A` | `RETSPD` | Spark retard over vehicle speed | 255→0 | same | `CheckRetardFromSpeed` |
 
 <a id="sBD71"></a>
 
@@ -213,7 +213,7 @@ The text says what the code does with the item, not what an old definition file 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
 | `$BD71` | `LBD71` | Injection timing: coolant below which the fixed cold timing is used | `$58` = -40 °C | same | `PTELookupLatency` |
-| `$BD72` | `LBD72` | Start injection: cam period limit for the first injections | `$60` (96) | same | `CrankFuel_ToCommonEnd` |
+| `$BD72` | `LBD72` | Start injection: crank event period limit for the first injections | `$60` (96) | same | `CrankFuel_ToCommonEnd` |
 | `$BD73` | `LBD73` | Start injection: longest crank period that is accepted | `$9AC2` (39618) | same | `CrankFuel_ToCommonEnd` |
 | `$BD75` | `LBD75` | Injection timing at idle: rpm offset above the target at which the idle timing ends | `$7D` (125) | same | `PTELookupLatency` |
 | `$BD76` | `LBD76` | Injection timing code at start | `$04` (4) | `$06` (6) | `PTELookupLatency`, `StoreMAPVoltsAndCalcMAPValue` |
@@ -236,16 +236,16 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$BDAD` | `PRSHOT` | Prime Fuel Shot before cranking (x = `CoolantTemp`, °C) | 127→0 | same | `StoreMAPVoltsAndCalcMAPValue` |
-| `$BDBC` | `STRTFL` | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4 | 94→121, 99→106, 110→90, 132→61, 144→49, 155→42, 194→30, 205→28, 216→28, 227→30 | 94→116, 99→109, 110→79, 132→55, 144→49, 155→42, 194→30, 205→28, 216→28, 227→30 | `CalculateInjectorPulsewidthForStarting_MM` |
-| `$BDE3` | `STRLMT` | Coldest temperature accepted as input to STRTFL table - anything below this value will be replaced with this value | `$6A` = -22 °C | `$69` = -23 °C | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BDAD` | `PRSHOT` | Prime pulse at key-on over coolant temperature (x = `CoolantTemp`, °C) | 127→0 | same | `StoreMAPVoltsAndCalcMAPValue` |
+| `$BDBC` | `STRTFL` | Start fuel over coolant temperature. Pulse width in us = [STRTFL^2 x (1 - STFBAR - STFTMP) x EPPMUL + BATOFF x 4] x 4 | 94→121, 99→106, 110→90, 132→61, 144→49, 155→42, 194→30, 205→28, 216→28, 227→30 | 94→116, 99→109, 110→79, 132→55, 144→49, 155→42, 194→30, 205→28, 216→28, 227→30 | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BDE3` | `STRLMT` | Lowest coolant temperature used for STRTFL with a closed throttle | `$6A` = -22 °C | `$69` = -23 °C | `CalculateInjectorPulsewidthForStarting_MM` |
 | `$BDE4` | `STFLOI` | Starting fuel factor over rpm, throttle closed | 35→255, 92→205 | 35→255, 125→205, 162→179 | `CalculateInjectorPulsewidthForStarting_MM` |
 | `$BE0B` | `STFLID` | Starting fuel factor over rpm, throttle open | 35→255, 92→205 | 35→255, 125→205, 162→179 | `CalculateInjectorPulsewidthForStarting_MM` |
-| `$BE32` | `STFTMP` | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4 (x = `CoolantTemp`, °C) | -29→255, 32→69 | same | `CalculateInjectorPulsewidthForStarting_MM` |
-| `$BE41` | `EPPMUL` | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4. This table decreases fuel for each engine rotation while starting (x = `CoolantTemp`, °C) | -118→0, -116→77, -78→118 | -118→0, -98→77, -78→115 | `CalculateInjectorPulsewidthForStarting_MM` |
-| `$BE5C` | `STFTM2` | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4 (x = `CoolantTemp`, °C) | 127→255 | same | `CalculateInjectorPulsewidthForStarting_MM` |
-| `$BE63` | `STFBAR` | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4. This decreases fuel slightly at higher altitudes to account for thinner air. (x = `CoolantTemp`, °C) | 55→77, 105→0 | same | `CalculateInjectorPulsewidthForStarting_MM` |
-| `$BE8A` | `RUNTMP` | Delta modifier added to engine temp after a stall before key on. This is to approximate heat soak (x = `EngineRunningTimeBeforeStall`) | 0→0, 6→22, 11→67 | same | `ColdStartTempCompensation` |
+| `$BE32` | `STFTMP` | Start fuel reduction over cranking time: factor over coolant temperature (x = `CoolantTemp`, °C) | -29→255, 32→69 | same | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE41` | `EPPMUL` | Start fuel reduction over the number of crank events (x = `CoolantTemp`, °C) | -118→0, -116→77, -78→118 | -118→0, -98→77, -78→115 | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE5C` | `STFTM2` | Altitude correction of the start fuel: factor over coolant temperature (x = `CoolantTemp`, °C) | 127→255 | same | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE63` | `STFBAR` | Start fuel reduction over barometric pressure (x = `CoolantTemp`, °C) | 55→77, 105→0 | same | `CalculateInjectorPulsewidthForStarting_MM` |
+| `$BE8A` | `RUNTMP` | Coolant temperature correction after a short stop (heat soak), over the run time before the stop (x = `EngineRunningTimeBeforeStall`) | 0→0, 6→22, 11→67 | same | `ColdStartTempCompensation` |
 
 <a id="sBE95"></a>
 
@@ -253,18 +253,18 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$BE95` | `RUNLMT` | Max allowable temp for RUNTMP (heat soak approximation) | `$A0` = 32 °C | same | `AllowForHeatSoakAfterStall`, `ColdStartTempCompensation` |
-| `$BE96` | `SFDCAY` | Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4. This allows fuel to decay gradually after the start-run transition. (x = `CoolantTemp`, °C) | 16→2, 76→2 | 16→7, 76→2 | `ThrottleFlooredWhileStarting_UnloadFuel` |
-| `$BEA5` | `BATOFF` | Compensates for slower opening times of injectors with lower voltage. (x = `BatteryVolts`, V) | 6.1→188, 9.1→108, 12.1→61, 14.2→45, 15.9→35 | 6.1→201, 8.9→94, 12.1→54, 14.1→40, 15.9→30 | `PTELookupLatency`, `StoreMAPVoltsAndCalcMAPValue` |
-| `$BEB8` | `DFPART` | DensityFactor for part throttle. Multiplied by MAP and the 3D table value. | `$0A` (10) | same | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$BE95` | `RUNLMT` | Highest coolant temperature with that correction | `$A0` = 32 °C | same | `AllowForHeatSoakAfterStall`, `ColdStartTempCompensation` |
+| `$BE96` | `SFDCAY` | Rate of change from start fuel to running fuel, over coolant temperature (x = `CoolantTemp`, °C) | 16→2, 76→2 | 16→7, 76→2 | `ThrottleFlooredWhileStarting_UnloadFuel` |
+| `$BEA5` | `BATOFF` | Injector dead time over battery voltage (x = `BatteryVolts`, V) | 6.1→188, 9.1→108, 12.1→61, 14.2→45, 15.9→35 | 6.1→201, 8.9→94, 12.1→54, 14.1→40, 15.9→30 | `PTELookupLatency`, `StoreMAPVoltsAndCalcMAPValue` |
+| `$BEB8` | `DFPART` | Overall fuel factor at part load | `$0A` (10) | same | `CalculateInjectorPulsewidthForEngineRunning` |
 | `$BEB9` | `MAPMIN` | MAP offset subtracted before the fuel calculation | `$0D` = 5.3 kPa | same | `CalculateInjectorPulsewidthForEngineRunning` |
-| `$BEBA` | `MAPFAC` | Unsigned Q8 injector pressure factor from max(BARO minus MAP, 0); applied to pulse width before latency. Cannot exceed 255/256. (x = vacuum, kPa) | 0.0→254, 26.7→245, 53.3→235, 104.6→222 | same | `CalculateSumOfAllFuelModifiers_MM` |
+| `$BEBA` | `MAPFAC` | Pulse width correction for the pressure across the injector (barometric pressure minus MAP) (x = vacuum, kPa) | 0.0→254, 26.7→245, 53.3→235, 104.6→222 | same | `CalculateSumOfAllFuelModifiers_MM` |
 | `$BEC9` | `PRTTBL` | Volumetric efficiency factor of the running fuel over rpm and MAP | 17 x 17 | 17 x 17 | `CalculateInjectorPulsewidthForEngineRunning` |
 | `$BFED` | `PTEADJ` | Part throttle enrichment over rpm and MAP | 9 x 17 | 9 x 17 | `CalculatePartThrottleEnrichmentAndLatency_MM` |
-| `$C089` | `PTENRP` | EPP per amount for increasing multiplier | `$01` (1) | `$01` (1) | `CalculatePartThrottleEnrichmentAndLatency_MM` |
-| `$C08B` | `PTENRN` | EPP per amount for decreasing multiplier | `$3D` (61) | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
-| `$C08C` | `PTENRD` | Amount for decreasing multiplier (neg number) | `$FF` (255) | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
-| `$C08D` | `PTENUM` | No of PTENRD below PTELMT that PT enrich must be to return to HOTMAP spark advance after maxed out | `$0F` (15) | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C089` | `PTENRP` | Part-throttle enrichment: crank events per step up | `$01` (1) | `$01` (1) | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C08B` | `PTENRN` | Part-throttle enrichment: crank events per step down | `$3D` (61) | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C08C` | `PTENRD` | Part-throttle enrichment: size of a step down (negative) | `$FF` (255) | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$C08D` | `PTENUM` | How far below the limit the enrichment must be to return to table HOTMRP | `$0F` (15) | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
 | `$C08E` | `LC08E` | High-load enrichment: rpm above which it starts at once | `$2F` = 1504 rpm | `$1A` = 832 rpm | `CalculatePartThrottleEnrichmentAndLatency_MM` |
 | `$C08F` | `LC08F` | High-load enrichment: delay counter limit below that rpm | `$23` (35) | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
 | `$C090` | `LC090` | High-load enrichment: upper end of its ramp | `$30` (48) | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
@@ -278,17 +278,17 @@ The text says what the code does with the item, not what an old definition file 
 | `$C0B9` | `LC0B9` | Hold time of the hot high-load timer | `$0004` (4) | `$0000` (0) | `HotHighRpmTimer_Update`, `StoreMAPVoltsAndCalcMAPValue` |
 | `$C0BB` | `LC0BB` | Extra full-throttle fuel on a hot engine, over rpm (x = `EngineRpm_HB`, rpm) | 4992→0 | 8160→0 | `CalculatePartThrottleEnrichmentAndLatency_MM` |
 | `$C0CA` | `WOTENR` | Full-throttle enrichment over rpm and MAP | 9 x 17 | 9 x 17 | `CalculatePartThrottleEnrichmentAndLatency_MM` |
-| `$C166` | `CURV3D` | Fuel Modifier from coolant temp and time. | 9 x 9 | 9 x 9 | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C1C3` | `CLDLDP` | Base Fuel Modifier for Off-Idle | 9 x 9 | 9 x 9 | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C220` | `CLDLDI` | Base Fuel Modifier for Idle | 9 x 9 | 9 x 9 | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C27D` | `WOTMUL` | Subtracts round(ThrottleEnrichmentFactor x WOTMUL / 256) from BaseFuelModifier before the enrichment multiplication; zero removes this subtractive term. | `$00` = 0 % | same | `CalculateInjectorPulsewidthForEngineRunning` |
-| `$C27E` | `BAROCP` | Baro compensation of Warmup Factor (x = `BaroPressure`, kPa) | 104.6→128 | same | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C28D` | `BARENR` | Baro enrichment factor (x = `MapValue`, kPa) | 63.2→32, 69.7→28, 96.8→1, 100.1→0 | 63.2→40, 69.7→35, 82.9→25, 96.0→0 | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C29C` | `BARMAP` | Baro enrichment factor multiplier from MAP (x = `MapValue`, kPa) | 33.2→255, 43.1→192, 53.3→141, 66.4→127 | 33.2→255, 43.1→141, 53.3→141, 66.4→127 | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C2AB` | `BARRPM` | Baro enrichment factor multiplier from RPM (x = `EngineRpm_HB`, rpm) | 8160→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C2CA` | `AIRTMP` | Charge Temp Factor. Note that this is an unfiltered charge temp voltage, so higher numbers are lower temps (x = `ChargeTemp`, °C) | -29→73, 32→51, 60→32, 82→25, 104→22 | -29→95, 32→51, 60→41, 82→33, 104→26 | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C2DD` | `AIRMAP` | Charge temp enrichment factor multiplier from MAP (x = `MapValue`, kPa) | 104.6→255 | 39.8→166, 66.4→187, 93.1→255 | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C2E8` | `AIRRPM` | Charge temp enrichment factor multiplier from RPM (x = `EngineRpm_HB`, rpm) | 8160→255 | 896→192, 1216→255 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C166` | `CURV3D` | Warm-up fuel over coolant temperature and run time | 9 x 9 | 9 x 9 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C1C3` | `CLDLDP` | Cold engine fuel over coolant temperature and MAP, off idle | 9 x 9 | 9 x 9 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C220` | `CLDLDI` | Cold engine fuel over coolant temperature and MAP, idle | 9 x 9 | 9 x 9 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C27D` | `WOTMUL` | Part of the full-throttle enrichment that is taken off the base factor | `$00` = 0 % | same | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$C27E` | `BAROCP` | Altitude correction of the warm-up fuel (x = `BaroPressure`, kPa) | 104.6→128 | same | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C28D` | `BARENR` | Fuel correction over barometric pressure (x = `MapValue`, kPa) | 63.2→32, 69.7→28, 96.8→1, 100.1→0 | 63.2→40, 69.7→35, 82.9→25, 96.0→0 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C29C` | `BARMAP` | Factor over MAP for BARENR (x = `MapValue`, kPa) | 33.2→255, 43.1→192, 53.3→141, 66.4→127 | 33.2→255, 43.1→141, 53.3→141, 66.4→127 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C2AB` | `BARRPM` | Factor over engine speed for BARENR (x = `EngineRpm_HB`, rpm) | 8160→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C2CA` | `AIRTMP` | Fuel correction over intake air temperature (x = `ChargeTemp`, °C) | -29→73, 32→51, 60→32, 82→25, 104→22 | -29→95, 32→51, 60→41, 82→33, 104→26 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C2DD` | `AIRMAP` | Factor over MAP for AIRTMP (x = `MapValue`, kPa) | 104.6→255 | 39.8→166, 66.4→187, 93.1→255 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C2E8` | `AIRRPM` | Factor over engine speed for AIRTMP (x = `EngineRpm_HB`, rpm) | 8160→255 | 896→192, 1216→255 | `CalculateSumOfAllFuelModifiers_MM` |
 
 <a id="sC2F3"></a>
 
@@ -296,27 +296,27 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$C2F3` | `POSTRG` | Positive Transient Enrich Trigger Level in volts times 0.02 | `$03` = 0.06 V | same | `TransFuel_IncludeTPSTransients` |
-| `$C2F4` | `THRMAX` | Max Delta THR (THR-AVTHR-POSTRG) - value of $26 is .51 volts | `$40` = 1.25 V | same | `TransFuel_IncludeTPSTransients` |
-| `$C2F5` | `POSSLP` | Throttle Transient Enrich PW Addition (x = `CoolantTemp`, °C) | -12→21, 32→11, 82→1 | -12→49, 32→29, 82→1 | `TransFuel_IncludeTPSTransients` |
-| `$C304` | `MAPTRG` | MAP Delta required to trigger transient enrichment | `$13` = 7.8 kPa | same | `TransFuel_CalculateIncreasingMAPTransientFuel` |
-| `$C305` | `MAPMAX` | Maximum Delta MAP allowed | `$35` = 21.7 kPa | same | `TransFuel_CalculateIncreasingMAPTransientFuel` |
-| `$C306` | `OCTAE` | Fake Delta Map Increase. AVMAP is set to (MAP-OCTAE) any time throttle is just opened. | `$40` = 26.2 kPa | same | `CheckThrottle_AtFullThrottle` |
-| `$C307` | `AESLOP` | Transient Enrichment PW Addition (x = `CoolantTemp`, °C) | -40→26, 16→16, 49→4 | -40→35, 16→11, 49→4 | `TransFuel_CalculateIncreasingMAPTransientFuel` |
-| `$C316` | `LOTTHR` | Decel leanout factor - THR based. When Y is zero, factor is 1.00 (x = `CoolantTemp`, °C) | -7→0, -1→200, 18→224, 66→224 | -7→0, -1→200, 18→234, 66→245 | `TransFuel_CalculateDecreasingTPSTransientFuel` |
-| `$C325` | `LOTTRG` | Main trigger (Delta trigger level for THR leanout) - Delta THR. MP Tune definition lists it at $186B; the code reads it at $C325. | `$15` = 0.41 V | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
-| `$C326` | `LOTRG2` | Second trigger - leanout inc toward 1 when between triggers | `$19` = 0.49 V | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
-| `$C327` | `LOTHYS` | hysteresis about delta THR trigger levels | `$03` = 0.06 V | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C2F3` | `POSTRG` | Throttle opening that starts transient fuel | `$03` = 0.06 V | same | `TransFuel_IncludeTPSTransients` |
+| `$C2F4` | `THRMAX` | Largest throttle opening that counts for transient fuel | `$40` = 1.25 V | same | `TransFuel_IncludeTPSTransients` |
+| `$C2F5` | `POSSLP` | Transient fuel per throttle opening, over coolant temperature (x = `CoolantTemp`, °C) | -12→21, 32→11, 82→1 | -12→49, 32→29, 82→1 | `TransFuel_IncludeTPSTransients` |
+| `$C304` | `MAPTRG` | MAP rise that starts transient fuel | `$13` = 7.8 kPa | same | `TransFuel_CalculateIncreasingMAPTransientFuel` |
+| `$C305` | `MAPMAX` | Largest MAP rise that counts for transient fuel | `$35` = 21.7 kPa | same | `TransFuel_CalculateIncreasingMAPTransientFuel` |
+| `$C306` | `OCTAE` | MAP rise assumed at the moment the throttle opens | `$40` = 26.2 kPa | same | `CheckThrottle_AtFullThrottle` |
+| `$C307` | `AESLOP` | Transient fuel per MAP rise, over coolant temperature (x = `CoolantTemp`, °C) | -40→26, 16→16, 49→4 | -40→35, 16→11, 49→4 | `TransFuel_CalculateIncreasingMAPTransientFuel` |
+| `$C316` | `LOTTHR` | Lean-out for a closing throttle over coolant temperature (0 = none) (x = `CoolantTemp`, °C) | -7→0, -1→200, 18→224, 66→224 | -7→0, -1→200, 18→234, 66→245 | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C325` | `LOTTRG` | Throttle closing that starts the lean-out | `$15` = 0.41 V | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C326` | `LOTRG2` | Second limit of the throttle closing; between the limits the lean-out fades | `$19` = 0.49 V | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C327` | `LOTHYS` | Hysteresis of the throttle closing limits | `$03` = 0.06 V | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
 | `$C328` | `DECEL` | Deceleration, MAP falling: lean-out factor over coolant temperature (x = `CoolantTemp`, °C) | -7→1, -1→96, 18→214, 66→224 | -7→0, -1→192, 18→214, 66→245 | `TransFuel_CalculateDecreasingMAPTransientFuel` |
-| `$C337` | `DECTRG` | delta map trigger level for no incremental leanout | `$15` = 8.6 kPa | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
-| `$C338` | `DTRG2` | delta map trigger level for max leanout on decel | `$19` = 10.3 kPa | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
-| `$C339` | `DECHYS` | delta map hysteresis on trigger levels | `$04` = 1.6 kPa | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
-| `$C33B` | `LOTRPM` | No map leanout if below this RPM | `$27` = 1248 rpm | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
-| `$C33C` | `DCELTM` | O2CNTR inhibit after MAP/THR leanout is done (times 11 ms) | `$02` (2) | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C337` | `DECTRG` | MAP fall that starts the lean-out | `$15` = 8.6 kPa | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C338` | `DTRG2` | MAP fall for the full lean-out | `$19` = 10.3 kPa | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C339` | `DECHYS` | Hysteresis of the MAP fall limits | `$04` = 1.6 kPa | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C33B` | `LOTRPM` | Lowest engine speed for the lean-out from MAP | `$27` = 1248 rpm | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C33C` | `DCELTM` | Passes after the lean-out in which closed loop is held off | `$02` (2) | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
 | `$C33D` | `LC33D` | MAP rising: weight with which the filtered MAP follows, over coolant (length of the enrichment) (x = `CoolantTemp`, °C) | -1→8, 32→11 | same | `CalculatePartThrottleTransientFuel` |
 | `$C348` | `LC348` | Throttle opening: weight with which the throttle average follows, over coolant (length of the enrichment) (x = `CoolantTemp`, °C) | 38→16, 46→20 | same | `TransFuel_IncludeTPSTransients` |
-| `$C353` | `LMAPTC` | lean out time constant based on MAP (x = `CoolantTemp`, °C) | 49→58, 71→90 | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
-| `$C35A` | `LOTIME` | Leanout Time Constant based on Delta THR - uses average throttle (x = `CoolantTemp`, °C) | 49→144, 71→167 | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
+| `$C353` | `LMAPTC` | Filter weight of MAP while it falls, over coolant temperature (x = `CoolantTemp`, °C) | 49→58, 71→90 | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C35A` | `LOTIME` | Filter weight of the throttle while it closes, over coolant temperature (x = `CoolantTemp`, °C) | 49→144, 71→167 | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
 | `$C361` | `LC361` | Asynchronous fuel pulse: rpm limit (rpm high byte x 2) | `$55` (85) | same | `PTELookupLatency` |
 | `$C362` | `LC362` | Asynchronous fuel pulse: throttle change per pass that starts it | `$03` = 0.06 V | same | `PTELookupLatency` |
 | `$C363` | `LC363` | Asynchronous fuel pulse: factor over coolant temperature (x = `CoolantTemp`, °C) | -18→32, 18→6, 66→0 | same | `PTELookupLatency` |
@@ -324,9 +324,9 @@ The text says what the code does with the item, not what an old definition file 
 | `$C381` | `LC381` | Asynchronous fuel pulse: column number over throttle opening (upper four bits) (x = `TPSOverMINTHR`, V) | 0.00→16, 0.18→32, 0.35→48, 0.51→64, 0.67→80, 0.82→96, 1.31→112, 1.80→128, 2.20→144 | same | `PTELookupLatency` |
 | `$C3A4` | `LC3A4` | Asynchronous fuel pulse: row number over throttle change (upper four bits) (x = `AsyncFuel_TpsRise`) | 2→16, 3→32, 4→48, 5→64, 6→80, 7→96, 14→112, 20→128, 30→144 | same | `PTELookupLatency` |
 | `$C3C7` | `LC3C7` | Asynchronous fuel pulse: 9 x 9 map of base pulse lengths; the first three bytes are zero-row entries | `09 09 00 09 0A 0B 0C 0D 0E 0E 0E 0F 09 09 0A 0B 0C 0D 0D 0E 0F 08 09 0A` … | same | `PTELookupLatency` |
-| `$C41B` | `POSTIG` | Min AIS pulse required to trigger enrichment (steps) | `$05` = 5 steps | same | `TransFuel_StoreLeanOutFactor` |
-| `$C41C` | `AISPL2` | AISEnrichmentFactorFromCoolantTemp (x = `CoolantTemp`, °C) | 27→32, 49→15 | same | `TransFuel_StoreLeanOutFactor` |
-| `$C42B` | `AISNLC` | AISEnleanmentPWFromCoolantTemp (x = `CoolantTemp`, °C) | 127→16 | same | `TransFuel_StoreLeanOutFactor` |
+| `$C41B` | `POSTIG` | Smallest idle valve movement that adds fuel | `$05` = 5 steps | same | `TransFuel_StoreLeanOutFactor` |
+| `$C41C` | `AISPL2` | Fuel for an opening idle valve: factor over coolant temperature (x = `CoolantTemp`, °C) | 27→32, 49→15 | same | `TransFuel_StoreLeanOutFactor` |
+| `$C42B` | `AISNLC` | Fuel reduction for a closing idle valve, over coolant temperature (x = `CoolantTemp`, °C) | 127→16 | same | `TransFuel_StoreLeanOutFactor` |
 | `$C43A` | `LC43A` | Extra fuel for idle valve moves: factor over the number of steps (x = `CoolantTemp`, °C) | -121→1, -98→6 | same | `TransFuel_StoreLeanOutFactor` |
 
 <a id="sC449"></a>
@@ -335,24 +335,24 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$C449` | `O2ITIM` | O2 is inhibited for this time when switching from rich idle to closed loop idle. MP Tune definition lists it at $802C; the code reads it at $C449. | `$FF` (255) | same | `DealWithSpecialIdle_SetBasicTiming_MM` |
+| `$C449` | `O2ITIM` | Delay of closed loop after the rich idle mode | `$FF` (255) | same | `DealWithSpecialIdle_SetBasicTiming_MM` |
 | `$C44A` | `IDLDEF` | Target idle speed while basic timing is set or the coolant sensor has failed | `$7D` = 1000 rpm | same | `CalculateTargetIdleSpeed_MM` |
-| `$C44B` | `RICHSA` | Open loop enrich factor when setting mechanical basic timing | `$20` (32) | same | `DealWithSpecialIdle_SetBasicTiming_MM` |
-| `$C44C` | `RIDLST` | Open loop enrich factor when setting min throttle blade opening (actuator test #70) | `$40` (64) | same | `DealWithSpecialIdle_SetBasicTiming_MM` |
+| `$C44B` | `RICHSA` | Enrichment in the basic timing mode | `$20` (32) | same | `DealWithSpecialIdle_SetBasicTiming_MM` |
+| `$C44C` | `RIDLST` | Enrichment in the minimum idle air mode | `$40` (64) | same | `DealWithSpecialIdle_SetBasicTiming_MM` |
 | `$C44D` | `LC44D` | O2 sensor switching point: upper limit | `$19` = 0.49 V | same | `O2_UsingFeedback` |
 | `$C44E` | `LC44E` | O2 sensor switching point: lower limit | `$18` = 0.47 V | same | indexed from `$C44D` |
-| `$C44F` | `O2TLMH` | HighLimitForDelayedSwitchToClosedLoop | `$25` = 0.73 V | same | `O2_InvalidSignal_InMiddleRange` |
-| `$C450` | `O2TLML` | LowLimitForDelayedSwitchToClosedLoop | `$0F` = 0.29 V | same | `O2_InvalidSignal_InMiddleRange` |
-| `$C451` | `O2HIGH` | HighLimitForImmediateSwitchToClosedLoop $26 = 0.73v | `$26` = 0.75 V | same | `HandleO2Processing_MM`, `SCI_O2SensorVolts` … |
-| `$C452` | `O2LOW` | LowLimitForImmediateSwitchToClosedLoop | `$0F` = 0.29 V | same | `HandleO2Processing_MM`, `SCI_O2SensorVolts` … |
-| `$C453` | `O2MIDH` | HighLimitForInMiddleDetermination | `$1C` = 0.55 V | same | `O2_UsingFeedback` |
-| `$C454` | `O2MIDL` | LowLimitForInMiddleDetermination. Used for Reverting to openLoop, Setting fault21, outputting O2 level to miller tool | `$12` = 0.35 V | same | `O2_UsingFeedback` |
-| `$C455` | `O2TIME` | DelayTimeWhenGoingClosedLoop. o2 voltage must trigger timer, ie must gt O2TLMH or lt O2TLML.Each 1 is 2.8 sec, cannot exceed $7f | `$0C` = 33 s | same | `O2_InvalidSignal_InMiddleRange` |
-| `$C457` | `CLTEMP` | Temperature to start CLTIME Timer - $94 = 70degreesF | `$7A` = -6 °C | `$82` = 2 °C | `SecAirTest_CheckConditions`, `HandleO2Processing_MM` |
-| `$C458` | `CLTIME` | Leave at one - 2.8 sec (x = `CoolantTemp`, °C) | 2→15, 10→13, 19→8, 27→8, 75→4 | same | `HandleAmTimer_MM` |
-| `$C46B` | `O2LIMH` | O2 Range Of Authority MaxMultiplier=1+O2LIMH/512 (cannot be above $7f) | `$7F` (127) | same | `O2StoreFeedbackLimited` |
-| `$C46C` | `O2LIML` | O2 Range Of Authority MinMultiplier=.5+O2LIML/512 (cannot be below $80) | `$80` (128) | same | `O2StoreFeedbackLimited`, `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` |
-| `$C46D` | `BOOSTP` | Zero percent limit on lean O2CNTR if MAP gt BOOSTP and no PTE | `$FF` = 104.6 kPa | same | `O2_UsingFeedback` |
+| `$C44F` | `O2TLMH` | Delayed entry to closed loop: O2 signal above this limit | `$25` = 0.73 V | same | `O2_InvalidSignal_InMiddleRange` |
+| `$C450` | `O2TLML` | Delayed entry to closed loop: O2 signal below this limit | `$0F` = 0.29 V | same | `O2_InvalidSignal_InMiddleRange` |
+| `$C451` | `O2HIGH` | Immediate entry to closed loop: O2 signal above this limit | `$26` = 0.75 V | same | `HandleO2Processing_MM`, `SCI_O2SensorVolts` … |
+| `$C452` | `O2LOW` | Immediate entry to closed loop: O2 signal below this limit | `$0F` = 0.29 V | same | `HandleO2Processing_MM`, `SCI_O2SensorVolts` … |
+| `$C453` | `O2MIDH` | Middle range of the O2 signal: upper limit | `$1C` = 0.55 V | same | `O2_UsingFeedback` |
+| `$C454` | `O2MIDL` | Middle range of the O2 signal: lower limit | `$12` = 0.35 V | same | `O2_UsingFeedback` |
+| `$C455` | `O2TIME` | Delay of the entry to closed loop | `$0C` = 33 s | same | `O2_InvalidSignal_InMiddleRange` |
+| `$C457` | `CLTEMP` | Coolant temperature at which the closed-loop delay starts to run | `$7A` = -6 °C | `$82` = 2 °C | `SecAirTest_CheckConditions`, `HandleO2Processing_MM` |
+| `$C458` | `CLTIME` | Time to closed loop over the coolant temperature at the start (x 2.75 s) (x = `CoolantTemp`, °C) | 2→15, 10→13, 19→8, 27→8, 75→4 | same | `HandleAmTimer_MM` |
+| `$C46B` | `O2LIMH` | Upper limit of the short-term trim (signed) | `$7F` (127) | same | `O2StoreFeedbackLimited` |
+| `$C46C` | `O2LIML` | Lower limit of the short-term trim (signed) | `$80` (128) | same | `O2StoreFeedbackLimited`, `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` |
+| `$C46D` | `BOOSTP` | MAP above which, without enrichment, the trim may not go lean | `$FF` = 104.6 kPa | same | `O2_UsingFeedback` |
 | `$C46E` | `LC46E` | Reset of the short-term trim on overrun: trim limit (signed) | `$DC` (220) | same | `ClearO2SensorFeedbackCounterSigned_MM` |
 | `$C46F` | `LC46F` | Reset of the short-term trim: throttle change since the average | `$0A` (10) | same | `ClearO2SensorFeedbackCounterSigned_MM` |
 | `$C470` | `LC470` | Reset of the short-term trim: MAP within this distance of barometric pressure | `$19` = 10.3 kPa | same | `ClearO2SensorFeedbackCounterSigned_MM` |
@@ -361,32 +361,32 @@ The text says what the code does with the item, not what an old definition file 
 | `$C473` | `LC473` | Reset of the short-term trim: lowest run time | `$12` = 50 s | same | `ClearO2SensorFeedbackCounterSigned_MM` |
 | `$C474` | `LC474` | Closed-loop temperature check: coolant that must be reached | `$90` = 16 °C | same | `Set_ErrorBits_16_MM` |
 | `$C475` | `LC475` | Closed-loop temperature check: time allowed | `$DB` = 603 s | same | `Set_ErrorBits_16_MM` |
-| `$C477` | `PRIRMP` | Lower RPM Boundary - RPM/32 | `32 40 53 69 09 09 09 09 10 10 16 16 16 13 16 13 16 16 16 13 14 13 05 05` … | `2F 49 71 A8 02 05 02 05 05 0F 08 16 08 16 16 16 16 16 16 16 16 16 09 09` … | `WorkWithPrimaryRamp` |
-| `$C4A3` | `SECRMP` | Lower RPM Boundary - RPM/32 | `32 40 53 69 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 02 FE` … | `2F 49 71 A8 03 FD 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 03 FD` … | `WorkWithSecondaryRamp` |
-| `$C4CF` | `AMTEMP` | Starting Temp to select hot or cold AM timer | `$CD` = 77 °C | same | `AMTimer_EngineRunning` |
-| `$C4D0` | `AMTPSW` | AM temp inhibit time from coolant temp (x = `CoolantTemp`, °C) | 61→12, 77→22 | same | `HandleAmTimer_MM`, `AMTimer_EngineRunning` |
+| `$C477` | `PRIRMP` | First O2 loop step: cells over engine speed and MAP | `32 40 53 69 09 09 09 09 10 10 16 16 16 13 16 13 16 16 16 13 14 13 05 05` … | `2F 49 71 A8 02 05 02 05 05 0F 08 16 08 16 16 16 16 16 16 16 16 16 09 09` … | `WorkWithPrimaryRamp` |
+| `$C4A3` | `SECRMP` | Second O2 loop step (sensor long on one side): cells over engine speed and MAP | `32 40 53 69 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 02 FE` … | `2F 49 71 A8 03 FD 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 04 FC 03 FD` … | `WorkWithSecondaryRamp` |
+| `$C4CF` | `AMTEMP` | Coolant temperature at which the delay before learning starts to run | `$CD` = 77 °C | same | `AMTimer_EngineRunning` |
+| `$C4D0` | `AMTPSW` | Time to long-term learning over the coolant temperature at the start (x 2.75 s) (x = `CoolantTemp`, °C) | 61→12, 77→22 | same | `HandleAmTimer_MM`, `AMTimer_EngineRunning` |
 | `$C4DF` | `MP1` | Adaptive fuel cells: MAP limit 1 | `$59` = 36.5 kPa | same | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
 | `$C4E0` | `MP2` | Adaptive fuel cells: MAP limit 2 | `$73` = 47.2 kPa | `$77` = 48.8 kPa | indexed from `$C4DF` |
 | `$C4E1` | `MP3` | Adaptive fuel cells: MAP limit 3 | `$A0` = 65.6 kPa | `$96` = 61.5 kPa | indexed from `$C4DF` |
 | `$C4E2` | `MP4` | Adaptive fuel cells: MAP limit 4 | `$B4` = 73.8 kPa | same | indexed from `$C4DF` |
 | `$C4E3` | `MP5` | Adaptive fuel cells: MAP limit 5 | `$DC` = 90.2 kPa | `$DD` = 90.6 kPa | indexed from `$C4DF` |
-| `$C4E4` | `DLTMAP` | Map Hysteresis At Map Cell Boundaries | `$04` = 1.6 kPa | `$06` = 2.5 kPa | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
-| `$C4E5` | `R1` | RPM Cell Boundary | `$40` = 2048 rpm | same | `AdaptiveCell_SelectNotIdle` |
-| `$C4E6` | `DLTRPM` | Delta RPM at RPM Boundaries | `$03` = 96 rpm | same | `AdaptiveCell_SelectNotIdle` |
-| `$C4E7` | `IDLOFS` | RPM Delta for Idle RPM For Closed Throttle Cell | `$03` = 96 rpm | same | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
-| `$C4E8` | `HYTRPM` | Hysteresis for IDLOFS | `$16` = 704 rpm | same | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
-| `$C4E9` | `CELCHG` | Number of Bits Change Per Update Within A Cell | `$01` (1) | same | `AdaptiveMemory_UpdateCellIfRequired` |
-| `$C4EA` | `AMUPDT` | EPPs Between Cal Change Update (Open Throttle) | `$09` (9) | same | `AdaptiveMemory_UpdateCellIfRequired` |
-| `$C4EB` | `AMUPDI` | EPPs Between Cal Change Update (Closed Throttle) | `$08` (8) | same | `AdaptiveMemory_UpdateCellIfRequired` |
-| `$C4EC` | `CALTHP` | O2 Controller Deadband Limit For Updating Cells | `$09` (9) | same | `O2_UsingFeedback` |
-| `$C4ED` | `CALTHN` | O2 Controller Deadband Limit For Updating Cells | `$09` (9) | same | `O2_UsingFeedback` |
-| `$C4EE` | `MAPLIM` | No Cell Update Above This MAP | `$FF` = 104.6 kPa | same | `O2_UsingFeedback` |
-| `$C4EF` | `MAPDEC` | No Cell Update And O2CNTR Held Below This Map. Set to 0xff to disable O2 feedback. | `$21` = 13.5 kPa | `$29` = 16.8 kPa | `HandleO2Processing_MM`, `O2_UsingFeedback` |
-| `$C4F0` | `RPMLM2` | No Cell Update Above This RPM - in rpms/32 | `$5E` = 3008 rpm | same | `O2_UsingFeedback` |
-| `$C4F1` | `RPMLIM` | No Cell Update Above This RPM - in rpms/32 | `$59` = 2848 rpm | same | `O2_UsingFeedback` |
-| `$C4F2` | `PWMIN` | No Cell Update below PWMIN - this value times 4 uSec | `$0113` (275) | same | `AdaptiveMemory_UpdateCellIfRequired` |
-| `$C4F4` | `AMLIMH` | AutoCal Range Of Authority where MaxMultiplier=1+AMLIMH/512 (cannot exceed $7f) | `$7F` (127) | same | `AdaptiveMemory_UpdateCellIfRequired` |
-| `$C4F5` | `AMLIML` | AutoCal Range Of Authority where MinMultiplier=.5+AMLIML/512 (cannot be below $80) | `$80` (128) | same | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4E4` | `DLTMAP` | Adaptive cells: hysteresis of the MAP limits | `$04` = 1.6 kPa | `$06` = 2.5 kPa | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
+| `$C4E5` | `R1` | Adaptive cells: engine speed limit | `$40` = 2048 rpm | same | `AdaptiveCell_SelectNotIdle` |
+| `$C4E6` | `DLTRPM` | Adaptive cells: hysteresis of the engine speed limit | `$03` = 96 rpm | same | `AdaptiveCell_SelectNotIdle` |
+| `$C4E7` | `IDLOFS` | Idle cell: allowed speed above the target | `$03` = 96 rpm | same | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
+| `$C4E8` | `HYTRPM` | Idle cell: hysteresis | `$16` = 704 rpm | same | `AdaptiveMemory_DetermineWhichCellApplies_MM` |
+| `$C4E9` | `CELCHG` | Adaptive cells: size of one change | `$01` (1) | same | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4EA` | `AMUPDT` | Adaptive cells: crank events between changes, open throttle | `$09` (9) | same | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4EB` | `AMUPDI` | Adaptive cells: crank events between changes, closed throttle | `$08` (8) | same | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4EC` | `CALTHP` | Adaptive cells: smallest short-term trim that is learned, open throttle or moving | `$09` (9) | same | `O2_UsingFeedback` |
+| `$C4ED` | `CALTHN` | Adaptive cells: smallest short-term trim that is learned, idle | `$09` (9) | same | `O2_UsingFeedback` |
+| `$C4EE` | `MAPLIM` | Adaptive cells: no learning above this MAP | `$FF` = 104.6 kPa | same | `O2_UsingFeedback` |
+| `$C4EF` | `MAPDEC` | MAP below which learning stops and the trim is held; $FF switches O2 control off | `$21` = 13.5 kPa | `$29` = 16.8 kPa | `HandleO2Processing_MM`, `O2_UsingFeedback` |
+| `$C4F0` | `RPMLM2` | Adaptive cells: engine speed above which learning stops | `$5E` = 3008 rpm | same | `O2_UsingFeedback` |
+| `$C4F1` | `RPMLIM` | Adaptive cells: engine speed below which learning may resume | `$59` = 2848 rpm | same | `O2_UsingFeedback` |
+| `$C4F2` | `PWMIN` | Adaptive cells: shortest pulse width for learning (x 4 us) | `$0113` (275) | same | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4F4` | `AMLIMH` | Upper limit of the long-term trim (signed) | `$7F` (127) | same | `AdaptiveMemory_UpdateCellIfRequired` |
+| `$C4F5` | `AMLIML` | Lower limit of the long-term trim (signed) | `$80` (128) | same | `AdaptiveMemory_UpdateCellIfRequired` |
 | `$C4F6` | `LC4F6` | Cylinder trim ramp after a start: coolant below which it is used | `$FF` = 127 °C | same | `IncludeCylTrimWithAdaptiveCells` |
 | `$C4F7` | `LC4F7` | Cylinder trim ramp: step | `$00` (0) | same | `IncludeCylTrimWithAdaptiveCells` |
 | `$C4F8` | `LC4F8` | Cylinder trim ramp: time per step | `$3F` (63) | same | `CalculateSumOfAllFuelModifiers_MM`, `IncludeCylTrimWithAdaptiveCells` |
@@ -397,10 +397,10 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$C4F9` | `PEFMUL` | Pumping Efficiency multiplier from MAP (x = `EngineRpm_HB`, rpm) | 512→0, 672→12, 1568→16, 2592→18, 3616→20 | 608→0, 672→8, 768→18, 3616→18, 5184→29 | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C510` | `PEFTBL` | Pumping Efficiency (x = `EngineRpm_HB`, rpm) | 8160→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
-| `$C51F` | `KNNRCH` | Multiplied by total knock to calculate knock enrich factor. | `$4D` (77) | `$00` (0) | `CalculateInjectorPulsewidthForEngineRunning` |
-| `$C520` | `MAXKNR` | Maximum knock enrich factor. | `$33` (51) | `$80` (128) | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$C4F9` | `PEFMUL` | Volumetric efficiency correction over MAP (x = `EngineRpm_HB`, rpm) | 512→0, 672→12, 1568→16, 2592→18, 3616→20 | 608→0, 672→8, 768→18, 3616→18, 5184→29 | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C510` | `PEFTBL` | Volumetric efficiency correction over engine speed (x = `EngineRpm_HB`, rpm) | 8160→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
+| `$C51F` | `KNNRCH` | Knock enrichment: factor on the knock retard | `$4D` (77) | `$00` (0) | `CalculateInjectorPulsewidthForEngineRunning` |
+| `$C520` | `MAXKNR` | Knock enrichment: largest value | `$33` (51) | `$80` (128) | `CalculateInjectorPulsewidthForEngineRunning` |
 
 <a id="sC522"></a>
 
@@ -408,10 +408,10 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$C522` | `MPSHFT` | Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown is reloaded. | `$FF` = 104.6 kPa | same | `Cutout_BeginOverboostTimerCountdown`, `Cutout_BeginOverboostTimerCountdownAgain` |
-| `$C523` | `MPSHFA` | Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP minus BARO minus MPSHFT is strictly greater than this byte. | `$09` = 3.7 kPa | same | `Cutout_BeginOverboostTimerCountdown`, `Cutout_BeginOverboostTimerCountdownAgain` |
-| `$C524` | `TRNTIM` | Countdown reload value for timed overboost cut; decremented on qualifying checks. $FF is not an explicit disable in the code. | `$2E` (46) | same | `Cutout_BeginOverboostTimerCountdown`, `Cutout_BeginOverboostTimerCountdownAgain` |
-| `$C525` | `LMPSHF` | Overboost Shutoff when Wastegate problem has been detected (should not disable this) | `$4F` = 32.4 kPa | same | - |
+| `$C522` | `MPSHFT` | Fuel cut at high MAP with delay: pressure above barometric | `$FF` = 104.6 kPa | same | `Cutout_BeginOverboostTimerCountdown`, `Cutout_BeginOverboostTimerCountdownAgain` |
+| `$C523` | `MPSHFA` | Fuel cut at high MAP without delay: added to MPSHFT | `$09` = 3.7 kPa | same | `Cutout_BeginOverboostTimerCountdown`, `Cutout_BeginOverboostTimerCountdownAgain` |
+| `$C524` | `TRNTIM` | Delay of the fuel cut at high MAP | `$2E` (46) | same | `Cutout_BeginOverboostTimerCountdown`, `Cutout_BeginOverboostTimerCountdownAgain` |
+| `$C525` | `LMPSHF` | Fuel cut with a wastegate fault. Not read by the program | `$4F` = 32.4 kPa | same | - |
 | `$C527` | `DFRPM2` | Deceleration fuel cut: rpm above | `$35` = 1696 rpm | same | `Cutout_CheckMPHLimitingValues` |
 | `$C528` | `DFS20M` | Deceleration fuel cut: speed above | `$14` = 16 km/h | `$28` = 32 km/h | `Cutout_CheckMPHLimitingValues` |
 | `$C529` | `DFS20L` | Deceleration fuel cut ends: speed below | `$07` = 6 km/h | `$0A` = 8 km/h | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
@@ -420,8 +420,8 @@ The text says what the code does with the item, not what an old definition file 
 | `$C52C` | `DFSTMRH` | Deceleration fuel cut: lowest run time | `$0C` = 33 s | same | `Cutout_CheckMPHLimitingValues` |
 | `$C52D` | `DFSMPH` | Deceleration fuel cut: MAP at or below | `$A2` = 66.4 kPa | same | `Cutout_CheckMPHLimitingValues` |
 | `$C52E` | `DFSMPL` | Deceleration fuel cut ends: MAP above | `$A8` = 68.9 kPa | same | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
-| `$C52F` | `DFRPM1` | DecelFuelShutoffTurnonLimitFromCoolantTemp (x = `CoolantTemp`, °C) | -1→31, 38→28 | same | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
-| `$C53E` | `DFRPMX` | DecelFuelShutoffTurnonLimitFrom0x046f (x = `AlternatorLoadFiltered`) | 80→28, 255→31 | same | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
+| `$C52F` | `DFRPM1` | End of the deceleration fuel cut: engine speed over coolant temperature (x = `CoolantTemp`, °C) | -1→31, 38→28 | same | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
+| `$C53E` | `DFRPMX` | End of the deceleration fuel cut: engine speed over alternator load (x = `AlternatorLoadFiltered`) | 80→28, 255→31 | same | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
 | `$C549` | `LC549` | Fuel return after a cut: number of the cylinder pattern over rpm above target | 26→0, 22→1, 17→2, 13→4, 8→5 | 27→0, 22→1, 17→2, 13→4 | `CrankInterrupt_HandleCamSensorRisingEdgeA`, `CylinderCutPattern` |
 | `$C554` | `LC554` | Fuel return after a cut: number of the cylinder pattern over events since the return | 120→0, 100→1, 70→2, 43→4, 12→5 | 76→0, 64→1, 52→3, 44→4, 12→5 | `CrankInterrupt_HandleCamSensorRisingEdgeA`, `CylinderCutPattern` |
 | `$C55F` | `LC55F` | Fuel return after a cut: skip counts for each pattern number | `01 13 11 32 31 10 01 00 00 00` | same | `CrankInterrupt_HandleCamSensorRisingEdgeA`, `CylinderCutPattern` |
@@ -439,13 +439,13 @@ The text says what the code does with the item, not what an old definition file 
 | `$C574` | `RVLSPD` | Speed below which the high-load rev limit applies with a failed throttle sensor | `$02` = 2 km/h | `$00` = 0 km/h | `Cutout_CheckRevLimiters`, `Cutout_DetermineLimpModeCutoutRPM` … |
 | `$C575` | `DCLMER` | Automatic deceleration cut at idle switch: lowest run time | `$02` = 6 s | same | `DecideToUseDecelFuelCut` |
 | `$C576` | `DCLMCT` | Automatic deceleration cut at idle switch: lowest coolant temperature | `$D2` = 82 °C | same | `DecideToUseDecelFuelCut` |
-| `$C577` | `DCLRPH` | High RPM to activate decel fuel shutoff. Should be lower than shutoff RPM Off point. | `$2C` = 1408 rpm | same | `DecideToUseDecelFuelCut` |
-| `$C578` | `DCLRPL` | Low RPM to activate decel fuel shutoff. Should be lower than shutoff RPM On point. | `$0B` = 352 rpm | `$15` = 672 rpm | `DecideToUseDecelFuelCut` |
-| `$C57A` | `COMNRP` | MinimumRPMOverIdleForCutoutCalculation | `$2C` = 1408 rpm | same | `Cutout_SpeedIsBelow128Mph` |
+| `$C577` | `DCLRPH` | Closed-throttle fuel cut: engine speed on | `$2C` = 1408 rpm | same | `DecideToUseDecelFuelCut` |
+| `$C578` | `DCLRPL` | Closed-throttle fuel cut: engine speed off | `$0B` = 352 rpm | `$15` = 672 rpm | `DecideToUseDecelFuelCut` |
+| `$C57A` | `COMNRP` | Closed-throttle fuel cut: smallest speed above the target | `$2C` = 1408 rpm | same | `Cutout_SpeedIsBelow128Mph` |
 | `$C57B` | `DFRPM1` | Closed-throttle cut ends: rpm above target | `$0D` = 416 rpm | `$17` = 736 rpm | `Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn` |
 | `$C57C` | `LC57C` | Idle feedback delay after the throttle closes, low rpm | `$48` (72) | `$18` (24) | `CheckThrottle_AtIdle` |
 | `$C57D` | `DLYTM3` | Idle feedback delay after the throttle closes, rpm above DLYRPM | `$20` (32) | same | `CheckThrottle_AtIdle` |
-| `$C57E` | `DLYRPM` | Decel AIS RPM trigger (third AIS delay) | `$5E` = 3008 rpm | same | `CheckThrottle_AtIdle` |
+| `$C57E` | `DLYRPM` | Engine speed limit for the delay DLYTM3 | `$5E` = 3008 rpm | same | `CheckThrottle_AtIdle` |
 | `$C57F` | `LC57F` | A/C clutch delay after the closed-throttle cut | `$00` (0) | same | `DecideToUseDecelFuelCut` |
 
 <a id="sC580"></a>
@@ -457,10 +457,10 @@ The text says what the code does with the item, not what an old definition file 
 | `$C580` | `LC580` | Idle valve position at key-on, engine stopped | `$80` = 128 steps | same | `AisState0_EngineStopped` |
 | `$C581` | `LC581` | Idle valve: rpm below which the engine counts as cranking | `$00` = 0 rpm | same | `ControlAIS_MM`, `AisState0_EngineStopped` |
 | `$C582` | `LC582` | Idle feedback delay loaded when the engine is turned over | `$4A` (74) | `$44` (68) | `CrankFuel_ToCommonEnd` |
-| `$C583` | `AISTRT` | AIS motor startup position from engine temp (x = `CoolantTemp`, °C) | -23→150, -9→99, 18→55, 38→40 | same | `AisState1_Cranking` |
+| `$C583` | `AISTRT` | Idle valve position at the start over coolant temperature (x = `CoolantTemp`, °C) | -23→150, -9→99, 18→55, 38→40 | same | `AisState1_Cranking` |
 | `$C59A` | `TIMED2` | Target idle speed: addition over run time after a start (x = `KeyOnOrEngineRunningTime`, s) | 30→13, 61→0 | same | `CalculateTargetIdleSpeed_MM` |
-| `$C5A5` | `AISPN` | Idle Speed From Temp in park/neutral or manual trans (x = `CoolantTemp`, °C) | -18→138, -1→113, 26→105 | -18→125, -1→113, 29→105 | `CalculateTargetIdleSpeed_MM` |
-| `$C5B0` | `AISCLD` | Idle Speed From temp in Drive, auto trans only (x = `CoolantTemp`, °C) | 127→105 | -18→137, -1→125, 77→76 | `CalculateTargetIdleSpeed_MM` |
+| `$C5A5` | `AISPN` | Target idle speed over coolant temperature, P/N or manual (x 8 rpm) (x = `CoolantTemp`, °C) | -18→138, -1→113, 26→105 | -18→125, -1→113, 29→105 | `CalculateTargetIdleSpeed_MM` |
+| `$C5B0` | `AISCLD` | Target idle speed over coolant temperature, gear engaged (x 8 rpm) (x = `CoolantTemp`, °C) | 127→105 | -18→137, -1→125, 77→76 | `CalculateTargetIdleSpeed_MM` |
 | `$C5BB` | `LC5BB` | Target idle speed over intake air temperature, park or neutral, high idle (x = `ChargeTemp`, °C) | 4→119, 16→105 | same | `CalculateTargetIdleSpeed_MM` |
 | `$C5C6` | `LC5C6` | Target idle speed over intake air temperature, gear engaged, high idle (x = `ChargeTemp`, °C) | 4→119, 16→105 | same | `CalculateTargetIdleSpeed_MM` |
 | `$C5D1` | `LC5D1` | Normal (lower) idle: intake air temperature below | `$D2` = 82 °C | same | `CalculateTargetIdleSpeed_MM` |
@@ -497,9 +497,9 @@ The text says what the code does with the item, not what an old definition file 
 | `$C637` | `ACTMP` | Open throttle: coolant above which the A/C steps come from the speed curve LC6AC | `$A6` = 38 °C | same | `CalculateAisOpenThrottlePosition` |
 | `$C638` | `DLYOF1` | Open throttle: closing rate of the idle valve (main loop mask) | `$07` | same | `AisOpenThrottle_ScaleAndStore` |
 | `$C639` | `ADDAIS` | Open throttle: idle valve steps over run time after a start (x = `KeyOnOrEngineRunningTime`, s) | 702→0 | same | `CalculateAisOpenThrottlePosition` |
-| `$C64C` | `CLDPOS` | Cold OffIdle AIS Positioning, Increases instantly, decreases after DLYOFI (x = `CoolantTemp`, °C) | -29→80, -23→63, -12→55, -1→52, 27→37, 71→5 | -29→80, -23→57, -12→44, 4→28, 49→10, 71→2 | `CalculateAisOpenThrottlePosition`, `UpdateIdleRpmDelta` |
-| `$C663` | `THRPOS` | AIS Position from throttle (x = `TPSOverMINTHR`, V) | 0.04→0, 0.08→4 | same | `CalculateAisOpenThrottlePosition` |
-| `$C672` | `BARAIS` | Barometric compensation factor for AIS control (x = `EngineRpm_HB`, rpm) | 5728→38, 6400→0 | same | `ControlAIS_MM`, `StoreMAPVoltsAndCalcMAPValue` |
+| `$C64C` | `CLDPOS` | Open throttle: lowest idle valve position over coolant temperature (x = `CoolantTemp`, °C) | -29→80, -23→63, -12→55, -1→52, 27→37, 71→5 | -29→80, -23→57, -12→44, 4→28, 49→10, 71→2 | `CalculateAisOpenThrottlePosition`, `UpdateIdleRpmDelta` |
+| `$C663` | `THRPOS` | Open throttle: idle valve position over throttle opening (x = `TPSOverMINTHR`, V) | 0.04→0, 0.08→4 | same | `CalculateAisOpenThrottlePosition` |
+| `$C672` | `BARAIS` | Altitude correction of the idle valve position (x = `EngineRpm_HB`, rpm) | 5728→38, 6400→0 | same | `ControlAIS_MM`, `StoreMAPVoltsAndCalcMAPValue` |
 | `$C681` | `LC681` | Number of steps by which the throttle must be open to change the idle state, curve (x = `TPSOverMINTHR`, V) | 5.00→255 | same | `SelectAisStateA`, `SelectAisStateB` |
 | `$C690` | `LC690` | Open throttle: idle valve position over vehicle speed and rpm | 5 x 5 | 5 x 5 | `CalculateAisOpenThrottlePosition` |
 | `$C6AC` | `ACCTBL` | Open throttle: idle valve steps for the A/C over vehicle speed (x = `VehicleSpeedScaled`, km/h) | 32→26, 48→31, 80→40, 113→47 | 0→47, 48→37, 80→55, 97→72, 113→55 | `CalculateAisOpenThrottlePosition`, `AisLoadStep_BySpeed` |
@@ -551,12 +551,12 @@ The text says what the code does with the item, not what an old definition file 
 | `$C7DD` | `DANOM` | Idle air base value, high idle | `$2B` (43) | `$18` (24) | `CalculateAisPosition1`, `CalculateDecelMapReference` … |
 | `$C7DE` | `TIMEDC` | Deceleration MAP reference: addition over run time after a start (x = `KeyOnOrEngineRunningTime`, s) | 30→4, 61→0 | same | `CalculateDecelMapReference`, `CalculateAisPosition2` |
 | `$C7ED` | `TEMPDC` | Deceleration MAP reference: addition over coolant temperature (x = `CoolantTemp`, °C) | -29→80, -23→54, -12→27, 16→19, 32→11, 60→4, 79→0 | -29→80, -23→54, -12→26, 16→18, 32→9, 60→4, 79→0 | `CalculateDecelMapReference`, `CalculateAisPosition2` |
-| `$C808` | `MAPFLR` | AIS Decel Addition to control MAP vs. RPM (x = `CoolantTemp`, °C) | -97→1, -90→3 | same | `CalculateDecelMapReference` |
-| `$C81B` | `MPTEMP` | AIS Decel Temperature Term (x = `CoolantTemp`, °C) | 127→255 | same | `CalculateDecelMapReference` |
-| `$C82A` | `BARFLR` | AIS Decel Offset correction due to baro effect (x = `BaroPressure`, kPa) | 104.6→0 | same | `CalculateDecelMapReference` |
+| `$C808` | `MAPFLR` | Deceleration MAP target: addition over engine speed (x = `CoolantTemp`, °C) | -97→1, -90→3 | same | `CalculateDecelMapReference` |
+| `$C81B` | `MPTEMP` | Deceleration MAP target: factor over coolant temperature (x = `CoolantTemp`, °C) | 127→255 | same | `CalculateDecelMapReference` |
+| `$C82A` | `BARFLR` | Deceleration MAP target: barometric correction (x = `BaroPressure`, kPa) | 104.6→0 | same | `CalculateDecelMapReference` |
 | `$C839` | `DCLMIN` | Lowest MAP reference during deceleration | `$1A` = 10.7 kPa | `$1E` = 12.3 kPa | `CalculateDecelMapReference`, `CalculateAisPosition2` |
 | `$C83A` | `LC83A` | MAP below which the deceleration control is held | `$1A` = 10.7 kPa | `$1E` = 12.3 kPa | `AisLoadStep_AcOff`, `AdjustAisToDecelMapReference` |
-| `$C83B` | `DLYTIM` | Decel AIS Delay after throttle closes when moving | `$15` (21) | `$20` (32) | `CheckThrottle_AtIdle` |
+| `$C83B` | `DLYTIM` | Delay of the idle control after the throttle closes on the move | `$15` (21) | `$20` (32) | `CheckThrottle_AtIdle` |
 | `$C83C` | `LC83C` | Idle feedback delay starts to count when rpm is within this distance of the target | `$06` (6) | same | `ControlCruiseServo1_MM` |
 | `$C83D` | `LC83D` | Delay before the idle valve follows MAP during deceleration | `$10` (16) | same | `AIS_Init00DF` |
 | `$C83E` | `LC83E` | Deceleration: shortest time between valve moves, fast phase | `$15` (21) | `$10` (16) | `AdjustAisToDecelMapReference` |
@@ -575,12 +575,12 @@ The text says what the code does with the item, not what an old definition file 
 | `$C885` | `LC885` | Rolling idle: lowest valve position below the reference | `$00` = 0 steps | same | `UpdateIdleRpmDelta` |
 | `$C886` | `LC886` | Rolling idle: target offset, high idle | `$07` = 56 rpm | same | `CalculateTargetIdleSpeed_MM` |
 | `$C887` | `LC887` | Rolling idle: target offset, normal idle | `$07` = 56 rpm | `$1A` = 208 rpm | `CalculateTargetIdleSpeed_MM` |
-| `$C888` | `MPHREF` | Switch point between Decel or Idle AIS control. Note there is also a 1.5 mph hysteresis | `$07` = 6 km/h | same | `SecAirTest_CheckConditions`, `ControlCruiseServo1_MM` … |
+| `$C888` | `MPHREF` | Vehicle speed between deceleration and idle modes | `$07` = 6 km/h | same | `SecAirTest_CheckConditions`, `ControlCruiseServo1_MM` … |
 | `$C889` | `LC889` | Lowest battery voltage for moving the idle valve | `$71` = 7.1 V | same | `AisDriveRoutine` |
 | `$C88A` | `AISHLM` | Highest idle valve position | `$96` = 150 steps | same | `AisPosition_ScaleAndStore`, `AisOpenThrottle_ScaleAndStore` … |
-| `$C88B` | `CALPOS` | AIS: Position electronics thinks motor is (at idle) | `$1A` = 26 steps | same | `AisState1_Cranking`, `CalculateAisOpenThrottlePosition` … |
+| `$C88B` | `CALPOS` | Reference idle valve position at idle | `$1A` = 26 steps | same | `AisState1_Cranking`, `CalculateAisOpenThrottlePosition` … |
 | `$C88D` | `LC88D` | Reference valve position for learning, high idle | `$20` = 32 steps | same | `IdleAirLearning_ClosedThrottle` |
-| `$C88E` | `CALRAT` | AIS update rate when calibrating - rate=(CALRAT+1)*11ms (can be 0,1,3,7,f,1f,3f,7f,ff) | `$07` | same | `IdleAirLearning_ClosedThrottle` |
+| `$C88E` | `CALRAT` | Pace of the idle valve learning (loop counter mask) | `$07` | same | `IdleAirLearning_ClosedThrottle` |
 | `$C88F` | `DATHOT` | Idle air learning: lowest coolant temperature | `$CA` = 74 °C | same | `IdleAirLearning_ClosedThrottle` |
 | `$C890` | `DADRPM` | Idle air learning: largest rpm error | `$02` (2) | same | `IdleAirLearning_ClosedThrottle` |
 | `$C891` | `DCALTM` | Idle air learning: lowest run time | `$16` = 61 s | same | `IdleAirLearning_ClosedThrottle` |
@@ -815,19 +815,19 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$CAE1` | `PTUMTP` | Min temp for PTU lock | `$B9` = 57 °C | same | `PTU_CheckThrottleForLock` |
-| `$CAE2` | `PTUMSP` | Min Speed for PTU lock | `$5B` = 73 km/h | same | `PTU_CheckThrottleForLock`, `PTU_LookupPTUParam` |
+| `$CAE1` | `PTUMTP` | Lock-up: lowest coolant temperature | `$B9` = 57 °C | same | `PTU_CheckThrottleForLock` |
+| `$CAE2` | `PTUMSP` | Lock-up: lowest vehicle speed | `$5B` = 73 km/h | same | `PTU_CheckThrottleForLock`, `PTU_LookupPTUParam` |
 | `$CAE3` | `PTUCNL` | Lock-up: hold time after a release, low speed | `$5B` (91) | same | `PTU_LookupPTUParam` |
 | `$CAE4` | `PTUCNH` | Lock-up: hold time after a release, high speed | `$5B` (91) | same | `PTU_LookupPTUParam` |
-| `$CAE5` | `PTUDTP` | Min TPS for PTU unlock | `$34` = 1.02 V | same | `PTU_CheckMAPThresholdsForLock` |
+| `$CAE5` | `PTUDTP` | Lock-up: throttle value between the two MAP limits | `$34` = 1.02 V | same | `PTU_CheckMAPThresholdsForLock` |
 | `$CAE6` | `PTUMP1` | Lock-up released by a MAP fall, large throttle opening | `$E5` = 93.9 kPa | same | `PTU_CheckMAPThresholdsForLock` |
 | `$CAE7` | `LCAE7` | Lock-up released by a MAP fall, small throttle opening | `$A4` = 67.3 kPa | same | indexed from `$CAE6` |
-| `$CAE8` | `PTUMP3` | Delta MAP for PTU unlock | `$E5` = 93.9 kPa | same | `PTU_CheckThrottleForLock` |
+| `$CAE8` | `PTUMP3` | Lock-up: MAP rise that releases it | `$E5` = 93.9 kPa | same | `PTU_CheckThrottleForLock` |
 | `$CAE9` | `PTUCNI` | Lock-up: interval of the MAP change check (main loop mask) | `$07` | same | `PTU_Main` |
-| `$CAEA` | `PTUUUL` | Primary engagnement point for PTU (x = vehicle speed, km/h) | 43→4, 47→33, 72→53, 89→92, 97→138 | same | `PTU_SetPTUBits` |
-| `$CAFD` | `PTUULL` | Primary disengagnement point for PTU (x = vehicle speed, km/h) | 205→4 | same | `PTU_SetPTUBits` |
-| `$CB08` | `PTULUL` | Secondary engagnement point for PTU (x = vehicle speed, km/h) | 47→6, 50→20, 89→49, 97→128 | same | `PTU_SetPTUBits` |
-| `$CB1B` | `PTULLL` | Secondary disengagnement point for PTU (x = vehicle speed, km/h) | 205→6 | same | `PTU_SetPTUBits` |
+| `$CAEA` | `PTUUUL` | Lock-up on: upper throttle limit over speed (x = vehicle speed, km/h) | 43→4, 47→33, 72→53, 89→92, 97→138 | same | `PTU_SetPTUBits` |
+| `$CAFD` | `PTUULL` | Lock-up on: lower throttle limit over speed (x = vehicle speed, km/h) | 205→4 | same | `PTU_SetPTUBits` |
+| `$CB08` | `PTULUL` | Lock-up off: upper throttle limit over speed (x = vehicle speed, km/h) | 47→6, 50→20, 89→49, 97→128 | same | `PTU_SetPTUBits` |
+| `$CB1B` | `PTULLL` | Lock-up off: lower throttle limit over speed (x = vehicle speed, km/h) | 205→6 | same | `PTU_SetPTUBits` |
 
 <a id="sCB26"></a>
 
@@ -864,22 +864,22 @@ The text says what the code does with the item, not what an old definition file 
 | `$CB43` | `LCB43` | EGR: events from which the EGR spark correction is active | `$08` (8) | same | `ExhGasRecirc_MM` |
 | `$CB44` | `LCB44` | EGR monitor: lowest run time | `$26` = 105 s | `$2F` = 129 s | `MonitorEgrFlow` |
 | `$CB45` | `LCB45` | EGR monitor: lowest vacuum | `$31` = 20.1 kPa | same | `MonitorEgrFlow` |
-| `$CB46` | `EGR18` | EGR flow monitor (MonitorEgrFlow), first phase: MAP window low limit (high limit at $CB47). MP Tune long name: ExhGasRecircConstLoLimit18. | `$7D` = 51.3 kPa | `$71` = 46.3 kPa | `MonitorEgrFlow` |
+| `$CB46` | `EGR18` | EGR monitor, first phase: MAP, lower limit (upper in $CB47) | `$7D` = 51.3 kPa | `$71` = 46.3 kPa | `MonitorEgrFlow` |
 | `$CB47` | `LCB47` | EGR monitor, first phase: MAP, high limit | `$99` = 62.8 kPa | `$96` = 61.5 kPa | indexed from `$CB46` |
-| `$CB48` | `EGR15` | EGR flow monitor, first phase: engine rpm window low limit (high limit at $CB49). | `$44` = 2176 rpm | `$3D` = 1952 rpm | `MonitorEgrFlow` |
+| `$CB48` | `EGR15` | EGR monitor, first phase: engine speed, lower limit (upper in $CB49) | `$44` = 2176 rpm | `$3D` = 1952 rpm | `MonitorEgrFlow` |
 | `$CB49` | `LCB49` | EGR monitor, first phase: rpm, high limit | `$57` = 2784 rpm | `$4B` = 2400 rpm | indexed from `$CB48` |
-| `$CB4A` | `EGR9` | EGR flow monitor, first phase: throttle above MINTHR, window low limit (high limit at $CB4B). MP Tune long name: ExhGasRecircConstFromTimeEngRunning9. | `$03` = 0.06 V | same | `MonitorEgrFlow` |
+| `$CB4A` | `EGR9` | EGR monitor, first phase: throttle, lower limit (upper in $CB4B) | `$03` = 0.06 V | same | `MonitorEgrFlow` |
 | `$CB4B` | `LCB4B` | EGR monitor, first phase: throttle, high limit | `$4B` = 1.47 V | `$3F` = 1.24 V | indexed from `$CB4A` |
 | `$CB4C` | `LCB4C` | EGR monitor: number of samples with EGR on | `$0044` (68) | `$004C` (76) | `MonitorEgrFlow` |
 | `$CB4E` | `LCB4E` | EGR monitor: highest short-term trim at the start | `$35` (53) | `$29` (41) | `MonitorEgrFlow` |
 | `$CB4F` | `LCB4F` | EGR monitor: filter weight of the trim | `$0A` = 4 % | same | `MonitorEgrFlow`, `EgrMon_Accumulate` |
-| `$CB50` | `EGR16` | EGR flow monitor, second phase (EGR switched): MAP window low limit. | `$74` = 47.6 kPa | `$59` = 36.5 kPa | `EgrMon_Accumulate` |
-| `$CB51` | `EGR16A` | EGR flow monitor, second phase: MAP window high limit. | `$9D` = 64.4 kPa | `$96` = 61.5 kPa | indexed from `$CB50` |
-| `$CB52` | `EGR17A` | EGR flow monitor, second phase: engine rpm window low limit. MP Tune long name: ExhGasRecircConstHiLimit17a. | `$40` = 2048 rpm | `$3C` = 1920 rpm | `EgrMon_Accumulate` |
-| `$CB53` | `EGR19` | EGR flow monitor, second phase: engine rpm window high limit. MP Tune long name: ExhGasRecircConstLoLimit19. | `$58` = 2816 rpm | `$4D` = 2464 rpm | indexed from `$CB52` |
-| `$CB54` | `EGR19A` | EGR flow monitor, second phase: throttle above MINTHR, window low limit. MP Tune long name: ExhGasRecircConstHiLimit19a. | `$03` = 0.06 V | same | `EgrMon_Accumulate` |
-| `$CB55` | `EGR6` | EGR flow monitor, second phase: throttle above MINTHR, window high limit. MP Tune long name: ExhGasRecircConst6. | `$4B` = 1.47 V | `$3F` = 1.24 V | indexed from `$CB54` |
-| `$CB56` | `EGR15A` | EGR flow monitor: samples (EgrMonSampleCount, word) before the result is judged. MP Tune long name: ExhGasRecircConstFromRPMHiLimit15a. | `$0070` (112) | `$0099` (153) | `EgrMon_Accumulate` |
+| `$CB50` | `EGR16` | EGR monitor, second phase: MAP, lower limit | `$74` = 47.6 kPa | `$59` = 36.5 kPa | `EgrMon_Accumulate` |
+| `$CB51` | `EGR16A` | EGR monitor, second phase: MAP, upper limit | `$9D` = 64.4 kPa | `$96` = 61.5 kPa | indexed from `$CB50` |
+| `$CB52` | `EGR17A` | EGR monitor, second phase: engine speed, lower limit | `$40` = 2048 rpm | `$3C` = 1920 rpm | `EgrMon_Accumulate` |
+| `$CB53` | `EGR19` | EGR monitor, second phase: engine speed, upper limit | `$58` = 2816 rpm | `$4D` = 2464 rpm | indexed from `$CB52` |
+| `$CB54` | `EGR19A` | EGR monitor, second phase: throttle, lower limit | `$03` = 0.06 V | same | `EgrMon_Accumulate` |
+| `$CB55` | `EGR6` | EGR monitor, second phase: throttle, upper limit | `$4B` = 1.47 V | `$3F` = 1.24 V | indexed from `$CB54` |
+| `$CB56` | `EGR15A` | EGR monitor: samples before the result is evaluated | `$0070` (112) | `$0099` (153) | `EgrMon_Accumulate` |
 
 <a id="sCB58"></a>
 
@@ -887,7 +887,7 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$CB58` | `SCRMP1` | Subtracted from the O2 toggle time in the secondary ramp (WorkWithSecondaryRamp). MP Tune definition lists it at $CB57; the code reads it at $CB58. | `$02` (2) | same | `WorkWithSecondaryRamp` |
+| `$CB58` | `SCRMP1` | Second O2 loop step: subtracted from the time on one side | `$02` (2) | same | `WorkWithSecondaryRamp` |
 
 <a id="sCB59"></a>
 
@@ -1288,13 +1288,13 @@ The text says what the code does with the item, not what an old definition file 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
 | `$CEEB` | `MAPHI` | MAP coordinate of the fuel and spark tables (x = `MapValue`, kPa) | 13.1→0, 45.9→128, 98.4→255 | same | `CalculateInjectorPulsewidthForEngineRunning` |
-| `$CEFE` | `MAPWOT` | Output is used as the input to the WOT Enrich 3D table (x = `MapValue`, kPa) | 52.5→0, 98.4→224, 104.6→255 | same | `CalculatePartThrottleEnrichmentAndLatency_MM`, `LookupNormalAdvance` |
-| `$CF11` | `MAPPTE` | Output is used as the input to the PTE Enrich 3D table (x = `MapValue`, kPa) | 45.9→0, 98.4→255 | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
-| `$CF24` | `MAPHIP` | HiMAP3DInputModifierFromMAPPart (x = `MapValue`, kPa) | 20.1→0, 98.8→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
-| `$CF37` | `MAPHII` | HiMAP3DInputModifierFromMAPIdle (x = `MapValue`, kPa) | 20.1→0, 72.6→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
+| `$CEFE` | `MAPWOT` | MAP coordinate for the full-throttle tables (x = `MapValue`, kPa) | 52.5→0, 98.4→224, 104.6→255 | same | `CalculatePartThrottleEnrichmentAndLatency_MM`, `LookupNormalAdvance` |
+| `$CF11` | `MAPPTE` | MAP coordinate for the part-throttle enrichment map (x = `MapValue`, kPa) | 45.9→0, 98.4→255 | same | `CalculatePartThrottleEnrichmentAndLatency_MM` |
+| `$CF24` | `MAPHIP` | MAP coordinate for the cold fuel map, off idle (x = `MapValue`, kPa) | 20.1→0, 98.8→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
+| `$CF37` | `MAPHII` | MAP coordinate for the cold fuel map, idle (x = `MapValue`, kPa) | 20.1→0, 72.6→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
 | `$CF4A` | `MAPMOD` | MAP coordinate of the coolant spark table BASADV (x = `MapValue`, kPa) | 26.7→0, 66.4→192, 93.1→255 | same | `CalculateSparkAdvance_MM` |
-| `$CF5D` | `RPMSCL` | Output is used as the input to the 3D tables | 22→0, 28→32, 47→64, 78→128, 123→176, 218→255 | 17→0, 26→48, 47→80, 63→112, 203→255 | `RescaleEngineRPM_MM` |
-| `$CF80` | `TIMESC` | Output is used as the input to the 3D tables (x = `TimeEngineRunningAlt`, s) | 0→0, 17→64, 113→160, 239→224, 702→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
+| `$CF5D` | `RPMSCL` | Engine speed coordinate for the 3D maps | 22→0, 28→32, 47→64, 78→128, 123→176, 218→255 | 17→0, 26→48, 47→80, 63→112, 203→255 | `RescaleEngineRPM_MM` |
+| `$CF80` | `TIMESC` | Time coordinate for the warm-up map CURV3D (x = `AfterStartEnrichmentTime`, s) | 0→0, 17→64, 113→160, 239→224, 702→255 | same | `CalculateSumOfAllFuelModifiers_MM` |
 | `$CFB9` | `RPMPOS` | Rpm coordinate of the open-throttle idle valve table and the driveline shock tables (x = `EngineRpm_HB`, rpm) | 512→0, 1472→63, 1984→127, 2976→191, 4000→255 | same | `CalculateAisOpenThrottlePosition`, `CheckConditionsForDeltaRPMRetard` |
 | `$CFCC` | `MPHPOS` | Vehicle speed coordinate of the open-throttle idle valve table (x = `EngineRpm_HB`, rpm) | 0→0, 96→64, 544→255 | same | `CalculateAisOpenThrottlePosition` |
 | `$CFDF` | `RPMTHS` | Rpm coordinate of the alternator load table LC7AF (x = `EngineRpm_HB`, rpm) | 800→0, 1472→255 | 608→0, 800→128, 992→192, 1504→255 | `ControlAIS_MM` |

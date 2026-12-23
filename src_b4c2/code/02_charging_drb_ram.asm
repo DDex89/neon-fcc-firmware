@@ -48,10 +48,10 @@ L1350:
         bne     TurnAlternatorOff
 L135A:
         brclr   <BitFlags72,#$10,L1379               ; low charging test: field forced off for a comparison
-        ldaa    >O2AdvanceIncrement
+        ldaa    >AlternatorPrevBatteryReading
         bne     L136A
         ldaa    $32,x
-        staa    >O2AdvanceIncrement
+        staa    >AlternatorPrevBatteryReading
 L1368:
         bra     TurnAlternatorOff
 
@@ -63,7 +63,7 @@ L136A:
         bset    <BitFlags72,#$20                     ; low charging test: alternator works, test ended
         bclr    <BitFlags72,#$10                     ; low charging test: field forced off for a comparison
 L1379:
-        clr     >O2AdvanceIncrement
+        clr     >AlternatorPrevBatteryReading
         ldaa    $32,x
         suba    <TargetBatteryVolts
         bne     L1389

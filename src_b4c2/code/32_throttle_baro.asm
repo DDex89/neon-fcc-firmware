@@ -184,7 +184,7 @@ LE5F9:
         orab    #$40
 LE611:
         ldaa    <MapValue
-        suba    >OCTAE_FakeDeltaMapIncrease          ; OCTAE: Fake Delta Map Increase. AVMAP is set to (MAP-OCTAE) any time throttle
+        suba    >OCTAE_FakeDeltaMapIncrease          ; OCTAE: MAP rise assumed at the moment the throttle opens
         bcc     LE61A
         ldaa    #$06
 LE61A:
@@ -208,15 +208,15 @@ CheckThrottle_AtIdle:
         brset   <BitFlags67,#$04,LE634               ; no A/C request
         bset    <BitFlags68,#$20                     ; throttle has just closed
 LE634:
-        ldx     #DLYTIM_AisDelayAfterThrottleClosesWhenMoving ; DLYTIM: Decel AIS Delay after throttle closes when moving
+        ldx     #DLYTIM_AisDelayAfterThrottleClosesWhenMoving ; DLYTIM: Delay of the idle control after the throttle closes on the move
         stab    <Temp0
         ldaa    <VehicleSpeedScaled
-        cmpa    >MPHREF_SwitchPointForDecelIdleAisControl ; MPHREF: Switch point between Decel or Idle AIS control. Note there is also a 1
+        cmpa    >MPHREF_SwitchPointForDecelIdleAisControl ; MPHREF: Vehicle speed between deceleration and idle modes
         bhi     CheckThrottle_VehicleSpeedStillAboveDecelIdle
         ldx     #$C57C                               ; Idle feedback delay after the throttle closes, low rpm
         ldaa    >DLYTM3_AisDelayAfterThrottleClosesWhenRpmAbove_DLYRPM ; DLYTM3: Idle feedback delay after the throttle closes, rpm above DLYRPM
         ldab    <EngineRpm_HB
-        cmpb    >DLYRPM_RpmTriggerForAisDelay        ; DLYRPM: Decel AIS RPM trigger (third AIS delay)
+        cmpb    >DLYRPM_RpmTriggerForAisDelay        ; DLYRPM: Engine speed limit for the delay DLYTM3
         bcc     LE64F
 
 ;---------------------------------------------------------------------------------------------------
@@ -392,7 +392,7 @@ DebounceAcAndPowerSteeringSwitches_SM:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$40
         beq     LE795
-        ldaa    >AcPressureVolts
+        ldaa    >AcPressureVolts_NeverWritten
         brset   <b58_IPL1,#$04,LE782
         brclr   <BitFlags6D,#$08,LE782
         brset   <BitFlags6a,#$10,LE782
@@ -595,7 +595,7 @@ LE8A0:
         ldaa    <MapVolts
         psha
         bsr     ConvertMAPVoltsToValue               ; MAP transfer function: A = (A x $F4 + $15DC) / 256, saturating at $FF.
-        staa    >Temp0_X
+        staa    >BaroReadMapValue
         pula
         tab
         adda    >MAPOffsetForBaroRead                ; Barometric pressure, engine stopped: largest change of MAP during the reading

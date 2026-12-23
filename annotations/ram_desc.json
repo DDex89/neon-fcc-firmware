@@ -1,0 +1,3077 @@
+{
+"0000": {
+"unit": "mask",
+"en": "Cause of the last unexpected interrupt, see architecture.md",
+"ru": "Причина последнего непредвиденного прерывания, см. architecture.md"
+},
+"0001": {
+"unit": "n",
+"en": "Stack word saved by the trap, high byte",
+"ru": "Слово стека, сохранённое ловушкой, старший байт"
+},
+"0002": {
+"unit": "n",
+"en": "Same, low byte",
+"ru": "То же, младший байт"
+},
+"0003": {
+"unit": "n16",
+"en": "Warm-start marker $AAA5 while running; sum of the retained RAM after key-off",
+"ru": "Маркер тёплого старта $AAA5 при работе; сумма сохраняемого ОЗУ после выключения"
+},
+"0004": {
+"unit": "n",
+"en": "Low byte of `RetainedRamSum_HB`",
+"ru": "Младший байт `RetainedRamSum_HB`"
+},
+"0005": {
+"unit": "tps",
+"en": "Lowest throttle voltage seen, the closed-throttle reference (MINTHR)",
+"ru": "Наименьшее напряжение ДПДЗ, опорная точка закрытого дросселя (MINTHR)"
+},
+"0006": {
+"unit": "adc",
+"en": "Average knock sensor level, 16 bit, retained",
+"ru": "Средний уровень датчика детонации, 16 бит, сохраняется"
+},
+"0008": {
+"unit": "n",
+"en": "Learned idle air value (DACAL), retained",
+"ru": "Выученное значение воздуха холостого хода (DACAL), сохраняется"
+},
+"0009": {
+"unit": "steps",
+"en": "Present idle valve position",
+"ru": "Текущее положение РХХ"
+},
+"000A": {
+"unit": "mask",
+"en": "Gear, A/C and power steering state, see the bits",
+"ru": "Передача, кондиционер и ГУР, см. биты"
+},
+"000B": {
+"unit": "V",
+"en": "Filtered ASD output voltage, compared with the limits of the high-voltage check",
+"ru": "Сглаженное напряжение за реле ASD для проверки на завышенное напряжение"
+},
+"000C": {
+"unit": "n",
+"en": "Speed sensor pulses while the ASD voltage was high",
+"ru": "Импульсы датчика скорости при завышенном напряжении ASD"
+},
+"000D": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 0, signed; retained",
+"ru": "Долговременная коррекция ячейки 0, со знаком; сохраняется"
+},
+"000E": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 1, signed; retained",
+"ru": "Долговременная коррекция ячейки 1, со знаком; сохраняется"
+},
+"000F": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 2, signed; retained",
+"ru": "Долговременная коррекция ячейки 2, со знаком; сохраняется"
+},
+"0010": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 3, signed; retained",
+"ru": "Долговременная коррекция ячейки 3, со знаком; сохраняется"
+},
+"0011": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 4, signed; retained",
+"ru": "Долговременная коррекция ячейки 4, со знаком; сохраняется"
+},
+"0012": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 5, signed; retained",
+"ru": "Долговременная коррекция ячейки 5, со знаком; сохраняется"
+},
+"0013": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 6, signed; retained",
+"ru": "Долговременная коррекция ячейки 6, со знаком; сохраняется"
+},
+"0014": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 7, signed; retained",
+"ru": "Долговременная коррекция ячейки 7, со знаком; сохраняется"
+},
+"0015": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 8, signed; retained",
+"ru": "Долговременная коррекция ячейки 8, со знаком; сохраняется"
+},
+"0016": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 9, signed; retained",
+"ru": "Долговременная коррекция ячейки 9, со знаком; сохраняется"
+},
+"0017": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 10, signed; retained",
+"ru": "Долговременная коррекция ячейки 10, со знаком; сохраняется"
+},
+"0018": {
+"unit": "n",
+"en": "Long-term trim of adaptive cell 11, signed; retained",
+"ru": "Долговременная коррекция ячейки 11, со знаком; сохраняется"
+},
+"0019": {
+"unit": "n",
+"en": "Long-term trim of the idle cell, signed",
+"ru": "Долговременная коррекция ячейки холостого хода, со знаком"
+},
+"001A": {
+"unit": "n",
+"en": "Last byte of the adaptive memory",
+"ru": "Последний байт адаптивной памяти"
+},
+"001B": {
+"unit": "n",
+"en": "Stored fault 1: descriptor offset (newest)",
+"ru": "Сохранённая ошибка 1: смещение описателя (самая новая)"
+},
+"001C": {
+"unit": "n",
+"en": "Stored fault 2: descriptor offset",
+"ru": "Сохранённая ошибка 2: смещение описателя"
+},
+"001D": {
+"unit": "n",
+"en": "Stored fault 3: descriptor offset",
+"ru": "Сохранённая ошибка 3: смещение описателя"
+},
+"001E": {
+"unit": "n",
+"en": "Stored fault 4: descriptor offset",
+"ru": "Сохранённая ошибка 4: смещение описателя"
+},
+"001F": {
+"unit": "n",
+"en": "Stored fault 5: descriptor offset",
+"ru": "Сохранённая ошибка 5: смещение описателя"
+},
+"0020": {
+"unit": "n",
+"en": "Stored fault 6: descriptor offset",
+"ru": "Сохранённая ошибка 6: смещение описателя"
+},
+"0021": {
+"unit": "n",
+"en": "Stored fault 7: descriptor offset",
+"ru": "Сохранённая ошибка 7: смещение описателя"
+},
+"0022": {
+"unit": "n",
+"en": "Stored fault 8: descriptor offset",
+"ru": "Сохранённая ошибка 8: смещение описателя"
+},
+"0023": {
+"unit": "n",
+"en": "Warm-ups since the last fault, first counter",
+"ru": "Прогревы после последней ошибки, первый счётчик"
+},
+"0024": {
+"unit": "n",
+"en": "Same, second counter",
+"ru": "То же, второй счётчик"
+},
+"0025": {
+"unit": "n",
+"en": "Same, third counter",
+"ru": "То же, третий счётчик"
+},
+"0026": {
+"unit": "n",
+"en": "Pulse width trim of cylinder 2, signed",
+"ru": "Коррекция длительности впрыска цилиндра 2, со знаком"
+},
+"0027": {
+"unit": "n",
+"en": "Pulse width trim of cylinder 1, signed",
+"ru": "Коррекция длительности впрыска цилиндра 1, со знаком"
+},
+"0028": {
+"unit": "n",
+"en": "Pulse width trim of cylinder 3, signed",
+"ru": "Коррекция длительности впрыска цилиндра 3, со знаком"
+},
+"0029": {
+"unit": "mask",
+"en": "State of the cylinder trim learning",
+"ru": "Состояние обучения коррекций по цилиндрам"
+},
+"002E": {
+"unit": "n16",
+"en": "Speed sensor pulses for the odometer, 16 bit",
+"ru": "Импульсы датчика скорости для одометра, 16 бит"
+},
+"0030": {
+"unit": "n",
+"en": "Share of the adaptive spark retard in use (0 none, $FF full)",
+"ru": "Доля адаптивного уменьшения угла (0 нет, $FF полная)"
+},
+"0031": {
+"unit": "n",
+"en": "Phase of the idle valve motor (0-3)",
+"ru": "Фаза мотора РХХ (0-3)"
+},
+"0032": {
+"unit": "n",
+"en": "Learned battery voltage correction, signed",
+"ru": "Выученная поправка напряжения батареи, со знаком"
+},
+"0033": {
+"unit": "map",
+"en": "Barometric pressure",
+"ru": "Атмосферное давление"
+},
+"0034": {
+"unit": "n",
+"en": "State of the idle valve control, low nibble",
+"ru": "Состояние регулятора холостого хода, младший полубайт"
+},
+"0035": {
+"unit": "n",
+"en": "Warm-up cycles without an emission fault (OBD-II)",
+"ru": "Циклы прогрева без ошибки по выбросам (OBD-II)"
+},
+"0036": {
+"unit": "mask",
+"en": "Rev limiter and retained flags, see the bits",
+"ru": "Флаги ограничителя оборотов и сохраняемые флаги, см. биты"
+},
+"0037": {
+"unit": "mask",
+"en": "Purge and cylinder trim phase flags, see the bits",
+"ru": "Флаги фаз продувки и коррекций по цилиндрам, см. биты"
+},
+"0038": {
+"unit": "t275",
+"en": "Run time of the present start, stops at $FF",
+"ru": "Время работы после этого пуска, останавливается на $FF"
+},
+"0039": {
+"unit": "n",
+"en": "Step of the first injections after synchronisation",
+"ru": "Шаг первых впрысков после синхронизации"
+},
+"003A": {
+"unit": "mask",
+"en": "Output bits sent to the driver chip, set = off",
+"ru": "Биты выходов для микросхемы драйверов, 1 = выключено"
+},
+"003B": {
+"unit": "mask",
+"en": "Output byte sent last time",
+"ru": "Байт выходов, отправленный в прошлый раз"
+},
+"003C": {
+"unit": "mask",
+"en": "Outputs whose feedback did not match",
+"ru": "Выходы, у которых не совпала обратная связь"
+},
+"003D": {
+"unit": "mask",
+"en": "Cruise control state",
+"ru": "Состояние круиз-контроля"
+},
+"003E": {
+"unit": "mask",
+"en": "Bits 0-3 cruise flags; bits 4-7 step 0-10 of the 118 ms calculation cycle",
+"ru": "Биты 0-3 флаги круиза; биты 4-7 шаг 0-10 цикла расчёта 118 мс"
+},
+"003F": {
+"unit": "n",
+"en": "Number of the check that switched the cruise control off last, in both nibbles",
+"ru": "Номер проверки, которая последней выключила круиз, в обоих полубайтах"
+},
+"0040": {
+"unit": "n",
+"en": "Debounce of the cruise switch reading, bits 6-7",
+"ru": "Антидребезг кнопок круиза, биты 6-7"
+},
+"0041": {
+"unit": "mask",
+"en": "Cruise buttons after debouncing",
+"ru": "Кнопки круиза после антидребезга"
+},
+"0042": {
+"unit": "n",
+"en": "Time of the learning observation after a speed was set",
+"ru": "Время наблюдения для обучения после установки скорости"
+},
+"0043": {
+"unit": "n",
+"en": "Half timer overflows since the last speed pulse",
+"ru": "Половинные переполнения таймера после последнего импульса скорости"
+},
+"0044": {
+"unit": "n16",
+"en": "Timer value of the previous speed pulse",
+"ru": "Время предыдущего импульса скорости по таймеру"
+},
+"0046": {
+"unit": "n",
+"en": "Overflow count for the period of the speed pulses",
+"ru": "Число переполнений за период импульсов скорости"
+},
+"0047": {
+"unit": "n16",
+"en": "Period of the speed pulses, timer ticks",
+"ru": "Период импульсов скорости, такты таймера"
+},
+"0049": {
+"unit": "mph16",
+"en": "Vehicle speed, 16 bit",
+"ru": "Скорость автомобиля, 16 бит"
+},
+"004A": {
+"unit": "n",
+"en": "Low byte of the vehicle speed",
+"ru": "Младший байт скорости"
+},
+"004B": {
+"unit": "mphS",
+"en": "Vehicle speed",
+"ru": "Скорость автомобиля"
+},
+"004C": {
+"unit": "n",
+"en": "Time that the set/coast button is held, passes",
+"ru": "Время удержания кнопки «set/накат», проходы"
+},
+"004D": {
+"unit": "n",
+"en": "Time that the resume/accelerate button is held, passes",
+"ru": "Время удержания кнопки «resume/разгон», проходы"
+},
+"004E": {
+"unit": "mphS",
+"en": "Cruise set speed",
+"ru": "Заданная скорость круиза"
+},
+"004F": {
+"unit": "mphS",
+"en": "Moving target speed while accelerating or resuming",
+"ru": "Плавно меняющаяся целевая скорость при разгоне и возобновлении"
+},
+"0050": {
+"unit": "n",
+"en": "Filtered change of speed per 118 ms, signed",
+"ru": "Сглаженное изменение скорости за 118 мс, со знаком"
+},
+"0051": {
+"unit": "n",
+"en": "Part of the servo command that was too small for a pulse, signed",
+"ru": "Остаток команды сервоприводу, которого не хватило на импульс, со знаком"
+},
+"0052": {
+"unit": "n",
+"en": "Servo pulse: passes left in bits 0-6, bit 7 = vent, clear = vacuum",
+"ru": "Импульс сервопривода: биты 0-6 оставшиеся проходы, бит 7 = сброс, 0 = вакуум"
+},
+"0053": {
+"unit": "n",
+"en": "Largest speed error after the speed was set, signed; used for learning",
+"ru": "Наибольшая ошибка скорости после установки, со знаком; для обучения"
+},
+"0054": {
+"unit": "n",
+"en": "Offset of the first maturing fault",
+"ru": "Смещение первой созревающей ошибки"
+},
+"0055": {
+"unit": "n",
+"en": "Offset of the second maturing fault",
+"ru": "Смещение второй созревающей ошибки"
+},
+"0056": {
+"unit": "n",
+"en": "Time counter of the first maturing fault",
+"ru": "Счётчик времени первой созревающей ошибки"
+},
+"0057": {
+"unit": "n",
+"en": "Time counter of the second maturing fault",
+"ru": "Счётчик времени второй созревающей ошибки"
+},
+"0058": {
+"unit": "mask",
+"en": "Active sensor faults, group 1",
+"ru": "Активные ошибки датчиков, группа 1"
+},
+"0059": {
+"unit": "mask",
+"en": "Active output faults, group 2",
+"ru": "Активные ошибки выходов, группа 2"
+},
+"005A": {
+"unit": "mask",
+"en": "Active faults, group 3",
+"ru": "Активные ошибки, группа 3"
+},
+"005B": {
+"unit": "mask",
+"en": "Fault requests from the crank interrupt, stored by the main loop",
+"ru": "Запросы ошибок из прерывания коленвала, их записывает главный цикл"
+},
+"005C": {
+"unit": "n",
+"en": "Time until an inactive fault bit is cleared",
+"ru": "Время до сброса бита неактивной ошибки"
+},
+"005D": {
+"unit": "n",
+"en": "Timer overflows in the last crank event period; not 0 = very slow",
+"ru": "Переполнения таймера за последний период событий коленвала; не 0 = очень медленно"
+},
+"005E": {
+"unit": "n16",
+"en": "Time between two crank events (180 degrees of crank), timer ticks of 2 us",
+"ru": "Время между событиями коленвала (180 градусов), такты по 2 мкс"
+},
+"0060": {
+"unit": "n",
+"en": "Half overflows since the last crank event; the stall detector",
+"ru": "Половинные переполнения после последнего события коленвала; по ним определяется остановка"
+},
+"0061": {
+"unit": "n16",
+"en": "Timer value of the last crank event",
+"ru": "Время последнего события коленвала по таймеру"
+},
+"0062": {
+"unit": "n",
+"en": "Low byte of `LastCrankEventTime_HB`",
+"ru": "Младший байт `LastCrankEventTime_HB`"
+},
+"0063": {
+"unit": "n16",
+"en": "Timer value of the event before, for the coil start",
+"ru": "Время предыдущего события, для начала накопления"
+},
+"0065": {
+"unit": "mask",
+"en": "O2 loop and throttle state",
+"ru": "Состояние лямбда-регулирования и дросселя"
+},
+"0066": {
+"unit": "mask",
+"en": "Injection and closed-loop flags",
+"ru": "Флаги впрыска и обратной связи"
+},
+"0067": {
+"unit": "mask",
+"en": "Barometer, A/C and gear flags",
+"ru": "Флаги барометра, кондиционера и передачи"
+},
+"0068": {
+"unit": "mask",
+"en": "Sensor check flags",
+"ru": "Флаги проверок датчиков"
+},
+"0069": {
+"unit": "mask",
+"en": "Fuel cut-off and lock-up flags",
+"ru": "Флаги отсечки топлива и блокировки"
+},
+"006A": {
+"unit": "mask",
+"en": "Deceleration and fuel cut flags",
+"ru": "Флаги торможения двигателем и отсечки"
+},
+"006B": {
+"unit": "mask",
+"en": "Break-in mode and speed sensor flags",
+"ru": "Флаги заводского режима и датчика скорости"
+},
+"006C": {
+"unit": "mask",
+"en": "Check and test flags",
+"ru": "Флаги проверок и тестов"
+},
+"006D": {
+"unit": "mask",
+"en": "Idle valve, lamp and SPI flags",
+"ru": "Флаги РХХ, ламп и SPI"
+},
+"006E": {
+"unit": "mask",
+"en": "Secondary air and downstream O2 flags",
+"ru": "Флаги вторичного воздуха и заднего датчика O2"
+},
+"006F": {
+"unit": "mask",
+"en": "Knock and monitor flags",
+"ru": "Флаги детонации и мониторов"
+},
+"0070": {
+"unit": "mask",
+"en": "Retard phase, enrichment and charging fault flags",
+"ru": "Флаги фазы уменьшения угла, обогащения и ошибок зарядки"
+},
+"0071": {
+"unit": "mask",
+"en": "Engine state: bit 7 not running, bit 4 start fuel, bit 1 synchronisation lost",
+"ru": "Состояние двигателя: бит 7 не работает, бит 4 пусковое топливо, бит 1 потеря синхронизации"
+},
+"0072": {
+"unit": "mask",
+"en": "EEPROM write, alternator and scan tool flags",
+"ru": "Флаги записи EEPROM, генератора и сканера"
+},
+"0073": {
+"unit": "mask",
+"en": "Speed sensor and CCD flags",
+"ru": "Флаги датчика скорости и CCD"
+},
+"0074": {
+"unit": "mask",
+"en": "Cylinder phase",
+"ru": "Фаза цилиндров"
+},
+"0075": {
+"unit": "mask",
+"en": "Crank tooth counter and synchronisation",
+"ru": "Счётчик зубьев коленвала и синхронизация"
+},
+"0076": {
+"unit": "mask",
+"en": "Idle speed control flags",
+"ru": "Флаги регулятора оборотов холостого хода"
+},
+"0077": {
+"unit": "mask",
+"en": "Idle speed-up and miscellaneous flags",
+"ru": "Флаги повышения холостых оборотов и прочие"
+},
+"0078": {
+"unit": "rpm16",
+"en": "Target idle speed, 16 bit",
+"ru": "Целевые обороты холостого хода, 16 бит"
+},
+"0079": {
+"unit": "n",
+"en": "Low byte of `TargetIdleSpeedHB`",
+"ru": "Младший байт `TargetIdleSpeedHB`"
+},
+"007A": {
+"unit": "rpm16",
+"en": "Engine speed, 16 bit; the high byte alone is 32 rpm per count",
+"ru": "Обороты двигателя, 16 бит; один старший байт — 32 об/мин на единицу"
+},
+"007B": {
+"unit": "n",
+"en": "Low byte of `EngineRpm_HB`",
+"ru": "Младший байт `EngineRpm_HB`"
+},
+"007C": {
+"unit": "n",
+"en": "Engine speed x 2 minus its filtered value, signed, 16 rpm per count",
+"ru": "Обороты x 2 минус сглаженное значение, со знаком, 16 об/мин на единицу"
+},
+"007D": {
+"unit": "n16",
+"en": "Filtered engine speed x 2; the high byte is 16 rpm per count",
+"ru": "Сглаженные обороты x 2; старший байт — 16 об/мин на единицу"
+},
+"007E": {
+"unit": "n",
+"en": "Low byte of `EngineRpmFilteredX2_HB`",
+"ru": "Младший байт `EngineRpmFilteredX2_HB`"
+},
+"007F": {
+"unit": "n16",
+"en": "Filtered change of engine speed, signed",
+"ru": "Сглаженное изменение оборотов, со знаком"
+},
+"0081": {
+"unit": "n",
+"en": "Interval between two barometer steps while running",
+"ru": "Интервал между шагами барометра на работающем моторе"
+},
+"0082": {
+"unit": "adc",
+"en": "MAP sensor voltage",
+"ru": "Напряжение датчика MAP"
+},
+"0083": {
+"unit": "map",
+"en": "Filtered MAP, reference for transient fuel, 16 bit",
+"ru": "Сглаженное MAP, опорное для переходного топлива, 16 бит"
+},
+"0085": {
+"unit": "n",
+"en": "Filter weight of the MAP reference",
+"ru": "Коэффициент фильтра опорного MAP"
+},
+"0086": {
+"unit": "tps",
+"en": "Filtered throttle voltage, reference for transient fuel, 16 bit",
+"ru": "Сглаженное напряжение ДПДЗ, опорное для переходного топлива, 16 бит"
+},
+"0088": {
+"unit": "n",
+"en": "Filter weight of the throttle reference",
+"ru": "Коэффициент фильтра опорного ДПДЗ"
+},
+"0089": {
+"unit": "n",
+"en": "Counts readings before MINTHR is raised",
+"ru": "Счётчик измерений до повышения MINTHR"
+},
+"008A": {
+"unit": "tps",
+"en": "Throttle voltage above the closed-throttle value",
+"ru": "Напряжение ДПДЗ сверх закрытого положения"
+},
+"008B": {
+"unit": "map",
+"en": "Manifold pressure",
+"ru": "Давление во впуске"
+},
+"008C": {
+"unit": "V",
+"en": "Battery voltage",
+"ru": "Напряжение батареи"
+},
+"008D": {
+"unit": "o2",
+"en": "Upstream O2 sensor voltage",
+"ru": "Напряжение переднего датчика O2"
+},
+"008E": {
+"unit": "adc",
+"en": "Knock sensor voltage in the knock window",
+"ru": "Напряжение датчика детонации в окне детонации"
+},
+"008F": {
+"unit": "tps",
+"en": "Throttle position sensor voltage",
+"ru": "Напряжение датчика положения дросселя"
+},
+"0090": {
+"unit": "C",
+"en": "Coolant temperature",
+"ru": "Температура охлаждающей жидкости"
+},
+"0091": {
+"unit": "C",
+"en": "Intake air temperature",
+"ru": "Температура воздуха на впуске"
+},
+"0092": {
+"unit": "C",
+"en": "Ambient temperature; from the battery sensor when there is no ambient sensor",
+"ru": "Наружная температура; без своего датчика — по датчику батареи"
+},
+"0093": {
+"unit": "n",
+"en": "Time since the start for the after-start enrichment, stops at $FF",
+"ru": "Время после пуска для обогащения, останавливается на $FF"
+},
+"0094": {
+"unit": "n",
+"en": "Time of the rich idle phase; closed loop waits for it",
+"ru": "Время фазы богатого холостого хода; обратная связь его ждёт"
+},
+"0095": {
+"unit": "n",
+"en": "Injector dead time, 4 us per count",
+"ru": "Время срабатывания форсунки, 4 мкс на единицу"
+},
+"0096": {
+"unit": "n",
+"en": "MAP as a map coordinate 0-255",
+"ru": "MAP как координата карты 0-255"
+},
+"0097": {
+"unit": "n",
+"en": "Engine speed as a map coordinate 0-255",
+"ru": "Обороты как координата карты 0-255"
+},
+"0098": {
+"unit": "n16",
+"en": "Product of the temperature, altitude and closed-loop fuel factors",
+"ru": "Произведение топливных поправок по температуре, высоте и обратной связи"
+},
+"009A": {
+"unit": "n16",
+"en": "Injector pulse width without dead time, 4 us per count",
+"ru": "Длительность впрыска без времени срабатывания, 4 мкс на единицу"
+},
+"009B": {
+"unit": "n",
+"en": "Low byte of `InjectorPulsewidth_HB`",
+"ru": "Младший байт `InjectorPulsewidth_HB`"
+},
+"009C": {
+"unit": "n16",
+"en": "Base fuel factor from the speed-density map",
+"ru": "Базовый топливный множитель из карты наполнения"
+},
+"009E": {
+"unit": "n",
+"en": "Throttle enrichment in use, x (1 + n/128)",
+"ru": "Действующее обогащение по дросселю"
+},
+"009F": {
+"unit": "n",
+"en": "Altitude correction of the fuel",
+"ru": "Поправка топлива по высоте"
+},
+"00A0": {
+"unit": "n",
+"en": "Intake air temperature correction of the fuel",
+"ru": "Поправка топлива по температуре воздуха"
+},
+"00A1": {
+"unit": "n16",
+"en": "Base pulse width before the enrichments",
+"ru": "Базовая длительность до обогащений"
+},
+"00A3": {
+"unit": "n",
+"en": "Step by which the start pulse width falls per event",
+"ru": "Шаг уменьшения пусковой длительности за событие"
+},
+"00A4": {
+"unit": "n",
+"en": "Lean-out factor in use during deceleration, 0 = none",
+"ru": "Действующий множитель обеднения при сбросе газа, 0 = нет"
+},
+"00A5": {
+"unit": "n",
+"en": "Not used",
+"ru": "Не используется"
+},
+"00A6": {
+"unit": "n",
+"en": "Ramp of the throttle enrichment, 0 = off",
+"ru": "Нарастание обогащения по дросселю, 0 = выключено"
+},
+"00A7": {
+"unit": "n",
+"en": "Time that closed loop is held off after rich idle or lean-out",
+"ru": "Время запрета обратной связи после богатого холостого хода или обеднения"
+},
+"00A8": {
+"unit": "n16",
+"en": "Extra fuel for a rise of MAP or throttle, 4 us per count",
+"ru": "Добавка топлива при росте MAP или дросселя, 4 мкс на единицу"
+},
+"00AA": {
+"unit": "n16",
+"en": "Extra fuel for an opening idle valve, 4 us per count",
+"ru": "Добавка топлива при открытии РХХ, 4 мкс на единицу"
+},
+"00AC": {
+"unit": "n",
+"en": "Crank events for the throttle enrichment ramp",
+"ru": "События коленвала для нарастания обогащения"
+},
+"00AD": {
+"unit": "n",
+"en": "Crank events since the start, stops at $FF",
+"ru": "События коленвала после пуска, останавливается на $FF"
+},
+"00AE": {
+"unit": "V",
+"en": "Target charging voltage",
+"ru": "Целевое напряжение зарядки"
+},
+"00AF": {
+"unit": "n",
+"en": "Short-term fuel trim, signed; 128 = 100 %",
+"ru": "Кратковременная коррекция топлива, со знаком; 128 = 100 %"
+},
+"00B0": {
+"unit": "n",
+"en": "Time after the start until the idle speed is controlled",
+"ru": "Время после пуска до включения регулирования оборотов"
+},
+"00B1": {
+"unit": "n16",
+"en": "Run time or key-on time; $B1 = 2.75 s per count, $B2 = main loop counter",
+"ru": "Время работы или после включения зажигания; $B1 = 2,75 с на единицу, $B2 = счётчик главного цикла"
+},
+"00B2": {
+"unit": "n",
+"en": "Main loop passes, 10.75 ms per count",
+"ru": "Проходы главного цикла, 10,75 мс на единицу"
+},
+"00B3": {
+"unit": "t275",
+"en": "Run time before the last stall, for the hot soak correction",
+"ru": "Время работы до последней остановки, для поправки на прогрев"
+},
+"00B4": {
+"unit": "n",
+"en": "Tick counter of the alternator field cycle",
+"ru": "Счётчик тактов цикла возбуждения генератора"
+},
+"00B5": {
+"unit": "n",
+"en": "Time after key-on during which outputs and valve wait",
+"ru": "Время после включения зажигания, в течение которого выходы и РХХ ждут"
+},
+"00B6": {
+"unit": "n",
+"en": "Time until closed loop is allowed; also the time of a silent O2 sensor",
+"ru": "Время до разрешения обратной связи; также время молчания датчика O2"
+},
+"00B7": {
+"unit": "n",
+"en": "Time that the coolant must stay warm before closed loop",
+"ru": "Время, которое ОЖ должна быть тёплой до обратной связи"
+},
+"00B8": {
+"unit": "n",
+"en": "Crank events since the last update of the adaptive cell",
+"ru": "События коленвала после последнего обновления ячейки адаптации"
+},
+"00B9": {
+"unit": "n",
+"en": "Number of the adaptive cell in use, 0-12",
+"ru": "Номер действующей ячейки адаптации, 0-12"
+},
+"00BA": {
+"unit": "n",
+"en": "Long-term fuel trim in use, signed; 128 = 100 %",
+"ru": "Действующая долговременная коррекция, со знаком; 128 = 100 %"
+},
+"00BB": {
+"unit": "n",
+"en": "Counter of the O2 ramp since the last switch",
+"ru": "Счётчик нарастания обратной связи после последнего переключения O2"
+},
+"00BC": {
+"unit": "n",
+"en": "Time between two O2 switches",
+"ru": "Время между переключениями O2"
+},
+"00BD": {
+"unit": "steps",
+"en": "Wanted idle valve position",
+"ru": "Требуемое положение РХХ"
+},
+"00BE": {
+"unit": "n",
+"en": "Time that the A/C load has been applied, 32 passes per count",
+"ru": "Время действия нагрузки кондиционера, 32 прохода на единицу"
+},
+"00BF": {
+"unit": "n",
+"en": "Time for the idle speed control to settle after a gear change",
+"ru": "Время успокоения регулятора после переключения передачи"
+},
+"00C0": {
+"unit": "n",
+"en": "Altitude correction of the idle valve position",
+"ru": "Поправка положения РХХ по высоте"
+},
+"00C1": {
+"unit": "n",
+"en": "Time since the last change of the idle valve position",
+"ru": "Время после последнего изменения положения РХХ"
+},
+"00C2": {
+"unit": "n",
+"en": "Learned idle valve step for the A/C",
+"ru": "Выученный шаг РХХ на кондиционер"
+},
+"00C3": {
+"unit": "n",
+"en": "Debounce of the A/C request",
+"ru": "Антидребезг запроса кондиционера"
+},
+"00C4": {
+"unit": "n",
+"en": "Crank events before the coils are timed by the timer after the start",
+"ru": "События коленвала до перехода катушек на расчёт по таймеру после пуска"
+},
+"00C5": {
+"unit": "n",
+"en": "Time that MAP may stay above the fuel cut limit",
+"ru": "Время, которое MAP может быть выше предела отсечки"
+},
+"00C6": {
+"unit": "deg",
+"en": "Spark change from the driveline shock retard",
+"ru": "Изменение угла от уменьшения при рывке трансмиссии"
+},
+"00C7": {
+"unit": "n",
+"en": "Counter that raises the adaptive retard while the engine knocks",
+"ru": "Счётчик, повышающий адаптивное уменьшение угла при детонации"
+},
+"00C8": {
+"unit": "deg",
+"en": "Spark advance that is scheduled",
+"ru": "Угол опережения, который исполняется"
+},
+"00C9": {
+"unit": "deg",
+"en": "Knock retard of all cylinders together",
+"ru": "Уменьшение угла по детонации, общее на все цилиндры"
+},
+"00CA": {
+"unit": "deg",
+"en": "Largest knock retard allowed",
+"ru": "Наибольшее допустимое уменьшение угла"
+},
+"00CB": {
+"unit": "adc",
+"en": "Knock threshold in use",
+"ru": "Действующий порог детонации"
+},
+"00CC": {
+"unit": "n",
+"en": "Time that the O2 signal stays in the middle, for the fault check",
+"ru": "Время O2 в средней зоне, для проверки неисправности"
+},
+"00CD": {
+"unit": "mask",
+"en": "Injector mask of the next event",
+"ru": "Маска форсунок следующего события"
+},
+"00CE": {
+"unit": "mask",
+"en": "Injector mask with the cut cylinders removed",
+"ru": "Маска форсунок без отключённых цилиндров"
+},
+"00CF": {
+"unit": "n",
+"en": "EEPROM write request: offset from $B600",
+"ru": "Запрос записи EEPROM: смещение от $B600"
+},
+"00D0": {
+"unit": "n",
+"en": "EEPROM write request: value",
+"ru": "Запрос записи EEPROM: значение"
+},
+"00D1": {
+"unit": "n",
+"en": "Number of the actuator test, 0 = none",
+"ru": "Номер теста исполнительного механизма, 0 = нет"
+},
+"00D2": {
+"unit": "n",
+"en": "Scan tool: command being handled",
+"ru": "Сканер: выполняемая команда"
+},
+"00D3": {
+"unit": "n",
+"en": "Scan tool: first parameter",
+"ru": "Сканер: первый параметр"
+},
+"00D4": {
+"unit": "n",
+"en": "Scan tool: second parameter or position in the reply",
+"ru": "Сканер: второй параметр или место в ответе"
+},
+"00D5": {
+"unit": "mask",
+"en": "Serial line mode and baud rate",
+"ru": "Режим последовательной линии и скорость"
+},
+"00D6": {
+"unit": "mask",
+"en": "Theft alarm and CCD flags",
+"ru": "Флаги сигнализации и CCD"
+},
+"00D7": {
+"unit": "mask",
+"en": "Theft alarm state",
+"ru": "Состояние сигнализации"
+},
+"00D8": {
+"unit": "mask",
+"en": "CCD receive flags",
+"ru": "Флаги приёма CCD"
+},
+"00D9": {
+"unit": "n",
+"en": "Time in the present phase, purge or learning of cylinder trims",
+"ru": "Время текущей фазы: продувка или обучение по цилиндрам"
+},
+"00DA": {
+"unit": "mask",
+"en": "Cylinder trims learned in the present phase",
+"ru": "Коррекции цилиндров, выученные в текущей фазе"
+},
+"00DB": {
+"unit": "mask",
+"en": "Cylinder trim flags",
+"ru": "Флаги коррекций по цилиндрам"
+},
+"00DC": {
+"unit": "n",
+"en": "Fuel cut pattern: events to skip in bits 0-3, events to inject in bits 4-7",
+"ru": "Рисунок отсечки: биты 0-3 пропускаемые события, биты 4-7 события с впрыском"
+},
+"00DD": {
+"unit": "mask",
+"en": "EGR flags",
+"ru": "Флаги EGR"
+},
+"00DE": {
+"unit": "map",
+"en": "MAP that the idle valve holds during deceleration",
+"ru": "MAP, которое РХХ удерживает при торможении двигателем"
+},
+"00DF": {
+"unit": "n",
+"en": "Delay before the idle valve follows that MAP",
+"ru": "Задержка до слежения РХХ за этим MAP"
+},
+"00E0": {
+"unit": "mask",
+"en": "Idle loads that are requested, see engine_control.md",
+"ru": "Запрошенные нагрузки холостого хода, см. engine_control.md"
+},
+"00E1": {
+"unit": "mask",
+"en": "Idle loads for which the valve has already moved",
+"ru": "Нагрузки, на которые РХХ уже сделал шаг"
+},
+"00E2": {
+"unit": "n",
+"en": "Working byte",
+"ru": "Рабочий байт"
+},
+"00E3": {
+"unit": "mask",
+"en": "Purge control flags",
+"ru": "Флаги продувки"
+},
+"00E4": {
+"unit": "n",
+"en": "Purge duty in use",
+"ru": "Действующая скважность продувки"
+},
+"00E5": {
+"unit": "mask",
+"en": "Misfire monitor flags",
+"ru": "Флаги монитора пропусков"
+},
+"00E6": {
+"unit": "mask",
+"en": "Cylinders with misfires in this block",
+"ru": "Цилиндры с пропусками в этом блоке"
+},
+"00E7": {
+"unit": "mask",
+"en": "Cylinders with confirmed misfires",
+"ru": "Цилиндры с подтверждёнными пропусками"
+},
+"00E8": {
+"unit": "C",
+"en": "Battery temperature",
+"ru": "Температура батареи"
+},
+"00E9": {
+"unit": "n",
+"en": "Shortest time that the A/C clutch stays off",
+"ru": "Наименьшее время, пока муфта кондиционера выключена"
+},
+"00EA": {
+"unit": "mask",
+"en": "Requests for the companion chip link",
+"ru": "Запросы обмена со вспомогательной микросхемой"
+},
+"00EB": {
+"unit": "mask",
+"en": "State of the companion chip link",
+"ru": "Состояние обмена со вспомогательной микросхемой"
+},
+"00EC": {
+"unit": "mask",
+"en": "Data byte sent with register $48",
+"ru": "Байт данных, отправляемый с регистром $48"
+},
+"00ED": {
+"unit": "mask",
+"en": "Switch inputs from the companion chip",
+"ru": "Входы выключателей из вспомогательной микросхемы"
+},
+"00EE": {
+"unit": "mask",
+"en": "Output byte 1 for the companion chip",
+"ru": "Байт выходов 1 для вспомогательной микросхемы"
+},
+"00EF": {
+"unit": "mask",
+"en": "Output byte 2 for the companion chip",
+"ru": "Байт выходов 2 для вспомогательной микросхемы"
+},
+"00F0": {
+"unit": "mask",
+"en": "Feedback of the outputs from the companion chip, high byte",
+"ru": "Обратная связь выходов из вспомогательной микросхемы, старший байт"
+},
+"00F1": {
+"unit": "mask",
+"en": "Same, low byte",
+"ru": "То же, младший байт"
+},
+"00F2": {
+"unit": "n",
+"en": "Step of the companion chip start-up",
+"ru": "Шаг запуска вспомогательной микросхемы"
+},
+"00F3": {
+"unit": "n",
+"en": "Counts good and bad camshaft phases, with flags in the high bits",
+"ru": "Счётчик верных и неверных фаз распредвала, флаги в старших битах"
+},
+"00F4": {
+"unit": "n",
+"en": "Working byte of the main loop",
+"ru": "Рабочий байт главного цикла"
+},
+"00F5": {
+"unit": "n",
+"en": "Working byte",
+"ru": "Рабочий байт"
+},
+"00F6": {
+"unit": "n",
+"en": "Working byte",
+"ru": "Рабочий байт"
+},
+"00F7": {
+"unit": "n",
+"en": "Working byte",
+"ru": "Рабочий байт"
+},
+"00F8": {
+"unit": "n",
+"en": "Working byte",
+"ru": "Рабочий байт"
+},
+"00F9": {
+"unit": "n",
+"en": "Working byte",
+"ru": "Рабочий байт"
+},
+"00FA": {
+"unit": "n",
+"en": "Working byte",
+"ru": "Рабочий байт"
+},
+"00FB": {
+"unit": "n16",
+"en": "Timer value of the crank edge being handled; also a working word of the interrupts",
+"ru": "Время обрабатываемого фронта коленвала; также рабочее слово прерываний"
+},
+"00FD": {
+"unit": "mask",
+"en": "Cylinders to inject in this event",
+"ru": "Цилиндры для впрыска в этом событии"
+},
+"00FE": {
+"unit": "n",
+"en": "Working byte of the interrupts",
+"ru": "Рабочий байт прерываний"
+},
+"00FF": {
+"unit": "mask",
+"en": "O2 response monitor and SPI flags",
+"ru": "Флаги монитора отклика O2 и SPI"
+},
+"0100": {
+"unit": "mask",
+"en": "OBD-II monitors not yet complete, order of PID $01",
+"ru": "Незавершённые мониторы OBD-II, порядок PID $01"
+},
+"0101": {
+"unit": "n",
+"en": "Good readings of the camshaft angle before it is learned",
+"ru": "Верные измерения угла распредвала до запоминания"
+},
+"0102": {
+"unit": "o2",
+"en": "Upstream O2 sensor: voltage at the start of the heater test",
+"ru": "Передний O2: напряжение в начале проверки подогрева"
+},
+"0103": {
+"unit": "o2",
+"en": "Downstream O2 sensor: same",
+"ru": "Задний O2: то же"
+},
+"0104": {
+"unit": "n",
+"en": "Upstream heater: readings that fell as expected",
+"ru": "Передний подогрев: измерения с ожидаемым падением"
+},
+"0105": {
+"unit": "n",
+"en": "Downstream heater: same",
+"ru": "Задний подогрев: то же"
+},
+"0106": {
+"unit": "o2",
+"en": "Upstream O2 sensor: previous reading",
+"ru": "Передний O2: предыдущее измерение"
+},
+"0107": {
+"unit": "o2",
+"en": "Downstream O2 sensor: previous reading",
+"ru": "Задний O2: предыдущее измерение"
+},
+"0108": {
+"unit": "n",
+"en": "Number of readings in the heater test",
+"ru": "Число измерений в проверке подогрева"
+},
+"0109": {
+"unit": "mask",
+"en": "State of the O2 heater test after key-off",
+"ru": "Состояние проверки подогрева O2 после выключения"
+},
+"010A": {
+"unit": "n16",
+"en": "Time of the O2 heater test",
+"ru": "Время проверки подогрева O2"
+},
+"010C": {
+"unit": "V",
+"en": "Battery voltage during the O2 heater test",
+"ru": "Напряжение батареи во время проверки подогрева O2"
+},
+"010D": {
+"unit": "n",
+"en": "Number of stored emission faults",
+"ru": "Число сохранённых ошибок по выбросам"
+},
+"010E": {
+"unit": "mask",
+"en": "Monitor record: O2 sensor response",
+"ru": "Запись монитора: отклик датчика O2"
+},
+"010F": {
+"unit": "n",
+"en": "Catalyst: failed tests",
+"ru": "Катализатор: неудачные проверки"
+},
+"0110": {
+"unit": "n",
+"en": "Catalyst: good trips",
+"ru": "Катализатор: удачные поездки"
+},
+"0111": {
+"unit": "mask",
+"en": "Monitor record: catalyst",
+"ru": "Запись монитора: катализатор"
+},
+"0112": {
+"unit": "mask",
+"en": "Monitor record: secondary air",
+"ru": "Запись монитора: вторичный воздух"
+},
+"0113": {
+"unit": "mask",
+"en": "Monitor record: upstream O2 heater",
+"ru": "Запись монитора: подогрев переднего O2"
+},
+"0114": {
+"unit": "mask",
+"en": "Monitor record: downstream O2 heater",
+"ru": "Запись монитора: подогрев заднего O2"
+},
+"0115": {
+"unit": "mask",
+"en": "Monitor record: EGR",
+"ru": "Запись монитора: EGR"
+},
+"0116": {
+"unit": "mask",
+"en": "Monitor record: purge",
+"ru": "Запись монитора: продувка"
+},
+"0117": {
+"unit": "mask",
+"en": "Monitor record: fuel system rich",
+"ru": "Запись монитора: топливная система, богато"
+},
+"0118": {
+"unit": "mask",
+"en": "Monitor record: fuel system lean",
+"ru": "Запись монитора: топливная система, бедно"
+},
+"0119": {
+"unit": "mask",
+"en": "Monitor record: misfire",
+"ru": "Запись монитора: пропуски зажигания"
+},
+"011A": {
+"unit": "mask",
+"en": "OBD-II state: bit 7 lamp on, bit 3 lamp blinking, bit 0 monitor running",
+"ru": "Состояние OBD-II: бит 7 лампа горит, бит 3 лампа мигает, бит 0 монитор работает"
+},
+"011B": {
+"unit": "n",
+"en": "Good trips since the last fault",
+"ru": "Удачные поездки после последней ошибки"
+},
+"011C": {
+"unit": "n",
+"en": "Last emission fault",
+"ru": "Последняя ошибка по выбросам"
+},
+"011D": {
+"unit": "n",
+"en": "Priority of the stored freeze frame",
+"ru": "Приоритет сохранённого стоп-кадра"
+},
+"011E": {
+"unit": "n",
+"en": "Freeze frame: fault",
+"ru": "Стоп-кадр: ошибка"
+},
+"011F": {
+"unit": "n",
+"en": "Freeze frame: fuel system state",
+"ru": "Стоп-кадр: состояние топливной системы"
+},
+"0120": {
+"unit": "pct",
+"en": "Freeze frame: load",
+"ru": "Стоп-кадр: нагрузка"
+},
+"0121": {
+"unit": "C",
+"en": "Freeze frame: coolant temperature",
+"ru": "Стоп-кадр: температура ОЖ"
+},
+"0122": {
+"unit": "n",
+"en": "Freeze frame: short-term trim",
+"ru": "Стоп-кадр: кратковременная коррекция"
+},
+"0123": {
+"unit": "n",
+"en": "Freeze frame: long-term trim",
+"ru": "Стоп-кадр: долговременная коррекция"
+},
+"0124": {
+"unit": "map",
+"en": "Freeze frame: MAP",
+"ru": "Стоп-кадр: MAP"
+},
+"0125": {
+"unit": "rpm",
+"en": "Freeze frame: engine speed",
+"ru": "Стоп-кадр: обороты"
+},
+"0126": {
+"unit": "mphH",
+"en": "Freeze frame: vehicle speed",
+"ru": "Стоп-кадр: скорость"
+},
+"0127": {
+"unit": "n",
+"en": "Result of the second O2 response test, OBD-II service $05",
+"ru": "Результат второй проверки отклика O2, режим OBD-II $05"
+},
+"0128": {
+"unit": "n",
+"en": "Result of the O2 response test, OBD-II service $05",
+"ru": "Результат проверки отклика O2, режим OBD-II $05"
+},
+"0129": {
+"unit": "rpm",
+"en": "Misfire: engine speed when the fault matured",
+"ru": "Пропуски: обороты при появлении ошибки"
+},
+"012A": {
+"unit": "map",
+"en": "Misfire: MAP when the fault matured",
+"ru": "Пропуски: MAP при появлении ошибки"
+},
+"012B": {
+"unit": "mask",
+"en": "Misfire: state of the stored conditions",
+"ru": "Пропуски: состояние сохранённых условий"
+},
+"012C": {
+"unit": "n",
+"en": "Misfire: trips left to heal",
+"ru": "Пропуски: осталось поездок до снятия"
+},
+"012D": {
+"unit": "rpm",
+"en": "Fuel system: engine speed when the fault matured",
+"ru": "Топливная система: обороты при появлении ошибки"
+},
+"012E": {
+"unit": "map",
+"en": "Fuel system: MAP when the fault matured",
+"ru": "Топливная система: MAP при появлении ошибки"
+},
+"012F": {
+"unit": "mask",
+"en": "Fuel system: state of the stored conditions",
+"ru": "Топливная система: состояние сохранённых условий"
+},
+"0130": {
+"unit": "n",
+"en": "Fuel system: trips left to heal",
+"ru": "Топливная система: осталось поездок до снятия"
+},
+"0131": {
+"unit": "n16",
+"en": "Learned half-turn correction A of the engine speed (misfire monitor)",
+"ru": "Выученная поправка полуоборота A для оборотов (монитор пропусков)"
+},
+"0132": {
+"unit": "n",
+"en": "Low byte of `RpmScaleA`",
+"ru": "Младший байт `RpmScaleA`"
+},
+"0133": {
+"unit": "n16",
+"en": "Learned half-turn correction B",
+"ru": "Выученная поправка полуоборота B"
+},
+"0134": {
+"unit": "n",
+"en": "Low byte of `RpmScaleB`",
+"ru": "Младший байт `RpmScaleB`"
+},
+"0135": {
+"unit": "mask",
+"en": "One bit for each stored fault, 20 bytes",
+"ru": "По биту на каждую сохранённую ошибку, 20 байт"
+},
+"0149": {
+"unit": "n",
+"en": "Secondary air: failed tests",
+"ru": "Вторичный воздух: неудачные проверки"
+},
+"014A": {
+"unit": "C",
+"en": "Coolant temperature at the end of the run, for the restart",
+"ru": "Температура ОЖ в конце работы, для следующего пуска"
+},
+"014B": {
+"unit": "n16",
+"en": "Filtered engine speed roughness (rough road)",
+"ru": "Сглаженная неравномерность оборотов (плохая дорога)"
+},
+"014C": {
+"unit": "n",
+"en": "Low byte of `RoughRoadRpmFiltered_HB`",
+"ru": "Младший байт `RoughRoadRpmFiltered_HB`"
+},
+"014D": {
+"unit": "mask",
+"en": "Bit 2: high ASD voltage was seen",
+"ru": "Бит 2: было завышенное напряжение ASD"
+},
+"014E": {
+"unit": "n",
+"en": "Counts down after the last crank event; ASD relay goes off at 0",
+"ru": "Обратный отсчёт после события коленвала; при 0 реле ASD выключается"
+},
+"014F": {
+"unit": "n16",
+"en": "Timer value at which the next main loop pass starts",
+"ru": "Время таймера, когда начнётся следующий проход главного цикла"
+},
+"0150": {
+"unit": "mask",
+"en": "Requested sub-loops, bit 0 = A ... bit 7 = H",
+"ru": "Запрошенные подциклы, бит 0 = A ... бит 7 = H"
+},
+"0151": {
+"unit": "n",
+"en": "CCD transmit: header for the companion chip",
+"ru": "Передача CCD: заголовок для вспомогательной микросхемы"
+},
+"0152": {
+"unit": "n",
+"en": "CCD transmit: message ID",
+"ru": "Передача CCD: ID сообщения"
+},
+"0153": {
+"unit": "n",
+"en": "CCD transmit: data byte 1",
+"ru": "Передача CCD: байт данных 1"
+},
+"0154": {
+"unit": "n",
+"en": "CCD transmit: data byte 2",
+"ru": "Передача CCD: байт данных 2"
+},
+"0156": {
+"unit": "n",
+"en": "CCD receive: message ID",
+"ru": "Приём CCD: ID сообщения"
+},
+"0157": {
+"unit": "n",
+"en": "CCD receive: data byte 1",
+"ru": "Приём CCD: байт данных 1"
+},
+"0158": {
+"unit": "n",
+"en": "CCD receive: data byte 2",
+"ru": "Приём CCD: байт данных 2"
+},
+"0159": {
+"unit": "n",
+"en": "Register frame to the companion chip: address",
+"ru": "Кадр регистра для вспомогательной микросхемы: адрес"
+},
+"015A": {
+"unit": "n",
+"en": "Same: data byte 1",
+"ru": "То же: байт данных 1"
+},
+"015B": {
+"unit": "n",
+"en": "Same: data byte 2",
+"ru": "То же: байт данных 2"
+},
+"015C": {
+"unit": "n",
+"en": "Address of the frame before, to which the reply belongs",
+"ru": "Адрес прошлого кадра, к нему относится ответ"
+},
+"015D": {
+"unit": "n",
+"en": "Reply: data byte 1",
+"ru": "Ответ: байт данных 1"
+},
+"015E": {
+"unit": "n",
+"en": "Reply: data byte 2",
+"ru": "Ответ: байт данных 2"
+},
+"015F": {
+"unit": "n",
+"en": "Third frame type: header",
+"ru": "Третий вид кадра: заголовок"
+},
+"0160": {
+"unit": "n",
+"en": "Third frame type: data byte 1",
+"ru": "Третий вид кадра: байт данных 1"
+},
+"0161": {
+"unit": "n",
+"en": "Third frame type: data byte 2",
+"ru": "Третий вид кадра: байт данных 2"
+},
+"0162": {
+"unit": "n",
+"en": "Step of the replies during the companion chip start-up",
+"ru": "Шаг ответов при запуске вспомогательной микросхемы"
+},
+"0163": {
+"unit": "n",
+"en": "Third frame type: reply byte 1",
+"ru": "Третий вид кадра: байт ответа 1"
+},
+"0164": {
+"unit": "n",
+"en": "Third frame type: reply byte 2",
+"ru": "Третий вид кадра: байт ответа 2"
+},
+"0165": {
+"unit": "n",
+"en": "Command byte for the companion chip",
+"ru": "Байт команды для вспомогательной микросхемы"
+},
+"0166": {
+"unit": "n",
+"en": "First byte of its reply",
+"ru": "Первый байт её ответа"
+},
+"0167": {
+"unit": "n",
+"en": "Attempts left before the link is reset",
+"ru": "Осталось попыток до сброса обмена"
+},
+"0168": {
+"unit": "n16",
+"en": "Program download: bytes left",
+"ru": "Загрузка программы: осталось байт"
+},
+"0169": {
+"unit": "n",
+"en": "Low byte of `DownloadCount_HB`",
+"ru": "Младший байт `DownloadCount_HB`"
+},
+"016A": {
+"unit": "n16",
+"en": "Program download: address",
+"ru": "Загрузка программы: адрес"
+},
+"016B": {
+"unit": "n",
+"en": "Low byte of `DownloadAddress_HB`",
+"ru": "Младший байт `DownloadAddress_HB`"
+},
+"016C": {
+"unit": "adc",
+"en": "Coolant temperature sensor voltage",
+"ru": "Напряжение датчика температуры ОЖ"
+},
+"016D": {
+"unit": "adc",
+"en": "Intake air temperature sensor voltage",
+"ru": "Напряжение датчика температуры воздуха"
+},
+"016E": {
+"unit": "adc",
+"en": "Input AN4 with selection 01, not used",
+"ru": "Вход AN4 при выборе 01, не используется"
+},
+"016F": {
+"unit": "o2",
+"en": "Downstream O2 sensor voltage",
+"ru": "Напряжение заднего датчика O2"
+},
+"0170": {
+"unit": "adc",
+"en": "Voltage behind the ASD relay",
+"ru": "Напряжение за реле ASD"
+},
+"0171": {
+"unit": "adc",
+"en": "Ambient temperature sensor voltage",
+"ru": "Напряжение датчика наружной температуры"
+},
+"0172": {
+"unit": "adc",
+"en": "Input AN4 with selection 11",
+"ru": "Вход AN4 при выборе 11"
+},
+"0173": {
+"unit": "adc",
+"en": "Battery temperature sensor voltage",
+"ru": "Напряжение датчика температуры батареи"
+},
+"0174": {
+"unit": "tps",
+"en": "Last throttle sensor reading",
+"ru": "Последнее измерение ДПДЗ"
+},
+"0175": {
+"unit": "adc",
+"en": "Cruise switch line voltage",
+"ru": "Напряжение линии кнопок круиза"
+},
+"0176": {
+"unit": "n",
+"en": "Purge valve: off time sent with register $58",
+"ru": "Клапан продувки: время «выключено», регистр $58"
+},
+"0177": {
+"unit": "n",
+"en": "Purge valve: on time sent with register $58",
+"ru": "Клапан продувки: время «включено», регистр $58"
+},
+"0178": {
+"unit": "n16",
+"en": "EGR monitor: number of samples",
+"ru": "Монитор EGR: число измерений"
+},
+"0179": {
+"unit": "n",
+"en": "Low byte of `EgrMonSampleCount`",
+"ru": "Младший байт `EgrMonSampleCount`"
+},
+"017A": {
+"unit": "n",
+"en": "EGR monitor: average trim, EGR as usual",
+"ru": "Монитор EGR: средняя коррекция при обычной работе EGR"
+},
+"017B": {
+"unit": "n",
+"en": "EGR monitor: average trim, EGR switched",
+"ru": "Монитор EGR: средняя коррекция при переключённой EGR"
+},
+"017C": {
+"unit": "n",
+"en": "Slot of the CCD transmit schedule, 0-127",
+"ru": "Место в расписании передачи CCD, 0-127"
+},
+"017D": {
+"unit": "map",
+"en": "MAP at the key-on barometer reading",
+"ru": "MAP при измерении барометра после включения"
+},
+"017E": {
+"unit": "n",
+"en": "Crank events without a MAP change",
+"ru": "События коленвала без изменения MAP"
+},
+"017F": {
+"unit": "tps",
+"en": "Rise of the throttle voltage above its filtered value",
+"ru": "Рост напряжения ДПДЗ над сглаженным значением"
+},
+"0180": {
+"unit": "n",
+"en": "Low battery voltage time, for the fault",
+"ru": "Время пониженного напряжения батареи, для ошибки"
+},
+"0181": {
+"unit": "V",
+"en": "Battery reading of the last field control step",
+"ru": "Измерение батареи на прошлом шаге управления возбуждением"
+},
+"0182": {
+"unit": "n",
+"en": "Ticks with the alternator field on, of 128",
+"ru": "Такты с включённым возбуждением, из 128"
+},
+"0183": {
+"unit": "n",
+"en": "Alternator field duty",
+"ru": "Скважность возбуждения генератора"
+},
+"0185": {
+"unit": "n",
+"en": "Lean-out factor from falling MAP",
+"ru": "Множитель обеднения по падению MAP"
+},
+"0186": {
+"unit": "n",
+"en": "Lean-out factor from the closing throttle",
+"ru": "Множитель обеднения по закрытию дросселя"
+},
+"0187": {
+"unit": "mask",
+"en": "Fuel system monitor flags",
+"ru": "Флаги монитора топливной системы"
+},
+"0188": {
+"unit": "n16",
+"en": "Fuel system monitor: sum of the trims",
+"ru": "Монитор топливной системы: сумма коррекций"
+},
+"0189": {
+"unit": "n",
+"en": "Low byte of `FuelSysTrimSum`",
+"ru": "Младший байт `FuelSysTrimSum`"
+},
+"018A": {
+"unit": "n",
+"en": "Fuel system monitor: lean results",
+"ru": "Монитор топливной системы: результаты «бедно»"
+},
+"018B": {
+"unit": "n",
+"en": "Fuel system monitor: rich results",
+"ru": "Монитор топливной системы: результаты «богато»"
+},
+"018C": {
+"unit": "deg",
+"en": "Spark change that alternates between events at idle (scatter)",
+"ru": "Изменение угла, чередующееся между событиями (разброс)"
+},
+"018D": {
+"unit": "deg",
+"en": "Idle spark change with the O2 loop",
+"ru": "Изменение угла холостого хода по обратной связи O2"
+},
+"018E": {
+"unit": "deg",
+"en": "Spark advance before the knock retard",
+"ru": "Угол опережения до уменьшения по детонации"
+},
+"018F": {
+"unit": "n",
+"en": "Dwell time of coil A",
+"ru": "Время накопления катушки A"
+},
+"0190": {
+"unit": "n",
+"en": "Dwell time of coil B",
+"ru": "Время накопления катушки B"
+},
+"0191": {
+"unit": "n16",
+"en": "Filtered throttle voltage, slow, for the driveline retard",
+"ru": "Сглаженное напряжение ДПДЗ, медленное, для уменьшения угла при рывке"
+},
+"0192": {
+"unit": "n",
+"en": "Low byte of `TpsFilteredForRetard1_HB`",
+"ru": "Младший байт `TpsFilteredForRetard1_HB`"
+},
+"0193": {
+"unit": "n16",
+"en": "Filtered throttle voltage, second filter",
+"ru": "Сглаженное напряжение ДПДЗ, второй фильтр"
+},
+"0195": {
+"unit": "deg",
+"en": "Largest spark advance allowed at full load",
+"ru": "Наибольший угол опережения при полной нагрузке"
+},
+"0196": {
+"unit": "deg",
+"en": "Adaptive spark retard in use",
+"ru": "Действующее адаптивное уменьшение угла"
+},
+"0197": {
+"unit": "n",
+"en": "Passes with a closed throttle, before the driveline retard",
+"ru": "Проходы с закрытым дросселем до уменьшения угла при рывке"
+},
+"0198": {
+"unit": "deg",
+"en": "Driveline shock retard that is held",
+"ru": "Удерживаемое уменьшение угла при рывке трансмиссии"
+},
+"0199": {
+"unit": "n",
+"en": "Time in the present phase of the driveline retard",
+"ru": "Время текущей фазы уменьшения угла при рывке"
+},
+"019A": {
+"unit": "n",
+"en": "Time of a high or low O2 signal, for the fault check",
+"ru": "Время высокого или низкого сигнала O2, для проверки"
+},
+"019B": {
+"unit": "map",
+"en": "MAP at the last lock-up timer step",
+"ru": "MAP на прошлом шаге таймера блокировки"
+},
+"019C": {
+"unit": "n",
+"en": "Delay before lock-up",
+"ru": "Задержка до блокировки"
+},
+"019D": {
+"unit": "n",
+"en": "Misfires in the present block of 100 events",
+"ru": "Пропуски в текущем блоке из 100 событий"
+},
+"019E": {
+"unit": "n",
+"en": "Events in the present block",
+"ru": "События в текущем блоке"
+},
+"019F": {
+"unit": "n",
+"en": "Blocks in the group of five",
+"ru": "Блоки в группе из пяти"
+},
+"01A0": {
+"unit": "n",
+"en": "Misfires in 500 events",
+"ru": "Пропуски за 500 событий"
+},
+"01A1": {
+"unit": "n",
+"en": "Events counted for healing",
+"ru": "События, засчитанные для снятия ошибки"
+},
+"01A2": {
+"unit": "n",
+"en": "Misfires in the healing block",
+"ru": "Пропуски в блоке снятия ошибки"
+},
+"01A3": {
+"unit": "n",
+"en": "Healing blocks",
+"ru": "Блоки снятия ошибки"
+},
+"01A4": {
+"unit": "n",
+"en": "Sum of the healing blocks",
+"ru": "Сумма блоков снятия ошибки"
+},
+"01A5": {
+"unit": "n",
+"en": "Events for which the misfire check is held off",
+"ru": "События, на которые проверка пропусков запрещена"
+},
+"01A6": {
+"unit": "n",
+"en": "Events in which the speed must recover after a misfire",
+"ru": "События, за которые обороты должны восстановиться"
+},
+"01A7": {
+"unit": "n",
+"en": "Delay before the road filter is used",
+"ru": "Задержка до включения фильтра дороги"
+},
+"01A8": {
+"unit": "n16",
+"en": "Speed drop of the last event",
+"ru": "Падение оборотов за последнее событие"
+},
+"01A9": {
+"unit": "n",
+"en": "Low byte of `MisfireRpmDrop_HB`",
+"ru": "Младший байт `MisfireRpmDrop_HB`"
+},
+"01AA": {
+"unit": "C",
+"en": "Coolant temperature at the start",
+"ru": "Температура ОЖ при пуске"
+},
+"01AB": {
+"unit": "map",
+"en": "MAP before the last update",
+"ru": "MAP до последнего обновления"
+},
+"01AC": {
+"unit": "n16",
+"en": "Crank event period before the last",
+"ru": "Предыдущий период событий коленвала"
+},
+"01AE": {
+"unit": "rpm16",
+"en": "Engine speed one event ago",
+"ru": "Обороты событие назад"
+},
+"01B0": {
+"unit": "rpm16",
+"en": "Engine speed two events ago",
+"ru": "Обороты два события назад"
+},
+"01B2": {
+"unit": "rpm16",
+"en": "Engine speed three events ago",
+"ru": "Обороты три события назад"
+},
+"01B8": {
+"unit": "n16",
+"en": "Engine speed change over two events, for the rough road filter",
+"ru": "Изменение оборотов за два события, для фильтра плохой дороги"
+},
+"01B9": {
+"unit": "n",
+"en": "Low byte of `RoughRoadRpmChange_HB`",
+"ru": "Младший байт `RoughRoadRpmChange_HB`"
+},
+"01BA": {
+"unit": "n16",
+"en": "Filtered idle speed change",
+"ru": "Сглаженное изменение холостых оборотов"
+},
+"01BC": {
+"unit": "n16",
+"en": "Idle speed change scaled by the crank period",
+"ru": "Изменение холостых оборотов с учётом периода"
+},
+"01BE": {
+"unit": "n16",
+"en": "Idle speed change over one event",
+"ru": "Изменение холостых оборотов за событие"
+},
+"01C0": {
+"unit": "n",
+"en": "Idle control: term from the speed change, $80 = 0",
+"ru": "Регулятор ХХ: составляющая от изменения оборотов, $80 = 0"
+},
+"01C1": {
+"unit": "n",
+"en": "Idle control: speed error, $80 = 0",
+"ru": "Регулятор ХХ: ошибка оборотов, $80 = 0"
+},
+"01C2": {
+"unit": "n",
+"en": "Idle control: term from the speed error",
+"ru": "Регулятор ХХ: составляющая от ошибки оборотов"
+},
+"01C3": {
+"unit": "n",
+"en": "Idle control: sum of both terms, $80 = 0",
+"ru": "Регулятор ХХ: сумма составляющих, $80 = 0"
+},
+"01C4": {
+"unit": "n",
+"en": "Idle control: integral, $80 = 0",
+"ru": "Регулятор ХХ: интеграл, $80 = 0"
+},
+"01C5": {
+"unit": "n",
+"en": "Delay between two steps of the idle valve motor",
+"ru": "Задержка между шагами мотора РХХ"
+},
+"01C6": {
+"unit": "n",
+"en": "Status bits of the last companion chip exchange",
+"ru": "Биты состояния последнего обмена со вспомогательной микросхемой"
+},
+"01C7": {
+"unit": "n",
+"en": "Time after a gear change with special idle spark",
+"ru": "Время после переключения с особым углом холостого хода"
+},
+"01C8": {
+"unit": "n",
+"en": "Delay before the fan or A/C clutch may switch",
+"ru": "Задержка до включения вентилятора или муфты"
+},
+"01C9": {
+"unit": "n",
+"en": "Delay for the power steering and gear steps",
+"ru": "Задержка для шагов ГУР и передачи"
+},
+"01CA": {
+"unit": "n",
+"en": "Time since the A/C was switched off",
+"ru": "Время после выключения кондиционера"
+},
+"01CB": {
+"unit": "n",
+"en": "Time since the last power steering load",
+"ru": "Время после последней нагрузки ГУР"
+},
+"01CC": {
+"unit": "n",
+"en": "Time allowed for the gear change message",
+"ru": "Время ожидания сообщения о переключении"
+},
+"01CD": {
+"unit": "map",
+"en": "Lowest MAP allowed during deceleration",
+"ru": "Наименьшее допустимое MAP при торможении двигателем"
+},
+"01CE": {
+"unit": "n",
+"en": "Crank events between the last two speed pulses",
+"ru": "События коленвала между последними импульсами скорости"
+},
+"01CF": {
+"unit": "n",
+"en": "Crank events since the last speed pulse",
+"ru": "События коленвала после последнего импульса скорости"
+},
+"01D0": {
+"unit": "n",
+"en": "Ratio of speed to rpm, shows the gear",
+"ru": "Отношение скорости к оборотам, показывает передачу"
+},
+"01D1": {
+"unit": "mask",
+"en": "Reply of the output driver chip",
+"ru": "Ответ микросхемы драйверов"
+},
+"01D2": {
+"unit": "n16",
+"en": "Lock-up check: filtered speed ratio",
+"ru": "Проверка блокировки: сглаженное отношение скоростей"
+},
+"01D3": {
+"unit": "n",
+"en": "Low byte of `TccRatioFiltered_HB`",
+"ru": "Младший байт `TccRatioFiltered_HB`"
+},
+"01D4": {
+"unit": "n",
+"en": "Lock-up check: passes with slip",
+"ru": "Проверка блокировки: проходы с проскальзыванием"
+},
+"01D5": {
+"unit": "n",
+"en": "Lock-up check: reference ratio, high byte",
+"ru": "Проверка блокировки: опорное отношение, старший байт"
+},
+"01D6": {
+"unit": "n16",
+"en": "Lock-up check: filtered throttle",
+"ru": "Проверка блокировки: сглаженный дроссель"
+},
+"01D7": {
+"unit": "n",
+"en": "Low byte of `TccTpsFiltered_HB`",
+"ru": "Младший байт `TccTpsFiltered_HB`"
+},
+"01D8": {
+"unit": "n",
+"en": "Lock-up check: reference ratio, low byte",
+"ru": "Проверка блокировки: опорное отношение, младший байт"
+},
+"01D9": {
+"unit": "n",
+"en": "Lock-up check: steady passes",
+"ru": "Проверка блокировки: установившиеся проходы"
+},
+"01DA": {
+"unit": "n",
+"en": "Lock-up check: slip events",
+"ru": "Проверка блокировки: случаи проскальзывания"
+},
+"01DB": {
+"unit": "n",
+"en": "A/C passes in the factory break-in mode",
+"ru": "Проходы кондиционера в заводском режиме"
+},
+"01DC": {
+"unit": "adc",
+"en": "A/C pressure sensor voltage; read, but no code writes it",
+"ru": "Напряжение датчика давления кондиционера; читается, но код его не записывает"
+},
+"01DF": {
+"unit": "n",
+"en": "Time of low battery voltage before the idle speed is raised",
+"ru": "Время низкого напряжения до повышения холостых оборотов"
+},
+"01E1": {
+"unit": "n",
+"en": "Load byte from the transmission controller",
+"ru": "Байт нагрузки от контроллера коробки"
+},
+"01E2": {
+"unit": "n",
+"en": "Gear byte from the transmission controller",
+"ru": "Байт передачи от контроллера коробки"
+},
+"01E3": {
+"unit": "n16",
+"en": "Extra injection pulse for a fast throttle opening",
+"ru": "Дополнительный впрыск при быстром открытии дросселя"
+},
+"01E5": {
+"unit": "tps",
+"en": "Throttle voltage one pass ago",
+"ru": "Напряжение ДПДЗ проход назад"
+},
+"01E6": {
+"unit": "tps",
+"en": "Rise of the throttle voltage in one pass",
+"ru": "Рост напряжения ДПДЗ за проход"
+},
+"01E7": {
+"unit": "n",
+"en": "Run time left for the secondary air pump",
+"ru": "Оставшееся время работы насоса вторичного воздуха"
+},
+"01E8": {
+"unit": "mask",
+"en": "Secondary air: windows that are met",
+"ru": "Вторичный воздух: выполненные условия"
+},
+"01E9": {
+"unit": "n",
+"en": "Secondary air: pump may run again",
+"ru": "Вторичный воздух: насос можно включить снова"
+},
+"01EA": {
+"unit": "n",
+"en": "Learned purge factor",
+"ru": "Выученный множитель продувки"
+},
+"01EB": {
+"unit": "n",
+"en": "Settling time before trims or purge are learned",
+"ru": "Время установления перед обучением коррекций или продувки"
+},
+"01EC": {
+"unit": "n",
+"en": "O2 switches during the purge phase",
+"ru": "Переключения O2 в фазе продувки"
+},
+"01ED": {
+"unit": "n",
+"en": "Air flow index for the purge duty",
+"ru": "Показатель расхода воздуха для продувки"
+},
+"01EE": {
+"unit": "n",
+"en": "Not used",
+"ru": "Не используется"
+},
+"01EF": {
+"unit": "n",
+"en": "Time since the last gear message",
+"ru": "Время после последнего сообщения о передаче"
+},
+"01F0": {
+"unit": "n",
+"en": "O2 response: time in the speed window",
+"ru": "Отклик O2: время в окне скорости"
+},
+"01F1": {
+"unit": "n",
+"en": "O2 response: samples in the block",
+"ru": "Отклик O2: измерения в блоке"
+},
+"01F2": {
+"unit": "n",
+"en": "O2 response: test time",
+"ru": "Отклик O2: время проверки"
+},
+"01F3": {
+"unit": "n",
+"en": "O2 response: a switch was seen",
+"ru": "Отклик O2: было переключение"
+},
+"01F4": {
+"unit": "n",
+"en": "O2 response: switches in the block",
+"ru": "Отклик O2: переключения в блоке"
+},
+"01F5": {
+"unit": "n16",
+"en": "O2 response: large steps in the block",
+"ru": "Отклик O2: крупные шаги в блоке"
+},
+"01F7": {
+"unit": "n16",
+"en": "O2 response: large steps in total",
+"ru": "Отклик O2: крупные шаги всего"
+},
+"01F8": {
+"unit": "n",
+"en": "Low byte of `O2RespStepsTotal`",
+"ru": "Младший байт `O2RespStepsTotal`"
+},
+"01F9": {
+"unit": "n",
+"en": "O2 response: switches in total",
+"ru": "Отклик O2: переключения всего"
+},
+"01FA": {
+"unit": "o2",
+"en": "O2 response: last voltage",
+"ru": "Отклик O2: последнее напряжение"
+},
+"01FB": {
+"unit": "n",
+"en": "State of the radiator fan, 0-31; bit 4 = engine running",
+"ru": "Состояние вентилятора, 0-31; бит 4 = двигатель работает"
+},
+"01FC": {
+"unit": "n",
+"en": "State of the A/C clutch, 0-15, with flags in bits 4-7",
+"ru": "Состояние муфты кондиционера, 0-15, флаги в битах 4-7"
+},
+"01FD": {
+"unit": "mask",
+"en": "Coolant, speed and pressure bands for fan and A/C",
+"ru": "Зоны температуры, скорости и давления для вентилятора и кондиционера"
+},
+"01FE": {
+"unit": "n",
+"en": "Shortest time in a fan state",
+"ru": "Наименьшее время состояния вентилятора"
+},
+"01FF": {
+"unit": "n",
+"en": "Time of the A/C cut-out",
+"ru": "Время отключения кондиционера"
+},
+"0200": {
+"unit": "n",
+"en": "Time that the fan is kept on after a very hot stop",
+"ru": "Время работы вентилятора после очень горячей остановки"
+},
+"0201": {
+"unit": "n",
+"en": "Purge monitor: filter weight",
+"ru": "Монитор продувки: коэффициент фильтра"
+},
+"0202": {
+"unit": "n",
+"en": "Purge monitor: start delay",
+"ru": "Монитор продувки: задержка начала"
+},
+"0203": {
+"unit": "n",
+"en": "Purge monitor: time of the baseline",
+"ru": "Монитор продувки: время опорного измерения"
+},
+"0204": {
+"unit": "steps",
+"en": "Purge monitor: baseline valve position",
+"ru": "Монитор продувки: опорное положение РХХ"
+},
+"0205": {
+"unit": "n",
+"en": "Purge monitor: baseline trim, $80 = 0",
+"ru": "Монитор продувки: опорная коррекция, $80 = 0"
+},
+"0206": {
+"unit": "rpm16",
+"en": "Purge monitor: baseline speed",
+"ru": "Монитор продувки: опорные обороты"
+},
+"0208": {
+"unit": "n",
+"en": "Purge monitor: trim with purge",
+"ru": "Монитор продувки: коррекция с продувкой"
+},
+"0209": {
+"unit": "rpm16",
+"en": "Purge monitor: speed with purge",
+"ru": "Монитор продувки: обороты с продувкой"
+},
+"020B": {
+"unit": "n",
+"en": "Purge duty wanted by the monitor",
+"ru": "Скважность продувки для монитора"
+},
+"020C": {
+"unit": "n",
+"en": "Purge monitor: present trim, $80 = 0",
+"ru": "Монитор продувки: текущая коррекция, $80 = 0"
+},
+"020D": {
+"unit": "n",
+"en": "Rest of the idle valve step, made with spark",
+"ru": "Остаток шага РХХ, выполняемый углом опережения"
+},
+"020E": {
+"unit": "n",
+"en": "Time below MINTHR before MINTHR is lowered",
+"ru": "Время ниже MINTHR до его уменьшения"
+},
+"020F": {
+"unit": "n",
+"en": "Delay after key-on before MINTHR is learned",
+"ru": "Задержка после включения до обучения MINTHR"
+},
+"0210": {
+"unit": "n",
+"en": "Fuel system monitor: hold-off time",
+"ru": "Монитор топливной системы: время запрета"
+},
+"0211": {
+"unit": "n16",
+"en": "Time of hot running at high speed, for the enrichment",
+"ru": "Время горячей работы на высоких оборотах, для обогащения"
+},
+"0213": {
+"unit": "n16",
+"en": "Hold time before that time counts down",
+"ru": "Время удержания до обратного отсчёта"
+},
+"0215": {
+"unit": "n",
+"en": "Charging check: time out of range",
+"ru": "Проверка зарядки: время вне пределов"
+},
+"0216": {
+"unit": "n",
+"en": "Time since the last transmission controller message",
+"ru": "Время после последнего сообщения контроллера коробки"
+},
+"0217": {
+"unit": "n",
+"en": "Debounce of the power steering switch",
+"ru": "Антидребезг выключателя ГУР"
+},
+"0218": {
+"unit": "n",
+"en": "Delay before the ASD voltage is checked",
+"ru": "Задержка до проверки напряжения ASD"
+},
+"0219": {
+"unit": "map",
+"en": "MAP for the scan tool, taken once per event",
+"ru": "MAP для сканера, берётся раз за событие"
+},
+"021A": {
+"unit": "C",
+"en": "Coolant temperature before filtering",
+"ru": "Температура ОЖ до фильтра"
+},
+"021B": {
+"unit": "C",
+"en": "Intake air temperature before filtering",
+"ru": "Температура воздуха до фильтра"
+},
+"021C": {
+"unit": "n",
+"en": "Scan tool: buffer for a RAM program, up to $0437",
+"ru": "Сканер: буфер программы в ОЗУ, до $0437"
+},
+"021E": {
+"unit": "n",
+"en": "Start address of the RAM program",
+"ru": "Адрес запуска программы в ОЗУ"
+},
+"0400": {
+"unit": "mask",
+"en": "I/O device: output latch 1 and status, see io_map.md",
+"ru": "Устройство ввода-вывода: выходы 1 и состояние, см. io_map.md"
+},
+"0401": {
+"unit": "mask",
+"en": "I/O device: output latch 2 and status",
+"ru": "Устройство ввода-вывода: выходы 2 и состояние"
+},
+"0403": {
+"unit": "mask",
+"en": "I/O device: chip selects and tachometer",
+"ru": "Устройство ввода-вывода: выбор микросхем и тахометр"
+},
+"0409": {
+"unit": "mask",
+"en": "I/O device: heartbeat, reset of the companion chip, inputs",
+"ru": "Устройство ввода-вывода: «пульс», сброс вспомогательной микросхемы, входы"
+},
+"0410": {
+"unit": "n",
+"en": "I/O device: injector command",
+"ru": "Устройство ввода-вывода: команда форсунок"
+},
+"0418": {
+"unit": "n16",
+"en": "I/O device: tachometer pulse length",
+"ru": "Устройство ввода-вывода: длина импульса тахометра"
+},
+"0424": {
+"unit": "n16",
+"en": "I/O device: pulse width of cylinder 1, 1 us per count",
+"ru": "Устройство ввода-вывода: длительность цилиндра 1, 1 мкс на единицу"
+},
+"0428": {
+"unit": "n16",
+"en": "I/O device: pulse width of cylinder 2",
+"ru": "Устройство ввода-вывода: длительность цилиндра 2"
+},
+"042C": {
+"unit": "n16",
+"en": "I/O device: pulse width of cylinder 3",
+"ru": "Устройство ввода-вывода: длительность цилиндра 3"
+},
+"0430": {
+"unit": "n16",
+"en": "I/O device: pulse width of cylinder 4",
+"ru": "Устройство ввода-вывода: длительность цилиндра 4"
+},
+"0438": {
+"unit": "n",
+"en": "Misfire lamp: blink pattern",
+"ru": "Лампа пропусков: рисунок мигания"
+},
+"0439": {
+"unit": "n",
+"en": "Misfire lamp: hold time",
+"ru": "Лампа пропусков: время удержания"
+},
+"043B": {
+"unit": "n",
+"en": "Fuel system state for OBD-II: 1 open loop, 2 closed loop, 4 open loop by load, 8 fault",
+"ru": "Состояние топливной системы для OBD-II: 1 разомкнутый контур, 2 замкнутый, 4 разомкнут по нагрузке, 8 неисправность"
+},
+"043C": {
+"unit": "pct",
+"en": "Engine load for OBD-II",
+"ru": "Нагрузка двигателя для OBD-II"
+},
+"043E": {
+"unit": "n16",
+"en": "Catalyst: test time",
+"ru": "Катализатор: время проверки"
+},
+"0440": {
+"unit": "n16",
+"en": "Catalyst: settling time",
+"ru": "Катализатор: время установления"
+},
+"0442": {
+"unit": "n",
+"en": "Catalyst: estimated warm-up",
+"ru": "Катализатор: оценка прогрева"
+},
+"0443": {
+"unit": "n16",
+"en": "Catalyst: switches of the upstream sensor",
+"ru": "Катализатор: переключения переднего датчика"
+},
+"0444": {
+"unit": "n",
+"en": "Low byte of `CatUpstreamSwitches_HB`",
+"ru": "Младший байт `CatUpstreamSwitches_HB`"
+},
+"0445": {
+"unit": "n16",
+"en": "Catalyst: switches of the downstream sensor",
+"ru": "Катализатор: переключения заднего датчика"
+},
+"0446": {
+"unit": "n",
+"en": "Low byte of `CatDownstreamSwitches_HB`",
+"ru": "Младший байт `CatDownstreamSwitches_HB`"
+},
+"0447": {
+"unit": "n",
+"en": "Injection timing code in use",
+"ru": "Действующий код фазы впрыска"
+},
+"0448": {
+"unit": "n",
+"en": "Injection timing code for the next change",
+"ru": "Код фазы впрыска для следующей смены"
+},
+"0449": {
+"unit": "n",
+"en": "Crank event in the 720 degree cycle",
+"ru": "Событие коленвала в цикле 720 градусов"
+},
+"044A": {
+"unit": "n",
+"en": "Engine speed band of the injection timing",
+"ru": "Зона оборотов для фазы впрыска"
+},
+"044B": {
+"unit": "n",
+"en": "MAP band of the injection timing",
+"ru": "Зона MAP для фазы впрыска"
+},
+"044C": {
+"unit": "map",
+"en": "MAP at the last change of the timing code",
+"ru": "MAP при последней смене кода фазы"
+},
+"044D": {
+"unit": "rpm",
+"en": "Engine speed at the last change of the timing code",
+"ru": "Обороты при последней смене кода фазы"
+},
+"044E": {
+"unit": "n",
+"en": "Injector whose driver is being checked",
+"ru": "Форсунка, чей драйвер проверяется"
+},
+"044F": {
+"unit": "n",
+"en": "Fuel reduction for a closing idle valve",
+"ru": "Уменьшение топлива при закрытии РХХ"
+},
+"0450": {
+"unit": "n",
+"en": "Events since the fuel came back",
+"ru": "События после возврата топлива"
+},
+"0451": {
+"unit": "steps",
+"en": "Largest wanted opening step of the idle valve",
+"ru": "Наибольший требуемый шаг открытия РХХ"
+},
+"0452": {
+"unit": "n",
+"en": "Fuel factor from the pressure across the injector",
+"ru": "Топливный множитель по перепаду давления на форсунке"
+},
+"0453": {
+"unit": "n",
+"en": "Divider for the decay of the speed without pulses",
+"ru": "Делитель для спада скорости без импульсов"
+},
+"0454": {
+"unit": "n",
+"en": "Longest main loop pass",
+"ru": "Самый долгий проход главного цикла"
+},
+"0455": {
+"unit": "n",
+"en": "Length of the last main loop pass",
+"ru": "Длительность последнего прохода главного цикла"
+},
+"0456": {
+"unit": "n",
+"en": "Misfire: events for which the lamp state is held",
+"ru": "Пропуски: события удержания лампы"
+},
+"0457": {
+"unit": "n",
+"en": "Misfire: events with rising speed",
+"ru": "Пропуски: события с ростом оборотов"
+},
+"0458": {
+"unit": "n",
+"en": "Misfire: events since the last step",
+"ru": "Пропуски: события после последнего шага"
+},
+"0459": {
+"unit": "n",
+"en": "O2 response: delay after an A/C change",
+"ru": "Отклик O2: задержка после переключения кондиционера"
+},
+"045A": {
+"unit": "n",
+"en": "Settling time of the trim between monitors",
+"ru": "Время установления коррекции между мониторами"
+},
+"045B": {
+"unit": "n",
+"en": "Downstream O2: time in the fault range",
+"ru": "Задний O2: время в зоне неисправности"
+},
+"045C": {
+"unit": "n",
+"en": "Downstream O2: periods in the fault range",
+"ru": "Задний O2: число периодов в зоне неисправности"
+},
+"045D": {
+"unit": "adc",
+"en": "Barometer reading: highest MAP voltage",
+"ru": "Измерение барометра: наибольшее напряжение MAP"
+},
+"045E": {
+"unit": "adc",
+"en": "Barometer reading: lowest MAP voltage",
+"ru": "Измерение барометра: наименьшее напряжение MAP"
+},
+"045F": {
+"unit": "n",
+"en": "Crank events since the EGR changed",
+"ru": "События коленвала после переключения EGR"
+},
+"0460": {
+"unit": "n",
+"en": "Delay after the start before EGR is allowed",
+"ru": "Задержка после пуска до разрешения EGR"
+},
+"0461": {
+"unit": "n",
+"en": "Bad MAP readings",
+"ru": "Неверные измерения MAP"
+},
+"0462": {
+"unit": "n",
+"en": "Fuel system monitor: very high trims",
+"ru": "Монитор топливной системы: очень большие коррекции"
+},
+"0463": {
+"unit": "mask",
+"en": "Purge monitor flags",
+"ru": "Флаги монитора продувки"
+},
+"0468": {
+"unit": "V",
+"en": "Purge monitor: battery voltage at the start",
+"ru": "Монитор продувки: напряжение батареи в начале"
+},
+"0469": {
+"unit": "n",
+"en": "Purge monitor: alternator duty at the start",
+"ru": "Монитор продувки: скважность генератора в начале"
+},
+"046C": {
+"unit": "n",
+"en": "Purge monitor: failed passes",
+"ru": "Монитор продувки: неудачные проходы"
+},
+"046D": {
+"unit": "n",
+"en": "Cruise: time without the button logic after a change",
+"ru": "Круиз: время без опроса кнопок после изменения"
+},
+"046E": {
+"unit": "steps",
+"en": "Idle valve steps for the alternator load",
+"ru": "Шаги РХХ на нагрузку генератора"
+},
+"046F": {
+"unit": "n",
+"en": "Filtered alternator field duty",
+"ru": "Сглаженная скважность возбуждения генератора"
+},
+"0470": {
+"unit": "n",
+"en": "Cylinder trims: time per ramp step",
+"ru": "Коррекции цилиндров: время шага нарастания"
+},
+"0471": {
+"unit": "n",
+"en": "Cylinder trims: ramp of the long-term trim",
+"ru": "Коррекции цилиндров: нарастание долговременной коррекции"
+},
+"0472": {
+"unit": "n",
+"en": "Cylinder trims: second ramp",
+"ru": "Коррекции цилиндров: второе нарастание"
+},
+"0473": {
+"unit": "n",
+"en": "Fan: time in the present state",
+"ru": "Вентилятор: время в текущем состоянии"
+},
+"0474": {
+"unit": "n",
+"en": "Sum of short-term and long-term trim, signed",
+"ru": "Сумма кратковременной и долговременной коррекций, со знаком"
+},
+"0475": {
+"unit": "n",
+"en": "Misfire: events before the next check",
+"ru": "Пропуски: события до следующей проверки"
+},
+"0476": {
+"unit": "n",
+"en": "Misfire: limit of the speed drop",
+"ru": "Пропуски: предел падения оборотов"
+},
+"0477": {
+"unit": "n",
+"en": "Camshaft edge angle after the crank event",
+"ru": "Угол фронта распредвала после события коленвала"
+},
+"0478": {
+"unit": "n",
+"en": "Timer overflows while a long period is measured",
+"ru": "Переполнения таймера при измерении длинного периода"
+},
+"0479": {
+"unit": "n16",
+"en": "Time from the slot edge to the crank event",
+"ru": "Время от фронта прорези до события коленвала"
+},
+"047B": {
+"unit": "n16",
+"en": "Gated time of the camshaft signal",
+"ru": "Время сигнала распредвала по стробу"
+},
+"047C": {
+"unit": "n",
+"en": "Low byte of `CamGateCount_HB`",
+"ru": "Младший байт `CamGateCount_HB`"
+},
+"047D": {
+"unit": "n",
+"en": "Crank events in P/N at standstill, for the start check",
+"ru": "События коленвала в P/N на месте, для проверки пуска"
+},
+"047E": {
+"unit": "n",
+"en": "Time of normal operation",
+"ru": "Время нормальной работы"
+},
+"0480": {
+"unit": "n",
+"en": "Fast serial mode: state of the download",
+"ru": "Быстрый режим линии: состояние загрузки"
+},
+"0481": {
+"unit": "n",
+"en": "Scan tool override: which output",
+"ru": "Подмена со сканера: какой выход"
+},
+"0482": {
+"unit": "n",
+"en": "Scan tool override: 1 on, 2 off",
+"ru": "Подмена со сканера: 1 включено, 2 выключено"
+},
+"0483": {
+"unit": "n",
+"en": "Scan tool override: time",
+"ru": "Подмена со сканера: время"
+},
+"0484": {
+"unit": "mask",
+"en": "O2 loop flags for the scan tool",
+"ru": "Флаги обратной связи для сканера"
+},
+"0485": {
+"unit": "n",
+"en": "ISO 9141: step inside the state",
+"ru": "ISO 9141: шаг внутри состояния"
+},
+"0486": {
+"unit": "n",
+"en": "ISO 9141: state",
+"ru": "ISO 9141: состояние"
+},
+"0487": {
+"unit": "n16",
+"en": "ISO 9141: end of the received bytes",
+"ru": "ISO 9141: конец принятых байтов"
+},
+"0489": {
+"unit": "n16",
+"en": "ISO 9141: next byte to send",
+"ru": "ISO 9141: следующий байт для передачи"
+},
+"048B": {
+"unit": "n16",
+"en": "ISO 9141: end of the reply",
+"ru": "ISO 9141: конец ответа"
+},
+"048D": {
+"unit": "n",
+"en": "ISO 9141: time-out",
+"ru": "ISO 9141: тайм-аут"
+},
+"048E": {
+"unit": "n",
+"en": "Request: header byte 1",
+"ru": "Запрос: байт заголовка 1"
+},
+"048F": {
+"unit": "n",
+"en": "Request: header byte 2",
+"ru": "Запрос: байт заголовка 2"
+},
+"0490": {
+"unit": "n",
+"en": "Request: address of the scan tool",
+"ru": "Запрос: адрес сканера"
+},
+"0491": {
+"unit": "n",
+"en": "Request: service",
+"ru": "Запрос: режим"
+},
+"0492": {
+"unit": "n",
+"en": "Request: PID",
+"ru": "Запрос: PID"
+},
+"0493": {
+"unit": "n",
+"en": "Reply: data byte 1",
+"ru": "Ответ: байт данных 1"
+},
+"0494": {
+"unit": "n",
+"en": "Reply: data byte 2",
+"ru": "Ответ: байт данных 2"
+},
+"0495": {
+"unit": "n",
+"en": "Reply: data byte 3",
+"ru": "Ответ: байт данных 3"
+},
+"0496": {
+"unit": "n",
+"en": "Reply: data byte 4",
+"ru": "Ответ: байт данных 4"
+},
+"0497": {
+"unit": "n",
+"en": "Reply: data byte 5",
+"ru": "Ответ: байт данных 5"
+},
+"0498": {
+"unit": "n",
+"en": "Fault code being converted, high byte",
+"ru": "Преобразуемый код ошибки, старший байт"
+},
+"0499": {
+"unit": "n",
+"en": "Place in the fault list",
+"ru": "Место в списке ошибок"
+},
+"049A": {
+"unit": "n",
+"en": "Fault codes left to send",
+"ru": "Осталось передать кодов ошибок"
+},
+"049B": {
+"unit": "n",
+"en": "Fast RAM read: expected echo",
+"ru": "Быстрое чтение ОЗУ: ожидаемое эхо"
+},
+"049C": {
+"unit": "n",
+"en": "Fast RAM read: address",
+"ru": "Быстрое чтение ОЗУ: адрес"
+},
+"049D": {
+"unit": "n",
+"en": "Fast RAM read: value",
+"ru": "Быстрое чтение ОЗУ: значение"
+},
+"049E": {
+"unit": "mask",
+"en": "Downstream O2, barometer and trim flags",
+"ru": "Флаги заднего O2, барометра и коррекций"
+},
+"049F": {
+"unit": "n",
+"en": "MAP check: time in the fault range",
+"ru": "Проверка MAP: время в зоне неисправности"
+},
+"04A0": {
+"unit": "n",
+"en": "MAP check: time to clear the fault",
+"ru": "Проверка MAP: время до снятия ошибки"
+},
+"04A1": {
+"unit": "n",
+"en": "Secondary air: attempts",
+"ru": "Вторичный воздух: попытки"
+},
+"04A2": {
+"unit": "n",
+"en": "Secondary air: step of the trim",
+"ru": "Вторичный воздух: шаг коррекции"
+},
+"04A3": {
+"unit": "n16",
+"en": "Secondary air: delay",
+"ru": "Вторичный воздух: задержка"
+},
+"04A4": {
+"unit": "n",
+"en": "Low byte of `SecAirTestDelay_HB`",
+"ru": "Младший байт `SecAirTestDelay_HB`"
+},
+"04A5": {
+"unit": "n",
+"en": "Secondary air: test state, 0-14",
+"ru": "Вторичный воздух: состояние проверки, 0-14"
+},
+"04A6": {
+"unit": "n16",
+"en": "Secondary air: time in the state",
+"ru": "Вторичный воздух: время в состоянии"
+},
+"04A7": {
+"unit": "n",
+"en": "Low byte of `SecAirTestTime_HB`",
+"ru": "Младший байт `SecAirTestTime_HB`"
+},
+"04A8": {
+"unit": "n",
+"en": "Secondary air: step of the last attempt",
+"ru": "Вторичный воздух: шаг прошлой попытки"
+},
+"04A9": {
+"unit": "n16",
+"en": "Secondary air: pulse width at the start of the test",
+"ru": "Вторичный воздух: длительность впрыска в начале проверки"
+},
+"04AB": {
+"unit": "n",
+"en": "Secondary air: repeats",
+"ru": "Вторичный воздух: повторы"
+},
+"04AD": {
+"unit": "n",
+"en": "Secondary air: events before the test may start",
+"ru": "Вторичный воздух: события до начала проверки"
+},
+"04AE": {
+"unit": "n",
+"en": "Delay of the A/C clutch during deceleration",
+"ru": "Задержка муфты кондиционера при торможении двигателем"
+},
+"04AF": {
+"unit": "n",
+"en": "EGR monitor: failed passes",
+"ru": "Монитор EGR: неудачные проходы"
+},
+"04B0": {
+"unit": "n",
+"en": "Fuel system monitor: healing counter",
+"ru": "Монитор топливной системы: счётчик снятия ошибки"
+},
+"04B1": {
+"unit": "n",
+"en": "Ramp of the throttle enrichment at high MAP",
+"ru": "Нарастание обогащения при высоком MAP"
+},
+"04B2": {
+"unit": "n",
+"en": "Compared but never written, stays 0",
+"ru": "Сравнивается, но не записывается, всегда 0"
+},
+"04B3": {
+"unit": "n",
+"en": "Trim from the downstream O2 sensor, signed",
+"ru": "Коррекция от заднего датчика O2, со знаком"
+},
+"04B4": {
+"unit": "n",
+"en": "Time between two steps of that trim",
+"ru": "Время между шагами этой коррекции"
+},
+"04B5": {
+"unit": "n",
+"en": "Knock sensor check: time out of range",
+"ru": "Проверка датчика детонации: время вне пределов"
+},
+"04B6": {
+"unit": "mask",
+"en": "System status flags, see the bits",
+"ru": "Флаги состояния системы, см. биты"
+},
+"04B7": {
+"unit": "n",
+"en": "Variable rev limit: on delay",
+"ru": "Переменный ограничитель: задержка включения"
+},
+"04B8": {
+"unit": "n",
+"en": "Variable rev limit: off delay",
+"ru": "Переменный ограничитель: задержка выключения"
+},
+"04B9": {
+"unit": "rpm",
+"en": "Variable rev limit; $FF in B4CC",
+"ru": "Переменный ограничитель оборотов; в B4CC $FF"
+},
+"04BA": {
+"unit": "map",
+"en": "Variable rev limit: MAP limit from the barometer",
+"ru": "Переменный ограничитель: порог MAP по барометру"
+},
+"04BB": {
+"unit": "V",
+"en": "Voltage behind the ASD relay, corrected",
+"ru": "Напряжение за реле ASD, исправленное"
+},
+"04BC": {
+"unit": "V",
+"en": "Same, one step ago",
+"ru": "То же, шаг назад"
+},
+"04BD": {
+"unit": "V",
+"en": "Same, at the start",
+"ru": "То же, в начале"
+},
+"04BE": {
+"unit": "n",
+"en": "Thermostat check: time",
+"ru": "Проверка термостата: время"
+},
+"04BF": {
+"unit": "mask",
+"en": "Development mode: flags",
+"ru": "Режим разработки: флаги"
+},
+"04C0": {
+"unit": "n",
+"en": "Development mode: spark advance",
+"ru": "Режим разработки: угол опережения"
+},
+"04C1": {
+"unit": "n16",
+"en": "Development mode: injector pulse width",
+"ru": "Режим разработки: длительность впрыска"
+},
+"04C2": {
+"unit": "n",
+"en": "Development mode: low byte of the pulse width",
+"ru": "Режим разработки: младший байт длительности"
+},
+"04C3": {
+"unit": "n",
+"en": "Fast serial mode: request bits",
+"ru": "Быстрый режим линии: биты запроса"
+},
+"04C4": {
+"unit": "n",
+"en": "Not used in this code",
+"ru": "В этом коде не используется"
+},
+"083E": {
+"unit": "n",
+"en": "Named in the original disassembly, no access in this code",
+"ru": "Названо в исходном дизассемблере, обращений в коде нет"
+}
+}

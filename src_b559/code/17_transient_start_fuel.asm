@@ -43,7 +43,7 @@ L6D93:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Factor_LeanoutOrEnrichTime_MAP
         clra
-        staa    >Factor_DecelLeanoutWhenMAPDecreasing_Temp
+        staa    >TransientLeanoutFactor_Map
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$02
         beq     TransFuel_CalculateIncreasingMAPTransientFuel
@@ -59,15 +59,15 @@ L6D93:
 ;---------------------------------------------------------------------------------------------------
 TransFuel_CalculateIncreasingMAPTransientFuel:
         ldaa    <Temp0
-        suba    >MAPTRG_DeltaMapTriggerLevelPartThrottle ; MAPTRG: MAP Delta required to trigger transient enrichment
+        suba    >MAPTRG_DeltaMapTriggerLevelPartThrottle ; MAPTRG: MAP rise that starts transient fuel
         bcs     L6DD5
-        cmpa    >MAPMAX_MaxDeltaMapAllowedPartThrottle ; MAPMAX: Maximum Delta MAP allowed
+        cmpa    >MAPMAX_MaxDeltaMapAllowedPartThrottle ; MAPMAX: Largest MAP rise that counts for transient fuel
         bcs     L6DC6
-        ldaa    >MAPMAX_MaxDeltaMapAllowedPartThrottle ; MAPMAX: Maximum Delta MAP allowed
+        ldaa    >MAPMAX_MaxDeltaMapAllowedPartThrottle ; MAPMAX: Largest MAP rise that counts for transient fuel
 L6DC6:
         staa    <Temp1
         ldaa    <CoolantTemp
-        ldx     #AESLOP_DeltaMAPEnrichment_FromTemp  ; AESLOP: Transient Enrichment PW Addition
+        ldx     #AESLOP_DeltaMAPEnrichment_FromTemp  ; AESLOP: Transient fuel per MAP rise, over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp1
         mul
@@ -83,12 +83,12 @@ L6DD5:
 ; filtered MAP is moved towards the current value. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransFuel_CalculateDecreasingMAPTransientFuel:
-        ldx     #LMAPTC_TimeConstant                 ; LMAPTC: lean out time constant based on MAP
+        ldx     #LMAPTC_TimeConstant                 ; LMAPTC: Filter weight of MAP while it falls, over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Factor_LeanoutOrEnrichTime_MAP
         brset   <BitFlags65,#$01,L6E2C               ; wide-open throttle
         ldaa    <EngineRpm_HB
-        cmpa    >LOTRPM_MinRpmForMapLeanout          ; LOTRPM: No map leanout if below this RPM
+        cmpa    >LOTRPM_MinRpmForMapLeanout          ; LOTRPM: Lowest engine speed for the lean-out from MAP
         bcs     L6E2C
         ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
         bita    #$20
@@ -101,15 +101,15 @@ L6DF6:
         bcs     L6E2C
         ldaa    <Temp0
         nega
-        ldab    >Factor_DecelLeanoutWhenMAPDecreasing_Temp
+        ldab    >TransientLeanoutFactor_Map
         beq     L6E0D
-        adda    >DECHYS_DeltaMapHysteresisonTriggerLevels ; DECHYS: delta map hysteresis on trigger levels
+        adda    >DECHYS_DeltaMapHysteresisonTriggerLevels ; DECHYS: Hysteresis of the MAP fall limits
 L6E0D:
-        cmpa    >DECTRG_DeltaMapTriggerForNoIncrementalLeanout ; DECTRG: delta map trigger level for no incremental leanout
+        cmpa    >DECTRG_DeltaMapTriggerForNoIncrementalLeanout ; DECTRG: MAP fall that starts the lean-out
         bcs     L6E2C
-        cmpa    >DTRG2_DeltaMapTriggerForMaxLeanout  ; DTRG2: delta map trigger level for max leanout on decel
+        cmpa    >DTRG2_DeltaMapTriggerForMaxLeanout  ; DTRG2: MAP fall for the full lean-out
         bcs     L6E26
-        ldaa    >DCELTM_O2CNTRInhibitAfterLeanoutDone ; DCELTM: O2CNTR inhibit after MAP/THR leanout is done (times 11 ms)
+        ldaa    >DCELTM_O2CNTRInhibitAfterLeanoutDone ; DCELTM: Passes after the lean-out in which closed loop is held off
         staa    <Timer_O2InhibitSwitchingRichIdleToClosedLoop
         ldaa    <CoolantTemp
         ldx     #NEGSL2_DeltaMAPLeanout_FromTemp     ; DECEL: Deceleration, MAP falling: lean-out factor over coolant temperature
@@ -125,7 +125,7 @@ L6E26:
 L6E2C:
         clrb
 L6E2D:
-        stab    >Factor_DecelLeanoutWhenMAPDecreasing_Temp
+        stab    >TransientLeanoutFactor_Map
 L6E30:
         ldaa    <Counter_MainLoop
         bita    #$07
@@ -162,28 +162,28 @@ TransFuel_IncludeTPSTransients:
         ldaa    <CoolantTemp
         ldab    <TpsVolts
         subb    <TpsAverageValue_HB
-        stab    >Temp1_X
+        stab    >TpsRiseNow
         stab    <Temp0
         bcs     TransFuel_CalculateDecreasingTPSTransientFuel
         ldx     #THRTCN_EnrichmentTime_FromTemp      ; Throttle opening: weight with which the throttle average follows, over coolant (length
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Factor_LeanoutOrEnrichTime_TPS
         clra
-        staa    >Timer_OffThrottleFuelEnrich2
-        staa    <Factor_DecelLeanoutWhenMAPDecreasing
+        staa    >TransientLeanoutFactor_Tps
+        staa    <TransientLeanoutFactor
         ldaa    <Temp0
-        suba    >POSTRG_PositiveTransientTriggerLevel ; POSTRG: Positive Transient Enrich Trigger Level in volts times 0.02
+        suba    >POSTRG_PositiveTransientTriggerLevel ; POSTRG: Throttle opening that starts transient fuel
         bcc     L6E7E
         jmp     >L6F1E
 
 L6E7E:
-        cmpa    >THRMAX_MaxDeltaTHR                  ; THRMAX: Max Delta THR (THR-AVTHR-POSTRG) - value of $26 is .51 volts
+        cmpa    >THRMAX_MaxDeltaTHR                  ; THRMAX: Largest throttle opening that counts for transient fuel
         bcs     L6E86
-        ldaa    >THRMAX_MaxDeltaTHR                  ; THRMAX: Max Delta THR (THR-AVTHR-POSTRG) - value of $26 is .51 volts
+        ldaa    >THRMAX_MaxDeltaTHR                  ; THRMAX: Largest throttle opening that counts for transient fuel
 L6E86:
         staa    <Temp1
         ldaa    <CoolantTemp
-        ldx     #POSSLP_DeltaTPSEnrichment_FromTemp  ; POSSLP: Throttle Transient Enrich PW Addition
+        ldx     #POSSLP_DeltaTPSEnrichment_FromTemp  ; POSSLP: Transient fuel per throttle opening, over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp1
         mul
@@ -201,7 +201,7 @@ L6E9C:
 ; Transient fuel, throttle closing: lean-out factor by coolant (LC316) with hysteresis. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransFuel_CalculateDecreasingTPSTransientFuel:
-        ldx     #LOTIME_DecelLeanoutTimeConstant_FromTemp ; LOTIME: Leanout Time Constant based on Delta THR - uses average throttle
+        ldx     #LOTIME_DecelLeanoutTimeConstant_FromTemp ; LOTIME: Filter weight of the throttle while it closes, over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Factor_LeanoutOrEnrichTime_TPS
         brclr   <KeyOnOrEngineRunningTime,#$FF,TransFuel_ClearLeanOutFactor
@@ -210,16 +210,16 @@ TransFuel_CalculateDecreasingTPSTransientFuel:
         bcs     TransFuel_ClearLeanOutFactor
         ldaa    <Temp0
         nega
-        ldab    >Timer_OffThrottleFuelEnrich2
+        ldab    >TransientLeanoutFactor_Tps
         beq     L6EBE
-        adda    >LOTHYS_LeanoutDeltaThrottleHysteresis ; LOTHYS: hysteresis about delta THR trigger levels
+        adda    >LOTHYS_LeanoutDeltaThrottleHysteresis ; LOTHYS: Hysteresis of the throttle closing limits
 L6EBE:
-        cmpa    >LOTTRG_DeltaTriggerForDecelLeanout  ; LOTTRG: Main trigger (Delta trigger level for THR leanout) - Delta THR. MP Tun
+        cmpa    >LOTTRG_DeltaTriggerForDecelLeanout  ; LOTTRG: Throttle closing that starts the lean-out
         bcs     TransFuel_ClearLeanOutFactor
-        cmpa    >LOTRG2_SecondDecelLeanoutTrigger    ; LOTRG2: Second trigger - leanout inc toward 1 when between triggers
+        cmpa    >LOTRG2_SecondDecelLeanoutTrigger    ; LOTRG2: Second limit of the throttle closing; between the limits the lean-out fades
         bcs     L6ED2
         ldaa    <CoolantTemp
-        ldx     #LOTTHR_DecelLeanoutFactor_FromTemp  ; LOTTHR: Decel leanout factor - THR based. When Y is zero, factor is 1.00
+        ldx     #LOTTHR_DecelLeanoutFactor_FromTemp  ; LOTTHR: Lean-out for a closing throttle over coolant temperature (0 = none)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         bra     TransFuel_StoreLeanOutFactor
 
@@ -245,22 +245,22 @@ TransFuel_ClearLeanOutFactor:
 ; stores the pulse width and calculates the extra fuel for idle valve moves. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransFuel_StoreLeanOutFactor:
-        stab    >Timer_OffThrottleFuelEnrich2
+        stab    >TransientLeanoutFactor_Tps
         beq     L6EE8
-        ldaa    >Factor_DecelLeanoutWhenMAPDecreasing_Temp
+        ldaa    >TransientLeanoutFactor_Map
         beq     L6EED
         mul
         adca    #$00
         bra     L6EEE
 
 L6EE8:
-        ldaa    >Factor_DecelLeanoutWhenMAPDecreasing_Temp
+        ldaa    >TransientLeanoutFactor_Map
         bra     L6EEE
 
 L6EED:
         tba
 L6EEE:
-        staa    <Factor_DecelLeanoutWhenMAPDecreasing
+        staa    <TransientLeanoutFactor
         beq     L6EF5
         bset    <BitFlags66,#$10                     ; open loop forced (enrichment, lean-out)
 L6EF5:
@@ -304,7 +304,7 @@ L6F24:
         bcs     L6F3F
         staa    >DeltaToDesiredAISPos
 L6F3F:
-        cmpa    >POSTIG_MinAisPulseRequireToTriggerEnrichment ; POSTIG: Min AIS pulse required to trigger enrichment (steps)
+        cmpa    >POSTIG_MinAisPulseRequireToTriggerEnrichment ; POSTIG: Smallest idle valve movement that adds fuel
         bcs     L6F70
         clr     >AISEnleanmentPW
         ldaa    >DeltaToDesiredAISPos
@@ -312,7 +312,7 @@ L6F3F:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <CoolantTemp
-        ldx     #AISPL2_AISEnrichmentFactorFromCoolantTemp ; AISPL2: AISEnrichmentFactorFromCoolantTemp
+        ldx     #AISPL2_AISEnrichmentFactorFromCoolantTemp ; AISPL2: Fuel for an opening idle valve: factor over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pulb
         psha
@@ -336,7 +336,7 @@ L6F66:
 
 L6F70:
         ldaa    <CoolantTemp
-        ldx     #AISNLC_AISEnleanmentPWFromCoolantTemp ; AISNLC: AISEnleanmentPWFromCoolantTemp
+        ldx     #AISNLC_AISEnleanmentPWFromCoolantTemp ; AISNLC: Fuel reduction for a closing idle valve, over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >AISEnleanmentPW
 L6F7B:
@@ -382,11 +382,11 @@ L6F9D:
 L6FA0:
         jsr     >AllowForHeatSoakAfterStall          ; Raises the effective coolant temperature after a short stall (RUNTMP vs time stopped, limi
         brset   <BitFlags65,#$80,L6FAF               ; throttle open (off idle)
-        cmpa    >STRLMT_ColdestTempAllowedAtClosedThrottle ; STRLMT: Coldest temperature accepted as input to STRTFL table - anything below
+        cmpa    >STRLMT_ColdestTempAllowedAtClosedThrottle ; STRLMT: Lowest coolant temperature used for STRTFL with a closed throttle
         bcc     L6FAF
-        ldaa    >STRLMT_ColdestTempAllowedAtClosedThrottle ; STRLMT: Coldest temperature accepted as input to STRTFL table - anything below
+        ldaa    >STRLMT_ColdestTempAllowedAtClosedThrottle ; STRLMT: Lowest coolant temperature used for STRTFL with a closed throttle
 L6FAF:
-        ldx     #STRTFL_FuelStartFromCoolantTemp     ; STRTFL: Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL +
+        ldx     #STRTFL_FuelStartFromCoolantTemp     ; STRTFL: Start fuel over coolant temperature. Pulse width in us = [STRTFL^2 x (1 - STFB
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         mul
         std     <Temp0
@@ -409,11 +409,11 @@ L6FCF:
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
         sty     <Temp0
         ldaa    <Counter_EPP_MaxFF
-        ldx     #EPPMUL_FuelStartFuelPerEPP          ; EPPMUL: Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL +
+        ldx     #EPPMUL_FuelStartFuelPerEPP          ; EPPMUL: Start fuel reduction over the number of crank events
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp4
         ldaa    <CoolantTemp
-        ldx     #STFTMP_FuelStartFuelFromCoolant     ; STFTMP: Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL +
+        ldx     #STFTMP_FuelStartFuelFromCoolant     ; STFTMP: Start fuel reduction over cranking time: factor over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp4
         mul
@@ -428,11 +428,11 @@ L6FCF:
         std     <Temp0
 L7003:
         ldaa    <BaroPressure
-        ldx     #STFBAR_FuelStartReductionFromBaro   ; STFBAR: Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL +
+        ldx     #STFBAR_FuelStartReductionFromBaro   ; STFBAR: Start fuel reduction over barometric pressure
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp4
         ldaa    <CoolantTemp
-        ldx     #STFTM2_FuelStartFuelFromCoolant2    ; STFTM2: Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL +
+        ldx     #STFTM2_FuelStartFuelFromCoolant2    ; STFTM2: Altitude correction of the start fuel: factor over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp4
         mul
@@ -469,7 +469,7 @@ L703B:
         jsr     >DebugMode_InjectorOverride          ; Diagnostic override of the injector pulse width.
         std     <InjectorPulsewidth_HB
         cli
-        ldx     #SFDCAY_FuelStartDecayIntoRun        ; SFDCAY: Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL +
+        ldx     #SFDCAY_FuelStartDecayIntoRun        ; SFDCAY: Rate of change from start fuel to running fuel, over coolant temperature
         ldaa    <CoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Factor_StartFuelDecayIntoRunFuel

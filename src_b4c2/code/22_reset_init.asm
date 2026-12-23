@@ -117,7 +117,7 @@ L8E7B:
         ldab    #$DF
         stab    <CurrentAisPosition
         ldaa    #$80
-        staa    <Timer_DacalCountdown
+        staa    <IdleAirLearned
         jsr     >EraseErrorCodes                     ; Clears all stored fault codes.
         ldaa    >KNADF2_DefaultKnockVoltsAverage2    ; KNADF2: Start value of the average knock voltage
         clrb
@@ -248,13 +248,13 @@ L8FC1:
         staa    $22,x
         ldab    #$FF
         stab    $23,x
-        stab    <Counter_TimerPastHalfwayBetweenCamPulses
-        stab    <TimerOverflowsBetweenCamPulses
+        stab    <Counter_TimerPastHalfwayBetweenCrankEvents
+        stab    <TimerOverflowsBetweenCrankEvents
         stab    <Counter_TimerRegHalfOverflowBetweenSpeedoPulses
         stab    <TimerOverflowsBetweenSpeedoPulses
         bset    <CruiseStatus_1,#$A0                 ; speed control not active; no resume allowed
         ldaa    #$80
-        staa    <Counter_Cruise_1
+        staa    <CruiseOffReason
         bclr    <BitFlags6b,#$0E                     ; factory mode: leave it; factory mode: write the end mark; factory mode of a new controller
         ldaa    >EEPROM7
         cmpa    #$4A
@@ -277,7 +277,7 @@ L8FFA:
         staa    <DRBPointer1
         stab    <DRBPointer2
         ldd     #$F1FF
-        staa    <LastCamFallingEdgeTime
+        staa    <LastCrankEventTime_HB
         bra     L900D
 
 L9008:
@@ -426,7 +426,7 @@ L914D:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
         ldaa    <BaroPressure
-        ldx     #BARAIS_AISBaroCompensation          ; BARAIS: Barometric compensation factor for AIS control
+        ldx     #BARAIS_AISBaroCompensation          ; BARAIS: Altitude correction of the idle valve position
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         bne     L9175
         ldaa    <Temp0
@@ -443,14 +443,14 @@ L917E:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         ldaa    >LBD76                               ; Injection timing code at start
         staa    >InjTimingCode
-        ldx     #PRSHOT_KeyOnPrimePW                 ; PRSHOT: Prime Fuel Shot before cranking
+        ldx     #PRSHOT_KeyOnPrimePW                 ; PRSHOT: Prime pulse at key-on over coolant temperature
         ldaa    <CoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    #$FA
         mul
         std     <InjectorPulsewidth_HB
         ldaa    <BatteryVolts
-        ldx     #BATOFF_FuelBatteryOffset            ; BATOFF: Compensates for slower opening times of injectors with lower voltage.
+        ldx     #BATOFF_FuelBatteryOffset            ; BATOFF: Injector dead time over battery voltage
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <DRBPointer1
         cmpa    #$0A
@@ -525,9 +525,9 @@ L922E:
         beq     L9238
         bset    <BitFlagsE5,#$20                     ; misfire fault pending from the last trip
 L9238:
-        ldaa    >ISO_ErrorBitRegisterStored4
+        ldaa    >ObdO2Test2Result
         anda    #$7F
-        staa    >ISO_ErrorBitRegisterStored4
+        staa    >ObdO2Test2Result
         ldaa    >ObdO2Test1Result
         anda    #$7F
         staa    >ObdO2Test1Result

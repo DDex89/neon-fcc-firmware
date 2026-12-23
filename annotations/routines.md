@@ -189,8 +189,8 @@ Crank event handler, falling edge: period bookkeeping, rev limit, MAP checks, sp
 
 Called from Isr_TIC1_CrankEvent when the event phase (SyncFlags75 low bits) is 0 - most likely the
 69 degree BTDC slot, the first of the group. Updates the
-overflow counts and the pulse-width / period measurements (TimerOverflowsBetweenCamPulses,
-DistributorFallingEdgePulsewidth_HB), checks the normal rev limiter (REVLMT6), runs the MAP sensor
+overflow counts and the pulse-width / period measurements (TimerOverflowsBetweenCrankEvents,
+CrankEventPeriod_HB), checks the normal rev limiter (REVLMT6), runs the MAP sensor
 plausibility checks (MPDELT, MPDELA, MPRPML/MPRPMH, MPDAGL/MPDAGH), applies idle spark scatter
 (HandleSparkScatter) and writes the injector pulse-width registers for the cylinders due next.
 
@@ -206,7 +206,7 @@ Crank event handler for event phase 2 (29 degree BTDC slot, probable): injector 
 ## 83E4 CrankInterrupt_CalculateFuel
 Crank event handler for event phase 3 (9 degree BTDC slot, probable): the main crank-synchronous calculation. [reviewed - partially]
 
-- Engine speed from the measured period (EngineRpm_HB, EngineRpmDouble_HB, AverageRPMIncremental).
+- Engine speed from the measured period (EngineRpm_HB, EngineRpmFilteredX2_HB, DeltaRpmFiltered_HB).
 - Starts an A/D scan of channels 0-3 (ADCTL = $10) so MAP is sampled at a fixed crank angle.
 - Arms the knock window: TOC4 = last edge time + 2 x (edge-to-edge time) x TimeToAngleAdvanceConvFactor
   / 256, i.e. a fixed fraction of the tooth period after the edge; Isr_TOC4_KnockSample reads the
@@ -621,7 +621,7 @@ Stores an OBD-II freeze frame for fault A at $011E-$0126 if its priority B is hi
 
 Saves the fault index, $043B, MaxRPMxMaxMAPFraction (load), CoolantTempUnfiltered, the O2 feedback
 counter (short-term trim), ValueFromAdaptiveMemory (long-term trim), $0219, EngineRpm_HB and
-VehicleSpeed_HB. The priority is kept in ISO_ErrBitStatus. EraseErorrCodes clears the frame.
+VehicleSpeed_HB. The priority is kept in FreezeFrame_Priority. EraseErorrCodes clears the frame.
 
 ## 9449 MonitorO2HeaterUp
 OBD-II monitor. Upstream O2 heater (P0135). The test itself runs after key-off in KeyOffO2HeaterTest; this routine only disables the monitor (status bit 7) while related faults are stored and the MIL is on. [reviewed - data flow]
@@ -639,7 +639,7 @@ OBD-II monitor. Upstream O2 response (P0133). Enabled after a time at speed (LCC
 Status byte ObdMonStatus_O2Response: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
 
 ## 2F58 MonitorSecondaryAir
-OBD-II monitor. Secondary air (P0411). State machine (SecAirTestState, table POINTER2f3a); runs only with CONFIG2 bit 7 clear. Drives OutputDriverBits bit 5, which is the purge solenoid on cars without secondary air. The descriptor is disabled in both Neon images. [reviewed - data flow]
+OBD-II monitor. Secondary air (P0411). State machine (SecAirTestState, table POINTER2f3a); runs only with CONFIG2 bit 7 clear. Drives OutputDriverBits bit 5, the secondary air output. The descriptor is disabled in both Neon images. [reviewed - data flow]
 
 Status byte ObdMonStatus_SecondaryAir: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
 
@@ -649,7 +649,7 @@ OBD-II monitor. EVAP purge flow (P0441). At idle in adaptive cell LCD39 with sta
 Status byte ObdMonStatus_EvapPurge: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
 
 ## 428A MonitorCatalyst
-OBD-II monitor. Catalyst efficiency (P0422). Needs coolant LCB61 and an estimated warm catalyst (CatWarmupEstimate builds up with driving above LCB6E, hysteresis LCB71/LCB73 in IPL1 bit 1), MAP and RPM inside the LCB64/LCB68 windows, closed loop. Forces OutputDriverBits bit 5 (purge off), settles for LCB6C, measures for LCB74 and compares the result with LCB76[fail count]. Fail counts in CatFailCounts, passing trips for MIL healing in CatPassTrips (LCB7C). [reviewed - data flow]
+OBD-II monitor. Catalyst efficiency (P0422). Needs coolant LCB61 and an estimated warm catalyst (CatWarmupEstimate builds up with driving above LCB6E, hysteresis LCB71/LCB73 in IPL1 bit 1), MAP and RPM inside the LCB64/LCB68 windows, closed loop. Forces OutputDriverBits bit 5 (secondary air output off), settles for LCB6C, measures for LCB74 and compares the result with LCB76[fail count]. Fail counts in CatFailCounts, passing trips for MIL healing in CatPassTrips (LCB7C). [reviewed - data flow]
 
 Status byte ObdMonStatus_Catalyst: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
 
@@ -1097,7 +1097,7 @@ the normal ramp values are used.
 ## 4E03 ClearO2SensorFeedbackCounterSigned_MM
 Resets the closed-loop feedback counter in a defined condition. [reviewed]
 
-Clears Counter_O2SensorFeedbackCount_Signed when it is below LC46E, Temp1_X is above LC46F, MAP is
+Clears Counter_O2SensorFeedbackCount_Signed when it is below LC46E, TpsRiseNow is above LC46F, MAP is
 within LC470 of baro, coolant is above LC471, the car is slower than LC472 (VehicleSpeed_HB), the
 engine has run longer than LC473 and BitFlags37 bit 7 is set.
 
@@ -1713,7 +1713,7 @@ AIS load step getter: fans switch off, throttle open (LC777). [reviewed]
 AIS load step getter: fan goes from the high to the low stage, throttle open (LC776). [reviewed]
 
 ## 39DF CalculateAisPosition1
-Reference MAP for closed-throttle control: the learned idle air value (Timer_DacalCountdown / 4 +
+Reference MAP for closed-throttle control: the learned idle air value (IdleAirLearned / 4 +
 DANOM) times the crank period, plus the alternator load steps. [reviewed]
 
 ## 3A08 IncDecAISACCompensationCounter
@@ -1722,7 +1722,7 @@ Zero while it is off. [reviewed]
 
 ## 3A20 IdleAirLearning_ClosedThrottle
 Idle air learning, warm engine at a stable idle: adapts the A/C step AISACCompensation with the
-compressor on, otherwise the learned idle air value Timer_DacalCountdown from MAP, and moves both
+compressor on, otherwise the learned idle air value IdleAirLearned from MAP, and moves both
 valve position counters step by step towards the calibrated position CALPOS. [reviewed]
 
 ## 3AF8 AisZeroPositionGuard
@@ -2601,7 +2601,7 @@ Cruise switch: on/off button, changes the state at each press. [reviewed]
 
 ## F101 CruiseSwitch_NoButton
 Cruise switch: no button. Then the main cruise control: SpeedToRpmRatio, the reasons to switch off
-(Counter_Cruise_1 holds the reason), driver faults, set, resume, coast and accelerate. [reviewed]
+(CruiseOffReason holds the reason), driver faults, set, resume, coast and accelerate. [reviewed]
 
 ## F62E CruiseScaleSaturate
 Cruise control: doubles a signed value with saturation. [reviewed]
@@ -2628,7 +2628,7 @@ misfire monitor updates the crank wheel correction factors RpmScaleA and RpmScal
 speed or vehicle speed from a period. [reviewed]
 
 ## FAF4 DetermineNumberOfOverflowsBetweenCamSensorPulses_MM
-Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCamPulses). [reviewed]
+Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCrankEvents). [reviewed]
 
 ## FBFA Lookup5ByteTable_Enter
 Second entry of Lookup5ByteTable. Not reached in B4CC. [reviewed]

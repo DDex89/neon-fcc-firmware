@@ -1085,5 +1085,477 @@
    "O2 response test failed in the last trip",
    "тест отклика ДК не прошёл в прошлой поездке"
   ]
+ },
+ "010E": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "0111": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "0112": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "0113": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "0114": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "0115": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "0116": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "0117": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "0118": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "0119": {
+  "0": [
+   "fault to report",
+   "есть ошибка для выдачи"
+  ],
+  "2": [
+   "test running",
+   "проверка идёт"
+  ],
+  "3": [
+   "failed",
+   "не пройдена"
+  ],
+  "5": [
+   "fault confirmed",
+   "ошибка подтверждена"
+  ],
+  "6": [
+   "completed on this trip",
+   "завершена в этой поездке"
+  ],
+  "7": [
+   "enabled",
+   "разрешён"
+  ]
+ },
+ "011A": {
+  "0": [
+   "conflicting monitor or fault active",
+   "активен мешающий монитор или ошибка"
+  ],
+  "1": [
+   "higher-priority monitor pending",
+   "ждёт монитор с более высоким приоритетом"
+  ],
+  "2": [
+   "good trip counted",
+   "удачная поездка засчитана"
+  ],
+  "3": [
+   "lamp blinks (misfire that damages the catalyst)",
+   "лампа мигает (пропуски опасны для катализатора)"
+  ],
+  "4": [
+   "misfire rate dangerous for the catalyst",
+   "частота пропусков опасна для катализатора"
+  ],
+  "5": [
+   "warm-up cycle counted",
+   "цикл прогрева засчитан"
+  ],
+  "6": [
+   "end of trip handled",
+   "конец поездки обработан"
+  ],
+  "7": [
+   "check-engine lamp on",
+   "лампа Check Engine включена"
+  ]
+ },
+ "012B": {
+  "1": [
+   "misfire fault pending",
+   "созревает ошибка пропусков"
+  ],
+  "6": [
+   "healing allowed: same conditions met",
+   "условия совпали, снятие возможно"
+  ],
+  "7": [
+   "conditions stored",
+   "условия сохранены"
+  ]
+ },
+ "0187": {
+  "1": [
+   "lean result counted",
+   "результат «бедно» засчитан"
+  ],
+  "3": [
+   "rich result counted",
+   "результат «богато» засчитан"
+  ],
+  "6": [
+   "hold-off time running",
+   "идёт время запрета"
+  ]
+ },
+ "01E8": {
+  "0": [
+   "cold start: long pump time",
+   "холодный пуск: длинная работа насоса"
+  ],
+  "1": [
+   "coolant below the low limit",
+   "ОЖ ниже нижнего предела"
+  ],
+  "2": [
+   "coolant above the high limit",
+   "ОЖ выше верхнего предела"
+  ],
+  "3": [
+   "MAP below the low limit",
+   "MAP ниже нижнего предела"
+  ],
+  "4": [
+   "MAP above the high limit",
+   "MAP выше верхнего предела"
+  ],
+  "5": [
+   "rpm below the low limit",
+   "обороты ниже нижнего предела"
+  ],
+  "6": [
+   "rpm above the high limit",
+   "обороты выше верхнего предела"
+  ],
+  "7": [
+   "pump time used up",
+   "время насоса израсходовано"
+  ]
+ },
+ "01FD": {
+  "0": [
+   "vehicle speed band, low bit",
+   "зона скорости, младший бит"
+  ],
+  "1": [
+   "vehicle speed band, high bit",
+   "зона скорости, старший бит"
+  ],
+  "2": [
+   "coolant band for the fan, low bit",
+   "зона температуры для вентилятора, младший бит"
+  ],
+  "3": [
+   "coolant band for the fan, high bit",
+   "зона температуры для вентилятора, старший бит"
+  ],
+  "4": [
+   "A/C pressure band, low bit",
+   "зона давления кондиционера, младший бит"
+  ],
+  "5": [
+   "A/C pressure band, high bit",
+   "зона давления кондиционера, старший бит"
+  ],
+  "6": [
+   "coolant band for the compressor, low bit",
+   "зона температуры для компрессора, младший бит"
+  ],
+  "7": [
+   "coolant band for the compressor, high bit",
+   "зона температуры для компрессора, старший бит"
+  ]
+ },
+ "0463": {
+  "1": [
+   "idle conditions lost",
+   "условия холостого хода потеряны"
+  ],
+  "4": [
+   "baseline stored",
+   "опорные значения сохранены"
+  ],
+  "6": [
+   "monitor ends, purge returns to normal",
+   "монитор завершён, продувка возвращается"
+  ],
+  "7": [
+   "monitor drives the purge valve",
+   "монитор управляет клапаном продувки"
+  ]
+ },
+ "049E": {
+  "0": [
+   "ISO 9141: start pattern seen",
+   "ISO 9141: виден стартовый шаблон"
+  ],
+  "1": [
+   "power steering switch checked",
+   "выключатель ГУР проверен"
+  ],
+  "2": [
+   "adaptive learning blocked above the rpm limit",
+   "обучение запрещено выше предела оборотов"
+  ],
+  "3": [
+   "no ambient sensor, battery sensor used",
+   "нет датчика наружного воздуха, взят датчик батареи"
+  ],
+  "4": [
+   "trim from the downstream O2 sensor in use",
+   "действует коррекция от заднего O2"
+  ],
+  "5": [
+   "MAP and barometer fault set, waiting to clear",
+   "ошибка MAP и барометра, ожидание снятия"
+  ],
+  "6": [
+   "closed-loop temperature check done",
+   "проверка температуры для обратной связи выполнена"
+  ]
+ },
+ "04B6": {
+  "0": [
+   "charging lamp requested",
+   "запрошена лампа зарядки"
+  ],
+  "1": [
+   "throttle reference reset by a cold start of the RAM",
+   "опорная точка дросселя сброшена холодным стартом ОЗУ"
+  ],
+  "2": [
+   "lock-up solenoid was switched on (slip check)",
+   "соленоид блокировки включался (проверка проскальзывания)"
+  ],
+  "3": [
+   "ASD voltage check stopped by a fault",
+   "проверка напряжения ASD остановлена ошибкой"
+  ],
+  "4": [
+   "RAM cold start, first ASD reading sets the reference",
+   "холодный старт ОЗУ, первое измерение ASD задаёт опору"
+  ],
+  "5": [
+   "ASD voltage too high",
+   "напряжение за ASD слишком высокое"
+  ],
+  "6": [
+   "fuel cut by the variable rev limit",
+   "отсечка топлива переменным ограничителем"
+  ],
+  "7": [
+   "target idle speed set by the scan tool",
+   "целевые холостые обороты заданы сканером"
+  ]
  }
 }

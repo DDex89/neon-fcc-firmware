@@ -28,20 +28,20 @@ CalculatePartThrottleEnrichmentAndLatency_MM:
         ldaa    <Counter_MainLoop
         bita    #$1F
         bne     L730A
-        ldaa    <TimeEngineRunningAlt
+        ldaa    <AfterStartEnrichmentTime
         inca
         beq     L730A
 L7308:
-        staa    <TimeEngineRunningAlt
+        staa    <AfterStartEnrichmentTime
 L730A:
         ldx     #RPMMAP_SwitchPointForDownUp_FromRpm ; RPMMAP: MAP limit over rpm between normal running and high-load enrichment
         ldaa    <EngineRpm_HB
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
-        ldx     #PTENRP_EppPerAmountForIncreasingMultiplier ; PTENRP: EPP per amount for increasing multiplier
+        ldx     #PTENRP_EppPerAmountForIncreasingMultiplier ; PTENRP: Part-throttle enrichment: crank events per step up
         cmpa    <MapValue
         bcs     L7327
-        ldx     #PTENRN_EppPerAmountForDecreasingMultiplier ; PTENRN: EPP per amount for decreasing multiplier
+        ldx     #PTENRN_EppPerAmountForDecreasingMultiplier ; PTENRN: Part-throttle enrichment: crank events per step down
         brclr   <IPL2,#$08,L7336                     ; MAP above the high-load limit
         bclr    <IPL2,#$08                           ; MAP above the high-load limit
         bra     L732E
@@ -52,7 +52,7 @@ L7327:
 L732E:
         clra
         staa    <Counter_FallingEdgeEPP_MaxFF
-        ldab    <Timer_OffThrottleFuelEnrich
+        ldab    <ThrottleEnrichmentRamp
         jmp     >L7402
 
 L7336:
@@ -62,7 +62,7 @@ L7336:
         cba
         bcc     L7344
         cli
-        ldab    <Timer_OffThrottleFuelEnrich
+        ldab    <ThrottleEnrichmentRamp
         jmp     >L7402
 
 L7344:
@@ -122,7 +122,7 @@ L739D:
 
 L73A7:
         ldaa    <MapValue
-        ldx     #MAPPTE_ModifiedMAPforPTEEnrich_Others ; MAPPTE: Output is used as the input to the PTE Enrich 3D table
+        ldx     #MAPPTE_ModifiedMAPforPTEEnrich_Others ; MAPPTE: MAP coordinate for the part-throttle enrichment map
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <RPMRescaledfor3D
         ldx     #PTEADJ_EnrichAdjust_FromMap         ; PTEADJ: Part throttle enrichment over rpm and MAP
@@ -131,14 +131,14 @@ L73A7:
         cmpb    <TempA
         bls     L73DF
         brclr   <BitFlags65,#$02,L73DB               ; part-throttle enrichment active
-        ldab    <Timer_OffThrottleFuelEnrich
+        ldab    <ThrottleEnrichmentRamp
         beq     L73D8
         sba
         staa    <Temp0
-        ldaa    >PTENRD_AmountForDecreasingMultiplier_Negative ; PTENRD: Amount for decreasing multiplier (neg number)
+        ldaa    >PTENRD_AmountForDecreasingMultiplier_Negative ; PTENRD: Part-throttle enrichment: size of a step down (negative)
         beq     L73DB
         nega
-        ldab    >PTENUM_NumberToReturnToHOTMAP       ; PTENUM: No of PTENRD below PTELMT that PT enrich must be to return to HOTMAP s
+        ldab    >PTENUM_NumberToReturnToHOTMAP       ; PTENUM: How far below the limit the enrichment must be to return to table HOTMRP
         mul
         tsta
         bne     L73DB
@@ -171,11 +171,11 @@ L73F1:
 L73FF:
         clrb
 L7400:
-        stab    <Timer_OffThrottleFuelEnrich
+        stab    <ThrottleEnrichmentRamp
 L7402:
         brclr   <BitFlags65,#$01,PTESaveFractionToThrottleFactor ; wide-open throttle
         ldaa    <MapValue
-        ldx     #MAPWOT_ModifiedMAPforWOTEnrichment  ; MAPWOT: Output is used as the input to the WOT Enrich 3D table
+        ldx     #MAPWOT_ModifiedMAPforWOTEnrichment  ; MAPWOT: MAP coordinate for the full-throttle tables
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldab    <RPMRescaledfor3D
         ldx     #WOTENR_WOTEnrichmentFromRPMAndMAP   ; WOTENR: Full-throttle enrichment over rpm and MAP
@@ -234,7 +234,7 @@ PTEStoreThorttleFactor:
 ;---------------------------------------------------------------------------------------------------
 PTELookupLatency:
         ldaa    <BatteryVolts
-        ldx     #BATOFF_FuelBatteryOffset            ; BATOFF: Compensates for slower opening times of injectors with lower voltage.
+        ldx     #BATOFF_FuelBatteryOffset            ; BATOFF: Injector dead time over battery voltage
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <InjectorLatencyPW
         ldaa    >LBD76                               ; Injection timing code at start
@@ -615,14 +615,14 @@ L76F0:
 L76F2:
         staa    >FuelTrimSum
         ldaa    <MapValue
-        ldx     #MAPHIP_HiMAP3DInputModifierFromMAPPart ; MAPHIP: HiMAP3DInputModifierFromMAPPart
+        ldx     #MAPHIP_HiMAP3DInputModifierFromMAPPart ; MAPHIP: MAP coordinate for the cold fuel map, off idle
         brset   <BitFlags65,#$80,L7701               ; throttle open (off idle)
-        ldx     #MAPHII_HiMAP3DInputModifierFromMAPIdle ; MAPHII: HiMAP3DInputModifierFromMAPIdle
+        ldx     #MAPHII_HiMAP3DInputModifierFromMAPIdle ; MAPHII: MAP coordinate for the cold fuel map, idle
 L7701:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        ldx     #CLDLDP_ColdLoad3DTableOffIdle       ; CLDLDP: Base Fuel Modifier for Off-Idle
+        ldx     #CLDLDP_ColdLoad3DTableOffIdle       ; CLDLDP: Cold engine fuel over coolant temperature and MAP, off idle
         brset   <BitFlags65,#$80,L770E               ; throttle open (off idle)
-        ldx     #CLDLDI_ColdLoad3DTableIdle          ; CLDLDI: Base Fuel Modifier for Idle
+        ldx     #CLDLDI_ColdLoad3DTableIdle          ; CLDLDI: Cold engine fuel over coolant temperature and MAP, idle
 L770E:
         ldab    <CoolantTemp
         jsr     >Lookup3DTableRoutine                ; 3D table lookup with bilinear interpolation, variant with the column axis stored in the ta
@@ -631,14 +631,14 @@ L770E:
         asld
         asld
         std     <Temp0
-        ldaa    <TimeEngineRunningAlt
-        ldx     #TIMESC_TimeEngineRunningRescaledFor3D ; TIMESC: Output is used as the input to the 3D tables
+        ldaa    <AfterStartEnrichmentTime
+        ldx     #TIMESC_TimeEngineRunningRescaledFor3D ; TIMESC: Time coordinate for the warm-up map CURV3D
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         jsr     >AllowForHeatSoakAfterStall          ; Raises the effective coolant temperature after a short stall (RUNTMP vs time stopped, limi
         tab
         pula
-        ldx     #CURV3D_CurveABC_3DTable             ; CURV3D: Fuel Modifier from coolant temp and time.
+        ldx     #CURV3D_CurveABC_3DTable             ; CURV3D: Warm-up fuel over coolant temperature and run time
         jsr     >Lookup3DTableRoutine                ; 3D table lookup with bilinear interpolation, variant with the column axis stored in the ta
         tab
         clra
@@ -649,7 +649,7 @@ L770E:
         lsrd
         std     <Temp0
         ldaa    <BaroPressure
-        ldx     #BAROCP_BaroCompensationOfWarmupFactor_FromBaro ; BAROCP: Baro compensation of Warmup Factor
+        ldx     #BAROCP_BaroCompensationOfWarmupFactor_FromBaro ; BAROCP: Altitude correction of the warm-up fuel
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         puly
         beq     L7751
@@ -666,36 +666,36 @@ L7753:
         inca
         std     <BaseFuelModifier
         ldaa    <BaroPressure
-        ldx     #BARENR_FuelEnrichmentFromBaro       ; BARENR: Baro enrichment factor
+        ldx     #BARENR_FuelEnrichmentFromBaro       ; BARENR: Fuel correction over barometric pressure
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <MapValue
-        ldx     #BARMAP_MAPMultiplierForBARENR       ; BARMAP: Baro enrichment factor multiplier from MAP
+        ldx     #BARMAP_MAPMultiplierForBARENR       ; BARMAP: Factor over MAP for BARENR
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         mul
         adca    #$00
         psha
         ldaa    <EngineRpm_HB
-        ldx     #BARRPM_RPMMultiplierForBARENR       ; BARRPM: Baro enrichment factor multiplier from RPM
+        ldx     #BARRPM_RPMMultiplierForBARENR       ; BARRPM: Factor over engine speed for BARENR
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         mul
         adca    #$00
         staa    <BaroCompFactorFuel
         ldaa    <ChargeTemp
-        ldx     #AIRTMP_FuelEnrichmentFromChargeTemp ; AIRTMP: Charge Temp Factor. Note that this is an unfiltered charge temp voltag
+        ldx     #AIRTMP_FuelEnrichmentFromChargeTemp ; AIRTMP: Fuel correction over intake air temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <MapValue
-        ldx     #AIRMAP_MAPMultiplierForAIRTMP       ; AIRMAP: Charge temp enrichment factor multiplier from MAP
+        ldx     #AIRMAP_MAPMultiplierForAIRTMP       ; AIRMAP: Factor over MAP for AIRTMP
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         mul
         adca    #$00
         psha
         ldaa    <EngineRpm_HB
-        ldx     #AIRRPM_RPMMultiplierForAIRTMP       ; AIRRPM: Charge temp enrichment factor multiplier from RPM
+        ldx     #AIRRPM_RPMMultiplierForAIRTMP       ; AIRRPM: Factor over engine speed for AIRTMP
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         mul
@@ -708,13 +708,13 @@ L7753:
         ldaa    #$01
         jsr     >ScaleYbyD_resultD                   ; D = Y x D / 256 (16 x 16 bit fractional multiply), saturating at $FFFF.
         xgdy
-        ldaa    <Factor_DecelLeanoutWhenMAPDecreasing
+        ldaa    <TransientLeanoutFactor
         beq     L77B3
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).
 L77B3:
         sty     <Temp0
         ldx     #$00F4
-        ldab    <Timer_FuelEnrich
+        ldab    <Timer_RichIdle
         beq     L77C4
         ldaa    #$01
         jsr     >ScaleXbyB_addingA_intoD             ; D = W x B / 256 where W is the 16-bit word at X; with A non-zero, D = W + W x B / 256 inst
@@ -722,7 +722,7 @@ L77B3:
 L77C4:
         brset   <BitFlags65,#$01,L77E0               ; wide-open throttle
         clra
-        ldab    <Timer_OffThrottleFuelEnrich
+        ldab    <ThrottleEnrichmentRamp
         bne     L77DB
         ldab    >FuelTrimSum
         bmi     L77D3
@@ -752,11 +752,11 @@ L77E6:
         bcc     L77F7
         clra
 L77F7:
-        ldx     #PEFMUL_PumpingEfficiencyMAPMultiplier ; PEFMUL: Pumping Efficiency multiplier from MAP
+        ldx     #PEFMUL_PumpingEfficiencyMAPMultiplier ; PEFMUL: Volumetric efficiency correction over MAP
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <EngineRpm_HB
-        ldx     #PEFTBL_PumpingEfficiency            ; PEFTBL: Pumping Efficiency
+        ldx     #PEFTBL_PumpingEfficiency            ; PEFTBL: Volumetric efficiency correction over engine speed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         mul
@@ -776,7 +776,7 @@ L781B:
         bcc     L7822
         clra
 L7822:
-        ldx     #MAPFAC_FuelPressureFactor           ; MAPFAC: Unsigned Q8 injector pressure factor from max(BARO minus MAP, 0); appl
+        ldx     #MAPFAC_FuelPressureFactor           ; MAPFAC: Pulse width correction for the pressure across the injector (barometric pressu
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    >FuelPressureFactor
         ldy     <Temp0
@@ -794,7 +794,7 @@ L7822:
 ;---------------------------------------------------------------------------------------------------
 AllowForHeatSoakAfterStall:
         ldaa    <CoolantTemp
-        cmpa    >RUNLMT_MaxAllowableTempFor_RUNTMP   ; RUNLMT: Max allowable temp for RUNTMP (heat soak approximation)
+        cmpa    >RUNLMT_MaxAllowableTempFor_RUNTMP   ; RUNLMT: Highest coolant temperature with that correction
         bcc     L784C
         ldaa    <EngineRunningTimeBeforeStall
 
@@ -805,10 +805,10 @@ AllowForHeatSoakAfterStall:
 ; it. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ColdStartTempCompensation:
-        ldx     #RUNTMP_ModifierOf_ENGTMP_FromStalltime ; RUNTMP: Delta modifier added to engine temp after a stall before key on. This
+        ldx     #RUNTMP_ModifierOf_ENGTMP_FromStalltime ; RUNTMP: Coolant temperature correction after a short stop (heat soak), over the run ti
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <CoolantTemp
-        ldab    >RUNLMT_MaxAllowableTempFor_RUNTMP   ; RUNLMT: Max allowable temp for RUNTMP (heat soak approximation)
+        ldab    >RUNLMT_MaxAllowableTempFor_RUNTMP   ; RUNLMT: Highest coolant temperature with that correction
         bcs     L784B
         cba
         bcs     L784C
@@ -831,17 +831,17 @@ L784C:
 ;---------------------------------------------------------------------------------------------------
 DealWithSpecialIdle_SetBasicTiming_MM:
         brset   <BitFlags65,#$80,THROTTLE_PRESSED1   ; throttle open (off idle)
-        ldaa    >RICHSA_OpenLoopEnrichFactorWhenSettingBasicTiming ; RICHSA: Open loop enrich factor when setting mechanical basic timing
+        ldaa    >RICHSA_OpenLoopEnrichFactorWhenSettingBasicTiming ; RICHSA: Enrichment in the basic timing mode
         brset   <b58_IPL1,#$02,L7864                 ; fault flag: coolant temperature sensor
         brset   <BitFlags6b,#$20,L7864               ; DRB: basic timing mode
-        ldaa    >RIDLST_OpenLoopEnrichFactorWhenSettingMinThrottleOpening ; RIDLST: Open loop enrich factor when setting min throttle blade opening (actua
+        ldaa    >RIDLST_OpenLoopEnrichFactorWhenSettingMinThrottleOpening ; RIDLST: Enrichment in the minimum idle air mode
         brset   <BitFlags6b,#$10,L7864               ; DRB: minimum idle air mode
         clra
 L7864:
-        brclr   <Timer_FuelEnrich,#$FF,LOAD_FUELENRICHVAR
+        brclr   <Timer_RichIdle,#$FF,LOAD_FUELENRICHVAR
         tsta
         bne     LOAD_FUELENRICHVAR
-        ldaa    >O2ITIM_TimeO2InhibitedSwitchingRichIdleToClosedLoop ; O2ITIM: O2 is inhibited for this time when switching from rich idle to closed
+        ldaa    >O2ITIM_TimeO2InhibitedSwitchingRichIdleToClosedLoop ; O2ITIM: Delay of closed loop after the rich idle mode
         staa    <Timer_O2InhibitSwitchingRichIdleToClosedLoop
 
 ;---------------------------------------------------------------------------------------------------
@@ -858,7 +858,7 @@ THROTTLE_PRESSED1:
 ; Stores the enrichment of the DRB set-up modes and clears the short-term trim. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 LOAD_FUELENRICHVAR:
-        staa    <Timer_FuelEnrich
+        staa    <Timer_RichIdle
         beq     L7878
         clra
         staa    <Counter_O2SensorFeedbackCount_Signed

@@ -170,7 +170,7 @@ L33F7:
         jmp     >L3500
 
 L33FA:
-        ldx     #AISCLD_IdleSpeedDrive_FromTemp      ; AISCLD: Idle Speed From temp in Drive, auto trans only
+        ldx     #AISCLD_IdleSpeedDrive_FromTemp      ; AISCLD: Target idle speed over coolant temperature, gear engaged (x 8 rpm)
         brset   <BitFlags_GearSwitches,#$08,L3445    ; gear engaged (automatic only)
         ldaa    <DRBPointer1
         cmpa    #$19
@@ -199,7 +199,7 @@ L3429:
         brset   <BitFlags6b,#$20,L34B6               ; DRB: basic timing mode
         ldaa    #$30
         brset   <BitFlags6b,#$10,L34B6               ; DRB: minimum idle air mode
-        ldx     #AISPN_IdleSpeedParkNeutral_FromTemp ; AISPN: Idle Speed From Temp in park/neutral or manual trans
+        ldx     #AISPN_IdleSpeedParkNeutral_FromTemp ; AISPN: Target idle speed over coolant temperature, P/N or manual (x 8 rpm)
 L3445:
         ldaa    <CoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -341,7 +341,7 @@ L3513:
 ;---------------------------------------------------------------------------------------------------
 ControlAIS_MM:
         ldaa    <BaroPressure
-        ldx     #BARAIS_AISBaroCompensation          ; BARAIS: Barometric compensation factor for AIS control
+        ldx     #BARAIS_AISBaroCompensation          ; BARAIS: Altitude correction of the idle valve position
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <BaroAISComp
         ldaa    <EngineRpm_HB
@@ -454,10 +454,10 @@ AisState1_Cranking:
         jsr     >SelectAisStateA                     ; Picks the running AIS state from the set 12-14 and stores it in the low nibble of AISSubIn
 L35BE:
         ldaa    <CoolantTemp
-        ldx     #AISTRT_AisStartupPosition_FromTemp  ; AISTRT: AIS motor startup position from engine temp
+        ldx     #AISTRT_AisStartupPosition_FromTemp  ; AISTRT: Idle valve position at the start over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
 L35C6:
-        adda    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: AIS: Position electronics thinks motor is (at idle)
+        adda    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: Reference idle valve position at idle
         bcs     L35DD
 
 ;---------------------------------------------------------------------------------------------------
@@ -706,14 +706,14 @@ CalculateAisOpenThrottlePosition:
         jsr     >Lookup3DTableRoutine_2              ; 3D table lookup with bilinear interpolation.
         staa    <Temp0
         ldaa    <CoolantTemp
-        ldx     #CLDPOS_AisColdPosition_FromTemp     ; CLDPOS: Cold OffIdle AIS Positioning, Increases instantly, decreases after DLY
+        ldx     #CLDPOS_AisColdPosition_FromTemp     ; CLDPOS: Open throttle: lowest idle valve position over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    <Temp0
         bcs     L374F
         staa    <Temp0
 L374F:
         ldaa    <TPSOverMINTHR
-        ldx     #THRPOS_AisPosition_FromThrottle     ; THRPOS: AIS Position from throttle
+        ldx     #THRPOS_AisPosition_FromThrottle     ; THRPOS: Open throttle: idle valve position over throttle opening
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         cmpa    <Temp0
         bls     L375D
@@ -755,7 +755,7 @@ L3795:
         ldab    >ObdMonStatus_EvapPurge
         bitb    #$04
         bne     L37DD
-        adda    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: AIS: Position electronics thinks motor is (at idle)
+        adda    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: Reference idle valve position at idle
         bcs     L37C3
 
 ;---------------------------------------------------------------------------------------------------
@@ -951,7 +951,7 @@ AisLoadStep_FanDown_C776:
 ;---------------------------------------------------------------------------------------------------
 AisState5_ClosedThrottle:
         jsr     >DecideToUseDecelFuelCut             ; Decides whether deceleration fuel cut-off is allowed.
-        jsr     >CalculateAisPosition1               ; Reference MAP for closed-throttle control: the learned idle air value (Timer_DacalCountdow
+        jsr     >CalculateAisPosition1               ; Reference MAP for closed-throttle control: the learned idle air value (IdleAirLearned / 4
         jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
         jsr     >IncDecAISACCompensationCounter      ; Counts in Counter_AISACCompensation how long the A/C load has been applied (one count per
         jsr     >IdleAirLearning_ClosedThrottle      ; Idle air learning, warm engine at a stable idle: adapts the A/C step AISACCompensation wit
@@ -1015,7 +1015,7 @@ L38CB:
 ;---------------------------------------------------------------------------------------------------
 AisState13_ClosedThrottle:
         jsr     >DecideToUseDecelFuelCut             ; Decides whether deceleration fuel cut-off is allowed.
-        jsr     >CalculateAisPosition1               ; Reference MAP for closed-throttle control: the learned idle air value (Timer_DacalCountdow
+        jsr     >CalculateAisPosition1               ; Reference MAP for closed-throttle control: the learned idle air value (IdleAirLearned / 4
         jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
         jsr     >IncDecAISACCompensationCounter      ; Counts in Counter_AISACCompensation how long the A/C load has been applied (one count per
         jsr     >IdleAirLearning_ClosedThrottle      ; Idle air learning, warm engine at a stable idle: adapts the A/C step AISACCompensation wit
@@ -1132,14 +1132,14 @@ DecideToUseDecelFuelCut:
         clra
 L39B4:
         brclr   <BitFlags6a,#$02,L39C2               ; closed-throttle fuel cut requested
-        cmpa    >DCLRPL_EngineRPMLimitForDecelFuelShutoffLow ; DCLRPL: Low RPM to activate decel fuel shutoff. Should be lower than shutoff R
+        cmpa    >DCLRPL_EngineRPMLimitForDecelFuelShutoffLow ; DCLRPL: Closed-throttle fuel cut: engine speed off
         bhi     L39DB
 L39BD:
         bclr    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested
         bra     L39DE
 
 L39C2:
-        cmpa    >DCLRPH_EngineRPMLimitForDecelFuelShutoffHigh ; DCLRPH: High RPM to activate decel fuel shutoff. Should be lower than shutoff
+        cmpa    >DCLRPH_EngineRPMLimitForDecelFuelShutoffHigh ; DCLRPH: Closed-throttle fuel cut: engine speed on
         bls     L39DE
         ldaa    >LC5D6                               ; Options: bit 2 O2 processing at idle, bit 3 no A/C clutch cut on deceleration
         bita    #$08
@@ -1158,13 +1158,13 @@ L39DE:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateAisPosition1  ($39DF)
 ;
-; Reference MAP for closed-throttle control: the learned idle air value (Timer_DacalCountdown / 4
-; + DANOM) times the crank period, plus the alternator load steps. [reviewed]
+; Reference MAP for closed-throttle control: the learned idle air value (IdleAirLearned / 4 +
+; DANOM) times the crank period, plus the alternator load steps. [reviewed]
 ;
 ; Called from: AisState13_ClosedThrottle, AisState5_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
 CalculateAisPosition1:
-        ldaa    <Timer_DacalCountdown
+        ldaa    <IdleAirLearned
         lsra
         lsra
         brclr   <BitFlags77,#$80,L39EC               ; high idle (clear: normal, lower idle)
@@ -1177,7 +1177,7 @@ L39EF:
         bcc     L39F3
         ldaa    #$FF
 L39F3:
-        ldab    <DistributorFallingEdgePulsewidth_HB
+        ldab    <CrankEventPeriod_HB
         mul
         asld
         bcs     L39FC
@@ -1225,8 +1225,8 @@ L3A1F:
 ; IdleAirLearning_ClosedThrottle  ($3A20)
 ;
 ; Idle air learning, warm engine at a stable idle: adapts the A/C step AISACCompensation with the
-; compressor on, otherwise the learned idle air value Timer_DacalCountdown from MAP, and moves
-; both valve position counters step by step towards the calibrated position CALPOS. [reviewed]
+; compressor on, otherwise the learned idle air value IdleAirLearned from MAP, and moves both
+; valve position counters step by step towards the calibrated position CALPOS. [reviewed]
 ;
 ; Called from: AisState13_ClosedThrottle, AisState5_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
@@ -1298,7 +1298,7 @@ L3A8C:
         ldaa    <Counter_MainLoop
         bita    >LC892                               ; Learning rate of the idle air value (main loop mask)
         bne     L3AAC
-        ldab    <Timer_DacalCountdown
+        ldab    <IdleAirLearned
         ldaa    <MAPReferenceValueAIS
         cmpa    <MapValue
         bhi     L3AA6
@@ -1309,10 +1309,10 @@ L3AA6:
         beq     L3AAC
         decb
 L3AAA:
-        stab    <Timer_DacalCountdown
+        stab    <IdleAirLearned
 L3AAC:
         ldaa    <Counter_MainLoop
-        bita    >CALRAT_AisAdjustRate                ; CALRAT: AIS update rate when calibrating - rate=(CALRAT+1)*11ms (can be 0,1,3,
+        bita    >CALRAT_AisAdjustRate                ; CALRAT: Pace of the idle valve learning (loop counter mask)
         bne     L3AF7
         ldaa    <DesiredNewAisPosition
         cmpa    <CurrentAisPosition
@@ -1320,7 +1320,7 @@ L3AAC:
         ldab    >ObdMonStatus_EvapPurge
         bitb    #$04
         bne     L3AF7
-        ldab    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: AIS: Position electronics thinks motor is (at idle)
+        ldab    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: Reference idle valve position at idle
         brclr   <BitFlags77,#$80,L3ACA               ; high idle (clear: normal, lower idle)
         ldab    >LC88D                               ; Reference valve position for learning, high idle
 L3ACA:
@@ -1705,13 +1705,13 @@ L3D37:
 L3D39:
         brclr   <BitFlags66,#$08,L3DA8               ; rolling idle (closed throttle, car moving slowly)
         ldaa    <CoolantTemp
-        ldx     #CLDPOS_AisColdPosition_FromTemp     ; CLDPOS: Cold OffIdle AIS Positioning, Increases instantly, decreases after DLY
+        ldx     #CLDPOS_AisColdPosition_FromTemp     ; CLDPOS: Open throttle: lowest idle valve position over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         brset   <BitFlags67,#$10,L3D55               ; idle valve at zero, reference position not valid
         ldab    >ObdMonStatus_EvapPurge
         bitb    #$04
         bne     L3DA8
-        adda    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: AIS: Position electronics thinks motor is (at idle)
+        adda    >CALPOS_PositionAisMotorIsAtIdle     ; CALPOS: Reference idle valve position at idle
         bcs     L3D67
 L3D55:
         brset   <OutputDriverBits,#$01,L3D69         ; A/C clutch relay
@@ -2203,7 +2203,7 @@ L3FBF:
 ; Called from: AisState14_SpeedControl, AisState6_SpeedControl
 ;---------------------------------------------------------------------------------------------------
 CalculateDecelMapReference:
-        ldaa    <Timer_DacalCountdown
+        ldaa    <IdleAirLearned
         lsra
         lsra
         ldab    >TcmLoadByte
@@ -2251,7 +2251,7 @@ L4010:
 L4019:
         ldaa    #$FF
 L401B:
-        ldab    <DistributorFallingEdgePulsewidth_HB
+        ldab    <CrankEventPeriod_HB
         mul
         asld
         bcs     L4056
@@ -2259,11 +2259,11 @@ L401B:
         bcs     L4056
         staa    <Temp0
         ldaa    <EngineRpm_HB
-        ldx     #MAPFLR_AISAdditionToControlMap      ; MAPFLR: AIS Decel Addition to control MAP vs. RPM
+        ldx     #MAPFLR_AISAdditionToControlMap      ; MAPFLR: Deceleration MAP target: addition over engine speed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
         ldaa    <CoolantTemp
-        ldx     #MPTEMP_TempTermForMapOffset_FromTemp ; MPTEMP: AIS Decel Temperature Term
+        ldx     #MPTEMP_TempTermForMapOffset_FromTemp ; MPTEMP: Deceleration MAP target: factor over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldaa    <Temp1
         mul
@@ -2271,7 +2271,7 @@ L401B:
         bcs     L4056
         staa    <Temp0
         ldaa    <BaroPressure
-        ldx     #BARFLR_OffsetCorrectionTo_MAPFLR_FromBaro ; BARFLR: AIS Decel Offset correction due to baro effect
+        ldx     #BARFLR_OffsetCorrectionTo_MAPFLR_FromBaro ; BARFLR: Deceleration MAP target: barometric correction
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L4056
@@ -2299,7 +2299,7 @@ L4060:
 ; Called from: AisState12_ThrottleOpen, AisState13_ClosedThrottle, AisState14_SpeedControl, AisState4_ThrottleOpen, AisState5_ClosedThrottle, AisState6_SpeedControl
 ;---------------------------------------------------------------------------------------------------
 CalculateAisPosition2:
-        ldaa    <Timer_DacalCountdown
+        ldaa    <IdleAirLearned
         lsra
         lsra
         ldab    >TcmLoadByte
@@ -2332,7 +2332,7 @@ L407F:
 L409D:
         ldaa    #$FF
 L409F:
-        ldab    <DistributorFallingEdgePulsewidth_HB
+        ldab    <CrankEventPeriod_HB
         mul
         asld
         bcs     L40BC
@@ -2392,7 +2392,7 @@ L40E8:
         bcc     L40F1
         ldaa    #$FF
 L40F1:
-        suba    <EngineRpmDouble_HB
+        suba    <EngineRpmFilteredX2_HB
         bcs     L40FD
         cmpa    >LC87C                               ; Deceleration: rpm fall that starts the fast phase
         bcs     L40FD
@@ -2684,10 +2684,10 @@ L4289:
 ;
 ; OBD-II monitor. Catalyst efficiency (P0422). Needs coolant LCB61 and an estimated warm catalyst
 ; (CatWarmupEstimate builds up with driving above LCB6E, hysteresis LCB71/LCB73 in IPL1 bit 1),
-; MAP and RPM inside the LCB64/LCB68 windows, closed loop. Forces OutputDriverBits bit 5 (purge
-; off), settles for LCB6C, measures for LCB74 and compares the result with LCB76[fail count]. Fail
-; counts in CatFailCounts, passing trips for MIL healing in CatPassTrips (LCB7C). [reviewed - data
-; flow]
+; MAP and RPM inside the LCB64/LCB68 windows, closed loop. Forces OutputDriverBits bit 5
+; (secondary air output off), settles for LCB6C, measures for LCB74 and compares the result with
+; LCB76[fail count]. Fail counts in CatFailCounts, passing trips for MIL healing in CatPassTrips
+; (LCB7C). [reviewed - data flow]
 ;
 ; Status byte ObdMonStatus_Catalyst: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
 ; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler

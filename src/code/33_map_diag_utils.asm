@@ -587,16 +587,16 @@ LEC82:
 ;
 ; Saves the fault index, $043B, MaxRPMxMaxMAPFraction (load), CoolantTempUnfiltered, the O2
 ; feedback counter (short-term trim), ValueFromAdaptiveMemory (long-term trim), $0219,
-; EngineRpm_HB and VehicleSpeed_HB. The priority is kept in ISO_ErrBitStatus. EraseErorrCodes
+; EngineRpm_HB and VehicleSpeed_HB. The priority is kept in FreezeFrame_Priority. EraseErorrCodes
 ; clears the frame.
 ;
 ; Called from: ObdProcessMonitorResult, ThrowNonCriticalError
 ;---------------------------------------------------------------------------------------------------
 CaptureFreezeFrame:
         ldx     #$011E
-        cmpb    >ISO_ErrBitStatus
+        cmpb    >FreezeFrame_Priority
         bls     LECBB
-        stab    >ISO_ErrBitStatus
+        stab    >FreezeFrame_Priority
         cmpa    $00,x
         beq     LECBB
         staa    $00,x
@@ -639,7 +639,7 @@ EraseErorrCodes:
         staa    $06,x
         staa    $07,x
         staa    $08,x
-        staa    >ISO_ErrBitStatus
+        staa    >FreezeFrame_Priority
         rts
 
 
@@ -1074,7 +1074,7 @@ LEF70:
         brclr   $02,x,#$10,LEF70
         jsr     >ClearXtoXPlus3                      ; Clears three bytes of a similar-conditions record.
 LEF8B:
-        ldaa    >ISO_ErrBitStatus
+        ldaa    >FreezeFrame_Priority
         cmpa    #$03
         bcc     LEFA9
         ldx     #$011E

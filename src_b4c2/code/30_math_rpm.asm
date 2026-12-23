@@ -65,7 +65,7 @@ RescaleEngineRPM_MM:
         clrb
         adca    #$00
         bcs     LB4C9
-        ldx     #RPMSCL_RPM3DInputModifierFromRPM    ; RPMSCL: Output is used as the input to the 3D tables
+        ldx     #RPMSCL_RPM3DInputModifierFromRPM    ; RPMSCL: Engine speed coordinate for the 3D maps
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
 LB4C9:
         tba

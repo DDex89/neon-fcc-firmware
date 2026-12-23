@@ -22,11 +22,11 @@
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 ControlEngineCutout_MM:
-        brclr   <TimerOverflowsBetweenCamPulses,#$FF,L705E
+        brclr   <TimerOverflowsBetweenCrankEvents,#$FF,L705E
         bclr    <BitFlags69,#$0C                     ; fuel cut on deceleration; fuel cut
         clr     >FuelReturnEvents
         brset   <BitFlags6a,#$08,L705D
-        clr     >Counter_FuelEngRunning
+        clr     >CylinderCutCounters
 L705D:
         rts
 
@@ -57,7 +57,7 @@ L7072:
         bcc     L707D
         clra
 L707D:
-        cmpa    >COMNRP_MinimumRPMOverIdleForCutoutCalculation ; COMNRP: MinimumRPMOverIdleForCutoutCalculation
+        cmpa    >COMNRP_MinimumRPMOverIdleForCutoutCalculation ; COMNRP: Closed-throttle fuel cut: smallest speed above the target
         bls     L7086
         bset    <BitFlags69,#$04                     ; fuel cut
         rts
@@ -90,19 +90,19 @@ L7095:
 ; Overboost: MAP below barometric pressure plus MPSHFT, reloads the delay TRNTIM. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_BeginOverboostTimerCountdown:
-        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Countdown reload value for timed overboost cut; decremented on qualify
-        staa    <Timer_OverboostCountdown
+        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Delay of the fuel cut at high MAP
+        staa    <Timer_FuelCutMapDelay
         bra     L70BF
 
 L70A3:
-        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown
+        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: Fuel cut at high MAP with delay: pressure above barometric
         bcs     Cutout_BeginOverboostTimerCountdown
-        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP
+        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: Fuel cut at high MAP without delay: added to MPSHFT
         bhi     Cutout_SetOBCodeAndShutdown
-        ldaa    <Timer_OverboostCountdown
+        ldaa    <Timer_FuelCutMapDelay
         beq     Cutout_SetOBCodeAndShutdown
         deca
-        staa    <Timer_OverboostCountdown
+        staa    <Timer_FuelCutMapDelay
         bra     L70BF
 
 
@@ -189,7 +189,7 @@ L7116:
         bclr    <BitFlags69,#$08                     ; fuel cut on deceleration
         clr     >FuelReturnEvents
         brset   <BitFlags6a,#$08,L7127
-        clr     >Counter_FuelEngRunning
+        clr     >CylinderCutCounters
 L7127:
         rts
 
@@ -252,11 +252,11 @@ L7176:
         brclr   <BitFlags69,#$08,L71C3               ; fuel cut on deceleration
         brclr   <BitFlags66,#$40,Cutout_TurnFuelBackOn ; deceleration (closed throttle, car moving)
         ldaa    <CoolantTemp
-        ldx     #DFRPM1_DecelFuelShutoffTurnonLimitFromCoolantTemp ; DFRPM1: DecelFuelShutoffTurnonLimitFromCoolantTemp
+        ldx     #DFRPM1_DecelFuelShutoffTurnonLimitFromCoolantTemp ; DFRPM1: End of the deceleration fuel cut: engine speed over coolant temperature
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    >AlternatorLoadFiltered
-        ldx     #DFRPMX_DecelFuelShutoffTurnonLimitFrom0x046f ; DFRPMX: DecelFuelShutoffTurnonLimitFrom0x046f
+        ldx     #DFRPMX_DecelFuelShutoffTurnonLimitFrom0x046f ; DFRPMX: End of the deceleration fuel cut: engine speed over alternator load
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pulb
         cba
@@ -304,19 +304,19 @@ L71C3:
 ; Overboost while fuel is cut: reloads the delay. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_BeginOverboostTimerCountdownAgain:
-        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Countdown reload value for timed overboost cut; decremented on qualify
-        staa    <Timer_OverboostCountdown
+        ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Delay of the fuel cut at high MAP
+        staa    <Timer_FuelCutMapDelay
         bra     Cutout_DetermineLimpModeCutoutRPM
 
 L71D2:
-        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown
+        suba    >MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer ; MPSHFT: Fuel cut at high MAP with delay: pressure above barometric
         bcs     Cutout_BeginOverboostTimerCountdownAgain
-        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP
+        cmpa    >MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute ; MPSHFA: Fuel cut at high MAP without delay: added to MPSHFT
         bhi     L71E5
-        ldaa    <Timer_OverboostCountdown
+        ldaa    <Timer_FuelCutMapDelay
         beq     L71E5
         deca
-        staa    <Timer_OverboostCountdown
+        staa    <Timer_FuelCutMapDelay
         bra     Cutout_DetermineLimpModeCutoutRPM
 
 L71E5:

@@ -218,10 +218,10 @@ LB129:
 ;---------------------------------------------------------------------------------------------------
 DetermineNumberOfOverflowsBetweenSpeedoPulses_MM:
         subd    <PreviousVehicleSpeed_HB
-        staa    <LastDistributorFallingEdgeTime
+        staa    <CrankEdgeTime_HB
         ldaa    <Counter_TimerRegHalfOverflowBetweenSpeedoPulses
         lsrd
-        eorb    <LastDistributorFallingEdgeTime
+        eorb    <CrankEdgeTime_HB
         bpl     LB149
         ldaa    <Counter_TimerRegHalfOverflowBetweenSpeedoPulses
         inca
@@ -276,7 +276,7 @@ LB177:
         rts
 
 LB17B:
-        ldaa    >MPHREF_SwitchPointForDecelIdleAisControl ; MPHREF: Switch point between Decel or Idle AIS control. Note there is also a 1
+        ldaa    >MPHREF_SwitchPointForDecelIdleAisControl ; MPHREF: Vehicle speed between deceleration and idle modes
         brset   <BitFlags66,#$08,LB188               ; rolling idle (closed throttle, car moving slowly)
         brset   <BitFlags66,#$40,LB188               ; deceleration (closed throttle, car moving)
         adda    #$03

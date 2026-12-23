@@ -27,10 +27,10 @@ EnhancedPressureGauge:
         bhi     EnhancedPressureCut
         cpd     >EnhancedGaugeTimed
         bcs     EnhancedPressureReset
-        ldaa    <Timer_OverboostCountdown
+        ldaa    <Timer_FuelCutMapDelay
         beq     EnhancedPressureCut
         deca
-        staa    <Timer_OverboostCountdown
+        staa    <Timer_FuelCutMapDelay
         ldaa    #$01
         rts
 EnhancedPressureReset:
@@ -52,7 +52,7 @@ EnhancedPressureGate:
         tsta
         bne     EnhancedPressureGateContinue
         ldaa    >TRNTIM_OverboostFuelShutoffDelay
-        staa    <Timer_OverboostCountdown
+        staa    <Timer_FuelCutMapDelay
 EnhancedPressureGateContinue:
         ldd     <VehicleSpeed_HB
         asld

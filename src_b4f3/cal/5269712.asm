@@ -269,7 +269,7 @@ CCDCFG_CCDConfigConstant4:
 
 ; ==================================================================================================
 ; IPLMSK1 - PowerLossLightMask
-;   Illuminate PowerLoss Light Mask1. These errors alert the driver.
+;   Check-engine lamp mask 1. Not read by the program
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -278,7 +278,7 @@ IPLMSK1_PowerLossLightMask:
 
 ; ==================================================================================================
 ; IPLMSK2 - PowerLossLightMask2
-;   Illuminate PowerLoss Light Mask2. These errors alert the driver.
+;   Check-engine lamp mask 2. Not read by the program
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -287,7 +287,7 @@ IPLMSK2_PowerLossLightMask2:
 
 ; ==================================================================================================
 ; IPLMSK3 - PowerLossLightMask3
-;   Illuminate PowerLoss Light Mask3. These errors alert the driver.
+;   Check-engine lamp mask 3. Not read by the program
 ;   group: 3 - Idle / Special setup
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -311,15 +311,15 @@ LB81F:
 LB820:
         dc.b    $E1                         ; 225
 
-; Coil scheduling: cam period high byte, middle limit. Below it the engine is fast enough for timed scheduling after a delay
+; Coil scheduling: crank event period high byte, middle limit. Below it the engine is fast enough for timed scheduling after a delay
 LB821:
         dc.b    $62                         ; 98
 
-; Coil scheduling: cam period above which the direct (slow engine) mode returns
+; Coil scheduling: crank event period above which the direct (slow engine) mode returns
 LB822:
         dc.b    $8E                         ; 142
 
-; Coil scheduling: cam period below which timed scheduling starts at once
+; Coil scheduling: crank event period below which timed scheduling starts at once
 LB823:
         dc.b    $48                         ; 72
 
@@ -337,7 +337,7 @@ LB826:
 
 ; ==================================================================================================
 ; SPKSET - ConstantSparkAdvanceWhenSettingBasicTiming
-;   Constant spark advance setting when setting basic timing (stock 12 degrees)
+;   Fixed spark advance in the basic timing mode
 ;   group: 3 - Idle / Special setup
 ;   axes: x = in_desc 0 255 in | y = Advance 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
@@ -347,7 +347,7 @@ SPKSET_ConstantSparkAdvanceWhenSettingBasicTiming:
 
 ; ==================================================================================================
 ; IDLSET - ConstantSparkAdvanceWhenSettingMinThrottleOpening
-;   Constant spark advance setting when setting min throttle blade opening (actuator test #70)
+;   Fixed spark advance in the minimum idle air mode (scan tool ID $10)
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = in_desc 0 255 in | y = Advance 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
@@ -484,8 +484,7 @@ IDLAD2_IdleAdvanceFromCoolantTemp2:
 
 ; ==================================================================================================
 ; SSTEMP - TempAboveWhichSparkScatterIsActive
-;   Temperature above which spark scatter is active. For road racing, the MP cal has this set to
-;   0xfe. This keeps the revs higher during shifts.
+;   Coolant temperature above which idle speed is steadied with spark
 ;   group: 2 - Spark / Scatter Control
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 Degrees
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 Degrees
@@ -495,7 +494,7 @@ SSTEMP_TempAboveWhichSparkScatterIsActive:
 
 ; ==================================================================================================
 ; SSITIM - ScatterInhibitTime
-;   Spark Scatter Inhibit Time in 11ms per bit
+;   Time after the start without idle spark control
 ;   group: 2 - Spark / Scatter Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -504,8 +503,7 @@ SSITIM_ScatterInhibitTime:
 
 ; ==================================================================================================
 ; SSIPRD - ScatterInhibitBelowThisSpeed
-;   Spark Scatter inhibited below this speed. The MP MTX cal has this value set to 0xfe33 to keep
-;   the revs high during shifts.
+;   Crank period above which idle spark control is off (speed too low)
 ;   group: 2 - Spark / Scatter Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -863,7 +861,7 @@ KNATPS_MinThrotPosForAverageKnockVoltCalc:
 
 ; ==================================================================================================
 ; DLTKNK - KnockSensorVoltageForKnock_FromRpm
-;   Input from the knock sensor that is above this voltage is considered Knock.
+;   Knock threshold voltage over engine speed
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = RPM 0 8192 rpm | y = A2D 0 5 volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 volts
@@ -879,8 +877,7 @@ DLTKNK_KnockSensorVoltageForKnockFromRpm:
 
 ; ==================================================================================================
 ; RTRDRT - KnockRetardRateNoBoost
-;   Retard rate from Knock, no boost. In half degreesn. MP Tune definition lists it at $1BB9; the
-;   code reads it at $BBAA.
+;   Knock retard per volt of knock signal
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = Deg 0 128 Degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 Degrees
@@ -892,8 +889,7 @@ RTRDRT_KnockRetardRateNoBoost:
 
 ; ==================================================================================================
 ; KNKLIM - MaxKnockRetard
-;   Knock Limit in 1/2 degrees. MaxRetard = KNKLIM if throttle is above THRKNK and RPM is below
-;   KLMRPM
+;   Largest knock retard with an open throttle below KLMRPM
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = Retard 0 128 Degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 Degrees
@@ -903,7 +899,7 @@ KNKLIM_MaxKnockRetard:
 
 ; ==================================================================================================
 ; THRKNK - DeltaAbove_MINTHR
-;   Delta above MINTHR for knock detect
+;   Throttle opening above which knock is evaluated
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = TPS 0 5 Volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 Volts
@@ -913,7 +909,7 @@ THRKNK_DeltaAbove_MINTHR:
 
 ; ==================================================================================================
 ; KLMRPM - MinKnockDetectRpm
-;   RPMS for Knock
+;   Engine speed limit for KNKLIM
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 RPM
 ;   value scale (MP Tune display, approximate): raw x 32 RPM
@@ -923,7 +919,7 @@ KLMRPM_MinKnockDetectRpm:
 
 ; ==================================================================================================
 ; KNKRPM - MinRpmforKnockRetard
-;   Minimum RPM for Knock Retard
+;   Lowest engine speed for knock retard
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = X 0 255 in | y = RPM 0 8192 RPM
 ;   value scale (MP Tune display, approximate): raw x 32 RPM
@@ -953,8 +949,7 @@ INNBSK_KnockRetardIncrProduct_NoBoostSomeKnock:
 
 ; ==================================================================================================
 ; INCSRT - KnockRetardIncreaseRate
-;   Increase Rate. Recovery from Knock Retard. Rate is 1/2 engine degree every INCSRT+1 * 11ms.
-;   Use ONLY 0,1,3,7,f,1f,3f,7f or ff
+;   Return rate of the spark after knock (loop counter mask)
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 retard | y = Y 0 128 deg
 ;   value scale (MP Tune display, approximate): raw x 0.5 deg
@@ -964,8 +959,7 @@ INCSRT_KnockRetardIncreaseRate:
 
 ; ==================================================================================================
 ; INCSR2 - KnockRetardIncreaseRate2
-;   Increase Rate. Recovery from Knock Retard. Rate is 1/2 engine degree every INCSRT+1 * 11ms.
-;   Use ONLY 0,1,3,7,f,1f,3f,7f or ff
+;   Return rate of the spark, second version. Not read by the program
 ;   group: 2 - Spark / Knock Retard / Normal Knock
 ;   axes: x = in_desc 0 255 retard | y = Y 0 128 deg
 ;   value scale (MP Tune display, approximate): raw x 0.5 deg
@@ -988,7 +982,7 @@ MAXRTD_MaximumKnockRetardPerCylinder:
 
 ; ==================================================================================================
 ; RETMAX - MaxKnockRetardFromMap
-;   Maximum Knock Retard from Map
+;   Largest knock retard over MAP
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = MAP -14.7 0 psi | y = Max_Retard 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
@@ -1027,7 +1021,7 @@ ARRPM_AdaptiveRetardFromRPM:
 
 ; ==================================================================================================
 ; ARMPIC - AdaptiveRetard_MinMAPForAdjustment
-;   ff disables the Adaptive Knock Retard
+;   Lowest MAP at which adaptive retard is learned; $FF switches learning off
 ;   group: 2 - Spark / Knock Retard / Adaptive Retard
 ;   axes: x = IN 0 255 X | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -1154,7 +1148,7 @@ TPSFL1_TPSFilterForTPSRetard_NoAR:
 
 ; ==================================================================================================
 ; TPSRT1 - RetardFromDeltaTPSOverMINTHR_NoAR
-;   Retard from deltaTPS.
+;   Spark retard over the throttle opening rate, without learned knock
 ;   group: 2 - Spark / Normal Advance / TPSRetard
 ;   axes: x = DeltaTPS 0 5 volts | y = Retard 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
@@ -1206,7 +1200,7 @@ TPSFL2_TPSFilterForTPSRetard_WithAR:
 
 ; ==================================================================================================
 ; TPSRT2 - RetardFromDeltaTPSOverMINTHR_WithAR2
-;   Retard from deltaTPS.
+;   Spark retard over the throttle opening rate, with learned knock
 ;   group: 2 - Spark / Normal Advance / DeltaRPMRetard
 ;   axes: x = DeltaTPS 0 5 volts | y = Retard 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
@@ -1403,7 +1397,7 @@ RTSPMP_MinimumMAPForRetardFromSpeed:
 
 ; ==================================================================================================
 ; RETSPD - RetardFromSpeed
-;   Retard from Speed.
+;   Spark retard over vehicle speed
 ;   group: 1 - Fuel / Starting
 ;   axes: x = Speed 0 127 mph | y = Retard 0 128 degrees
 ;   value scale (MP Tune display, approximate): raw x 0.5 degrees
@@ -1417,7 +1411,7 @@ RETSPD_RetardFromSpeed:
 LBD71:
         dc.b    $58                         ; 88 = -40 °C
 
-; Start injection: cam period limit for the first injections
+; Start injection: crank event period limit for the first injections
 LBD72:
         dc.b    $60                         ; 96
 
@@ -1494,7 +1488,7 @@ LBDAC:
 
 ; ==================================================================================================
 ; PRSHOT - KeyOnPrimePW
-;   Prime Fuel Shot before cranking
+;   Prime pulse at key-on over coolant temperature
 ;   group: 1 - Fuel / Starting
 ;   axes: x = Temp -200 260 degrees | y = Pulsewidth 0 255 mSec
 ;   value scale (MP Tune display, approximate): raw x 0.9961 mSec
@@ -1507,7 +1501,8 @@ PRSHOT_KeyOnPrimePW:
 
 ; ==================================================================================================
 ; STRTFL - StartFuel_FromTemp
-;   Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4
+;   Start fuel over coolant temperature. Pulse width in us = [STRTFL^2 x (1 - STFBAR - STFTMP) x
+;   EPPMUL + BATOFF x 4] x 4
 ;   group: 1 - Fuel / Starting
 ;   axes: x = Temp -200 260 degrees | y = sqrtPW 0 222 uSec
 ;   value scale (MP Tune display, approximate): raw x 0.8672 uSec
@@ -1527,8 +1522,7 @@ STRTFL_FuelStartFromCoolantTemp:
 
 ; ==================================================================================================
 ; STRLMT - ColdestTempAllowedAtClosedThrottle
-;   Coldest temperature accepted as input to STRTFL table - anything below this value will be
-;   replaced with this value
+;   Lowest coolant temperature used for STRTFL with a closed throttle
 ;   group: 1 - Fuel / Starting
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 Degrees
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 Degrees
@@ -1566,7 +1560,7 @@ STFLID_StartFuelIdleFactor_fromRPM:
 
 ; ==================================================================================================
 ; STFTMP - FuelStartFuelFromCoolant
-;   Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4
+;   Start fuel reduction over cranking time: factor over coolant temperature
 ;   group: 1 - Fuel / Starting
 ;   axes: x = Temp -200 260 degrees | y = Inverse 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -1579,8 +1573,7 @@ STFTMP_FuelStartFuelFromCoolant:
 
 ; ==================================================================================================
 ; EPPMUL - FuelStartFuelPerEPP
-;   Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4.
-;   This table decreases fuel for each engine rotation while starting
+;   Start fuel reduction over the number of crank events
 ;   group: 1 - Fuel / Starting
 ;   axes: x = EPPs 0 255 count | y = Multiplier 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -1594,7 +1587,7 @@ EPPMUL_FuelStartFuelPerEPP:
 
 ; ==================================================================================================
 ; STFTM2 - FuelStartFuelFromCoolant2
-;   Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4
+;   Altitude correction of the start fuel: factor over coolant temperature
 ;   group: 1 - Fuel / Starting
 ;   axes: x = Temp -200 260 degrees | y = Inverse 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -1606,8 +1599,7 @@ STFTM2_FuelStartFuelFromCoolant2:
 
 ; ==================================================================================================
 ; STFBAR - FuelStartReductionFromBaro
-;   Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4.
-;   This decreases fuel slightly at higher altitudes to account for thinner air.
+;   Start fuel reduction over barometric pressure
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = Baro -14.7 0 psi | y = Inverse 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -1623,8 +1615,8 @@ STFBAR_FuelStartReductionFromBaro:
 
 ; ==================================================================================================
 ; RUNTMP - ModifierOf_ENGTMP_FromStalltime
-;   Delta modifier added to engine temp after a stall before key on. This is to approximate heat
-;   soak
+;   Coolant temperature correction after a short stop (heat soak), over the run time before the
+;   stop
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = time_after_stall 0 720 sec | y = delta 0 720 temp
 ;   value scale (MP Tune display, approximate): raw x 2.812 temp
@@ -1637,7 +1629,7 @@ RUNTMP_ModifierOf_ENGTMP_FromStalltime:
 
 ; ==================================================================================================
 ; RUNLMT - MaxAllowableTempFor_RUNTMP
-;   Max allowable temp for RUNTMP (heat soak approximation)
+;   Highest coolant temperature with that correction
 ;   group: 1 - Fuel / Starting
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 Degrees
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 Degrees
@@ -1647,8 +1639,7 @@ RUNLMT_MaxAllowableTempFor_RUNTMP:
 
 ; ==================================================================================================
 ; SFDCAY - FuelStartDecayIntoRun
-;   Start fuel uSec = [ STRTFL * STRTFL * (1 - STFBAR - STFTMP) * EPPMUL + (BATOFF * 4) ] * 4.
-;   This allows fuel to decay gradually after the start-run transition.
+;   Rate of change from start fuel to running fuel, over coolant temperature
 ;   group: 1 - Fuel / Running
 ;   axes: x = Temp -200 260 degrees | y = Subtracted 0 255 ms/rev
 ;   value scale (MP Tune display, approximate): raw x 0.9961 ms/rev
@@ -1661,7 +1652,7 @@ SFDCAY_FuelStartDecayIntoRun:
 
 ; ==================================================================================================
 ; BATOFF - FuelBatteryOffset
-;   Compensates for slower opening times of injectors with lower voltage.
+;   Injector dead time over battery voltage
 ;   group: 1 - Fuel / Running
 ;   axes: x = Battery 0 16.2 Volts | y = Pulsewidth 0 4096 uSec
 ;   value scale (MP Tune display, approximate): raw x 16 uSec
@@ -1676,7 +1667,7 @@ BATOFF_FuelBatteryOffset:
 
 ; ==================================================================================================
 ; DFPART - DensityFactorPartThrottle
-;   DensityFactor for part throttle. Multiplied by MAP and the 3D table value.
+;   Overall fuel factor at part load
 ;   group: 1 - Fuel / Running
 ;   axes: x = in_desc 0 255 in | y = Factor 0 255 factor
 ;   value scale (MP Tune display, approximate): raw x 0.9961 factor
@@ -1696,8 +1687,7 @@ MAPMIN_MinimumMAPForFuelCalculation:
 
 ; ==================================================================================================
 ; MAPFAC - FuelPressureFactor
-;   Unsigned Q8 injector pressure factor from max(BARO minus MAP, 0); applied to pulse width
-;   before latency. Cannot exceed 255/256.
+;   Pulse width correction for the pressure across the injector (barometric pressure minus MAP)
 ;   group: 1 - Fuel / Running
 ;   axes: x = MAP -14.7 0 psi | y = Factor 0 100 %
 ;   value scale (MP Tune display, approximate): raw x 0.3906 %
@@ -1757,7 +1747,7 @@ PTEADJ_EnrichAdjust_FromMap:
 
 ; ==================================================================================================
 ; PTENRP - EppPerAmountForIncreasingMultiplier
-;   EPP per amount for increasing multiplier
+;   Part-throttle enrichment: crank events per step up
 ;   group: 1 - Fuel / Transient Enrichment
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -1766,7 +1756,7 @@ PTENRP_EppPerAmountForIncreasingMultiplier:
 
 ; ==================================================================================================
 ; PTENRN - EppPerAmountForDecreasingMultiplier
-;   EPP per amount for decreasing multiplier
+;   Part-throttle enrichment: crank events per step down
 ;   group: 1 - Fuel / Transient Enrichment
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -1775,7 +1765,7 @@ PTENRN_EppPerAmountForDecreasingMultiplier:
 
 ; ==================================================================================================
 ; PTENRD - AmountForDecreasingMultiplier_Negative
-;   Amount for decreasing multiplier (neg number)
+;   Part-throttle enrichment: size of a step down (negative)
 ;   group: 1 - Fuel / Transient Enrichment
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -1784,8 +1774,7 @@ PTENRD_AmountForDecreasingMultiplier_Negative:
 
 ; ==================================================================================================
 ; PTENUM - NumberToReturnToHOTMAP
-;   No of PTENRD below PTELMT that PT enrich must be to return to HOTMAP spark advance after maxed
-;   out
+;   How far below the limit the enrichment must be to return to table HOTMRP
 ;   group: 1 - Fuel / Transient Enrichment / Part Throttle Enrichment
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -1899,7 +1888,7 @@ WOTENR_WOTEnrichmentFromRPMAndMAP:
 
 ; ==================================================================================================
 ; CURV3D - CurveABC_3DTable
-;   Fuel Modifier from coolant temp and time.
+;   Warm-up fuel over coolant temperature and run time
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = CoolantTemp -200 260 F | y = TIMESC 150 450 factor
 ;   value scale (MP Tune display, approximate): raw x 1.172 +150 factor
@@ -1920,7 +1909,7 @@ CURV3D_CurveABC_3DTable:
 
 ; ==================================================================================================
 ; CLDLDP - ColdLoad3DTableOffIdle
-;   Base Fuel Modifier for Off-Idle
+;   Cold engine fuel over coolant temperature and MAP, off idle
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = CoolantTemp -200 260 F | y = MAPHI 0 400 factor
 ;   value scale (MP Tune display, approximate): raw x 1.562 factor
@@ -1941,7 +1930,7 @@ CLDLDP_ColdLoad3DTableOffIdle:
 
 ; ==================================================================================================
 ; CLDLDI - ColdLoad3DTableIdle
-;   Base Fuel Modifier for Idle
+;   Cold engine fuel over coolant temperature and MAP, idle
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = CoolantTemp -200 260 F | y = MAPHI 0 400 factor
 ;   value scale (MP Tune display, approximate): raw x 1.562 factor
@@ -1962,8 +1951,7 @@ CLDLDI_ColdLoad3DTableIdle:
 
 ; ==================================================================================================
 ; WOTMUL - MultiplierForWOTENR
-;   Subtracts round(ThrottleEnrichmentFactor x WOTMUL / 256) from BaseFuelModifier before the
-;   enrichment multiplication; zero removes this subtractive term.
+;   Part of the full-throttle enrichment that is taken off the base factor
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = in 0 255 in | y = factor 0 1 out
 ; ==================================================================================================
@@ -1972,7 +1960,7 @@ WOTMUL_MultiplierForWOTENR:
 
 ; ==================================================================================================
 ; BAROCP - BaroCompensationOfWarmupFactor_FromBaro
-;   Baro compensation of Warmup Factor
+;   Altitude correction of the warm-up fuel
 ;   group: 1 - Fuel / Modifiers / Baro Enrichment
 ;   axes: x = Baro -14.7 0 psi | y = Factor 0 100 Percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 Percent
@@ -1985,7 +1973,7 @@ BAROCP_BaroCompensationOfWarmupFactor_FromBaro:
 
 ; ==================================================================================================
 ; BARENR - FuelEnrichmentFromBaro
-;   Baro enrichment factor
+;   Fuel correction over barometric pressure
 ;   group: 1 - Fuel / Modifiers / Baro Enrichment
 ;   axes: x = Baro -14.7 0 psi | y = Factor 1 2 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 +1 factor
@@ -1999,7 +1987,7 @@ BARENR_FuelEnrichmentFromBaro:
 
 ; ==================================================================================================
 ; BARMAP - MAPMultiplierForBARENR
-;   Baro enrichment factor multiplier from MAP
+;   Factor over MAP for BARENR
 ;   group: 1 - Fuel / Modifiers / Baro Enrichment
 ;   axes: x = MAP -14.7 0 psi | y = Factor 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -2013,7 +2001,7 @@ BARMAP_MAPMultiplierForBARENR:
 
 ; ==================================================================================================
 ; BARRPM - RPMMultiplierForBARENR
-;   Baro enrichment factor multiplier from RPM
+;   Factor over engine speed for BARENR
 ;   group: 1 - Fuel / Modifiers / ChargeTemp Enrichment
 ;   axes: x = RPM 0 8192 rpm | y = Factor 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -2025,8 +2013,7 @@ BARRPM_RPMMultiplierForBARENR:
 
 ; ==================================================================================================
 ; AIRTMP - FuelEnrichmentFromChargeTemp
-;   Charge Temp Factor. Note that this is an unfiltered charge temp voltage, so higher numbers are
-;   lower temps
+;   Fuel correction over intake air temperature
 ;   group: 1 - Fuel / Modifiers / ChargeTemp Enrichment
 ;   axes: x = Charge_Temp -200 260 volts | y = Factor 1 2 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 +1 factor
@@ -2041,7 +2028,7 @@ AIRTMP_FuelEnrichmentFromChargeTemp:
 
 ; ==================================================================================================
 ; AIRMAP - MAPMultiplierForAIRTMP
-;   Charge temp enrichment factor multiplier from MAP
+;   Factor over MAP for AIRTMP
 ;   group: 1 - Fuel / Modifiers / ChargeTemp Enrichment
 ;   axes: x = MAP -14.7 0 psi | y = Factor 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -2054,7 +2041,7 @@ AIRMAP_MAPMultiplierForAIRTMP:
 
 ; ==================================================================================================
 ; AIRRPM - RPMMultiplierForAIRTMP
-;   Charge temp enrichment factor multiplier from RPM
+;   Factor over engine speed for AIRTMP
 ;   group: 1 - Fuel / Transient Enrichment / PumpShot Calculation / TPS PumpShot
 ;   axes: x = RPM 0 8192 rpm | y = Factor 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -2067,7 +2054,7 @@ AIRRPM_RPMMultiplierForAIRTMP:
 
 ; ==================================================================================================
 ; POSTRG - PositiveTransientTriggerLevel
-;   Positive Transient Enrich Trigger Level in volts times 0.02
+;   Throttle opening that starts transient fuel
 ;   group: 1 - Fuel / Transient Enrichment / PumpShot Calculation / TPS PumpShot
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2076,7 +2063,7 @@ POSTRG_PositiveTransientTriggerLevel:
 
 ; ==================================================================================================
 ; THRMAX - MaxDeltaTHR
-;   Max Delta THR (THR-AVTHR-POSTRG) - value of $26 is .51 volts
+;   Largest throttle opening that counts for transient fuel
 ;   group: 1 - Fuel / Transient Enrichment / PumpShot Calculation / TPS PumpShot
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2085,7 +2072,7 @@ THRMAX_MaxDeltaTHR:
 
 ; ==================================================================================================
 ; POSSLP - DeltaTPSEnrichmentFactor
-;   Throttle Transient Enrich PW Addition
+;   Transient fuel per throttle opening, over coolant temperature
 ;   group: 1 - Fuel / Transient Enrichment / PumpShot Calculation / MAP PumpShot
 ;   axes: x = Temp -200 260 degrees | y = pw 0 60 ms/volt
 ;   value scale (MP Tune display, approximate): raw x 0.2344 ms/volt
@@ -2099,7 +2086,7 @@ POSSLP_DeltaTPSEnrichment_FromTemp:
 
 ; ==================================================================================================
 ; MAPTRG - DeltaMapTriggerLevel
-;   MAP Delta required to trigger transient enrichment
+;   MAP rise that starts transient fuel
 ;   group: 1 - Fuel / Transient Enrichment / PumpShot Calculation / MAP PumpShot
 ;   axes: x = in_desc 0 255 in | y = MAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2109,7 +2096,7 @@ MAPTRG_DeltaMapTriggerLevelPartThrottle:
 
 ; ==================================================================================================
 ; MAPMAX - MaxDeltaMapAllowed
-;   Maximum Delta MAP allowed
+;   Largest MAP rise that counts for transient fuel
 ;   group: 5 - Aux Functions / Throttle Calibration
 ;   axes: x = in_desc 0 255 in | y = MAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2119,7 +2106,7 @@ MAPMAX_MaxDeltaMapAllowedPartThrottle:
 
 ; ==================================================================================================
 ; OCTAE - FakeDeltaMapIncrease
-;   Fake Delta Map Increase. AVMAP is set to (MAP-OCTAE) any time throttle is just opened.
+;   MAP rise assumed at the moment the throttle opens
 ;   group: 1 - Fuel / Transient Enrichment / PumpShot Calculation / MAP PumpShot
 ;   axes: x = in_desc 0 255 in | y = DeltaMAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2129,7 +2116,7 @@ OCTAE_FakeDeltaMapIncrease:
 
 ; ==================================================================================================
 ; AESLOP - DeltaMAPEnrichment_FromTemp
-;   Transient Enrichment PW Addition
+;   Transient fuel per MAP rise, over coolant temperature
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing TPS LO
 ;   axes: x = Temp -200 260 degrees | y = pwEnrich 0 255 uS/torr
 ;   value scale (MP Tune display, approximate): raw x 0.9961 uS/torr
@@ -2143,7 +2130,7 @@ AESLOP_DeltaMAPEnrichment_FromTemp:
 
 ; ==================================================================================================
 ; LOTTHR - DecelLeanoutFactor_FromTemp
-;   Decel leanout factor - THR based. When Y is zero, factor is 1.00
+;   Lean-out for a closing throttle over coolant temperature (0 = none)
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing TPS LO
 ;   axes: x = Temp -200 260 degrees | y = out_desc 0 1 scale
 ; ==================================================================================================
@@ -2156,8 +2143,7 @@ LOTTHR_DecelLeanoutFactor_FromTemp:
 
 ; ==================================================================================================
 ; LOTTRG - DeltaTriggerForDecelLeanout
-;   Main trigger (Delta trigger level for THR leanout) - Delta THR. MP Tune definition lists it at
-;   $186B; the code reads it at $C325.
+;   Throttle closing that starts the lean-out
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing TPS LO
 ;   axes: x = in_desc -200 260 degrees | y = factor 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -2167,7 +2153,7 @@ LOTTRG_DeltaTriggerForDecelLeanout:
 
 ; ==================================================================================================
 ; LOTRG2 - SecondDecelLeanoutTrigger
-;   Second trigger - leanout inc toward 1 when between triggers
+;   Second limit of the throttle closing; between the limits the lean-out fades
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing TPS LO
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2176,7 +2162,7 @@ LOTRG2_SecondDecelLeanoutTrigger:
 
 ; ==================================================================================================
 ; LOTHYS - LeanoutDeltaThrottleHysteresis
-;   hysteresis about delta THR trigger levels
+;   Hysteresis of the throttle closing limits
 ;   group: 1 - Fuel / Transient Enrichment / Decel Lean-out / Decreasing MAP LO
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2199,7 +2185,7 @@ NEGSL2_DeltaMAPLeanout_FromTemp:
 
 ; ==================================================================================================
 ; DECTRG - DeltaMapTriggerForNoIncrementalLeanout
-;   delta map trigger level for no incremental leanout
+;   MAP fall that starts the lean-out
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing MAP LO
 ;   axes: x = in_desc 0 255 in | y = DeltaMAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2209,7 +2195,7 @@ DECTRG_DeltaMapTriggerForNoIncrementalLeanout:
 
 ; ==================================================================================================
 ; DTRG2 - DeltaMapTriggerForMaxLeanout
-;   delta map trigger level for max leanout on decel
+;   MAP fall for the full lean-out
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing MAP LO
 ;   axes: x = in_desc 0 255 in | y = DeltaMAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2219,7 +2205,7 @@ DTRG2_DeltaMapTriggerForMaxLeanout:
 
 ; ==================================================================================================
 ; DECHYS - DeltaMapHysteresisonTriggerLevels
-;   delta map hysteresis on trigger levels
+;   Hysteresis of the MAP fall limits
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing MAP LO
 ;   axes: x = in_desc 0 255 in | y = DeltaMAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2230,7 +2216,7 @@ DECHYS_DeltaMapHysteresisonTriggerLevels:
 
 ; ==================================================================================================
 ; LOTRPM - MinRpmForMapLeanout
-;   No map leanout if below this RPM
+;   Lowest engine speed for the lean-out from MAP
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing MAP LO
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
@@ -2240,7 +2226,7 @@ LOTRPM_MinRpmForMapLeanout:
 
 ; ==================================================================================================
 ; DCELTM - O2CNTRInhibitAfterLeanoutDone
-;   O2CNTR inhibit after MAP/THR leanout is done (times 11 ms)
+;   Passes after the lean-out in which closed loop is held off
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing MAP LO
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2263,7 +2249,7 @@ THRTCN_EnrichmentTime_FromTemp:
 
 ; ==================================================================================================
 ; LMAPTC - TimeConstant
-;   lean out time constant based on MAP
+;   Filter weight of MAP while it falls, over coolant temperature
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing TPS LO
 ;   axes: x = Temp -200 260 degrees | y = time_const 0 100 percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 percent
@@ -2275,7 +2261,7 @@ LMAPTC_TimeConstant:
 
 ; ==================================================================================================
 ; LOTIME - DecelLeanoutTimeConstant_FromTemp
-;   Leanout Time Constant based on Delta THR - uses average throttle
+;   Filter weight of the throttle while it closes, over coolant temperature
 ;   group: 1 - Fuel / Transient Enrichment / PumpShot Calculation / AIS PumpShot
 ;   axes: x = Temp -200 260 degrees | y = time_const 0 100 percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 percent
@@ -2348,7 +2334,7 @@ BYTEc40f:
 
 ; ==================================================================================================
 ; POSTIG - MinAisPulseRequireToTriggerEnrichment
-;   Min AIS pulse required to trigger enrichment (steps)
+;   Smallest idle valve movement that adds fuel
 ;   group: Fuel / Transient Enrichment / PumpShot Calculation / AIS PumpShot
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2357,7 +2343,7 @@ POSTIG_MinAisPulseRequireToTriggerEnrichment:
 
 ; ==================================================================================================
 ; AISPL2 - AISEnrichmentFactorFromCoolantTemp
-;   AISEnrichmentFactorFromCoolantTemp
+;   Fuel for an opening idle valve: factor over coolant temperature
 ;   group: Fuel / Transient Enrichment / PumpShot Calculation / AIS PumpShot
 ;   axes: x = CoolantTemp -200 260 degF | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2370,7 +2356,7 @@ AISPL2_AISEnrichmentFactorFromCoolantTemp:
 
 ; ==================================================================================================
 ; AISNLC - AISEnleanmentPWFromCoolantTemp
-;   AISEnleanmentPWFromCoolantTemp
+;   Fuel reduction for a closing idle valve, over coolant temperature
 ;   group: Fuel / Transient Enrichment / PumpShot Calculation / AIS PumpShot
 ;   axes: x = CoolantTemp -200 260 degF | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2392,8 +2378,7 @@ LC441:
 
 ; ==================================================================================================
 ; O2ITIM - TimeO2InhibitedSwitchingRichIdleToClosedLoop
-;   O2 is inhibited for this time when switching from rich idle to closed loop idle. MP Tune
-;   definition lists it at $802C; the code reads it at $C449.
+;   Delay of closed loop after the rich idle mode
 ;   group: 3 - Idle / Special setup
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2412,7 +2397,7 @@ IDLDEF_TargetIdleSpeedDefault:
 
 ; ==================================================================================================
 ; RICHSA - OpenLoopEnrichFactorWhenSettingBasicTiming
-;   Open loop enrich factor when setting mechanical basic timing
+;   Enrichment in the basic timing mode
 ;   group: 3 - Idle / Special setup
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2421,7 +2406,7 @@ RICHSA_OpenLoopEnrichFactorWhenSettingBasicTiming:
 
 ; ==================================================================================================
 ; RIDLST - OpenLoopEnrichFactorWhenSettingMinThrottleOpening
-;   Open loop enrich factor when setting min throttle blade opening (actuator test #70)
+;   Enrichment in the minimum idle air mode
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2438,7 +2423,7 @@ LC44E:
 
 ; ==================================================================================================
 ; O2TLMH - HighLimitForDelayedSwitchToClosedLoop
-;   HighLimitForDelayedSwitchToClosedLoop
+;   Delayed entry to closed loop: O2 signal above this limit
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2447,7 +2432,7 @@ O2TLMH_HighLimitForDelayedSwitchToClosedLoop:
 
 ; ==================================================================================================
 ; O2TLML - LowLimitForDelayedSwitchToClosedLoop
-;   LowLimitForDelayedSwitchToClosedLoop
+;   Delayed entry to closed loop: O2 signal below this limit
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2456,7 +2441,7 @@ O2TLML_LowLimitForDelayedSwitchToClosedLoop:
 
 ; ==================================================================================================
 ; O2HIGH - HighLimitForImmediateSwitchToClosedLoop
-;   HighLimitForImmediateSwitchToClosedLoop $26 = 0.73v
+;   Immediate entry to closed loop: O2 signal above this limit
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2465,7 +2450,7 @@ O2HIGH_HighLimitForImmediateSwitchToClosedLoop:
 
 ; ==================================================================================================
 ; O2LOW - LowLimitForImmediateSwitchToClosedLoop
-;   LowLimitForImmediateSwitchToClosedLoop
+;   Immediate entry to closed loop: O2 signal below this limit
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2474,7 +2459,7 @@ O2LOW_LowLimitForImmediateSwitchToClosedLoop:
 
 ; ==================================================================================================
 ; O2MIDH - HighLimitForInMiddleDetermination
-;   HighLimitForInMiddleDetermination
+;   Middle range of the O2 signal: upper limit
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2483,8 +2468,7 @@ O2MIDH_HighLimitForInMiddleDetermination:
 
 ; ==================================================================================================
 ; O2MIDL - LowLimitForInMiddleDetermination
-;   LowLimitForInMiddleDetermination. Used for Reverting to openLoop, Setting fault21, outputting
-;   O2 level to miller tool
+;   Middle range of the O2 signal: lower limit
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2493,8 +2477,7 @@ O2MIDL_LowLimitForInMiddleDetermination:
 
 ; ==================================================================================================
 ; O2TIME - DelayTimeToClosedLoop
-;   DelayTimeWhenGoingClosedLoop. o2 voltage must trigger timer, ie must gt O2TLMH or lt
-;   O2TLML.Each 1 is 2.8 sec, cannot exceed $7f
+;   Delay of the entry to closed loop
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive Memory Timer
 ;   axes: x = in_desc 0 255 in | y = Delay_Time 0 720 Sec
 ;   value scale (MP Tune display, approximate): raw x 2.812 Sec
@@ -2505,7 +2488,7 @@ O2TIME_DelayTimeToClosedLoop:
 
 ; ==================================================================================================
 ; CLTEMP - TempToStartCLTIMETimer
-;   Temperature to start CLTIME Timer - $94 = 70degreesF
+;   Coolant temperature at which the closed-loop delay starts to run
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive Memory Timer
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 degrees
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 degrees
@@ -2515,7 +2498,7 @@ CLTEMP_TempToStartCLTIMETimer:
 
 ; ==================================================================================================
 ; CLTIME - ClosedLoopTimeFromEngTempAtStartup_FromTemp
-;   Leave at one - 2.8 sec
+;   Time to closed loop over the coolant temperature at the start (x 2.75 s)
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = Coolant_Temp -200 260 degrees | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -2529,7 +2512,7 @@ CLTIME_ClosedLoopTimeFromEngTempAtStartup_FromTemp:
 
 ; ==================================================================================================
 ; O2LIMH - O2RangeLimitHigh
-;   O2 Range Of Authority MaxMultiplier=1+O2LIMH/512 (cannot be above $7f)
+;   Upper limit of the short-term trim (signed)
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2538,7 +2521,7 @@ O2LIMH_O2RangeLimitHigh:
 
 ; ==================================================================================================
 ; O2LIML - O2RangeLimitLow
-;   O2 Range Of Authority MinMultiplier=.5+O2LIML/512 (cannot be below $80)
+;   Lower limit of the short-term trim (signed)
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2547,7 +2530,7 @@ O2LIML_O2RangeLimitLow:
 
 ; ==================================================================================================
 ; BOOSTP - AdjustO2ResponseForPTEWhenMapAboveThis
-;   Zero percent limit on lean O2CNTR if MAP gt BOOSTP and no PTE
+;   MAP above which, without enrichment, the trim may not go lean
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller Ramps
 ;   axes: x = in_desc 0 255 in | y = MAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2590,7 +2573,7 @@ LC475:
 
 ; ==================================================================================================
 ; PRIRMP - PrimaryRamp
-;   Lower RPM Boundary - RPM/32
+;   First O2 loop step: cells over engine speed and MAP
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller Ramps
 ;   axes: x = RPM 0 8192 rpm | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -2605,7 +2588,7 @@ PRIRMP_PrimaryRamp:
 
 ; ==================================================================================================
 ; SECRMP - SecondaryRamp
-;   Lower RPM Boundary - RPM/32
+;   Second O2 loop step (sensor long on one side): cells over engine speed and MAP
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive Memory Timer
 ;   axes: x = RPM 0 8192 rpm | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -2620,7 +2603,7 @@ SECRMP_SecondaryRamp:
 
 ; ==================================================================================================
 ; AMTEMP - StartTempToSelectHotOrColdAMTimer
-;   Starting Temp to select hot or cold AM timer
+;   Coolant temperature at which the delay before learning starts to run
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive Memory Timer
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 deg
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 deg
@@ -2630,7 +2613,7 @@ AMTEMP_StartTempToSelectHotOrColdAMTimer:
 
 ; ==================================================================================================
 ; AMTPSW - TempPointToEnableSelectedAMTimer
-;   AM temp inhibit time from coolant temp
+;   Time to long-term learning over the coolant temperature at the start (x 2.75 s)
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = Coolant_Temp -200 260 deg | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2694,7 +2677,7 @@ MP5_AutoCalMapCellBoundary5:
 
 ; ==================================================================================================
 ; DLTMAP - MapHysteresisAtMapCellBoundaries
-;   Map Hysteresis At Map Cell Boundaries
+;   Adaptive cells: hysteresis of the MAP limits
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = DeltaMAP 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2704,7 +2687,7 @@ DLTMAP_MapHysteresisAtMapCellBoundaries:
 
 ; ==================================================================================================
 ; R1 - RPMCellBoundaryInRPMover32
-;   RPM Cell Boundary
+;   Adaptive cells: engine speed limit
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
@@ -2714,7 +2697,7 @@ R1_RPMCellBoundaryInRPMover32:
 
 ; ==================================================================================================
 ; DLTRPM - DeltaRPMAtRPMBoundariesInRPMOver32
-;   Delta RPM at RPM Boundaries
+;   Adaptive cells: hysteresis of the engine speed limit
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2723,7 +2706,7 @@ DLTRPM_DeltaRPMAtRPMBoundariesInRPMOver32:
 
 ; ==================================================================================================
 ; IDLOFS - DeltaForIdleRPMForClosedThrottleCell
-;   RPM Delta for Idle RPM For Closed Throttle Cell
+;   Idle cell: allowed speed above the target
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2732,7 +2715,7 @@ IDLOFS_DeltaForIdleRPMForClosedThrottleCell:
 
 ; ==================================================================================================
 ; HYTRPM - HysteresisFor_IDLOFS
-;   Hysteresis for IDLOFS
+;   Idle cell: hysteresis
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2741,7 +2724,7 @@ HYTRPM_HysteresisFor_IDLOFS:
 
 ; ==================================================================================================
 ; CELCHG - BitsChangePerUpdateWithinACell
-;   Number of Bits Change Per Update Within A Cell
+;   Adaptive cells: size of one change
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2750,7 +2733,7 @@ CELCHG_BitsChangePerUpdateWithinACell:
 
 ; ==================================================================================================
 ; AMUPDT - EPPsBetweenCalChangeUpdateOpenThrottle
-;   EPPs Between Cal Change Update (Open Throttle)
+;   Adaptive cells: crank events between changes, open throttle
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2759,7 +2742,7 @@ AMUPDT_EPPsBetweenCalChangeUpdateOpenThrottle:
 
 ; ==================================================================================================
 ; AMUPDI - EPPsBetweenCalChangeUpdateClosedThrottle
-;   EPPs Between Cal Change Update (Closed Throttle)
+;   Adaptive cells: crank events between changes, closed throttle
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2768,7 +2751,7 @@ AMUPDI_EPPsBetweenCalChangeUpdateClosedThrottle:
 
 ; ==================================================================================================
 ; CALTHP - O2ControllerDeadbandLimitForUpdatingCellsPos
-;   O2 Controller Deadband Limit For Updating Cells
+;   Adaptive cells: smallest short-term trim that is learned, open throttle or moving
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2777,7 +2760,7 @@ CALTHP_O2ControllerDeadbandLimitForUpdatingCellsPos:
 
 ; ==================================================================================================
 ; CALTHN - O2ControllerDeadbandLimitForUpdatingCellsNeg
-;   O2 Controller Deadband Limit For Updating Cells
+;   Adaptive cells: smallest short-term trim that is learned, idle
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2786,7 +2769,7 @@ CALTHN_O2ControllerDeadbandLimitForUpdatingCellsNeg:
 
 ; ==================================================================================================
 ; MAPLIM - NoCellUpdateAboveThisMAP
-;   No Cell Update Above This MAP
+;   Adaptive cells: no learning above this MAP
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -2796,7 +2779,7 @@ MAPLIM_NoCellUpdateAboveThisMAP:
 
 ; ==================================================================================================
 ; MAPDEC - NoCellUpdateAndO2CNTRHeldBelowThisMap
-;   No Cell Update And O2CNTR Held Below This Map. Set to 0xff to disable O2 feedback.
+;   MAP below which learning stops and the trim is held; $FF switches O2 control off
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = MAP -14.7 0 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 -14.7 psi
@@ -2806,7 +2789,7 @@ MAPDEC_NoCellUpdateAndO2CNTRHeldBelowThisMap:
 
 ; ==================================================================================================
 ; RPMLM2 - NoCellUpdateAboveThisRPMInRPMOver32_2
-;   No Cell Update Above This RPM - in rpms/32
+;   Adaptive cells: engine speed above which learning stops
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
@@ -2816,7 +2799,7 @@ RPMLM2_NoCellUpdateAboveThisRPMInRPMOver32_2:
 
 ; ==================================================================================================
 ; RPMLIM - NoCellUpdateAboveThisRPMInRPMOver32
-;   No Cell Update Above This RPM - in rpms/32
+;   Adaptive cells: engine speed below which learning may resume
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
@@ -2826,7 +2809,7 @@ RPMLIM_NoCellUpdateAboveThisRPMInRPMOver32:
 
 ; ==================================================================================================
 ; PWMIN - NoCellUpdateBelow_PWMIN_Pulsewidth
-;   No Cell Update below PWMIN - this value times 4 uSec
+;   Adaptive cells: shortest pulse width for learning (x 4 us)
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 scale | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2835,7 +2818,7 @@ PWMIN_NoCellUpdateBelow_PWMIN_Pulsewidth:
 
 ; ==================================================================================================
 ; AMLIMH - MaxMultiplierCannotBeAbove7F
-;   AutoCal Range Of Authority where MaxMultiplier=1+AMLIMH/512 (cannot exceed $7f)
+;   Upper limit of the long-term trim (signed)
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2844,7 +2827,7 @@ AMLIMH_MaxMultiplierCannotBeAbove7F:
 
 ; ==================================================================================================
 ; AMLIML - MinMultiplierCannotBeBelow80
-;   AutoCal Range Of Authority where MinMultiplier=.5+AMLIML/512 (cannot be below $80)
+;   Lower limit of the long-term trim (signed)
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2865,7 +2848,7 @@ LC4F8:
 
 ; ==================================================================================================
 ; PEFMUL - PumpingEfficiencyMAPMultiplier
-;   Pumping Efficiency multiplier from MAP
+;   Volumetric efficiency correction over MAP
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = MAP 0 14.7 psi | y = PumpEff 0 100 Percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 Percent
@@ -2881,7 +2864,7 @@ PEFMUL_PumpingEfficiencyMAPMultiplier:
 
 ; ==================================================================================================
 ; PEFTBL - PumpingEfficiency_FromRpm
-;   Pumping Efficiency
+;   Volumetric efficiency correction over engine speed
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = RPM 0 8192 rpm | y = PumpEff 0 100 Percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 Percent
@@ -2894,7 +2877,7 @@ PEFTBL_PumpingEfficiency:
 
 ; ==================================================================================================
 ; KNNRCH - EnrichmentFromTotalKnock
-;   Multiplied by total knock to calculate knock enrich factor.
+;   Knock enrichment: factor on the knock retard
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2903,7 +2886,7 @@ KNNRCH_EnrichmentFromTotalKnock:
 
 ; ==================================================================================================
 ; MAXKNR - MaximumKnockEnrichment
-;   Maximum knock enrich factor.
+;   Knock enrichment: largest value
 ;   group: 4 - OB, Speed, and Rev Limiter / Overboost
 ;   axes: x = in_desc 0 255 in | y = factor 0 1 factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 factor
@@ -2915,7 +2898,7 @@ LC521:
 
 ; ==================================================================================================
 ; MPSHFT - OverboostFuelShutoffEnablePointFromMap_Timer
-;   Timed gauge-pressure threshold: MAP minus BARO. Below it the countdown is reloaded.
+;   Fuel cut at high MAP with delay: pressure above barometric
 ;   group: 4 - OB, Speed, and Rev Limiter / Overboost
 ;   axes: x = in_desc 0 255 in | y = Boost 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2925,8 +2908,7 @@ MPSHFT_OverboostFuelShutoffEnablePointFromMap_Timer:
 
 ; ==================================================================================================
 ; MPSHFA - OverboostFuelShutoffEnablePointFromMap_Absolute
-;   Additional gauge-pressure increment above MPSHFT. Immediate cut if MAP minus BARO minus MPSHFT
-;   is strictly greater than this byte.
+;   Fuel cut at high MAP without delay: added to MPSHFT
 ;   group: 4 - OB, Speed, and Rev Limiter / Overboost
 ;   axes: x = in_desc 0 255 in | y = Boost 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -2936,8 +2918,7 @@ MPSHFA_OverboostFuelShutoffEnablePointFromMap_Absolute:
 
 ; ==================================================================================================
 ; TRNTIM - OverboostFuelShutoffDuration
-;   Countdown reload value for timed overboost cut; decremented on qualifying checks. $FF is not
-;   an explicit disable in the code.
+;   Delay of the fuel cut at high MAP
 ;   group: 4 - OB, Speed, and Rev Limiter / Overboost
 ;   axes: x = in_desc 0 255 in | y = Time 0 2.8 Sec
 ;   value scale (MP Tune display, approximate): raw x 0.01094 Sec
@@ -2947,7 +2928,7 @@ TRNTIM_OverboostFuelShutoffDelay:
 
 ; ==================================================================================================
 ; LMPSHF - OverboostFuelShutoffDisablePointFromMap_Limp
-;   Overboost Shutoff when Wastegate problem has been detected (should not disable this)
+;   Fuel cut with a wastegate fault. Not read by the program
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = Boost 0 14.7 psi
 ;   value scale (MP Tune display, approximate): raw x 0.05742 psi
@@ -3033,7 +3014,7 @@ DFSMPL_MAPDecelFuelShutoffTimeLimitON:
 
 ; ==================================================================================================
 ; DFRPM1 - DecelFuelShutoffTurnonLimitFromCoolantTemp
-;   DecelFuelShutoffTurnonLimitFromCoolantTemp
+;   End of the deceleration fuel cut: engine speed over coolant temperature
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = CoolantTemp -200 260 degF | y = out 0 255 out
 ; ==================================================================================================
@@ -3045,7 +3026,7 @@ DFRPM1_DecelFuelShutoffTurnonLimitFromCoolantTemp:
 
 ; ==================================================================================================
 ; DFRPMX - DecelFuelShutoffTurnonLimitFrom0x046f
-;   DecelFuelShutoffTurnonLimitFrom0x046f
+;   End of the deceleration fuel cut: engine speed over alternator load
 ;   group: 4 - OB, Speed, and Rev Limiter / Speed Limiter
 ;   axes: x = 046f 0 255 in | y = out 0 255 out
 ; ==================================================================================================
@@ -3195,7 +3176,7 @@ DCLMCT_MinCoolantTempForDecelFuelShutoff:
 
 ; ==================================================================================================
 ; DCLRPH - EngineRPMLimitForDecelFuelShutoffHigh
-;   High RPM to activate decel fuel shutoff. Should be lower than shutoff RPM Off point.
+;   Closed-throttle fuel cut: engine speed on
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = rpm 0 8160 rpm
 ;   value scale (MP Tune display, approximate): raw x 31.88 rpm
@@ -3205,7 +3186,7 @@ DCLRPH_EngineRPMLimitForDecelFuelShutoffHigh:
 
 ; ==================================================================================================
 ; DCLRPL - EngineRPMLimitForDecelFuelShutoffLow
-;   Low RPM to activate decel fuel shutoff. Should be lower than shutoff RPM On point.
+;   Closed-throttle fuel cut: engine speed off
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = Y 0 255 out
 ; ==================================================================================================
@@ -3215,7 +3196,7 @@ DCLRPL_EngineRPMLimitForDecelFuelShutoffLow:
 
 ; ==================================================================================================
 ; COMNRP - MinimumRPMOverIdleForCutoutCalculation
-;   MinimumRPMOverIdleForCutoutCalculation
+;   Closed-throttle fuel cut: smallest speed above the target
 ;   group: 4 - OB, Speed, and Rev Limiter / Decel Fuel Cut
 ;   axes: x = in_desc 0 255 in | y = rpm 0 8160 rpm
 ;   value scale (MP Tune display, approximate): raw x 31.88 rpm
@@ -3246,7 +3227,7 @@ DLYTM3_AisDelayAfterThrottleClosesWhenRpmAbove_DLYRPM:
 
 ; ==================================================================================================
 ; DLYRPM - RpmTriggerForAisDelay
-;   Decel AIS RPM trigger (third AIS delay)
+;   Engine speed limit for the delay DLYTM3
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
@@ -3272,7 +3253,7 @@ BYTEc582:
 
 ; ==================================================================================================
 ; AISTRT - AisStartupPosition_FromTemp
-;   AIS motor startup position from engine temp
+;   Idle valve position at the start over coolant temperature
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = Temp -200 260 degrees | y = AIS_Open 0 255 steps
 ; ==================================================================================================
@@ -3299,7 +3280,7 @@ TIMED2_AISDecelBaseAirflowCurveOffset2:
 
 ; ==================================================================================================
 ; AISPN - IdleSpeedParkNeutral_FromTemp
-;   Idle Speed From Temp in park/neutral or manual trans
+;   Target idle speed over coolant temperature, P/N or manual (x 8 rpm)
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = Temp -200 260 degrees | y = RPM 0 2048 rpm
 ;   value scale (MP Tune display, approximate): raw x 8 rpm
@@ -3312,7 +3293,7 @@ AISPN_IdleSpeedParkNeutral_FromTemp:
 
 ; ==================================================================================================
 ; AISCLD - IdleSpeedDrive_FromTemp
-;   Idle Speed From temp in Drive, auto trans only
+;   Target idle speed over coolant temperature, gear engaged (x 8 rpm)
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = Temp -200 260 degrees | y = RPM 0 2048 rpm
 ;   value scale (MP Tune display, approximate): raw x 8 rpm
@@ -3534,7 +3515,7 @@ ADDAIS_AISAddedFromTimeEngRunning:
 
 ; ==================================================================================================
 ; CLDPOS - AisColdPosition_FromTemp
-;   Cold OffIdle AIS Positioning, Increases instantly, decreases after DLYOFI
+;   Open throttle: lowest idle valve position over coolant temperature
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = Temp -200 260 degrees | y = AIS_Open 0 2048 steps
 ; ==================================================================================================
@@ -3549,7 +3530,7 @@ CLDPOS_AisColdPosition_FromTemp:
 
 ; ==================================================================================================
 ; THRPOS - AisPosition_FromThrottle
-;   AIS Position from throttle
+;   Open throttle: idle valve position over throttle opening
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = TPS 0 5 Volts | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -3561,7 +3542,7 @@ THRPOS_AisPosition_FromThrottle:
 
 ; ==================================================================================================
 ; BARAIS - BaroCompensation_FromBaro
-;   Barometric compensation factor for AIS control
+;   Altitude correction of the idle valve position
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = Baro -14.7 0 psi | y = Factor 0 1 scale
 ; ==================================================================================================
@@ -3906,7 +3887,7 @@ TEMPDC_AISDecel_FromTemp:
 
 ; ==================================================================================================
 ; MAPFLR - AdditionToControlMap_FromRpm
-;   AIS Decel Addition to control MAP vs. RPM
+;   Deceleration MAP target: addition over engine speed
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = RPM 0 8192 rpm | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -3917,7 +3898,7 @@ MAPFLR_AISAdditionToControlMap:
 
 ; ==================================================================================================
 ; MPTEMP - TempTermForMapOffset_FromTemp
-;   AIS Decel Temperature Term
+;   Deceleration MAP target: factor over coolant temperature
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = Temp -200 260 degrees | y = Factor 0 1 Factor
 ;   value scale (MP Tune display, approximate): raw x 0.003906 Factor
@@ -3930,7 +3911,7 @@ MPTEMP_TempTermForMapOffset_FromTemp:
 
 ; ==================================================================================================
 ; BARFLR - OffsetCorrectionTo_MAPFLR_FromBaro
-;   AIS Decel Offset correction due to baro effect
+;   Deceleration MAP target: barometric correction
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = Baro -14.7 0 psi | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -3955,7 +3936,7 @@ LC83A:
 
 ; ==================================================================================================
 ; DLYTIM - AisDelayAfterThrottleClosesWhenMoving
-;   Decel AIS Delay after throttle closes when moving
+;   Delay of the idle control after the throttle closes on the move
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = Time 0 2.8 sec
 ;   value scale (MP Tune display, approximate): raw x 0.01094 sec
@@ -4071,7 +4052,7 @@ LC887:
 
 ; ==================================================================================================
 ; MPHREF - SwitchPointForDecelIdleAisControl
-;   Switch point between Decel or Idle AIS control. Note there is also a 1.5 mph hysteresis
+;   Vehicle speed between deceleration and idle modes
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = Speed 0 128 mph
 ;   value scale (MP Tune display, approximate): raw x 0.5 mph
@@ -4094,7 +4075,7 @@ AISHLM_AisHighLimitMaxOpenSteps:
 
 ; ==================================================================================================
 ; CALPOS - PositionAisMotorIsAtIdle
-;   AIS: Position electronics thinks motor is (at idle)
+;   Reference idle valve position at idle
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -4109,7 +4090,7 @@ LC88D:
 
 ; ==================================================================================================
 ; CALRAT - AisAdjustRate
-;   AIS update rate when calibrating - rate=(CALRAT+1)*11ms (can be 0,1,3,7,f,1f,3f,7f,ff)
+;   Pace of the idle valve learning (loop counter mask)
 ;   group: 3 - Idle / AIS Decel
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5392,7 +5373,7 @@ BARDFT_BaroReadDefaultValue:
 
 ; ==================================================================================================
 ; PTUMTP - PTUMinLockTemperature
-;   Min temp for PTU lock
+;   Lock-up: lowest coolant temperature
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = in_desc 0 255 in | y = Coolant_Temp -200 260 F
 ;   value scale (MP Tune display, approximate): raw x 1.797 -200 F
@@ -5402,7 +5383,7 @@ PTUMTP_PTUMinLockTemperature:
 
 ; ==================================================================================================
 ; PTUMSP - PTUMinLockSpeed
-;   Min Speed for PTU lock
+;   Lock-up: lowest vehicle speed
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = in_desc 0 255 in | y = Speed 0 128 MPH
 ;   value scale (MP Tune display, approximate): raw x 0.5 MPH
@@ -5430,7 +5411,7 @@ PTUCNH_PTUCounterHiSpeed:
 
 ; ==================================================================================================
 ; PTUDTP - PTUDeltaTPSForUnlock
-;   Min TPS for PTU unlock
+;   Lock-up: throttle value between the two MAP limits
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = in_desc 0 255 in | y = Delta_TPS 0 5 V
 ;   value scale (MP Tune display, approximate): raw x 0.01953 V
@@ -5451,7 +5432,7 @@ PTUMP1_PTUMAPThresholdForLock1:
 
 ; ==================================================================================================
 ; PTUMP3 - PTUMAPThresholdForLock3
-;   Delta MAP for PTU unlock
+;   Lock-up: MAP rise that releases it
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = in_desc 0 255 in | y = Delta_MAP 0 14.7 PSI
 ;   value scale (MP Tune display, approximate): raw x 0.05742 PSI
@@ -5470,7 +5451,7 @@ PTUCNI_PTUCounterTimerIntervalForLoop:
 
 ; ==================================================================================================
 ; PTUUUL - UpperLimitForPTUUnlock
-;   Primary engagnement point for PTU
+;   Lock-up on: upper throttle limit over speed
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = Speed 0 128 mph | y = Delta_TPS 0 5 Volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 Volts
@@ -5485,7 +5466,7 @@ PTUUUL_UpperLimitForPTUUnlock:
 
 ; ==================================================================================================
 ; PTUULL - LowerLimitForPTUUnlock
-;   Primary disengagnement point for PTU
+;   Lock-up on: lower throttle limit over speed
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = Speed 0 128 mph | y = Delta_TPS 0 5 Volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 Volts
@@ -5497,7 +5478,7 @@ PTUULL_LowerLimitForPTUUnlock:
 
 ; ==================================================================================================
 ; PTULUL - UpperLimitForPTULock
-;   Secondary engagnement point for PTU
+;   Lock-up off: upper throttle limit over speed
 ;   group: 5 - Aux Functions / PTU Control (LU Solenoid)
 ;   axes: x = Speed 0 128 mph | y = Delta_TPS 0 5 Volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 Volts
@@ -5512,7 +5493,7 @@ PTULUL_UpperLimitForPTULock:
 
 ; ==================================================================================================
 ; PTULLL - LowerLimitForPTULock
-;   Secondary disengagnement point for PTU
+;   Lock-up off: lower throttle limit over speed
 ;   group: 5 - Aux Functions / Throttle Calibration
 ;   axes: x = Speed 0 128 mph | y = Delta_TPS 0 5 Volts
 ;   value scale (MP Tune display, approximate): raw x 0.01953 Volts
@@ -5689,8 +5670,7 @@ EgrMonVacuumMin:
 
 ; ==================================================================================================
 ; EGR18 - EgrMonMapLow1
-;   EGR flow monitor (MonitorEgrFlow), first phase: MAP window low limit (high limit at $CB47). MP
-;   Tune long name: ExhGasRecircConstLoLimit18.
+;   EGR monitor, first phase: MAP, lower limit (upper in $CB47)
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5703,7 +5683,7 @@ EgrMonMapHigh1:
 
 ; ==================================================================================================
 ; EGR15 - ExhGasRecircConstFromRPMLoLimit15
-;   EGR flow monitor, first phase: engine rpm window low limit (high limit at $CB49).
+;   EGR monitor, first phase: engine speed, lower limit (upper in $CB49)
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5716,8 +5696,7 @@ EgrMonRpmHigh1:
 
 ; ==================================================================================================
 ; EGR9 - EgrMonTpsLow1
-;   EGR flow monitor, first phase: throttle above MINTHR, window low limit (high limit at $CB4B).
-;   MP Tune long name: ExhGasRecircConstFromTimeEngRunning9.
+;   EGR monitor, first phase: throttle, lower limit (upper in $CB4B)
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5744,7 +5723,7 @@ EgrMonFilterWeight:
 
 ; ==================================================================================================
 ; EGR16 - ExhGasRecircConstLoLimit16
-;   EGR flow monitor, second phase (EGR switched): MAP window low limit.
+;   EGR monitor, second phase: MAP, lower limit
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5753,7 +5732,7 @@ EGR16_ExhGasRecircConstLoLimit16:
 
 ; ==================================================================================================
 ; EGR16A - ExhGasRecircConstHiLimit16a
-;   EGR flow monitor, second phase: MAP window high limit.
+;   EGR monitor, second phase: MAP, upper limit
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5762,8 +5741,7 @@ EGR16A_ExhGasRecircConstHiLimit16a:
 
 ; ==================================================================================================
 ; EGR17A - EgrMonRpmLow2
-;   EGR flow monitor, second phase: engine rpm window low limit. MP Tune long name:
-;   ExhGasRecircConstHiLimit17a.
+;   EGR monitor, second phase: engine speed, lower limit
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5772,8 +5750,7 @@ EGR17A_EgrMonRpmLow2:
 
 ; ==================================================================================================
 ; EGR19 - EgrMonRpmHigh2
-;   EGR flow monitor, second phase: engine rpm window high limit. MP Tune long name:
-;   ExhGasRecircConstLoLimit19.
+;   EGR monitor, second phase: engine speed, upper limit
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5782,8 +5759,7 @@ EGR19_EgrMonRpmHigh2:
 
 ; ==================================================================================================
 ; EGR19A - EgrMonTpsLow2
-;   EGR flow monitor, second phase: throttle above MINTHR, window low limit. MP Tune long name:
-;   ExhGasRecircConstHiLimit19a.
+;   EGR monitor, second phase: throttle, lower limit
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5792,8 +5768,7 @@ EGR19A_EgrMonTpsLow2:
 
 ; ==================================================================================================
 ; EGR6 - EgrMonTpsHigh2
-;   EGR flow monitor, second phase: throttle above MINTHR, window high limit. MP Tune long name:
-;   ExhGasRecircConst6.
+;   EGR monitor, second phase: throttle, upper limit
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5802,8 +5777,7 @@ EGR6_EgrMonTpsHigh2:
 
 ; ==================================================================================================
 ; EGR15A - EgrMonSampleCount2
-;   EGR flow monitor: samples (EgrMonSampleCount, word) before the result is judged. MP Tune long
-;   name: ExhGasRecircConstFromRPMHiLimit15a.
+;   EGR monitor: samples before the result is evaluated
 ;   group: 5 - Aux Functions / EGR
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -5812,8 +5786,7 @@ EGR15A_EgrMonSampleCount2:
 
 ; ==================================================================================================
 ; SCRMP1 - SecondaryRampSubtractor1
-;   Subtracted from the O2 toggle time in the secondary ramp (WorkWithSecondaryRamp). MP Tune
-;   definition lists it at $CB57; the code reads it at $CB58.
+;   Second O2 loop step: subtracted from the time on one side
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -7426,7 +7399,7 @@ MAPHI_HiMAP3DInputModifierFromMAP:
 
 ; ==================================================================================================
 ; MAPWOT - ModifiedMAPforWOTEnrichment
-;   Output is used as the input to the WOT Enrich 3D table
+;   MAP coordinate for the full-throttle tables
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = RPM 0 8192 rpm | y = OUT 0 255 Y
 ; ==================================================================================================
@@ -7439,7 +7412,7 @@ MAPWOT_ModifiedMAPforWOTEnrichment:
 
 ; ==================================================================================================
 ; MAPPTE - ModifiedMAPforPTEEnrich_Others
-;   Output is used as the input to the PTE Enrich 3D table
+;   MAP coordinate for the part-throttle enrichment map
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = RPM 0 8192 rpm | y = OUT 0 255 Y
 ; ==================================================================================================
@@ -7452,7 +7425,7 @@ MAPPTE_ModifiedMAPforPTEEnrich_Others:
 
 ; ==================================================================================================
 ; MAPHIP - HiMAP3DInputModifierFromMAPPart
-;   HiMAP3DInputModifierFromMAPPart
+;   MAP coordinate for the cold fuel map, off idle
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = RPM 0 8192 rpm | y = OUT 0 255 Y
 ; ==================================================================================================
@@ -7465,7 +7438,7 @@ MAPHIP_HiMAP3DInputModifierFromMAPPart:
 
 ; ==================================================================================================
 ; MAPHII - HiMAP3DInputModifierFromMAPIdle
-;   HiMAP3DInputModifierFromMAPIdle
+;   MAP coordinate for the cold fuel map, idle
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = RPM 0 8192 rpm | y = OUT 0 255 Y
 ; ==================================================================================================
@@ -7492,7 +7465,7 @@ MAPMOD_ModifiedMAPFor3DTable_nonfuelspark:
 
 ; ==================================================================================================
 ; RPMSCL - RPM3DInputModifierFromRPM
-;   Output is used as the input to the 3D tables
+;   Engine speed coordinate for the 3D maps
 ;   group: 0 - Setup / Transfer Functions
 ;   axes: x = RPM 0 8192 rpm | y = OUT 0 255 Y
 ; ==================================================================================================
@@ -7507,7 +7480,7 @@ RPMSCL_RPM3DInputModifierFromRPM:
 
 ; ==================================================================================================
 ; TIMESC - TimeEngineRunningRescaledFor3D
-;   Output is used as the input to the 3D tables
+;   Time coordinate for the warm-up map CURV3D
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = TimeEngineRunning 0 2.8 seconds | y = OUT 0 255 Y
 ; ==================================================================================================

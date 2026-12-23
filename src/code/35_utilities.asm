@@ -52,7 +52,7 @@ LF8B3:
         inc     >EngineRunningTimeMaxFF
 LF8C1:
         cli
-        ldaa    <TimerOverflowsBetweenCamPulses
+        ldaa    <TimerOverflowsBetweenCrankEvents
         cmpa    #$02
         bcs     LF8D5
         bset    <BitFlags71,#$92                     ; engine not running (stopped or cranking); start-to-run transition pending; crank pulse seen since the last coil scheduling
@@ -189,7 +189,7 @@ LF990:
 ;---------------------------------------------------------------------------------------------------
 ResetAverageValues_MM:
         sei
-        ldaa    <TimerOverflowsBetweenCamPulses
+        ldaa    <TimerOverflowsBetweenCrankEvents
         beq     LF9CE
         bclr    <BitFlags76,#$02                     ; new rpm value for the idle control
         ldd     #$FFFF
@@ -202,7 +202,7 @@ ResetAverageValues_MM:
         std     >RpmHistory0
         ldd     >LCB98                               ; Engine speed constant for a stalling engine: whole part
         ldy     >LCB9A                               ; Engine speed constant for a stalling engine: fraction
-        ldx     <TimerOverflowsBetweenCamPulses
+        ldx     <TimerOverflowsBetweenCrankEvents
         pshx
         fdiv
         xgdx
@@ -447,28 +447,28 @@ LFAF3:
 ;---------------------------------------------------------------------------------------------------
 ; DetermineNumberOfOverflowsBetweenCamSensorPulses_MM  ($FAF4)
 ;
-; Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCamPulses).
+; Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCrankEvents).
 ; [reviewed]
 ;
 ; Called from: CrankInterrupt_FallingEdge, MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 DetermineNumberOfOverflowsBetweenCamSensorPulses_MM:
-        subd    <LastCamFallingEdgeTime
+        subd    <LastCrankEventTime_HB
         staa    <Temp5
-        ldaa    <Counter_TimerPastHalfwayBetweenCamPulses
+        ldaa    <Counter_TimerPastHalfwayBetweenCrankEvents
         lsrd
         eorb    <Temp5
         bpl     LFB06
-        ldaa    <Counter_TimerPastHalfwayBetweenCamPulses
+        ldaa    <Counter_TimerPastHalfwayBetweenCrankEvents
         inca
         beq     LFB06
-        staa    <Counter_TimerPastHalfwayBetweenCamPulses
+        staa    <Counter_TimerPastHalfwayBetweenCrankEvents
 LFB06:
-        ldaa    <Counter_TimerPastHalfwayBetweenCamPulses
+        ldaa    <Counter_TimerPastHalfwayBetweenCrankEvents
         lsra
-        cmpa    <TimerOverflowsBetweenCamPulses
+        cmpa    <TimerOverflowsBetweenCrankEvents
         bcs     LFB0F
-        staa    <TimerOverflowsBetweenCamPulses
+        staa    <TimerOverflowsBetweenCrankEvents
 LFB0F:
         rts
 
@@ -500,7 +500,7 @@ LFB1C:
         ldaa    <CountdownTimerFromKeyOn
         bne     LFB2A
         ldaa    #$17
-        ldab    <TimerOverflowsBetweenCamPulses
+        ldab    <TimerOverflowsBetweenCrankEvents
         cmpb    #$04
         bcs     LFB2A
         ldaa    #$09

@@ -348,7 +348,7 @@ DRB_Return:
 SetupATM:
         clra
         staa    <DRBPointer1
-        ldab    <TimerOverflowsBetweenCamPulses
+        ldab    <TimerOverflowsBetweenCrankEvents
         cmpb    #$50
         bls     L50E2
         brset   <SyncFlags74,#$20,L50E2              ; crank or cam pulse seen since the relay test began
@@ -485,9 +485,9 @@ L5160:
 SCI_O2SensorVolts:
         ldab    <O2SensorVolts
         ldaa    #$FF
-        cmpb    >O2HIGH_HighLimitForImmediateSwitchToClosedLoop ; O2HIGH: HighLimitForImmediateSwitchToClosedLoop $26 = 0.73v
+        cmpb    >O2HIGH_HighLimitForImmediateSwitchToClosedLoop ; O2HIGH: Immediate entry to closed loop: O2 signal above this limit
         bhi     L5173
-        cmpb    >O2LOW_LowLimitForImmediateSwitchToClosedLoop ; O2LOW: LowLimitForImmediateSwitchToClosedLoop
+        cmpb    >O2LOW_LowLimitForImmediateSwitchToClosedLoop ; O2LOW: Immediate entry to closed loop: O2 signal below this limit
         bhi     L5160
         anda    #$A0
 L5173:
@@ -698,13 +698,13 @@ SerialOutput1a:
 ;---------------------------------------------------------------------------------------------------
 ClearErrorCodes:
         clr     >DRBPointer1
-        ldab    <TimerOverflowsBetweenCamPulses
+        ldab    <TimerOverflowsBetweenCrankEvents
         cmpb    #$50
         bhi     L5275
         jmp     >SerialOutputZero
 
 L5275:
-        ldaa    <LastCamFallingEdgeTime_LB
+        ldaa    <LastCrankEventTime_LB
         inca
         cmpa    #$18
         bls     L528D
@@ -713,12 +713,12 @@ L5275:
         bne     L528F
         jsr     >EraseErrorCodes                     ; Clears all stored fault codes.
         clra
-        staa    <LastCamFallingEdgeTime_LB
+        staa    <LastCrankEventTime_LB
         ldaa    #$E0
         bra     SerialOutput1a
 
 L528D:
-        staa    <LastCamFallingEdgeTime_LB
+        staa    <LastCrankEventTime_LB
 L528F:
         ldaa    #$FF
         bra     SerialOutput1a
@@ -1017,7 +1017,7 @@ L53A7:
 DRB_ResetLearnedValues:
         clra
         staa    <DRBPointer1
-        ldaa    <TimerOverflowsBetweenCamPulses
+        ldaa    <TimerOverflowsBetweenCrankEvents
         cmpa    #$50
         bhi     L53B7
         jmp     >SerialOutputZero
@@ -1053,7 +1053,7 @@ L53D9:
 L53E4:
         clra
         staa    <ValueFromAdaptiveMemory
-        staa    <CylTrim_Adaptive_Var1
+        staa    <PurgePhaseTimer
         bclr    <CylTrimFlags,#$3F                   ; cylinder 2 trim above its limit; cylinder 1 trim above its limit; cylinder 3 trim above its limit; cylinder 2 trim has been learned; cylinder 1 trim has been learned; cylinder 3 trim has been learned
         bclr    <CylTrim_Flags_1,#$3F                ; cylinder 2 cell: trim phase next
         staa    <Cyl2_InjPWTrim
@@ -1120,11 +1120,11 @@ EraseErrorCodes:
         staa    >CatPassTrips
         staa    >ObdGoodTripCount
         staa    >LastEmissionFault
-        staa    >ISO_ErrBitStatus
+        staa    >FreezeFrame_Priority
         staa    >SecAirFaultPasses
         staa    >ObdDtcCount
         staa    <WarmupCycleCount
-        staa    >ISO_ErrorBitRegisterStored4
+        staa    >ObdO2Test2Result
         staa    >ObdO2Test1Result
         ldx     #$0135
 L5465:

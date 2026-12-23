@@ -20,7 +20,7 @@ FlashFaultCodes_MM:
         asla
         asla
         bne     L57A0
-        ldaa    <LastCamFallingEdgeTime
+        ldaa    <LastCrankEventTime_HB
         bita    #$70
         beq     L5753
         suba    #$10
@@ -76,7 +76,7 @@ L5790:
         asla
         oraa    #$A0
 L579E:
-        staa    <LastCamFallingEdgeTime
+        staa    <LastCrankEventTime_HB
 L57A0:
         rts
 
@@ -945,7 +945,7 @@ L5CA3:
 CheckForBadMAP:
         psha
         brset   <BitFlags71,#$80,L5CBE               ; engine not running (stopped or cranking)
-        ldaa    >BadMAPCOunter
+        ldaa    >BadMapReadingCount
         cmpa    >BadMAPCounterThreshold              ; MAP sensor: passes with the substitute reading, x 16 loops. $FE or more ends it
         bcc     L5CBE
         pula
@@ -974,11 +974,11 @@ IncrementBadMAPCounter_MM:
         anda    #$0F
         cmpa    #$0F
         bne     L5CD8
-        ldab    >BadMAPCOunter
+        ldab    >BadMapReadingCount
         cmpb    >BadMAPCounterThreshold              ; MAP sensor: passes with the substitute reading, x 16 loops. $FE or more ends it
         bcc     L5CD9
         incb
-        stab    >BadMAPCOunter
+        stab    >BadMapReadingCount
 L5CD8:
         rts
 
@@ -2481,7 +2481,7 @@ VerifyOperationOfASDRelayAndO2Sensor_MM:
         ldaa    <Counter_MainLoop
         bita    #$03
         bne     L6654
-        ldaa    <TimerOverflowsBetweenCamPulses
+        ldaa    <TimerOverflowsBetweenCrankEvents
         bne     L6654
         ldaa    <BatteryVolts
         cmpa    #$81
@@ -2546,9 +2546,9 @@ L66B0:
 
 L66B9:
         ldaa    <O2SensorVolts
-        cmpa    >O2HIGH_HighLimitForImmediateSwitchToClosedLoop ; O2HIGH: HighLimitForImmediateSwitchToClosedLoop $26 = 0.73v
+        cmpa    >O2HIGH_HighLimitForImmediateSwitchToClosedLoop ; O2HIGH: Immediate entry to closed loop: O2 signal above this limit
         bhi     L66E2
-        cmpa    >O2LOW_LowLimitForImmediateSwitchToClosedLoop ; O2LOW: LowLimitForImmediateSwitchToClosedLoop
+        cmpa    >O2LOW_LowLimitForImmediateSwitchToClosedLoop ; O2LOW: Immediate entry to closed loop: O2 signal below this limit
         bcs     L66E2
         ldaa    <Timer_O2MiddleDiagnostics
         cmpa    #$0B

@@ -716,7 +716,7 @@ L1EBE:
         ldx     #$0492
         cpx     >IsoRxEndPtr
         bne     L1EA7
-        ldaa    <TimerOverflowsBetweenCamPulses
+        ldaa    <TimerOverflowsBetweenCrankEvents
         cmpa    #$50
         bls     L1EA7
         bra     L1EA9
@@ -1089,7 +1089,7 @@ L2147:
 
 L2157:
         staa    >IsoRespData1
-        ldaa    >ISO_ErrorBitRegisterStored4
+        ldaa    >ObdO2Test2Result
         bita    #$40
         beq     L2147
         anda    #$7F
