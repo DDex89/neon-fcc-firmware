@@ -1,6 +1,6 @@
 # FCC Enhanced 5007033 — provisional Alpha calibration and TunerPro XDF
 
-**SUPERSEDED — historical reference only. For current isolated-bench experiments use [Alpha Rev C1](../rev-c1/README.md) with its own BIN/XDF/manifest. This exact original BIN must remain unchanged as a reproducible build input. Do not select it for new tests.**
+**SUPERSEDED — historical reference only. Its successors Rev C to C3 are withdrawn ([reason](../rev-c4-experiment/o2-branch-targets-repair.md)); there is no recommended Enhanced image at the moment. This exact original BIN must remain unchanged as a reproducible build input. Do not select it for new tests.**
 
 **Full Enhanced firmware, not the stock ABI baseline. Provisional theoretical calibration; not validated on an engine. Use an isolated bench until the physical sensor, fuel/ignition outputs, fault handling and timing are verified. Not for road use.**
 

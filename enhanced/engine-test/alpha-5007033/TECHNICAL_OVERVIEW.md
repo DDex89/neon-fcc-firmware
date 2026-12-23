@@ -1,6 +1,6 @@
 # FCC Enhanced Alpha — historical technical overview
 
-**Superseded as a firmware distribution by [Alpha Rev C1](../rev-c1/README.md).** The initial calibration assumptions below remain historical reference data; use the current matched package and current limitations.
+**Superseded as a firmware distribution; its successors Rev C to C3 are withdrawn ([reason](../rev-c4-experiment/o2-branch-targets-repair.md)).** The initial calibration assumptions below remain historical reference data; use the current matched package and current limitations.
 
 ## Firmware
 

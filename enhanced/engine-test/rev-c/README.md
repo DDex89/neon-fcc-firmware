@@ -1,6 +1,15 @@
-# FCC Enhanced Alpha Rev C — separate bench candidate
+# FCC Enhanced Alpha Rev C — withdrawn bench candidate
 
-**SUPERSEDED by [Alpha Rev C1](../rev-c1/README.md).** Retained for historical comparison and reproducibility, not the current distribution.
+> **DO NOT RUN — live branch targets overwritten (confirmed 2026-12-23).** The Rev C hooks at $4C66 and $4D2D
+> replaced two instructions that the original code still branches to: the RTS at $4C68 and the CLI at $4D2F.
+> In closed loop the adaptive-fuel routine takes $4D06 -> $4D2F on every pass before its timer expires, skips the
+> CLI and returns with interrupts masked, which stops crank, spark and fuel service until some later CLI. Rejected
+> O2 updates ($4C43, $4C64) also run a JMP operand instead of returning. Affects Rev C, C1, C2, C3 and the lower
+> C4 layers; not the original firmware, the first Alpha or the two 255 kPa images. The repair is source only:
+> [builder](../rev-c4-experiment/build_o2_targets_experiment.py), [report](../rev-c4-experiment/o2-branch-targets-repair.md).
+> The BIN and XDF below stay unchanged as evidence.
+
+**Superseded by [Alpha Rev C1](../rev-c1/README.md), which is withdrawn for the same defect.** Retained for historical comparison and reproducibility, not the current distribution.
 
 **Experimental bench-only image. Not an engine-validated calibration.** The original Alpha BIN is unchanged. This candidate is an exact-hash post-link overlay for B4CC 5007033 only, not a replacement for the general Enhanced builder or original stock source. No ECU, live engine, real sensor, or TunerPro GUI validation was performed.
 

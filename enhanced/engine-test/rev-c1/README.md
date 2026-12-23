@@ -1,6 +1,15 @@
-# FCC Enhanced Alpha Rev C1 — current 5007033 bench candidate
+# FCC Enhanced Alpha Rev C1 — withdrawn 5007033 bench candidate
 
-**Current Alpha distribution for Mopar Performance 5007033 (B4CC, SOHC, manual). Supersedes the first Alpha and Rev C for new isolated-bench experiments. Not engine-validated or approved for use in a running vehicle.** The historical images remain available solely for reproducibility and comparison. This does not change the stock source tree or general Enhanced builder.
+> **DO NOT RUN — live branch targets overwritten (confirmed 2026-12-23).** The Rev C hooks at $4C66 and $4D2D
+> replaced two instructions that the original code still branches to: the RTS at $4C68 and the CLI at $4D2F.
+> In closed loop the adaptive-fuel routine takes $4D06 -> $4D2F on every pass before its timer expires, skips the
+> CLI and returns with interrupts masked, which stops crank, spark and fuel service until some later CLI. Rejected
+> O2 updates ($4C43, $4C64) also run a JMP operand instead of returning. Affects Rev C, C1, C2, C3 and the lower
+> C4 layers; not the original firmware, the first Alpha or the two 255 kPa images. The repair is source only:
+> [builder](../rev-c4-experiment/build_o2_targets_experiment.py), [report](../rev-c4-experiment/o2-branch-targets-repair.md).
+> The BIN and XDF below stay unchanged as evidence.
+
+**Withdrawn 2026-12-23; the text below describes it as published. Mopar Performance 5007033 (B4CC, SOHC, manual). Not engine-validated or approved for use in a running vehicle.** The historical images remain available solely for reproducibility and comparison. This does not change the stock source tree or general Enhanced builder.
 
 ## Current package
 

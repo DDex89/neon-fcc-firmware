@@ -2,9 +2,12 @@
 
 Development area for modified 1995 FCC firmware, independent of the byte-identical stock reconstruction.
 
-## Current Alpha distribution — 5007033
+## Current state — no recommended image
 
-**[Alpha Rev C1](engine-test/rev-c1/README.md)** is the current isolated-bench candidate, with matched BIN, XDF and manifest. It supersedes the first Alpha and Rev C. The staged source builder below remains a development baseline and does not automatically include the exact-image C1 overlay. No engine approval.
+Alpha Rev C to C3 for 5007033 are **withdrawn** (2026-12-23) because of a control-flow defect in the closed-loop code; see
+[the report](engine-test/rev-c4-experiment/o2-branch-targets-repair.md). The working line is the source-only
+[C4 experiment](engine-test/rev-c4-experiment/README.md). The staged builder below does not have this defect and does not
+include the C4 overlays. No engine approval.
 
 ## MAP16 — stage 1 (experimental, bench only)
 

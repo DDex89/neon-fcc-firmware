@@ -1,5 +1,14 @@
 # FCC Enhanced Alpha Rev C2 — transactional isolated-bench candidate
 
+> **DO NOT RUN — live branch targets overwritten (confirmed 2026-12-23).** The Rev C hooks at $4C66 and $4D2D
+> replaced two instructions that the original code still branches to: the RTS at $4C68 and the CLI at $4D2F.
+> In closed loop the adaptive-fuel routine takes $4D06 -> $4D2F on every pass before its timer expires, skips the
+> CLI and returns with interrupts masked, which stops crank, spark and fuel service until some later CLI. Rejected
+> O2 updates ($4C43, $4C64) also run a JMP operand instead of returning. Affects Rev C, C1, C2, C3 and the lower
+> C4 layers; not the original firmware, the first Alpha or the two 255 kPa images. The repair is source only:
+> [builder](../rev-c4-experiment/build_o2_targets_experiment.py), [report](../rev-c4-experiment/o2-branch-targets-repair.md).
+> The BIN and XDF below stay unchanged as evidence.
+
 > **CRITICAL CONTROL-FLOW DEFECT (2026-12-01): do not execute this published image, even for normal connected bench operation.** The C2 command-site overlay replaced live OEM shared return instructions at $8058 and $8D03 with NOP. Existing conditional and absolute jumps still reach those addresses; paths can fall into a main-loop routine or data. The historical BIN/XDF remain byte-for-byte unchanged for forensic reproduction. The source-only [C4 experiment](../rev-c4-experiment/README.md) restores the returns; it is not an engine-ready release. See [extended audit](../rev-c4-experiment/control-flow-audit.md). Earlier command-site test counts did not cover these alternate exits.
 
 

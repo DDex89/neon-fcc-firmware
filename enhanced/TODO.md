@@ -1,5 +1,11 @@
 # FCC Enhanced — TODO
 
+## O2 branch targets: Rev C to C3 withdrawn (2026-12-23)
+
+- [x] Both P0 collisions ($4C68, $4D2F) confirmed in the published Rev C, C1, C2 and C3 bytes; READMEs marked do not run. First Alpha and both 255 kPa images checked: not affected.
+- [x] Repair integrated as the top C4 source layer (22 bytes, no new ROM, RAM or stack) and compared with the original 5007033 as the oracle: 224,256 cases, no difference except carry, which the caller does not read. [Report](engine-test/rev-c4-experiment/o2-branch-targets-repair.md).
+- [x] All images decoded for branches into overwritten code with [check_overlay_targets.py](tools/check_overlay_targets.py): only the two O2 windows and the known $8058/$8D03 returns; repaired C4 has none. Run it before any new BIN.
+
 ## Main release: 255 kPa absolute
 
 Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nominal, displayed as 255 kPa by standard Mode 01 PID 0B). 255 kPa is the diagnostic encoding limit, not an operating boost target. Sensor transfer function and independent protective cutoffs must be established before engine use. Keep original Mode 01 dispatch and supported-PID bitmap unchanged; no extended PID or custom scaled diagnostic in this release.
@@ -40,7 +46,7 @@ Main B4CC profile is capped at 621 legacy pressure counts (254.70703125 kPa nomi
 - [ ] Validate actual knock detection, background and sensor calibration; saturation guard is only a protective lockout.
 - [ ] Optimize added lookup costs; prove whole-ECU ISR deadlines and stack bound. Resolve remaining legacy MAP deltas and PTE transitions. No live-engine approval.
 
-## Current Alpha — Rev C1 (2026-11-30)
+## Rev C1 (2026-11-30, withdrawn 2026-12-23)
 
 - [x] Promote the independently regression-tested [Rev C1 package](engine-test/rev-c1/README.md) as the current 5007033 isolated-bench Alpha. Keep original Alpha and Rev C hashes as superseded references, not distribution candidates.
 - [x] Optimize transition row interpolation; verify original rounding including extreme edited cells. Add pressure-aware feedback latch, non-WOT PTE floor and full-width signed crank MAP delta. No new RAM addresses allocated.

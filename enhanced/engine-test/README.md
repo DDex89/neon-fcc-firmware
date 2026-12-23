@@ -2,9 +2,12 @@
 
 Initial target proposed: B4CC 5007033 Mopar Performance SOHC manual. Confirm the physical FCC hardware, existing original calibration and drivetrain before using this target; SBEC3 and automatic-transmission ECUs are not covered. The published 255-kPa images remain isolated-bench-only, unchanged. No hardware tests have been performed.
 
-## Current Alpha: Rev C1
+## Current status: no recommended image
 
-For new isolated-bench work use the **[current Rev C1 package](rev-c1/README.md)**: [BIN](rev-c1/5007033-FCC-Enhanced-Alpha-RevC1-BENCH.bin), [matched XDF](rev-c1/FCC-Enhanced-5007033-Alpha-RevC1.xdf), [manifest](rev-c1/calibration-manifest-RevC1.json). The first Alpha and Rev C are superseded, retained for reproducibility only. The software audit and regression do not establish engine readiness.
+Rev C, C1, C2 and C3 are **withdrawn** (2026-12-23): their closed-loop code can return with interrupts masked. See
+[the report](rev-c4-experiment/o2-branch-targets-repair.md). The BIN, XDF and manifest files stay as evidence. Development continues in
+the source-only [C4 experiment](rev-c4-experiment/README.md); build it with `build_o2_targets_experiment.py`, the only layer
+that contains the repair. No new BIN has been published.
 
 ## Phase A — stock-scale ABI baseline
 
