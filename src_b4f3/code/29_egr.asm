@@ -132,6 +132,10 @@ LB28F:
 ;---------------------------------------------------------------------------------------------------
 ; ControlSecondaryAir_MM  ($B2B7)
 ;
+; Secondary air pump output (OutputDriverBits bit 5): windows for coolant, MAP and rpm with
+; hysteresis (LCAB6-LCAC5), run time from LCABB, LCABC or LCABD. The DRB can override it.
+; [reviewed]
+;
 ; Called from: SubLoopG
 ;---------------------------------------------------------------------------------------------------
 ControlSecondaryAir_MM:

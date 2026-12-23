@@ -205,7 +205,7 @@ StoreMAPVoltsAndCalcMAPValue:
         jsr     >ConvertMAPVoltsToValue              ; MAP transfer function: A = (A x $F4 + $15DC) / 256, saturating at $FF.
         staa    <MapValue
         staa    <MapPrevious
-        staa    >AsyncFuel_MapAtTipIn
+        staa    >InjTimingMapLast
 L8F6A:
         ldab    <BaroPressure
         beq     L8F73
@@ -388,7 +388,7 @@ L90D5:
         bset    $00,y,#$01
         ldaa    #$14
         staa    $30,x                                ; ADCTL: A/D control and status
-        jsr     >UpdateFanCoolantBand_SM
+        jsr     >UpdateFanCoolantBand_SM             ; Fan control: coolant temperature band with hysteresis LC893-LC898, kept in CoolingDemandFl
         ldaa    #$03
         staa    >FanState
         ldaa    #$40
@@ -403,7 +403,7 @@ L9120:
         ldaa    #$13
         staa    >FanState
 L9125:
-        jsr     >FanRelays_Off
+        jsr     >FanRelays_Off                       ; Fan relays: both off (OutputDriverBits bit 3 set, relay B output off).
         ldaa    <CoolantTemp
         ldx     #LCB37
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -494,11 +494,11 @@ L91DD:
         tab
         stab    <TpsVolts
         stab    <TpsAverageValue_HB
-        jsr     >UpdateAcCoolantBand_SM
+        jsr     >UpdateAcCoolantBand_SM              ; A/C control: coolant temperature band for the compressor, with hysteresis LC8A5-LC8AA, kep
         bset    <BitFlags67,#$04
         ldaa    >LC8BF
         staa    >AcTimer
-        jsr     >IncludeCylTrimWithAdaptiveCells
+        jsr     >IncludeCylTrimWithAdaptiveCells     ; Key-on: combines the cylinder trims with the adaptive cells, limits the cells, and prepare
         clra
         suba    >LCD2F
         staa    >EvapFilterWeight

@@ -200,6 +200,8 @@ LA86A:
 
 ;---------------------------------------------------------------------------------------------------
 ; STORE_SPARK_ADV  ($A8DD)
+;
+; Stores the idle spark advance. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 STORE_SPARK_ADV:
         staa    <Temp0
@@ -208,6 +210,8 @@ STORE_SPARK_ADV:
 
 ;---------------------------------------------------------------------------------------------------
 ; SparkAdvance_BadO2  ($A8E1)
+;
+; Idle spark: no correction from the O2 trim. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SparkAdvance_BadO2:
         clra
@@ -233,6 +237,8 @@ LA874:
 
 ;---------------------------------------------------------------------------------------------------
 ; ClearKnockVoltsAvgCounter  ($A90F)
+;
+; No spark correction from the engine speed change. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ClearKnockVoltsAvgCounter:
         clrb
@@ -382,6 +388,9 @@ LA975:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckForOtherRetardFactors  ($A9EB)
+;
+; Spark: retard for a fast throttle opening when the knock learning is at zero (limits MAPLM1,
+; RPMRT1, TPSLM1, table LBC18). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckForOtherRetardFactors:
         staa    <Temp1
@@ -418,6 +427,9 @@ LA9AE:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckForTPSRetard_NoAR  ($AA23)
+;
+; Spark: the same retard when knock retard has been learned (limits MAPLM2, RPMRT2, TPSLM2, table
+; LBC27). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckForTPSRetard_NoAR:
         ldaa    <MapValue
@@ -447,12 +459,17 @@ LA9DE:
 
 ;---------------------------------------------------------------------------------------------------
 ; StoreRetardValue  ($AA51)
+;
+; Stores the sum of the retard terms. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 StoreRetardValue:
         staa    <Temp1
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckRetardFromSpeed  ($AA53)
+;
+; Spark: retard at high load over vehicle speed (table LBD6A, only above MAP RTSPMP). Subtracts
+; all retard terms. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckRetardFromSpeed:
         ldaa    <MapValue
@@ -491,6 +508,10 @@ LAA13:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckConditionsForDeltaRPMRetard  ($AA86)
+;
+; Spark: smooths driveline shocks. A fast rise of engine speed for the current gear
+; (SpeedToRpmRatio) starts a retard that depends on rpm, MAP and coolant, and then fades out.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckConditionsForDeltaRPMRetard:
         staa    <Temp0
@@ -660,6 +681,9 @@ LAB5E:
 
 ;---------------------------------------------------------------------------------------------------
 ; StoreKnockVoltsAvgCounter  ($ABD9)
+;
+; Adds the engine speed correction and, at idle, the rest of the idle valve step (IdleStepResidue)
+; to the spark advance. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 StoreKnockVoltsAvgCounter:
         stab    <Counter_KnockVoltsAvg
@@ -678,6 +702,8 @@ StoreKnockVoltsAvgCounter:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckAndSetMinSparkAdvance  ($ABF3)
+;
+; Limits the spark advance and stores it in CalculatedSparkAdvance. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckAndSetMinSparkAdvance:
         clr     >IdleStepResidue
@@ -748,6 +774,9 @@ LABBF:
 
 ;---------------------------------------------------------------------------------------------------
 ; CalculateSparkScatter  ($AC36)
+;
+; Idle spark control: spark correction from the rpm error, one table for each sign and gear state.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CalculateSparkScatter:
         ldab    <CoolantTemp

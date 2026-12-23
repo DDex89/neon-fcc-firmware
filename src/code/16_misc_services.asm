@@ -12,6 +12,9 @@
 ;---------------------------------------------------------------------------------------------------
 ; AltSerialComsRoutine  ($676B)
 ;
+; Serial link of the development calibration mode, only with LD03E set. Accepts commands that
+; change the debug values at $04BF-$04C3. [reviewed]
+;
 ; Called from: DRBIISerialCommunications_MM
 ;---------------------------------------------------------------------------------------------------
 AltSerialComsRoutine:
@@ -152,6 +155,8 @@ L685C:
 ;---------------------------------------------------------------------------------------------------
 ; DebugMode_EnterFastSerial  ($6865)
 ;
+; Development mode: starts the fast serial link. [reviewed]
+;
 ; Called from: ByteModeDownload_SM
 ;---------------------------------------------------------------------------------------------------
 DebugMode_EnterFastSerial:
@@ -177,6 +182,9 @@ L6886:
 
 ;---------------------------------------------------------------------------------------------------
 ; DebugMode_SparkOverride  ($6887)
+;
+; Development mode: replaces the spark advance with DebugTemp0 when DebugRAM bit 1 is set.
+; [reviewed]
 ;
 ; Called from: ScheduleIgnitionCoils
 ;---------------------------------------------------------------------------------------------------
@@ -353,7 +361,7 @@ L695C:
         subb    #$10
 L6966:
         stab    <DRBOffsetStored_HB
-        bsr     ReadPreviousOdometerEntry
+        bsr     ReadPreviousOdometerEntry            ; Reads the odometer entry before the one with offset B in the EEPROM ring at $B600 and retu
         staa    <DRBOffsetStored_LB
         bset    <BitFlags72,#$02
         rts
@@ -364,7 +372,7 @@ L6970:
         bhi     L6958
         cmpb    #$00
         bcs     L6958
-        bsr     ReadPreviousOdometerEntry
+        bsr     ReadPreviousOdometerEntry            ; Reads the odometer entry before the one with offset B in the EEPROM ring at $B600 and retu
         stab    <DRBOffsetStored_LB
         inc     >DRBOffsetStored_HB
         bclr    <BitFlags73,#$02
@@ -384,6 +392,9 @@ L699A:
 
 ;---------------------------------------------------------------------------------------------------
 ; ReadPreviousOdometerEntry  ($699B)
+;
+; Reads the odometer entry before the one with offset B in the EEPROM ring at $B600 and returns it
+; plus one. Not reached in B4CC. [reviewed]
 ;
 ; Called from: OdometerInitAndEmrCheck_MM
 ;---------------------------------------------------------------------------------------------------
@@ -406,6 +417,11 @@ L69AD:
 
 ;---------------------------------------------------------------------------------------------------
 ; EepromWriteStep_MM  ($69AF)
+;
+; Writes one byte to the internal EEPROM. The request is in DRBOffsetStored_HB (offset from $B600)
+; and DRBOffsetStored_LB (value) with BitFlags72 bit 0. Every second loop does one step: erase,
+; program or compare. Holds key-off until the write is finished. A write that does not stay
+; reports $D66B. [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -631,6 +647,8 @@ L6B07:
 
 ;---------------------------------------------------------------------------------------------------
 ; EGR_ResetEGRVars  ($6B0A)
+;
+; EGR monitor: starts a test, copies the filtered trim. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 EGR_ResetEGRVars:
         ldx     #$0000
@@ -644,6 +662,9 @@ EGR_ResetEGRVars:
 
 ;---------------------------------------------------------------------------------------------------
 ; EgrMon_Accumulate  ($6B1D)
+;
+; EGR monitor: accumulates MAP, throttle, rpm and trim limits during the test and decides pass or
+; fail at the end. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 EgrMon_Accumulate:
         cpx     >EGR15A_EgrMonSampleCount2           ; EGR15A: EGR flow monitor: samples (EgrMonSampleCount, word) before the result
@@ -711,6 +732,9 @@ L6B6B:
 
 ;---------------------------------------------------------------------------------------------------
 ; EgrMon_FailedPass  ($6B91)
+;
+; EGR monitor: counts a failed test. After LCB5B failures the monitor has failed. Not reached in
+; B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 EgrMon_FailedPass:
         ldd     #$0000
@@ -743,6 +767,9 @@ L6BC2:
 ;---------------------------------------------------------------------------------------------------
 ; ByteModeDownload_SM  ($6BC3)
 ;
+; Code download, SCI handler: a five-byte key sequence ($F8 $F9 $FB ...) opens the block and byte
+; modes. [reviewed]
+;
 ; Called from: DRBIISerialCommunications_MM
 ;---------------------------------------------------------------------------------------------------
 ByteModeDownload_SM:
@@ -771,8 +798,8 @@ L6BE6:
         cmpb    #$F8
         bcc     L6BF1
 L6BEA:
-        jsr     >DebugMode_EnterFastSerial
-        jsr     >Download_ResetState
+        jsr     >DebugMode_EnterFastSerial           ; Development mode: starts the fast serial link.
+        jsr     >Download_ResetState                 ; Code download: clears the state and leaves download mode.
         rts
 
 L6BF1:
@@ -822,10 +849,13 @@ L6C2D:
 
 ;---------------------------------------------------------------------------------------------------
 ; DownloadHandler_Start  ($6C36)
+;
+; Code download, byte mode: collects the address and data bytes. Values above $B800 go to the
+; external flash, others to RAM. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DownloadHandler_Start:
         ldd     #$0017
-        jsr     >Download_ResetState
+        jsr     >Download_ResetState                 ; Code download: clears the state and leaves download mode.
         jmp     >L6D4F
 
 L6C3F:
@@ -851,7 +881,7 @@ L6C49:
 
 L6C5C:
         stab    >DownloadAddress_HB
-        jsr     >Download_CheckAddress
+        jsr     >Download_CheckAddress               ; Code download: checks the address.
         ldaa    #$20
         bra     L6C84
 
@@ -865,7 +895,7 @@ L6C71:
         cmpb    #$FE
         beq     L6C82
 L6C75:
-        jsr     >Download_ResetState
+        jsr     >Download_ResetState                 ; Code download: clears the state and leaves download mode.
         cmpb    #$1B
         bne     L6C7F
         bset    <DRBSerialMode,#$40
@@ -886,7 +916,7 @@ L6C89:
         stab    $00,y
 L6C97:
         ldab    $00,y
-        jsr     >Download_ResetState
+        jsr     >Download_ResetState                 ; Code download: clears the state and leaves download mode.
         cli
         jmp     >L6D51
 
@@ -909,6 +939,9 @@ L6CA8:
 
 ;---------------------------------------------------------------------------------------------------
 ; ExternalFlashWriteByte  ($6CC4)
+;
+; Flash byte program sequence ($D555/$AAAA unlock, $A0) that is copied to RAM and run there. The
+; code after it is the block transfer. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ExternalFlashWriteByte:
         ldaa    #$AA
@@ -954,7 +987,7 @@ L6CFE:
 
 L6D05:
         stab    >DownloadAddress_HB
-        jsr     >Download_CheckAddress
+        jsr     >Download_CheckAddress               ; Code download: checks the address.
         ldaa    #$C0
         bra     L6D18
 
@@ -979,7 +1012,7 @@ L6D1D:
         dey
         bne     L6D39
         ldx     #$0480
-        jsr     >Download_ResetState
+        jsr     >Download_ResetState                 ; Code download: clears the state and leaves download mode.
         pulx
         rts
 
@@ -1001,13 +1034,15 @@ L6D45:
 L6D4F:
         staa    $00,x
 L6D51:
-        jsr     >EchoSerialData
+        jsr     >EchoSerialData                      ; Echoes the received SCI byte.
         pulx
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; Download_ResetState  ($6D56)
+;
+; Code download: clears the state and leaves download mode. [reviewed]
 ;
 ; Called from: ByteModeDownload_SM, DownloadHandler_Start, Download_CheckAddress, ExternalFlashWriteByte
 ;---------------------------------------------------------------------------------------------------
@@ -1020,6 +1055,8 @@ Download_ResetState:
 ;---------------------------------------------------------------------------------------------------
 ; EchoSerialData  ($6D5C)
 ;
+; Echoes the received SCI byte. [reviewed]
+;
 ; Called from: ExternalFlashWriteByte
 ;---------------------------------------------------------------------------------------------------
 EchoSerialData:
@@ -1031,6 +1068,8 @@ EchoSerialData:
 
 ;---------------------------------------------------------------------------------------------------
 ; Download_CheckAddress  ($6D66)
+;
+; Code download: checks the address. Refuses $B600-$B7FF and addresses below $1200. [reviewed]
 ;
 ; Called from: DownloadHandler_Start, ExternalFlashWriteByte
 ;---------------------------------------------------------------------------------------------------
@@ -1048,7 +1087,7 @@ Download_CheckAddress:
 L6D7E:
         pulx
         ldx     #$0480
-        jsr     >Download_ResetState
+        jsr     >Download_ResetState                 ; Code download: clears the state and leaves download mode.
 L6D85:
         pulx
         rts

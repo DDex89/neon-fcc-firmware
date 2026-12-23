@@ -114,6 +114,9 @@ LACB9:
 ;---------------------------------------------------------------------------------------------------
 ; CoilDwellDecay_SM  ($AD2E)
 ;
+; Lets the dwell time of one coil fall by 2 counts per pass, alternating between CoilDwellTime_A
+; and CoilDwellTime_B. [reviewed]
+;
 ; Called from: SubLoopE
 ;---------------------------------------------------------------------------------------------------
 CoilDwellDecay_SM:
@@ -626,6 +629,8 @@ LAFEC:
 
 ;---------------------------------------------------------------------------------------------------
 ; ReadVssPin  ($B061)
+;
+; Reads the vehicle speed sensor pin and compares it with the selected edge. [reviewed]
 ;
 ; Called from: Interrupt_SpeedometerSignal
 ;---------------------------------------------------------------------------------------------------

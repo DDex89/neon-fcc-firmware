@@ -22,13 +22,13 @@
 Interrupt_SpeedometerSignal:
         ldd     >TIC2
         std     <Temp5
-        bsr     ReadVssPin
+        bsr     ReadVssPin                           ; Reads the vehicle speed sensor pin and compares it with the selected edge.
         beq     LB010
         fdiv
-        bsr     ReadVssPin
+        bsr     ReadVssPin                           ; Reads the vehicle speed sensor pin and compares it with the selected edge.
         beq     LB010
         fdiv
-        bsr     ReadVssPin
+        bsr     ReadVssPin                           ; Reads the vehicle speed sensor pin and compares it with the selected edge.
         beq     LB010
         jmp     >LB093
 
@@ -155,7 +155,7 @@ LB0DA:
         clra
         staa    >VssCamPulses
         ldd     <Temp5
-        bsr     DetermineNumberOfOverflowsBetweenSpeedoPulses_MM
+        bsr     DetermineNumberOfOverflowsBetweenSpeedoPulses_MM ; Counts timer half-overflows between vehicle speed pulses.
         ldaa    <Counter_TimerRegHalfOverflowBetweenSpeedoPulses
         lsra
         tab
@@ -211,6 +211,9 @@ LB129:
 ;---------------------------------------------------------------------------------------------------
 ; DetermineNumberOfOverflowsBetweenSpeedoPulses_MM  ($B155)
 ;
+; Counts timer half-overflows between vehicle speed pulses. The result limits a speed value when
+; the car stops. [reviewed]
+;
 ; Called from: Interrupt_SpeedometerSignal, MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 DetermineNumberOfOverflowsBetweenSpeedoPulses_MM:
@@ -236,6 +239,9 @@ LB149:
 
 ;---------------------------------------------------------------------------------------------------
 ; ControlCruiseServo1_MM  ($B171)
+;
+; Counts the idle feedback delay down. Then chooses between the rolling idle states by vehicle
+; speed: MPHREF for the automatic, AISMPH and RPMDLT for the manual gearbox. [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

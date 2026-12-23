@@ -86,6 +86,10 @@ POINTER2a25:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState0_16_WaitLoadReleased  ($2A65)
+;
+; Fan states 0 and 16: waits until the idle control has released the fan load step, then the next
+; state. When the engine starts or stops, changes between the two halves of the table (FanState
+; bit 4). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState0_16_WaitLoadReleased:
         ldab    >AcState
@@ -118,9 +122,11 @@ L2A95:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState1_17_Off  ($2A96)
+;
+; Fan states 1 and 17: both relays off. Loads the settling time LC8A2. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState1_17_Off:
-        jsr     >FanRelays_Off
+        jsr     >FanRelays_Off                       ; Fan relays: both off (OutputDriverBits bit 3 set, relay B output off).
         ldab    >LC8A2
         stab    >FanStateTimer
         inc     >FanState
@@ -129,6 +135,8 @@ FanState1_17_Off:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState_Settle  ($2AA3)
+;
+; Fan states 2, 6, 14, 18, 22 and 30: wait for the settling time. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState_Settle:
         ldab    >FanStateTimer
@@ -144,23 +152,26 @@ L2AAE:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState3_OffStopped  ($2AB2)
+;
+; Fan state 3: fans off, engine stopped. Requests a fan from coolant temperature at key-on.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState3_OffStopped:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         brclr   <b58_IPL1,#$02,L2AD0
         bitb    #$20
         beq     L2AC2
-        jsr     >FanGoTo8_Stopped
+        jsr     >FanGoTo8_Stopped                    ; Fan request, engine stopped: go to state 8 (relays A and B).
         bra     L2AFF
 
 L2AC2:
         bitb    #$40
         beq     L2ACB
-        jsr     >FanGoTo12_Stopped
+        jsr     >FanGoTo12_Stopped                   ; Fan request, engine stopped: go to state 12 (relay B).
         bra     L2AFF
 
 L2ACB:
-        jsr     >FanGoTo4_Stopped
+        jsr     >FanGoTo4_Stopped                    ; Fan request, engine stopped: go to state 4 (relay A).
         bra     L2AFF
 
 L2AD0:
@@ -168,7 +179,7 @@ L2AD0:
         anda    #$0C
         cmpa    #$08
         bne     L2ADE
-        jsr     >FanGoTo4_Stopped
+        jsr     >FanGoTo4_Stopped                    ; Fan request, engine stopped: go to state 4 (relay A).
         bra     L2AFF
 
 L2ADE:
@@ -176,15 +187,18 @@ L2ADE:
         bne     L2AF0
         bitb    #$40
         beq     L2AFF
-        jsr     >FanGoTo12_Stopped
+        jsr     >FanGoTo12_Stopped                   ; Fan request, engine stopped: go to state 12 (relay B).
         bra     L2AFF
 
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState3_RequestAB  ($2AEB)
+;
+; Tail of fan state 3: requests both relays, or relay A when the car stands and coolant is at or
+; above $D2. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState3_RequestAB:
-        jsr     >FanGoTo8_Stopped
+        jsr     >FanGoTo8_Stopped                    ; Fan request, engine stopped: go to state 8 (relays A and B).
         bra     L2AFF
 
 L2AF0:
@@ -194,30 +208,33 @@ L2AF0:
         ldab    <CoolantTemp
         cmpb    #$D2
         bcs     L2AFF
-        jsr     >FanGoTo4_Stopped
+        jsr     >FanGoTo4_Stopped                    ; Fan request, engine stopped: go to state 4 (relay A).
 L2AFF:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState19_OffRunning  ($2B00)
+;
+; Fan state 19: fans off, engine running. Chooses the next state from coolant, speed, A/C pressure
+; and A/C state (CoolingDemandFlags). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState19_OffRunning:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         brclr   <b58_IPL1,#$02,L2B1E
         bitb    #$20
         beq     L2B10
-        jsr     >FanGoTo24_Running
+        jsr     >FanGoTo24_Running                   ; Fan request, engine running: go to state 24 (relays A and B).
         bra     L2B49
 
 L2B10:
         bitb    #$40
         beq     L2B19
-        jsr     >FanGoTo28_Running
+        jsr     >FanGoTo28_Running                   ; Fan request, engine running: go to state 28 (relay B).
         bra     L2B49
 
 L2B19:
-        jsr     >FanGoTo20_Running
+        jsr     >FanGoTo20_Running                   ; Fan request, engine running: go to state 20 (relay A).
         bra     L2B49
 
 L2B1E:
@@ -233,7 +250,7 @@ L2B1E:
         cmpb    #$02
         beq     L2B3A
 L2B37:
-        jsr     >FanGoTo20_Running
+        jsr     >FanGoTo20_Running                   ; Fan request, engine running: go to state 20 (relay A).
 L2B3A:
         bra     L2B49
 
@@ -242,14 +259,14 @@ L2B3C:
         bne     L2B50
         bitb    #$40
         beq     L2B4B
-        jsr     >FanGoTo28_Running
+        jsr     >FanGoTo28_Running                   ; Fan request, engine running: go to state 28 (relay B).
         bra     L2B49
 
 L2B49:
         bra     L2B93
 
 L2B4B:
-        jsr     >FanGoTo24_Running
+        jsr     >FanGoTo24_Running                   ; Fan request, engine running: go to state 24 (relays A and B).
         bra     L2B93
 
 L2B50:
@@ -281,6 +298,8 @@ L2B81:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanSelectByDemandFlags  ($2B88)
+;
+; Jumps through the request table that belongs to the current CoolingDemandFlags value. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanSelectByDemandFlags:
         ldab    >CoolingDemandFlags
@@ -314,6 +333,9 @@ POINTER2b94:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState4_20_WaitLoadAdded  ($2BB4)
+;
+; Fan states 4 and 20: waits until the idle control has added the load step for the first fan
+; stage. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState4_20_WaitLoadAdded:
         ldab    >AisLoadFlagsRequested
@@ -331,9 +353,11 @@ L2BC9:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState5_21_RelayA  ($2BCA)
+;
+; Fan states 5 and 21: relay A on. Loads the settling time LC8A1. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState5_21_RelayA:
-        jsr     >FanRelays_A
+        jsr     >FanRelays_A                         ; Fan relays: A on, B off.
         ldab    >LC8A1
         stab    >FanStateTimer
         inc     >FanState
@@ -342,6 +366,8 @@ FanState5_21_RelayA:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState7_RelayA_Stopped  ($2BD7)
+;
+; Fan state 7: relay A on, engine stopped. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState7_RelayA_Stopped:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
@@ -351,7 +377,7 @@ FanState7_RelayA_Stopped:
         bitb    #$40
         beq     L2C0C
 L2BE6:
-        jsr     >FanGoTo24_RunningB
+        jsr     >FanGoTo24_RunningB                  ; Fan request, engine running, from relay B: go to state 24 (relays A and B).
         bra     L2C0C
 
 L2BEB:
@@ -359,7 +385,7 @@ L2BEB:
         anda    #$0C
         cmpa    #$0C
         bne     L2BF9
-        jsr     >FanGoTo8_StoppedB
+        jsr     >FanGoTo8_StoppedB                   ; Fan request, engine stopped, from relay B: go to state 8 (relays A and B).
         bra     L2C0C
 
 L2BF9:
@@ -372,26 +398,28 @@ L2BF9:
         cmpb    #$D2
         bcc     L2C0C
 L2C09:
-        jsr     >FanGoTo0_Stopped
+        jsr     >FanGoTo0_Stopped                    ; Fan request, engine stopped: go to state 0 (off).
 L2C0C:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState23_RelayA_Running  ($2C0D)
+;
+; Fan state 23: relay A on, engine running. Chooses the next state. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState23_RelayA_Running:
         brclr   <b58_IPL1,#$02,L2C26
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$20
         beq     L2C1D
-        jsr     >FanGoTo24_RunningB
+        jsr     >FanGoTo24_RunningB                  ; Fan request, engine running, from relay B: go to state 24 (relays A and B).
         bra     L2C7A
 
 L2C1D:
         bitb    #$40
         beq     L2C7A
-        jsr     >FanGoTo24_RunningB
+        jsr     >FanGoTo24_RunningB                  ; Fan request, engine running, from relay B: go to state 24 (relays A and B).
         bra     L2C7A
 
 L2C26:
@@ -399,7 +427,7 @@ L2C26:
         anda    #$0C
         cmpa    #$0C
         bne     L2C32
-        jsr     >FanGoTo24_RunningB
+        jsr     >FanGoTo24_RunningB                  ; Fan request, engine running, from relay B: go to state 24 (relays A and B).
 L2C32:
         ldx     #POINTER2c7b
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
@@ -476,9 +504,11 @@ POINTER2c7b:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState9_25_RelayAB  ($2CBB)
+;
+; Fan states 9 and 25: relays A and B on. Loads the settling time LC8A3. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState9_25_RelayAB:
-        jsr     >FanRelays_AB
+        jsr     >FanRelays_AB                        ; Fan relays: A and B on.
         ldab    >LC8A3
         stab    >FanStateTimer
         inc     >FanState
@@ -487,6 +517,8 @@ FanState9_25_RelayAB:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState11_RelayAB_Stopped  ($2CC8)
+;
+; Fan state 11: both relays on, engine stopped. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState11_RelayAB_Stopped:
         brset   <b58_IPL1,#$02,L2CE4
@@ -501,13 +533,15 @@ FanState11_RelayAB_Stopped:
         cmpb    #$D2
         bcc     L2CE4
 L2CE1:
-        jsr     >FanGoTo0_Stopped
+        jsr     >FanGoTo0_Stopped                    ; Fan request, engine stopped: go to state 0 (off).
 L2CE4:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState27_RelayAB_Running  ($2CE5)
+;
+; Fan state 27: both relays on, engine running. Chooses the next state. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState27_RelayAB_Running:
         brset   <b58_IPL1,#$02,L2D30
@@ -569,9 +603,11 @@ POINTER2d31:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState13_29_RelayB  ($2D51)
+;
+; Fan states 13 and 29: relay B on, relay A off. Loads the settling time LC8A4. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState13_29_RelayB:
-        jsr     >FanRelays_B
+        jsr     >FanRelays_B                         ; Fan relays: B on, A off.
         ldab    >LC8A4
         stab    >FanStateTimer
         inc     >FanState
@@ -580,6 +616,8 @@ FanState13_29_RelayB:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState15_RelayB_Stopped  ($2D5E)
+;
+; Fan state 15: relay B on, engine stopped. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState15_RelayB_Stopped:
         brset   <b58_IPL1,#$02,L2D7A
@@ -594,13 +632,15 @@ FanState15_RelayB_Stopped:
         cmpb    #$D2
         bcc     L2D7A
 L2D77:
-        jsr     >FanGoTo0_Stopped
+        jsr     >FanGoTo0_Stopped                    ; Fan request, engine stopped: go to state 0 (off).
 L2D7A:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState31_RelayB_Running  ($2D7B)
+;
+; Fan state 31: relay B on, engine running. Chooses the next state. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState31_RelayB_Running:
         brset   <b58_IPL1,#$02,L2DB5
@@ -655,6 +695,8 @@ POINTER2db6:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState10_26_Settle  ($2DD6)
+;
+; Fan states 10 and 26: wait for the settling time with both relays on. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState10_26_Settle:
         ldab    >FanStateTimer
@@ -675,6 +717,9 @@ L2DEE:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanState_WaitHighLoadAdded  ($2DF2)
+;
+; Fan states 8, 12, 24 and 28: wait until the idle control has added the load step for the second
+; fan stage. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanState_WaitHighLoadAdded:
         ldab    >AisLoadFlagsRequested
@@ -693,6 +738,8 @@ L2E07:
 ;---------------------------------------------------------------------------------------------------
 ; FanRelays_Off  ($2E08)
 ;
+; Fan relays: both off (OutputDriverBits bit 3 set, relay B output off). [reviewed]
+;
 ; Called from: FanState1_17_Off, StoreMAPVoltsAndCalcMAPValue
 ;---------------------------------------------------------------------------------------------------
 FanRelays_Off:
@@ -702,6 +749,8 @@ FanRelays_Off:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanRelays_A  ($2E0D)
+;
+; Fan relays: A on, B off. [reviewed]
 ;
 ; Called from: FanState5_21_RelayA
 ;---------------------------------------------------------------------------------------------------
@@ -725,6 +774,8 @@ L2E23:
 ;---------------------------------------------------------------------------------------------------
 ; FanRelays_AB  ($2E24)
 ;
+; Fan relays: A and B on. [reviewed]
+;
 ; Called from: FanState9_25_RelayAB
 ;---------------------------------------------------------------------------------------------------
 FanRelays_AB:
@@ -746,6 +797,8 @@ L2E3A:
 ;---------------------------------------------------------------------------------------------------
 ; FanRelays_B  ($2E3B)
 ;
+; Fan relays: B on, A off. [reviewed]
+;
 ; Called from: FanState13_29_RelayB
 ;---------------------------------------------------------------------------------------------------
 FanRelays_B:
@@ -760,6 +813,8 @@ L2E48:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo4_Stopped  ($2E49)
+;
+; Fan request, engine stopped: go to state 4 (relay A). [reviewed]
 ;
 ; Called from: FanState3_OffStopped, FanState3_RequestAB
 ;---------------------------------------------------------------------------------------------------
@@ -776,6 +831,8 @@ L2E56:
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo8_Stopped  ($2E57)
 ;
+; Fan request, engine stopped: go to state 8 (relays A and B). [reviewed]
+;
 ; Called from: FanState3_OffStopped, FanState3_RequestAB
 ;---------------------------------------------------------------------------------------------------
 FanGoTo8_Stopped:
@@ -790,6 +847,8 @@ L2E64:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo12_Stopped  ($2E65)
+;
+; Fan request, engine stopped: go to state 12 (relay B). [reviewed]
 ;
 ; Called from: FanState3_OffStopped
 ;---------------------------------------------------------------------------------------------------
@@ -806,6 +865,8 @@ L2E72:
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo8_StoppedB  ($2E73)
 ;
+; Fan request, engine stopped, from relay B: go to state 8 (relays A and B). [reviewed]
+;
 ; Called from: FanState7_RelayA_Stopped
 ;---------------------------------------------------------------------------------------------------
 FanGoTo8_StoppedB:
@@ -820,6 +881,9 @@ L2E80:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo4_StoppedB_Unused  ($2E81)
+;
+; Fan request, engine stopped, from relay B: go to state 4. Nothing uses it. Not reached in B4CC.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanGoTo4_StoppedB_Unused:
         ldab    >AisLoadFlagsRequested
@@ -833,6 +897,8 @@ L2E8E:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo0_Stopped  ($2E8F)
+;
+; Fan request, engine stopped: go to state 0 (off). [reviewed]
 ;
 ; Called from: FanState11_RelayAB_Stopped, FanState15_RelayB_Stopped, FanState7_RelayA_Stopped
 ;---------------------------------------------------------------------------------------------------
@@ -849,6 +915,8 @@ L2E9C:
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo20_Running  ($2E9D)
 ;
+; Fan request, engine running: go to state 20 (relay A). [reviewed]
+;
 ; Called from: FanState19_OffRunning
 ;---------------------------------------------------------------------------------------------------
 FanGoTo20_Running:
@@ -863,6 +931,8 @@ L2EAA:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo24_Running  ($2EAB)
+;
+; Fan request, engine running: go to state 24 (relays A and B). [reviewed]
 ;
 ; Called from: FanDemand_High, FanState19_OffRunning
 ;---------------------------------------------------------------------------------------------------
@@ -879,6 +949,8 @@ L2EB8:
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo28_Running  ($2EB9)
 ;
+; Fan request, engine running: go to state 28 (relay B). [reviewed]
+;
 ; Called from: FanDemand_High, FanState19_OffRunning
 ;---------------------------------------------------------------------------------------------------
 FanGoTo28_Running:
@@ -893,6 +965,8 @@ L2EC6:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo24_RunningB  ($2EC7)
+;
+; Fan request, engine running, from relay B: go to state 24 (relays A and B). [reviewed]
 ;
 ; Called from: FanState23_RelayA_Running, FanState7_RelayA_Stopped
 ;---------------------------------------------------------------------------------------------------
@@ -909,6 +983,8 @@ L2ED4:
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo20_RunningB  ($2ED5)
 ;
+; Fan request, engine running, from relay B: go to state 20 (relay A). [reviewed]
+;
 ; Called from: FanDemand_LowIfAc
 ;---------------------------------------------------------------------------------------------------
 FanGoTo20_RunningB:
@@ -924,6 +1000,8 @@ L2EE2:
 ;---------------------------------------------------------------------------------------------------
 ; FanGoTo16_Running  ($2EE3)
 ;
+; Fan request, engine running: go to state 16 (off). [reviewed]
+;
 ; Called from: FanDemand_LowIfAc, FanDemand_OffUnlessAc
 ;---------------------------------------------------------------------------------------------------
 FanGoTo16_Running:
@@ -938,52 +1016,62 @@ L2EF0:
 
 ;---------------------------------------------------------------------------------------------------
 ; FanDemand_High  ($2EF1)
+;
+; Highest fan demand: relay B alone when CONFIG2 bit 6 is set (state 28), otherwise both relays
+; (state 24). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanDemand_High:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bitb    #$40
         beq     L2EFD
-        jsr     >FanGoTo28_Running
+        jsr     >FanGoTo28_Running                   ; Fan request, engine running: go to state 28 (relay B).
         bra     L2F00
 
 L2EFD:
-        jsr     >FanGoTo24_Running
+        jsr     >FanGoTo24_Running                   ; Fan request, engine running: go to state 24 (relays A and B).
 L2F00:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; FanDemand_LowIfAc  ($2F01)
+;
+; Low fan when the A/C runs, otherwise off. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanDemand_LowIfAc:
         ldab    >AcState
         andb    #$0C
         cmpb    #$08
         bne     L2F0F
-        jsr     >FanGoTo20_RunningB
+        jsr     >FanGoTo20_RunningB                  ; Fan request, engine running, from relay B: go to state 20 (relay A).
         bra     L2F12
 
 L2F0F:
-        jsr     >FanGoTo16_Running
+        jsr     >FanGoTo16_Running                   ; Fan request, engine running: go to state 16 (off).
 L2F12:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; FanDemand_OffUnlessAc  ($2F13)
+;
+; Fan off unless the A/C state asks for it. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FanDemand_OffUnlessAc:
         ldab    >AcState
         andb    #$0C
         cmpb    #$08
         beq     L2F1F
-        jsr     >FanGoTo16_Running
+        jsr     >FanGoTo16_Running                   ; Fan request, engine running: go to state 16 (off).
 L2F1F:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; FanStateCountdown_MM  ($2F20)
+;
+; Counts FanState bits 5-7 down. When they reach zero in a settling state the state steps by one.
+; [reviewed]
 ;
 ; Called from: SubLoopG
 ;---------------------------------------------------------------------------------------------------
@@ -1005,6 +1093,8 @@ L2F38:
 
 ;---------------------------------------------------------------------------------------------------
 ; ControlFan_Return  ($2F39)
+;
+; Common return of the fan control. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ControlFan_Return:
         rts

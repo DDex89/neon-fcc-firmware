@@ -378,6 +378,8 @@ CcdRx1_TheftAlarm:
 
 ;---------------------------------------------------------------------------------------------------
 ; CCD_Return_A  ($46DC)
+;
+; Empty CCD receive handler. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CCD_Return_A:
         rts
@@ -385,6 +387,8 @@ CCD_Return_A:
 
 ;---------------------------------------------------------------------------------------------------
 ; CCD_Return_B  ($46DD)
+;
+; Empty CCD receive handler. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CCD_Return_B:
         rts
@@ -392,6 +396,8 @@ CCD_Return_B:
 
 ;---------------------------------------------------------------------------------------------------
 ; CCD_Return_C  ($46DE)
+;
+; Empty CCD receive handler. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CCD_Return_C:
         rts
@@ -420,6 +426,8 @@ L471D:
 
 ;---------------------------------------------------------------------------------------------------
 ; CCD_Return_D  ($46F6)
+;
+; Empty CCD receive handler. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CCD_Return_D:
         rts
@@ -438,6 +446,10 @@ CcdRx8_TcmGear:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckTcmMessages_MM  ($46FE)
+;
+; Automatic transmission: watches for CCD messages from the transmission controller. When
+; TcmMessageTimeout runs out it reports $D7E3 (code 66, P1698) and falls back to default values.
+; [reviewed]
 ;
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
@@ -534,16 +546,18 @@ CCD_BatVolts:
         ldab    #$D4
         std     >CcdTxHeader
         ldaa    <BatteryVolts
-        bsr     CcdTx_ScaleBatteryVolts
+        bsr     CcdTx_ScaleBatteryVolts              ; Scales the battery voltage for the CCD message, with the learned BatteryVoltsTrim.
         pshb
         ldaa    <TargetBatteryVolts
-        bsr     CcdTx_ScaleBatteryVolts
+        bsr     CcdTx_ScaleBatteryVolts              ; Scales the battery voltage for the CCD message, with the learned BatteryVoltsTrim.
         pula
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; CcdTx_ScaleBatteryVolts  ($4772)
+;
+; Scales the battery voltage for the CCD message, with the learned BatteryVoltsTrim. [reviewed]
 ;
 ; Called from: CCD_BatVolts
 ;---------------------------------------------------------------------------------------------------

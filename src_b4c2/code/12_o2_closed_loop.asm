@@ -76,6 +76,9 @@ L493D:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2_ValidSignal_OutsideMiddleRange  ($4918)
+;
+; O2 sensor signal outside the middle range: closed loop starts, unless the ECU tests the sensor
+; heater circuit at that moment (OutputBits2 bit 0). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 O2_ValidSignal_OutsideMiddleRange:
         brset   <OutputBits2,#$01,O2_StopUsingFeedback ; key-off power hold (O2 heater test)
@@ -86,6 +89,9 @@ O2_ValidSignal_OutsideMiddleRange:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2_InvalidSignal_InMiddleRange  ($4922)
+;
+; O2 sensor signal inside the middle range before closed loop: delays the start of closed loop
+; with the limits O2TLMH and O2TLML and the time O2TIME. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 O2_InvalidSignal_InMiddleRange:
         brset   <Timer_CLTIME_ClosedLoopTimer,#$80,L4964
@@ -107,6 +113,8 @@ L4970:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2_StopUsingFeedback  ($4941)
+;
+; Open loop: clears the short-term trim and its ramp counter. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 O2_StopUsingFeedback:
         clra
@@ -118,6 +126,11 @@ O2_StopUsingFeedback:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2_UsingFeedback  ($494B)
+;
+; Closed loop. Goes back to open loop when the signal stays in the middle range too long
+; (FuelSystemStatus 8). Finds the side of the switching point (separate limits for the O2
+; response, catalyst and secondary air monitors) and decides whether the long-term trim may learn:
+; rpm, MAP and coolant limits, no transient fuel and no running monitor. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 O2_UsingFeedback:
         ldab    <O2SensorVolts
@@ -263,6 +276,10 @@ L4A92:
 
 ;---------------------------------------------------------------------------------------------------
 ; SwitchOrStayOpenLoop  ($4A64)
+;
+; Sets FuelSystemStatus: 2 closed loop, 4 open loop because of the driving condition. Counts the
+; switches of the downstream and upstream O2 sensors for the catalyst monitor and handles a switch
+; of the upstream sensor. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SwitchOrStayOpenLoop:
         bset    <BitFlags66,#$04
@@ -331,6 +348,8 @@ L4B1B:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2HasNotToggled  ($4AF6)
+;
+; The upstream O2 sensor has not switched since the last pass: continues the ramp. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 O2HasNotToggled:
         ldab    <Timer_OutOfClosedLoopMode
@@ -377,6 +396,9 @@ L4B77:
 
 ;---------------------------------------------------------------------------------------------------
 ; WorkWithPrimaryRamp  ($4B4A)
+;
+; First ramp of the short-term trim: picks the ramp cell by rpm and MAP and steps the trim by the
+; ramp value. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 WorkWithPrimaryRamp:
         ldx     #PRIRMP_PrimaryRamp                  ; PRIRMP: Lower RPM Boundary - RPM/32
@@ -411,7 +433,7 @@ L4BA1:
         beq     L4BA8
         nega
 L4BA8:
-        jsr     >O2StoreFeedbackLimited
+        jsr     >O2StoreFeedbackLimited              ; Adds the step to the short-term trim and limits it to O2LIMH and O2LIML.
 
 ;---------------------------------------------------------------------------------------------------
 ; ModifyO2FeedbackCountVarToMaintainStoich_MM  ($4B7A)
@@ -474,6 +496,8 @@ L4BFF:
 
 ;---------------------------------------------------------------------------------------------------
 ; WorkWithSecondaryRamp  ($4BD3)
+;
+; Second ramp: larger steps when the sensor stays on one side longer. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 WorkWithSecondaryRamp:
         ldx     #SECRMP_SecondaryRamp                ; SECRMP: Lower RPM Boundary - RPM/32
@@ -491,6 +515,8 @@ L4C1A:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2_FullThrottle  ($4BEA)
+;
+; Second ramp timer not yet expired: no change. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 O2_FullThrottle:
         bcc     O2_SensorStuckOnOneSideTooLong
@@ -500,6 +526,8 @@ O2_FullThrottle:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2_SensorStuckOnOneSideTooLong  ($4BEE)
+;
+; O2 sensor on one side for too long: restarts the ramp timer and takes the step value. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 O2_SensorStuckOnOneSideTooLong:
         staa    <Timer_O2ToggleDuration
@@ -508,6 +536,8 @@ O2_SensorStuckOnOneSideTooLong:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2StoreFeedbackLimited  ($4BF3)
+;
+; Adds the step to the short-term trim and limits it to O2LIMH and O2LIML. [reviewed]
 ;
 ; Called from: WorkWithPrimaryRamp
 ;---------------------------------------------------------------------------------------------------
@@ -522,6 +552,9 @@ O2StoreFeedbackLimited:
 
 ;---------------------------------------------------------------------------------------------------
 ; DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1  ($4C03)
+;
+; Limit check of the short-term trim for the case without overflow. Then the secondary air and EGR
+; monitor limits are applied before the value is stored. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1:
         cba
@@ -557,6 +590,8 @@ L4C66:
 
 ;---------------------------------------------------------------------------------------------------
 ; DontUpdateO2FeedbackCount  ($4C37)
+;
+; Common return without a trim change. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DontUpdateO2FeedbackCount:
         rts
@@ -779,7 +814,7 @@ AdaptiveMemory_DetermineWhichCellApplies_MM:
         staa    <Temp0
         ldx     #MP1_AutoCalMapCellBoundary1         ; MP1: AutoCalMapCellBoundary1
         ldab    <PointerIntoAdaptiveMemory
-        brset   <BitFlags65,#$80,ONTHROTTLE_OR_RPMTOOHIGHFORIDLE ; throttle open (off idle)
+        brset   <BitFlags65,#$80,AdaptiveCell_SelectNotIdle ; throttle open (off idle)
         ldaa    <TargetIdleSpeedHB
         adda    >IDLOFS_DeltaForIdleRPMForClosedThrottleCell ; IDLOFS: RPM Delta for Idle RPM For Closed Throttle Cell
         cmpb    #$0C
@@ -787,7 +822,7 @@ AdaptiveMemory_DetermineWhichCellApplies_MM:
         adda    >HYTRPM_HysteresisFor_IDLOFS         ; HYTRPM: Hysteresis for IDLOFS
 L4DA3:
         cmpa    <EngineRpm_HB
-        bcs     ONTHROTTLE_OR_RPMTOOHIGHFORIDLE
+        bcs     AdaptiveCell_SelectNotIdle
         ldab    #$0C
         brset   <BitFlags_GearSwitches,#$08,L4DDA
         incb
@@ -804,9 +839,13 @@ L4DB9:
         inx
 
 ;---------------------------------------------------------------------------------------------------
-; ONTHROTTLE_OR_RPMTOOHIGHFORIDLE  ($4D8D)
+; AdaptiveCell_SelectNotIdle  ($4D8D)
+;
+; Selects the adaptive fuel cell when the engine is not at idle: MAP column (limits up to LC4E3
+; with hysteresis DLTMAP) and rpm row (R1 with DLTRPM). On a change of cell restarts the cell
+; timer and the cylinder trim phase. The result is PointerIntoAdaptiveMemory. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-ONTHROTTLE_OR_RPMTOOHIGHFORIDLE:
+AdaptiveCell_SelectNotIdle:
         ldaa    <Temp0
         adda    #$02
         staa    <Temp0
@@ -917,6 +956,9 @@ HandleAmTimer_MM:
 
 ;---------------------------------------------------------------------------------------------------
 ; AMTimer_EngineRunning  ($4E2B)
+;
+; Engine running: counts the timer that holds back closed loop and learning down every 256 loops,
+; once coolant is above AMTEMP. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AMTimer_EngineRunning:
         ldaa    <CoolantTemp

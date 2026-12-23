@@ -59,7 +59,7 @@ L1A2B:
         staa    <DRBPointer2
 L1A58:
         ldaa    #$E1
-        jsr     >SerialOutput1a
+        jsr     >SerialOutput1a                      ; Waits for the SCI transmitter and sends A.
         ldx     #$FE00
         bset    <BitFlags6b,#$04
         bra     L1A95
@@ -67,7 +67,7 @@ L1A58:
 L1A65:
         bclr    <SyncFlags74,#$20
 L1A68:
-        jsr     >SerialOutputZero
+        jsr     >SerialOutputZero                    ; Sends a zero byte on the SCI.
 L1A6B:
         clra
         staa    <DRBPointer1

@@ -620,7 +620,7 @@ docs/en/diagnostics.md.
 Stores an OBD-II freeze frame for fault A at $011E-$0126 if its priority B is higher than the stored one. [reviewed]
 
 Saves the fault index, $043B, MaxRPMxMaxMAPFraction (load), CoolantTempUnfiltered, the O2 feedback
-counter (short-term trim), FuelTrimSum (long-term trim), $0219, EngineRpm_HB and
+counter (short-term trim), ValueFromAdaptiveMemory (long-term trim), $0219, EngineRpm_HB and
 VehicleSpeed_HB. The priority is kept in ISO_ErrBitStatus. EraseErorrCodes clears the frame.
 
 ## 9449 MonitorO2HeaterUp
@@ -891,7 +891,7 @@ Service 1 PID $05: coolant temperature (CoolantTempUnfiltered - $58). [reviewed]
 Service 1 PID $06: short-term fuel trim from the O2 feedback counter. [reviewed]
 
 ## 2261 ObdPid07_LongTermTrim
-Service 1 PID $07: long-term fuel trim (FuelTrimSum). [reviewed]
+Service 1 PID $07: long-term fuel trim (ValueFromAdaptiveMemory). [reviewed]
 
 ## 2273 ObdPid0B_Map
 Service 1 PID $0B: MAP ($0219 × $69 / 256). [reviewed]
@@ -1221,3 +1221,1444 @@ Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderCl
 The table at $8D04 holds the bytes FE FD FB F7 FE FD: the callers AND InjCylinderMask with the byte
 to drop one cylinder from the mask. (Earlier versions of these annotations read the table as code
 pointers, which made the $FF filler at $FEFD look like code.)
+
+# Second part: state machines, handlers and branch entries
+
+Written from the code of 5269718 and 5007033 (base B4CC). A constant named LCxxx is the calibration
+item at that address; it is described in docs/*/calibration_tables.md.
+
+## 1265 LinkSendInitFrame
+Sends the start-up configuration frame to the companion link chip. Runs as a step machine
+(LinkInitStep, LinkInitReplyStep) from the TOC1 interrupt until the chip has answered. [reviewed]
+
+## 13A8 TurnAlternatorOn
+Alternator field on: writes PORTA-side bit 2 of $0400, latches it with a pulse on $0402 bit 2,
+remembers the state in BitFlags72 bit 2 and counts the "on" ticks in AlternatorOnCount. [reviewed]
+
+## 13B4 TurnAlternatorOff
+Alternator field off, with the same latch pulse. Every 128 ticks the "on" count is turned into a
+duty value (AlternatorDutyFiltered) and filtered into AlternatorLoadFiltered with weight LC79F. Then
+the interrupt restarts the A/D. [reviewed]
+
+## 144B XmitRequestedRamLocation_DRBII
+DRB II fast logging inside the TOC1 interrupt: the scan tool sends an address byte and the ECU
+answers with the RAM byte at that address, at 62500 baud. [reviewed]
+
+## 14D4 XmitRequestedRamLocation_DRBIII
+DRB III variant of the fast logging. Keeps the expected echo in DrbFastEcho, the address in
+DrbFastAddress and the reply in DrbFastData. Command bytes $F2, $F4 and $F6 select the address page,
+$FE ends the session. Not reached in B4CC. [reviewed]
+
+## 1984 Load05Into0167_SM
+Loads 5 into the byte at $0167 (a short countdown that the link code uses). [reviewed]
+
+## 1990 VerifyOperationOfBatteryVoltage_MM
+Battery charging check, entry. Skips the test when the charge fault is already set or the test is
+suspended (BitFlags72 bit 5, IPL1 bit 5). [reviewed]
+
+## 1998 BatteryVoltage_LowChargeTest
+Low charging voltage test: battery below target by more than BTVLMT, with the engine above BTLRPM.
+Three counters in a row (BTVCNT, BTVCN, BTVCN3) must run out before the fault at $D50B is reported.
+[reviewed]
+
+## 19FC DetermineTargetBatteryVoltage_MM
+Target charging voltage from battery temperature (table LE00E), corrected by the learned
+BatteryVoltsTrim. Result in TargetBatteryVolts. [reviewed]
+
+## 1ABA HanldeISODiagnosticComs
+ISO 9141 state machine dispatcher: runs the state in ISODiagTestOffset from the TOC1 interrupt, once
+per tick. [reviewed]
+
+## 1B32 IsoState00_WaitBreak
+ISO state 0: waits for the start of the 5-baud address on the K line (SCI switched off, line read as
+a port bit). [reviewed]
+
+## 1B77 IsoState01
+ISO state 1: confirms the start bit by sampling the line several times. [reviewed]
+
+## 1BAF IsoState02
+ISO state 2: finishes the start bit and clears the receive variables. [reviewed]
+
+## 1BF1 IsoState03
+ISO state 3: samples the eight address bits at 5 baud, three samples per bit with a majority vote,
+and accepts only address $33. [reviewed]
+
+## 1C54 IsoState04_Wait
+ISO state 4: pause before the reply. [reviewed]
+
+## 1C5D IsoState05_SendSync55
+ISO state 5: sets the SCI to 10400 baud and sends the sync byte $55. [reviewed]
+
+## 1C8B IsoState06_Wait
+ISO state 6: pause. [reviewed]
+
+## 1C94 IsoState07_SendKey08
+ISO state 7: sends the first key byte $08. [reviewed]
+
+## 1CA8 IsoState08_Wait
+ISO state 8: pause. [reviewed]
+
+## 1CB1 IsoState09_SendKey08
+ISO state 9: sends the second key byte $08. [reviewed]
+
+## 1CC5 IsoState10_WaitKeyReply
+ISO state 10: drops the echo of the ECU's own byte and waits. [reviewed]
+
+## 1CD9 IsoState11_CheckKeyReply
+ISO state 11: expects the inverted second key byte ($F7) from the tester. Any other byte or a
+timeout returns to state 0. [reviewed]
+
+## 1D06 IsoState12_Wait
+ISO state 12: pause. [reviewed]
+
+## 1D0F IsoState13_SendAddressCC
+ISO state 13: sends the inverted address $CC. The connection is now open. [reviewed]
+
+## 1D24 IsoState14_Listen
+ISO state 14: idle. Leaves when the session timer IsoSessionTimer runs out or a byte arrives.
+[reviewed]
+
+## 1D38 IsoState15_FirstByte
+ISO state 15: checks the first byte of a request. [reviewed]
+
+## 1D66 IsoState16_ReceiveRequest
+ISO state 16: collects the request up to the gap that ends it, then calls IsoValidateRequest.
+[reviewed]
+
+## 1DC3 IsoState17_SendResponse
+ISO state 17: sends the reply bytes from IsoTxPtr_HB to IsoTxEndPtr_HB, one per tick slot, and drops
+the echo. [reviewed]
+
+## 1E0E UpdateIsoSessionTimer_SM
+Counts the ISO session timer. When it runs out (about 4.9 s without a request) the session is
+closed. [reviewed]
+
+## 1F17 IsoFinishResponse
+Finishes an ISO reply: X points behind the last data byte. Adds the bytes from IsoReqHeader1 on,
+stores the sum as the checksum and sets the transmit pointers. The code after it handles the request
+services. [reviewed]
+
+## 2364 ObdFfPid02_StoredCode
+Freeze frame PID $02: the code that stored the frame. Uses the stored fault index to read the P-code
+word from the descriptor table at $D4E3. [reviewed]
+
+## 2395 ObdFfPid03_FuelSystem
+Freeze frame PID $03: stored fuel system status. [reviewed]
+
+## 23A6 ObdFfPid04_Load
+Freeze frame PID $04: stored calculated load. [reviewed]
+
+## 23B2 ObdFfPid05_Coolant
+Freeze frame PID $05: stored coolant temperature, minus $58, not below zero. [reviewed]
+
+## 23C3 ObdFfPid06_ShortTermTrim
+Freeze frame PID $06: stored short-term trim, rescaled to the J1979 format. [reviewed]
+
+## 23D6 ObdFfPid07_LongTermTrim
+Freeze frame PID $07: stored long-term trim, rescaled to the J1979 format. [reviewed]
+
+## 23E9 ObdFfPid0B_Map
+Freeze frame PID $0B: stored MAP times $69/256 (kPa). [reviewed]
+
+## 23FA ObdFfPid0C_Rpm
+Freeze frame PID $0C: stored engine speed divided by two. [reviewed]
+
+## 2408 ObdFfPid0D_Speed
+Freeze frame PID $0D: stored vehicle speed, scaled to km/h with factor $CE/256. [reviewed]
+
+## 2480 UpdateAcCoolantBand_SM
+A/C control: coolant temperature band for the compressor, with hysteresis LC8A5-LC8AA, kept in
+CoolingDemandFlags bits 6-7. [reviewed]
+
+## 24E4 UpdateAcPressureBand_SM
+A/C control: refrigerant pressure band with hysteresis LC8AB-LC8B0, kept in CoolingDemandFlags bits
+4-5. Only with CONFIG2 bit 6 (pressure sensor fitted). [reviewed]
+
+## 253D AcState0_4_WaitLoadReleased
+A/C states 0 and 4: the clutch stays on until the idle control has released the A/C load step
+(AisLoadFlagsApplied bit 5), then the next state. [reviewed]
+
+## 254B AcState1_ClutchOff
+A/C state 1: clutch off. Starts the minimum off time AcMinOffTimer from LC8C0. [reviewed]
+
+## 2557 AcState2_MinimumOffTime
+A/C state 2: waits for the minimum off time. [reviewed]
+
+## 2581 AcState3_7_Off
+A/C states 3 and 7: compressor off. Starts it on a request when the engine speed is between LC8BB
+and LC8BD and no cut-out is active. [reviewed]
+
+## 25E5 AcState5_ThrottleCutout
+A/C state 5: clutch off for wide-open-throttle cut-out. Loads AcTimer. [reviewed]
+
+## 25F0 AcState6_ThrottleCutoutHold
+A/C state 6: keeps the clutch off during the wide-open-throttle cut-out. Leaves above vehicle speed
+LC8CC, above engine speed LC8CA, below throttle LC8CB, or when the time is up. [reviewed]
+
+## 2609 AcState6_CutoutTimeout
+Rest of A/C state 6: compares AcTimer with its limits, sets or clears the cut-out bit (AcState bit
+4) and steps to the next state. [reviewed]
+
+## 264E AcState8_WaitLoadAdded
+A/C state 8: waits until the idle control has added the A/C load step, then the next state.
+[reviewed]
+
+## 2665 AcState9_13_ClutchOn
+A/C states 9 and 13: clutch on. Loads the settling time LC8B1 into the countdown (AcState bits 5-7).
+[reviewed]
+
+## 267A AcState10_14_SettleOn
+A/C states 10 and 14: clutch on, waits for the settling time. [reviewed]
+
+## 26B8 AcState11_On_LowDemand
+A/C state 11: compressor running, low fan demand. Checks the reasons to switch off and goes on in
+AcSelectNextState. [reviewed]
+
+## 26ED AcSelectNextState
+A/C: starts the wide-open-throttle cut-out (state 5) when the throttle is above LC8C3 with coolant
+above LC8C2, speed below LC8C4 and rpm below LC8CA. Otherwise switches off without a request, or
+takes the next request from CoolingDemandFlags through the table at $276B. [reviewed]
+
+## 278B AcState12_WaitLoadAdded
+A/C state 12: waits for the added load step before the high fan demand starts. [reviewed]
+
+## 279B AcState15_On_HighDemand
+A/C state 15: compressor running, high fan demand. Same checks as state 11, with the second request
+table. [reviewed]
+
+## 2863 AcRequest_OnLowDemand
+A/C request: go to state 8 (switch on, low fan demand). Sets the A/C load flag for the idle control.
+[reviewed]
+
+## 2876 AcRequest_OnHighDemand
+A/C request: go to state 12 (switch on, high fan demand). [reviewed]
+
+## 2889 AcRequest_Off
+A/C request: go to state 0 (switch off). [reviewed]
+
+## 289C AcRequest_Off4_Unused
+A/C request: go to state 4. No table entry points here. Not reached in B4CC. [reviewed]
+
+## 28AF AcRequest_BackToLowDemand
+A/C request: back from high to low fan demand (state 8). [reviewed]
+
+## 28C2 AcRequest_RaiseToHighDemand
+A/C request: from low to high fan demand (state 12). [reviewed]
+
+## 28D5 UpdateAcTimer_SM
+Counts AcTimer down while the engine runs. At zero sets BitFlags6E bit 2, which releases the A/C
+control after a start. [reviewed]
+
+## 28E9 AcRequest_NoChange
+A/C request: no change. [reviewed]
+
+## 28EA AcStateCountdown_SM
+Counts AcState bits 5-7 down. When they reach zero in state 1, 5, 9 or 13 the state steps by one.
+[reviewed]
+
+## 2903 UpdateAcClutchOnDelay_SM
+Counts AcClutchOnDelay down while the engine speed is in the deceleration window (BitFlags6A bit 1).
+[reviewed]
+
+## 2911 UpdateFanCoolantBand_SM
+Fan control: coolant temperature band with hysteresis LC893-LC898, kept in CoolingDemandFlags bits
+2-3. [reviewed]
+
+## 2976 UpdateFanSpeedBand_SM
+Fan control: vehicle speed band with hysteresis LC899-LC8A0, kept in CoolingDemandFlags bits 0-1.
+[reviewed]
+
+## 2A65 FanState0_16_WaitLoadReleased
+Fan states 0 and 16: waits until the idle control has released the fan load step, then the next
+state. When the engine starts or stops, changes between the two halves of the table (FanState bit
+4). [reviewed]
+
+## 2A96 FanState1_17_Off
+Fan states 1 and 17: both relays off. Loads the settling time LC8A2. [reviewed]
+
+## 2AA3 FanState_Settle
+Fan states 2, 6, 14, 18, 22 and 30: wait for the settling time. [reviewed]
+
+## 2AB2 FanState3_OffStopped
+Fan state 3: fans off, engine stopped. Requests a fan from coolant temperature at key-on. [reviewed]
+
+## 2AEB FanState3_RequestAB
+Tail of fan state 3: requests both relays, or relay A when the car stands and coolant is at or above
+$D2. Not reached in B4CC. [reviewed]
+
+## 2B00 FanState19_OffRunning
+Fan state 19: fans off, engine running. Chooses the next state from coolant, speed, A/C pressure and
+A/C state (CoolingDemandFlags). [reviewed]
+
+## 2B88 FanSelectByDemandFlags
+Jumps through the request table that belongs to the current CoolingDemandFlags value. [reviewed]
+
+## 2BB4 FanState4_20_WaitLoadAdded
+Fan states 4 and 20: waits until the idle control has added the load step for the first fan stage.
+[reviewed]
+
+## 2BCA FanState5_21_RelayA
+Fan states 5 and 21: relay A on. Loads the settling time LC8A1. [reviewed]
+
+## 2BD7 FanState7_RelayA_Stopped
+Fan state 7: relay A on, engine stopped. [reviewed]
+
+## 2C0D FanState23_RelayA_Running
+Fan state 23: relay A on, engine running. Chooses the next state. [reviewed]
+
+## 2CBB FanState9_25_RelayAB
+Fan states 9 and 25: relays A and B on. Loads the settling time LC8A3. [reviewed]
+
+## 2CC8 FanState11_RelayAB_Stopped
+Fan state 11: both relays on, engine stopped. [reviewed]
+
+## 2CE5 FanState27_RelayAB_Running
+Fan state 27: both relays on, engine running. Chooses the next state. [reviewed]
+
+## 2D51 FanState13_29_RelayB
+Fan states 13 and 29: relay B on, relay A off. Loads the settling time LC8A4. [reviewed]
+
+## 2D5E FanState15_RelayB_Stopped
+Fan state 15: relay B on, engine stopped. [reviewed]
+
+## 2D7B FanState31_RelayB_Running
+Fan state 31: relay B on, engine running. Chooses the next state. [reviewed]
+
+## 2DD6 FanState10_26_Settle
+Fan states 10 and 26: wait for the settling time with both relays on. [reviewed]
+
+## 2DF2 FanState_WaitHighLoadAdded
+Fan states 8, 12, 24 and 28: wait until the idle control has added the load step for the second fan
+stage. [reviewed]
+
+## 2E08 FanRelays_Off
+Fan relays: both off (OutputDriverBits bit 3 set, relay B output off). [reviewed]
+
+## 2E0D FanRelays_A
+Fan relays: A on, B off. [reviewed]
+
+## 2E24 FanRelays_AB
+Fan relays: A and B on. [reviewed]
+
+## 2E3B FanRelays_B
+Fan relays: B on, A off. [reviewed]
+
+## 2E49 FanGoTo4_Stopped
+Fan request, engine stopped: go to state 4 (relay A). [reviewed]
+
+## 2E57 FanGoTo8_Stopped
+Fan request, engine stopped: go to state 8 (relays A and B). [reviewed]
+
+## 2E65 FanGoTo12_Stopped
+Fan request, engine stopped: go to state 12 (relay B). [reviewed]
+
+## 2E73 FanGoTo8_StoppedB
+Fan request, engine stopped, from relay B: go to state 8 (relays A and B). [reviewed]
+
+## 2E81 FanGoTo4_StoppedB_Unused
+Fan request, engine stopped, from relay B: go to state 4. Nothing uses it. Not reached in B4CC.
+[reviewed]
+
+## 2E8F FanGoTo0_Stopped
+Fan request, engine stopped: go to state 0 (off). [reviewed]
+
+## 2E9D FanGoTo20_Running
+Fan request, engine running: go to state 20 (relay A). [reviewed]
+
+## 2EAB FanGoTo24_Running
+Fan request, engine running: go to state 24 (relays A and B). [reviewed]
+
+## 2EB9 FanGoTo28_Running
+Fan request, engine running: go to state 28 (relay B). [reviewed]
+
+## 2EC7 FanGoTo24_RunningB
+Fan request, engine running, from relay B: go to state 24 (relays A and B). [reviewed]
+
+## 2ED5 FanGoTo20_RunningB
+Fan request, engine running, from relay B: go to state 20 (relay A). [reviewed]
+
+## 2EE3 FanGoTo16_Running
+Fan request, engine running: go to state 16 (off). [reviewed]
+
+## 2EF1 FanDemand_High
+Highest fan demand: relay B alone when CONFIG2 bit 6 is set (state 28), otherwise both relays (state
+24). [reviewed]
+
+## 2F01 FanDemand_LowIfAc
+Low fan when the A/C runs, otherwise off. [reviewed]
+
+## 2F13 FanDemand_OffUnlessAc
+Fan off unless the A/C state asks for it. [reviewed]
+
+## 2F20 FanStateCountdown_MM
+Counts FanState bits 5-7 down. When they reach zero in a settling state the state steps by one.
+[reviewed]
+
+## 2F39 ControlFan_Return
+Common return of the fan control. [reviewed]
+
+## 2FCD SecAirTest_CheckFuelSteady
+Secondary air test: the test goes on only while no transient fuel, deceleration leaning or
+asynchronous pulse is active and the pulse width rises by less than LCCF4. Otherwise the test moves
+to state 6. Not reached in B4CC. [reviewed]
+
+## 3008 SecAirTest0_Start
+Secondary air test, state 0: start. Not reached in B4CC. [reviewed]
+
+## 300C SecAirTest1_WaitPumpOn
+Secondary air test, state 1: waits until the pump run time SecAirRunTimer is at or below LCCEE, then
+stores the current pulse width. Not reached in B4CC. [reviewed]
+
+## 3025 SecAirTest2_WaitLeanA
+Secondary air test, state 2: the downstream O2 voltage must stay at or below LCCD3 (lean) for LCCDD
+passes. A higher voltage ends the attempt (state 5). Not reached in B4CC. [reviewed]
+
+## 3047 SecAirTest3_WaitPumpOff
+Secondary air test, state 3: waits for the end of the pump run. Not reached in B4CC. [reviewed]
+
+## 3056 SecAirTest4_WaitLeanB
+Secondary air test, state 4, pump off: the downstream O2 voltage must rise above LCCD3 within LCCDD
+passes. Then the monitor has passed, otherwise state 5. Not reached in B4CC. [reviewed]
+
+## 3081 SecAirTest5_Retry
+Secondary air test, state 5: counts a failed attempt and goes to state 6. Not reached in B4CC.
+[reviewed]
+
+## 308A SecAirTest_CheckConditions
+Secondary air test conditions: closed loop, closed throttle, speed up to MPHREF, rpm at least LCCD4,
+no gear engaged, idle feedback active, coolant above CLTEMP. If they fail, the test goes back to
+state 6 and the pump output is switched off. Not reached in B4CC. [reviewed]
+
+## 30DB SecAirTest6_Begin
+Secondary air test, state 6: starts the active test, clears its counters. Not reached in B4CC.
+[reviewed]
+
+## 30F8 SecAirTest7_Delay
+Secondary air test, state 7: delay LCCD5. Not reached in B4CC. [reviewed]
+
+## 3109 SecAirTest8_SetTrim
+Secondary air test, state 8: sets the test value of the fuel trim (DiagCounter_DSO2SensorSigned)
+from the short-term trim minus LCCDF. Not reached in B4CC. [reviewed]
+
+## 3148 SecAirTest9_Delay
+Secondary air test, state 9: delay LCCD7. Not reached in B4CC. [reviewed]
+
+## 3159 SecAirTest10_WaitRich
+Secondary air test, state 10: holds the test trim. When the downstream sensor stays rich (above
+LCCD2) for LCCDB passes the test goes to state 13. When it is not rich it goes to state 11. Not
+reached in B4CC. [reviewed]
+
+## 318E SecAirTest11_NextStep
+Secondary air test, state 11: next, richer trim step. After LCCEF steps the test has failed. Not
+reached in B4CC. [reviewed]
+
+## 31B8 SecAirTest12_HoldRich
+Secondary air test, state 12: waits LCCD7. A rich sensor for LCCF8 passes leads back to state 10, a
+lean one to state 11. Not reached in B4CC. [reviewed]
+
+## 3209 SecAirTest13_PumpOnWaitLean
+Secondary air test, state 13: switches the pump on and expects a lean downstream sensor within LCCD9
+passes. Not reached in B4CC. [reviewed]
+
+## 3241 SecAirTest14_Pass
+Secondary air test, state 14: passed. The code at $3263 is the failed path: after LCCF2 tries the
+monitor counts a fault pass (SecAirFaultPasses). Not reached in B4CC. [reviewed]
+
+## 3501 CountIdleLoadTimes_MM
+Counts the times since the last A/C switch-off (TimeSinceAcOff) and since the last power steering
+load (TimeSincePowerSteeringLoad), both saturating. [reviewed]
+
+## 35CB AisPosition_ScaleAndStore
+Scales the idle valve position in A with the altitude factor BaroAISComp, limits it to AISHLM,
+stores it as DesiredNewAisPosition and clears the load flags. [reviewed]
+
+## 371B AIS_Init00DF
+Loads the delay AisMapFollowDelay before the idle valve follows MAP during deceleration. [reviewed]
+
+## 3725 CalculateAisOpenThrottlePosition
+Idle valve position with the throttle open: 3D table LC690 over speed and rpm, not below the coolant
+(LC64C) and throttle (LC663) values, plus alternator load (LC7A0), A/C (LC6AC) and run time (LC639).
+The closing throttle then finds enough air. [reviewed]
+
+## 37B1 AisOpenThrottle_ScaleAndStore
+Scales the open-throttle position with the altitude factor, limits it to AISHLM and stores it. A
+lower position is reached only one step at a time at the rate DLYOF1. [reviewed]
+
+## 382E AisLoadStep_FanA_On
+AIS load step getter: fan relay A switches on, throttle open (LC773). [reviewed]
+
+## 3832 AisLoadStep_FanAB_On
+AIS load step getter: both fan relays switch on, throttle open (LC775). [reviewed]
+
+## 3836 AisLoadStep_FanB_On
+AIS load step getter: fan relay B switches on, throttle open (LC774). [reviewed]
+
+## 383A AisLoadStep_Zero
+AIS load step getter: zero steps. [reviewed]
+
+## 383C AisLoadStep_BySpeed
+AIS load step getter: value by vehicle speed from table LC6AC, scaled with LC6C0 and altitude.
+[reviewed]
+
+## 3849 MultiplyTempvar1ByA_Pos
+Scales a signed step count with the altitude factor BaroAISComp, limited to +127. [reviewed]
+
+## 3858 AisLoadStep_FanOff_C778
+AIS load step getter: fans switch off, throttle open (LC778). [reviewed]
+
+## 385C AisLoadStep_FanOff_C777
+AIS load step getter: fans switch off, throttle open (LC777). [reviewed]
+
+## 3860 AisLoadStep_FanDown_C776
+AIS load step getter: fan goes from the high to the low stage, throttle open (LC776). [reviewed]
+
+## 39DF CalculateAisPosition1
+Reference MAP for closed-throttle control: the learned idle air value (Timer_DacalCountdown / 4 +
+DANOM) times the crank period, plus the alternator load steps. [reviewed]
+
+## 3A08 IncDecAISACCompensationCounter
+Counts in Counter_AISACCompensation how long the A/C load has been applied (one count per 32 loops).
+Zero while it is off. [reviewed]
+
+## 3A20 IdleAirLearning_ClosedThrottle
+Idle air learning, warm engine at a stable idle: adapts the A/C step AISACCompensation with the
+compressor on, otherwise the learned idle air value Timer_DacalCountdown from MAP, and moves both
+valve position counters step by step towards the calibrated position CALPOS. [reviewed]
+
+## 3AF8 AisZeroPositionGuard
+Idle valve zero guard: with position and target both at zero, every 128 loops it calls the position
+2 steps so that the valve is driven closed again. [reviewed]
+
+## 3B19 UpdateIdleRpmDelta
+Once per cylinder event computes the engine speed change for the idle control: IdleRpmDelta_HB,
+scaled by the crank period, filtered into IdleRpmChangeFiltered_HB. The rest is the proportional,
+integral and derivative calculation of the idle controller. [reviewed]
+
+## 3D95 MultiplyTempvar1ByA_Unsign_C
+Multiplies A by the altitude factor and adds the result, limited to $FF (third copy of the same
+helper). [reviewed]
+
+## 3E22 AisLoadStep_PowerSteeringOn
+AIS load step getter: power steering load on, throttle closed (LC77A). [reviewed]
+
+## 3E26 AisLoadStep_PowerSteeringOff
+AIS load step getter: power steering load off, throttle closed (LC77B). [reviewed]
+
+## 3E2A AisLoadStep_FanA_On_Closed
+AIS load step getter: fan relay A switches on, throttle closed (LC76D). [reviewed]
+
+## 3E2E AisLoadStep_FanAB_On_Closed
+AIS load step getter: both fan relays switch on, throttle closed (LC76F). [reviewed]
+
+## 3E32 AisLoadStep_FanB_On_Closed
+AIS load step getter: fan relay B switches on, throttle closed (LC76E). [reviewed]
+
+## 3E36 AisLoadStep_AcOn
+AIS load step getter: A/C clutch on, throttle closed. Table LC77D over AISACCompensation, with
+altitude correction. [reviewed]
+
+## 3E4E AisLoadStep_AcOff
+AIS load step getter: A/C clutch off, throttle closed. Table LC78C while the compensation is still
+moving, otherwise LC77D, as a negative value. [reviewed]
+
+## 3E74 AisLoadStep_FanOff_C772
+AIS load step getter: fans switch off, throttle closed (LC772). [reviewed]
+
+## 3E78 AisLoadStep_FanOff_C771
+AIS load step getter: fans switch off, throttle closed (LC771). [reviewed]
+
+## 3E7C AisLoadStep_FanDown_C770
+AIS load step getter: fan goes from the high to the low stage, throttle closed (LC770). [reviewed]
+
+## 3E80 AisLoadStep_GearOn
+AIS load step getter: gear engaged, table LC628 over coolant with altitude correction. [reviewed]
+
+## 3E98 AisLoadStep_GearOff
+AIS load step getter: park or neutral, table LC619 over coolant as a negative value. [reviewed]
+
+## 3FC0 CalculateDecelMapReference
+Reference MAP for deceleration with the throttle closed and the car moving: sum of the DACAL term,
+run time (LC7DE), coolant (LC7ED), A/C (LC7CB) and power steering (LC7DA), scaled by the crank
+period, plus rpm, coolant and altitude terms and the alternator load. Not below DCLMIN. Result in
+MAPReferenceValueAIS. [reviewed]
+
+## 4063 CalculateAisPosition2
+Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the accessory
+loads, with rpm table LCBE8. [reviewed]
+
+## 40CA AdjustAisToDecelMapReference
+Deceleration: moves the idle valve so that MAP follows MAPReferenceValueAIS. Works only when no load
+change is pending and AisMapFollowDelay has run out. [reviewed]
+
+## 470D CCD_Return_A
+Empty CCD receive handler. [reviewed]
+
+## 470E CCD_Return_B
+Empty CCD receive handler. [reviewed]
+
+## 470F CCD_Return_C
+Empty CCD receive handler. [reviewed]
+
+## 4727 CCD_Return_D
+Empty CCD receive handler. [reviewed]
+
+## 472F CheckTcmMessages_MM
+Automatic transmission: watches for CCD messages from the transmission controller. When
+TcmMessageTimeout runs out it reports $D7E3 (code 66, P1698) and falls back to default values.
+[reviewed]
+
+## 47A3 CcdTx_ScaleBatteryVolts
+Scales the battery voltage for the CCD message, with the learned BatteryVoltsTrim. [reviewed]
+
+## 4949 O2_ValidSignal_OutsideMiddleRange
+O2 sensor signal outside the middle range: closed loop starts, unless the ECU tests the sensor
+heater circuit at that moment (OutputBits2 bit 0). [reviewed]
+
+## 4953 O2_InvalidSignal_InMiddleRange
+O2 sensor signal inside the middle range before closed loop: delays the start of closed loop with
+the limits O2TLMH and O2TLML and the time O2TIME. [reviewed]
+
+## 4972 O2_StopUsingFeedback
+Open loop: clears the short-term trim and its ramp counter. [reviewed]
+
+## 497C O2_UsingFeedback
+Closed loop. Goes back to open loop when the signal stays in the middle range too long
+(FuelSystemStatus 8). Finds the side of the switching point (separate limits for the O2 response,
+catalyst and secondary air monitors) and decides whether the long-term trim may learn: rpm, MAP and
+coolant limits, no transient fuel and no running monitor. [reviewed]
+
+## 4A95 SwitchOrStayOpenLoop
+Sets FuelSystemStatus: 2 closed loop, 4 open loop because of the driving condition. Counts the
+switches of the downstream and upstream O2 sensors for the catalyst monitor and handles a switch of
+the upstream sensor. [reviewed]
+
+## 4B27 O2HasNotToggled
+The upstream O2 sensor has not switched since the last pass: continues the ramp. [reviewed]
+
+## 4B7B WorkWithPrimaryRamp
+First ramp of the short-term trim: picks the ramp cell by rpm and MAP and steps the trim by the ramp
+value. [reviewed]
+
+## 4C04 WorkWithSecondaryRamp
+Second ramp: larger steps when the sensor stays on one side longer. [reviewed]
+
+## 4C1B O2_FullThrottle
+Second ramp timer not yet expired: no change. [reviewed]
+
+## 4C1F O2_SensorStuckOnOneSideTooLong
+O2 sensor on one side for too long: restarts the ramp timer and takes the step value. [reviewed]
+
+## 4C24 O2StoreFeedbackLimited
+Adds the step to the short-term trim and limits it to O2LIMH and O2LIML. [reviewed]
+
+## 4C34 DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1
+Limit check of the short-term trim for the case without overflow. Then the secondary air and EGR
+monitor limits are applied before the value is stored. [reviewed]
+
+## 4C68 DontUpdateO2FeedbackCount
+Common return without a trim change. [reviewed]
+
+## 4DBE AdaptiveCell_SelectNotIdle
+Selects the adaptive fuel cell when the engine is not at idle: MAP column (limits up to LC4E3 with
+hysteresis DLTMAP) and rpm row (R1 with DLTRPM). On a change of cell restarts the cell timer and the
+cylinder trim phase. The result is PointerIntoAdaptiveMemory. [reviewed]
+
+## 4E5C AMTimer_EngineRunning
+Engine running: counts the timer that holds back closed loop and learning down every 256 loops, once
+coolant is above AMTEMP. [reviewed]
+
+## 507A OutputErrorCodes
+DRB command $10: sends the stored fault list, one byte per call, then $FE and the checksum.
+[reviewed]
+
+## 50A5 OutputErrorBits
+DRB command $11: sends the two faults that are maturing (FaultMaturingSlot0, then
+FaultMaturingSlot1). [reviewed]
+
+## 50B6 SetupHiSpeedDataTransfer
+DRB command $12: answers and switches the SCI to 62500 baud for fast logging. [reviewed]
+
+## 50C8 DRB_Return
+DRB command without function. [reviewed]
+
+## 50C9 SetupATM
+DRB command $13: starts actuator test number n (parameter up to $40). Only with a stopped engine.
+Test numbers without an output are answered with zero. [reviewed]
+
+## 50F7 ATM_SerialOut
+Actuator test number without an output: clears the test number and answers zero. [reviewed]
+
+## 50FD SendDiagnosticDataToSCI
+DRB command $14: sends one live data value by ID. IDs below $40 come from the pointer table at
+$4F39, IDs from $40 on from the handler table at $4FC5. ID $10 also starts the minimum idle air mode
+(BitFlags6B bit 4), only with a closed throttle and no gear engaged. [reviewed]
+
+## 511F DrbStream_Stop
+Ends the current DRB command. The code after it looks up a live data ID. [reviewed]
+
+## 5146 SCI_ReadAdcPE0
+Live data $40: starts an A/D conversion of channel PE0 (MAP) and sends the raw result. [reviewed]
+
+## 5157 SCI_Speed
+Live data $41: vehicle speed. [reviewed]
+
+## 5163 SCI_O2SensorVolts
+Live data $42: O2 sensor state, $FF rich, middle value or low value by O2HIGH and O2LOW. [reviewed]
+
+## 5177 SCI_DSO2SensorVolts
+Live data $4A: downstream O2 sensor state, same format. [reviewed]
+
+## 518C SCI_ManifoldVacuum
+Live data $45: manifold vacuum (barometric pressure minus MAP). [reviewed]
+
+## 5193 SCI_TPSOverMin
+Live data $46: throttle above the lowest value of this session. [reviewed]
+
+## 51A1 SCI_Advance
+Live data $47: spark advance. [reviewed]
+
+## 51AD SendECUIDToSCI
+DRB command $15: sends the byte at a 16-bit address. Reading $B600-$B7FF waits until no EEPROM write
+is running. [reviewed]
+
+## 51CC SendConstValues
+DRB command $16: sends a constant from the identification block or the EEPROM. [reviewed]
+
+## 525F SerialOutputZero
+Sends a zero byte on the SCI. [reviewed]
+
+## 5260 SerialOutput1a
+Waits for the SCI transmitter and sends A. [reviewed]
+
+## 5269 ClearErrorCodes
+DRB command $17: clears the fault codes. Refused with a running engine. Needs repeated requests
+before it erases, answers $E0 when done and $FF before that. [reviewed]
+
+## 5293 SwitchTest
+DRB command $1A: sends one of six input or output bytes by number. [reviewed]
+
+## 52A7 SwitchTest1_SwitchInputs
+Switch test 1: SwitchInputs. [reviewed]
+
+## 52AB SwitchTest2_OutputDrivers
+Switch test 2: OutputDriverBits. [reviewed]
+
+## 52AF SwitchTest3_OutputBits2
+Switch test 3: OutputBits2. [reviewed]
+
+## 52B3 SwitchTest4_Port400
+Switch test 4: the port at $0400. [reviewed]
+
+## 52B8 SwitchTest5_CruiseSwitches
+Switch test 6: CruiseSwitchFlags. [reviewed]
+
+## 52BC InitByteModeDownload
+DRB command $1B: switches the SCI handler to code download. [reviewed]
+
+## 52C3 DRB_ResetEMR
+DRB command $1C: queues one EEPROM write (offset, value) in DRBOffsetStored_HB/LB. Answers $E2, or 0
+when a write is pending. [reviewed]
+
+## 52DF DRB_UseRAMForSpecialProgramRoutine
+DRB command $1D: writes a byte into RAM at $0000 plus offset. [reviewed]
+
+## 52E4 DRB_UseRAM2ForSpecialProgramRoutine
+DRB command $1E: writes a byte into RAM at $0438 plus offset. [reviewed]
+
+## 52E9 DRB_WriteProgramBuffer
+DRB command $1F: writes a byte of a RAM program into DrbRamBuffer. The first byte of a new block is
+set to $FF first. [reviewed]
+
+## 5312 DRB_RunProgramBuffer
+DRB command $20: checks length and sum of the RAM program in DrbRamBuffer (the last byte must be
+$39, RTS) and starts it. [reviewed]
+
+## 535C DRB_SetTimingMode
+DRB command $21: parameter 0 ends and any other value starts the basic timing mode (BitFlags6B bit
+5). Answers 1 accepted, 2 throttle open, 3 gear engaged. [reviewed]
+
+## 537E DRB_SendWordValue
+DRB command $22: sends a 16-bit value, high byte then low byte: 1 engine speed, 2 injector pulse
+width, 3 target idle speed. [reviewed]
+
+## 53AB DRB_ResetLearnedValues
+DRB command $23, engine stopped only: 1 clears the fault codes, 2 clears the adaptive fuel cells and
+cylinder trims, 3 resets the idle valve position counter, 4 resets the lowest throttle value to
+MTHRMX, $0B clears the learned camshaft offset in EEPROM ($B61D). Answers $F0 when done, 2 when an
+EEPROM write is running, 1 for an unknown number. [reviewed]
+
+## 54E4 DRB_OverrideOutput
+DRB command with output override: parameter 1 selects the output (1 purge, 3 secondary air, 4 EGR),
+parameter 2 the state (0 normal, 1 on, 2 off). A timer ends the override. [reviewed]
+
+## 5519 DrbOverrideTimeout_MM
+Counts DrbOverrideTimer. After $AE steps without a new command the output override ends. [reviewed]
+
+## 554F ATM_FanRelay
+Actuator test 8: radiator fan relay A on and off. [reviewed]
+
+## 555A ATM_FanRelayA_Only
+Actuator test $2E: radiator fan relay A on and off. [reviewed]
+
+## 5567 ATM_FanRelaysAB
+Actuator test $2F: both radiator fan relays on and off. [reviewed]
+
+## 5580 ATM_PTUIndicator
+Actuator tests $0F and $17: torque converter clutch or shift indicator output (OutputBits2 bit 5).
+[reviewed]
+
+## 558B ATM_ASDRelay
+Actuator test $0A: ASD relay on and off, coil outputs forced off. [reviewed]
+
+## 55A0 ATM_AsdRelayOn
+Actuator test $40: ASD relay on without cycling. [reviewed]
+
+## 55A5 ATM_FuelPumpRelay
+Actuator test $33: fuel pump relay on and off, coil outputs forced off. [reviewed]
+
+## 55BA ATM_FuelPumpRelayOn
+Actuator test $1C: fuel pump relay on without cycling. [reviewed]
+
+## 55BF ATM_PurgeSolenoid
+Actuator test $15: purge solenoid (OutputDriverBits bit 5). [reviewed]
+
+## 55CA ATM_EgrSolenoid
+Actuator test $10: EGR solenoid. [reviewed]
+
+## 55D5 ATM_ACClutchRelay
+Actuator test 9: A/C clutch relay. With CONFIG bit 7 the radiator fan runs as well. [reviewed]
+
+## 55EC ATM_SCServoSolenoid
+Actuator test $0C: both speed control solenoids in a vacuum, hold, vent sequence. [reviewed]
+
+## 55FF ATM_SCSolenoid_Bit6
+Actuator test $1A: speed control solenoid on OutputDriverBits bit 6. [reviewed]
+
+## 560C ATM_SCSolenoid_Bit7
+Actuator test $1B: speed control solenoid on OutputDriverBits bit 7. [reviewed]
+
+## 5616 ATM_SetOutputBits_PIA_B
+Stores A in OutputDriverBits. [reviewed]
+
+## 5619 ATM_Nothing
+Actuator test $0B: no function. [reviewed]
+
+## 561A ATM_AllSolenoidsRelays
+Actuator test $14 (and $18): all solenoids and relays together, including the idle valve and the
+alternator field. [reviewed]
+
+## 5653 ATM_GeneratorField
+Actuator test $0D: alternator field on and off ($0400 bit 2 with the latch pulse on $0402 bit 2).
+ASD relay on. [reviewed]
+
+## 5679 ATM_Tachometer
+Actuator test $0E: toggles the tachometer output. [reviewed]
+
+## 5682 ATM_AISMotorOpenClose
+Actuator test 7: idle valve between positions $10 and $70. [reviewed]
+
+## 568D ATM_IgnitionCoil1
+Actuator test 1: ignition coil on OC5, one spark every 128 loops, 7 ms dwell. [reviewed]
+
+## 56AA ATM_IgnitionCoil2
+Actuator test 2: ignition coil on OC3, one spark every 128 loops, 7 ms dwell. [reviewed]
+
+## 56C7 ATM_InjBank1
+Actuator test 4: injector with the pulse register at $0430. [reviewed]
+
+## 56CC ATM_InjBank2
+Actuator test 5: injector with the pulse register at $042C. [reviewed]
+
+## 56D1 ATM_InjBank3
+Actuator test 6: injector with the pulse register at $0428. [reviewed]
+
+## 56D6 ATM_InjBank4
+Actuator test $1D: injector with the pulse register at $0424. The common part writes a 500 us pulse
+every 128 loops. [reviewed]
+
+## 5741 FlashFaultCodes_MM
+Flash codes on the warning lamp at key-on: shows the stored codes as two-digit blink groups, with
+its own state byte. [reviewed]
+
+## 5945 CheckLinkReply_HighByte
+Checks the high byte of the link chip reply, one output bit per loop (table $5861/$5871). Skipped
+during the heater test, below $A2 battery volts and at key-off. [reviewed]
+
+## 597E CheckLinkReply_LowByte
+Checks the low byte of the link chip reply (tables $5881 and $5891). [reviewed]
+
+## 59B9 CheckLinkReply_Bit7
+Link reply check: one output fault on bit 7 of the reply. [reviewed]
+
+## 59C2 CheckLinkReply_Stepper
+Link reply check: idle valve driver, bits 0-3. Needs two readings in a row. [reviewed]
+
+## 59DA CheckLinkReply_FanRelayB
+Link reply check: fan relay B, only with CONFIG2 bit 6. [reviewed]
+
+## 59EA CheckLinkReply_TccSolenoid
+Link reply check: torque converter clutch solenoid. [reviewed]
+
+## 59FD CheckLinkReply_OutputBit7
+Link reply check: output on bit 7 of the low byte. Sets IPL2 storage bit 5. [reviewed]
+
+## 5A0C CheckCompanionChip_Unused
+Companion chip check: when LinkStatusFlags bit 2 is set, reports $D703 (code 53, P0605) and pulses
+$0409 bit 3. Not reached in B4CC. [reviewed]
+
+## 5A86 CheckOutputDriver_AcClutch
+Output driver check: A/C clutch relay. Skipped in the first 10 loops, with the engine stopped, or
+when the pressure switch explains the open circuit. [reviewed]
+
+## 5AB9 CheckOutputDriver_Return
+Output driver check: common return. [reviewed]
+
+## 5ABA CheckOutputDriver_Egr
+Output driver check: EGR solenoid. [reviewed]
+
+## 5AC8 CheckOutputDriver_FuelPumpRelay
+Output driver check: fuel pump relay. [reviewed]
+
+## 5ACF CheckOutputDriver_AsdRelay
+Output driver check: ASD relay. [reviewed]
+
+## 5AD6 CheckOutputDriver_Purge
+Output driver check: purge solenoid. [reviewed]
+
+## 5AE4 CheckOutputDriver_FanRelayA
+Output driver check: radiator fan relay A. The descriptor depends on CONFIG2 bit 5. [reviewed]
+
+## 5BDD StoreFlashCodeInList
+Puts a new flash code at the front of the stored fault list ($001B-$0022), removes an older copy and
+shifts the key-on counters. [reviewed]
+
+## 5C2F ProcessErrorBits_WorkWithData_MM
+Reports the faults that the interrupts left in CrankFaultRequests: for each set bit, takes the
+descriptor from the table at $57F6 and sets the matching flag in IPL1 storage. [reviewed]
+
+## 5C7E SimulateMapReadingFromTps
+Substitute MAP value from throttle and engine speed, used when the MAP sensor has failed. [reviewed]
+
+## 5CA4 CheckForBadMAP
+Returns the default MAP voltage during the first passes after a start while the MAP signal is not
+trusted. [reviewed]
+
+## 5CC0 IncrementBadMAPCounter_MM
+Counts BadMAPCounter up every 16 loops while the engine runs. At the threshold the MAP default is no
+longer needed. [reviewed]
+
+## 5CDD CheckForErrorsAndSetCodes_MM
+Charging fault, voltage too high: battery more than $10 above target reports $D513. [reviewed]
+
+## 5D0E IncrementBatteryVoltsOKCounter_MM
+Counts BatteryVoltsOKCounter while the battery voltage is in the low window. At its limit the charge
+lamp request (SystemStatusFlags bit 0) is set. [reviewed]
+
+## 5D45 CheckIfCheckEngineLightShouldBeOn_MM
+Decides the malfunction lamp: lamp test at key-on, flash code display, the misfire flasher, and the
+stored OBD-II lamp request (ObdStatusFlags bit 7). [reviewed]
+
+## 5DF0 UpdateErrorTimersAndPossiblyClearErrors_MM
+Counts the maturing faults and the fault clear timer every 256 loops. Once per start it counts the
+key-on counters that erase old codes. [reviewed]
+
+## 5E44 CheckVehicleSpeedSensor_MM
+Vehicle speed sensor check (code 15). With a warm engine, a gear engaged, an open throttle and the
+engine speed above the limit from MAP (table LCD94) the car must move. If there is no vehicle speed
+it reports ErrBytes_CODE15 and sets IPL2 storage bit 3. Runs every 32 loops after the first $0B x
+2.75 s. [reviewed]
+
+## 5E95 VerifyOperationOfFuelInjectorDrivers_MM
+Checks the injector drivers after each pulse: reads the driver status, and reports the injector
+named by InjectorFaultIndex. [reviewed]
+
+## 5F3B VerifyOperationOfMapSensor_MM
+MAP sensor checks: no change from barometric pressure while running (code 13), and voltage above
+MAPHIG or below MAPLOW (code 14). [reviewed]
+
+## 5FC3 ResetErrorCodeIfTimerExpired
+Counts FaultClearTimer for the fault number in A. When it runs out the fault flag is cleared.
+[reviewed]
+
+## 5FD7 SELECT_ERROR_BIT_POSITION_ROUT
+Turns the fault number in A into a bit mask and clears that bit in the IPL1 storage byte. [reviewed]
+
+## 600E CheckHighAsdVoltsCondition_SM
+ASD voltage check: a high voltage with the engine running latches VssPulseCheck bit 2. When it
+lasted long enough it clears the pending misfire and fuel system similar-condition records.
+[reviewed]
+
+## 607B DetectHighAsdVolts_SM
+ASD voltage check: reports $D99B when the filtered value moves too much or stays above LCEA4 for
+LCEA5 speed pulses. [reviewed]
+
+## 60DA CheckAnalog0170Limits_SM
+ASD output voltage too low for the battery voltage (tables LCEAA, LCEB8): reports $D98B. [reviewed]
+
+## 6122 CheckAnalog0170Limits2_SM
+ASD output voltage too high for the battery voltage (tables LCEB1, LCEBF): reports $D993. [reviewed]
+
+## 6162 CalculateMaxRPMxMaxMAPFraction_MM
+Calculated load for OBD-II: engine speed relative to REVLMT6 times MAP relative to barometric
+pressure. [reviewed]
+
+## 634F Set_ErrorBits_16_MM
+Coolant did not reach LC474 within LC475 after the start: reports $D8E3 (closed-loop temperature not
+reached). [reviewed]
+
+## 6385 IncrementOrClearDiagFaultCounter_SM
+Idle valve check: with the car standing and a warm engine, an engine speed that stays away from the
+target by more than LE000 counts up to a fault. [reviewed]
+
+## 64EA CheckGeneratorFieldFeedback_SM
+Alternator field output check: toggles the field output, reads it back on $0400 bit 2 and compares
+it with the command. A mismatch reports $D53B (code 41). [reviewed]
+
+## 6555 CheckParkNeutralSwitch_MM
+Park/neutral switch check, first part: counts engine events out of gear and reports $D873.
+[reviewed]
+
+## 6579 IncrementOrClearNormalOpCounter_SM
+Park/neutral switch check: the car drives under load above LCDA9 while the switch still says park.
+After LCDAE passes reports $D873. [reviewed]
+
+## 65CD CheckPowerSteeringSwitch_SM
+Power steering pressure switch check: switch closed while the car drives fast reports $D87B (P0551).
+[reviewed]
+
+## 65FB VerifyOperationOfThermostat_MM
+Thermostat check: coolant stays below TDAGTP after HOTIME of driving, reports code 17. [reviewed]
+
+## 6632 VerifyOperationOfASDRelayAndO2Sensor_MM
+ASD relay check (code 42, no supply sensed) and O2 sensor checks: signal in the middle too long
+(code 21) and shorted high (codes at $D6D3 and $D8D3). [reviewed]
+
+## 676B AltSerialComsRoutine
+Serial link of the development calibration mode, only with LD03E set. Accepts commands that change
+the debug values at $04BF-$04C3. [reviewed]
+
+## 6865 DebugMode_EnterFastSerial
+Development mode: starts the fast serial link. [reviewed]
+
+## 6887 DebugMode_SparkOverride
+Development mode: replaces the spark advance with DebugTemp0 when DebugRAM bit 1 is set. [reviewed]
+
+## 699B ReadPreviousOdometerEntry
+Reads the odometer entry before the one with offset B in the EEPROM ring at $B600 and returns it
+plus one. Not reached in B4CC. [reviewed]
+
+## 69AF EepromWriteStep_MM
+Writes one byte to the internal EEPROM. The request is in DRBOffsetStored_HB (offset from $B600) and
+DRBOffsetStored_LB (value) with BitFlags72 bit 0. Every second loop does one step: erase, program or
+compare. Holds key-off until the write is finished. A write that does not stay reports $D66B.
+[reviewed]
+
+## 6B0A EGR_ResetEGRVars
+EGR monitor: starts a test, copies the filtered trim. Not reached in B4CC. [reviewed]
+
+## 6B1D EgrMon_Accumulate
+EGR monitor: accumulates MAP, throttle, rpm and trim limits during the test and decides pass or fail
+at the end. Not reached in B4CC. [reviewed]
+
+## 6B91 EgrMon_FailedPass
+EGR monitor: counts a failed test. After LCB5B failures the monitor has failed. Not reached in B4CC.
+[reviewed]
+
+## 6BC3 ByteModeDownload_SM
+Code download, SCI handler: a five-byte key sequence ($F8 $F9 $FB ...) opens the block and byte
+modes. [reviewed]
+
+## 6C36 DownloadHandler_Start
+Code download, byte mode: collects the address and data bytes. Values above $B800 go to the external
+flash, others to RAM. Not reached in B4CC. [reviewed]
+
+## 6CC4 ExternalFlashWriteByte
+Flash byte program sequence ($D555/$AAAA unlock, $A0) that is copied to RAM and run there. The code
+after it is the block transfer. [reviewed]
+
+## 6D56 Download_ResetState
+Code download: clears the state and leaves download mode. [reviewed]
+
+## 6D5C EchoSerialData
+Echoes the received SCI byte. [reviewed]
+
+## 6D66 Download_CheckAddress
+Code download: checks the address. Refuses $B600-$B7FF and addresses below $1200. [reviewed]
+
+## 6DB7 TransFuel_CalculateIncreasingMAPTransientFuel
+Transient fuel, MAP rising: enrichment from the MAP change above MAPTRG times the coolant factor
+LC307. [reviewed]
+
+## 6DD8 TransFuel_CalculateDecreasingMAPTransientFuel
+Transient fuel, MAP falling: lean-out factor for deceleration by coolant (LC328). Then the filtered
+MAP is moved towards the current value. [reviewed]
+
+## 6E59 TransFuel_IncludeTPSTransients
+Transient fuel, throttle opening: adds the throttle change above POSTRG times the coolant factor
+LC2F5. The larger of both parts is used. [reviewed]
+
+## 6E9F TransFuel_CalculateDecreasingTPSTransientFuel
+Transient fuel, throttle closing: lean-out factor by coolant (LC316) with hysteresis. [reviewed]
+
+## 6ED8 TransFuel_ClearLeanOutFactor
+Transient fuel: no throttle lean-out. [reviewed]
+
+## 6ED9 TransFuel_StoreLeanOutFactor
+Transient fuel: combines the MAP and throttle lean-out factors, updates the throttle average, stores
+the pulse width and calculates the extra fuel for idle valve moves. [reviewed]
+
+## 7038 ThrottleFlooredWhileStarting_UnloadFuel
+Clear flood: full throttle while cranking gives no fuel. [reviewed]
+
+## 7069 Cutout_SpeedIsBelow128Mph
+Fuel cut: overboost, engine speed and vehicle speed limits. BitFlags69 bit 2 means fuel is cut.
+[reviewed]
+
+## 7092 ShutOffEngineForThisRotation
+Fuel cut: cuts the fuel for this pass. [reviewed]
+
+## 709C Cutout_BeginOverboostTimerCountdown
+Overboost: MAP below barometric pressure plus MPSHFT, reloads the delay TRNTIM. [reviewed]
+
+## 70B6 Cutout_SetOBCodeAndShutdown
+Overboost lasted too long: reports $D51B (code 45) and cuts the fuel. [reviewed]
+
+## 70D0 Cutout_CheckRevLimiters
+Engine speed limit: chooses the limit from the fault state, throttle and MAP (REVLMT2, REVLMT4,
+REVLMT6). [reviewed]
+
+## 70F0 Cutout_ThrottleSensorOK
+Engine speed limit with a good throttle signal: above about 75% of barometric pressure REVLMT4
+applies, otherwise REVLMT6. [reviewed]
+
+## 7101 Cutout_CheckRevLimitingValues
+Engine speed and vehicle speed limit check, above SPDRPM also SPDLMH. [reviewed]
+
+## 7128 Cutout_CheckMPHLimitingValues
+Deceleration fuel cut: needs rpm above DFRPM2, speed above DFS20M, warm engine, run time, low MAP
+and no sensor fault. [reviewed]
+
+## 7165 Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn
+Fuel is cut: decides when it comes back, with lower limits than for the cut. [reviewed]
+
+## 71BF Cutout_TurnFuelBackOn
+Fuel comes back. [reviewed]
+
+## 71CB Cutout_BeginOverboostTimerCountdownAgain
+Overboost while fuel is cut: reloads the delay. [reviewed]
+
+## 71EC Cutout_DetermineLimpModeCutoutRPM
+Fuel is cut by a limiter: comes back when engine speed and vehicle speed are below the lower limits
+(REVLMT1, 3, 5, SPDLML). [reviewed]
+
+## 743E PTESaveFractionToThrottleFactor
+Part throttle enrichment: takes B as the enrichment factor. [reviewed]
+
+## 743F PTEStoreThorttleFactor
+Stores the enrichment factor and clears a lean short-term trim while it is active. [reviewed]
+
+## 744A PTELookupLatency
+Injector dead time from battery voltage (LBEA5). Then chooses the injection timing code
+(InjTimingCode_Next) from coolant, rpm band and MAP band, with hysteresis, table LBD91. The rest of
+the routine sums the fuel factors. [reviewed]
+
+## 783B ColdStartTempCompensation
+Adds a table value (LBE8A over A) to the coolant temperature, limited to RUNLMT. Nothing calls it.
+[reviewed]
+
+## 7870 THROTTLE_PRESSED1
+Throttle open: no DRB set-up enrichment. [reviewed]
+
+## 7871 LOAD_FUELENRICHVAR
+Stores the enrichment of the DRB set-up modes and clears the short-term trim. [reviewed]
+
+## 7886 HotHighRpmTimer_Update
+Hot engine timer: counts HotHighRpmTime_HB up while coolant is above LC0B5 and rpm above LC0B6, and
+down again after the hold time LC0B9. Above LC0B7 full-throttle fuel gets an extra amount.
+[reviewed]
+
+## 8059 CheckCamCrankAlignment_SM
+Compares the camshaft sensor with the crankshaft: measures the angle of the cam edge, learns the
+offset in EEPROM ($B61D) and reports P1390 (timing belt skipped), P1391, P0340 or P0335. Runs in a
+sub-loop. [reviewed]
+
+## 82D5 CrankFuel_ToCommonEnd
+Crank interrupt, coil part: the engine turns too slowly for scheduling, jumps to the common end. Not
+reached in B4CC. [reviewed]
+
+## 8B35 LOAD_MAX_INJ_PULSEWIDTH
+Limits the injector pulse width to the maximum. [reviewed]
+
+## 8B48 TransitionFromStartToRunComplete
+End of the change from starting fuel to running fuel. [reviewed]
+
+## 8D1F CylinderCutPattern
+Fuel return after a cut: gives the cylinder pattern (table LC55F) from the rpm error and
+FuelReturnEvents, so that the cylinders come back one after another. [reviewed]
+
+## 9F8E FindCyl1Trim
+Cylinder trim 1: compares the learned trim with its cell and sets the limit flag. Not reached in
+B4CC. [reviewed]
+
+## 9FB3 FindCyl3Trim
+Cylinder trim 3: compares the learned trim with its cell and sets the limit flag. Not reached in
+B4CC. [reviewed]
+
+## 9FDB IncludeCylTrimWithAdaptiveCells
+Key-on: combines the cylinder trims with the adaptive cells, limits the cells, and prepares the trim
+ramp for a cold engine (CylTrimRampA/B, LC4F6-LC4F8). [reviewed]
+
+## A0D0 LimitAdaptiveCell
+Limits one adaptive cell (index B) to at most A. [reviewed]
+
+## A0DB CalculatePurgeFlowFactors
+Purge: air flow index from pulse width and rpm (PurgeAirFlow), base duty from LC8F4 and a vacuum
+factor from LC907. Not reached in B4CC. [reviewed]
+
+## A2D3 EvapMon_Abort
+Purge flow monitor: conditions lost, ends the test without a result. Not reached in B4CC. [reviewed]
+
+## A302 EvapMon_FailedPass
+Purge flow monitor: no reaction to full purge duty. After LCD49 tests in a row the monitor has
+failed. Not reached in B4CC. [reviewed]
+
+## A61C FuelSysLean_FailedPass
+Fuel system monitor, lean: counts a failed test, saves the engine conditions and sets the fault
+bits. Not reached in B4CC. [reviewed]
+
+## A685 PTU_Main
+Torque converter lock-up: remembers MAP for the change check. [reviewed]
+
+## A696 PTU_CheckThrottleForLock
+Lock-up: needs an open throttle, warm engine, gear engaged and a minimum speed. [reviewed]
+
+## A6C2 PTU_CheckMAPThresholdsForLock
+Lock-up: a fast MAP drop or rise releases the clutch. [reviewed]
+
+## A6EB PTU_SetPTUBits
+Lock-up released (OutputBits2 bit 5 set). [reviewed]
+
+## A728 PTU_LookupPTUParam
+Lock-up: loads the hold counter by vehicle speed (PTUCNL or PTUCNH). [reviewed]
+
+## A73C LookupTableFromVehSpdAndCompareToTPS
+Lock-up: compares the throttle with a table over vehicle speed. [reviewed]
+
+## A86C STORE_SPARK_ADV
+Stores the idle spark advance. [reviewed]
+
+## A870 SparkAdvance_BadO2
+Idle spark: no correction from the O2 trim. [reviewed]
+
+## A89E ClearKnockVoltsAvgCounter
+No spark correction from the engine speed change. [reviewed]
+
+## A97A CheckForOtherRetardFactors
+Spark: retard for a fast throttle opening when the knock learning is at zero (limits MAPLM1, RPMRT1,
+TPSLM1, table LBC18). [reviewed]
+
+## A9B2 CheckForTPSRetard_NoAR
+Spark: the same retard when knock retard has been learned (limits MAPLM2, RPMRT2, TPSLM2, table
+LBC27). [reviewed]
+
+## A9E0 StoreRetardValue
+Stores the sum of the retard terms. [reviewed]
+
+## A9E2 CheckRetardFromSpeed
+Spark: retard at high load over vehicle speed (table LBD6A, only above MAP RTSPMP). Subtracts all
+retard terms. [reviewed]
+
+## AA15 CheckConditionsForDeltaRPMRetard
+Spark: smooths driveline shocks. A fast rise of engine speed for the current gear (SpeedToRpmRatio)
+starts a retard that depends on rpm, MAP and coolant, and then fades out. [reviewed]
+
+## AB68 StoreKnockVoltsAvgCounter
+Adds the engine speed correction and, at idle, the rest of the idle valve step (IdleStepResidue) to
+the spark advance. [reviewed]
+
+## AB82 CheckAndSetMinSparkAdvance
+Limits the spark advance and stores it in CalculatedSparkAdvance. [reviewed]
+
+## ABC5 CalculateSparkScatter
+Idle spark control: spark correction from the rpm error, one table for each sign and gear state.
+[reviewed]
+
+## ACBD CoilDwellDecay_SM
+Lets the dwell time of one coil fall by 2 counts per pass, alternating between CoilDwellTime_A and
+CoilDwellTime_B. [reviewed]
+
+## AFF0 ReadVssPin
+Reads the vehicle speed sensor pin and compares it with the selected edge. [reviewed]
+
+## B12E DetermineNumberOfOverflowsBetweenSpeedoPulses_MM
+Counts timer half-overflows between vehicle speed pulses. The result limits a speed value when the
+car stops. [reviewed]
+
+## B14A ControlCruiseServo1_MM
+Counts the idle feedback delay down. Then chooses between the rolling idle states by vehicle speed:
+MPHREF for the automatic, AISMPH and RPMDLT for the manual gearbox. [reviewed]
+
+## B290 ControlSecondaryAir_MM
+Secondary air pump output (OutputDriverBits bit 5): windows for coolant, MAP and rpm with hysteresis
+(LCAB6-LCAC5), run time from LCABB, LCABC or LCABD. The DRB can override it. [reviewed]
+
+## E2B7 UpdateBatteryAndAmbientTemp_SM
+Battery temperature and ambient temperature: range checks (code 44 at $D71B), conversion with table
+TMPAMB, steps of at most $10 per pass. [reviewed]
+
+## E432 StoreCoolantTempValue
+Stores the filtered coolant temperature. [reviewed]
+
+## E4F4 StoreChargeTempValue
+Stores the filtered charge temperature. [reviewed]
+
+## E52C CheckThrottle_BadTpsSignal
+Throttle sensor out of range: reports code 24 (high or low). [reviewed]
+
+## E53C CheckThrottle_ErrorAlreadyFlagged
+Throttle sensor failed: substitute value from MAP and barometric pressure. [reviewed]
+
+## E580 CheckThrottle_AtFullThrottle
+Wide open throttle flag. Then the lowest throttle value of the session is set at start and slowly
+corrected. [reviewed]
+
+## E627 CheckThrottle_AtIdle
+Throttle just closed: loads the idle feedback delay. [reviewed]
+
+## E64D CheckThrottle_VehicleSpeedStillAboveDecelIdle
+Throttle closed with the car still moving: longer feedback delay. Then the self-calibration of the
+lowest throttle value while the brake is applied. [reviewed]
+
+## E68E UpdateGearSwitch_MM
+Gear switch of the automatic transmission: SwitchInputs bit 5 set means a gear is engaged
+(BitFlags_GearSwitches bit 3). After a change it waits for the transmission controller to report the
+gear or for a coolant-dependent time (LC5EC, LC5FB) and starts the timers for idle and spark. Manual
+gearbox (CONFIG bit 5 clear): the flag stays clear. [reviewed]
+
+## E72A GearSwitch_UpdateHoldTimer
+Loads GearChangeHoldTimer and sets BitFlags67 bit 1 when the input at $040E bit 0 is low. Not
+reached in B4CC. [reviewed]
+
+## E74F DebounceAcAndPowerSteeringSwitches_SM
+Debounces the A/C request switch ($0409 bit 2, polarity by CONFIG2 bit 5), the pressure cut-out with
+hysteresis LC8E1-LC8E4, and the power steering pressure switch (SwitchInputs bit 7, limit LCDB0).
+[reviewed]
+
+## EA9C TestAToXPlus3
+Table helper for monitor conditions: tests the bits of A in the condition record. Not reached in
+B4CC. [reviewed]
+
+## EA9F ToggleBitsAbyXPlus3
+Table helper: takes the masked bits that are not set. Not reached in B4CC. [reviewed]
+
+## EAA4 SetAllLessThanXPlus3
+Table helper: true when A is not above the limit in the record. Not reached in B4CC. [reviewed]
+
+## EAAF SetAllGrtrThanXPlus3
+Table helper: true when A is not below the limit in the record. Not reached in B4CC. [reviewed]
+
+## EC18 ObdCountGoodTrip
+OBD-II: counts a trip without a new emission fault. Three such trips switch the lamp off. Not
+reached in B4CC. [reviewed]
+
+## EC31 ObdClearGoodTrips
+OBD-II: clears the count of good trips. [reviewed]
+
+## EC3B ObdMisfireSelectCode
+OBD-II misfire: chooses the code for one cylinder or for several cylinders (P0300) from
+MisfireCylConfirmed. Not reached in B4CC. [reviewed]
+
+## ECBC EraseErorrCodes
+Clears the stored codes and the freeze frame. Not reached in B4CC. [reviewed]
+
+## ED1B ClearXtoXPlus3
+Clears three bytes of a similar-conditions record. [reviewed]
+
+## EEB9 ObdTestTripResult
+OBD-II: carry set when the monitor of the record in Y has finished with the result that the lamp
+logic needs. Not reached in B4CC. [reviewed]
+
+## F05E ControlCruiseServo0_MM
+Cruise control switches: chooses the voltage table for the switch ladder by CONFIG2, needs four
+equal readings and jumps to the switch handler. [reviewed]
+
+## F0B0 CruiseSwitch_Off
+Cruise switch: control switched off. [reviewed]
+
+## F0B8 CruiseSwitch_Released
+Cruise switch: nothing pressed. [reviewed]
+
+## F0C1 CruiseSwitch_Bit2
+Cruise switch: sets CruiseSwitchFlags bits 1 and 2 (resume and accelerate). [reviewed]
+
+## F0CD CruiseSwitch_Cancel
+Cruise switch: cancel. Sets CruiseSwitchFlags bits 1 and 3. [reviewed]
+
+## F0D9 CruiseSwitch_OnOffButton
+Cruise switch: on/off button, changes the state at each press. [reviewed]
+
+## F101 CruiseSwitch_NoButton
+Cruise switch: no button. Then the main cruise control: SpeedToRpmRatio, the reasons to switch off
+(Counter_Cruise_1 holds the reason), driver faults, set, resume, coast and accelerate. [reviewed]
+
+## F62E CruiseScaleSaturate
+Cruise control: doubles a signed value with saturation. [reviewed]
+
+## F7AB CruiseErrorToDuty
+Cruise control: servo duty from the speed error and its change (two table look-ups). Then the vacuum
+and vent solenoid outputs. [reviewed]
+
+## F851 CruiseInitialDuty
+Cruise control: starting duty from the set speed (LCA0E), engine vacuum (LCA1D) and the learned
+offsets at $002A and $002B. [reviewed]
+
+## F8DD FactoryBreakInMode_MM
+Factory mode of a new controller: counts starts in EEPROM ($B613), leaves the mode after 7 starts or
+$5D passes with the A/C running, and writes the end marks through the EEPROM writer. Also reads the
+battery voltage trim from $B7E0/$B7E1. [reviewed]
+
+## F991 ResetAverageValues_MM
+With a stopped engine recalculates the engine speed from the time since the last cam pulse. For the
+misfire monitor updates the crank wheel correction factors RpmScaleA and RpmScaleB. [reviewed]
+
+## FA87 CalculateVehicleSpeedOrEngineRpms
+16-bit division helper: (constant in D:X) divided by the period at Y, limited to $FFFF. Gives engine
+speed or vehicle speed from a period. [reviewed]
+
+## FAF4 DetermineNumberOfOverflowsBetweenCamSensorPulses_MM
+Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCamPulses). [reviewed]
+
+## FBFA Lookup5ByteTable_Enter
+Second entry of Lookup5ByteTable. Not reached in B4CC. [reviewed]
+
+## FC3B FilterTPSbyB
+First order filter for a 16-bit value at X with weight B. Not reached in B4CC. [reviewed]
+
+## FC95 JumpTo_VarRevLimit_Return
+Variable engine speed limit: no change. Not reached in B4CC. [reviewed]
+
+## FC98 JumpTo_VarRevLimitOnNow
+Variable engine speed limit: throttle sensor failed, use the fixed limits. Not reached in B4CC.
+[reviewed]
+
+## FC9E TPSandMAP_OK
+Variable engine speed limit: chooses the base limit from MAP and throttle. Not reached in B4CC.
+[reviewed]
+
+## FCC7 StoreVariableRevLimit
+Variable engine speed limit: MAP limit from rpm and throttle with coolant, alternator, A/C and power
+steering terms. MAP above it for LCE76 passes means that the throttle is stuck or mis-read: limits
+the engine speed and reports $D96B. Not reached in B4CC. [reviewed]
+
+## FD84 TurnOffVariableRevLimit
+Variable engine speed limit ends, counters cleared. Not reached in B4CC. [reviewed]
+
+## FD95 TurnOnVariableRevLimitNow
+Variable engine speed limit with a failed throttle sensor: limit by vehicle speed (table LCDC0). Not
+reached in B4CC. [reviewed]
+
+## FDD4 TurnOffVariableRevLimit2
+Variable engine speed limit off ($FF). Not reached in B4CC. [reviewed]
+
+## FDD9 VarRevLimit_Return
+Common return. Not reached in B4CC. [reviewed]

@@ -61,6 +61,10 @@ L1262:
 
 ;---------------------------------------------------------------------------------------------------
 ; LinkSendInitFrame  ($1265)
+;
+; Sends the start-up configuration frame to the companion link chip. Runs as a step machine
+; (LinkInitStep, LinkInitReplyStep) from the TOC1 interrupt until the chip has answered.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 LinkSendInitFrame:
         staa    >LinkInitReplyStep

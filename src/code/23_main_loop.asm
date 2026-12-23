@@ -100,23 +100,23 @@ MainSubLoop:
         sei
         ldd     >TCNT
         std     <Temp0
-        jsr     >DetermineNumberOfOverflowsBetweenCamSensorPulses_MM
+        jsr     >DetermineNumberOfOverflowsBetweenCamSensorPulses_MM ; Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCamPulses).
         ldd     <Temp0
-        jsr     >DetermineNumberOfOverflowsBetweenSpeedoPulses_MM
+        jsr     >DetermineNumberOfOverflowsBetweenSpeedoPulses_MM ; Counts timer half-overflows between vehicle speed pulses.
         cli
         jsr     >A2DAndStoreBatteryVolts_MM          ; Battery voltage A/D.
         jsr     >A2DAndStoreTPS_and_CruiseVolts_MM   ; A/D of TPS and the cruise switches, plus multiplexer input 01.
-        jsr     >FactoryBreakInMode_MM
-        jsr     >EepromWriteStep_MM
+        jsr     >FactoryBreakInMode_MM               ; Factory mode of a new controller: counts starts in EEPROM ($B613), leaves the mode after 7
+        jsr     >EepromWriteStep_MM                  ; Writes one byte to the internal EEPROM.
         jsr     >CheckThrottleRoutine_MM             ; Throttle position processing: minimum-throttle learning (MINTHR), idle / WOT detection, TP
         jsr     >HandleBaroReadRequirement_MM        ; Barometric pressure: key-on reading and slow tracking while running.
         jsr     >CalculateInjectorPulsewidthForStarting_MM ; Cranking fuel: pulse width from coolant temperature, engine position pulses, RPM and baro.
-        jsr     >UpdateGearSwitch_MM
-        jsr     >ResetAverageValues_MM
+        jsr     >UpdateGearSwitch_MM                 ; Gear switch of the automatic transmission: SwitchInputs bit 5 set means a gear is engaged
+        jsr     >ResetAverageValues_MM               ; With a stopped engine recalculates the engine speed from the time since the last cam pulse
         jsr     >RescaleEngineRPM_MM                 ; Converts engine RPM to the 3D-table column coordinate RPMRescaledfor3D.
-        jsr     >IncrementBadMAPCounter_MM
-        jsr     >ControlCruiseServo0_MM
-        jsr     >ControlCruiseServo1_MM
+        jsr     >IncrementBadMAPCounter_MM           ; Counts BadMAPCounter up every 16 loops while the engine runs.
+        jsr     >ControlCruiseServo0_MM              ; Cruise control switches: chooses the voltage table for the switch ladder by CONFIG2, needs
+        jsr     >ControlCruiseServo1_MM              ; Counts the idle feedback delay down.
         jsr     >ControlAirConditioning_MM           ; A/C compressor clutch relay control, including cut-out at wide open throttle.
         jsr     >ControlFan_MM                       ; Radiator fan relay control from coolant temperature, vehicle speed and A/C state.
         jsr     >CalculateTargetIdleSpeed_MM         ; Target idle speed.
@@ -137,23 +137,23 @@ MainSubLoop:
         jsr     >CalculateSumOfAllFuelModifiers_MM   ; Product of all slow fuel corrections, stored in SumOfFuelModifiers.
         jsr     >CalculateKnockRetard_MM             ; Knock detection: compares the knock sample with the background average (main loop).
         jsr     >GetControlFeedback_DetermineIfShutdownRequired_MM ; Key-off shutdown sequence.
-        jsr     >CheckForErrorsAndSetCodes_MM
-        jsr     >VerifyOperationOfBatteryVoltage_MM
-        jsr     >DetectAlternatorFault_MM
-        jsr     >VerifyOperationOfASDRelayAndO2Sensor_MM
-        jsr     >VerifyOperationOfFuelInjectorDrivers_MM
-        jsr     >VerifyOperationOfMapSensor_MM
-        jsr     >VerifyOperationOfThermostat_MM
+        jsr     >CheckForErrorsAndSetCodes_MM        ; Charging fault, voltage too high: battery more than $10 above target reports $D513.
+        jsr     >VerifyOperationOfBatteryVoltage_MM  ; Battery charging check, entry.
+        jsr     >CheckVehicleSpeedSensor_MM          ; Vehicle speed sensor check (code 15).
+        jsr     >VerifyOperationOfASDRelayAndO2Sensor_MM ; ASD relay check (code 42, no supply sensed) and O2 sensor checks: signal in the middle too
+        jsr     >VerifyOperationOfFuelInjectorDrivers_MM ; Checks the injector drivers after each pulse: reads the driver status, and reports the inj
+        jsr     >VerifyOperationOfMapSensor_MM       ; MAP sensor checks: no change from barometric pressure while running (code 13), and voltage
+        jsr     >VerifyOperationOfThermostat_MM      ; Thermostat check: coolant stays below TDAGTP after HOTIME of driving, reports code 17.
         sei
         ldd     #$AAA5
         std     <RetainedRamSum_HB
         cli
-        jsr     >DetermineTargetBatteryVoltage_MM
+        jsr     >DetermineTargetBatteryVoltage_MM    ; Target charging voltage from battery temperature (table LE00E), corrected by the learned B
         jsr     >ControlPTU_MM                       ; Torque converter lock-up (part-throttle unlock, PTU) control for automatic transmissions.
         jsr     >ExhGasRecirc_MM                     ; EGR solenoid control: enables EGR within RPM, MAP, coolant and time windows.
-        jsr     >ProcessErrorBits_WorkWithData_MM
-        jsr     >UpdateErrorTimersAndPossiblyClearErrors_MM
-        jsr     >CheckIfCheckEngineLightShouldBeOn_MM
+        jsr     >ProcessErrorBits_WorkWithData_MM    ; Reports the faults that the interrupts left in CrankFaultRequests: for each set bit, takes
+        jsr     >UpdateErrorTimersAndPossiblyClearErrors_MM ; Counts the maturing faults and the fault clear timer every 256 loops.
+        jsr     >CheckIfCheckEngineLightShouldBeOn_MM ; Decides the malfunction lamp: lamp test at key-on, flash code display, the misfire flasher
         jsr     >DRBIISerialCommunications_MM        ; Receives DRB / SCI command bytes (7812.5 baud, BAUD = $22) and echoes each byte back.
         jsr     >ActuatorTestMode_MM                 ; Runs the DRB actuator test selected by ATMOffset (set by DRB command $13).
         jsr     >DRBIIOuput_MM                       ; Dispatches the received DRB command: handler = DRBFunctionTable[command - $10].
@@ -176,9 +176,9 @@ MainSubLoop:
 SubLoopA:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >PrepareCCDDataForXmit_MM_1          ; Builds the next CCD message from the 128-slot schedule CCDDataStream_1 (index CcdTxSlot).
-        jsr     >DebounceAcAndPowerSteeringSwitches_SM
-        jsr     >CheckParkNeutralSwitch_MM
-        jsr     >UpdateIsoSessionTimer_SM
+        jsr     >DebounceAcAndPowerSteeringSwitches_SM ; Debounces the A/C request switch ($0409 bit 2, polarity by CONFIG2 bit 5), the pressure cu
+        jsr     >CheckParkNeutralSwitch_MM           ; Park/neutral switch check, first part: counts engine events out of gear and reports $D873.
+        jsr     >UpdateIsoSessionTimer_SM            ; Counts the ISO session timer.
         rts
 
 
@@ -195,7 +195,7 @@ SubLoopB:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >IncrementDeltaRPMCounter_SM         ; Counts Counter_DeltaEngineRPM_1 up (saturating) while the throttle is closed.
         jsr     >LookupValueFor0476_SM               ; Threshold MisfireRpmDropLimit for the per-event RPM and MAP change checks in CrankMapRpmUp
-        jsr     >CheckCamCrankAlignment_SM
+        jsr     >CheckCamCrankAlignment_SM           ; Compares the camshaft sensor with the crankshaft: measures the angle of the cam edge, lear
         jsr     >CalculateAverageKnockVolts_SM       ; Running average of the knock sensor background level (window: KNAMAP, KNARPM, KNACLT ...).
         rts
 
@@ -213,17 +213,17 @@ SubLoopB:
 ;---------------------------------------------------------------------------------------------------
 SubLoopC:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        jsr     >CalculateMaxRPMxMaxMAPFraction_MM
-        jsr     >CheckHighAsdVoltsCondition_SM
+        jsr     >CalculateMaxRPMxMaxMAPFraction_MM   ; Calculated load for OBD-II: engine speed relative to REVLMT6 times MAP relative to baromet
+        jsr     >CheckHighAsdVoltsCondition_SM       ; ASD voltage check: a high voltage with the engine running latches VssPulseCheck bit 2.
         jsr     >A2DAndStoreCoolantAndChargeTempVolts_SM ; A/D of the coolant and charge temperature sensors.
         jsr     >UseDefaultCoolantTempLimpIn_MM      ; Coolant sensor out-of-range fault and limp-in value (code 22).
         jsr     >UseDefaultChargeTempLimpIn_MM       ; Charge (intake air) temperature sensor out-of-range fault and limp-in value (code 23).
-        jsr     >Set_ErrorBits_16_MM
-        jsr     >IncrementOrClearDiagFaultCounter_SM
+        jsr     >Set_ErrorBits_16_MM                 ; Coolant did not reach LC474 within LC475 after the start: reports $D8E3 (closed-loop tempe
+        jsr     >IncrementOrClearDiagFaultCounter_SM ; Idle valve check: with the car standing and a warm engine, an engine speed that stays away
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
         bita    #$20
         beq     L93E3
-        jsr     >CheckTcmMessages_MM
+        jsr     >CheckTcmMessages_MM                 ; Automatic transmission: watches for CCD messages from the transmission controller.
 L93E3:
         rts
 
@@ -239,9 +239,9 @@ L93E3:
 ;---------------------------------------------------------------------------------------------------
 SubLoopD:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        jsr     >Load05Into0167_SM
-        jsr     >DrbOverrideTimeout_MM
-        jsr     >IncrementBatteryVoltsOKCounter_MM
+        jsr     >Load05Into0167_SM                   ; Loads 5 into the byte at $0167 (a short countdown that the link code uses).
+        jsr     >DrbOverrideTimeout_MM               ; Counts DrbOverrideTimer.
+        jsr     >IncrementBatteryVoltsOKCounter_MM   ; Counts BatteryVoltsOKCounter while the battery voltage is in the low window.
         rts
 
 
@@ -255,7 +255,7 @@ SubLoopD:
 ;---------------------------------------------------------------------------------------------------
 SubLoopE:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        jsr     >CoilDwellDecay_SM
+        jsr     >CoilDwellDecay_SM                   ; Lets the dwell time of one coil fall by 2 counts per pass, alternating between CoilDwellTi
         rts
 
 
@@ -274,17 +274,17 @@ TempSensorSubLoop_F:
         jsr     >CheckAndFilterChargeTempSensor_SM   ; Charge temperature: conversion, pull-up range switching and filter.
         jsr     >A2DAndStoreAmbientTempVolts_SM      ; A/D of multiplexer input 10: the ASD output voltage.
         jsr     >CheckAndFilterAmbientTempSensor_SM  ; A/D of multiplexer input 11: the ambient / battery temperature sensor.
-        jsr     >UpdateFanCoolantBand_SM
-        jsr     >UpdateFanSpeedBand_SM
-        jsr     >UpdateAcCoolantBand_SM
-        jsr     >UpdateAcPressureBand_SM
-        jsr     >UpdateBatteryAndAmbientTemp_SM
-        jsr     >IncrementOrClearNormalOpCounter_SM
-        jsr     >CheckGeneratorFieldFeedback_SM
-        jsr     >CheckPowerSteeringSwitch_SM
-        jsr     >DetectHighAsdVolts_SM
-        jsr     >CheckAnalog0170Limits_SM
-        jsr     >CheckAnalog0170Limits2_SM
+        jsr     >UpdateFanCoolantBand_SM             ; Fan control: coolant temperature band with hysteresis LC893-LC898, kept in CoolingDemandFl
+        jsr     >UpdateFanSpeedBand_SM               ; Fan control: vehicle speed band with hysteresis LC899-LC8A0, kept in CoolingDemandFlags bi
+        jsr     >UpdateAcCoolantBand_SM              ; A/C control: coolant temperature band for the compressor, with hysteresis LC8A5-LC8AA, kep
+        jsr     >UpdateAcPressureBand_SM             ; A/C control: refrigerant pressure band with hysteresis LC8AB-LC8B0, kept in CoolingDemandF
+        jsr     >UpdateBatteryAndAmbientTemp_SM      ; Battery temperature and ambient temperature: range checks (code 44 at $D71B), conversion w
+        jsr     >IncrementOrClearNormalOpCounter_SM  ; Park/neutral switch check: the car drives under load above LCDA9 while the switch still sa
+        jsr     >CheckGeneratorFieldFeedback_SM      ; Alternator field output check: toggles the field output, reads it back on $0400 bit 2 and
+        jsr     >CheckPowerSteeringSwitch_SM         ; Power steering pressure switch check: switch closed while the car drives fast reports $D87
+        jsr     >DetectHighAsdVolts_SM               ; ASD voltage check: reports $D99B when the filtered value moves too much or stays above LCE
+        jsr     >CheckAnalog0170Limits_SM            ; ASD output voltage too low for the battery voltage (tables LCEAA, LCEB8): reports $D98B.
+        jsr     >CheckAnalog0170Limits2_SM           ; ASD output voltage too high for the battery voltage (tables LCEB1, LCEBF): reports $D993.
         rts
 
 
@@ -299,9 +299,9 @@ TempSensorSubLoop_F:
 ;---------------------------------------------------------------------------------------------------
 SubLoopG:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        jsr     >ControlSecondaryAir_MM
-        jsr     >AcStateCountdown_SM
-        jsr     >FanStateCountdown_MM
+        jsr     >ControlSecondaryAir_MM              ; Secondary air pump output (OutputDriverBits bit 5): windows for coolant, MAP and rpm with
+        jsr     >AcStateCountdown_SM                 ; Counts AcState bits 5-7 down.
+        jsr     >FanStateCountdown_MM                ; Counts FanState bits 5-7 down.
         jsr     >FilterAsdVolts_SM                   ; ASD supply voltage processing.
         rts
 
@@ -317,9 +317,9 @@ SubLoopG:
 SubLoopH:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >DecrementAdaptiveRetardFactor       ; AdaptiveRetardIndex -= ARSUBC, not below zero (the adaptive knock retard decays).
-        jsr     >UpdateAcTimer_SM
-        jsr     >CountIdleLoadTimes_MM
-        jsr     >UpdateAcClutchOnDelay_SM
+        jsr     >UpdateAcTimer_SM                    ; Counts AcTimer down while the engine runs.
+        jsr     >CountIdleLoadTimes_MM               ; Counts the times since the last A/C switch-off (TimeSinceAcOff) and since the last power s
+        jsr     >UpdateAcClutchOnDelay_SM            ; Counts AcClutchOnDelay down while the engine speed is in the deceleration window (BitFlags
         rts
 
 

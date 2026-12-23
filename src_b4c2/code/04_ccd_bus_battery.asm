@@ -302,6 +302,8 @@ L197E:
 ;---------------------------------------------------------------------------------------------------
 ; Load05Into0167_SM  ($197D)
 ;
+; Loads 5 into the byte at $0167 (a short countdown that the link code uses). [reviewed]
+;
 ; Called from: SubLoopD
 ;---------------------------------------------------------------------------------------------------
 Load05Into0167_SM:
@@ -331,6 +333,9 @@ BTLRPM_LowBatteryVoltageAtThisRpm1500:
 ;---------------------------------------------------------------------------------------------------
 ; VerifyOperationOfBatteryVoltage_MM  ($1989)
 ;
+; Battery charging check, entry. Skips the test when the charge fault is already set or the test
+; is suspended (BitFlags72 bit 5, IPL1 bit 5). [reviewed]
+;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 VerifyOperationOfBatteryVoltage_MM:
@@ -339,6 +344,10 @@ VerifyOperationOfBatteryVoltage_MM:
 
 ;---------------------------------------------------------------------------------------------------
 ; BatteryVoltage_LowChargeTest  ($1991)
+;
+; Low charging voltage test: battery below target by more than BTVLMT, with the engine above
+; BTLRPM. Three counters in a row (BTVCNT, BTVCN, BTVCN3) must run out before the fault at $D50B
+; is reported. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 BatteryVoltage_LowChargeTest:
         brset   <IPL1,#$40,L19F5
@@ -393,6 +402,9 @@ L19FB:
 
 ;---------------------------------------------------------------------------------------------------
 ; DetermineTargetBatteryVoltage_MM  ($19F5)
+;
+; Target charging voltage from battery temperature (table LE00E), corrected by the learned
+; BatteryVoltsTrim. Result in TargetBatteryVolts. [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

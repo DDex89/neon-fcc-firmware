@@ -40,7 +40,7 @@ calls `DRBFunctionTable[command - $10]`.
 | `$1C` | `DRB_ResetEMR` | Stores an address for a later write (answers `$E2`); the original name says emission maintenance reminder reset | [inferred] |
 | `$1D`, `$1E` | `DRB_UseRAM…SpecialProgramRoutine` | Writes a byte into RAM at an offset from `$0000` or `$0438` (answers `$E5`) | [code] |
 | `$1F`, `$20` | `DRB_WriteProgramBuffer`, `DRB_RunProgramBuffer` | Builds and checks a block at `$021C` (`DrbRamBuffer`, `$021E` in B559) with a sum; part of the RAM program loader | [inferred] |
-| `$21`, `$22` | `DRB_Special1`, `DRB_Special2` | Requests a special mode; `$21` answers `$02` (refused) with the throttle open, `$03` when `BitFlags_GearSwitches` bit 3 is set, otherwise `$01` | [code] |
+| `$21`, `$22` | `DRB_SetTimingMode`, `DRB_SendWordValue` | Requests a special mode; `$21` answers `$02` (refused) with the throttle open, `$03` when `BitFlags_GearSwitches` bit 3 is set, otherwise `$01` | [code] |
 | `$23` | `DRB_ResetLearnedValues` | Sub-commands `$01`-`$04`, `$0B`, engine stopped only; function not decoded | |
 | `$25` | `DRB_OverrideOutput` | Output override: target 1-4 in `DrbOverrideTarget`, state in `DrbOverrideState`. Target 1 is the output in `$00EE` bit 7, target 3 is the purge solenoid | [code] |
 
@@ -167,7 +167,7 @@ Service `$01` PIDs (handlers `ObdPid…`):
 | `$04` | Calculated load | `MaxRPMxMaxMAPFraction` |
 | `$05` | Coolant temperature | `CoolantTempUnfiltered` − `$58` |
 | `$06` | Short-term fuel trim | O2 feedback counter |
-| `$07` | Long-term fuel trim | `FuelTrimSum` |
+| `$07` | Long-term fuel trim | `ValueFromAdaptiveMemory` |
 | `$0B` | MAP | `$0219` × `$69` / 256 |
 | `$0C` | Engine RPM | `EngineRpm_HB` |
 | `$0D` | Vehicle speed | `VehicleSpeed_HB` |

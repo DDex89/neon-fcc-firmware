@@ -27,8 +27,8 @@ DRBFunctionTable:
         dc.w    DRB_UseRAM2ForSpecialProgramRoutine
         dc.w    DRB_WriteProgramBuffer
         dc.w    DRB_RunProgramBuffer
-        dc.w    DRB_Special1
-        dc.w    DRB_Special2
+        dc.w    DRB_SetTimingMode
+        dc.w    DRB_SendWordValue
         dc.w    DRB_ResetLearnedValues
         dc.w    DRB_Return
         dc.w    DRB_OverrideOutput
@@ -66,7 +66,7 @@ ATMFunctionTable:
         dc.w    ATM_SerialOut
         dc.w    ATM_SCSolenoid_Bit6
         dc.w    ATM_SCSolenoid_Bit7
-        dc.w    L55BA
+        dc.w    ATM_FuelPumpRelayOn
         dc.w    ATM_InjBank4
         dc.w    ATM_SerialOut
         dc.w    ATM_SerialOut
@@ -104,7 +104,7 @@ ATMFunctionTable:
         dc.w    ATM_SerialOut
 
 DRBMemoryTable:
-        dc.w    L55A0
+        dc.w    ATM_AsdRelayOn
         dc.b    $01,$73,$00,$8D,$00,$F4,$00,$F4
         dc.b    $00,$90,$01,$6C,$01,$74,$00,$05
         dc.b    $00,$8E,$00,$8C,$00,$8B,$00,$BD
@@ -157,8 +157,8 @@ RealTimeDataTable:
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 DRBIISerialCommunications_MM:
-        jsr     >AltSerialComsRoutine
-        jsr     >ByteModeDownload_SM
+        jsr     >AltSerialComsRoutine                ; Serial link of the development calibration mode, only with LD03E set.
+        jsr     >ByteModeDownload_SM                 ; Code download, SCI handler: a five-byte key sequence ($F8 $F9 $FB ...) opens the block and
         ldab    <DRBSerialMode
         bitb    #$C0
         bne     L5060
@@ -266,6 +266,9 @@ DRBIIOuput_MM:
 
 ;---------------------------------------------------------------------------------------------------
 ; OutputErrorCodes  ($5049)
+;
+; DRB command $10: sends the stored fault list, one byte per call, then $FE and the checksum.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 OutputErrorCodes:
         ldx     #$001B
@@ -285,7 +288,7 @@ L5090:
 L5091:
         clr     >DRBPointer1
         ldaa    #$FE
-        jsr     >SerialOutput1a
+        jsr     >SerialOutput1a                      ; Waits for the SCI transmitter and sends A.
         adda    #$10
 L509B:
         inx
@@ -297,6 +300,9 @@ L509B:
 
 ;---------------------------------------------------------------------------------------------------
 ; OutputErrorBits  ($5074)
+;
+; DRB command $11: sends the two faults that are maturing (FaultMaturingSlot0, then
+; FaultMaturingSlot1). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 OutputErrorBits:
         ldaa    <FaultMaturingSlot0
@@ -311,6 +317,8 @@ L50B3:
 
 ;---------------------------------------------------------------------------------------------------
 ; SetupHiSpeedDataTransfer  ($5085)
+;
+; DRB command $12: answers and switches the SCI to 62500 baud for fast logging. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SetupHiSpeedDataTransfer:
         bset    <DRBSerialMode,#$80
@@ -324,6 +332,8 @@ L50BC:
 
 ;---------------------------------------------------------------------------------------------------
 ; DRB_Return  ($5097)
+;
+; DRB command without function. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DRB_Return:
         rts
@@ -331,6 +341,9 @@ DRB_Return:
 
 ;---------------------------------------------------------------------------------------------------
 ; SetupATM  ($5098)
+;
+; DRB command $13: starts actuator test number n (parameter up to $40). Only with a stopped
+; engine. Test numbers without an output are answered with zero. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SetupATM:
         clra
@@ -362,6 +375,8 @@ L50E6:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_SerialOut  ($50C6)
+;
+; Actuator test number without an output: clears the test number and answers zero. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_SerialOut:
         clra
@@ -371,6 +386,10 @@ ATM_SerialOut:
 
 ;---------------------------------------------------------------------------------------------------
 ; SendDiagnosticDataToSCI  ($50CC)
+;
+; DRB command $14: sends one live data value by ID. IDs below $40 come from the pointer table at
+; $4F08, IDs from $40 on from the handler table at $4F94. ID $10 also starts the minimum idle air
+; mode (BitFlags6B bit 4), only with a closed throttle and no gear engaged. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SendDiagnosticDataToSCI:
         clrb
@@ -392,6 +411,8 @@ SendDiagnosticDataToSCI:
 
 ;---------------------------------------------------------------------------------------------------
 ; DrbStream_Stop  ($50EE)
+;
+; Ends the current DRB command. The code after it looks up a live data ID. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DrbStream_Stop:
         bclr    <BitFlags6b,#$10
@@ -422,6 +443,9 @@ L5137:
 
 ;---------------------------------------------------------------------------------------------------
 ; SCI_ReadAdcPE0  ($5115)
+;
+; Live data $40: starts an A/D conversion of channel PE0 (MAP) and sends the raw result.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SCI_ReadAdcPE0:
         sei
@@ -438,6 +462,8 @@ L514E:
 
 ;---------------------------------------------------------------------------------------------------
 ; SCI_Speed  ($5126)
+;
+; Live data $41: vehicle speed. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SCI_Speed:
         ldd     <VehicleSpeed_HB
@@ -452,6 +478,9 @@ L5160:
 
 ;---------------------------------------------------------------------------------------------------
 ; SCI_O2SensorVolts  ($5132)
+;
+; Live data $42: O2 sensor state, $FF rich, middle value or low value by O2HIGH and O2LOW.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SCI_O2SensorVolts:
         ldab    <O2SensorVolts
@@ -468,6 +497,8 @@ L5173:
 
 ;---------------------------------------------------------------------------------------------------
 ; SCI_DSO2SensorVolts  ($5146)
+;
+; Live data $4A: downstream O2 sensor state, same format. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SCI_DSO2SensorVolts:
         ldab    >DownstreamO2Volts
@@ -484,6 +515,8 @@ L5188:
 
 ;---------------------------------------------------------------------------------------------------
 ; SCI_ManifoldVacuum  ($515B)
+;
+; Live data $45: manifold vacuum (barometric pressure minus MAP). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SCI_ManifoldVacuum:
         ldaa    <BaroPressure
@@ -493,6 +526,8 @@ SCI_ManifoldVacuum:
 
 ;---------------------------------------------------------------------------------------------------
 ; SCI_TPSOverMin  ($5162)
+;
+; Live data $46: throttle above the lowest value of this session. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SCI_TPSOverMin:
         ldaa    <TPSOverMINTHR
@@ -507,6 +542,8 @@ L519E:
 
 ;---------------------------------------------------------------------------------------------------
 ; SCI_Advance  ($5170)
+;
+; Live data $47: spark advance. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SCI_Advance:
         ldaa    >AdvanceTemporary
@@ -519,6 +556,9 @@ L51AA:
 
 ;---------------------------------------------------------------------------------------------------
 ; SendECUIDToSCI  ($517C)
+;
+; DRB command $15: sends the byte at a 16-bit address. Reading $B600-$B7FF waits until no EEPROM
+; write is running. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SendECUIDToSCI:
         ldaa    <DRBPointer2
@@ -542,6 +582,8 @@ L51CB:
 
 ;---------------------------------------------------------------------------------------------------
 ; SendConstValues  ($519B)
+;
+; DRB command $16: sends a constant from the identification block or the EEPROM. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SendConstValues:
         ldaa    <DRBPointer2
@@ -579,7 +621,7 @@ L51FE:
         jmp     >L50B3
 
 L5212:
-        jsr     >SerialOutput1a
+        jsr     >SerialOutput1a                      ; Waits for the SCI transmitter and sends A.
         adda    #$16
         dey
         dey
@@ -627,6 +669,8 @@ L525C:
 ;---------------------------------------------------------------------------------------------------
 ; SerialOutputZero  ($522E)
 ;
+; Sends a zero byte on the SCI. [reviewed]
+;
 ; Called from: ControlAsdRelay_MM
 ;---------------------------------------------------------------------------------------------------
 SerialOutputZero:
@@ -635,7 +679,9 @@ SerialOutputZero:
 ;---------------------------------------------------------------------------------------------------
 ; SerialOutput1a  ($522F)
 ;
-; Called from: ControlAsdRelay_MM, DRB_Special2, OutputErrorCodes, SendConstValues
+; Waits for the SCI transmitter and sends A. [reviewed]
+;
+; Called from: ControlAsdRelay_MM, DRB_SendWordValue, OutputErrorCodes, SendConstValues
 ;---------------------------------------------------------------------------------------------------
 SerialOutput1a:
         ldab    >SCSR
@@ -646,6 +692,9 @@ SerialOutput1a:
 
 ;---------------------------------------------------------------------------------------------------
 ; ClearErrorCodes  ($5238)
+;
+; DRB command $17: clears the fault codes. Refused with a running engine. Needs repeated requests
+; before it erases, answers $E0 when done and $FF before that. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ClearErrorCodes:
         clr     >DRBPointer1
@@ -677,6 +726,8 @@ L528F:
 
 ;---------------------------------------------------------------------------------------------------
 ; SwitchTest  ($5262)
+;
+; DRB command $1A: sends one of six input or output bytes by number. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SwitchTest:
         clr     >DRBPointer1
@@ -693,6 +744,8 @@ SwitchTest:
 
 ;---------------------------------------------------------------------------------------------------
 ; SwitchTest1_SwitchInputs  ($5276)
+;
+; Switch test 1: SwitchInputs. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SwitchTest1_SwitchInputs:
         ldaa    <SwitchInputs
@@ -701,6 +754,8 @@ SwitchTest1_SwitchInputs:
 
 ;---------------------------------------------------------------------------------------------------
 ; SwitchTest2_OutputDrivers  ($527A)
+;
+; Switch test 2: OutputDriverBits. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SwitchTest2_OutputDrivers:
         ldaa    <OutputDriverBits
@@ -709,6 +764,8 @@ SwitchTest2_OutputDrivers:
 
 ;---------------------------------------------------------------------------------------------------
 ; SwitchTest3_OutputBits2  ($527E)
+;
+; Switch test 3: OutputBits2. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SwitchTest3_OutputBits2:
         ldaa    <OutputBits2
@@ -717,6 +774,8 @@ SwitchTest3_OutputBits2:
 
 ;---------------------------------------------------------------------------------------------------
 ; SwitchTest4_Port400  ($5282)
+;
+; Switch test 4: the port at $0400. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SwitchTest4_Port400:
         ldaa    >SwitchPortAccessReg1
@@ -725,6 +784,8 @@ SwitchTest4_Port400:
 
 ;---------------------------------------------------------------------------------------------------
 ; SwitchTest5_CruiseSwitches  ($5287)
+;
+; Switch test 6: CruiseSwitchFlags. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SwitchTest5_CruiseSwitches:
         ldaa    <CruiseSwitchFlags
@@ -733,6 +794,8 @@ SwitchTest5_CruiseSwitches:
 
 ;---------------------------------------------------------------------------------------------------
 ; InitByteModeDownload  ($528B)
+;
+; DRB command $1B: switches the SCI handler to code download. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 InitByteModeDownload:
         bset    <DRBSerialMode,#$40
@@ -743,6 +806,9 @@ L52C2:
 
 ;---------------------------------------------------------------------------------------------------
 ; DRB_ResetEMR  ($5292)
+;
+; DRB command $1C: queues one EEPROM write (offset, value) in DRBOffsetStored_HB/LB. Answers $E2,
+; or 0 when a write is pending. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DRB_ResetEMR:
         clra
@@ -765,6 +831,8 @@ L52DB:
 
 ;---------------------------------------------------------------------------------------------------
 ; DRB_UseRAMForSpecialProgramRoutine  ($52AE)
+;
+; DRB command $1D: writes a byte into RAM at $0000 plus offset. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DRB_UseRAMForSpecialProgramRoutine:
         ldx     #$0000
@@ -773,6 +841,8 @@ DRB_UseRAMForSpecialProgramRoutine:
 
 ;---------------------------------------------------------------------------------------------------
 ; DRB_UseRAM2ForSpecialProgramRoutine  ($52B3)
+;
+; DRB command $1E: writes a byte into RAM at $0438 plus offset. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DRB_UseRAM2ForSpecialProgramRoutine:
         ldx     #$0438
@@ -781,6 +851,9 @@ DRB_UseRAM2ForSpecialProgramRoutine:
 
 ;---------------------------------------------------------------------------------------------------
 ; DRB_WriteProgramBuffer  ($52B8)
+;
+; DRB command $1F: writes a byte of a RAM program into DrbRamBuffer. The first byte of a new block
+; is set to $FF first. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DRB_WriteProgramBuffer:
         ldaa    <DRBPointer2
@@ -810,6 +883,9 @@ L5303:
 
 ;---------------------------------------------------------------------------------------------------
 ; DRB_RunProgramBuffer  ($52E1)
+;
+; DRB command $20: checks length and sum of the RAM program in DrbRamBuffer (the last byte must be
+; $39, RTS) and starts it. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DRB_RunProgramBuffer:
         ldx     #$021C
@@ -864,9 +940,12 @@ L5356:
 
 
 ;---------------------------------------------------------------------------------------------------
-; DRB_Special1  ($532B)
+; DRB_SetTimingMode  ($532B)
+;
+; DRB command $21: parameter 0 ends and any other value starts the basic timing mode (BitFlags6B
+; bit 5). Answers 1 accepted, 2 throttle open, 3 gear engaged. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-DRB_Special1:
+DRB_SetTimingMode:
         clr     >DRBPointer1
         ldaa    <DRBPointer2
         bne     L536A
@@ -886,9 +965,12 @@ L536A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; DRB_Special2  ($534D)
+; DRB_SendWordValue  ($534D)
+;
+; DRB command $22: sends a 16-bit value, high byte then low byte: 1 engine speed, 2 injector pulse
+; width, 3 target idle speed. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-DRB_Special2:
+DRB_SendWordValue:
         ldaa    <DRBPointer3
         beq     L53A3
         ldaa    <DRBPointer2
@@ -901,7 +983,7 @@ DRB_Special2:
         ldd     <TargetIdleSpeedHB
 L5392:
         stab    <Temp0
-        jsr     >SerialOutput1a
+        jsr     >SerialOutput1a                      ; Waits for the SCI transmitter and sends A.
         ldaa    <Temp0
         bra     L5356
 
@@ -926,6 +1008,11 @@ L53A7:
 
 ;---------------------------------------------------------------------------------------------------
 ; DRB_ResetLearnedValues  ($537A)
+;
+; DRB command $23, engine stopped only: 1 clears the fault codes, 2 clears the adaptive fuel cells
+; and cylinder trims, 3 resets the idle valve position counter, 4 resets the lowest throttle value
+; to MTHRMX, $0B clears the learned camshaft offset in EEPROM ($B61D). Answers $F0 when done, 2
+; when an EEPROM write is running, 1 for an unknown number. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DRB_ResetLearnedValues:
         clra
@@ -1095,6 +1182,9 @@ L5470:
 
 ;---------------------------------------------------------------------------------------------------
 ; DRB_OverrideOutput  ($54B3)
+;
+; DRB command with output override: parameter 1 selects the output (1 purge, 3 secondary air, 4
+; EGR), parameter 2 the state (0 normal, 1 on, 2 off). A timer ends the override. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 DRB_OverrideOutput:
         clr     >DRBPointer1
@@ -1127,6 +1217,9 @@ L5506:
 
 ;---------------------------------------------------------------------------------------------------
 ; DrbOverrideTimeout_MM  ($54E8)
+;
+; Counts DrbOverrideTimer. After $AE steps without a new command the output override ends.
+; [reviewed]
 ;
 ; Called from: SubLoopD
 ;---------------------------------------------------------------------------------------------------
@@ -1184,6 +1277,8 @@ L553B:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_FanRelay  ($551E)
+;
+; Actuator test 8: radiator fan relay A on and off. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_FanRelay:
         oraa    #$08
@@ -1196,6 +1291,8 @@ L5557:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_FanRelayA_Only  ($5529)
+;
+; Actuator test $2E: radiator fan relay A on and off. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_FanRelayA_Only:
         ldaa    <OutputDriverBits
@@ -1209,6 +1306,8 @@ L5564:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_FanRelaysAB  ($5536)
+;
+; Actuator test $2F: both radiator fan relays on and off. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_FanRelaysAB:
         ldaa    <OutputDriverBits
@@ -1228,6 +1327,9 @@ L557D:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_PTUIndicator  ($554F)
+;
+; Actuator tests $0F and $17: torque converter clutch or shift indicator output (OutputBits2 bit
+; 5). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_PTUIndicator:
         orab    #$20
@@ -1240,6 +1342,8 @@ L5588:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_ASDRelay  ($555A)
+;
+; Actuator test $0A: ASD relay on and off, coil outputs forced off. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_ASDRelay:
         ldab    >TCTL1
@@ -1252,9 +1356,11 @@ ATM_ASDRelay:
         brset   <Counter_MainLoop,#$80,L55A2
 
 ;---------------------------------------------------------------------------------------------------
-; L55A0  ($556F)
+; ATM_AsdRelayOn  ($556F)
+;
+; Actuator test $40: ASD relay on without cycling. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-L55A0:
+ATM_AsdRelayOn:
         anda    #$FB
 L55A2:
         staa    <OutputDriverBits
@@ -1263,6 +1369,8 @@ L55A2:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_FuelPumpRelay  ($5574)
+;
+; Actuator test $33: fuel pump relay on and off, coil outputs forced off. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_FuelPumpRelay:
         ldab    >TCTL1
@@ -1275,9 +1383,11 @@ ATM_FuelPumpRelay:
         brset   <Counter_MainLoop,#$80,L55BC
 
 ;---------------------------------------------------------------------------------------------------
-; L55BA  ($5589)
+; ATM_FuelPumpRelayOn  ($5589)
+;
+; Actuator test $1C: fuel pump relay on without cycling. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-L55BA:
+ATM_FuelPumpRelayOn:
         anda    #$EF
 L55BC:
         staa    <OutputDriverBits
@@ -1286,6 +1396,8 @@ L55BC:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_PurgeSolenoid  ($558E)
+;
+; Actuator test $15: purge solenoid (OutputDriverBits bit 5). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_PurgeSolenoid:
         oraa    #$20
@@ -1298,6 +1410,8 @@ L55C7:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_EgrSolenoid  ($5599)
+;
+; Actuator test $10: EGR solenoid. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_EgrSolenoid:
         oraa    #$02
@@ -1310,6 +1424,8 @@ L55D2:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_ACClutchRelay  ($55A4)
+;
+; Actuator test 9: A/C clutch relay. With CONFIG bit 7 the radiator fan runs as well. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_ACClutchRelay:
         ldab    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
@@ -1328,6 +1444,8 @@ L55E9:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_SCServoSolenoid  ($55BB)
+;
+; Actuator test $0C: both speed control solenoids in a vacuum, hold, vent sequence. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_SCServoSolenoid:
         oraa    #$C0
@@ -1345,6 +1463,8 @@ L55FC:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_SCSolenoid_Bit6  ($55CE)
+;
+; Actuator test $1A: speed control solenoid on OutputDriverBits bit 6. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_SCSolenoid_Bit6:
         oraa    #$40
@@ -1359,6 +1479,8 @@ L5609:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_SCSolenoid_Bit7  ($55DB)
+;
+; Actuator test $1B: speed control solenoid on OutputDriverBits bit 7. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_SCSolenoid_Bit7:
         oraa    #$80
@@ -1369,6 +1491,8 @@ ATM_SCSolenoid_Bit7:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_SetOutputBits_PIA_B  ($55E5)
+;
+; Stores A in OutputDriverBits. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_SetOutputBits_PIA_B:
         staa    <OutputDriverBits
@@ -1377,6 +1501,8 @@ ATM_SetOutputBits_PIA_B:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_Nothing  ($55E8)
+;
+; Actuator test $0B: no function. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_Nothing:
         rts
@@ -1384,6 +1510,9 @@ ATM_Nothing:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_AllSolenoidsRelays  ($55E9)
+;
+; Actuator test $14 (and $18): all solenoids and relays together, including the idle valve and the
+; alternator field. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_AllSolenoidsRelays:
         ldaa    >TCTL1
@@ -1418,6 +1547,9 @@ L5651:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_GeneratorField  ($5622)
+;
+; Actuator test $0D: alternator field on and off ($0400 bit 2 with the latch pulse on $0402 bit
+; 2). ASD relay on. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_GeneratorField:
         ldx     #$0400
@@ -1444,6 +1576,8 @@ L5671:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_Tachometer  ($5648)
+;
+; Actuator test $0E: toggles the tachometer output. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_Tachometer:
         ldaa    >SwitchPortAccessReg2
@@ -1454,6 +1588,8 @@ ATM_Tachometer:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_AISMotorOpenClose  ($5651)
+;
+; Actuator test 7: idle valve between positions $10 and $70. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_AISMotorOpenClose:
         ldaa    #$10
@@ -1466,6 +1602,8 @@ L568A:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_IgnitionCoil1  ($565C)
+;
+; Actuator test 1: ignition coil on OC5, one spark every 128 loops, 7 ms dwell. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_IgnitionCoil1:
         ldab    <Counter_MainLoop
@@ -1486,6 +1624,8 @@ ATM_IgnitionCoil1:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_IgnitionCoil2  ($5679)
+;
+; Actuator test 2: ignition coil on OC3, one spark every 128 loops, 7 ms dwell. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_IgnitionCoil2:
         ldab    <Counter_MainLoop
@@ -1506,6 +1646,8 @@ ATM_IgnitionCoil2:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_InjBank1  ($5696)
+;
+; Actuator test 4: injector with the pulse register at $0430. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_InjBank1:
         ldx     #$0430
@@ -1514,6 +1656,8 @@ ATM_InjBank1:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_InjBank2  ($569B)
+;
+; Actuator test 5: injector with the pulse register at $042C. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_InjBank2:
         ldx     #$042C
@@ -1522,6 +1666,8 @@ ATM_InjBank2:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_InjBank3  ($56A0)
+;
+; Actuator test 6: injector with the pulse register at $0428. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_InjBank3:
         ldx     #$0428
@@ -1530,6 +1676,9 @@ ATM_InjBank3:
 
 ;---------------------------------------------------------------------------------------------------
 ; ATM_InjBank4  ($56A5)
+;
+; Actuator test $1D: injector with the pulse register at $0424. The common part writes a 500 us
+; pulse every 128 loops. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_InjBank4:
         ldx     #$0424

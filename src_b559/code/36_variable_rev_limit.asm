@@ -44,6 +44,8 @@ CalculateVariableRevLimit_MM:
 
 ;---------------------------------------------------------------------------------------------------
 ; JumpTo_VarRevLimit_Return  ($FC95)
+;
+; Variable engine speed limit: no change. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 JumpTo_VarRevLimit_Return:
         jmp     >VarRevLimit_Return
@@ -51,6 +53,9 @@ JumpTo_VarRevLimit_Return:
 
 ;---------------------------------------------------------------------------------------------------
 ; JumpTo_VarRevLimitOnNow  ($FC98)
+;
+; Variable engine speed limit: throttle sensor failed, use the fixed limits. Not reached in B4CC.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 JumpTo_VarRevLimitOnNow:
         jmp     >TurnOnVariableRevLimitNow
@@ -61,6 +66,9 @@ LFC9B:
 
 ;---------------------------------------------------------------------------------------------------
 ; TPSandMAP_OK  ($FC9E)
+;
+; Variable engine speed limit: chooses the base limit from MAP and throttle. Not reached in B4CC.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TPSandMAP_OK:
         brset   <BitFlags71,#$80,JumpTo_VarRevLimit_Return ; engine not running (stopped or cranking)
@@ -83,6 +91,10 @@ LFCB9:
 
 ;---------------------------------------------------------------------------------------------------
 ; StoreVariableRevLimit  ($FCC7)
+;
+; Variable engine speed limit: MAP limit from rpm and throttle with coolant, alternator, A/C and
+; power steering terms. MAP above it for LCE76 passes means that the throttle is stuck or mis-
+; read: limits the engine speed and reports $D971. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 StoreVariableRevLimit:
         staa    >VariableRevLimit
@@ -177,6 +189,8 @@ LFD67:
 
 ;---------------------------------------------------------------------------------------------------
 ; TurnOffVariableRevLimit  ($FD84)
+;
+; Variable engine speed limit ends, counters cleared. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TurnOffVariableRevLimit:
         bclr    <BitFlags36,#$80
@@ -190,6 +204,9 @@ TurnOffVariableRevLimit:
 
 ;---------------------------------------------------------------------------------------------------
 ; TurnOnVariableRevLimitNow  ($FD95)
+;
+; Variable engine speed limit with a failed throttle sensor: limit by vehicle speed (table LCDC0).
+; Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TurnOnVariableRevLimitNow:
         brclr   <b58_IPL1,#$A0,LFD9F
@@ -225,6 +242,8 @@ LFDC3:
 
 ;---------------------------------------------------------------------------------------------------
 ; TurnOffVariableRevLimit2  ($FDD4)
+;
+; Variable engine speed limit off ($FF). Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TurnOffVariableRevLimit2:
         ldaa    #$FF
@@ -232,6 +251,8 @@ TurnOffVariableRevLimit2:
 
 ;---------------------------------------------------------------------------------------------------
 ; VarRevLimit_Return  ($FDD9)
+;
+; Common return. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 VarRevLimit_Return:
         rts

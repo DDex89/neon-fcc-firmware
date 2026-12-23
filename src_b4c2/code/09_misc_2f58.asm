@@ -47,13 +47,13 @@ L2F88:
         bls     L2F9D
         ldy     #$011A
         brset   $00,y,#$01,L2FB1
-        jsr     >SecAirTest_CheckConditions
+        jsr     >SecAirTest_CheckConditions          ; Secondary air test conditions: closed loop, closed throttle, speed up to MPHREF, rpm at le
         bra     L2FA4
 
 L2F9D:
         cmpa    #$01
         bls     L2FA4
-        jsr     >SecAirTest_CheckFuelSteady
+        jsr     >SecAirTest_CheckFuelSteady          ; Secondary air test: the test goes on only while no transient fuel, deceleration leaning or
 L2FA4:
         ldab    >SecAirTestState
         aslb
@@ -80,6 +80,10 @@ L2FCC:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest_CheckFuelSteady  ($2F9C)
+;
+; Secondary air test: the test goes on only while no transient fuel, deceleration leaning or
+; asynchronous pulse is active and the pulse width rises by less than LCCF4. Otherwise the test
+; moves to state 6. Not reached in B4CC. [reviewed]
 ;
 ; Called from: MonitorSecondaryAir
 ;---------------------------------------------------------------------------------------------------
@@ -109,13 +113,15 @@ L2FF9:
 L2FFF:
         ldaa    #$06
         staa    >SecAirTestState
-        jsr     >SecAirTest_CheckConditions
+        jsr     >SecAirTest_CheckConditions          ; Secondary air test conditions: closed loop, closed throttle, speed up to MPHREF, rpm at le
 L3007:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest0_Start  ($2FD7)
+;
+; Secondary air test, state 0: start. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest0_Start:
         inc     >SecAirTestState
@@ -124,6 +130,9 @@ SecAirTest0_Start:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest1_WaitPumpOn  ($2FDB)
+;
+; Secondary air test, state 1: waits until the pump run time SecAirRunTimer is at or below LCCEE,
+; then stores the current pulse width. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest1_WaitPumpOn:
         ldaa    >SecAirRunTimer
@@ -141,6 +150,9 @@ L3024:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest2_WaitLeanA  ($2FF4)
+;
+; Secondary air test, state 2: the downstream O2 voltage must stay at or below LCCD3 (lean) for
+; LCCDD passes. A higher voltage ends the attempt (state 5). Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest2_WaitLeanA:
         ldaa    >DownstreamO2Volts
@@ -165,6 +177,8 @@ L3043:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest3_WaitPumpOff  ($3016)
+;
+; Secondary air test, state 3: waits for the end of the pump run. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest3_WaitPumpOff:
         ldaa    <KeyOnOrEngineRunningTime
@@ -180,6 +194,9 @@ L304F:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest4_WaitLeanB  ($3025)
+;
+; Secondary air test, state 4, pump off: the downstream O2 voltage must rise above LCCD3 within
+; LCCDD passes. Then the monitor has passed, otherwise state 5. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest4_WaitLeanB:
         ldaa    >DownstreamO2Volts
@@ -207,6 +224,9 @@ L3074:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest5_Retry  ($3050)
+;
+; Secondary air test, state 5: counts a failed attempt and goes to state 6. Not reached in B4CC.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest5_Retry:
         inc     >SecAirTestRetries
@@ -217,6 +237,10 @@ SecAirTest5_Retry:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest_CheckConditions  ($3059)
+;
+; Secondary air test conditions: closed loop, closed throttle, speed up to MPHREF, rpm at least
+; LCCD4, no gear engaged, idle feedback active, coolant above CLTEMP. If they fail, the test goes
+; back to state 6 and the pump output is switched off. Not reached in B4CC. [reviewed]
 ;
 ; Called from: MonitorSecondaryAir, SecAirTest_CheckFuelSteady
 ;---------------------------------------------------------------------------------------------------
@@ -261,6 +285,9 @@ L30DA:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest6_Begin  ($30AA)
+;
+; Secondary air test, state 6: starts the active test, clears its counters. Not reached in B4CC.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest6_Begin:
         brclr   <OutputDriverBits,#$20,L30F7         ; purge on/off output (secondary air with that option)
@@ -278,6 +305,8 @@ L30F7:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest7_Delay  ($30C7)
+;
+; Secondary air test, state 7: delay LCCD5. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest7_Delay:
         ldx     >SecAirTestDelay_HB
@@ -294,6 +323,9 @@ L3105:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest8_SetTrim  ($30D8)
+;
+; Secondary air test, state 8: sets the test value of the fuel trim (DiagCounter_DSO2SensorSigned)
+; from the short-term trim minus LCCDF. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest8_SetTrim:
         ldaa    >ObdMonStatus_SecondaryAir
@@ -332,6 +364,8 @@ L313E:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest9_Delay  ($3117)
+;
+; Secondary air test, state 9: delay LCCD7. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest9_Delay:
         ldx     >SecAirTestDelay_HB
@@ -348,6 +382,10 @@ L3155:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest10_WaitRich  ($3128)
+;
+; Secondary air test, state 10: holds the test trim. When the downstream sensor stays rich (above
+; LCCD2) for LCCDB passes the test goes to state 13. When it is not rich it goes to state 11. Not
+; reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest10_WaitRich:
         ldaa    >DownstreamO2Volts
@@ -379,6 +417,9 @@ L3182:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest11_NextStep  ($315D)
+;
+; Secondary air test, state 11: next, richer trim step. After LCCEF steps the test has failed. Not
+; reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest11_NextStep:
         bset    <IPL2,#$10
@@ -403,6 +444,9 @@ L31AB:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest12_HoldRich  ($3187)
+;
+; Secondary air test, state 12: waits LCCD7. A rich sensor for LCCF8 passes leads back to state
+; 10, a lean one to state 11. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest12_HoldRich:
         ldx     >SecAirTestDelay_HB
@@ -450,6 +494,9 @@ L3203:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest13_PumpOnWaitLean  ($31D8)
+;
+; Secondary air test, state 13: switches the pump on and expects a lean downstream sensor within
+; LCCD9 passes. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest13_PumpOnWaitLean:
         bclr    <OutputDriverBits,#$20               ; purge on/off output (secondary air with that option)
@@ -482,6 +529,9 @@ L3231:
 
 ;---------------------------------------------------------------------------------------------------
 ; SecAirTest14_Pass  ($3210)
+;
+; Secondary air test, state 14: passed. The code at $3232 is the failed path: after LCCF2 tries
+; the monitor counts a fault pass (SecAirFaultPasses). Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SecAirTest14_Pass:
         ldx     #$0112

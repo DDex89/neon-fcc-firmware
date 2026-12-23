@@ -36,12 +36,14 @@ CheckThrottleRoutine_MM:
         ldaa    #$07
         bita    <Counter_MainLoop
         bne     CheckThrottle_ErrorAlreadyFlagged
-        jsr     >ResetErrorCodeIfTimerExpired
+        jsr     >ResetErrorCodeIfTimerExpired        ; Counts FaultClearTimer for the fault number in A.
         bra     CheckThrottle_ErrorAlreadyFlagged
 
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckThrottle_BadTpsSignal  ($E52C)
+;
+; Throttle sensor out of range: reports code 24 (high or low). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckThrottle_BadTpsSignal:
         brset   <b58_IPL1,#$40,CheckThrottle_ErrorAlreadyFlagged
@@ -52,6 +54,8 @@ CheckThrottle_BadTpsSignal:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckThrottle_ErrorAlreadyFlagged  ($E53C)
+;
+; Throttle sensor failed: substitute value from MAP and barometric pressure. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckThrottle_ErrorAlreadyFlagged:
         ldaa    #$33
@@ -97,6 +101,9 @@ LE578:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckThrottle_AtFullThrottle  ($E580)
+;
+; Wide open throttle flag. Then the lowest throttle value of the session is set at start and
+; slowly corrected. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckThrottle_AtFullThrottle:
         bset    <BitFlags65,#$01                     ; wide-open throttle
@@ -191,6 +198,8 @@ LE61A:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckThrottle_AtIdle  ($E627)
+;
+; Throttle just closed: loads the idle feedback delay. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckThrottle_AtIdle:
         tstb
@@ -212,6 +221,9 @@ LE634:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckThrottle_VehicleSpeedStillAboveDecelIdle  ($E64D)
+;
+; Throttle closed with the car still moving: longer feedback delay. Then the self-calibration of
+; the lowest throttle value while the brake is applied. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckThrottle_VehicleSpeedStillAboveDecelIdle:
         ldaa    $00,x
@@ -255,6 +267,11 @@ LE68B:
 
 ;---------------------------------------------------------------------------------------------------
 ; UpdateGearSwitch_MM  ($E68E)
+;
+; Gear switch of the automatic transmission: SwitchInputs bit 5 set means a gear is engaged
+; (BitFlags_GearSwitches bit 3). After a change it waits for the transmission controller to report
+; the gear or for a coolant-dependent time (LC5EC, LC5FB) and starts the timers for idle and
+; spark. Manual gearbox (CONFIG bit 5 clear): the flag stays clear. [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -334,6 +351,9 @@ LE704:
 
 ;---------------------------------------------------------------------------------------------------
 ; GearSwitch_UpdateHoldTimer  ($E72A)
+;
+; Loads GearChangeHoldTimer and sets BitFlags67 bit 1 when the input at $040E bit 0 is low. Not
+; reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 GearSwitch_UpdateHoldTimer:
         ldaa    >Counter_IdleControl2
@@ -361,6 +381,10 @@ LE74E:
 
 ;---------------------------------------------------------------------------------------------------
 ; DebounceAcAndPowerSteeringSwitches_SM  ($E74F)
+;
+; Debounces the A/C request switch ($0409 bit 2, polarity by CONFIG2 bit 5), the pressure cut-out
+; with hysteresis LC8E1-LC8E4, and the power steering pressure switch (SwitchInputs bit 7, limit
+; LCDB0). [reviewed]
 ;
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------

@@ -327,7 +327,7 @@ L9DB4:
         jmp     >L9EFF
 
 L9DBB:
-        jsr     >CalculatePurgeFlowFactors
+        jsr     >CalculatePurgeFlowFactors           ; Purge: air flow index from pulse width and rpm (PurgeAirFlow), base duty from LC8F4 and a
         brset   <BitFlagsE3,#$04,L9E15
         brset   <BitFlagsE3,#$10,L9DE1
         ldaa    >LC8EA
@@ -586,6 +586,9 @@ L9F84:
 
 ;---------------------------------------------------------------------------------------------------
 ; FindCyl1Trim  ($9FFF)
+;
+; Cylinder trim 1: compares the learned trim with its cell and sets the limit flag. Not reached in
+; B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FindCyl1Trim:
         bclr    <CylTrimFlags,#$20
@@ -608,6 +611,9 @@ L9FA9:
 
 ;---------------------------------------------------------------------------------------------------
 ; FindCyl3Trim  ($A024)
+;
+; Cylinder trim 3: compares the learned trim with its cell and sets the limit flag. Not reached in
+; B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FindCyl3Trim:
         bclr    <CylTrimFlags,#$10
@@ -635,6 +641,9 @@ L9FDA:
 
 ;---------------------------------------------------------------------------------------------------
 ; IncludeCylTrimWithAdaptiveCells  ($A04C)
+;
+; Key-on: combines the cylinder trims with the adaptive cells, limits the cells, and prepares the
+; trim ramp for a cold engine (CylTrimRampA/B, LC4F6-LC4F8). [reviewed]
 ;
 ; Called from: StoreMAPVoltsAndCalcMAPValue
 ;---------------------------------------------------------------------------------------------------
@@ -677,20 +686,20 @@ LA016:
         beq     LA028
         cmpb    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
         beq     LA028
-        jsr     >LimitAdaptiveCell
+        jsr     >LimitAdaptiveCell                   ; Limits one adaptive cell (index B) to at most A.
 LA028:
         incb
         cmpb    #$0E
         bcs     LA016
         ldaa    <Cyl2_InjPWTrim
         ldab    >CL2PTR_Cyl2AdaptiveMemoryPointer    ; CL2PTR (Cyl2AdaptiveMemoryPointer)
-        jsr     >LimitAdaptiveCell
+        jsr     >LimitAdaptiveCell                   ; Limits one adaptive cell (index B) to at most A.
         ldaa    <Cyl1_InjPWTrim
         ldab    >CL1PTR_Cyl1AdaptiveMemoryPointer    ; CL1PTR (Cyl1AdaptiveMemoryPointer)
-        jsr     >LimitAdaptiveCell
+        jsr     >LimitAdaptiveCell                   ; Limits one adaptive cell (index B) to at most A.
         ldaa    <Cyl3_InjPWTrim
         ldab    >CL3PTR_Cyl3AdaptiveMemoryPointer    ; CL3PTR (Cyl3AdaptiveMemoryPointer)
-        jsr     >LimitAdaptiveCell
+        jsr     >LimitAdaptiveCell                   ; Limits one adaptive cell (index B) to at most A.
         bclr    <CylTrimFlags,#$38
 LA048:
         ldaa    <CoolantTemp
@@ -774,6 +783,8 @@ LA0CF:
 ;---------------------------------------------------------------------------------------------------
 ; LimitAdaptiveCell  ($A141)
 ;
+; Limits one adaptive cell (index B) to at most A. [reviewed]
+;
 ; Called from: IncludeCylTrimWithAdaptiveCells
 ;---------------------------------------------------------------------------------------------------
 LimitAdaptiveCell:
@@ -788,6 +799,9 @@ LA0DA:
 
 ;---------------------------------------------------------------------------------------------------
 ; CalculatePurgeFlowFactors  ($A14C)
+;
+; Purge: air flow index from pulse width and rpm (PurgeAirFlow), base duty from LC8F4 and a vacuum
+; factor from LC907. Not reached in B4CC. [reviewed]
 ;
 ; Called from: ControlPurgeSolenoid_MM
 ;---------------------------------------------------------------------------------------------------
@@ -1059,6 +1073,9 @@ LA2D0:
 
 ;---------------------------------------------------------------------------------------------------
 ; EvapMon_Abort  ($A344)
+;
+; Purge flow monitor: conditions lost, ends the test without a result. Not reached in B4CC.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 EvapMon_Abort:
         ldx     #$0463
@@ -1085,6 +1102,9 @@ LA2F4:
 
 ;---------------------------------------------------------------------------------------------------
 ; EvapMon_FailedPass  ($A373)
+;
+; Purge flow monitor: no reaction to full purge duty. After LCD49 tests in a row the monitor has
+; failed. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 EvapMon_FailedPass:
         ldaa    >EvapFailCount
@@ -1515,6 +1535,9 @@ LA60E:
 
 ;---------------------------------------------------------------------------------------------------
 ; FuelSysLean_FailedPass  ($A68D)
+;
+; Fuel system monitor, lean: counts a failed test, saves the engine conditions and sets the fault
+; bits. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FuelSysLean_FailedPass:
         oraa    #$48

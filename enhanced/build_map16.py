@@ -297,6 +297,14 @@ def calibration(p):
             f"MapOffsetLow:   dc.w ${o&65535:04X}\n"
             f"MapPressureMax: dc.w ${m:04X}\n").replace("\\$", "$")
 
+def strip_call_comments(src):
+    """Drop the generated comments after jsr/bsr in the copy, so that the text anchors below
+    match code only and do not depend on the wording of annotations/routines.md."""
+    for path in (src / "code").glob("*.asm"):
+        text = path.read_text(encoding="utf-8")
+        path.write_text(re.sub(r"(?m)^([ \t]+[jb]sr[ \t]+\S+)[ \t]+;.*$", r"\1", text), encoding="utf-8")
+
+
 def replace_once(path, old, new):
     s = path.read_text(encoding="utf-8")
     if s.count(old) != 1:
@@ -912,6 +920,7 @@ def build(base, variants, p, fuel16=False, boost_table=None, spark16=False, spar
         tmp = pathlib.Path(tmp)
         modified = tmp / "src"
         shutil.copytree(src, modified)
+        strip_call_comments(modified)
         patch_source(modified, base, p, stock_abi)
         if fuel16:
             patch_fuel16(modified, list(variants or meta), boost_table)

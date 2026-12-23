@@ -57,6 +57,9 @@ LF052:
 ;---------------------------------------------------------------------------------------------------
 ; ControlCruiseServo0_MM  ($F05E)
 ;
+; Cruise control switches: chooses the voltage table for the switch ladder by CONFIG2, needs four
+; equal readings and jumps to the switch handler. [reviewed]
+;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 ControlCruiseServo0_MM:
@@ -112,6 +115,8 @@ LF0AC:
 
 ;---------------------------------------------------------------------------------------------------
 ; CruiseSwitch_Off  ($F0B0)
+;
+; Cruise switch: control switched off. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_Off:
         bclr    <CruiseSwitchFlags,#$0D
@@ -121,6 +126,8 @@ CruiseSwitch_Off:
 
 ;---------------------------------------------------------------------------------------------------
 ; CruiseSwitch_Released  ($F0B8)
+;
+; Cruise switch: nothing pressed. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_Released:
         brclr   <CruiseSwitchFlags,#$01,LF10A
@@ -130,6 +137,8 @@ CruiseSwitch_Released:
 
 ;---------------------------------------------------------------------------------------------------
 ; CruiseSwitch_Bit2  ($F0C1)
+;
+; Cruise switch: sets CruiseSwitchFlags bits 1 and 2 (resume and accelerate). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_Bit2:
         brclr   <CruiseSwitchFlags,#$01,LF10A
@@ -140,6 +149,8 @@ CruiseSwitch_Bit2:
 
 ;---------------------------------------------------------------------------------------------------
 ; CruiseSwitch_Cancel  ($F0CD)
+;
+; Cruise switch: cancel. Sets CruiseSwitchFlags bits 1 and 3. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_Cancel:
         brclr   <CruiseSwitchFlags,#$01,LF10A
@@ -150,6 +161,8 @@ CruiseSwitch_Cancel:
 
 ;---------------------------------------------------------------------------------------------------
 ; CruiseSwitch_OnOffButton  ($F0D9)
+;
+; Cruise switch: on/off button, changes the state at each press. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_OnOffButton:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
@@ -173,6 +186,10 @@ LF0F6:
 
 ;---------------------------------------------------------------------------------------------------
 ; CruiseSwitch_NoButton  ($F101)
+;
+; Cruise switch: no button. Then the main cruise control: SpeedToRpmRatio, the reasons to switch
+; off (Counter_Cruise_1 holds the reason), driver faults, set, resume, coast and accelerate.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CruiseSwitch_NoButton:
         bclr    <CruiseSwitchFlags,#$0C
@@ -485,7 +502,7 @@ LF334:
         stab    <CruiseSpeedSetpoint
         staa    <Temp2
 LF33A:
-        jsr     >CruiseInitialDuty
+        jsr     >CruiseInitialDuty                   ; Cruise control: starting duty from the set speed (LCA0E), engine vacuum (LCA1D) and the le
         ldab    <Temp2
         cba
         bhi     LF343
@@ -535,7 +552,7 @@ LF37F:
         bset    <CruiseStatus_1,#$20
         bclr    <CruiseStatus_1,#$80
         bclr    <BitFlags73,#$08
-        jsr     >CruiseInitialDuty
+        jsr     >CruiseInitialDuty                   ; Cruise control: starting duty from the set speed (LCA0E), engine vacuum (LCA1D) and the le
         staa    <Temp2
         ldaa    <CruiseSpeedSetpoint
         suba    <VehicleSpeedScaled
@@ -789,7 +806,7 @@ LF541:
 LF55C:
         clra
 LF55D:
-        jsr     >CalculateVehicleSpeedOrEngineRpms
+        jsr     >CalculateVehicleSpeedOrEngineRpms   ; 16-bit division helper: (constant in D:X) divided by the period at Y, limited to $FFFF.
 LF560:
         ldx     <VehicleSpeed_HB
         stx     <Temp0
@@ -917,7 +934,7 @@ LF624:
         addd    <Temp0
         asra
         rorb
-        bsr     CruiseScaleSaturate
+        bsr     CruiseScaleSaturate                  ; Cruise control: doubles a signed value with saturation.
 LF62A:
         stab    <CruiseControlVar1
         bra     LF63F
@@ -925,6 +942,8 @@ LF62A:
 
 ;---------------------------------------------------------------------------------------------------
 ; CruiseScaleSaturate  ($F62E)
+;
+; Cruise control: doubles a signed value with saturation. [reviewed]
 ;
 ; Called from: CruiseErrorToDuty, CruiseSwitch_NoButton
 ;---------------------------------------------------------------------------------------------------
@@ -1124,7 +1143,7 @@ LF751:
         ldx     #CRUZ4_UnknownTableForCruiseControl4 ; CRUZ4 (UnknownTableForCruiseControl4)
         stx     <Temp2
         ldx     #CRUZ5_UnknownTableForCruiseControl5 ; CRUZ5 (UnknownTableForCruiseControl5)
-        bsr     CruiseErrorToDuty
+        bsr     CruiseErrorToDuty                    ; Cruise control: servo duty from the speed error and its change (two table look-ups).
         oraa    #$80
         ldab    <Temp4
         cba
@@ -1158,7 +1177,7 @@ LF791:
         ldx     #CRUZ2_UnknownTableForCruiseControl2 ; CRUZ2 (UnknownTableForCruiseControl2)
         stx     <Temp2
         ldx     #CRUZ3_UnknownTableForCruiseControl3 ; CRUZ3 (UnknownTableForCruiseControl3)
-        bsr     CruiseErrorToDuty
+        bsr     CruiseErrorToDuty                    ; Cruise control: servo duty from the speed error and its change (two table look-ups).
         ldab    <Temp4
         cba
         bcc     LF7A7
@@ -1171,6 +1190,9 @@ LF7A7:
 
 ;---------------------------------------------------------------------------------------------------
 ; CruiseErrorToDuty  ($F7AB)
+;
+; Cruise control: servo duty from the speed error and its change (two table look-ups). Then the
+; vacuum and vent solenoid outputs. [reviewed]
 ;
 ; Called from: CruiseScaleSaturate
 ;---------------------------------------------------------------------------------------------------
@@ -1187,14 +1209,14 @@ CruiseErrorToDuty:
         rorb
         asra
         rorb
-        jsr     >CruiseScaleSaturate
+        jsr     >CruiseScaleSaturate                 ; Cruise control: doubles a signed value with saturation.
         tba
         adda    #$80
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldx     <Temp2
         staa    <Temp2
         ldd     <Temp0
-        jsr     >CruiseScaleSaturate
+        jsr     >CruiseScaleSaturate                 ; Cruise control: doubles a signed value with saturation.
         tba
         adda    #$80
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -1283,6 +1305,9 @@ LF850:
 
 ;---------------------------------------------------------------------------------------------------
 ; CruiseInitialDuty  ($F851)
+;
+; Cruise control: starting duty from the set speed (LCA0E), engine vacuum (LCA1D) and the learned
+; offsets at $002A and $002B. [reviewed]
 ;
 ; Called from: CruiseSwitch_NoButton
 ;---------------------------------------------------------------------------------------------------

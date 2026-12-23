@@ -416,7 +416,7 @@ L7B49:
         ldaa    #$10
         staa    $30,x
         ldd     <LastDistributorFallingEdgeTime
-        jsr     >DetermineNumberOfOverflowsBetweenCamSensorPulses_MM
+        jsr     >DetermineNumberOfOverflowsBetweenCamSensorPulses_MM ; Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCamPulses).
         staa    <TimerOverflowsBetweenCamPulses
         ldd     <LastDistributorFallingEdgeTime
         subd    <LastCamFallingEdgeTime
@@ -449,7 +449,7 @@ L7B75:
 ;---------------------------------------------------------------------------------------------------
 ScheduleIgnitionCoils:
         ldaa    <Temp5
-        jsr     >DebugMode_SparkOverride
+        jsr     >DebugMode_SparkOverride             ; Development mode: replaces the spark advance with DebugTemp0 when DebugRAM bit 1 is set.
         cmpa    #$D8
         bge     L7B85
         ldaa    #$D8
@@ -634,7 +634,7 @@ L7CE8:
         ldab    $31,x
         brclr   <BitFlags67,#$20,L7CF3
         tba
-        jsr     >CheckForBadMAP
+        jsr     >CheckForBadMAP                      ; Returns the default MAP voltage during the first passes after a start while the MAP signal
         tab
 L7CF3:
         stab    <MapVolts
@@ -718,7 +718,7 @@ L7DA1:
 
 L7DB1:
         ldaa    #$08
-        jsr     >ResetErrorCodeIfTimerExpired
+        jsr     >ResetErrorCodeIfTimerExpired        ; Counts FaultClearTimer for the fault number in A.
 L7DB6:
         ldx     #$017E
         bclr    $00,x,#$F0
@@ -1112,6 +1112,10 @@ L8058:
 ;---------------------------------------------------------------------------------------------------
 ; CheckCamCrankAlignment_SM  ($8028)
 ;
+; Compares the camshaft sensor with the crankshaft: measures the angle of the cam edge, learns the
+; offset in EEPROM ($B61D) and reports P1390 (timing belt skipped), P1391, P0340 or P0335. Runs in
+; a sub-loop. [reviewed]
+;
 ; Called from: SubLoopB
 ;---------------------------------------------------------------------------------------------------
 CheckCamCrankAlignment_SM:
@@ -1425,6 +1429,9 @@ L82C6:
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankFuel_ToCommonEnd  ($82A4)
+;
+; Crank interrupt, coil part: the engine turns too slowly for scheduling, jumps to the common end.
+; Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CrankFuel_ToCommonEnd:
         jmp     >L83A1
@@ -1710,7 +1717,7 @@ L84CB:
 L84ED:
         brclr   <b58_IPL1,#$A0,CrankMapRpmUpdate
 L84F1:
-        jsr     >SimulateMapReadingFromTps
+        jsr     >SimulateMapReadingFromTps           ; Substitute MAP value from throttle and engine speed, used when the MAP sensor has failed.
         bra     L84F9
 
 
@@ -2624,6 +2631,8 @@ L8B2D:
 
 ;---------------------------------------------------------------------------------------------------
 ; LOAD_MAX_INJ_PULSEWIDTH  ($8B04)
+;
+; Limits the injector pulse width to the maximum. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 LOAD_MAX_INJ_PULSEWIDTH:
         ldd     #$FFFF
@@ -2649,6 +2658,8 @@ HandleTransitionFromStartToRun:
 
 ;---------------------------------------------------------------------------------------------------
 ; TransitionFromStartToRunComplete  ($8B17)
+;
+; End of the change from starting fuel to running fuel. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransitionFromStartToRunComplete:
         ldd     <Temp5
@@ -2755,7 +2766,7 @@ L8BE4:
 L8BEF:
         ldaa    <Counter_FuelEngRunning
         bne     L8BF6
-        jsr     >CylinderCutPattern
+        jsr     >CylinderCutPattern                  ; Fuel return after a cut: gives the cylinder pattern (table LC55F) from the rpm error and F
 L8BF6:
         bita    #$0F
         beq     L8C1C
@@ -2796,7 +2807,7 @@ L8C28:
         std     <LastDistributorFallingEdgeTime
         ldaa    <Counter_FuelEngRunning
         bne     L8C59
-        jsr     >CylinderCutPattern
+        jsr     >CylinderCutPattern                  ; Fuel return after a cut: gives the cylinder pattern (table LC55F) from the rpm error and F
         bita    #$0F
         beq     L8C7F
         deca
@@ -2824,7 +2835,7 @@ L8C59:
         beq     L8C87
         ldaa    <Counter_FuelEngRunning
         bne     L8C83
-        jsr     >CylinderCutPattern
+        jsr     >CylinderCutPattern                  ; Fuel return after a cut: gives the cylinder pattern (table LC55F) from the rpm error and F
         bita    #$0F
         beq     L8C7F
         deca
@@ -2920,6 +2931,10 @@ InjCylinderClearMasks:
 ; byte to drop one cylinder from the mask. (Earlier versions of these annotations read the table
 ; as code pointers, which made the $FF filler at $FEFD look like code.)
 ;
+;
+; Written from the code of 5269718 and 5007033 (base B4CC). A constant named LCxxx is the
+; calibration item at that address; it is described in docs/*/calibration_tables.md.
+;
 ; Called from: IncludeInjectorLatency
 ;---------------------------------------------------------------------------------------------------
 NextCylinderMask:
@@ -2940,6 +2955,9 @@ L8D1B:
 
 ;---------------------------------------------------------------------------------------------------
 ; CylinderCutPattern  ($8CEE)
+;
+; Fuel return after a cut: gives the cylinder pattern (table LC55F) from the rpm error and
+; FuelReturnEvents, so that the cylinders come back one after another. [reviewed]
 ;
 ; Called from: IncludeInjectorLatency
 ;---------------------------------------------------------------------------------------------------

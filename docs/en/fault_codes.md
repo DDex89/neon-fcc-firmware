@@ -77,7 +77,7 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 32 | `$D5E3` | 21 | P0134 | Upstream O2 sensor stays at center | yes | `C3` E P3 | 1 | 05.0 | `VerifyOperationOfASDRelayAndO2Sensor_MM` |
 | 33 | `$D5EB` | 17 |  | *Engine too cold too long* | yes | `80`  | 1 | 05.1 | `VerifyOperationOfThermostat_MM` |
 | 34 | `$D5F3` | 37 |  | *Transmission (PTU / TCC, temperature)* | — | `00`  | 1 | 05.2 |  |
-| 35 | `$D5FB` | 15 | P0500 | Vehicle speed sensor | yes | `D3` E C P3 | 32 | 05.3 | `DetectAlternatorFault_MM` |
+| 35 | `$D5FB` | 15 | P0500 | Vehicle speed sensor | yes | `D3` E C P3 | 32 | 05.3 | `CheckVehicleSpeedSensor_MM` |
 | 36 | `$D603` | 14 | P0107 | MAP sensor voltage low | yes | `D3` E C P3 | 20 | 05.4 | `VerifyOperationOfMapSensor_MM` |
 | 37 | `$D60B` | 14 | P0108 | MAP sensor voltage high | yes | `D3` E C P3 | 20 | 05.5 | `VerifyOperationOfMapSensor_MM` |
 | 38 | `$D613` | 13 |  | *MAP: no change in vacuum* | — | `13` C P3 | 10 | 05.6 |  |
@@ -148,15 +148,15 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 103 | `$D81B` | 21 | P0135 | Upstream O2 sensor heater failure | yes | `CB` E I P3 | 1 | 0D.7 |  |
 | 104 | `$D823` | 21 | P0139 | Downstream O2 sensor slow response | yes | `C3` E P3 | 1 | 0C.0 | `VerifyOperationOfDownstreamO2Sensor_MM` |
 | 105 | `$D82B` | 21 | P0141 | Downstream O2 sensor heater failure | yes | `CB` E I P3 | 1 | 0C.1 |  |
-| 106 | `$D833` | 43 | P0300 | Random misfire | yes | `CC` E I P4 | 1 | 0C.2 | `ObdProcessMonitorResult`, `ObdTripEndLogic` |
-| 107 | `$D83B` | 43 | P0301 | Cylinder 1 misfire | yes | `CC` E I P4 | 1 | 0C.3 | `ObdProcessMonitorResult` |
-| 108 | `$D843` | 43 | P0302 | Cylinder 2 misfire | yes | `CC` E I P4 | 1 | 0C.4 | `ObdProcessMonitorResult` |
-| 109 | `$D84B` | 43 | P0303 | Cylinder 3 misfire | yes | `CC` E I P4 | 1 | 0C.5 | `ObdProcessMonitorResult` |
-| 110 | `$D853` | 43 | P0304 | Cylinder 4 misfire | yes | `CC` E I P4 | 1 | 0C.6 | `ObdProcessMonitorResult` |
+| 106 | `$D833` | 43 | P0300 | Random misfire | yes | `CC` E I P4 | 1 | 0C.2 | `ObdMisfireSelectCode`, `ObdTripEndLogic` |
+| 107 | `$D83B` | 43 | P0301 | Cylinder 1 misfire | yes | `CC` E I P4 | 1 | 0C.3 | `ObdMisfireSelectCode` |
+| 108 | `$D843` | 43 | P0302 | Cylinder 2 misfire | yes | `CC` E I P4 | 1 | 0C.4 | `ObdMisfireSelectCode` |
+| 109 | `$D84B` | 43 | P0303 | Cylinder 3 misfire | yes | `CC` E I P4 | 1 | 0C.5 | `ObdMisfireSelectCode` |
+| 110 | `$D853` | 43 | P0304 | Cylinder 4 misfire | yes | `CC` E I P4 | 1 | 0C.6 | `ObdMisfireSelectCode` |
 | 111 | `$D85B` | 36 | P0411 | Secondary air: incorrect flow | — | `0B` I P3 | 1 | 0C.7 |  |
 | 112 | `$D863` | 64 | P0422 | Catalyst efficiency below threshold | yes | `CB` E I P3 | 1 | 0F.0 |  |
 | 113 | `$D86B` | 31 | P0441 | EVAP purge flow | — | `0B` I P3 | 1 | 0F.1 |  |
-| 114 | `$D873` | 37 | P1899 | Park/neutral switch stuck | — | `03` P3 | 1 | 0F.2 | `IncrementOrClearNormalOpCounter_SM`, `CheckParkNeutralSwitch_MM` |
+| 114 | `$D873` | 37 | P1899 | Park/neutral switch stuck | — | `03` P3 | 1 | 0F.2 | `CheckParkNeutralSwitch_MM`, `IncrementOrClearNormalOpCounter_SM` |
 | 115 | `$D87B` | 65 | P0551 | Power steering pressure switch | yes | `C3` E P3 | 43 | 0F.3 | `CheckPowerSteeringSwitch_SM` |
 | 116 | `$D883` | 27 |  | *Injector control circuit* | — | `03` P3 | 1 | 0F.4 |  |
 | 117 | `$D88B` | 43 |  | *Ignition coil / misfire* | — | `03` P3 | 1 | 0F.5 |  |

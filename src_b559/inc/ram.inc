@@ -374,7 +374,7 @@ AdaptiveRetardValue_A                        equ $0196
 Counter_DeltaEngineRPM_1                     equ $0197
 DeltaRpmRetardHeld                           equ $0198
 DeltaRpmRetardTime                           equ $0199
-FuelLookupValue3D                            equ $019A
+O2DiagCounter                                equ $019A
 PreviousMAPTemp                              equ $019B
 PtuHoldCounter                               equ $019C
 MisfireEventCount                            equ $019D
@@ -513,8 +513,8 @@ InjTimingCode_Next                           equ $0448
 CrankEventCounter                            equ $0449
 InjTimingRpmBand                             equ $044A
 InjTimingMapBand                             equ $044B
-AsyncFuel_MapAtTipIn                         equ $044C
-AsyncFuel_RpmAtTipIn                         equ $044D
+InjTimingMapLast                             equ $044C
+InjTimingRpmLast                             equ $044D
 InjectorFaultIndex                           equ $044E
 AISEnleanmentPW                              equ $044F
 FuelReturnEvents                             equ $0450

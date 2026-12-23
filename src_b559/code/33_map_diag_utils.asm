@@ -264,6 +264,9 @@ LEA94:
 
 ;---------------------------------------------------------------------------------------------------
 ; TestAToXPlus3  ($EA9C)
+;
+; Table helper for monitor conditions: tests the bits of A in the condition record. Not reached in
+; B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TestAToXPlus3:
         bita    $03,x
@@ -272,6 +275,8 @@ TestAToXPlus3:
 
 ;---------------------------------------------------------------------------------------------------
 ; ToggleBitsAbyXPlus3  ($EA9F)
+;
+; Table helper: takes the masked bits that are not set. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ToggleBitsAbyXPlus3:
         anda    $03,x
@@ -281,6 +286,8 @@ ToggleBitsAbyXPlus3:
 
 ;---------------------------------------------------------------------------------------------------
 ; SetAllLessThanXPlus3  ($EAA4)
+;
+; Table helper: true when A is not above the limit in the record. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SetAllLessThanXPlus3:
         cmpa    $03,x
@@ -297,6 +304,8 @@ LEAAC:
 
 ;---------------------------------------------------------------------------------------------------
 ; SetAllGrtrThanXPlus3  ($EAAF)
+;
+; Table helper: true when A is not below the limit in the record. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SetAllGrtrThanXPlus3:
         cmpa    $03,x
@@ -337,7 +346,7 @@ LEAC4:
         ldx     $06,y
         ldaa    $00,x
         pshy
-        jsr     >ObdClearGoodTrips
+        jsr     >ObdClearGoodTrips                   ; OBD-II: clears the count of good trips.
         puly
 LEADB:
         ldx     $02,y
@@ -411,14 +420,14 @@ LEB71:
         staa    >LastEmissionFault
         cmpa    >ErrBytes_CODE43_e
         bne     LEB90
-        jsr     >ObdMisfireSelectCode
+        jsr     >ObdMisfireSelectCode                ; OBD-II misfire: chooses the code for one cylinder or for several cylinders (P0300) from Mi
 LEB90:
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         puly
         ldx     $06,y
         ldaa    $00,x
         pshy
-        jsr     >ObdClearGoodTrips
+        jsr     >ObdClearGoodTrips                   ; OBD-II: clears the count of good trips.
         puly
 LEBA1:
         jmp     >LEC11
@@ -430,7 +439,7 @@ LEBA7:
         ldx     $06,y
         ldaa    $00,x
         pshy
-        jsr     >ObdCountGoodTrip
+        jsr     >ObdCountGoodTrip                    ; OBD-II: counts a trip without a new emission fault.
         puly
         ldx     $02,y
         brclr   $00,x,#$30,LEBA1
@@ -462,7 +471,7 @@ LEBE8:
         bcs     LEC11
 LEBF3:
         brset   $02,x,#$02,LEBFA
-        jsr     >ClearXtoXPlus3
+        jsr     >ClearXtoXPlus3                      ; Clears three bytes of a similar-conditions record.
 LEBFA:
         ldx     $02,y
         bclr    $00,x,#$10
@@ -472,7 +481,7 @@ LEBFA:
         cmpa    $06,y
         bne     LEC11
 LEC0E:
-        jsr     >EraseErorrCodes
+        jsr     >EraseErorrCodes                     ; Clears the stored codes and the freeze frame.
 LEC11:
         ldx     $02,y
         bclr    $00,x,#$48
@@ -482,6 +491,9 @@ LEC17:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdCountGoodTrip  ($EC18)
+;
+; OBD-II: counts a trip without a new emission fault. Three such trips switch the lamp off. Not
+; reached in B4CC. [reviewed]
 ;
 ; Called from: ObdProcessMonitorResult, ObdTripEndLogic
 ;---------------------------------------------------------------------------------------------------
@@ -502,6 +514,8 @@ LEC30:
 ;---------------------------------------------------------------------------------------------------
 ; ObdClearGoodTrips  ($EC31)
 ;
+; OBD-II: clears the count of good trips. [reviewed]
+;
 ; Called from: ObdProcessMonitorResult, ThrowNonCriticalError
 ;---------------------------------------------------------------------------------------------------
 ObdClearGoodTrips:
@@ -513,6 +527,9 @@ ObdClearGoodTrips:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdMisfireSelectCode  ($EC3B)
+;
+; OBD-II misfire: chooses the code for one cylinder or for several cylinders (P0300) from
+; MisfireCylConfirmed. Not reached in B4CC. [reviewed]
 ;
 ; Called from: ObdProcessMonitorResult
 ;---------------------------------------------------------------------------------------------------
@@ -571,8 +588,9 @@ LEC82:
 ; stored one. [reviewed]
 ;
 ; Saves the fault index, $043B, MaxRPMxMaxMAPFraction (load), CoolantTempUnfiltered, the O2
-; feedback counter (short-term trim), FuelTrimSum (long-term trim), $0219, EngineRpm_HB and
-; VehicleSpeed_HB. The priority is kept in ISO_ErrBitStatus. EraseErorrCodes clears the frame.
+; feedback counter (short-term trim), ValueFromAdaptiveMemory (long-term trim), $0219,
+; EngineRpm_HB and VehicleSpeed_HB. The priority is kept in ISO_ErrBitStatus. EraseErorrCodes
+; clears the frame.
 ;
 ; Called from: ObdProcessMonitorResult, ThrowNonCriticalError
 ;---------------------------------------------------------------------------------------------------
@@ -606,6 +624,8 @@ LECBB:
 
 ;---------------------------------------------------------------------------------------------------
 ; EraseErorrCodes  ($ECBC)
+;
+; Clears the stored codes and the freeze frame. Not reached in B4CC. [reviewed]
 ;
 ; Called from: ObdAutoClearCodes, ObdProcessMonitorResult, ObdTripEndLogic
 ;---------------------------------------------------------------------------------------------------
@@ -691,6 +711,8 @@ LED1A:
 
 ;---------------------------------------------------------------------------------------------------
 ; ClearXtoXPlus3  ($ED1B)
+;
+; Clears three bytes of a similar-conditions record. [reviewed]
 ;
 ; Called from: CheckHighAsdVoltsCondition_SM, ObdProcessMonitorResult, ObdTripEndLogic
 ;---------------------------------------------------------------------------------------------------
@@ -833,7 +855,7 @@ ObdAutoClearCodes:
         cmpa    #$28
         bcs     LEE13
         clr     >WarmupCycleCount
-        jsr     >EraseErorrCodes
+        jsr     >EraseErorrCodes                     ; Clears the stored codes and the freeze frame.
         ldy     #ObdMonitorTable
         ldab    #$0E
 LEDEE:
@@ -879,7 +901,7 @@ ObdUpdateReadiness:
 LEE1E:
         brclr   $00,x,#$01,LEE31
         ldy     #$E97F
-        jsr     >ObdTestTripResult
+        jsr     >ObdTestTripResult                   ; OBD-II: carry set when the monitor of the record in Y has finished with the result that th
         bcc     LEE31
         ldx     #$0100
         bclr    $00,x,#$01
@@ -892,7 +914,7 @@ LEE33:
         ldx     #$0100
         brclr   $00,x,#$04,LEE4F
         ldy     #$E971
-        jsr     >ObdTestTripResult
+        jsr     >ObdTestTripResult                   ; OBD-II: carry set when the monitor of the record in Y has finished with the result that th
         bcc     LEE4F
         ldx     #$0100
         bclr    $00,x,#$04
@@ -900,7 +922,7 @@ LEE4F:
         ldx     #$0100
         brclr   $00,x,#$08,LEE65
         ldy     #$E963
-        jsr     >ObdTestTripResult
+        jsr     >ObdTestTripResult                   ; OBD-II: carry set when the monitor of the record in Y has finished with the result that th
         bcc     LEE65
         ldx     #$0100
         bclr    $00,x,#$08
@@ -913,7 +935,7 @@ LEE67:
         ldx     #$0100
         brclr   $00,x,#$20,LEE83
         ldy     #$E955
-        jsr     >ObdTestTripResult
+        jsr     >ObdTestTripResult                   ; OBD-II: carry set when the monitor of the record in Y has finished with the result that th
         bcc     LEE83
         ldx     #$0100
         bclr    $00,x,#$20
@@ -921,10 +943,10 @@ LEE83:
         ldx     #$0100
         brclr   $00,x,#$40,LEEA2
         ldy     #ObdMonitorTable
-        jsr     >ObdTestTripResult
+        jsr     >ObdTestTripResult                   ; OBD-II: carry set when the monitor of the record in Y has finished with the result that th
         bcc     LEEA2
         ldy     #$E947
-        jsr     >ObdTestTripResult
+        jsr     >ObdTestTripResult                   ; OBD-II: carry set when the monitor of the record in Y has finished with the result that th
         bcc     LEEA2
         ldx     #$0100
         bclr    $00,x,#$40
@@ -932,7 +954,7 @@ LEEA2:
         ldx     #$0100
         brclr   $00,x,#$80,LEEB8
         ldy     #$E98D
-        jsr     >ObdTestTripResult
+        jsr     >ObdTestTripResult                   ; OBD-II: carry set when the monitor of the record in Y has finished with the result that th
         bcc     LEEB8
         ldx     #$0100
         bclr    $00,x,#$80
@@ -942,6 +964,9 @@ LEEB8:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdTestTripResult  ($EEB9)
+;
+; OBD-II: carry set when the monitor of the record in Y has finished with the result that the lamp
+; logic needs. Not reached in B4CC. [reviewed]
 ;
 ; Called from: ObdUpdateReadiness
 ;---------------------------------------------------------------------------------------------------
@@ -1023,7 +1048,7 @@ LEF2D:
         brset   $02,x,#$02,LEF37
 LEF31:
         ldaa    >LastEmissionFault
-        jsr     >ObdCountGoodTrip
+        jsr     >ObdCountGoodTrip                    ; OBD-II: counts a trip without a new emission fault.
 LEF37:
         ldaa    >ObdGoodTripCount
         cmpa    #$50
@@ -1033,7 +1058,7 @@ LEF37:
         bclr    $00,y,#$10
         ldx     #$0129
         brset   $02,x,#$02,LEF55
-        jsr     >ClearXtoXPlus3
+        jsr     >ClearXtoXPlus3                      ; Clears three bytes of a similar-conditions record.
 LEF55:
         ldy     #$0117
         brclr   $00,y,#$10,LEF70
@@ -1041,7 +1066,7 @@ LEF55:
         ldx     #$012D
         brset   $02,x,#$02,LEF70
         brclr   $02,x,#$20,LEF70
-        jsr     >ClearXtoXPlus3
+        jsr     >ClearXtoXPlus3                      ; Clears three bytes of a similar-conditions record.
 LEF70:
         ldy     #$0118
         brclr   $00,y,#$10,LEF8B
@@ -1049,7 +1074,7 @@ LEF70:
         ldx     #$012D
         brset   $02,x,#$02,LEF8B
         brclr   $02,x,#$10,LEF70
-        jsr     >ClearXtoXPlus3
+        jsr     >ClearXtoXPlus3                      ; Clears three bytes of a similar-conditions record.
 LEF8B:
         ldaa    >ISO_ErrBitStatus
         cmpa    #$03
@@ -1063,7 +1088,7 @@ LEF8B:
         cmpa    >ErrBytes_CODE51_d
         bne     LEFA9
 LEFA6:
-        jsr     >EraseErorrCodes
+        jsr     >EraseErorrCodes                     ; Clears the stored codes and the freeze frame.
 LEFA9:
         rts
 

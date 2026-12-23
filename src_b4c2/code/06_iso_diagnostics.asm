@@ -12,6 +12,9 @@
 ;---------------------------------------------------------------------------------------------------
 ; HanldeISODiagnosticComs  ($1AB3)
 ;
+; ISO 9141 state machine dispatcher: runs the state in ISODiagTestOffset from the TOC1 interrupt,
+; once per tick. [reviewed]
+;
 ; Called from: TurnAlternatorOff
 ;---------------------------------------------------------------------------------------------------
 HanldeISODiagnosticComs:
@@ -82,6 +85,9 @@ L1B2C:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState00_WaitBreak  ($1B2B)
+;
+; ISO state 0: waits for the start of the 5-baud address on the K line (SCI switched off, line
+; read as a port bit). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState00_WaitBreak:
         ldy     #$0400
@@ -118,6 +124,8 @@ L1B76:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState01  ($1B70)
+;
+; ISO state 1: confirms the start bit by sampling the line several times. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState01:
         dec     >IsoStep
@@ -151,6 +159,8 @@ L1BAE:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState02  ($1BA8)
+;
+; ISO state 2: finishes the start bit and clears the receive variables. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState02:
         dec     >IsoStep
@@ -188,6 +198,9 @@ L1BF0:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState03  ($1BEA)
+;
+; ISO state 3: samples the eight address bits at 5 baud, three samples per bit with a majority
+; vote, and accepts only address $33. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState03:
         dec     >IsoStep
@@ -245,6 +258,8 @@ L1C53:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState04_Wait  ($1C4D)
+;
+; ISO state 4: pause before the reply. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState04_Wait:
         dec     >IsoStep
@@ -256,6 +271,8 @@ L1C5C:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState05_SendSync55  ($1C56)
+;
+; ISO state 5: sets the SCI to 10400 baud and sends the sync byte $55. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState05_SendSync55:
         ldab    #$12
@@ -282,6 +299,8 @@ L1C6A:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState06_Wait  ($1C84)
+;
+; ISO state 6: pause. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState06_Wait:
         dec     >IsoStep
@@ -293,6 +312,8 @@ L1C93:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState07_SendKey08  ($1C8D)
+;
+; ISO state 7: sends the first key byte $08. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState07_SendKey08:
         ldaa    >SCSR
@@ -307,6 +328,8 @@ IsoState07_SendKey08:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState08_Wait  ($1CA1)
+;
+; ISO state 8: pause. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState08_Wait:
         dec     >IsoStep
@@ -318,6 +341,8 @@ L1CB0:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState09_SendKey08  ($1CAA)
+;
+; ISO state 9: sends the second key byte $08. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState09_SendKey08:
         ldaa    >SCSR
@@ -332,6 +357,8 @@ IsoState09_SendKey08:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState10_WaitKeyReply  ($1CBE)
+;
+; ISO state 10: drops the echo of the ECU's own byte and waits. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState10_WaitKeyReply:
         ldaa    >SCSR
@@ -347,6 +374,9 @@ L1CD8:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState11_CheckKeyReply  ($1CD2)
+;
+; ISO state 11: expects the inverted second key byte ($F7) from the tester. Any other byte or a
+; timeout returns to state 0. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState11_CheckKeyReply:
         ldaa    >SCSR
@@ -381,6 +411,8 @@ L1D05:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState12_Wait  ($1CFF)
+;
+; ISO state 12: pause. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState12_Wait:
         dec     >IsoStep
@@ -392,6 +424,8 @@ L1D0E:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState13_SendAddressCC  ($1D08)
+;
+; ISO state 13: sends the inverted address $CC. The connection is now open. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState13_SendAddressCC:
         ldaa    >SCSR
@@ -407,6 +441,9 @@ IsoState13_SendAddressCC:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState14_Listen  ($1D1D)
+;
+; ISO state 14: idle. Leaves when the session timer IsoSessionTimer runs out or a byte arrives.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState14_Listen:
         ldaa    >SCSR
@@ -422,6 +459,8 @@ L1D37:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState15_FirstByte  ($1D31)
+;
+; ISO state 15: checks the first byte of a request. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState15_FirstByte:
         ldaa    >SCSR
@@ -452,6 +491,9 @@ L1D65:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState16_ReceiveRequest  ($1D5F)
+;
+; ISO state 16: collects the request up to the gap that ends it, then calls IsoValidateRequest.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState16_ReceiveRequest:
         ldaa    >SCSR
@@ -508,6 +550,9 @@ L1DC2:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoState17_SendResponse  ($1DBC)
+;
+; ISO state 17: sends the reply bytes from IsoTxPtr_HB to IsoTxEndPtr_HB, one per tick slot, and
+; drops the echo. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoState17_SendResponse:
         dec     >IsoStep
@@ -549,6 +594,9 @@ L1E0D:
 
 ;---------------------------------------------------------------------------------------------------
 ; UpdateIsoSessionTimer_SM  ($1E07)
+;
+; Counts the ISO session timer. When it runs out (about 4.9 s without a request) the session is
+; closed. [reviewed]
 ;
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------
@@ -723,6 +771,10 @@ L1F10:
 
 ;---------------------------------------------------------------------------------------------------
 ; IsoFinishResponse  ($1F10)
+;
+; Finishes an ISO reply: X points behind the last data byte. Adds the bytes from IsoReqHeader1 on,
+; stores the sum as the checksum and sets the transmit pointers. The code after it handles the
+; request services. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 IsoFinishResponse:
         stx     >IsoTxEndPtr_HB
@@ -1213,7 +1265,7 @@ L2256:
 ;---------------------------------------------------------------------------------------------------
 ; ObdPid07_LongTermTrim  ($225A)
 ;
-; Service 1 PID $07: long-term fuel trim (FuelTrimSum). [reviewed]
+; Service 1 PID $07: long-term fuel trim (ValueFromAdaptiveMemory). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdPid07_LongTermTrim:
         ldaa    #$01

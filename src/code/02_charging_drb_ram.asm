@@ -94,6 +94,10 @@ L13A4:
 
 ;---------------------------------------------------------------------------------------------------
 ; TurnAlternatorOn  ($13A8)
+;
+; Alternator field on: writes PORTA-side bit 2 of $0400, latches it with a pulse on $0402 bit 2,
+; remembers the state in BitFlags72 bit 2 and counts the "on" ticks in AlternatorOnCount.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TurnAlternatorOn:
         bset    $00,y,#$04
@@ -105,6 +109,10 @@ L13B2:
 
 ;---------------------------------------------------------------------------------------------------
 ; TurnAlternatorOff  ($13B4)
+;
+; Alternator field off, with the same latch pulse. Every 128 ticks the "on" count is turned into a
+; duty value (AlternatorDutyFiltered) and filtered into AlternatorLoadFiltered with weight LC79F.
+; Then the interrupt restarts the A/D. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TurnAlternatorOff:
         bclr    $00,y,#$04
@@ -168,7 +176,7 @@ L141C:
         pula
         brclr   <BitFlags67,#$20,L1427
 L1424:
-        jsr     >CheckForBadMAP
+        jsr     >CheckForBadMAP                      ; Returns the default MAP voltage during the first passes after a start while the MAP signal
 L1427:
         brclr   <BitFlags67,#$40,L1433
         brset   <BitFlags6a,#$04,L1433
@@ -186,10 +194,13 @@ L1442:
 L1445:
         staa    >MAPTemp_B
 L1448:
-        jsr     >HanldeISODiagnosticComs
+        jsr     >HanldeISODiagnosticComs             ; ISO 9141 state machine dispatcher: runs the state in ISODiagTestOffset from the TOC1 inter
 
 ;---------------------------------------------------------------------------------------------------
 ; XmitRequestedRamLocation_DRBII  ($144B)
+;
+; DRB II fast logging inside the TOC1 interrupt: the scan tool sends an address byte and the ECU
+; answers with the RAM byte at that address, at 62500 baud. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 XmitRequestedRamLocation_DRBII:
         brclr   <DRBSerialMode,#$80,L1459
@@ -278,6 +289,10 @@ L14D1:
 
 ;---------------------------------------------------------------------------------------------------
 ; XmitRequestedRamLocation_DRBIII  ($14D4)
+;
+; DRB III variant of the fast logging. Keeps the expected echo in DrbFastEcho, the address in
+; DrbFastAddress and the reply in DrbFastData. Command bytes $F2, $F4 and $F6 select the address
+; page, $FE ends the session. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 XmitRequestedRamLocation_DRBIII:
         brset   <DRBSerialMode,#$80,L14DB

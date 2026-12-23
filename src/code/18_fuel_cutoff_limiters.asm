@@ -41,6 +41,9 @@ L705E:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_SpeedIsBelow128Mph  ($7069)
+;
+; Fuel cut: overboost, engine speed and vehicle speed limits. BitFlags69 bit 2 means fuel is cut.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_SpeedIsBelow128Mph:
         staa    <Temp0
@@ -70,6 +73,8 @@ L708E:
 
 ;---------------------------------------------------------------------------------------------------
 ; ShutOffEngineForThisRotation  ($7092)
+;
+; Fuel cut: cuts the fuel for this pass. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ShutOffEngineForThisRotation:
         bset    <BitFlags69,#$04
@@ -81,6 +86,8 @@ L7095:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_BeginOverboostTimerCountdown  ($709C)
+;
+; Overboost: MAP below barometric pressure plus MPSHFT, reloads the delay TRNTIM. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_BeginOverboostTimerCountdown:
         ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Countdown reload value for timed overboost cut; decremented on qualify
@@ -101,6 +108,8 @@ L70A3:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_SetOBCodeAndShutdown  ($70B6)
+;
+; Overboost lasted too long: reports $D51B (code 45) and cuts the fuel. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_SetOBCodeAndShutdown:
         ldy     #ErrBytes_CODE45
@@ -119,6 +128,9 @@ L70BF:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_CheckRevLimiters  ($70D0)
+;
+; Engine speed limit: chooses the limit from the fault state, throttle and MAP (REVLMT2, REVLMT4,
+; REVLMT6). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_CheckRevLimiters:
         ldx     #REVLMT2_MapLimpinAndThrAbove25PercentUpper2000 ; REVLMT2: Fuel On RPM for bad MAP
@@ -138,6 +150,9 @@ L70E0:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_ThrottleSensorOK  ($70F0)
+;
+; Engine speed limit with a good throttle signal: above about 75% of barometric pressure REVLMT4
+; applies, otherwise REVLMT6. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_ThrottleSensorOK:
         ldab    <BitFlags65
@@ -155,6 +170,8 @@ L70FE:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_CheckRevLimitingValues  ($7101)
+;
+; Engine speed and vehicle speed limit check, above SPDRPM also SPDLMH. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_CheckRevLimitingValues:
         ldaa    <EngineRpm_HB
@@ -179,6 +196,9 @@ L7127:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_CheckMPHLimitingValues  ($7128)
+;
+; Deceleration fuel cut: needs rpm above DFRPM2, speed above DFS20M, warm engine, run time, low
+; MAP and no sensor fault. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_CheckMPHLimitingValues:
         cmpa    >DFRPM2_2560RPM_DecelFuelShutoffUpperRpmLimit ; DFRPM2 (2550RPM_DecelFuelShutoffUpperRpmLimit)
@@ -214,6 +234,8 @@ L7164:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn  ($7165)
+;
+; Fuel is cut: decides when it comes back, with lower limits than for the cut. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_UseHysteresisToDetermineWhenToTurnFuelBackOn:
         brclr   <BitFlags6a,#$02,L7176
@@ -262,6 +284,8 @@ L7195:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_TurnFuelBackOn  ($71BF)
+;
+; Fuel comes back. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_TurnFuelBackOn:
         bclr    <BitFlags69,#$04
@@ -276,6 +300,8 @@ L71C3:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_BeginOverboostTimerCountdownAgain  ($71CB)
+;
+; Overboost while fuel is cut: reloads the delay. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_BeginOverboostTimerCountdownAgain:
         ldaa    >TRNTIM_OverboostFuelShutoffDelay    ; TRNTIM: Countdown reload value for timed overboost cut; decremented on qualify
@@ -300,6 +326,9 @@ L71E5:
 
 ;---------------------------------------------------------------------------------------------------
 ; Cutout_DetermineLimpModeCutoutRPM  ($71EC)
+;
+; Fuel is cut by a limiter: comes back when engine speed and vehicle speed are below the lower
+; limits (REVLMT1, 3, 5, SPDLML). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Cutout_DetermineLimpModeCutoutRPM:
         ldaa    <EngineRpm_HB

@@ -309,6 +309,9 @@ L3500:
 ;---------------------------------------------------------------------------------------------------
 ; CountIdleLoadTimes_MM  ($3501)
 ;
+; Counts the times since the last A/C switch-off (TimeSinceAcOff) and since the last power
+; steering load (TimeSincePowerSteeringLoad), both saturating. [reviewed]
+;
 ; Called from: SubLoopH
 ;---------------------------------------------------------------------------------------------------
 CountIdleLoadTimes_MM:
@@ -458,9 +461,12 @@ L35C6:
         bcs     L35DD
 
 ;---------------------------------------------------------------------------------------------------
-; MultiplyTempvar1ByA_Unsign_D  ($35CB)
+; AisPosition_ScaleAndStore  ($35CB)
+;
+; Scales the idle valve position in A with the altitude factor BaroAISComp, limits it to AISHLM,
+; stores it as DesiredNewAisPosition and clears the load flags. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-MultiplyTempvar1ByA_Unsign_D:
+AisPosition_ScaleAndStore:
         ldab    <BaroAISComp
         beq     L35D8
         staa    <Temp4
@@ -510,8 +516,8 @@ L35FD:
 ; RPMPOS, 3D table, cold CLDPOS, throttle THRPOS). [reviewed - data flow]
 ;---------------------------------------------------------------------------------------------------
 AisState4_ThrottleOpen:
-        jsr     >AIS_Init00DF
-        jsr     >CalculateAisPosition2
+        jsr     >AIS_Init00DF                        ; Loads the delay AisMapFollowDelay before the idle valve follows MAP during deceleration.
+        jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
         bclr    <BitFlags6a,#$02
         brset   <BitFlags_GearSwitches,#$08,L3613
         bclr    <AisLoadFlagsRequested,#$08
@@ -566,7 +572,7 @@ L365C:
         bita    #$F0
         bne     L366C
 L3669:
-        jsr     >CalculateAisOpenThrottlePosition
+        jsr     >CalculateAisOpenThrottlePosition    ; Idle valve position with the throttle open: 3D table LC690 over speed and rpm, not below t
 L366C:
         ldaa    <AisLoadFlagsRequested
         eora    <AisLoadFlagsApplied
@@ -605,8 +611,8 @@ L368A:
         anda    #$DF
         staa    <AisLoadFlagsApplied
 L369D:
-        jsr     >AIS_Init00DF
-        jsr     >CalculateAisPosition2
+        jsr     >AIS_Init00DF                        ; Loads the delay AisMapFollowDelay before the idle valve follows MAP during deceleration.
+        jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
         bclr    <BitFlags6a,#$02
         brset   <BitFlags_GearSwitches,#$08,L36B2
         bclr    <AisLoadFlagsRequested,#$08
@@ -649,7 +655,7 @@ L36B8:
         jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
         bcs     L370C
 L3709:
-        jsr     >CalculateAisOpenThrottlePosition
+        jsr     >CalculateAisOpenThrottlePosition    ; Idle valve position with the throttle open: 3D table LC690 over speed and rpm, not below t
 L370C:
         ldaa    <AisLoadFlagsRequested
         eora    <AisLoadFlagsApplied
@@ -666,6 +672,9 @@ L371A:
 ;---------------------------------------------------------------------------------------------------
 ; AIS_Init00DF  ($371B)
 ;
+; Loads the delay AisMapFollowDelay before the idle valve follows MAP during deceleration.
+; [reviewed]
+;
 ; Called from: AisState12_ThrottleOpen, AisState4_ThrottleOpen
 ;---------------------------------------------------------------------------------------------------
 AIS_Init00DF:
@@ -677,6 +686,10 @@ AIS_Init00DF:
 
 ;---------------------------------------------------------------------------------------------------
 ; CalculateAisOpenThrottlePosition  ($3725)
+;
+; Idle valve position with the throttle open: 3D table LC690 over speed and rpm, not below the
+; coolant (LC64C) and throttle (LC663) values, plus alternator load (LC7A0), A/C (LC6AC) and run
+; time (LC639). The closing throttle then finds enough air. [reviewed]
 ;
 ; Called from: AisState12_ThrottleOpen, AisState4_ThrottleOpen
 ;---------------------------------------------------------------------------------------------------
@@ -738,7 +751,7 @@ L3795:
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         adda    <Temp0
         bcs     L37C3
-        brset   <BitFlags67,#$10,MultiplyTempvar1ByA_Unsign_A
+        brset   <BitFlags67,#$10,AisOpenThrottle_ScaleAndStore
         ldab    >ObdMonStatus_EvapPurge
         bitb    #$04
         bne     L37DD
@@ -746,9 +759,12 @@ L3795:
         bcs     L37C3
 
 ;---------------------------------------------------------------------------------------------------
-; MultiplyTempvar1ByA_Unsign_A  ($37B1)
+; AisOpenThrottle_ScaleAndStore  ($37B1)
+;
+; Scales the open-throttle position with the altitude factor, limits it to AISHLM and stores it. A
+; lower position is reached only one step at a time at the rate DLYOF1. [reviewed]
 ;---------------------------------------------------------------------------------------------------
-MultiplyTempvar1ByA_Unsign_A:
+AisOpenThrottle_ScaleAndStore:
         ldab    <BaroAISComp
         beq     L37BE
         staa    <Temp4
@@ -827,6 +843,8 @@ BYTE3824:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanA_On  ($382E)
+;
+; AIS load step getter: fan relay A switches on, throttle open (LC773). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanA_On:
         ldaa    >LC773
@@ -835,6 +853,8 @@ AisLoadStep_FanA_On:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanAB_On  ($3832)
+;
+; AIS load step getter: both fan relays switch on, throttle open (LC775). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanAB_On:
         ldaa    >LC775
@@ -843,6 +863,8 @@ AisLoadStep_FanAB_On:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanB_On  ($3836)
+;
+; AIS load step getter: fan relay B switches on, throttle open (LC774). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanB_On:
         ldaa    >LC774
@@ -851,6 +873,8 @@ AisLoadStep_FanB_On:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_Zero  ($383A)
+;
+; AIS load step getter: zero steps. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_Zero:
         clra
@@ -859,6 +883,9 @@ AisLoadStep_Zero:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_BySpeed  ($383C)
+;
+; AIS load step getter: value by vehicle speed from table LC6AC, scaled with LC6C0 and altitude.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_BySpeed:
         pshx
@@ -870,6 +897,8 @@ AisLoadStep_BySpeed:
 
 ;---------------------------------------------------------------------------------------------------
 ; MultiplyTempvar1ByA_Pos  ($3849)
+;
+; Scales a signed step count with the altitude factor BaroAISComp, limited to +127. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 MultiplyTempvar1ByA_Pos:
         ldab    <BaroAISComp
@@ -886,6 +915,8 @@ L3856:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanOff_C778  ($3858)
+;
+; AIS load step getter: fans switch off, throttle open (LC778). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanOff_C778:
         ldaa    >LC778
@@ -894,6 +925,8 @@ AisLoadStep_FanOff_C778:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanOff_C777  ($385C)
+;
+; AIS load step getter: fans switch off, throttle open (LC777). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanOff_C777:
         ldaa    >LC777
@@ -902,6 +935,8 @@ AisLoadStep_FanOff_C777:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanDown_C776  ($3860)
+;
+; AIS load step getter: fan goes from the high to the low stage, throttle open (LC776). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanDown_C776:
         ldaa    >LC776
@@ -916,10 +951,10 @@ AisLoadStep_FanDown_C776:
 ;---------------------------------------------------------------------------------------------------
 AisState5_ClosedThrottle:
         jsr     >DecideToUseDecelFuelCut             ; Decides whether deceleration fuel cut-off is allowed.
-        jsr     >CalculateAisPosition1
-        jsr     >CalculateAisPosition2
-        jsr     >IncDecAISACCompensationCounter
-        jsr     >IdleSpeedControl_ClosedThrottle
+        jsr     >CalculateAisPosition1               ; Reference MAP for closed-throttle control: the learned idle air value (Timer_DacalCountdow
+        jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
+        jsr     >IncDecAISACCompensationCounter      ; Counts in Counter_AISACCompensation how long the A/C load has been applied (one count per
+        jsr     >IdleAirLearning_ClosedThrottle      ; Idle air learning, warm engine at a stable idle: adapts the A/C step AISACCompensation wit
         ldaa    >AcState
         anda    #$0F
         cmpa    #$05
@@ -980,10 +1015,10 @@ L38CB:
 ;---------------------------------------------------------------------------------------------------
 AisState13_ClosedThrottle:
         jsr     >DecideToUseDecelFuelCut             ; Decides whether deceleration fuel cut-off is allowed.
-        jsr     >CalculateAisPosition1
-        jsr     >CalculateAisPosition2
-        jsr     >IncDecAISACCompensationCounter
-        jsr     >IdleSpeedControl_ClosedThrottle
+        jsr     >CalculateAisPosition1               ; Reference MAP for closed-throttle control: the learned idle air value (Timer_DacalCountdow
+        jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
+        jsr     >IncDecAISACCompensationCounter      ; Counts in Counter_AISACCompensation how long the A/C load has been applied (one count per
+        jsr     >IdleAirLearning_ClosedThrottle      ; Idle air learning, warm engine at a stable idle: adapts the A/C step AISACCompensation wit
         ldaa    >AcState
         anda    #$0F
         cmpa    #$05
@@ -1057,8 +1092,8 @@ L3967:
         ldx     #L3E17
         jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
 L3982:
-        jsr     >AisZeroPositionGuard
-        jsr     >UpdateIdleRpmDelta
+        jsr     >AisZeroPositionGuard                ; Idle valve zero guard: with position and target both at zero, every 128 loops it calls the
+        jsr     >UpdateIdleRpmDelta                  ; Once per cylinder event computes the engine speed change for the idle control: IdleRpmDelt
         ldaa    <AisLoadFlagsRequested
         eora    <AisLoadFlagsApplied
         bne     L3993
@@ -1123,6 +1158,9 @@ L39DE:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateAisPosition1  ($39DF)
 ;
+; Reference MAP for closed-throttle control: the learned idle air value (Timer_DacalCountdown / 4
+; + DANOM) times the crank period, plus the alternator load steps. [reviewed]
+;
 ; Called from: AisState13_ClosedThrottle, AisState5_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
 CalculateAisPosition1:
@@ -1159,6 +1197,9 @@ L3A05:
 ;---------------------------------------------------------------------------------------------------
 ; IncDecAISACCompensationCounter  ($3A08)
 ;
+; Counts in Counter_AISACCompensation how long the A/C load has been applied (one count per 32
+; loops). Zero while it is off. [reviewed]
+;
 ; Called from: AisState13_ClosedThrottle, AisState5_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
 IncDecAISACCompensationCounter:
@@ -1181,11 +1222,15 @@ L3A1F:
 
 
 ;---------------------------------------------------------------------------------------------------
-; IdleSpeedControl_ClosedThrottle  ($3A20)
+; IdleAirLearning_ClosedThrottle  ($3A20)
+;
+; Idle air learning, warm engine at a stable idle: adapts the A/C step AISACCompensation with the
+; compressor on, otherwise the learned idle air value Timer_DacalCountdown from MAP, and moves
+; both valve position counters step by step towards the calibrated position CALPOS. [reviewed]
 ;
 ; Called from: AisState13_ClosedThrottle, AisState5_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
-IdleSpeedControl_ClosedThrottle:
+IdleAirLearning_ClosedThrottle:
         ldab    <Timer_CountdownFromStartRunForAisFeedback
         bne     L3A8A
         ldab    >CONFIG_ConfigurationFlags           ; CONFIG: These are the factory configuration options.
@@ -1312,6 +1357,9 @@ L3AF7:
 ;---------------------------------------------------------------------------------------------------
 ; AisZeroPositionGuard  ($3AF8)
 ;
+; Idle valve zero guard: with position and target both at zero, every 128 loops it calls the
+; position 2 steps so that the valve is driven closed again. [reviewed]
+;
 ; Called from: AisState13_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
 AisZeroPositionGuard:
@@ -1338,6 +1386,10 @@ L3B18:
 
 ;---------------------------------------------------------------------------------------------------
 ; UpdateIdleRpmDelta  ($3B19)
+;
+; Once per cylinder event computes the engine speed change for the idle control: IdleRpmDelta_HB,
+; scaled by the crank period, filtered into IdleRpmChangeFiltered_HB. The rest is the
+; proportional, integral and derivative calculation of the idle controller. [reviewed]
 ;
 ; Called from: AisState13_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
@@ -1699,6 +1751,9 @@ L3D8E:
 
 ;---------------------------------------------------------------------------------------------------
 ; MultiplyTempvar1ByA_Unsign_C  ($3D95)
+;
+; Multiplies A by the altitude factor and adds the result, limited to $FF (third copy of the same
+; helper). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 MultiplyTempvar1ByA_Unsign_C:
         ldab    <BaroAISComp
@@ -1803,6 +1858,8 @@ L3E1F:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_PowerSteeringOn  ($3E22)
+;
+; AIS load step getter: power steering load on, throttle closed (LC77A). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_PowerSteeringOn:
         ldaa    >LC77A
@@ -1811,6 +1868,8 @@ AisLoadStep_PowerSteeringOn:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_PowerSteeringOff  ($3E26)
+;
+; AIS load step getter: power steering load off, throttle closed (LC77B). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_PowerSteeringOff:
         ldaa    >LC77B
@@ -1819,6 +1878,8 @@ AisLoadStep_PowerSteeringOff:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanA_On_Closed  ($3E2A)
+;
+; AIS load step getter: fan relay A switches on, throttle closed (LC76D). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanA_On_Closed:
         ldaa    >LC76D
@@ -1827,6 +1888,8 @@ AisLoadStep_FanA_On_Closed:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanAB_On_Closed  ($3E2E)
+;
+; AIS load step getter: both fan relays switch on, throttle closed (LC76F). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanAB_On_Closed:
         ldaa    >LC76F
@@ -1835,6 +1898,8 @@ AisLoadStep_FanAB_On_Closed:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanB_On_Closed  ($3E32)
+;
+; AIS load step getter: fan relay B switches on, throttle closed (LC76E). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanB_On_Closed:
         ldaa    >LC76E
@@ -1843,6 +1908,9 @@ AisLoadStep_FanB_On_Closed:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_AcOn  ($3E36)
+;
+; AIS load step getter: A/C clutch on, throttle closed. Table LC77D over AISACCompensation, with
+; altitude correction. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_AcOn:
         pshx
@@ -1863,6 +1931,9 @@ L3E4C:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_AcOff  ($3E4E)
+;
+; AIS load step getter: A/C clutch off, throttle closed. Table LC78C while the compensation is
+; still moving, otherwise LC77D, as a negative value. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_AcOff:
         pshx
@@ -1890,6 +1961,8 @@ L3E72:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanOff_C772  ($3E74)
+;
+; AIS load step getter: fans switch off, throttle closed (LC772). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanOff_C772:
         ldaa    >LC772
@@ -1898,6 +1971,8 @@ AisLoadStep_FanOff_C772:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanOff_C771  ($3E78)
+;
+; AIS load step getter: fans switch off, throttle closed (LC771). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanOff_C771:
         ldaa    >LC771
@@ -1906,6 +1981,9 @@ AisLoadStep_FanOff_C771:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_FanDown_C770  ($3E7C)
+;
+; AIS load step getter: fan goes from the high to the low stage, throttle closed (LC770).
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_FanDown_C770:
         ldaa    >LC770
@@ -1914,6 +1992,9 @@ AisLoadStep_FanDown_C770:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_GearOn  ($3E80)
+;
+; AIS load step getter: gear engaged, table LC628 over coolant with altitude correction.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_GearOn:
         pshx
@@ -1934,6 +2015,8 @@ L3E96:
 
 ;---------------------------------------------------------------------------------------------------
 ; AisLoadStep_GearOff  ($3E98)
+;
+; AIS load step getter: park or neutral, table LC619 over coolant as a negative value. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisLoadStep_GearOff:
         pshx
@@ -1961,8 +2044,8 @@ L3EAF:
 ;---------------------------------------------------------------------------------------------------
 AisState6_SpeedControl:
         bclr    <BitFlags6a,#$02
-        jsr     >CalculateDecelMapReference
-        jsr     >CalculateAisPosition2
+        jsr     >CalculateDecelMapReference          ; Reference MAP for deceleration with the throttle closed and the car moving: sum of the DAC
+        jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
         ldaa    >AcState
         anda    #$0F
         cmpa    #$05
@@ -2049,8 +2132,8 @@ L3F26:
         anda    #$DF
         staa    <AisLoadFlagsApplied
 L3F39:
-        jsr     >CalculateDecelMapReference
-        jsr     >CalculateAisPosition2
+        jsr     >CalculateDecelMapReference          ; Reference MAP for deceleration with the throttle closed and the car moving: sum of the DAC
+        jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
         ldaa    <BitFlags68
         anda    #$04
         ldab    <EngineRpm_HB
@@ -2096,7 +2179,7 @@ L3F52:
         ldx     #L3DEF
         jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
 L3FAE:
-        jsr     >AdjustAisToDecelMapReference
+        jsr     >AdjustAisToDecelMapReference        ; Deceleration: moves the idle valve so that MAP follows MAPReferenceValueAIS.
         ldaa    <AisLoadFlagsRequested
         eora    <AisLoadFlagsApplied
         bne     L3FBC
@@ -2111,6 +2194,11 @@ L3FBF:
 
 ;---------------------------------------------------------------------------------------------------
 ; CalculateDecelMapReference  ($3FC0)
+;
+; Reference MAP for deceleration with the throttle closed and the car moving: sum of the DACAL
+; term, run time (LC7DE), coolant (LC7ED), A/C (LC7CB) and power steering (LC7DA), scaled by the
+; crank period, plus rpm, coolant and altitude terms and the alternator load. Not below DCLMIN.
+; Result in MAPReferenceValueAIS. [reviewed]
 ;
 ; Called from: AisState14_SpeedControl, AisState6_SpeedControl
 ;---------------------------------------------------------------------------------------------------
@@ -2205,6 +2293,9 @@ L4060:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateAisPosition2  ($4063)
 ;
+; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the
+; accessory loads, with rpm table LCBE8. [reviewed]
+;
 ; Called from: AisState12_ThrottleOpen, AisState13_ClosedThrottle, AisState14_SpeedControl, AisState4_ThrottleOpen, AisState5_ClosedThrottle, AisState6_SpeedControl
 ;---------------------------------------------------------------------------------------------------
 CalculateAisPosition2:
@@ -2270,6 +2361,9 @@ L40C6:
 
 ;---------------------------------------------------------------------------------------------------
 ; AdjustAisToDecelMapReference  ($40CA)
+;
+; Deceleration: moves the idle valve so that MAP follows MAPReferenceValueAIS. Works only when no
+; load change is pending and AisMapFollowDelay has run out. [reviewed]
 ;
 ; Called from: AisState14_SpeedControl
 ;---------------------------------------------------------------------------------------------------
@@ -2726,7 +2820,7 @@ L4397:
         ldd     >CatDownstreamSwitches_HB
         ldx     #$0000
         ldy     #$0443
-        jsr     >CalculateVehicleSpeedOrEngineRpms
+        jsr     >CalculateVehicleSpeedOrEngineRpms   ; 16-bit division helper: (constant in D:X) divided by the period at Y, limited to $FFFF.
         ldx     #LCB76
         ldab    >CatFailCounts
         andb    #$0F

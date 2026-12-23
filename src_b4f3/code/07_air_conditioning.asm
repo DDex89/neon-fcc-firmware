@@ -11,6 +11,9 @@
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdFfPid02_StoredCode  ($2364)
+;
+; Freeze frame PID $02: the code that stored the frame. Uses the stored fault index to read the
+; P-code word from the descriptor table at $D4E3. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid02_StoredCode:
         ldaa    >ISO_ErrBitStatus
@@ -39,6 +42,8 @@ L238F:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdFfPid03_FuelSystem  ($2395)
+;
+; Freeze frame PID $03: stored fuel system status. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid03_FuelSystem:
         ldaa    >ISO_ErrorBitRegister1
@@ -51,6 +56,8 @@ ObdFfPid03_FuelSystem:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdFfPid04_Load  ($23A6)
+;
+; Freeze frame PID $04: stored calculated load. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid04_Load:
         ldaa    >ISO_ErrorBitRegister2
@@ -61,6 +68,8 @@ ObdFfPid04_Load:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdFfPid05_Coolant  ($23B2)
+;
+; Freeze frame PID $05: stored coolant temperature, minus $58, not below zero. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid05_Coolant:
         ldaa    >ISO_ErrorBitRegister3
@@ -75,6 +84,8 @@ L23BA:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdFfPid06_ShortTermTrim  ($23C3)
+;
+; Freeze frame PID $06: stored short-term trim, rescaled to the J1979 format. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid06_ShortTermTrim:
         ldaa    #$01
@@ -91,6 +102,8 @@ L23CB:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdFfPid07_LongTermTrim  ($23D6)
+;
+; Freeze frame PID $07: stored long-term trim, rescaled to the J1979 format. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid07_LongTermTrim:
         ldaa    #$01
@@ -107,6 +120,8 @@ L23DE:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdFfPid0B_Map  ($23E9)
+;
+; Freeze frame PID $0B: stored MAP times $69/256 (kPa). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid0B_Map:
         ldaa    >ISO_ErrorBitRegisterStored1
@@ -120,6 +135,8 @@ ObdFfPid0B_Map:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdFfPid0C_Rpm  ($23FA)
+;
+; Freeze frame PID $0C: stored engine speed divided by two. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid0C_Rpm:
         clrb
@@ -132,6 +149,8 @@ ObdFfPid0C_Rpm:
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdFfPid0D_Speed  ($2408)
+;
+; Freeze frame PID $0D: stored vehicle speed, scaled to km/h with factor $CE/256. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ObdFfPid0D_Speed:
         ldaa    >ISO_ErrorBitRegisterStored3
@@ -183,6 +202,9 @@ L2454:
 ;---------------------------------------------------------------------------------------------------
 ; UpdateAcCoolantBand_SM  ($2480)
 ;
+; A/C control: coolant temperature band for the compressor, with hysteresis LC8A5-LC8AA, kept in
+; CoolingDemandFlags bits 6-7. [reviewed]
+;
 ; Called from: StoreMAPVoltsAndCalcMAPValue, TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 UpdateAcCoolantBand_SM:
@@ -219,6 +241,9 @@ L01DCThresholdTable:
 
 ;---------------------------------------------------------------------------------------------------
 ; UpdateAcPressureBand_SM  ($24E4)
+;
+; A/C control: refrigerant pressure band with hysteresis LC8AB-LC8B0, kept in CoolingDemandFlags
+; bits 4-5. Only with CONFIG2 bit 6 (pressure sensor fitted). [reviewed]
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
@@ -285,6 +310,9 @@ L252E:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState0_4_WaitLoadReleased  ($253D)
+;
+; A/C states 0 and 4: the clutch stays on until the idle control has released the A/C load step
+; (AisLoadFlagsApplied bit 5), then the next state. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState0_4_WaitLoadReleased:
         ldaa    >AisLoadFlagsRequested
@@ -298,6 +326,8 @@ L254A:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState1_ClutchOff  ($254B)
+;
+; A/C state 1: clutch off. Starts the minimum off time AcMinOffTimer from LC8C0. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState1_ClutchOff:
         bset    <OutputDriverBits,#$01               ; A/C clutch relay
@@ -309,6 +339,8 @@ AcState1_ClutchOff:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState2_MinimumOffTime  ($2557)
+;
+; A/C state 2: waits for the minimum off time. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState2_MinimumOffTime:
         ldd     <Pulsewidth_PartThrottleEnrichment_HB
@@ -340,6 +372,9 @@ L2580:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState3_7_Off  ($2581)
+;
+; A/C states 3 and 7: compressor off. Starts it on a request when the engine speed is between
+; LC8BB and LC8BD and no cut-out is active. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState3_7_Off:
         ldd     <Pulsewidth_PartThrottleEnrichment_HB
@@ -400,6 +435,8 @@ ACSubroutineTable2:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState5_ThrottleCutout  ($25E5)
+;
+; A/C state 5: clutch off for wide-open-throttle cut-out. Loads AcTimer. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState5_ThrottleCutout:
         bset    <OutputDriverBits,#$01               ; A/C clutch relay
@@ -411,6 +448,9 @@ AcState5_ThrottleCutout:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState6_ThrottleCutoutHold  ($25F0)
+;
+; A/C state 6: keeps the clutch off during the wide-open-throttle cut-out. Leaves above vehicle
+; speed LC8CC, above engine speed LC8CA, below throttle LC8CB, or when the time is up. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState6_ThrottleCutoutHold:
         ldab    <Counter_MainLoop
@@ -430,6 +470,9 @@ L2602:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState6_CutoutTimeout  ($2609)
+;
+; Rest of A/C state 6: compares AcTimer with its limits, sets or clears the cut-out bit (AcState
+; bit 4) and steps to the next state. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState6_CutoutTimeout:
         ldab    >AcTimer
@@ -471,6 +514,9 @@ L264D:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState8_WaitLoadAdded  ($264E)
+;
+; A/C state 8: waits until the idle control has added the A/C load step, then the next state.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState8_WaitLoadAdded:
         ldaa    >AisLoadFlagsRequested
@@ -490,6 +536,9 @@ L2664:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState9_13_ClutchOn  ($2665)
+;
+; A/C states 9 and 13: clutch on. Loads the settling time LC8B1 into the countdown (AcState bits
+; 5-7). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState9_13_ClutchOn:
         ldaa    >AcClutchOnDelay
@@ -505,6 +554,8 @@ L2679:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState10_14_SettleOn  ($267A)
+;
+; A/C states 10 and 14: clutch on, waits for the settling time. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState10_14_SettleOn:
         ldab    <Counter_MainLoop
@@ -541,6 +592,9 @@ L26B7:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState11_On_LowDemand  ($26B8)
+;
+; A/C state 11: compressor running, low fan demand. Checks the reasons to switch off and goes on
+; in AcSelectNextState. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState11_On_LowDemand:
         ldd     <EngineRpm_HB
@@ -574,6 +628,11 @@ L26EA:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcSelectNextState  ($26ED)
+;
+; A/C: starts the wide-open-throttle cut-out (state 5) when the throttle is above LC8C3 with
+; coolant above LC8C2, speed below LC8C4 and rpm below LC8CA. Otherwise switches off without a
+; request, or takes the next request from CoolingDemandFlags through the table at $276B.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcSelectNextState:
         anda    #$EF
@@ -670,6 +729,8 @@ ACSubroutineTable4:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState12_WaitLoadAdded  ($278B)
+;
+; A/C state 12: waits for the added load step before the high fan demand starts. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState12_WaitLoadAdded:
         ldaa    >AisLoadFlagsRequested
@@ -684,6 +745,9 @@ L279A:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcState15_On_HighDemand  ($279B)
+;
+; A/C state 15: compressor running, high fan demand. Same checks as state 11, with the second
+; request table. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcState15_On_HighDemand:
         ldaa    >LC8C8
@@ -802,6 +866,9 @@ ACSubroutineTable3:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcRequest_OnLowDemand  ($2863)
+;
+; A/C request: go to state 8 (switch on, low fan demand). Sets the A/C load flag for the idle
+; control. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcRequest_OnLowDemand:
         ldaa    >AisLoadFlagsRequested
@@ -817,6 +884,8 @@ L2875:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcRequest_OnHighDemand  ($2876)
+;
+; A/C request: go to state 12 (switch on, high fan demand). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcRequest_OnHighDemand:
         ldaa    >AisLoadFlagsRequested
@@ -832,6 +901,8 @@ L2888:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcRequest_Off  ($2889)
+;
+; A/C request: go to state 0 (switch off). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcRequest_Off:
         ldaa    >AisLoadFlagsRequested
@@ -847,6 +918,8 @@ L289B:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcRequest_Off4_Unused  ($289C)
+;
+; A/C request: go to state 4. No table entry points here. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcRequest_Off4_Unused:
         ldaa    >AisLoadFlagsRequested
@@ -862,6 +935,8 @@ L28AE:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcRequest_BackToLowDemand  ($28AF)
+;
+; A/C request: back from high to low fan demand (state 8). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcRequest_BackToLowDemand:
         ldaa    >AisLoadFlagsRequested
@@ -877,6 +952,8 @@ L28C1:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcRequest_RaiseToHighDemand  ($28C2)
+;
+; A/C request: from low to high fan demand (state 12). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcRequest_RaiseToHighDemand:
         ldaa    >AisLoadFlagsRequested
@@ -893,6 +970,9 @@ L28D4:
 ;---------------------------------------------------------------------------------------------------
 ; UpdateAcTimer_SM  ($28D5)
 ;
+; Counts AcTimer down while the engine runs. At zero sets BitFlags6E bit 2, which releases the A/C
+; control after a start. [reviewed]
+;
 ; Called from: SubLoopH
 ;---------------------------------------------------------------------------------------------------
 UpdateAcTimer_SM:
@@ -908,6 +988,8 @@ L28E5:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcRequest_NoChange  ($28E9)
+;
+; A/C request: no change. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AcRequest_NoChange:
         rts
@@ -915,6 +997,9 @@ AcRequest_NoChange:
 
 ;---------------------------------------------------------------------------------------------------
 ; AcStateCountdown_SM  ($28EA)
+;
+; Counts AcState bits 5-7 down. When they reach zero in state 1, 5, 9 or 13 the state steps by
+; one. [reviewed]
 ;
 ; Called from: SubLoopG
 ;---------------------------------------------------------------------------------------------------
@@ -937,6 +1022,9 @@ L2902:
 ;---------------------------------------------------------------------------------------------------
 ; UpdateAcClutchOnDelay_SM  ($2903)
 ;
+; Counts AcClutchOnDelay down while the engine speed is in the deceleration window (BitFlags6A bit
+; 1). [reviewed]
+;
 ; Called from: SubLoopH
 ;---------------------------------------------------------------------------------------------------
 UpdateAcClutchOnDelay_SM:
@@ -951,6 +1039,9 @@ L2910:
 
 ;---------------------------------------------------------------------------------------------------
 ; UpdateFanCoolantBand_SM  ($2911)
+;
+; Fan control: coolant temperature band with hysteresis LC893-LC898, kept in CoolingDemandFlags
+; bits 2-3. [reviewed]
 ;
 ; Called from: StoreMAPVoltsAndCalcMAPValue, TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
@@ -1014,6 +1105,9 @@ CoolantTempThresholdTable:
 
 ;---------------------------------------------------------------------------------------------------
 ; UpdateFanSpeedBand_SM  ($2976)
+;
+; Fan control: vehicle speed band with hysteresis LC899-LC8A0, kept in CoolingDemandFlags bits
+; 0-1. [reviewed]
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------

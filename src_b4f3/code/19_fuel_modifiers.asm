@@ -207,12 +207,16 @@ L7436:
 
 ;---------------------------------------------------------------------------------------------------
 ; PTESaveFractionToThrottleFactor  ($743E)
+;
+; Part throttle enrichment: takes B as the enrichment factor. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 PTESaveFractionToThrottleFactor:
         tba
 
 ;---------------------------------------------------------------------------------------------------
 ; PTEStoreThorttleFactor  ($743F)
+;
+; Stores the enrichment factor and clears a lean short-term trim while it is active. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 PTEStoreThorttleFactor:
         staa    <ThrottleEnrichmentFactor
@@ -223,6 +227,10 @@ PTEStoreThorttleFactor:
 
 ;---------------------------------------------------------------------------------------------------
 ; PTELookupLatency  ($744A)
+;
+; Injector dead time from battery voltage (LBEA5). Then chooses the injection timing code
+; (InjTimingCode_Next) from coolant, rpm band and MAP band, with hysteresis, table LBD91. The rest
+; of the routine sums the fuel factors. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 PTELookupLatency:
         ldaa    <BatteryVolts
@@ -262,7 +270,7 @@ L748D:
         bclr    <InjMaskCE,#$40
         clrb
         ldaa    <EngineRpm_HB
-        cmpa    >AsyncFuel_RpmAtTipIn
+        cmpa    >InjTimingRpmLast
         beq     L74D6
         ldaa    >LBD8C                               ; RETSPD: Retard from Speed.
         adda    >LBD8B                               ; RETSPD: Retard from Speed.
@@ -271,7 +279,7 @@ L748D:
         adda    >LBD8B                               ; RETSPD: Retard from Speed.
         staa    <Temp1
         ldaa    <EngineRpm_HB
-        cmpa    >AsyncFuel_RpmAtTipIn
+        cmpa    >InjTimingRpmLast
         bcs     L74C2
         cmpa    <Temp0
         bcs     L74D6
@@ -302,7 +310,7 @@ L74D3:
 L74D6:
         clrb
         ldaa    <MapValue
-        cmpa    >AsyncFuel_MapAtTipIn
+        cmpa    >InjTimingMapLast
         beq     L751F
         ldaa    >LBD8F                               ; RETSPD: Retard from Speed.
         adda    >LBD8E                               ; RETSPD: Retard from Speed.
@@ -311,7 +319,7 @@ L74D6:
         adda    >LBD8E                               ; RETSPD: Retard from Speed.
         staa    <Temp1
         ldaa    <MapValue
-        cmpa    >AsyncFuel_MapAtTipIn
+        cmpa    >InjTimingMapLast
         bcs     L750A
         cmpa    <Temp0
         bcs     L751F
@@ -357,9 +365,9 @@ L752E:
 L7539:
         staa    >InjTimingCode_Next
         ldaa    <EngineRpm_HB
-        staa    >AsyncFuel_RpmAtTipIn
+        staa    >InjTimingRpmLast
         ldaa    <MapValue
-        staa    >AsyncFuel_MapAtTipIn
+        staa    >InjTimingMapLast
         bra     L7552
 
 L7548:
@@ -792,6 +800,9 @@ AllowForHeatSoakAfterStall:
 
 ;---------------------------------------------------------------------------------------------------
 ; ColdStartTempCompensation  ($783B)
+;
+; Adds a table value (LBE8A over A) to the coolant temperature, limited to RUNLMT. Nothing calls
+; it. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ColdStartTempCompensation:
         ldx     #RUNTMP_ModifierOf_ENGTMP_FromStalltime ; RUNTMP: Delta modifier added to engine temp after a stall before key on. This
@@ -835,12 +846,16 @@ L7864:
 
 ;---------------------------------------------------------------------------------------------------
 ; THROTTLE_PRESSED1  ($7870)
+;
+; Throttle open: no DRB set-up enrichment. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 THROTTLE_PRESSED1:
         clra
 
 ;---------------------------------------------------------------------------------------------------
 ; LOAD_FUELENRICHVAR  ($7871)
+;
+; Stores the enrichment of the DRB set-up modes and clears the short-term trim. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 LOAD_FUELENRICHVAR:
         staa    <Timer_FuelEnrich
@@ -856,6 +871,10 @@ L7878:
 
 ;---------------------------------------------------------------------------------------------------
 ; HotHighRpmTimer_Update  ($7886)
+;
+; Hot engine timer: counts HotHighRpmTime_HB up while coolant is above LC0B5 and rpm above LC0B6,
+; and down again after the hold time LC0B9. Above LC0B7 full-throttle fuel gets an extra amount.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 HotHighRpmTimer_Update:
         cmpa    >LC0B5

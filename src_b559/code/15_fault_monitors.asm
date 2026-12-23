@@ -11,6 +11,9 @@
 
 ;---------------------------------------------------------------------------------------------------
 ; FlashFaultCodes_MM  ($5741)
+;
+; Flash codes on the warning lamp at key-on: shows the stored codes as two-digit blink groups,
+; with its own state byte. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FlashFaultCodes_MM:
         ldaa    <Counter_MainLoop
@@ -313,6 +316,9 @@ L5924:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckLinkReply_HighByte  ($5945)
+;
+; Checks the high byte of the link chip reply, one output bit per loop (table $5861/$5871).
+; Skipped during the heater test, below $A2 battery volts and at key-off. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckLinkReply_HighByte:
         ldx     #$0113
@@ -343,6 +349,8 @@ CheckLinkReply_HighByte:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckLinkReply_LowByte  ($597E)
+;
+; Checks the low byte of the link chip reply (tables $5881 and $5891). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckLinkReply_LowByte:
         ldx     #$0113
@@ -376,6 +384,8 @@ L59B7:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckLinkReply_Bit7  ($59B9)
+;
+; Link reply check: one output fault on bit 7 of the reply. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckLinkReply_Bit7:
         anda    #$80
@@ -386,6 +396,8 @@ CheckLinkReply_Bit7:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckLinkReply_Stepper  ($59C2)
+;
+; Link reply check: idle valve driver, bits 0-3. Needs two readings in a row. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckLinkReply_Stepper:
         anda    #$0F
@@ -403,6 +415,8 @@ L59D8:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckLinkReply_FanRelayB  ($59DA)
+;
+; Link reply check: fan relay B, only with CONFIG2 bit 6. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckLinkReply_FanRelayB:
         ldab    >CONFIG2_ConfigurationFlags2         ; CONFIG2: These are the factory configuration options.
@@ -416,6 +430,8 @@ CheckLinkReply_FanRelayB:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckLinkReply_TccSolenoid  ($59EA)
+;
+; Link reply check: torque converter clutch solenoid. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckLinkReply_TccSolenoid:
         brset   <b58_IPL1,#$10,L59FA
@@ -430,6 +446,8 @@ L59FA:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckLinkReply_OutputBit7  ($59FD)
+;
+; Link reply check: output on bit 7 of the low byte. Sets IPL2 storage bit 5. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckLinkReply_OutputBit7:
         anda    #$80
@@ -443,6 +461,9 @@ L5A09:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckCompanionChip_Unused  ($5A0C)
+;
+; Companion chip check: when LinkStatusFlags bit 2 is set, reports $D709 (code 53, P0605) and
+; pulses $0409 bit 3. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckCompanionChip_Unused:
         brclr   <LinkStatusFlags,#$04,L5A28
@@ -514,6 +535,9 @@ SendOutputDriverByte:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckOutputDriver_AcClutch  ($5A86)
+;
+; Output driver check: A/C clutch relay. Skipped in the first 10 loops, with the engine stopped,
+; or when the pressure switch explains the open circuit. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckOutputDriver_AcClutch:
         anda    #$01
@@ -543,6 +567,8 @@ L5AB5:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckOutputDriver_Return  ($5AB9)
+;
+; Output driver check: common return. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckOutputDriver_Return:
         rts
@@ -550,6 +576,8 @@ CheckOutputDriver_Return:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckOutputDriver_Egr  ($5ABA)
+;
+; Output driver check: EGR solenoid. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckOutputDriver_Egr:
         anda    #$02
@@ -563,6 +591,8 @@ L5AC6:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckOutputDriver_FuelPumpRelay  ($5AC8)
+;
+; Output driver check: fuel pump relay. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckOutputDriver_FuelPumpRelay:
         anda    #$10
@@ -572,6 +602,8 @@ CheckOutputDriver_FuelPumpRelay:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckOutputDriver_AsdRelay  ($5ACF)
+;
+; Output driver check: ASD relay. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckOutputDriver_AsdRelay:
         anda    #$04
@@ -581,6 +613,8 @@ CheckOutputDriver_AsdRelay:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckOutputDriver_Purge  ($5AD6)
+;
+; Output driver check: purge solenoid. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckOutputDriver_Purge:
         anda    #$20
@@ -594,6 +628,8 @@ L5AE2:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckOutputDriver_FanRelayA  ($5AE4)
+;
+; Output driver check: radiator fan relay A. The descriptor depends on CONFIG2 bit 5. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 CheckOutputDriver_FanRelayA:
         anda    #$08
@@ -711,7 +747,7 @@ L5B7F:
         clr     $02,x
 L5B83:
         pshy
-        bsr     StoreFlashCodeInList
+        bsr     StoreFlashCodeInList                 ; Puts a new flash code at the front of the stored fault list ($001B-$0022), removes an olde
         puly
         clr     >WarmupCycleCount
         ldx     #$0135
@@ -737,7 +773,7 @@ L5BB3:
         ldaa    $00,y
         staa    >LastEmissionFault
         pshy
-        jsr     >ObdClearGoodTrips
+        jsr     >ObdClearGoodTrips                   ; OBD-II: clears the count of good trips.
         puly
         ldaa    $00,y
         ldab    $03,y
@@ -753,6 +789,9 @@ L5BDC:
 
 ;---------------------------------------------------------------------------------------------------
 ; StoreFlashCodeInList  ($5BDD)
+;
+; Puts a new flash code at the front of the stored fault list ($001B-$0022), removes an older copy
+; and shifts the key-on counters. [reviewed]
 ;
 ; Called from: ThrowNonCriticalError
 ;---------------------------------------------------------------------------------------------------
@@ -809,6 +848,9 @@ L5C2B:
 ;---------------------------------------------------------------------------------------------------
 ; ProcessErrorBits_WorkWithData_MM  ($5C2F)
 ;
+; Reports the faults that the interrupts left in CrankFaultRequests: for each set bit, takes the
+; descriptor from the table at $57F6 and sets the matching flag in IPL1 storage. [reviewed]
+;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 ProcessErrorBits_WorkWithData_MM:
@@ -859,6 +901,9 @@ L5C77:
 ;---------------------------------------------------------------------------------------------------
 ; SimulateMapReadingFromTps  ($5C7E)
 ;
+; Substitute MAP value from throttle and engine speed, used when the MAP sensor has failed.
+; [reviewed]
+;
 ; Called from: CrankInterrupt_CalculateFuel
 ;---------------------------------------------------------------------------------------------------
 SimulateMapReadingFromTps:
@@ -890,6 +935,9 @@ L5CA3:
 ;---------------------------------------------------------------------------------------------------
 ; CheckForBadMAP  ($5CA4)
 ;
+; Returns the default MAP voltage during the first passes after a start while the MAP signal is
+; not trusted. [reviewed]
+;
 ; Called from: ScheduleIgnitionCoils, TurnAlternatorOff
 ;---------------------------------------------------------------------------------------------------
 CheckForBadMAP:
@@ -912,6 +960,9 @@ L5CBF:
 
 ;---------------------------------------------------------------------------------------------------
 ; IncrementBadMAPCounter_MM  ($5CC0)
+;
+; Counts BadMAPCounter up every 16 loops while the engine runs. At the threshold the MAP default
+; is no longer needed. [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -936,6 +987,8 @@ L5CD9:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckForErrorsAndSetCodes_MM  ($5CDD)
+;
+; Charging fault, voltage too high: battery more than $10 above target reports $D519. [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -966,6 +1019,9 @@ L5D0D:
 
 ;---------------------------------------------------------------------------------------------------
 ; IncrementBatteryVoltsOKCounter_MM  ($5D0E)
+;
+; Counts BatteryVoltsOKCounter while the battery voltage is in the low window. At its limit the
+; charge lamp request (SystemStatusFlags bit 0) is set. [reviewed]
 ;
 ; Called from: SubLoopD
 ;---------------------------------------------------------------------------------------------------
@@ -1002,6 +1058,9 @@ L5D44:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckIfCheckEngineLightShouldBeOn_MM  ($5D45)
+;
+; Decides the malfunction lamp: lamp test at key-on, flash code display, the misfire flasher, and
+; the stored OBD-II lamp request (ObdStatusFlags bit 7). [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -1132,6 +1191,9 @@ L5DEF:
 ;---------------------------------------------------------------------------------------------------
 ; UpdateErrorTimersAndPossiblyClearErrors_MM  ($5DF0)
 ;
+; Counts the maturing faults and the fault clear timer every 256 loops. Once per start it counts
+; the key-on counters that erase old codes. [reviewed]
+;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 UpdateErrorTimersAndPossiblyClearErrors_MM:
@@ -1187,11 +1249,16 @@ L5E43:
 
 
 ;---------------------------------------------------------------------------------------------------
-; DetectAlternatorFault_MM  ($5E44)
+; CheckVehicleSpeedSensor_MM  ($5E44)
+;
+; Vehicle speed sensor check (code 15). With a warm engine, a gear engaged, an open throttle and
+; the engine speed above the limit from MAP (table LCD94) the car must move. If there is no
+; vehicle speed it reports ErrBytes_CODE15 and sets IPL2 storage bit 3. Runs every 32 loops after
+; the first $0B x 2.75 s. [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
-DetectAlternatorFault_MM:
+CheckVehicleSpeedSensor_MM:
         brset   <BitFlags71,#$80,L5E8C               ; engine not running (stopped or cranking)
         brset   <b59_IPL2,#$08,L5E8C
         ldaa    <CoolantTemp
@@ -1232,6 +1299,9 @@ POINTER5e8d:
 
 ;---------------------------------------------------------------------------------------------------
 ; VerifyOperationOfFuelInjectorDrivers_MM  ($5E95)
+;
+; Checks the injector drivers after each pulse: reads the driver status, and reports the injector
+; named by InjectorFaultIndex. [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -1338,6 +1408,9 @@ L5F3A:
 ;---------------------------------------------------------------------------------------------------
 ; VerifyOperationOfMapSensor_MM  ($5F3B)
 ;
+; MAP sensor checks: no change from barometric pressure while running (code 13), and voltage above
+; MAPHIG or below MAPLOW (code 14). [reviewed]
+;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 VerifyOperationOfMapSensor_MM:
@@ -1410,6 +1483,9 @@ L5FBD:
 ;---------------------------------------------------------------------------------------------------
 ; ResetErrorCodeIfTimerExpired  ($5FC3)
 ;
+; Counts FaultClearTimer for the fault number in A. When it runs out the fault flag is cleared.
+; [reviewed]
+;
 ; Called from: CheckThrottleRoutine_MM, FurtherMAPAndBaroDiagnostics2_SM, ScheduleIgnitionCoils, UseDefaultChargeTempLimpIn_MM, UseDefaultCoolantTempLimpIn_MM
 ;---------------------------------------------------------------------------------------------------
 ResetErrorCodeIfTimerExpired:
@@ -1430,6 +1506,9 @@ L5FD6:
 
 ;---------------------------------------------------------------------------------------------------
 ; SELECT_ERROR_BIT_POSITION_ROUT  ($5FD7)
+;
+; Turns the fault number in A into a bit mask and clears that bit in the IPL1 storage byte.
+; [reviewed]
 ;---------------------------------------------------------------------------------------------------
 SELECT_ERROR_BIT_POSITION_ROUT:
         ldab    #$01
@@ -1487,6 +1566,10 @@ L6007:
 ;---------------------------------------------------------------------------------------------------
 ; CheckHighAsdVoltsCondition_SM  ($600E)
 ;
+; ASD voltage check: a high voltage with the engine running latches VssPulseCheck bit 2. When it
+; lasted long enough it clears the pending misfire and fuel system similar-condition records.
+; [reviewed]
+;
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
 CheckHighAsdVoltsCondition_SM:
@@ -1530,17 +1613,20 @@ L6059:
         bclr    $00,y,#$80
         ldx     #$0129
         brclr   $02,x,#$02,L6070
-        jsr     >ClearXtoXPlus3
+        jsr     >ClearXtoXPlus3                      ; Clears three bytes of a similar-conditions record.
 L6070:
         ldx     #$012D
         brclr   $02,x,#$02,L607A
-        jsr     >ClearXtoXPlus3
+        jsr     >ClearXtoXPlus3                      ; Clears three bytes of a similar-conditions record.
 L607A:
         rts
 
 
 ;---------------------------------------------------------------------------------------------------
 ; DetectHighAsdVolts_SM  ($607B)
+;
+; ASD voltage check: reports $D9A1 when the filtered value moves too much or stays above LCEA4 for
+; LCEA5 speed pulses. [reviewed]
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
@@ -1596,6 +1682,9 @@ L60D9:
 ;---------------------------------------------------------------------------------------------------
 ; CheckAnalog0170Limits_SM  ($60DA)
 ;
+; ASD output voltage too low for the battery voltage (tables LCEAA, LCEB8): reports $D991.
+; [reviewed]
+;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 CheckAnalog0170Limits_SM:
@@ -1635,6 +1724,9 @@ L6121:
 ;---------------------------------------------------------------------------------------------------
 ; CheckAnalog0170Limits2_SM  ($6122)
 ;
+; ASD output voltage too high for the battery voltage (tables LCEB1, LCEBF): reports $D999.
+; [reviewed]
+;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 CheckAnalog0170Limits2_SM:
@@ -1670,6 +1762,9 @@ L6161:
 
 ;---------------------------------------------------------------------------------------------------
 ; CalculateMaxRPMxMaxMAPFraction_MM  ($6162)
+;
+; Calculated load for OBD-II: engine speed relative to REVLMT6 times MAP relative to barometric
+; pressure. [reviewed]
 ;
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
@@ -1936,6 +2031,9 @@ L634E:
 ;---------------------------------------------------------------------------------------------------
 ; Set_ErrorBits_16_MM  ($634F)
 ;
+; Coolant did not reach LC474 within LC475 after the start: reports $D8E9 (closed-loop temperature
+; not reached). [reviewed]
+;
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
 Set_ErrorBits_16_MM:
@@ -1965,6 +2063,9 @@ L6384:
 
 ;---------------------------------------------------------------------------------------------------
 ; IncrementOrClearDiagFaultCounter_SM  ($6385)
+;
+; Idle valve check: with the car standing and a warm engine, an engine speed that stays away from
+; the target by more than LE000 counts up to a fault. [reviewed]
 ;
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
@@ -2123,7 +2224,7 @@ L64A2:
         dec     >BaroFaultHealTimer
         bne     L64B8
         ldaa    #$84
-        jsr     >ResetErrorCodeIfTimerExpired
+        jsr     >ResetErrorCodeIfTimerExpired        ; Counts FaultClearTimer for the fault number in A.
         ldaa    >BitFlags049E
         anda    #$DF
         staa    >BitFlags049E
@@ -2176,6 +2277,9 @@ L64E9:
 
 ;---------------------------------------------------------------------------------------------------
 ; CheckGeneratorFieldFeedback_SM  ($64EA)
+;
+; Alternator field output check: toggles the field output, reads it back on $0400 bit 2 and
+; compares it with the command. A mismatch reports $D541 (code 41). [reviewed]
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
@@ -2235,6 +2339,9 @@ L6554:
 ;---------------------------------------------------------------------------------------------------
 ; CheckParkNeutralSwitch_MM  ($6555)
 ;
+; Park/neutral switch check, first part: counts engine events out of gear and reports $D879.
+; [reviewed]
+;
 ; Called from: SubLoopA
 ;---------------------------------------------------------------------------------------------------
 CheckParkNeutralSwitch_MM:
@@ -2256,6 +2363,9 @@ L6578:
 
 ;---------------------------------------------------------------------------------------------------
 ; IncrementOrClearNormalOpCounter_SM  ($6579)
+;
+; Park/neutral switch check: the car drives under load above LCDA9 while the switch still says
+; park. After LCDAE passes reports $D879. [reviewed]
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
@@ -2303,6 +2413,9 @@ L65CC:
 ;---------------------------------------------------------------------------------------------------
 ; CheckPowerSteeringSwitch_SM  ($65CD)
 ;
+; Power steering pressure switch check: switch closed while the car drives fast reports $D881
+; (P0551). [reviewed]
+;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 CheckPowerSteeringSwitch_SM:
@@ -2327,6 +2440,9 @@ L65FA:
 
 ;---------------------------------------------------------------------------------------------------
 ; VerifyOperationOfThermostat_MM  ($65FB)
+;
+; Thermostat check: coolant stays below TDAGTP after HOTIME of driving, reports code 17.
+; [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -2364,6 +2480,9 @@ L6631:
 ;---------------------------------------------------------------------------------------------------
 ; VerifyOperationOfASDRelayAndO2Sensor_MM  ($6632)
 ;
+; ASD relay check (code 42, no supply sensed) and O2 sensor checks: signal in the middle too long
+; (code 21) and shorted high (codes at $D6D9 and $D8D9). [reviewed]
+;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 VerifyOperationOfASDRelayAndO2Sensor_MM:
@@ -2391,7 +2510,7 @@ L6654:
         cmpa    >CTLRPM_LowBatteryVoltageAtThisCoolantTemp ; CTLRPM (LowBatteryVoltageAtThisCoolantTemp)
         bcs     L669D
         brclr   <BitFlags66,#$20,L66B9
-        ldaa    >FuelLookupValue3D
+        ldaa    >O2DiagCounter
         cmpa    >O2DIAG_CounterLimitForO2SensorDiag  ; O2DIAG (CounterLimitForO2SensorDiag)
         bcs     L6696
         ldaa    <O2SensorVolts
@@ -2416,14 +2535,14 @@ L6693:
 
 L6696:
         inca
-        staa    >FuelLookupValue3D
+        staa    >O2DiagCounter
         jmp     >L672A
 
 L669D:
         clra
         brclr   <BitFlags66,#$20,L66A8
         bclr    <BitFlags66,#$20
-        staa    >FuelLookupValue3D
+        staa    >O2DiagCounter
 L66A8:
         staa    <Timer_O2MiddleDiagnostics
         bclr    <OutputBits2,#$01                    ; key-off power hold (O2 heater test)
@@ -2431,7 +2550,7 @@ L66A8:
 
 L66B0:
         clra
-        staa    >FuelLookupValue3D
+        staa    >O2DiagCounter
         bclr    <BitFlags66,#$20
         bra     L66E2
 
@@ -2447,7 +2566,7 @@ L66B9:
         bset    <BitFlags66,#$20
         clra
         staa    <Timer_O2MiddleDiagnostics
-        staa    >FuelLookupValue3D
+        staa    >O2DiagCounter
         bset    <OutputBits2,#$01                    ; key-off power hold (O2 heater test)
         bra     L672A
 
@@ -2464,11 +2583,11 @@ L66E3:
         staa    <Timer_O2MiddleDiagnostics
 L66E5:
         bclr    <OutputBits2,#$01                    ; key-off power hold (O2 heater test)
-        ldaa    >FuelLookupValue3D
+        ldaa    >O2DiagCounter
         cmpa    >O2DIAG_CounterLimitForO2SensorDiag  ; O2DIAG (CounterLimitForO2SensorDiag)
         bcc     L66F5
         inca
-        staa    >FuelLookupValue3D
+        staa    >O2DiagCounter
         rts
 
 L66F5:

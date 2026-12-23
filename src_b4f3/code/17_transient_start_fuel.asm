@@ -53,6 +53,9 @@ L6D93:
 
 ;---------------------------------------------------------------------------------------------------
 ; TransFuel_CalculateIncreasingMAPTransientFuel  ($6DB7)
+;
+; Transient fuel, MAP rising: enrichment from the MAP change above MAPTRG times the coolant factor
+; LC307. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransFuel_CalculateIncreasingMAPTransientFuel:
         ldaa    <Temp0
@@ -75,6 +78,9 @@ L6DD5:
 
 ;---------------------------------------------------------------------------------------------------
 ; TransFuel_CalculateDecreasingMAPTransientFuel  ($6DD8)
+;
+; Transient fuel, MAP falling: lean-out factor for deceleration by coolant (LC328). Then the
+; filtered MAP is moved towards the current value. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransFuel_CalculateDecreasingMAPTransientFuel:
         ldx     #LMAPTC_TimeConstant                 ; LMAPTC: lean out time constant based on MAP
@@ -148,6 +154,9 @@ L6E56:
 
 ;---------------------------------------------------------------------------------------------------
 ; TransFuel_IncludeTPSTransients  ($6E59)
+;
+; Transient fuel, throttle opening: adds the throttle change above POSTRG times the coolant factor
+; LC2F5. The larger of both parts is used. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransFuel_IncludeTPSTransients:
         ldaa    <CoolantTemp
@@ -188,6 +197,8 @@ L6E9C:
 
 ;---------------------------------------------------------------------------------------------------
 ; TransFuel_CalculateDecreasingTPSTransientFuel  ($6E9F)
+;
+; Transient fuel, throttle closing: lean-out factor by coolant (LC316) with hysteresis. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransFuel_CalculateDecreasingTPSTransientFuel:
         ldx     #LOTIME_DecelLeanoutTimeConstant_FromTemp ; LOTIME: Leanout Time Constant based on Delta THR - uses average throttle
@@ -221,12 +232,17 @@ L6ED2:
 
 ;---------------------------------------------------------------------------------------------------
 ; TransFuel_ClearLeanOutFactor  ($6ED8)
+;
+; Transient fuel: no throttle lean-out. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransFuel_ClearLeanOutFactor:
         clrb
 
 ;---------------------------------------------------------------------------------------------------
 ; TransFuel_StoreLeanOutFactor  ($6ED9)
+;
+; Transient fuel: combines the MAP and throttle lean-out factors, updates the throttle average,
+; stores the pulse width and calculates the extra fuel for idle valve moves. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 TransFuel_StoreLeanOutFactor:
         stab    >Timer_OffThrottleFuelEnrich2
@@ -444,6 +460,8 @@ L7033:
 
 ;---------------------------------------------------------------------------------------------------
 ; ThrottleFlooredWhileStarting_UnloadFuel  ($7038)
+;
+; Clear flood: full throttle while cranking gives no fuel. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ThrottleFlooredWhileStarting_UnloadFuel:
         ldd     #$0000

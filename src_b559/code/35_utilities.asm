@@ -72,6 +72,10 @@ LF8DC:
 ;---------------------------------------------------------------------------------------------------
 ; FactoryBreakInMode_MM  ($F8DD)
 ;
+; Factory mode of a new controller: counts starts in EEPROM ($B613), leaves the mode after 7
+; starts or $5D passes with the A/C running, and writes the end marks through the EEPROM writer.
+; Also reads the battery voltage trim from $B7E0/$B7E1. [reviewed]
+;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
 FactoryBreakInMode_MM:
@@ -176,6 +180,10 @@ LF990:
 
 ;---------------------------------------------------------------------------------------------------
 ; ResetAverageValues_MM  ($F991)
+;
+; With a stopped engine recalculates the engine speed from the time since the last cam pulse. For
+; the misfire monitor updates the crank wheel correction factors RpmScaleA and RpmScaleB.
+; [reviewed]
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -318,6 +326,9 @@ LFA86:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateVehicleSpeedOrEngineRpms  ($FA87)
 ;
+; 16-bit division helper: (constant in D:X) divided by the period at Y, limited to $FFFF. Gives
+; engine speed or vehicle speed from a period. [reviewed]
+;
 ; Called from: CruiseSwitch_NoButton, MonitorCatalyst
 ;---------------------------------------------------------------------------------------------------
 CalculateVehicleSpeedOrEngineRpms:
@@ -435,6 +446,9 @@ LFAF3:
 
 ;---------------------------------------------------------------------------------------------------
 ; DetermineNumberOfOverflowsBetweenCamSensorPulses_MM  ($FAF4)
+;
+; Counts timer half-overflows since the last cam pulse (TimerOverflowsBetweenCamPulses).
+; [reviewed]
 ;
 ; Called from: CrankInterrupt_FallingEdge, MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -618,6 +632,8 @@ Lookup5ByteTable:
 
 ;---------------------------------------------------------------------------------------------------
 ; Lookup5ByteTable_Enter  ($FBFA)
+;
+; Second entry of Lookup5ByteTable. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Lookup5ByteTable_Enter:
         bra     LFC0D
@@ -680,6 +696,8 @@ LFC37:
 
 ;---------------------------------------------------------------------------------------------------
 ; FilterTPSbyB  ($FC3B)
+;
+; First order filter for a 16-bit value at X with weight B. Not reached in B4CC. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 FilterTPSbyB:
         pshb

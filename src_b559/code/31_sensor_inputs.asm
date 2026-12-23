@@ -146,6 +146,9 @@ LE2AB:
 ;---------------------------------------------------------------------------------------------------
 ; UpdateBatteryAndAmbientTemp_SM  ($E2B7)
 ;
+; Battery temperature and ambient temperature: range checks (code 44 at $D721), conversion with
+; table TMPAMB, steps of at most $10 per pass. [reviewed]
+;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
 UpdateBatteryAndAmbientTemp_SM:
@@ -289,7 +292,7 @@ LE395:
 LE3B4:
         brclr   <b58_IPL1,#$02,LE3C2
         ldaa    #$02
-        jsr     >ResetErrorCodeIfTimerExpired
+        jsr     >ResetErrorCodeIfTimerExpired        ; Counts FaultClearTimer for the fault number in A.
 LE3BD:
         ldaa    >DEFTMP_DefaultEngineTemp            ; DEFTMP (DefaultEngineTemp)
         staa    <CoolantTemp
@@ -365,6 +368,8 @@ LE42D:
 
 ;---------------------------------------------------------------------------------------------------
 ; StoreCoolantTempValue  ($E432)
+;
+; Stores the filtered coolant temperature. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 StoreCoolantTempValue:
         stab    <CoolantTemp
@@ -407,7 +412,7 @@ LE44C:
 LE460:
         brclr   <b58_IPL1,#$01,LE476
         ldaa    #$01
-        jsr     >ResetErrorCodeIfTimerExpired
+        jsr     >ResetErrorCodeIfTimerExpired        ; Counts FaultClearTimer for the fault number in A.
 LE469:
         brclr   <b58_IPL1,#$02,LE472
         ldaa    >DEFCHG_DefaultChargeTemp_Limpin     ; DEFCHG (DefaultChargeTemp_Limpin)
@@ -500,6 +505,8 @@ LE4EF:
 
 ;---------------------------------------------------------------------------------------------------
 ; StoreChargeTempValue  ($E4F4)
+;
+; Stores the filtered charge temperature. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 StoreChargeTempValue:
         stab    <ChargeTemp

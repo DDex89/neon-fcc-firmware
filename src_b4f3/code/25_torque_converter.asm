@@ -27,6 +27,8 @@ ControlPTU_MM:
 
 ;---------------------------------------------------------------------------------------------------
 ; PTU_Main  ($A6AC)
+;
+; Torque converter lock-up: remembers MAP for the change check. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 PTU_Main:
         ldaa    >PreviousMAPTemp
@@ -39,6 +41,8 @@ PTU_Main:
 
 ;---------------------------------------------------------------------------------------------------
 ; PTU_CheckThrottleForLock  ($A6BD)
+;
+; Lock-up: needs an open throttle, warm engine, gear engaged and a minimum speed. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 PTU_CheckThrottleForLock:
         ldaa    <TpsVolts
@@ -66,6 +70,8 @@ PTU_CheckThrottleForLock:
 
 ;---------------------------------------------------------------------------------------------------
 ; PTU_CheckMAPThresholdsForLock  ($A6E9)
+;
+; Lock-up: a fast MAP drop or rise releases the clutch. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 PTU_CheckMAPThresholdsForLock:
         ldaa    <Temp0
@@ -92,6 +98,8 @@ LA6E5:
 
 ;---------------------------------------------------------------------------------------------------
 ; PTU_SetPTUBits  ($A712)
+;
+; Lock-up released (OutputBits2 bit 5 set). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 PTU_SetPTUBits:
         bset    <OutputBits2,#$20                    ; TCC / PTU solenoid
@@ -116,13 +124,13 @@ LA703:
         brclr   <OutputBits2,#$20,LA70D              ; TCC / PTU solenoid
         ldx     #PTULUL_UpperLimitForPTULock         ; PTULUL: Secondary engagnement point for PTU
 LA70D:
-        bsr     LookupTableFromVehSpdAndCompareToTPS
+        bsr     LookupTableFromVehSpdAndCompareToTPS ; Lock-up: compares the throttle with a table over vehicle speed.
         bls     PTU_SetPTUBits
         ldx     #PTUULL_LowerLimitForPTUUnlock       ; PTUULL: Primary disengagnement point for PTU
         brclr   <OutputBits2,#$20,LA71B              ; TCC / PTU solenoid
         ldx     #PTULLL_LowerLimitForPTULock         ; PTULLL: Secondary disengagnement point for PTU
 LA71B:
-        bsr     LookupTableFromVehSpdAndCompareToTPS
+        bsr     LookupTableFromVehSpdAndCompareToTPS ; Lock-up: compares the throttle with a table over vehicle speed.
         bhi     PTU_SetPTUBits
         ldaa    >PtuHoldCounter
         beq     PTU_LookupPTUParam
@@ -132,6 +140,8 @@ LA71B:
 
 ;---------------------------------------------------------------------------------------------------
 ; PTU_LookupPTUParam  ($A74F)
+;
+; Lock-up: loads the hold counter by vehicle speed (PTUCNL or PTUCNH). [reviewed]
 ;---------------------------------------------------------------------------------------------------
 PTU_LookupPTUParam:
         ldd     <VehicleSpeed_HB
@@ -148,6 +158,8 @@ PTU_LookupPTUParam:
 
 ;---------------------------------------------------------------------------------------------------
 ; LookupTableFromVehSpdAndCompareToTPS  ($A763)
+;
+; Lock-up: compares the throttle with a table over vehicle speed. [reviewed]
 ;
 ; Called from: PTU_SetPTUBits
 ;---------------------------------------------------------------------------------------------------
