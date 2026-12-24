@@ -38,6 +38,7 @@ static u8 written[0x1000]; static int uninit_n; static u16 uninit_addr[64], unin
 static double in_key, in_starter, in_tps, in_gear, in_ac, in_amb = 20, in_baro = 100, in_knock, in_brake, in_heat = 1, in_clutch, in_grade, in_speed = -1, in_o2mode, in_bat, in_rpm = -1, in_fault_cam, in_iso, in_tpsv = -1, in_mapv = -1, in_ectv = -1, in_iatv = -1, in_ambv = -1, in_fuel = 50, in_fuelv = -1, in_drvfault, in_linkfault, in_maph = -1, in_cruisev = -1, in_vss = 4971, in_ps, in_linkwait = 20, in_egr, in_purge, in_catdead, in_o2lag = 0.04, in_heaterfault, egr_kpa, o2temp[2];
 static double rpm, map_kpa = 100, ect = 20, iat = 20, vbat = 12.4, lambda_ = 1, o2v = 0.45, o2v2 = 0.45, speed_kmh, theta, run_s;
 static double o2_line[64]; static int o2_pos;
+static double map_gain, map_offs;             /* -m: straight MAP sensor line, A/D counts per kPa and at 0 kPa, for images with a wider range */
 static u8 inv_map[256], inv_hot[256], inv_cold[256], inv_amb[256]; static int have_inv;
 static double inj_open_until[4]; static double fuel_us[4], fuel_last[4]; static int inj_n[4], inj_double[4], inj_total;
 static double spark_adv[2] = {NAN, NAN}; static double coil_on_at[2]; static double dwell_ms[2]; static int spark_n[2], coil_lvl[2];
@@ -69,7 +70,7 @@ static double o2_load(int k) { return out_ee & 8 ? 0.4 + 2.5 * (1 - o2temp[k]) :
 static u8 adc_in(int ch) {
     int sel = io[0] & 3; double t;
     switch (ch) {
-    case 0: if (in_mapv >= 0) return clamp8(in_mapv * 51); return inv_map[clamp8((map_kpa + egr_kpa) * 256 / 105)];
+    case 0: if (in_mapv >= 0) return clamp8(in_mapv * 51); if (map_gain > 0) return clamp8((map_kpa + egr_kpa) * map_gain + map_offs); return inv_map[clamp8((map_kpa + egr_kpa) * 256 / 105)];
     case 1: return clamp8(vbat * 16);
     case 2: return clamp8((o2v + o2_load(0)) * 51);
     case 3: return clamp8(20 + in_knock);
@@ -382,6 +383,7 @@ static const Src src[] = { {0xFFF0, TFLG2, 0x40, 0}, {0xFFEE, TFLG1, 4, 1}, {0xF
     {0xFFE4, TFLG1, 0x20, 6}, {0xFFE2, TFLG1, 0x10, 7}, {0xFFE0, TFLG1, 8, 8}, {0xFFDE, TFLG2, 0x80, 9}, {0xFFDC, TFLG2, 0x20, 10}, {0xFFDA, TFLG2, 0x10, 11} };
 static const int psel[16] = {9, 10, 11, -1, -1, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8};
 static u8 in_isr;
+static unsigned (*prof)[65536];             /* -p: cycles per address, one table per interrupt source, 12 = main loop */
 static int try_irq(void) {
     u8 f1 = REG(TFLG1) & REG(TMSK1), f2 = REG(TFLG2) & REG(TMSK2) & 0xF0; if (!(f1 | f2)) return 0;
     int hp = psel[REG(HPRIO) & 15], pick = -1;
@@ -415,16 +417,17 @@ static const Var vars[] = { {"key", &in_key}, {"starter", &in_starter}, {"tps", 
     {"coolant", &ect}, {"coilms", &coil_sat_ms}, {"injgain", &inj_gain}, {"map", &map_kpa}, {0, 0} };
 
 int main(int argc, char **argv) {
-    const char *romf = 0, *scen = 0, *tr = 0, *cov = 0, *eventf = 0, *watch = 0, *dump = 0; double step_ms = 20; u16 pmain = 0x9280, pmap = 0xE8DF, plut = 0xFA9D, xamb = 0xE1E4, xcold = 0xE1FF, xhot = 0xE21A;
+    const char *romf = 0, *scen = 0, *tr = 0, *cov = 0, *eventf = 0, *watch = 0, *dump = 0, *proff = 0; double step_ms = 20; u16 pmain = 0x9280, pmap = 0xE8DF, plut = 0xFA9D, xamb = 0xE1E4, xcold = 0xE1FF, xhot = 0xE21A;
     for (int k = 1; k < argc - 1; k += 2) { char o = argv[k][1]; const char *v = argv[k + 1];
-        if (o == 'r') romf = v; else if (o == 's') scen = v; else if (o == 't') tr = v; else if (o == 'c') cov = v; else if (o == 'e') eventf = v; else if (o == 'w') watch = v; else if (o == 'i') step_ms = atof(v); else if (o == 'd') dump = v;
+        if (o == 'r') romf = v; else if (o == 's') scen = v; else if (o == 't') tr = v; else if (o == 'c') cov = v; else if (o == 'e') eventf = v; else if (o == 'w') watch = v; else if (o == 'i') step_ms = atof(v); else if (o == 'd') dump = v; else if (o == 'p') proff = v; else if (o == 'm') sscanf(v, "%lf,%lf", &map_gain, &map_offs);
         else if (o == 'a') { unsigned q[6]; if (sscanf(v, "%x,%x,%x,%x,%x,%x", q, q + 1, q + 2, q + 3, q + 4, q + 5) == 6) { pmain = q[0]; pmap = q[1]; plut = q[2]; xamb = q[3]; xcold = q[4]; xhot = q[5]; } } }
-    FILE *f = romf ? fopen(romf, "rb") : 0; if (!f || !scen) { fprintf(stderr, "usage: fcc_sim -r rom -s scenario [-t trace.csv -w name:addr:size,... -i ms] [-e events.txt] [-c coverage.bin] [-d ram.bin]\n"); return 2; }
+    FILE *f = romf ? fopen(romf, "rb") : 0; if (!f || !scen) { fprintf(stderr, "usage: fcc_sim -r rom -s scenario [-t trace.csv -w name:addr:size,... -i ms] [-e events.txt] [-c coverage.bin] [-d ram.bin] [-p profile.bin] [-m gain,offset]\n"); return 2; }
     memset(mem, 0xFF, sizeof mem); if (fread(mem + 0x1200, 1, 0xEE00, f) != 0xEE00) return 3; fclose(f); memset(mem, 0, 0x1000);
     memset(ee, 0xFF, sizeof ee); for (int k = 0; k < 8; k++) ee[2 * k] = (u8)(1000 + k >> 8), ee[2 * k + 1] = (u8)(1000 + k);   /* mileage record of a unit with 8,250 miles, else code 62 */ srand(1); for (int k = 0; k < 0x1000; k++) mem[k] = (u8)(rand() >> 7);       /* power-up RAM: noise */
     f = fopen(scen, "r"); if (!f) return 4; char line[600]; steps = calloc(4096, sizeof *steps);
     while (fgets(line, sizeof line, f)) { Step s = {0}; char rest[500] = ""; if (line[0] == '#' || sscanf(line, "%lf %23s %499[^\n]", &s.t, s.k, rest) < 2) continue; s.v = atof(rest); snprintf(s.s, sizeof s.s, "%s", rest); steps[n_steps++] = s; }
     fclose(f);
+    if (proff) prof = calloc(13, sizeof *prof);
     make_edges(); inverse(pmap, 0, inv_map); inverse(plut, xamb, inv_amb); inverse(plut, xcold, inv_cold); inverse(plut, xhot, inv_hot);
     memset(written, 0, sizeof written); n_bad = uninit_n = 0; min_sp = 0xFFFF;
     evt = eventf ? fopen(eventf, "w") : 0; FILE *tf = tr ? fopen(tr, "w") : 0; struct { char n[48]; unsigned a; int sz; } w[160]; int nw = 0;
@@ -437,6 +440,7 @@ int main(int argc, char **argv) {
         double t = sec();
         while (si < n_steps && steps[si].t <= t) { Step *s = &steps[si++]; int hit = 0;
             for (const Var *v = vars; v->n; v++) if (!strcmp(v->n, s->k)) { *v->p = s->v; hit = 1; }
+            if (!strcmp(s->k, "baro") && rpm < 1) map_kpa = in_baro;          /* standing engine: the manifold follows at once */
             if (!strcmp(s->k, "send")) { char *p = s->s; unsigned b; int n; if (rxp == rxn) rx_next = now + 1; while (sscanf(p, "%x%n", &b, &n) == 1 && rxn < 4095) { rxq[rxn++] = (u8)b; p += n; } resched(); hit = 1; }
             if (!strcmp(s->k, "ccd") && ccd_in_n < 7) { unsigned a, b, c; if (sscanf(s->s, "%x %x %x", &a, &b, &c) == 3) { ccd_in[ccd_in_n][0] = (u8)a; ccd_in[ccd_in_n][1] = (u8)b; ccd_in[ccd_in_n++][2] = (u8)c; } hit = 1; }
             if (!strcmp(s->k, "switches")) { sw_inputs = (u8)strtol(s->s, 0, 16); hit = 1; }
@@ -445,7 +449,7 @@ int main(int argc, char **argv) {
             if (!strcmp(s->k, "poke")) { unsigned a, b; if (sscanf(s->s, "%x %x", &a, &b) == 2) mem[a & 0xFFF] = (u8)b; hit = 1; }
             if (!strcmp(s->k, "eeprom")) { unsigned a, b; if (sscanf(s->s, "%x %x", &a, &b) == 2) ee[a & 511] = (u8)b; hit = 1; }
             if (!strcmp(s->k, "iso5")) { iso_addr = (int)strtol(s->s, 0, 16); iso_from = t; iso_key = 0; hit = 1; }
-            if (!strcmp(s->k, "mark")) { max_imask = loop_max = cop_gap_max = 0; n_loops = 0; min_sp = 0xFFFF; events = misfires = 0; fuel_g = dist_m = 0; txn = 0; mark_t = t; memset(overrun, 0, sizeof overrun); memset(isr_max, 0, sizeof isr_max); memset(isr_sum, 0, sizeof isr_sum); memset(n_irq, 0, sizeof n_irq); memset(inj_n, 0, sizeof inj_n); memset(inj_double, 0, sizeof inj_double); memset(spark_n, 0, sizeof spark_n); hit = 1; }
+            if (!strcmp(s->k, "mark")) { max_imask = loop_max = cop_gap_max = 0; n_loops = 0; min_sp = 0xFFFF; events = misfires = 0; fuel_g = dist_m = 0; txn = 0; mark_t = t; if (prof) memset(prof, 0, 13 * sizeof *prof); memset(overrun, 0, sizeof overrun); memset(isr_max, 0, sizeof isr_max); memset(isr_sum, 0, sizeof isr_sum); memset(n_irq, 0, sizeof n_irq); memset(inj_n, 0, sizeof inj_n); memset(inj_double, 0, sizeof inj_double); memset(spark_n, 0, sizeof spark_n); hit = 1; }
             if (!strcmp(s->k, "reset")) { cpu_reset(0xFFFE); hit = 1; }
             if (!strcmp(s->k, "power")) { if (s->v < 0.5) { for (int k = 0; k < 0x1000; k++) mem[k] = (u8)(rand() >> 7); } cpu_reset(0xFFFE); hit = 1; }
             if (!strcmp(s->k, "end")) { tend = s->t; hit = 1; }
@@ -461,12 +465,13 @@ int main(int argc, char **argv) {
         if (cpu.wait) { now += 2; continue; }
         delay = 0; covered[cpu.pc] = 1; u8 op = mem[cpu.pc];
         if (cpu.pc == pmain) { if (loop_last) { double d = (double)(now - loop_last) / 2000; if (d > loop_max) { loop_max = d; loop_pc = 0; } } loop_last = now; n_loops++; }
-        int cy = cpu_step(&cpu); now += (u64)cy; n_ins++;
+        int cy = cpu_step(&cpu); now += (u64)cy; n_ins++; if (prof) prof[isr_k < 0 ? 12 : isr_k][cpu.op_pc] += (unsigned)cy;
         if (op == 0x0E || op == 0x06) delay = 1; else if (op == 0x3B) isr_end();
         if (cpu.sp < min_sp && cpu.sp >= 0x438) { min_sp = cpu.sp; min_sp_pc = cpu.op_pc; }
         if (cpu.illegal) { n_ill++; fprintf(stderr, "%.4f illegal instruction at %04X\n", sec(), cpu.op_pc); cpu.illegal = 0; cpu_push_all(&cpu); cpu.cc |= CC_I; cpu.pc = rd16(0xFFF8); now += 14; }
         (void)sleeping; (void)sleep_t; }
     if (tf) fclose(tf); if (evt) fclose(evt);
+    if (proff) { f = fopen(proff, "wb"); fwrite(prof, sizeof *prof, 13, f); fclose(f); }
     if (cov) { f = fopen(cov, "wb"); fwrite(covered, 1, 65536, f); fclose(f); }
     if (dump) { f = fopen(dump, "wb"); fwrite(mem, 1, 0x1000, f); fwrite(ee, 1, 512, f); fwrite(io, 1, 64, f); fclose(f); }
     printf("{\"seconds\": %.3f, \"instructions\": %llu, \"loops\": %llu, \"loop_max_ms\": %.3f, \"irq_masked_max_us\": %.1f, \"irq_masked_pc\": \"%04X\", \"cop_gap_max_ms\": %.2f, \"cop_resets\": %llu, \"illegal\": %llu, \"resets\": %llu, \"sp_min\": \"%04X\", \"sp_min_pc\": \"%04X\",\n",

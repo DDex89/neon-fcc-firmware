@@ -1,5 +1,14 @@
 # FCC Enhanced — TODO
 
+Short list of what is open and what waits for the owner: [TODO.md](../TODO.md). This file is the research log.
+
+## C4 on the whole controller: atmospheric parity (2026-12-24)
+
+- [x] C4 run from reset in the simulator with the checks of the original: 43 of 46, direct comparison 11 of 26. Causes found and repaired in the top layer: 46 of 46 and 26 of 26. [Report](engine-test/rev-c4-experiment/atmospheric-parity.md).
+- [x] Settles these older entries for an engine without boost: distinguish atmospheric BARO from warm-reset manifold vacuum (original standstill reading restored), strict C2 command lockout as normal fuel strategy (limit is now 111.6 kPa absolute), missed commands (counted in the simulator), reconcile the fuel/WOT/spark seam (moved out of the atmospheric range).
+- [ ] Processor time: up to 5 points more than the original at 6500 rpm, main loop 98 instead of 48 ms. Step 3 of the plan.
+- [ ] Before boost: BARO must not follow MAP upwards, a failed MAP sensor must cut the fuel, step of the boost axis at 124 kPa, real boost tables, usable knock threshold.
+
 ## O2 branch targets: Rev C to C3 withdrawn (2026-12-23)
 
 - [x] Both P0 collisions ($4C68, $4D2F) confirmed in the published Rev C, C1, C2 and C3 bytes; READMEs marked do not run. First Alpha and both 255 kPa images checked: not affected.

@@ -49,6 +49,7 @@ def enhanced(accept):
     for o in OPTIONS:
         py("enhanced/build_map16.py", "--base", "B4CC", "5007033", *([o] if o else []), "--profile", "example-255", "--bench-only")
     py("enhanced/build_map16.py", "--base", "ALL", "--bench-only")
+    py("enhanced/engine-test/rev-c4-experiment/build_atmospheric_experiment.py", "--out", "build/enhanced-c4", "--bench-only")
     new = {os.path.relpath(f, ROOT).replace(os.sep, "/"): hashlib.sha256(open(f, "rb").read()).hexdigest()
            for f in sorted(glob.glob(os.path.join(ROOT, "build", "enhanced-*", "**", "*.bin"), recursive=True)) if os.path.getmtime(f) >= t}
     if accept:

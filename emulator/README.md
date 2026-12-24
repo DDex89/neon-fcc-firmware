@@ -18,6 +18,8 @@ they revealed about the firmware is in [docs/en/stock_findings.md](../docs/en/st
 | `fcc_sim.c` | Peripherals, external chips, engine, vehicle, scenario player. One C file, no dependencies |
 | `fcc_emu.py` | Python side: builds the simulator, knows the 17 images and the names from `annotations/`, returns traces and faults |
 | `test_stock.py` | The checks of the original images; `--docs` rewrites the results page |
+| `test_enhanced.py` | Compares a modified 5007033 image with the original: steady points, air pressure, starts, MAP sensor faults, PID `$0B`, limit of injection. For FCC Enhanced |
+| `load_profile.py` | Processor load over engine speed, time per interrupt and main loop pass by routine, also as difference between two images |
 | `monitor_points.py` | Searches the throttle and load at which the EGR and catalyst monitors of an image run; the results are the test points in `test_stock.py` |
 | `core_vectors.c`, `core_compare.mjs` | Comparison with the second, independent core in `research/tools/verify_fcc_binary_isr.mjs` |
 
@@ -47,7 +49,7 @@ print(r.at("rpm", 59), r.at("InjectorPulsewidth_HB", 59), r.faults())      # ['2
 ```
 
 `watch` takes the names of the [RAM map](../docs/en/ram_map.md) or hexadecimal addresses, `:2` reads 16 bits. For the other code
-bases the addresses are translated. `Image(name, path="my.bin")` runs another file with the same layout.
+bases the addresses are translated. `Image(name, path="my.bin")` runs another file with the same layout. If it has the 16-bit MAP conversion of FCC Enhanced, it gets a sensor with the line of its calibration.
 
 ## Scenario
 
@@ -63,7 +65,7 @@ One line per event: time in seconds, key, value. The run ends at `end`.
 | `purge` | fuel vapour through the purge solenoid as a share of the engine's fuel at full duty and idle vacuum: 0 (default) or about 0.15, for the purge monitor of 5269646 |
 | `catdead`, `o2lag`, `heaterfault` | 1: catalyst without effect; time constant of the upstream O2 sensor, s; dead heater, 1 upstream, 2 downstream, 3 both |
 | `injgain` | fuel per injector opening time, 1.4 = fits the calibration |
-| `coolant`, `ambient`, `baro` | °C, °C, kPa |
+| `coolant`, `ambient`, `baro` | °C, °C, kPa. With a standing engine the manifold follows `baro` at once. At a held high speed without vehicle speed the model overheats and the firmware stores a sensor fault: repeat `coolant` every second |
 | `battery` | volts, fixed instead of the alternator model |
 | `rpm`, `speed`, `maphold` | force engine speed, vehicle speed, MAP instead of the model |
 | `o2` | 1 sensor always lean, 2 always rich, 3 stuck in the middle |

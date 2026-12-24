@@ -30,7 +30,8 @@ way; see [docs/en/code_bases.md](docs/en/code_bases.md#feature-summary).
 Alpha Rev C1 and its relatives Rev C, C2 and C3 are **withdrawn, do not run them even on a bench**: an Enhanced hook overwrote
 two live branch targets and the closed-loop code can return with interrupts masked
 ([report](enhanced/engine-test/rev-c4-experiment/o2-branch-targets-repair.md)). The original firmware does not have this defect. Work
-continues in the source-only [C4 experiment](enhanced/engine-test/rev-c4-experiment/README.md).
+continues in the source-only [C4 experiment](enhanced/engine-test/rev-c4-experiment/README.md): in the simulator it passes all checks of the
+original and behaves like it up to 111.6 kPa, above that injection is blocked ([report](enhanced/engine-test/rev-c4-experiment/atmospheric-parity.md)).
 
 ## What is in here
 
@@ -121,13 +122,13 @@ To improve a description, edit `annotations/` and run `python tools/regenerate.p
 
 ## Roadmap
 
-1. Run Enhanced C4 in the simulator with the same checks as the original.
+1. Run Enhanced C4 in the simulator with the same checks as the original. **Done, December 2026.**
 2. An "OEM Bugfix" build: only corrections of the [errors found](docs/en/stock_findings.md).
 3. Gain processor time, there is almost none left at 6000 rpm.
 4. Bench test with a real controller.
 5. Enhanced functions one by one: 16-bit MAP, wider maps, wideband input, logging.
 
-Details and reasons: [project page](docs/en/project.md).
+Details and reasons: [project page](docs/en/project.md). Open items, also those that wait for a dump or a measurement: [TODO.md](TODO.md).
 
 ## Credits and legal
 

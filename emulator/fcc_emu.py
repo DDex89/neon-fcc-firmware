@@ -20,6 +20,7 @@ BASES = {"B4CC": ["5269718", "5007033"],
 RAM = {v: int(k, 16) for k, v in json.load(open(os.path.join(ROOT, "annotations", "ram_symbols.json"))).items()}
 LABELS = {v: int(k, 16) for k, v in json.load(open(os.path.join(ROOT, "annotations", "rom_labels.json"))).items()}
 SIM_ADDR = [0x9280, 0xE8DF, 0xFA9D, 0xE1E4, 0xE1FF, 0xE21A]      # main loop, MAP conversion, curve look-up, three sensor curves
+ISR = ["RTI", "TIC1", "TIC2", "TIC3", "TOC1", "TOC2", "TOC3", "TOC4", "TOC5", "TOF", "PAOV", "PAI"]
 _sim = None
 
 
@@ -52,6 +53,16 @@ class Image:
             raise FileNotFoundError("no image of %s: run tools/build.py first" % part)
         self.map = None if self.base == "B4CC" else gen_source.Base(self.base)
         self.rom = open(self.path, "rb").read()
+        self.sensor = self.map_line()
+
+    def map_line(self):
+        """Enhanced images convert MAP with a slope and an offset in the ROM: the matching sensor as A/D counts per kPa and at 0 kPa."""
+        m = re.search(rb"\x3C\x36\xF6(..)\x3D\xF3(..)\x37\x36\xB6..\x89\x00\x36\x30", self.rom, re.S)     # start of EnhancedMapConvert16
+        if self.base != "B4CC" or not m:
+            return None
+        s, o = (int.from_bytes(x, "big") - 0x1200 - 1 for x in m.groups())      # slope Q8, 16 bits; offset Q8, 24 bits
+        slope, offset = int.from_bytes(self.rom[s:s + 2], "big"), int.from_bytes(self.rom[o:o + 3], "big", signed=True)
+        return 256 / 105 * 256 / slope, -offset / slope
 
     def addr(self, a):
         """Address of the B4CC address a in this image."""
@@ -63,24 +74,33 @@ class Image:
     def byte(self, a):
         return self.rom[a - 0x1200]
 
-    def run(self, scenario, watch=(), step_ms=50, events=False, coverage=False):
+    def run(self, scenario, watch=(), step_ms=50, events=False, coverage=False, profile=False):
         with tempfile.TemporaryDirectory() as d:
             f = lambda n: os.path.join(d, n)
             open(f("s"), "w").write("\n".join(x.strip() for x in scenario.strip().splitlines()))
             w = [(x.split(":") + ["1"])[:2] for x in watch]
             cmd = [simulator(), "-r", self.path, "-s", f("s"), "-t", f("t"), "-i", str(step_ms), "-d", f("d"),
                    "-a", ",".join("%x" % self.addr(a) for a in SIM_ADDR)]
+            if self.sensor:
+                cmd += ["-m", "%.6f,%.6f" % self.sensor]
             if w:
                 cmd += ["-w", ",".join("%s:%x:%s" % (n, self.ram_addr(n), s) for n, s in w)]
             if events:
                 cmd += ["-e", f("e")]
             if coverage:
                 cmd += ["-c", f("c")]
+            if profile:
+                cmd += ["-p", f("p")]
             p = subprocess.run(cmd, capture_output=True, text=True)
             if p.returncode:
                 raise RuntimeError(p.stderr)
-            return Result(self, json.loads(p.stdout), list(csv.reader(open(f("t")))), open(f("d"), "rb").read(),
-                          open(f("e")).read().splitlines() if events else [], open(f("c"), "rb").read() if coverage else b"", p.stderr)
+            r = Result(self, json.loads(p.stdout), list(csv.reader(open(f("t")))), open(f("d"), "rb").read(),
+                       open(f("e")).read().splitlines() if events else [], open(f("c"), "rb").read() if coverage else b"", p.stderr)
+            if profile:            # cycles per address since the last mark, by interrupt source
+                import array
+                q = array.array("I", open(f("p"), "rb").read())
+                r.profile = {n: q[65536 * k:65536 * (k + 1)] for k, n in enumerate(ISR + ["main"])}
+            return r
 
 
 class Result:

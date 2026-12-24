@@ -21,15 +21,17 @@ The original source stays untouched for ever. It is the reference that everythin
 | Editing | TunerPro definitions for all 17 images with limits; two [edited calibrations](../../edited/README.md) on the original program, checked in the simulator |
 | Findings | [15 points](stock_findings.md) worth knowing, two confirmed races |
 | Hardware | **Nothing confirmed on a real controller yet.** The meaning of parts of the undocumented chips is inferred |
-| FCC Enhanced | No recommended image. Rev C to C3 withdrawn, C4 is an experiment in source form |
+| FCC Enhanced | No recommended image. Rev C to C3 withdrawn. C4, in source form, behaves like the original up to 111.6 kPa in the simulator; injection above that is blocked ([report](../../enhanced/engine-test/rev-c4-experiment/atmospheric-parity.md)) |
 
 ## Plan
+
+What waits for something from outside, such as the dump of 5293121 (B588), is in [TODO.md](../../TODO.md).
 
 In this order, because each step carries the next:
 
 | # | Step | Why now | Ready when |
 |---|---|---|---|
-| 1 | Run Enhanced C4 in the simulator, with the same checks as the original | So far only single routines of it were executed. The simulator shows the whole controller, and the same scenarios on original and C4 show every unwanted difference | All stock checks pass, differences explained |
+| 1 | Run Enhanced C4 in the simulator, with the same checks as the original | So far only single routines of it were executed. The simulator shows the whole controller, and the same scenarios on original and C4 show every unwanted difference | **Done 24 Dec 2026:** 46 of 46, 26 of 26 in the direct comparison; all stock checks pass, differences explained |
 | 2 | "OEM Bugfix" build: only corrections, no new functions (findings 3, 4, 6, 7, 14, checksum report) | Small, can be compared with the original line by line, a base for everything else | Same checks, corrected effects shown |
 | 3 | Gain processor time | Finding 2: at 6000 rpm there is none, every extension needs it | Main loop at 6000 rpm clearly below the original |
 | 4 | Bench test with a real controller | Confirms the assumptions of the simulator: loop time, idle current, link timing, signal polarity | Values of `$15 $04 $54` and the scenarios agree |
