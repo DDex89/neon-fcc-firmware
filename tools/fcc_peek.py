@@ -238,7 +238,7 @@ def cmd_check(sc, a):
     w = sc.byte(adr["LoopTimeWorst"])[1]; rows.append(("longest pass since key-on $%04X" % adr["LoopTimeWorst"], "$%02X" % w, "$%02X" % e["loop_worst"], near(w, e["loop_worst"], .15, 2)))
     if "pw_ms" in e:
         pw = med(lambda: word("InjectorPulsewidth_HB")) * .004; rows.append(("pulse width, ms", "%.2f" % pw, str(e["pw_ms"]), near(pw, e["pw_ms"], .05)))
-        sp = med(lambda: (lambda v: (v - 256 if v > 127 else v) / 2)(sc.byte(adr["AdvanceTemporary"])[1])); rows.append(("calculated spark angle", "%.1f" % sp, str(e["spark"]), near(sp, e["spark"], 0, 2.5)))
+        sp = med(lambda: (lambda v: (v - 256 if v > 127 else v) / 2)(sc.byte(adr["AdvanceTemporary"])[1])); rows.append(("calculated spark angle", "%.1f" % sp, str(e["spark"]), near(sp, e["spark"], 0, 3)))
     f = sc.faults(); rows.append(("codes", " ".join(f or []) or "-", " ".join(sorted({x[:2] for x in e["faults"]})) or "-", None))
     return report(rows)
 

@@ -18,7 +18,7 @@ The order of the development steps is in the [project plan](docs/en/project.md#p
 Not possible at present, not to be asked again until the condition is met.
 
 - [ ] Dump of 5293121 (B588), see above: until a chip or a file turns up. If a controller turns up, try `fcc_peek.py dump` first, it reads the program through the scan tool line.
-- [ ] Main loop time of a real FCC at 900, 3000 and 6000 rpm (level B): needs a turning crank signal. The FCC cannot go into the running car, which has an SBEC3. Until the bench generates the [Neon pattern](docs/en/bench_test.md#level-b-crank-and-cam-generator).
+- [ ] Main loop time of a real FCC at 900, 3000 and 6000 rpm (level B): needs a turning crank signal. The FCC cannot go into the running car, which has an SBEC3. The bench can generate the [Neon pattern](docs/en/bench_test.md#level-b-crank-and-cam-generator) since its firmware pat.1; until that is flashed, both signals are checked with a scope and level A is done.
 - [ ] The OEM Bugfix image of 5007033 next to the original chip (level C): until the bench has sensor voltages and loads.
 
 ## Next on our side
@@ -30,8 +30,7 @@ Not possible at present, not to be asked again until the condition is met.
 
 ## For the bench project (ECU-Test-Bench)
 
-- [ ] The pattern `RUN LAB` does not synchronise an FCC: P0340, wrong spark angles, coils on for 26 ms. [neon95.h](emulator/patterns/neon95.h) replaces `engine::sample` (same arguments and bits) for the profiles FCC and SBEC3; the steps of 10 us are fine enough
-      ([details](docs/en/bench_test.md#level-b-crank-and-cam-generator)). Nothing in ECU-Test-Bench was changed from here.
+- [x] `RUN LAB` generates the Neon pattern in the profiles FCC and SBEC3: bench firmware pat.1, 25 December 2026. The header that was offered here for it on 24 December had both signals inverted; it is [corrected](emulator/patterns/neon95.h).
 
 ## For the SBEC3 project
 

@@ -25,7 +25,7 @@ they revealed about the firmware is in [docs/en/stock_findings.md](../docs/en/st
 | `test_enhanced.py` | Compares a modified image (5007033 or `--part`) with the original: steady points, air pressure, starts, MAP sensor faults, PID `$0B`, limit of injection. For FCC Enhanced and OEM Bugfix |
 | `load_profile.py` | Processor load over engine speed, time per interrupt and main loop pass by routine, also as difference between two images |
 | `bench_expect.py` | What a real FCC should show on the table and on the bench, for all images and builds; writes `bench_expected.json` and the tables of [bench_test.md](../docs/en/bench_test.md). `tools/fcc_peek.py` compares a real controller with them |
-| `patterns/` | Crank and cam signals of generators: `neon95.csv` and `neon95.h` (the Neon), `bench_lab.csv` (what ECU-Test-Bench generates today) |
+| `patterns/` | Crank and cam signals of generators: `neon95.csv` and `neon95.h` (the Neon), `bench_lab.csv` (test pattern of ECU-Test-Bench, `PROFILE LAB`) |
 | `monitor_points.py` | Searches the throttle and load at which the EGR and catalyst monitors of an image run; the results are the test points in `test_stock.py` |
 | `core_vectors.c`, `core_compare.mjs` | Comparison with the second, independent core in `research/tools/verify_fcc_binary_isr.mjs` |
 
