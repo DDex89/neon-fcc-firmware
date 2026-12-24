@@ -14007,8 +14007,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3B7" flags="0xC">
-  <title>SCRMP1 Second O2 loop step: subtracted from the time on one side</title>
-  <description>Second O2 loop step: subtracted from the time on one side. $CB58.</description>
+  <title>SCRMP1 Second O2 loop step: subtracted from the time on one side. The code reads $CB58</title>
+  <description>Second O2 loop step: subtracted from the time on one side. The code reads $CB58; the MP Tune definition lists $CB57. $CB58.</description>
   <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0xB958" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

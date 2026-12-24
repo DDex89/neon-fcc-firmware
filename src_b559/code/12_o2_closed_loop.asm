@@ -517,7 +517,7 @@ L4C09:
         ldaa    <Timer_O2ToggleDuration
         ldy     #$0115
         brclr   $00,y,#$04,L4C1A
-        suba    >SCRMP1_SecondaryRampSubtractor1     ; SCRMP1: Second O2 loop step: subtracted from the time on one side
+        suba    >SCRMP1_SecondaryRampSubtractor1     ; SCRMP1: Second O2 loop step: subtracted from the time on one side. The code reads $CB5
         bra     O2_FullThrottle
 
 L4C1A:

@@ -5825,7 +5825,8 @@ EGR15A_EgrMonSampleCount2:
 
 ; ==================================================================================================
 ; SCRMP1 - SecondaryRampSubtractor1
-;   Second O2 loop step: subtracted from the time on one side
+;   Second O2 loop step: subtracted from the time on one side. The code reads $CB58; the MP Tune
+;   definition lists $CB57
 ;   group: 5 - Aux Functions / On-Board Diagnostics / MAP Sensor
 ;   axes: x = in_desc 0 255 in | y = out_desc 0 255 out
 ; ==================================================================================================

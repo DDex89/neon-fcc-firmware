@@ -887,7 +887,7 @@ The text says what the code does with the item, not what an old definition file 
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$CB58` | `SCRMP1` | Second O2 loop step: subtracted from the time on one side | `$02` (2) | same | `WorkWithSecondaryRamp` |
+| `$CB58` | `SCRMP1` | Second O2 loop step: subtracted from the time on one side. The code reads $CB58; the MP Tune definition lists $CB57 | `$02` (2) | same | `WorkWithSecondaryRamp` |
 
 <a id="sCB59"></a>
 

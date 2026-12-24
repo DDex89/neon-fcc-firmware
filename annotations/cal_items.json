@@ -4036,8 +4036,8 @@ null
 },
 "CB58": {
 "unit": "n",
-"ru": "Второй шаг регулирования по ДК: вычитается из времени на одной стороне",
-"en": "Second O2 loop step: subtracted from the time on one side"
+"ru": "Второй шаг регулирования по ДК: вычитается из времени на одной стороне. Код читает $CB58; в описании MP Tune стоит $CB57",
+"en": "Second O2 loop step: subtracted from the time on one side. The code reads $CB58; the MP Tune definition lists $CB57"
 },
 "CB59": {
 "unit": "trimd",
