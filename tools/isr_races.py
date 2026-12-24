@@ -218,8 +218,8 @@ self-repairing effect, %(none)d are not races, and %(excluded)d cannot happen be
 
 | Variable | Effect | Fix |
 |---|---|---|
-| `KnockRetardSum_AllCyls` $00C9 | A step of knock retard is lost | in the C4 experiment |
-| `Timer_CountdownFromStartRunForAisFeedback` $00B0 | The delay before closed-loop idle control after a start is lost | separate AIS layer of C4 |
+| `KnockRetardSum_AllCyls` $00C9 | A step of knock retard is lost | [OEM Bugfix](../../enhanced/oem-bugfix/README.md); C4 |
+| `Timer_CountdownFromStartRunForAisFeedback` $00B0 | The delay before closed-loop idle control after a start is lost | [OEM Bugfix](../../enhanced/oem-bugfix/README.md); separate AIS layer of C4 |
 
 The lost updates marked "confirmed by execution" were reproduced with the original instructions of both sides:
 `node research/tools/probe_fcc_stock_race_candidates.mjs build/5007033.bin`. That proves the instruction sequence; how often a running

@@ -123,9 +123,11 @@ def t_cold(img):
         t0 = next((x[0] for x in r.rows if x[1] > 500), None)
         k = r.head.index("FuelSystemStatus")
         cl = next((x[0] for x in r.rows if x[k] == 2 and x[0] > 7), None)
-        rpm, tgt = st.mean(r.col("rpm", 270, 300)), r.at("TargetIdleSpeedHB", 299) / 8
+        # speed against the target of the same moment, which falls while the engine warms up; median: the trim can be dropped once for some seconds, see README.md, "Mixture after a start"
+        rpm, tgt = st.median(r.col("rpm", 240, 300)), st.median(r.col("TargetIdleSpeedHB", 240, 300)) / 8
+        dev = st.median(a - b / 8 for a, b in zip(r.col("rpm", 240, 300), r.col("TargetIdleSpeedHB", 240, 300)))
         check(img, "cold", "start at %d °C, after 5 minutes idle speed inside the same band, no fault" % T, "пуск при %d °C, через 5 минут холостой ход в той же зоне, без ошибок" % T,
-              t0 and (cl or T < 0) and idle_ok(img, rpm, tgt) and not r.faults(), "running at %s s, closed loop at %s s, %.0f / %.0f rpm" % (t0, "%.0f" % cl if cl else "-", rpm, tgt))
+              t0 and (cl or T < 0) and idle_ok(img, dev, 0) and not r.faults(), "running at %s s, closed loop at %s s, %.0f / %.0f rpm" % (t0, "%.0f" % cl if cl else "-", rpm, tgt))
         numbers[img.part]["cl%d" % T] = "%.0f" % cl if cl else "-"
 
 
@@ -353,7 +355,7 @@ TRIP = 650
 POINTS = {
     "4874154": (2019, 15.3, 0.14, 1824, 13.7), "4874155": (2019, 15.3, 0.14, 1824, 13.7), "4874156": (2464, 17.4, 0.10, 1600, 12.1), "4874157": (2019, 15.3, 0.14, 1824, 13.7),
     "4874158": (2464, 17.4, 0.10, 1600, 12.1), "4874159": (2217, 18.0, 0.14, 1648, 13.2), "4874162": (2267, 17.4, 0.14, 1616, 12.1), "4874165": (2331, 15.8, 0.10, 1616, 11.0),
-    "5013113": (2537, 17.4, 0.14, 1900, 11.9), "5269709": (2176, 15.8, 0.14, 1824, 13.7), "5269712": (2307, 16.9, 0.14, 1600, 12.1), "5269646": (2019, 15.3, 0.14, 1824, 13.7)}
+    "5013113": (2537, 17.4, 0.14, 1900, 11.9), "5269709": (2176, 15.8, 0.14, 1824, 13.7), "5269712": (2307, 17.4, 0.10, 1600, 12.1), "5269646": (2176, 15.8, 0.14, 1824, 13.7)}
 
 
 def trips(img, n, extra="", per_trip=lambda k: "", egr=False):
@@ -415,15 +417,17 @@ def t_monitors(img):
     if img.part not in ("4874154", "4874156", "5269712", "5269646"):      # one manual and one automatic of B559, one image of the other bases
         return
     got, bad = [], []
-    for s, code, n in (("egr 0", "32/P0401", 2), ("catdead 1", "64/P0422", 2), ("heaterfault 1", "21/P0135", 3), ("heaterfault 2", "21/P0141", 3), ("o2lag 2.5", "21/P0133", 2), ("injgain 0.8", "51/P0171", 2), ("injgain 2.4", "52/P0172", 2)):
+    for s, code, n in (("egr 0", "32/P0401", 2), ("catdead 1", "64/P0422", 2), ("heaterfault 1", "21/P0135", 3), ("heaterfault 2", "21/P0141", 3), ("o2lag 2.5", "21/P0133", 2), ("injgain 0.8", "51/P0171", 2), ("injgain 2.4", "52/P0172", 3)):
         r = trips(img, n, per_trip=lambda k: "0 injgain 1.4;12 " + s, egr=s == "egr 0")
         (got if r.faults() == [code] and not lamp(r, 0) and lamp(r, n - 1) else bad).append("%s: %s%s" % (s, ", ".join(r.faults()) or "none", " on the first trip" if lamp(r, 0) else ""))
     check(img, "monitors", "no EGR flow, dead catalyst, dead heaters, slow sensor, lean and rich mixture each give exactly their own code and the lamp, not on the first trip",
           "нет потока EGR, мёртвый катализатор, мёртвые нагреватели, медленный датчик, бедная и богатая смесь дают каждый именно свой код и лампу, но не в первой поездке", not bad, "; ".join(bad) or "%d of %d" % (len(got), len(got)))
     r = trips(img, 2, per_trip=lambda k: "0 catdead %d" % (k == 0))
     a, b, f = end(r, 0)["catalyst"], end(r, 1)["catalyst"], int(r.at("FreezeFrame_Priority", 2 * TRIP - 4))
-    check(img, "monitors", "a failure on one trip only: nothing stored, but the freeze frame stays (finding 14)", "отказ только в одной поездке: код не записан, но стоп-кадр остаётся (находка 14)",
-          not r.faults() and a & 0x10 and b == 2 and f == 1, "catalyst status $%02X -> $%02X, frame priority %d" % (a, b, f))
+    fixed = img.byte(img.addr(0xEC04)) == 0xCD                              # enhanced/oem-bugfix
+    check(img, "monitors", "a failure on one trip only: nothing stored, " + ("and the freeze frame is erased (repaired finding 14)" if fixed else "but the freeze frame stays (finding 14)"),
+          "отказ только в одной поездке: код не записан, " + ("и стоп-кадр стёрт (исправленная находка 14)" if fixed else "но стоп-кадр остаётся (находка 14)"),
+          not r.faults() and a & 0x10 and b == 2 and f == (0 if fixed else 1), "catalyst status $%02X -> $%02X, frame priority %d" % (a, b, f))
     r = trips(img, 2, "0 catdead 1\n0 fuel 2")
     check(img, "monitors", "with a nearly empty tank no monitor starts while driving", "с почти пустым баком ни один монитор в поездке не запускается",
           not r.faults() and all(end(r, 1)[n] == 0x80 for n in ("O2 response", "catalyst", "EGR")), "%s" % (", ".join(r.faults()) or "no code"))

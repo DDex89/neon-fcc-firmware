@@ -74,13 +74,15 @@ class Image:
     def byte(self, a):
         return self.rom[a - 0x1200]
 
-    def run(self, scenario, watch=(), step_ms=50, events=False, coverage=False, profile=False):
+    def run(self, scenario, watch=(), step_ms=50, events=False, coverage=False, profile=False, trace=()):
         with tempfile.TemporaryDirectory() as d:
             f = lambda n: os.path.join(d, n)
             open(f("s"), "w").write("\n".join(x.strip() for x in scenario.strip().splitlines()))
             w = [(x.split(":") + ["1"])[:2] for x in watch]
             cmd = [simulator(), "-r", self.path, "-s", f("s"), "-t", f("t"), "-i", str(step_ms), "-d", f("d"),
                    "-a", ",".join("%x" % self.addr(a) for a in SIM_ADDR)]
+            if trace:                 # addresses: registers to the event log each time they are executed; needs events=True
+                cmd += ["-b", ",".join("%04X" % a for a in trace)]
             if self.sensor:
                 cmd += ["-m", "%.6f,%.6f" % self.sensor]
             if w:

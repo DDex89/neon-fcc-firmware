@@ -2,7 +2,7 @@
 
 **Bench research, not a released firmware. No engine approval. No positive-gauge injection commands. C3 BIN and XDF remain unchanged.**
 
-**2026-12-24, build only the top layer:** `build_atmospheric_experiment.py`, SHA-256 `f381482d401310097ada64886e3d6bdc5ac3d2a8837c94691d94be6dc965bff7`. The first run of the whole controller showed that everything below it starts the engine only once after a battery disconnect, loses injections above 5000 rpm and cuts the fuel at full throttle after a descent; the layer makes C4 behave like the original up to 111.6 kPa. See [atmospheric parity](atmospheric-parity.md). It replaces the reset, BARO and fault-cut rules described further down.
+**2026-12-24, build only the top layer:** `build_atmospheric_experiment.py`, SHA-256 `f381482d401310097ada64886e3d6bdc5ac3d2a8837c94691d94be6dc965bff7`. The first run of the whole controller showed that everything below it starts the engine only once after a battery disconnect, needs 160 instead of 48 ms per main loop pass at 6500 rpm and cuts the fuel at full throttle after a descent; the layer makes C4 behave like the original up to 111.6 kPa. See [atmospheric parity](atmospheric-parity.md). It replaces the reset, BARO and fault-cut rules described further down.
 
 **2026-12-23, lower layers:** `build_stack.py` and every layer up to ISO-Y inherit the Rev C branch-target defect ($4D06 -> $4D2F, $4C43/$4C64 -> $4C68). Use `build_o2_targets_experiment.py`, SHA-256 `5a264d8427b8815a311e08375385076e68827976ef7a91518e443f7a26ea6cc1`. The lower builders are kept because the earlier tests pin their hashes. See [the repair report](o2-branch-targets-repair.md).
 

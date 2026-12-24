@@ -24,5 +24,22 @@
  "build/enhanced-obd16/B4CC/5007033-obd16-custom-BENCH-ONLY.bin": "21fdfde7c2b132a1f12ebc8deea5e308bb8ba3d4fc9b1619fe488ae1202603cf",
  "build/enhanced-pressure16/B4CC/5007033-pressure16-custom-BENCH-ONLY.bin": "4115ca5613c4a32b16232693e64397f148c468f564c1398bad1485af559cf13d",
  "build/enhanced-spark16/B4CC/5007033-spark16-custom-BENCH-ONLY.bin": "ace020cbc08700d166d7b4a888e0e08da9c015b5df39af0de9394c198e6e58bf",
- "build/enhanced-transient16/B4CC/5007033-transient16-custom-BENCH-ONLY.bin": "c391ca64228e2a163d3f69634bde990f6c2fb0eaa9599cff7b7bed34200d4d06"
+ "build/enhanced-transient16/B4CC/5007033-transient16-custom-BENCH-ONLY.bin": "c391ca64228e2a163d3f69634bde990f6c2fb0eaa9599cff7b7bed34200d4d06",
+ "build/oem-bugfix/4874154-OEM-BUGFIX.bin": "b9bc3d3b3bfbeec3ea161ea1ac7ca756637889c490a2555b29c305561ebe8594",
+ "build/oem-bugfix/4874155-OEM-BUGFIX.bin": "d4f0abda208db7e498b3ae4b3379f72097477a0f1c10f682397c1f7dc977db3b",
+ "build/oem-bugfix/4874156-OEM-BUGFIX.bin": "79f9eed07aa1cd38496c96b5e53944f0d2f0f5c276a2a9e4d19480b6cca5d1b6",
+ "build/oem-bugfix/4874157-OEM-BUGFIX.bin": "1199cc56ab45059c66f85c3ca40359687a4b895c76810a8912285668c370df99",
+ "build/oem-bugfix/4874158-OEM-BUGFIX.bin": "44922ff72ccf46420b2a8dd560719de8059dace76fbc123692ed18ce53ca0390",
+ "build/oem-bugfix/4874159-OEM-BUGFIX.bin": "df97aaa371cdfa0100bb7e698cab44eec5a7c34bae6c71baa3ad9b34ed2217b0",
+ "build/oem-bugfix/4874160-OEM-BUGFIX.bin": "f2b20ed3392cba61601a83d01721a85aeb765923397b9894933f262b30d663b4",
+ "build/oem-bugfix/4874161-OEM-BUGFIX.bin": "848860eda9885504a39a77841887521fba389f8c18e5e7717aacd8ac11cfdd22",
+ "build/oem-bugfix/4874162-OEM-BUGFIX.bin": "db31ab3ed69649accfcfdc2edfb83e286093e992678183ddcf34f07ea49f4e1a",
+ "build/oem-bugfix/4874165-OEM-BUGFIX.bin": "058c83f126dc9d2dcaf583fc96eb487371d54a819dbaded141609bdee53f4c40",
+ "build/oem-bugfix/5007033-OEM-BUGFIX.bin": "53fbbdfeff5dc062e763695986e3903b8a024571568a955afe34c4e7ce8cd713",
+ "build/oem-bugfix/5013113-OEM-BUGFIX.bin": "0f6da86f7cd012bb2220e79f48c1ef49ce784cebde05b86202febeee63175433",
+ "build/oem-bugfix/5269646-OEM-BUGFIX.bin": "de723949a8d8671d722290867fbef51b72556aa9882df1176ae31c278518adbc",
+ "build/oem-bugfix/5269709-OEM-BUGFIX.bin": "2093026e082bb19309f37484d3eb5f6637c7e8b675b31135343cf657ffc01159",
+ "build/oem-bugfix/5269712-OEM-BUGFIX.bin": "24a1cabd84e4bc7eb280596fe89e38de3805f832ce9f8e52578da5b02cc6544c",
+ "build/oem-bugfix/5269718-OEM-BUGFIX.bin": "34a1bf90106bb7eee39aa92b5e33446496879a551139679c7d8bf4ffe574dc05",
+ "build/oem-bugfix/5269738-OEM-BUGFIX.bin": "e5445bf8b4ee8c6d523cd1c4a8dae94fbf555f852c75477d0d6050aaf81adbde"
 }

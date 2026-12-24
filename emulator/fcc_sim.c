@@ -230,6 +230,8 @@ void wr8(u16 a, u8 v) {
     case TFLG1: REG(TFLG1) &= (u8)~v; return;
     case TFLG2: REG(TFLG2) &= (u8)~v; return;
     case SPSR: case ADR1: case ADR1 + 1: case ADR1 + 2: case ADR1 + 3: case SCSR: case 0xE: case 0xF: return;
+    case HPRIO: if (cpu.cc & CC_I) mem[a] = v;                                /* PSEL can be written only while interrupts are masked */
+        if (evt) fprintf(evt, "%.6f hprio %02X %s, now %02X\n", now / EHZ, v, cpu.cc & CC_I ? "taken" : "ignored", mem[a]); return;
     case ADCTL: mem[a] = v & 0x3F; adc_start = now; adc_busy = 1; return;
     case SPDR: { u8 ret = 0xFF; if (!(io[3] & 4)) { ret = (u8)(drv_latch ^ (u8)in_drvfault); drv_latch = v; } else if (!(REG(PORTD) & 0x20)) ret = link_xfer(v);
                  spi_rx = ret; spif = 0; spi_done = now + 16; return; }
@@ -383,6 +385,7 @@ static const Src src[] = { {0xFFF0, TFLG2, 0x40, 0}, {0xFFEE, TFLG1, 4, 1}, {0xF
     {0xFFE4, TFLG1, 0x20, 6}, {0xFFE2, TFLG1, 0x10, 7}, {0xFFE0, TFLG1, 8, 8}, {0xFFDE, TFLG2, 0x80, 9}, {0xFFDC, TFLG2, 0x20, 10}, {0xFFDA, TFLG2, 0x10, 11} };
 static const int psel[16] = {9, 10, 11, -1, -1, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8};
 static u8 in_isr;
+static u16 bp[16]; static int n_bp;          /* -b: trace points, registers to the event log before the instruction */
 static unsigned (*prof)[65536];             /* -p: cycles per address, one table per interrupt source, 12 = main loop */
 static int try_irq(void) {
     u8 f1 = REG(TFLG1) & REG(TMSK1), f2 = REG(TFLG2) & REG(TMSK2) & 0xF0; if (!(f1 | f2)) return 0;
@@ -419,9 +422,9 @@ static const Var vars[] = { {"key", &in_key}, {"starter", &in_starter}, {"tps", 
 int main(int argc, char **argv) {
     const char *romf = 0, *scen = 0, *tr = 0, *cov = 0, *eventf = 0, *watch = 0, *dump = 0, *proff = 0; double step_ms = 20; u16 pmain = 0x9280, pmap = 0xE8DF, plut = 0xFA9D, xamb = 0xE1E4, xcold = 0xE1FF, xhot = 0xE21A;
     for (int k = 1; k < argc - 1; k += 2) { char o = argv[k][1]; const char *v = argv[k + 1];
-        if (o == 'r') romf = v; else if (o == 's') scen = v; else if (o == 't') tr = v; else if (o == 'c') cov = v; else if (o == 'e') eventf = v; else if (o == 'w') watch = v; else if (o == 'i') step_ms = atof(v); else if (o == 'd') dump = v; else if (o == 'p') proff = v; else if (o == 'm') sscanf(v, "%lf,%lf", &map_gain, &map_offs);
+        if (o == 'r') romf = v; else if (o == 's') scen = v; else if (o == 't') tr = v; else if (o == 'c') cov = v; else if (o == 'e') eventf = v; else if (o == 'w') watch = v; else if (o == 'i') step_ms = atof(v); else if (o == 'd') dump = v; else if (o == 'p') proff = v; else if (o == 'b') { char *q = (char *)v; while (n_bp < 16 && *q) { bp[n_bp++] = (u16)strtoul(q, &q, 16); if (*q == ',') q++; } } else if (o == 'm') sscanf(v, "%lf,%lf", &map_gain, &map_offs);
         else if (o == 'a') { unsigned q[6]; if (sscanf(v, "%x,%x,%x,%x,%x,%x", q, q + 1, q + 2, q + 3, q + 4, q + 5) == 6) { pmain = q[0]; pmap = q[1]; plut = q[2]; xamb = q[3]; xcold = q[4]; xhot = q[5]; } } }
-    FILE *f = romf ? fopen(romf, "rb") : 0; if (!f || !scen) { fprintf(stderr, "usage: fcc_sim -r rom -s scenario [-t trace.csv -w name:addr:size,... -i ms] [-e events.txt] [-c coverage.bin] [-d ram.bin] [-p profile.bin] [-m gain,offset]\n"); return 2; }
+    FILE *f = romf ? fopen(romf, "rb") : 0; if (!f || !scen) { fprintf(stderr, "usage: fcc_sim -r rom -s scenario [-t trace.csv -w name:addr:size,... -i ms] [-e events.txt] [-c coverage.bin] [-d ram.bin] [-p profile.bin] [-m gain,offset] [-b ADDR,...]\n"); return 2; }
     memset(mem, 0xFF, sizeof mem); if (fread(mem + 0x1200, 1, 0xEE00, f) != 0xEE00) return 3; fclose(f); memset(mem, 0, 0x1000);
     memset(ee, 0xFF, sizeof ee); for (int k = 0; k < 8; k++) ee[2 * k] = (u8)(1000 + k >> 8), ee[2 * k + 1] = (u8)(1000 + k);   /* mileage record of a unit with 8,250 miles, else code 62 */ srand(1); for (int k = 0; k < 0x1000; k++) mem[k] = (u8)(rand() >> 7);       /* power-up RAM: noise */
     f = fopen(scen, "r"); if (!f) return 4; char line[600]; steps = calloc(4096, sizeof *steps);
@@ -465,6 +468,7 @@ int main(int argc, char **argv) {
         if (cpu.wait) { now += 2; continue; }
         delay = 0; covered[cpu.pc] = 1; u8 op = mem[cpu.pc];
         if (cpu.pc == pmain) { if (loop_last) { double d = (double)(now - loop_last) / 2000; if (d > loop_max) { loop_max = d; loop_pc = 0; } } loop_last = now; n_loops++; }
+        if (n_bp && evt) for (int k = 0; k < n_bp; k++) if (cpu.pc == bp[k]) fprintf(evt, "%.6f at %04X a %02X b %02X x %04X y %04X sp %04X adctl %02X\n", now / EHZ, cpu.pc, cpu.a, cpu.b, cpu.x, cpu.y, cpu.sp, mem[0x1000 + ADCTL]);
         int cy = cpu_step(&cpu); now += (u64)cy; n_ins++; if (prof) prof[isr_k < 0 ? 12 : isr_k][cpu.op_pc] += (unsigned)cy;
         if (op == 0x0E || op == 0x06) delay = 1; else if (op == 0x3B) isr_end();
         if (cpu.sp < min_sp && cpu.sp >= 0x438) { min_sp = cpu.sp; min_sp_pc = cpu.op_pc; }

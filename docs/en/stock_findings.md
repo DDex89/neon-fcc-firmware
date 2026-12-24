@@ -1,7 +1,8 @@
 # What was found in the original firmware
 
 Errors, leftovers and surprising behaviour of the original images. `src/` stays the exact copy of the original, so nothing here is
-corrected there; corrections belong to [FCC Enhanced](../../enhanced/README.md).
+corrected there; corrections belong to [FCC Enhanced](../../enhanced/README.md). Findings 4, 6, 7, 10, 14 and 16 are repaired in the
+[OEM Bugfix](../../enhanced/oem-bugfix/README.md) build.
 
 Evidence: **[code]** read in the program, **[sim]** seen in the [simulator](../../emulator/README.md), **[proven]** the exact command
 sequence was executed on both sides, **[car]** seen on hardware. Nothing on this page is [car] yet. Everything marked [sim] can be repeated with
@@ -13,19 +14,20 @@ sequence was executed on both sides, **[car]** seen on hardware. Nothing on this
 |---|---|---|---|---|
 | 1 | Knock retard is switched off by the calibration | 5269718, 5007033 | No protection against knock | high, one byte |
 | 2 | The processor is full: at 6000 rpm the main loop runs 3 to 4 times slower than intended | all | Slow corrections come late, all times counted in passes stretch | high for every extension |
-| 3 | A crank edge can be lost above 5,800 rpm | all | One spark and two injections missing, sometimes code 11 / P1391 | high |
-| 4 | Two lost updates between main program and interrupts | all | A step of knock retard, a delay after the start | medium, repairs exist in C4 |
+| 3 | A crank edge can be lost above 5,600 rpm, rarely | all | One spark and two injections missing; code 11 / P1391 only at a few speeds held for long | comes with the repair of 2 |
+| 4 | Two lost updates between main program and interrupts | all | A step of knock retard, a delay after the start | repaired |
 | 5 | One tooth of the crank wheel is 1.1° off, and the firmware knows it | all | None in the car; matters for every simulator of the crank signal | for the bench |
-| 6 | Scan tool command `$14 $4B` crashes the program | all | Restart of the controller within milliseconds | low, simple |
-| 7 | A wrong bit in CCD message `$A4` | all | Depends on a fuel memory cell | low |
+| 6 | Scan tool command `$14 $4B` crashes the program | all | Restart of the controller within milliseconds | repaired |
+| 7 | A wrong bit in CCD message `$A4` | all | Depends on a fuel memory cell | repaired |
 | 8 | A start within 0.7 s after the battery was connected stalls | all | Engine dies once | low |
 | 9 | Development mode left on | 5007033 | Spark and injection can be overridden over the diagnostic link | decide |
-| 10 | Checksum error is not reported | 5269718, 5007033 | A damaged ROM goes unnoticed | decide |
+| 10 | Checksum error is not reported | 5269718, 5007033 | A damaged ROM goes unnoticed | repaired |
 | 11 | The option bit "EGR" is never read | all | EGR also runs in the images that are not marked for it: spark +4 to +8°, fuel -3 to -11 % | know it |
 | 12 | Rev limit: return above the cut | 5007033 | The limiter switches twice as often | low, one byte |
 | 13 | Cold deceleration almost without fuel | 5269718 | Below -7 °C the injection stops for up to 0.8 s when the throttle closes | low, one byte |
-| 14 | The freeze frame of an unconfirmed fault is never erased | B559, B4F3, B4C2 | The scan tool shows a freeze frame although no fault is stored | low, simple |
+| 14 | The freeze frame of an unconfirmed fault is never erased | B559, B4F3, B4C2 | The scan tool shows a freeze frame although no fault is stored | repaired |
 | 15 | A nearly empty tank switches off all OBD-II monitors | B559, B4F3, B4C2 | Intended by OBD-II; matters for test benches and engine swaps without the sensor | know it |
+| 16 | OBD-II request for stored codes (service `$03`) spoils a register of the 1.9 ms tick | all | For one tick per answer the I/O device is not served | repaired |
 
 ## 1. No knock control in the two racing images
 
@@ -45,15 +47,15 @@ The main loop is meant to run every 10.75 ms. The interrupt handlers for cranksh
 
 | rpm | In interrupts | Mean pass of the main loop | Longest pass |
 |---|---|---|---|
-| 900 | 32 % | 11.5 ms | 16 ms |
-| 2000 | 41 % | 13.7 ms | 16 ms |
-| 3000 | 51 % | 16.3 ms | 20 ms |
-| 4000 | 59 % | 19.0 ms | 25 ms |
-| 5000 | 69 % | 25.0 ms | 30 ms |
-| 6000 | 77 % | 34.6 ms | 44 ms |
-| 7000 | 86 % | 55.2 ms | 68 ms |
+| 900 | 32 % | 11.6 ms | 15 ms |
+| 2000 | 41 % | 13.7 ms | 17 ms |
+| 3000 | 51 % | 16.4 ms | 20 ms |
+| 4000 | 59 % | 19.1 ms | 23 ms |
+| 5000 | 69 % | 25.2 ms | 33 ms |
+| 6000 | 78 % | 35.4 ms | 45 ms |
+| 7000 | 86 % | 55.6 ms | 68 ms |
 
-The factory images with running OBD-II monitors (B559, B4F3, B4C2) need 14 ms already at idle, 44 ms at 6000 rpm and 70 ms at 7000 rpm. While the fuel is cut at the rev limit
+The factory images with running OBD-II monitors (B559, B4F3, B4C2) need 14 ms already at idle, 42 to 47 ms at 6000 rpm and 65 to 140 ms at 7000 rpm. While the fuel is cut at the rev limit
 single passes last up to 0.2 s. The watchdog survives this because above 5504 rpm it is also served in the crank interrupt. [code, sim]
 
 What follows from it:
@@ -64,29 +66,32 @@ What follows from it:
 - There is **no spare time for additions** at high speed. Every extension has to save time elsewhere first.
 
 The number can be checked on a real controller without opening it: DRB command `$15 $04 $54` returns the longest pass since the start in units of
-0.512 ms. The simulation of 5007033 gives 27 at idle, 39 after 3000 rpm and 87 after 6000 rpm; one slot is 21. This is the best single test of how well the simulator
+0.512 ms. The simulation of 5007033 gives 26 at idle, 38 after 3000 rpm and 86 after 6000 rpm; one slot is 21. This is the best single test of how well the simulator
 matches the hardware.
 
 ## 3. Lost crank edges at high speed
 
-At 6000 rpm the teeth of a group are 0.55 ms apart. The handler of the first tooth takes up to 0.7 ms. If in addition the 1.9 ms tick falls between,
-it is served first, because `HPRIO` is set to `$2B` (OC1 before IC1), and takes another 0.45 ms. Then the next edge arrives before the last one was read and
-is lost. [code, sim]
+At 6000 rpm the teeth of a group are 0.55 ms apart. The handler of the first tooth takes up to 0.7 ms. If the 1.9 ms tick has just begun when that tooth comes, its handler
+starts up to 0.45 ms late; the third edge then arrives before the second was read, and one is lost. [code, sim]
 
-At constant speed the 17 images lose up to 2 edges per second at certain speeds between 5,800 and 7,100 rpm (mostly near 6,400-6,500 and 6,700-6,900),
-at others none, depending on how tick and teeth meet. [sim, `edges`] The firmware notices it, drops synchronisation and finds it again
-within the same revolution: one spark and two injections are missing each time. Repeated losses store code 11 / P1391 (intermittent loss of camshaft or crankshaft signal); this happens in the simulator in 1 of 17 full-throttle
-runs and in 4 of 17 runs with a slow sweep.
+It is rare. At constant speeds from 5200 to 7200 rpm in steps of 100 one of the 17 images loses edges, 5269718 at 6800 rpm, about one per second. [sim, `edges`] A finer search
+(steps of 20 rpm, 15, 40 and 100 % throttle, 4 s each, five images) gives: 5007033 at 2 of 243 points, 5269718 at none; 4874159, 5269712 and 5269646 only at 15 % throttle in two narrow bands,
+5620-5640 and 7000-7140 rpm, there up to 12 per second. The firmware notices the loss, drops synchronisation and finds it again within the same revolution: one spark and
+two injections are missing each time. Only in the upper band did repeated losses store a code (P1391, P1294).
+During a pull at full throttle to the rev limit 4 of the 17 images lose one or two edges, without a code ([results](emulation_results.md#images)).
 
-The lengths of the handlers come from the instruction count and are reliable; the answer time of the companion chip, which is served in the tick, is assumed. A P1391
-without a fault in the wiring after driving at high speed would fit.
+The lengths of the handlers come from the instruction count and are reliable; the answer time of the companion chip, which is served in the tick, is assumed.
 
-Repair for Enhanced: IC1 before OC1 (`HPRIO` `$28`), or a shorter tick.
+The order of service is right already: cam sensor first, then crank, then tick. The program wants to change it on every pass of the main loop (`HPRIO` = `$2B`, tick first), but the HC11 takes a write to these bits only while interrupts
+are masked, and here they are not. So the value `$22` from the reset routine stays. Only shorter handlers would help.
+
+> Until 24 December 2026 this page said that edges are lost at many speeds because the tick is served first, and proposed another `HPRIO` value as a repair. That was an error of the simulator, which accepted the write. It is corrected, and
+> the numbers above are new.
 
 ## 4. Races between main program and interrupts
 
 66 candidates were examined, two variables can matter: `KnockRetardSum_AllCyls` loses a step of retard, `Timer_CountdownFromStartRunForAisFeedback` loses the delay
-before idle control. [proven] Details in [isr_races.md](isr_races.md). The first has no effect in 5269718 and 5007033 as long as finding 1 stands.
+before idle control. [proven] Details in [isr_races.md](isr_races.md). In the repaired version every possible moment for the interrupt was tried, none gives a wrong result. The first has no effect in 5269718 and 5007033 as long as finding 1 stands.
 
 ## 5. The uneven tooth
 
@@ -109,7 +114,8 @@ numbers will trigger it.
 ## 7. Message `$A4` on the CCD bus
 
 `CCD_SwitchState` sets bit 7 of the second byte from bit 5 of `$0011`. This address was a flag byte in an older program and is an adaptive fuel cell here, so the bit is
-random. Who reads it is not known. [code]
+random. [code; sim, `test_oem_bugfix.py --only ccd`] What it once meant is not known. The next controller, SBEC3, sends the same message; there the other bits of the byte mean the same, and bit 7 is marked unused and always 0.
+[code of 05269833]
 
 ## 8. First start after the battery was disconnected
 
@@ -129,7 +135,8 @@ starts normally. [sim, `early`] Turning the key on and waiting two seconds avoid
 
 ## 10. Checksum
 
-5269718 and 5007033 calculate the ROM checksum at every start, but the fault descriptor is disabled. The other images store code 53. [code]
+Every image adds up its ROM after each key-off, before the controller switches itself off. A wrong sum stores code 53 / P0605, which is seen at the next start. In 5269718 and 5007033 the fault descriptor is disabled, the sum is calculated and nothing
+happens. [code; sim, `test_oem_bugfix.py --only checksum`] So with the other 15 images an edited calibration without a corrected checksum shows up as code 53, with these two it does not.
 
 ## 11. EGR
 
@@ -165,6 +172,14 @@ nine of the ten monitors, and none of them starts. After refuelling the car must
 
 A bench or a car without the sensor should hold the input between 0 and 2.5 V (5013113: about 3.4 V). An open input was not tested, its level depends on the circuit in front of the processor.
 
+## 16. Service `$03` and the I/O device
+
+The answer to the OBD-II request for stored codes is built inside the 1.9 ms tick (`Isr_TOC1_Periodic`). When at least one code is stored, the routine uses register Y as a pointer to the fault descriptors and returns with it
+(`$D9E5` in 5007033). The rest of the tick expects `$0400`, the address of the I/O device. So once per answer the inputs are read from ROM and the outputs, idle valve steps among them, go nowhere. The next tick, 1.9 ms later, is normal. [code; sim,
+`test_oem_bugfix.py --only iso`]
+
+No lasting effect was seen. It is an error all the same: what the tick reads there depends on the calibration.
+
 ## Behaviour that looks like an error but is not
 
 | Observation | Explanation |
@@ -173,9 +188,19 @@ A bench or a car without the sensor should hold the input between 0 and 2.5 V (5
 | MAP sensor shorted while driving: no code | The voltage check runs only between 400 and 1500 rpm with the throttle nearly closed. At idle code 14 is stored, but before that the engine may stall on the wrong mixture. [code; sim, `mapv`] |
 | Coolant sensor fails on a warm engine: idle rises, mixture very rich for some seconds | The substitute value is about 21 °C. The idle valve opens for it, and the extra fuel for the opening valve is that of a cold engine. [code; sim, `ect`] |
 | Cold engine idles 20 to 40 rpm off the target for minutes, automatic images most | Dead band of the idle control, set by the calibration; up to 88 rpm in 4874159. The fine correction starts only at 66 °C coolant, in 5013113 never ([details](engine_control.md#how-exactly-the-idle-speed-is-held)). [code, sim] |
+| After a reset while driving (supply voltage gone for a moment) the factory images give no fuel until the pedal is released or the engine has slowed down, 12 to 22 s at constant pedal | The learned closed-throttle value is lost, and the start value `MTHRMX` is 1.8 V. A pedal below that counts as closed, so the overrun cut works. Releasing the pedal for a second ends it. 5269718 and 5007033 (1.04 V) and 5013113 go on at once. [code, sim] |
 | Service 4 of J1979 gives no answer with the engine running | Clearing faults is refused above 0 rpm. [code, sim] |
 | 12° at the timing light although the map says otherwise | Basic timing mode, DRB `$21 $01`. It stays until `$21 $00` |
 | 5013113 shows a wrong vehicle speed in another car | It counts two edges per pulse of the speed sensor (CONFIG2 bit 5), for a sensor with 4 pulses per turn; other cars have 8. Its A/C request is active high, the cruise buttons have other voltages. [code, sim] |
+
+## Checked, no effect found
+
+| Place | Result |
+|---|---|
+| MAP check at `$5F99` sometimes reads the A/D value of the knock channel | 47 wrong readings in 20 minutes at idle with a dead knock sensor, never enough in a row for a code. [sim] |
+| End of the A/C temperature table read from the wrong address | Matters only after a trap and below 0 °C. [code] |
+| Paging of the code list for the scan tool | Correct with four stored codes. [sim] |
+| `$014E` written by main program and interrupt | No effect while the engine turns. [code] |
 
 ## One path without a confirmed effect
 

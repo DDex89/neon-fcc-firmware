@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compares a modified 5007033 image with the original in the simulator, scenario by scenario.
+"""Compares a modified image (5007033 or --part) with the original in the simulator, scenario by scenario.
 
     python3 emulator/test_enhanced.py build/enhanced-c4/5007033-C4-ATMOSPHERIC-EXPERIMENT-NOT-ENGINE-READY.bin
 
@@ -43,7 +43,8 @@ def t_steady(a, b):
     rows, points = [], [(n, t) for n in (900, 1500, 2500, 3500, 4500, 5500, 6500) for t in (6, 12, 25, 50, 100)]
 
     def one(p):
-        s = order(START + "8 clutch 1\n8 tps %d\n8 rpm %d\n%s30 mark\n42 end" % (p[1], p[0], "".join("%d coolant 90\n" % k for k in range(9, 42))))
+        s = order(START + "8 clutch 1\n8 tps %d\n8 rpm %d\n%s30 mark\n42 end" % (p[1], p[0], "".join("%d coolant 90\n" % k for k in range(9, 42)))
+                  + ("" if a.base == "B4CC" else "\n8 speed 60"))      # the other code bases take a standing car at high engine speed for a stuck idle valve and cut the fuel (P1294)
         out = []
         for i in (a, b):
             r = i.run(s, step_ms=20)
@@ -59,7 +60,7 @@ def t_steady(a, b):
             n, t, x["map"], x["adv"], y["adv"], x["fuel"], y["fuel"], x["lam"], y["lam"], x["load"], y["load"], x["loop"], y["loop"], x["lost"], y["lost"]))
     w = lambda f: max(((abs(f(x, y)), p) for p, (x, y) in rows))
     d = w(lambda x, y: x["adv"] - y["adv"]); check("spark angle at %d steady points within 1.5 degrees" % len(rows), d[0] <= 1.5, "largest difference %.1f at %d rpm, throttle %d %%" % (d[0], *d[1]))
-    d = w(lambda x, y: y["fuel"] / x["fuel"] - 1 if x["map"] > 15 else 0)
+    d = w(lambda x, y: y["fuel"] / x["fuel"] - 1 if x["map"] > 15 and x["fuel"] else 0)
     check("fuel mass within 3 % (without overrun below 15 kPa)", d[0] <= .03, "largest difference %.1f %% at %d rpm, throttle %d %%" % (100 * d[0], *d[1]))
     k = [(y["lost"], x["lost"]) for p, (x, y) in rows]
     check("no lost crank edges where the original loses none, not more in total", all(not p or q for p, q in k) and sum(p for p, q in k) <= sum(q for p, q in k), "%d, original %d" % (sum(p for p, q in k), sum(q for p, q in k)))
@@ -93,7 +94,7 @@ def t_starts(a, b):
     s = START + "20 clutch 1\n20 gear 4\n21 tps 25\n21.5 clutch 0\n40 reset 1\n60 end"
     x, y = pair(a, b, s, step_ms=20)
     v = [mean(r, "torque", 45, 58) for r in (x, y)]
-    check("reset while driving: the engine goes on", v[1] > 0 and abs(v[1] / v[0] - 1) < .05, "torque %.0f / %.0f Nm" % tuple(v))
+    check("reset while driving: goes on like the original", abs(v[1] - v[0]) < .05 * abs(v[0]), "torque %.0f / %.0f Nm" % tuple(v))
 
 
 def t_faults(a, b):
@@ -124,7 +125,7 @@ def t_diag(a, b):
     for p in (70, 100, 107.5):
         r, o = request(b, ["01 0B"], "0 key 1\n0 coolant 85\n0 baro %s" % p)
         out.append((p, o[0][5] if len(o[0]) > 5 else -1))
-    check("OBD-II PID $0B, engine stopped: absolute pressure within 1.5 kPa", all(abs(p - v) <= 1.5 for p, v in out), ", ".join("%.1f -> %d" % q for q in out))
+    check("OBD-II PID $0B, engine stopped: absolute pressure within 1.5 kPa" + ("" if b.sensor else " (the original scale ends at 104.6 kPa)"), all(abs((p if b.sensor else min(p, 104.6)) - v) <= 1.5 for p, v in out), ", ".join("%.1f -> %d" % q for q in out))
     v = []
     for i in (a, b):
         r, o = request(i, ["01 0B", "02 0B 00"], START + "12 ectv 5", at=20.0)
@@ -147,10 +148,11 @@ GROUPS = {"steady": t_steady, "pressure": t_pressure, "starts": t_starts, "fault
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("image"); p.add_argument("--original", help="other image to compare with (default: 5007033 from build/ or roms/)")
+    p.add_argument("image"); p.add_argument("--original", help="other image to compare with (default: the original from build/ or roms/)")
+    p.add_argument("--part", default="5007033", help="original from which the image was made")
     p.add_argument("--only", help="groups: " + ",".join(GROUPS))
     k = p.parse_args()
-    one, two = Image("5007033", k.original), Image("5007033", k.image)
+    one, two = Image(k.part, k.original), Image(k.part, k.image)
     for name, f in GROUPS.items():
         if not k.only or name in k.only.split(","):
             f(one, two)

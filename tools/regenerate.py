@@ -50,8 +50,9 @@ def enhanced(accept):
         py("enhanced/build_map16.py", "--base", "B4CC", "5007033", *([o] if o else []), "--profile", "example-255", "--bench-only")
     py("enhanced/build_map16.py", "--base", "ALL", "--bench-only")
     py("enhanced/engine-test/rev-c4-experiment/build_atmospheric_experiment.py", "--out", "build/enhanced-c4", "--bench-only")
+    py("enhanced/oem-bugfix/build_oem_bugfix.py")
     new = {os.path.relpath(f, ROOT).replace(os.sep, "/"): hashlib.sha256(open(f, "rb").read()).hexdigest()
-           for f in sorted(glob.glob(os.path.join(ROOT, "build", "enhanced-*", "**", "*.bin"), recursive=True)) if os.path.getmtime(f) >= t}
+           for f in sorted(glob.glob(os.path.join(ROOT, "build", "enhanced-*", "**", "*.bin"), recursive=True) + glob.glob(os.path.join(ROOT, "build", "oem-bugfix", "???????-OEM-BUGFIX.bin"))) if os.path.getmtime(f) >= t}
     if accept:
         json.dump(new, open(HASHES, "w"), indent=1); open(HASHES, "a").write("\n")
         print("Enhanced: %d hashes stored" % len(new)); return
@@ -79,7 +80,7 @@ def anchors(path):
 
 
 def links():
-    files = [f for p in ("*.md", "docs/en/*.md", "docs/ru/*.md", "emulator/*.md", "edited/*.md", "edited/*/*.md", "research/README.md", "roms/*.md", "enhanced/README.md")
+    files = [f for p in ("*.md", "docs/en/*.md", "docs/ru/*.md", "emulator/*.md", "edited/*.md", "edited/*/*.md", "research/README.md", "roms/*.md", "enhanced/README.md", "enhanced/oem-bugfix/*.md")
              for f in glob.glob(os.path.join(ROOT, p))]
     seen, n = {}, 0
     for f in files:

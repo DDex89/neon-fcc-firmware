@@ -2632,9 +2632,12 @@ L672A:
 ; Initialises HC11 peripherals and the I/O device registers. [reviewed]
 ;
 ; HC11: DDRD = $3A, OC1M = 0, TCTL2 = $1A, SPCR = $54 (SPI master, CPHA = 1, E/2 = 1 MHz), SCCR1/2
-; = $00/$0C, OPTION = $B9, HPRIO = $2B. I/O device: clears $0402 bits 4 and 6, $0403 bits 4-7,
-; $0404, $040B, $040C and $040F bits 4-7; $0407 = $1B, $0408 bits 4-7 set, $040A bits 0/1/3/4 set
-; and 2/5/7 cleared, $040D = $33. The meaning of the device registers is not known.
+; = $00/$0C, OPTION = $B9, HPRIO = $2B (no effect: the HC11 takes a write to PSEL3-0 only while
+; interrupts are masked, here they are enabled, so $22 from the reset routine stays: cam input
+; first, then the natural order, crank before the 1.9 ms tick). I/O device: clears $0402 bits 4
+; and 6, $0403 bits 4-7, $0404, $040B, $040C and $040F bits 4-7; $0407 = $1B, $0408 bits 4-7 set,
+; $040A bits 0/1/3/4 set and 2/5/7 cleared, $040D = $33. The meaning of the device registers is
+; not known.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

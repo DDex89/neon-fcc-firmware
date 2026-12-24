@@ -10,6 +10,10 @@ Alpha Rev C to C3 for 5007033 are **withdrawn** (2026-12-23) because of a contro
 whole controller and behaves like the original up to 111.6 kPa; above that injection is blocked ([report](engine-test/rev-c4-experiment/atmospheric-parity.md)). The staged builder below does not have this defect and does not
 include the C4 overlays. No engine approval.
 
+## OEM Bugfix — the original with its errors corrected
+
+[oem-bugfix](oem-bugfix/README.md): for all 17 originals, seven repairs, no new function, no calibration change, original MAP sensor. Built locally from the original, checked in the simulator, not on hardware. It is separate from the stages below and does not contain them.
+
 ## MAP16 — stage 1 (experimental, bench only)
 
 - Original conversion entry `$E8DF` is replaced in the Enhanced build, preserving its 11-byte footprint and all adjacent routine addresses.

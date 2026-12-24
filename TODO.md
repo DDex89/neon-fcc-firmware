@@ -12,10 +12,19 @@ The order of the development steps is in the [project plan](docs/en/project.md#p
 - [ ] Open any `xdf/*.xdf` in TunerPro and see whether maps and axes read correctly. So far only checked by script.
 - [ ] Measure the system clock of an SBEC3 (16.000 or 16.78 MHz). It decides the time constants in neon-sbec3-firmware, ReCore and the bench.
 - [ ] Read the main loop time of a real FCC with the DRB command `$15 $04 $54` at idle and at 3000 rpm. The first number that shows how close the simulator is.
+- [ ] When a bench with a real controller is ready: the OEM Bugfix image of 5007033 next to the original chip, the scenarios of its [README](enhanced/oem-bugfix/README.md#how-it-was-checked).
 
 ## Next on our side
 
-- [ ] "OEM Bugfix" build: step 2 of the plan.
+- [x] "OEM Bugfix" build: step 2 of the plan, [done](enhanced/oem-bugfix/README.md) for all 17 images, simulator only.
+- [ ] Move its repairs into Enhanced C4, together with step 3.
 - [ ] Processor time: step 3. Enhanced C4 needs up to 5 points more than the original ([report](enhanced/engine-test/rev-c4-experiment/atmospheric-parity.md#processor-time)).
+
+## For the SBEC3 project
+
+Found here, to be carried over there; nothing in neon-sbec3-firmware was changed from this side.
+
+- [ ] Check whether the 1996 program still has the errors that the [OEM Bugfix](enhanced/oem-bugfix/README.md) repairs in the FCC: limit of scan tool command `$14`, register Y after OBD-II service `$03`, step back of the knock retard and delay
+      before idle control without interrupt protection, compare of the pending fault before the freeze frame is erased ([findings](docs/en/stock_findings.md) 4, 6, 14, 16). Only one is settled: bit 7 of CCD message `$A4` is unused and always 0 in 05269833.
 
 The long research log of FCC Enhanced is in [enhanced/TODO.md](enhanced/TODO.md).

@@ -18,7 +18,9 @@ they revealed about the firmware is in [docs/en/stock_findings.md](../docs/en/st
 | `fcc_sim.c` | Peripherals, external chips, engine, vehicle, scenario player. One C file, no dependencies |
 | `fcc_emu.py` | Python side: builds the simulator, knows the 17 images and the names from `annotations/`, returns traces and faults |
 | `test_stock.py` | The checks of the original images; `--docs` rewrites the results page |
-| `test_enhanced.py` | Compares a modified 5007033 image with the original: steady points, air pressure, starts, MAP sensor faults, PID `$0B`, limit of injection. For FCC Enhanced |
+| `test_oem_bugfix.py` | Shows every repair of [OEM Bugfix](../enhanced/oem-bugfix/README.md) at work: the original must fail, the repaired image must not |
+| `race_check.c` | Two program pieces, main program and interrupt, in every possible interleaving; used by `test_oem_bugfix.py` |
+| `test_enhanced.py` | Compares a modified image (5007033 or `--part`) with the original: steady points, air pressure, starts, MAP sensor faults, PID `$0B`, limit of injection. For FCC Enhanced and OEM Bugfix |
 | `load_profile.py` | Processor load over engine speed, time per interrupt and main loop pass by routine, also as difference between two images |
 | `monitor_points.py` | Searches the throttle and load at which the EGR and catalyst monitors of an image run; the results are the test points in `test_stock.py` |
 | `core_vectors.c`, `core_compare.mjs` | Comparison with the second, independent core in `research/tools/verify_fcc_binary_isr.mjs` |
@@ -50,6 +52,7 @@ print(r.at("rpm", 59), r.at("InjectorPulsewidth_HB", 59), r.faults())      # ['2
 
 `watch` takes the names of the [RAM map](../docs/en/ram_map.md) or hexadecimal addresses, `:2` reads 16 bits. For the other code
 bases the addresses are translated. `Image(name, path="my.bin")` runs another file with the same layout. If it has the 16-bit MAP conversion of FCC Enhanced, it gets a sensor with the line of its calibration.
+With `events=True`, `trace=[0x144B]` writes the registers to `r.events` every time the program passes that address (address of the image itself, `Image.addr()` translates).
 
 ## Scenario
 
@@ -96,6 +99,7 @@ in every interrupt.
 |---|---|
 | CPU | Motorola documentation. Checked against the independent core of the repository: 30,324 random cases of 304 opcodes without a difference. The V flag after `DAA` is undefined, `FDIV` overflow was not compared |
 | Timers, A/D, SPI, SCI, COP, EEPROM | Motorola documentation, only the modes that the firmware uses |
+| Order of the interrupts | Motorola documentation: the bits PSEL3-0 of `HPRIO` can be written only while interrupts are masked. Until 24 December 2026 the simulator accepted the write at any time and so served the 1.9 ms tick before the crank; the lost crank edges reported until then came from that |
 | E = 2 MHz | Follows from the baud rates of the diagnostic link |
 | Crank and cam pattern | Derived from the tables of the firmware ([engine_control.md](../docs/en/engine_control.md)); one edge per turn is 1.13 degrees early, as the speed constants of the firmware demand; the firmware synchronises to it and the measured spark angle agrees with the command (median difference 0.3 to 0.6 degrees). Not compared with a real sensor recording |
 | I/O device `$0400`, companion chip | No documentation exists. The behaviour is what the firmware expects: ready bit, checksums, code complement, injector events. **The answer time of the companion chip (20 us per byte) is a guess**; between 5 and 50 us the results stay the same |

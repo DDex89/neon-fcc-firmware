@@ -19,8 +19,9 @@ The original source stays untouched for ever. It is the reference that everythin
 | RAM and I/O | All 615 addresses named and described, with scale and bits |
 | Original in the simulator | 791 checks on 17 images, none failed; 73 % of the reachable instructions of 5007033 executed |
 | Editing | TunerPro definitions for all 17 images with limits; two [edited calibrations](../../edited/README.md) on the original program, checked in the simulator |
-| Findings | [15 points](stock_findings.md) worth knowing, two confirmed races |
+| Findings | [16 points](stock_findings.md) worth knowing, two confirmed races |
 | Hardware | **Nothing confirmed on a real controller yet.** The meaning of parts of the undocumented chips is inferred |
+| OEM Bugfix | [Build for all 17 images](../../enhanced/oem-bugfix/README.md): seven repairs, no new functions, calibration untouched. Checked in the simulator, not on hardware |
 | FCC Enhanced | No recommended image. Rev C to C3 withdrawn. C4, in source form, behaves like the original up to 111.6 kPa in the simulator; injection above that is blocked ([report](../../enhanced/engine-test/rev-c4-experiment/atmospheric-parity.md)) |
 
 ## Plan
@@ -32,7 +33,7 @@ In this order, because each step carries the next:
 | # | Step | Why now | Ready when |
 |---|---|---|---|
 | 1 | Run Enhanced C4 in the simulator, with the same checks as the original | So far only single routines of it were executed. The simulator shows the whole controller, and the same scenarios on original and C4 show every unwanted difference | **Done 24 Dec 2026:** 46 of 46, 26 of 26 in the direct comparison; all stock checks pass, differences explained |
-| 2 | "OEM Bugfix" build: only corrections, no new functions (findings 3, 4, 6, 7, 14, checksum report) | Small, can be compared with the original line by line, a base for everything else | Same checks, corrected effects shown |
+| 2 | "OEM Bugfix" build: only corrections, no new functions (findings 4, 6, 7, 10, 14, 16) | Small, can be compared with the original line by line, a base for everything else | **Done 24 Dec 2026:** every repair shown against the original, all checks of the original passed ([report](../../enhanced/oem-bugfix/README.md)) |
 | 3 | Gain processor time | Finding 2: at 6000 rpm there is none, every extension needs it | Main loop at 6000 rpm clearly below the original |
 | 4 | Bench test with a real controller | Confirms the assumptions of the simulator: loop time, idle current, link timing, signal polarity | Values of `$15 $04 $54` and the scenarios agree |
 | 5 | Enhanced functions one by one: MAP16, wider maps, wideband, logging | Each optional, each with its own checks | Checks and documentation per function |

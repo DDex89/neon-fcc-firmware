@@ -2,11 +2,17 @@
 
 Short list of what is open and what waits for the owner: [TODO.md](../TODO.md). This file is the research log.
 
+## OEM Bugfix (2026-12-24)
+
+- [x] Separate build for all 17 originals with seven repairs, no new function, no calibration change: [oem-bugfix](oem-bugfix/README.md). Answers the open question below which race candidates become OEM Bugfix items: the two confirmed ones, `$00C9` and `$00B0`.
+- [x] The simulator now follows the rule already written down here (HPRIO: PSEL can be written only with I = 1), which it did not before. Finding 3 and the C4 numbers were measured again.
+- [ ] Move the repairs into C4. It uses the same free ROM from `$FDDA`, so the new code needs another place there.
+
 ## C4 on the whole controller: atmospheric parity (2026-12-24)
 
-- [x] C4 run from reset in the simulator with the checks of the original: 43 of 46, direct comparison 11 of 26. Causes found and repaired in the top layer: 46 of 46 and 26 of 26. [Report](engine-test/rev-c4-experiment/atmospheric-parity.md).
+- [x] C4 run from reset in the simulator with the checks of the original: 44 of 46, direct comparison 12 of 26 (numbers measured again after the HPRIO correction of the simulator). Causes found and repaired in the top layer: 46 of 46 and 26 of 26. [Report](engine-test/rev-c4-experiment/atmospheric-parity.md).
 - [x] Settles these older entries for an engine without boost: distinguish atmospheric BARO from warm-reset manifold vacuum (original standstill reading restored), strict C2 command lockout as normal fuel strategy (limit is now 111.6 kPa absolute), missed commands (counted in the simulator), reconcile the fuel/WOT/spark seam (moved out of the atmospheric range).
-- [ ] Processor time: up to 5 points more than the original at 6500 rpm, main loop 98 instead of 48 ms. Step 3 of the plan.
+- [ ] Processor time: up to 5 points more than the original at 6500 rpm, main loop 95 instead of 48 ms. Step 3 of the plan.
 - [ ] Before boost: BARO must not follow MAP upwards, a failed MAP sensor must cut the fuel, step of the boost axis at 124 kPa, real boost tables, usable knock threshold.
 
 ## O2 branch targets: Rev C to C3 withdrawn (2026-12-23)
