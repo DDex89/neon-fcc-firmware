@@ -21,15 +21,17 @@ CrankPickupIntrAddressTable:
 ;---------------------------------------------------------------------------------------------------
 ; Isr_PAI_CamPhase  ($78EC)  -- interrupt vector: PAI
 ;
-; Pulse accumulator input (PA7) edge interrupt: cam sensor edge, used for cylinder identification.
-; [reviewed - partially]
+; Camshaft edge (PA7, pulse accumulator input, both edges): fixes the position in the 720 degree
+; cycle. [reviewed]
 ;
-; Each interrupt flips the armed edge (PACTL PEDGE) so both edges of the cam signal are seen. On
-; the edge it reads the level of the crank signal on PA2 (the TIC1 pin): that level tells which
-; half of the engine cycle the cam edge belongs to, and the routine sets the phase index
-; CrankEventCounter ($0449, = $07 or $0F) and the synchronisation flags SyncFlags74/SyncFlags75.
-; Roles inferred from the code: the original disassembly called this the crank sensor and TIC1 the
-; cam sensor, but the event dispatching is done by TIC1 and the phase decision here.
+; The edge counts only if the pin has the level that belongs to the armed edge. The level of the
+; crank signal on PA2 at that moment selects the position: on the rising cam edge a high crank
+; level gives CrankEventCounter 7 and SyncFlags74 = 1, a low level (inside a slot) 15 and
+; SyncFlags74 = 3; both set the sync bits 6 and 7 of $75. A falling cam edge sets the low bits of
+; the counter to 3. In all cases $75 bit 5 (synchronised) and phase 3 are set, so the next crank
+; edge is phase 0 of a group. At the first synchronisation a running actuator test is stopped.
+; CamCrankBalance loses 4 counts here and gains one per crank edge; the check in
+; CheckCamCrankAlignment_SM finds a missing signal from it.
 ;---------------------------------------------------------------------------------------------------
 Isr_PAI_CamPhase:
         ldx     #REGS
@@ -151,20 +153,20 @@ L798D:
 ;---------------------------------------------------------------------------------------------------
 ; Isr_TIC1_CrankEvent  ($798E)  -- interrupt vector: TIC1
 ;
-; Input capture 1 (PA2) interrupt: crank sensor edge - the main engine position event. [reviewed -
-; partially]
+; Crankshaft edge (PA2, input capture 1, rising edge at the end of a slot): the main event of the
+; program. [reviewed]
 ;
-; Time-stamps the edge (TIC1) and measures it against the last input capture 3 time and the number
-; of timer overflows since the previous pulse. Reset programs TCTL2 = $1A: IC1 captures rising
-; edges and IC3 falling edges, so TIC1 - TIC3 is the low time before this rising edge. That
-; separates the slots inside a group (short low time) from the first edge after the long gap
-; between groups. Each group of the crank wheel has four rising edges, one per event phase (see
-; docs/en/engine_control.md). When the engine is synchronised (SyncFlags75 bit 5 or 6, depending
-; on the phase bit in SyncFlags74 bit 7) it increments CrankEventCounter and calls one of four
-; handlers from CrankPickupIntrAddressTable, selected by the low two bits of SyncFlags75:
-; CrankInterrupt_FallingEdge, CrankInterrupt_HandleCamSensorRisingEdgeA,
-; CrankInterrupt_HandleCamSensorRisingEdgeB and CrankInterrupt_CalculateFuel. Fuel and spark for
-; the next cylinder are scheduled from these handlers.
+; 1. The slot width is TIC1 - TIC3 (IC3 sees the falling edge at the start of the slot). Slots
+;    shorter than 48 us (24 us when the engine turns fast) are noise and ignored.
+; 2. With a camshaft fault stored ($5A bit 3) the position is taken from the crank signal alone: a
+;    slot longer than a quarter of the edge period is the 60 degree one and starts the count.
+; 3. Otherwise the phase in $75 bits 0-1 is advanced. While cam edges are being used the level of
+;    PA7 must agree with the expected half of the cycle; if not, $75 bits 5 and 6 (synchronised)
+;    are cleared, $71 bit 1 (direct coil mode) is set and the cam edge is waited for again.
+; 4. When synchronised, CrankEventCounter is increased and one of four handlers is called from
+;    CrankPickupIntrAddressTable: phase 0 CrankInterrupt_FallingEdge (69 degrees BTDC), 1
+;    ..._HandleCamSensorRisingEdgeA (49), 2 ..._HandleCamSensorRisingEdgeB (29), 3
+;    CrankInterrupt_CalculateFuel (9). It runs with interrupts masked for up to 1.8 ms.
 ;---------------------------------------------------------------------------------------------------
 Isr_TIC1_CrankEvent:
         ldx     #REGS
@@ -338,15 +340,17 @@ L7AC7:
 ;---------------------------------------------------------------------------------------------------
 ; CrankInterrupt_FallingEdge  ($7AC8)
 ;
-; Crank event handler, falling edge: period bookkeeping, rev limit, MAP checks, spark scatter,
-; injector hand-off. [reviewed - data flow]
+; Crank event phase 0, 69 degrees BTDC: start of a cylinder group. [reviewed]
 ;
-; Called from Isr_TIC1_CrankEvent when the event phase (SyncFlags75 low bits) is 0 - most likely
-; the 69 degree BTDC slot, the first of the group. Updates the overflow counts and the pulse-width
-; / period measurements (TimerOverflowsBetweenCrankEvents, CrankEventPeriod_HB), checks the normal
-; rev limiter (REVLMT6), runs the MAP sensor plausibility checks (MPDELT, MPDELA, MPRPML/MPRPMH,
-; MPDAGL/MPDAGH), applies idle spark scatter (HandleSparkScatter) and writes the injector pulse-
-; width registers for the cylinders due next.
+; - serves the watchdog above 5504 rpm, because the main loop is then too slow;
+; - cuts fuel at once at REVLMT6;
+; - advances the cylinder number (SyncFlags74 bits 0-1) and closes the measurement of the cam
+;   position;
+; - starts the A/D scan of AN0-AN3, measures the time of the last 180 degrees;
+; - spark = CalculatedSparkAdvance - min(KnockRetardSum_AllCyls, KnockRetardLimit), then the idle
+;   correction (HandleSparkScatter), and falls into ScheduleIgnitionCoils;
+; - at $7CE8: takes the MAP reading, looks for a MAP signal that does not move (MPDELT, MPDELA,
+;   MPRPML..MPRPMH, MPDAGL..MPDAGH) and continues with the injection timing at $7F35.
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_FallingEdge:
         bset    <SyncFlags75,#$08                    ; crank event being handled
@@ -444,8 +448,16 @@ L7B75:
 ;---------------------------------------------------------------------------------------------------
 ; ScheduleIgnitionCoils  ($7B7A)
 ;
-; Arms the coil timers: writes TOC3/TOC5, sets the TCTL1 pin actions, enables OC3I/OC5I in TMSK1
-; and uses CFORC to force a pin state. [reviewed - partially]
+; Sets the coil timers for the coming spark (phase 0). [reviewed]
+;
+; The advance is limited to -20..+54 degrees and may be replaced in development mode. Slow engine
+; ($71 bit 1, crank period above LB822 or not yet below LB821 / LB823 for LB824 / LB825 events):
+; nothing is timed here, the coils are switched directly at the crank edges. Otherwise spark time
+; = edge + period x (69 degrees - advance) / 180 degrees, dwell start = spark time - dwell, dwell
+; = 3.0 ms + CoilDwellTime x 16 us. $74 bit 0 selects the coil: 0 = PA3 (OC5, cylinders 1 and 4),
+; 1 = PA5 (OC3, cylinders 2 and 3). The other coil gets the start of its next dwell half a turn
+; later. TOC compare values, pin actions in TCTL1 (1 = start, 0 = fire) and CFORC for times that
+; have already passed.
 ;---------------------------------------------------------------------------------------------------
 ScheduleIgnitionCoils:
         ldaa    <Temp5
@@ -740,11 +752,17 @@ L7DD0:
 ;---------------------------------------------------------------------------------------------------
 ; CrankInterrupt_HandleCamSensorRisingEdgeA  ($7DD3)
 ;
-; Crank event handler for event phase 1 (49 degree BTDC slot, probable): injector scheduling for
-; the next cylinder group. [reviewed - data flow]
+; Crank event phase 1, 49 degrees BTDC: corrects the spark time and starts injections. [reviewed]
 ;
-; Despite the historical name it runs from the crank event interrupt. It selects the cylinders in
-; InjCylinderMask, scales the pulse width and writes the injector registers and $0410.
+; Repeats the spark calculation with the time of the last 20 degrees (49 degrees - advance) x 8 /
+; 256 of that time, so a change of speed is followed, and handles the case that the compare time
+; has passed or that the coil has to be switched directly. A 20 degree time above 10.2 ms sets the
+; direct mode. Without cam signal it also checks that the wide slot is where it should be. The
+; part from $7F35 on is common to phases 0, 1 and 2: the injection timing code (InjTimingCode) and
+; CrankEventCounter are compared with the table at $822D; the cylinder whose turn it is gets its
+; pulse. $CD marks cylinders already served, $CE those served by the early timing. With a fuel cut
+; the skip pattern (LC549, LC554, LC55F) decides whether this cylinder is left out. The first
+; pulses after a start go to all cylinders (StartInjectionStep).
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_HandleCamSensorRisingEdgeA:
         bclr    <SyncFlags75,#$08                    ; crank event being handled
@@ -1374,8 +1392,14 @@ BYTE8230:
 ;---------------------------------------------------------------------------------------------------
 ; CrankInterrupt_HandleCamSensorRisingEdgeB  ($8275)
 ;
-; Crank event handler for event phase 2 (29 degree BTDC slot, probable): injector scheduling,
-; adaptive retard index and running-time counters. [reviewed - data flow]
+; Crank event phase 2, 29 degrees BTDC: last correction of the spark time, start-to-run decision,
+; injections. [reviewed]
+;
+; Same spark calculation as phase 1 with 29 degrees. Then the marks in $CD of the cylinder that
+; has finished are cleared (table $826D). When the crank period falls below LBD72 while the engine
+; counts as stopped ($71 bit 7), the engine is running from now on: run time = 0, the idle
+; feedback delay is loaded from LC582, and ARSUB2 is taken from the learned knock retard. A period
+; above LBD73 sets the stopped state again. Continues at $7F35 with the injections.
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_HandleCamSensorRisingEdgeB:
         bset    <SyncFlags75,#$08                    ; crank event being handled
@@ -1574,19 +1598,17 @@ L83E1:
 ;---------------------------------------------------------------------------------------------------
 ; CrankInterrupt_CalculateFuel  ($83E4)
 ;
-; Crank event handler for event phase 3 (9 degree BTDC slot, probable): the main crank-synchronous
-; calculation. [reviewed - partially]
+; Crank event phase 3, 9 degrees BTDC: speed, MAP, knock and the new pulse width; the longest part
+; of the crank work. [reviewed]
 ;
-; - Engine speed from the measured period (EngineRpm_HB, EngineRpmFilteredX2_HB,
-;   DeltaRpmFiltered_HB).
-; - Starts an A/D scan of channels 0-3 (ADCTL = $10) so MAP is sampled at a fixed crank angle.
-; - Arms the knock window: TOC4 = last edge time + 2 x (edge-to-edge time) x
-;   TimeToAngleAdvanceConvFactor / 256, i.e. a fixed fraction of the tooth period after the edge;
-;   Isr_TOC4_KnockSample reads the sensor when it expires.
-; - Forces the coil output of the active pair through CFORC (FOC3 or FOC5, chosen by SyncFlags74
-;   bit 0) when BitFlags71 bit 1 requests it.
-; - Calculates the running fuel (MAPHI, PRTTBL, modifiers, transient factors), the shared knock
-;   retard (KNKMAP, KNKRPM, MAXRTD, RTRDRT) and writes the injector pulse-width registers.
+; In this order: start of the cam position measurement; A/D scan; direct switching of the coil in
+; slow mode; knock window (TOC4 = edge + 2 x time of the last 60 degrees x
+; TimeToAngleAdvanceConvFactor / 256); event counters; MAP mean of two samples, or the substitute
+; SimulateMapReadingFromTPSandRPM when the sensor failed or is out of range between 384 and 1472
+; rpm with a closed throttle; engine speed; the misfire monitor (without effect in B4CC, because
+; its flags are never set); tachometer pulse; coil current check ($0410 bit 1): a missing event
+; adds 6 to the dwell of that coil or, in slow mode, reports the coil; knock retard ($8936);
+; filters of throttle, MAP and speed; the pulse width ($8A95) and IncludeInjectorLatency.
 ;---------------------------------------------------------------------------------------------------
 CrankInterrupt_CalculateFuel:
         bclr    <SyncFlags75,#$08                    ; crank event being handled
@@ -1724,13 +1746,15 @@ L84F1:
 ;---------------------------------------------------------------------------------------------------
 ; CrankMapRpmUpdate  ($84F6)
 ;
-; Crank-synchronous update: converts the MAP sample to MapValue and computes engine RPM from the
-; period between edges. [reviewed - data flow]
+; New MapValue and EngineRpm. [reviewed]
 ;
-; Called with A = previous MAP volts (averaged with MapVolts). Keeps the last three RPM values in
-; RpmHistory0-2 and the previous period in CrankPeriodPrev, which the (dormant) misfire monitor
-; uses. RPM = RpmScaleA/B (or calibration $CB9A/$CB9C when SyncFlags74 bit 0 is set) divided by
-; the period. Original name GET_AVERAGE_MAP_READING.
+; A = A/D value of MAP; the mean with MapVolts, taken 60 degrees earlier, is converted. The speed
+; comes from the time of the 60 degrees between phase 0 and phase 3, multiplied by 3: EngineRpm =
+; K / time. K has two values: 120,000,000 for the groups of cylinders 2 and 3, which is exactly 60
+; degrees, and 122,257,788 for those of cylinders 1 and 4, which corresponds to 61.1 degrees: the
+; edge after the wide slot comes about 1.1 degrees earlier than its nominal place. RpmScaleA/B in
+; RAM hold the second value, the misfire monitor can learn it. The last three speeds are kept in
+; RpmHistory0-2.
 ;---------------------------------------------------------------------------------------------------
 CrankMapRpmUpdate:
         adda    <MapVolts
@@ -2305,13 +2329,13 @@ L891A:
 ;---------------------------------------------------------------------------------------------------
 ; CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT  ($8926)
 ;
-; Shared knock-retard accumulator update in the crank interrupt (phase 3). [reviewed - data flow]
+; Adds knock retard (crank phase 3). [reviewed]
 ;
-; Tests KNKMAP, KNKRPM, throttle and sensor voltage excess. RTRDRT uses the excess voltage;
-; INNBNK/INNBSK scale the increment. MAXRTD caps $00C9, and the scheduler subtracts
-; min($00C9,$00CA). No independent cylinder accumulator is demonstrated. Recovery occurs in the
-; main loop via INCSRT. This code shares the crank-synchronous path with the running fuel
-; calculation.
+; Entry of the coil fault report; from $8936 on: if the knock average was not updated in this pass
+; ($6F bit 2), MAP is above KNKMAP, rpm above KNKRPM and the throttle open, the part of KnockVolts
+; above KnockSensorThreshold gives a value from RTRDRT, multiplied by INNBNK (no retard so far) or
+; INNBSK. It is added to KnockRetardSum_AllCyls, at most to MAXRTD(MAP). One sum for all
+; cylinders. It is taken back in CalculateKnockRetard_MM.
 ;---------------------------------------------------------------------------------------------------
 CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT:
         bset    <CrankFaultRequests,#$01             ; report: ignition coil A
@@ -2668,19 +2692,16 @@ TransitionFromStartToRunComplete:
 ;---------------------------------------------------------------------------------------------------
 ; IncludeInjectorLatency  ($8B4D)
 ;
-; Final injector pulse width: fuel-pressure factor, injector latency, per-cylinder masks, hand-off
-; to the injector driver. [reviewed - partially]
+; Finishes the pulse width and starts the injections of phase 3. [reviewed]
 ;
-; The injectors are not timed by the HC11 output compares. The final pulse width (4 us per count,
-; latency added as InjectorLatencyPW x 4, so 16 us per count of latency) is written as a 16-bit
-; value into the registers of the external I/O device - $0424 (cylinder 1), $0428 (cylinder 2),
-; $042C (cylinder 3), $0430 (cylinder 4) - for the cylinders selected in InjCylinderMask (bit 0 =
-; cyl 4, bit 1 = cyl 2, bit 2 = cyl 1, bit 3 = cyl 3, i.e. the 1-3-4-2 firing order). The write
-; itself starts the pulse; the device ends it. If the pulse is longer than $7D (0.5 ms) and the
-; ASD voltage is present ($0400 bit 4), $04 is written to IODev_InjectorCommand ($0410): that
-; clears the "turn-off seen" event, which VerifyOperationOfFuelInjectorDrivers_MM checks when all
-; injectors are off again. The extra fuel for an opening idle valve (Pulsewidth_AISEnrichment_HB)
-; loses AisEnrichmentDecayStep here at every event.
+; pulse x FuelPressureFactor, development override, stored as InjectorPulsewidth (4 us per count,
+; without dead time); the extra fuel for the idle valve falls by AisEnrichmentDecayStep. Then the
+; cylinders for this event are found from InjTimingCode and CrankEventCounter ($822D), or, with
+; timing code bit 7, for the early injection after a throttle change with the factor LBD9B over
+; rpm. Cylinders left out by the fuel cut pattern are removed from InjCylinderMask. The dead time
+; InjectorLatencyPW x 4 is added and the result written to $0430 (cylinder 4, mask bit 0), $0428
+; (2, bit 1), $0424 (1, bit 2), $042C (3, bit 3). The write starts the pulse, the device ends it.
+; With a pulse above 0.5 ms and ASD voltage present $0410 bit 2 is cleared for the turn-off check.
 ;---------------------------------------------------------------------------------------------------
 IncludeInjectorLatency:
         xgdy
@@ -2748,7 +2769,7 @@ L8BAE:
         bne     L8C19
         stab    <InjCylinderMask
         ldaa    <EngineRpm_HB
-        ldx     #TABLEbd9b                           ; Latest injection end over rpm
+        ldx     #TABLEbd9b                           ; Early injection (timing codes $F1-$F5 only): share of the pulse width over rpm
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         ldy     <InjectorPulsewidth_HB
         jsr     >ScaleYbyA                           ; Y = Y x A / 256, rounded (16 x 8 bit fractional multiply).

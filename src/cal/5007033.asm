@@ -401,28 +401,28 @@ BASADV_BaseAdvanceFromMAPandCoolant3D:
         dc.b    $00,$00,$00,$FC,$06,$06,$06,$06
         dc.b    $06,$06,$00,$00,$FC
 
-; Idle: spark taken back for a downward idle error, curve over the rest of the valve step
+; Idle, inside the dead band, speed too high: spark taken back per correction. Only the first byte is read; what follows is laid out like a curve but never used
 LB9AA:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 0.5°
 LB9AB:
         dcb.b   18,$FF
 
-; Idle: spark added for an upward idle error, curve over the rest of the valve step
+; Idle, inside the dead band, speed too low: spark added per correction. Only the first byte is read
 LB9BD:
-        dc.b    $01
+        dc.b    $01                         ; 1 = 0.5°
 LB9BE:
         dc.b    $FF,$01
         dcb.b   16,$FF
 
-; Idle: largest spark change per cylinder event from the valve step rest
+; Idle, inside the dead band: largest spark correction; beyond it the valve moves by one step
 LB9D0:
-        dc.b    $06                         ; 6
+        dc.b    $06                         ; 6 = 3.0°
 
-; Idle: valve steps taken when the spark correction is at its limit
+; Idle: spark correction that remains, with the opposite sign, after such a valve step
 LB9D1:
-        dc.b    $01                         ; 1
+        dc.b    $01                         ; 1 = 0.5°
 
-; Idle: coolant above which the valve step rest is given to the spark
+; Idle: coolant above which errors inside the dead band are corrected with the spark (car at rest)
 LB9D2:
         dc.b    $C2                         ; 194 = 66 °C
 
@@ -1475,7 +1475,7 @@ LBD91:
         dc.b    $06,$06,$06,$06,$06,$06,$06,$06
         dc.b    $06,$04
 
-; Latest injection end over rpm
+; Early injection (timing codes $F1-$F5 only): share of the pulse width over rpm
 TABLEbd9b:
         dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
         dc.b    $16,$01,$44,$00            ; x= 22 y=  1 slope=$4400
@@ -2505,7 +2505,7 @@ CLTEMP_TempToStartCLTIMETimer:
 
 ; ==================================================================================================
 ; CLTIME - ClosedLoopTimeFromEngTempAtStartup_FromTemp
-;   Time to closed loop over the coolant temperature at the start (x 2.75 s)
+;   Time to closed loop over the coolant temperature at the start
 ;   group: 1 - Fuel / O2 Feedback Control / O2 Controller
 ;   axes: x = Coolant_Temp -200 260 degrees | y = out_desc 0 255 scale
 ; ==================================================================================================
@@ -2620,7 +2620,7 @@ AMTEMP_StartTempToSelectHotOrColdAMTimer:
 
 ; ==================================================================================================
 ; AMTPSW - TempPointToEnableSelectedAMTimer
-;   Time to long-term learning over the coolant temperature at the start (x 2.75 s)
+;   Time to long-term learning over the coolant temperature at the start
 ;   group: 1 - Fuel / O2 Feedback Control / Adaptive memory
 ;   axes: x = Coolant_Temp -200 260 deg | y = out_desc 0 255 out
 ; ==================================================================================================
@@ -2855,7 +2855,7 @@ LC4F8:
 
 ; ==================================================================================================
 ; PEFMUL - PumpingEfficiencyMAPMultiplier
-;   Volumetric efficiency correction over MAP
+;   Fuel reduction with the EGR valve open (exhaust gas replaces fresh air), over vacuum
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = MAP 0 14.7 psi | y = PumpEff 0 100 Percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 Percent
@@ -2871,7 +2871,7 @@ PEFMUL_PumpingEfficiencyMAPMultiplier:
 
 ; ==================================================================================================
 ; PEFTBL - PumpingEfficiency_FromRpm
-;   Volumetric efficiency correction over engine speed
+;   Fuel reduction with the EGR valve open: factor over engine speed
 ;   group: 1 - Fuel / Modifiers
 ;   axes: x = RPM 0 8192 rpm | y = PumpEff 0 100 Percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 Percent
@@ -3106,7 +3106,8 @@ REVLMT2_MapLimpinAndThrAbove25PercentUpper2000:
 
 ; ==================================================================================================
 ; REVLMT3 - MapAbove75PctAndIdleSwitchClosed2000
-;   Rev limit at high load or with a failed throttle sensor: fuel returns
+;   Rev limit with MAP above 3/4 of barometric pressure although the throttle reads closed, or
+;   with a failed throttle sensor at low speed: fuel returns
 ;   group: 4 - OB, Speed, and Rev Limiter / Misc, Limp Mode
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
@@ -3116,7 +3117,8 @@ REVLMT3_MapAbove75PctAndIdleSwitchClosed2000:
 
 ; ==================================================================================================
 ; REVLMT4 - MapAbove75PctAndThrLimpin2000
-;   Rev limit at high load or with a failed throttle sensor: fuel cut
+;   Rev limit with MAP above 3/4 of barometric pressure although the throttle reads closed, or
+;   with a failed throttle sensor at low speed: fuel cut
 ;   group: 4 - OB, Speed, and Rev Limiter / Rev Limiter
 ;   axes: x = in_desc 0 255 in | y = RPM 0 8192 rpm
 ;   value scale (MP Tune display, approximate): raw x 32 rpm
@@ -3287,7 +3289,7 @@ TIMED2_AISDecelBaseAirflowCurveOffset2:
 
 ; ==================================================================================================
 ; AISPN - IdleSpeedParkNeutral_FromTemp
-;   Target idle speed over coolant temperature, P/N or manual (x 8 rpm)
+;   Target idle speed over coolant temperature, P/N or manual
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = Temp -200 260 degrees | y = RPM 0 2048 rpm
 ;   value scale (MP Tune display, approximate): raw x 8 rpm
@@ -3300,7 +3302,7 @@ AISPN_IdleSpeedParkNeutral_FromTemp:
 
 ; ==================================================================================================
 ; AISCLD - IdleSpeedDrive_FromTemp
-;   Target idle speed over coolant temperature, gear engaged (x 8 rpm)
+;   Target idle speed over coolant temperature, gear engaged
 ;   group: 3 - Idle / AIS Control
 ;   axes: x = Temp -200 260 degrees | y = RPM 0 2048 rpm
 ;   value scale (MP Tune display, approximate): raw x 8 rpm
@@ -8120,7 +8122,7 @@ LE00C:
 
 ; ==================================================================================================
 ; BATVLT - BatteryVoltsTable
-;   Target charging voltage over battery temperature (about 1/16 V per count)
+;   Target charging voltage over battery temperature
 ;   group: 5 - Aux Functions / DRB Datalogging
 ;   axes: x = AmbientTemp -200 260 F | y = BatVolts 0 16 V
 ;   value scale (MP Tune display, approximate): raw x 0.0625 V

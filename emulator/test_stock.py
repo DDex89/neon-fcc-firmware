@@ -67,13 +67,45 @@ def j1979(img, reqs, pre="", engine=True, at=8.0):
         [" ".join(b for q, b in tx if a <= q < (slots[k + 1] if k + 1 < len(slots) else 1e9)) for k, a in enumerate(slots)]
 
 
+def curve(img, a, x):
+    """Lookup4ByteTable: number of points, then x, y, slope x 256 for each point."""
+    b = lambda i: img.byte(img.addr(a) + i)
+    n = b(0)
+    if x <= b(1):
+        return b(2)
+    for i in range(n - 1):
+        if x < b(5 + 4 * i):
+            s = b(3 + 4 * i) * 256 + b(4 + 4 * i)
+            return int(b(2 + 4 * i) + (s - 65536 if s > 32767 else s) * (x - b(1 + 4 * i)) / 256) & 255
+    return b(4 * n - 2)
+
+
+def deadband(img):
+    """(down, up): speed errors in rpm between which the idle control of the image makes no whole valve step, park or neutral,
+    steady speed. Same calculation as UpdateIdleRpmDelta: error term LC6CD, steps LC729 x LC738 up and LC747 x LC756 down."""
+    out = []
+    for rng, f, g in ((range(63, 0, -1), 0xC729, 0xC738), (range(65, 200), 0xC747, 0xC756)):
+        for i in rng:
+            m = curve(img, f, max(0, min(255, 256 - curve(img, 0xC6CD, i)))) * curve(img, g, i)
+            if (m + 128) >> 8:
+                break
+        out.append((i - 64) * 16 + (8 if i < 64 else -8))
+    return tuple(out)
+
+
+def idle_ok(img, rpm, tgt):
+    lo, hi = deadband(img)
+    return lo - 8 <= rpm - tgt <= hi + 8
+
+
 # ---------------------------------------------------------------------------------------------------------------- groups
 def t_idle(img):
-    r = run(img, START + "8 mark\n100 end", ["TargetIdleSpeedHB:2", "Counter_O2SensorFeedbackCount_Signed", "FuelSystemStatus", "AdvanceTemporary", "CurrentAisPosition"])
-    tgt, rpm = r.at("TargetIdleSpeedHB", 99) / 8, st.mean(r.col("rpm", 85, 100))
+    r = run(img, START + "8 mark\n200 end", ["TargetIdleSpeedHB:2", "Counter_O2SensorFeedbackCount_Signed", "FuelSystemStatus", "AdvanceTemporary", "CurrentAisPosition"])
+    tgt, rpm = r.at("TargetIdleSpeedHB", 199) / 8, st.mean(r.col("rpm", 160, 200))
     trim = [v - 256 if v > 127 else v for v in r.col("Counter_O2SensorFeedbackCount_Signed", 70, 100)]
     check(img, "idle", "starts within 1.5 s of cranking", "заводится за 1,5 с прокрутки", r.at("rpm", 4.5) > 500, "%.0f rpm at 4.5 s" % r.at("rpm", 4.5))
-    check(img, "idle", "holds the target idle speed within 25 rpm", "держит целевые обороты холостого хода в пределах 25 об/мин", abs(rpm - tgt) < 25, "%.0f / %.0f rpm" % (rpm, tgt))
+    check(img, "idle", "idle speed inside the dead band of the control, plus 8 rpm", "холостой ход в зоне нечувствительности регулятора плюс 8 об/мин", idle_ok(img, rpm, tgt),
+          "%.0f / %.0f rpm, dead band %+d..%+d" % ((rpm, tgt) + deadband(img)))
     check(img, "idle", "runs in closed loop, trim inside its limits", "работает в обратной связи, коррекция в пределах", r.at("FuelSystemStatus", 69) == 2 and max(map(abs, trim)) < 127,
           "status %d, trim %+.1f %%" % (r.at("FuelSystemStatus", 69), st.mean(trim) / 5.12))
     check(img, "idle", "no fault stored", "ошибок в памяти нет", not r.faults(), ", ".join(r.faults()) or "none")
@@ -82,7 +114,7 @@ def t_idle(img):
     check(img, "idle", "one injection per cylinder and cycle, none doubled", "по одному впрыску на цилиндр и цикл, повторных нет",
           max(r.stats["injections"]) - min(r.stats["injections"]) <= 1 and not any(r.stats["double_injections"]), str(r.stats["injections"]))
     sane(img, "idle", r)
-    numbers[img.part].update(idle="%.0f / %.0f" % (rpm, tgt), trim="%+.1f" % (st.mean(trim) / 5.12), loop_idle=r.stats["loop_max_ms"])
+    numbers[img.part].update(idle="%.0f / %.0f" % (rpm, tgt), dead="%+d / %+d" % deadband(img), trim="%+.1f" % (st.mean(trim) / 5.12), loop_idle=r.stats["loop_max_ms"])
 
 
 def t_cold(img):
@@ -92,8 +124,8 @@ def t_cold(img):
         k = r.head.index("FuelSystemStatus")
         cl = next((x[0] for x in r.rows if x[k] == 2 and x[0] > 7), None)
         rpm, tgt = st.mean(r.col("rpm", 270, 300)), r.at("TargetIdleSpeedHB", 299) / 8
-        check(img, "cold", "start at %d °C, idle after 5 minutes, no fault" % T, "пуск при %d °C, холостой ход через 5 минут, без ошибок" % T,
-              t0 and (cl or T < 0) and abs(rpm - tgt) < 40 and not r.faults(), "running at %s s, closed loop at %s s, %.0f / %.0f rpm" % (t0, "%.0f" % cl if cl else "-", rpm, tgt))
+        check(img, "cold", "start at %d °C, after 5 minutes idle speed inside the same band, no fault" % T, "пуск при %d °C, через 5 минут холостой ход в той же зоне, без ошибок" % T,
+              t0 and (cl or T < 0) and idle_ok(img, rpm, tgt) and not r.faults(), "running at %s s, closed loop at %s s, %.0f / %.0f rpm" % (t0, "%.0f" % cl if cl else "-", rpm, tgt))
         numbers[img.part]["cl%d" % T] = "%.0f" % cl if cl else "-"
 
 
@@ -338,16 +370,18 @@ def write_docs(parts, cov):
         if cov:
             o.append((" Прогоны 5007033 выполнили %d из %d достижимых команд (%.0f %%)." if L else " The runs of 5007033 executed %d of the %d reachable instructions (%.0f %%).") % (cov[0], cov[1], 100 * cov[0] / cov[1]))
         o += ["", "## " + ("Образы" if L else "Images"), "",
-              ("Холостой ход: измеренные / целевые обороты. «Предел»: наибольшие обороты на полном газе / `REVLMT6`. «Потери фронтов»: сколько раз за разгон до\n"
+              ("Холостой ход: измеренные / целевые обороты. Зона нечувствительности: отклонение, при котором регулятор сам не делает целых шагов клапана (P/N,\n"
+               "вычислено по таблицам образа). «Предел»: наибольшие обороты на полном газе / `REVLMT6`. «Потери фронтов»: сколько раз за разгон до\n"
                "предела фронт коленвала пришёл раньше, чем был обработан предыдущий, и с каких оборотов." if L else
-               "Idle: measured / target speed. Limit: highest speed at full throttle / `REVLMT6`. Lost edges: how often a crank edge arrived before the previous\n"
+               "Idle: measured / target speed. Dead band: error at which the control makes no whole valve step (P/N, calculated from the tables of the\n"
+               "image). Limit: highest speed at full throttle / `REVLMT6`. Lost edges: how often a crank edge arrived before the previous\n"
                "one was served during a pull to the limit, and the lowest speed at which it happened."), "",
-              ("| Образ | База | Холостой ход, об/мин | Коррекция, % | Обратная связь после пуска при -20 / 0 / 20 °C, с | Предел, об/мин | Потери фронтов | Ошибки после разгона | Самый долгий проход: холостой ход / поездка / предел, мс | Прерывания закрыты до, мкс | Дно стека |" if L else
-               "| Image | Base | Idle, rpm | Trim, % | Closed loop after a start at -20 / 0 / 20 °C, s | Limit, rpm | Lost edges | Faults after the pull | Longest loop pass: idle / drive / limit, ms | Interrupts masked up to, us | Lowest stack |"),
-              "|---|---|---|---|---|---|---|---|---|---|---|"]
+              ("| Образ | База | Холостой ход, об/мин | Зона нечувствительности, об/мин | Коррекция, % | Обратная связь после пуска при -20 / 0 / 20 °C, с | Предел, об/мин | Потери фронтов | Ошибки после разгона | Самый долгий проход: холостой ход / поездка / предел, мс | Прерывания закрыты до, мкс | Дно стека |" if L else
+               "| Image | Base | Idle, rpm | Dead band, rpm | Trim, % | Closed loop after a start at -20 / 0 / 20 °C, s | Limit, rpm | Lost edges | Faults after the pull | Longest loop pass: idle / drive / limit, ms | Interrupts masked up to, us | Lowest stack |"),
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for p in parts:
             d = numbers[p]
-            o.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | `$%s` |" % (p, next(b for b, ps in BASES.items() if p in ps), d.get("idle"), d.get("trim"),
+            o.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | `$%s` |" % (p, next(b for b, ps in BASES.items() if p in ps), d.get("idle"), d.get("dead"), d.get("trim"),
                      " / ".join(d.get("cl%d" % T, "-") for T in (-20, 0, 20)), d.get("limit"), "%s (%s)" % (d.get("overrun"), d.get("overrun_rpm")), d.get("limit_faults"),
                      " / ".join("%.0f" % d.get(k, 0) for k in ("loop_idle", "loop_drive", "loop_limit")), "%.0f" % d.get("mask", 0), d.get("sp")))
         o += ["", "## " + ("Проверки" if L else "Checks"), "", ("| Проверка | Образов | Прошло | Измерено на %s |" if L else "| Check | Images | Passed | Measured on %s |") % img0, "|---|---|---|---|"]

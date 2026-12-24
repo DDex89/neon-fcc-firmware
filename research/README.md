@@ -10,4 +10,8 @@ hashes and owner groups: [docs/migration](../docs/migration/README.md).
 FCC и HC11), `validation/` (прогоны и архивные отчёты). Инструменты запускать из этой папки. Источник,
 хэши и группы-владельцы: [docs/migration](../docs/migration/README.md).
 
+These tools execute single routines and interrupt handlers. The simulator of the whole controller, with which the original images were checked, is in [emulator/](../emulator/README.md); its CPU
+core was compared with this one. / Эти инструменты выполняют отдельные подпрограммы и обработчики. Эмулятор всего блока, на котором проверялся оригинал, лежит в [emulator/](../emulator/README.ru.md); его
+ядро сверено со здешним.
+
 HC11 emulator module map / карта модулей эмулятора HC11: [HC11_EMULATOR_MODULES.md](HC11_EMULATOR_MODULES.md).

@@ -541,9 +541,11 @@ L9F67:
 ;---------------------------------------------------------------------------------------------------
 ; DetermineIndividualInjectorTrims_MM  ($9F68)
 ;
-; Individual cylinder fuel trims (CL1PTR..CLTRP4). [from name]
+; Checks the learned fuel trims of cylinders 2, 1 and 3 against the long-term trim. [reviewed]
 ;
-; Not called in B4CC; B559, B4F3 and B4C2 call it from MainSubLoop. [reviewed]
+; A trim that is larger than its memory cell (CLnPTR) by CLnLMT sets a bit in CylTrimFlags (bits
+; 5, 4, 3); CLnINC is the hysteresis. The bits stop the EVAP monitor and start the settling after
+; a warm start. Not called in B4CC; B559, B4F3 and B4C2 call it from MainSubLoop.
 ;---------------------------------------------------------------------------------------------------
 DetermineIndividualInjectorTrims_MM:
         brset   <CylTrim_Flags_1,#$40,L9FDA          ; cylinder trims frozen for this start

@@ -81,14 +81,15 @@ The target comes from `AISPN` (park, neutral, manual) or `AISCLD` (gear engaged)
 | Valve position at the start | `AISTRT` over coolant |
 | Valve with the throttle open | `CLDPOS`, `LC690`, `THRPOS`, `ADDAIS`: this is the air that catches the engine when the throttle closes |
 | Return to idle | `DANOM`, `TEMPDC`, `DAACF` (MAP reference), `LC840`-`LC86D` (steps), `DLYTIM`, rolling idle `RPMDLT` |
-| Control | error terms `LC6CD` / `LC6EC`, thresholds `LC70B`, `LC71A`, steps `LC729`, `LC747` |
+| Control | error terms `LC6CD` / `LC6EC`, thresholds `LC70B`, `LC71A` (pause between two corrections), steps `LC729` x `LC738` opening, `LC747` x `LC756` closing. These tables also set the dead band |
+| Fine correction with the spark | `LB9AA`, `LB9BD` (0.5° per count), limit `LB9D0`, coolant `LB9D2` |
 | Load steps | A/C `LC77D`, `LC78C`; fan `LC76D`-`LC778`; power steering `LC77A`, `LC77B`; gear `LC619`, `LC628` |
 
 ## Limits, fan, charging
 
 | Task | Items | Remarks |
 |---|---|---|
-| Rev limit | `REVLMT6` cut, `REVLMT5` return, 32 rpm per count | The firmware reads engine speed about 0.9 % high, so 7168 cuts at about 7100. Raising it also raises the load of the processor, which is already at 85 % at 7000 rpm ([findings](stock_findings.md)) |
+| Rev limit | `REVLMT6` cut, `REVLMT5` return, 32 rpm per count | Raising it also raises the load of the processor, which is already at 85 % at 7000 rpm ([findings](stock_findings.md)) |
 | Rev limit with failed sensors, high load | `REVLMT`-`REVLMT4` | |
 | Speed limit | `SPDLMH`, `SPDLML`, only above `SPDRPM` | |
 | Radiator fan | `FANTMP1`-`FANTMP6` | 5007033 switches 6 to 17 °C later than 5269718 |

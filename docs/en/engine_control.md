@@ -71,10 +71,11 @@ checked against the code.
   - With phase 0 = first slot of the group (the edge after the long gap), the phases are
     **0 = 69, 1 = 49, 2 = 29, 3 = 9 degrees BTDC**. Phase 3, where MAP is sampled and the knock window
     is armed, is the 9 degree BTDC slot.
-  - **Verification needed:** the signal polarity at the HC11 pins. The input buffer may invert the
-    sensor signal, which would make IC1 see the other edge of each slot and shift the phase angles by
-    the slot width. Checking it means probing the CPU pins, which requires opening the controller
-    (the board is potted in soft compound), so it has not been done yet.
+  - **Polarity at the HC11 pins:** the crank signal is low during a slot, so IC1 sees the rising edge at its end, at 69, 49,
+    29 and 9 degrees; the cam signal is high in its windows. With this geometry it is the only combination that the
+    firmware accepts: with the cam signal inverted the engine does not start, with the crank signal inverted
+    P0335 and P1391 are stored. *[inferred, from the [simulator](../../emulator/README.md), `probe_findings.py polarity`]*
+  - **Coils:** PA3 (OC5) fires cylinders 1 and 4, PA5 (OC3) cylinders 2 and 3. *[inferred, same run]*
 
 ## Units of the main inputs
 
@@ -130,7 +131,8 @@ changed the low end of `RPMSCL`, which moves the first columns of every RPM x MA
 | Main loop | `HandleO2Processing_MM` | O2 controller and adaptive memory |
 | Crank event, phase 3 (9 deg BTDC) | `CrankInterrupt_CalculateFuel` -> `CalculateInjectorPulsewidthForEngineRunning` -> `HandleTransitionFromStartToRun` -> `IncludeInjectorLatency` | final pulse width, written to the injector registers of the I/O device |
 
-So the slow factors are refreshed every 10.75 ms, while the final pulse width uses the MAP value
+So the slow factors are refreshed once per pass of the main loop (10.75 ms at best, 35 ms at 6000 rpm, see
+[stock_findings.md](stock_findings.md#2-processor-load)), while the final pulse width uses the MAP value
 sampled at the same crank angle and is computed once per cylinder event.
 
 ### Running
@@ -190,8 +192,8 @@ reference. The [qualified nominal selection model](https://github.com/DDex89/ECU
 - **Tip-out:** a fall gives lean-out factors (`LOTTHR`, `NEGSL2`, triggers `LOTTRG`, `LOTRG2`,
   `DECTRG` with hysteresis, time constants `LMAPTC`, `LOTIME`, minimum RPM `LOTRPM`) and holds the O2
   controller for `DCELTM` afterwards.
-- **AIS steps:** when the idle valve has to open by at least `POSTIG` steps, extra fuel is added at once: `16 x (AISPL1 x
-  AISPL2 / 64 + AISPL1)` counts of 4 us (`AISPL1` over coolant, `AISPL2` over the number of steps). It falls by `AISNLC`
+- **AIS steps:** when the idle valve has to open by at least `POSTIG` steps, extra fuel is added at once: `16 x (AISPL2 x
+  LC43A / 64 + AISPL2)` counts of 4 us (`AISPL2` over coolant, `LC43A` over the number of steps). It falls by `AISNLC`
   counts (over coolant) at every ignition event. At 21 °C and 9 steps this is 3.1 ms on top of 2 ms, gone after 24
   events. A closing valve does not lean the mixture.
 - **Deceleration fuel cut-off** (`DecideToUseDecelFuelCut`): closed throttle, RPM between `DCLRPL`
@@ -262,9 +264,22 @@ per pass (`AISSubroutineTable`). While the engine is not running it forces state
 | 1 | `AisState1_Cranking` | Cranking / start | `AISTRT`(coolant) + `CALPOS`, baro compensated; hands over to a running state when the motor is in position |
 | 4, 12 | `AisState4_ThrottleOpen`, `AisState12_ThrottleOpen` | Throttle open | Position from speed (`MPHPOS`), RPM (`RPMPOS`), a 3D table, cold (`CLDPOS`) and throttle (`THRPOS`), the largest wins |
 | 5, 13 | `AisState5_ClosedThrottle`, `AisState13_ClosedThrottle` | Throttle closed | Closed-loop idle speed control towards the target, A/C compensation, decel fuel cut decision |
-| 6, 14 | `AisState6_SpeedControl`, `AisState14_SpeedControl` | Speed control engaged (flag set by the cruise servo routine) | Holds the position for cruise |
+| 6, 14 | `AisState6_SpeedControl`, `AisState14_SpeedControl` | Throttle closed above `MPHREF`, or cruise control engaged | The valve follows a manifold pressure (`CalculateDecelMapReference`) instead of a speed, so that the engine is caught softly |
 | 15 | `AisState15_MapLimpIn` | MAP sensor failure | Fixed position, 32 steps |
 | 2, 3, 7-11 | `AisState_Unused` | — | Not used, return to state 0 |
+
+### How exactly the idle speed is held
+
+`UpdateIdleRpmDelta` works in steps of 16 rpm. The error (`LC6CD` in P/N or with a manual gearbox, `LC6EC` with a gear engaged) and the speed change of the last events are added up; when the
+sum exceeds `LC71A`(MAP) + `LC70B`(coolant), one correction is made, `LC729` x `LC738` steps opening or `LC747` x `LC756` steps closing. [code]
+
+The product is rounded to whole steps, so for small errors nothing happens: a **dead band**, different in every calibration (table in [emulation_results.md](emulation_results.md); 8 to 24 rpm in most
+manual ones, 40 in the automatic ones, up to 88 in 4874159). Inside it there is a second, fine correction, but only above `LB9D2` (66 °C in most images) and with the car at rest: each time the spark
+moves by 0.5°, and after more than 3° the valve makes one step. [code] Consequences: [sim]
+
+- Warm engine: the target is reached within 5 to 8 rpm, but slowly, one valve step in about ten seconds.
+- Cold engine: the speed may stay off the target by the whole dead band. A cold idle that is 40 rpm too high in an automatic is normal.
+- 5013113 has `LB9D2` = 255, so the fine correction never works there.
 
 The 12-14 versions also apply the **load-step records** (`AisLoadStepRecords`, eight 10-byte
 records at $37DE for an open throttle and twelve at $3DA9 for a closed one) through `AdjustAISPosition_A/B`. Each record adds or removes a step from a

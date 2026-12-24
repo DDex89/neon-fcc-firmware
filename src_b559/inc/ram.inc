@@ -119,7 +119,7 @@ BitFlags76                                   equ $0076  ; Idle speed control fla
 BitFlags77                                   equ $0077  ; Idle speed-up and miscellaneous flags
 TargetIdleSpeedHB                            equ $0078  ; Target idle speed, 16 bit
 TargetIdleSpeedLB                            equ $0079  ; Low byte of TargetIdleSpeedHB
-EngineRpm_HB                                 equ $007A  ; Engine speed, 16 bit; the high byte alone is 32 rpm per count. Reads about 0.9 % high
+EngineRpm_HB                                 equ $007A  ; Engine speed, 16 bit; the high byte alone is 32 rpm per count
 EngineRpm_LB                                 equ $007B  ; Low byte of EngineRpm_HB
 SignedDeltaRPM                               equ $007C  ; Engine speed x 2 minus its filtered value, signed, 16 rpm per count
 EngineRpmFilteredX2_HB                       equ $007D  ; Filtered engine speed x 2; the high byte is 16 rpm per count
@@ -150,7 +150,7 @@ SumOfFuelModifiers_HB                        equ $0098  ; Product of the tempera
 InjectorPulsewidth_HB                        equ $009A  ; Injector pulse width without dead time
 InjectorPulsewidth_LB                        equ $009B  ; Low byte of InjectorPulsewidth_HB
 BaseFuelModifier                             equ $009C  ; Base fuel factor from the speed-density map
-ThrottleEnrichmentFactor                     equ $009E  ; Throttle enrichment in use, x (1 + n/128)
+ThrottleEnrichmentFactor                     equ $009E  ; Throttle enrichment in use, x (1 + n/256)
 BaroCompFactorFuel                           equ $009F  ; Altitude correction of the fuel
 ChargeTempCompFactorFuel                     equ $00A0  ; Intake air temperature correction of the fuel
 BaseInjectorPulsewidthX                      equ $00A1  ; Base pulse width before the enrichments

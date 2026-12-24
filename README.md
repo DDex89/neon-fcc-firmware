@@ -44,19 +44,25 @@ src_b559/                 the same for the factory code base B559 (generated, el
 src_b4f3/, src_b4c2/      the same for the code bases B4F3 (three images) and B4C2 (one image)
 annotations/              the knowledge base the source is generated from
   routines.md             hand-written routine descriptions (edit this!)
-  comments.txt            per-instruction comments
-  *.json                  labels, RAM names, table definitions, code entry points, module layout
+  cal_items.json          every calibration item: text, unit, axis
+  ram_desc.json, ram_bits.json   every RAM address: meaning, scale, bits
+  *.json                  labels, table layouts, code entry points, module layout, race verdicts
   bases/<base>/           address map to another code base, its variants, notes on its own code
+emulator/                 simulator of the whole controller with engine, sensors, scan tool; checks of the original images
 tools/
+  regenerate.py           after every change: generate everything, build all 17 images, check Enhanced and links
   build.py                assemble + verify against the original hashes
   gen_source.py           regenerate src/ from ROM dumps + annotations (--base B559 for src_b559/)
   port_base.py            build the address map from B4CC to another code base
   gen_cal_docs.py         regenerate the calibration reference
   gen_fault_docs.py       regenerate the fault code reference
   gen_ram_docs.py         regenerate the RAM map
+  gen_code_map.py         regenerate the code map (modules, routines, where they run)
+  isr_races.py            find races between the main program and interrupts
   fccdis.py               code/data separation (recursive descent disassembler core)
   import_lloyd.py         one-time import of Robert Lloyd's annotations
-docs/en, docs/ru          documentation (English / Russian)
+docs/en, docs/ru          documentation (English / Russian), start with docs/en/README.md
+enhanced/                 FCC Enhanced, the modified firmware (experimental)
 registry/                 local research register (JSON + generated Markdown, split from the bench register 2026-12-22)
 research/                 FCC stock research and the HC11 emulator moved from ECU-Test-Bench (core: research/tools/verify_fcc_binary_isr.mjs)
 docs/migration/           what was moved here, with source hashes
@@ -81,52 +87,40 @@ No ROM dump is needed to build. Dumps are only needed to regenerate the source w
 
 ## Documentation
 
-- [Building and verifying](docs/en/building.md)
-- [Hardware and firmware architecture](docs/en/architecture.md): memory map, timers, interrupts,
-  start-up, main loop, table formats, checksum
-- [Engine control algorithms](docs/en/engine_control.md): fuel, spark, knock, idle, closed loop,
-  limiters, emissions
-- [Input / output map](docs/en/io_map.md): port pins, A/D channels, the I/O device at $0400, the SPI
-  output driver
-- [PCM connector pinout](docs/en/pcm_connector.md)
-- [Diagnostics and communication](docs/en/diagnostics.md): DRB commands, actuator tests, ISO 9141 / J1979, lamps
-- [Companion chip link and CCD bus](docs/en/ccd_and_link.md): SPI frames, CCD messages sent and received
-- [Fault codes](docs/en/fault_codes.md) (generated): all 160 fault descriptors with flash and OBD-II codes
-- [RAM map](docs/en/ram_map.md) (generated): every RAM and I/O address with its readers and writers
-- [Code bases](docs/en/code_bases.md): which program version each known part number uses
-- [Free space](docs/en/free_space.md): unused ROM, RAM and EEPROM for changes to the firmware
-- [Main program against interrupts](docs/en/isr_races.md): candidate races found by tools/isr_races.py, with review status
-- [Calibration table reference](docs/en/calibration_tables.md) (generated)
-- [Differences between the two calibrations](docs/en/calibration_variants.md) (generated)
+**[Documentation index](docs/en/README.md)**: every page with its contents, and where to start for which question. **[Project page](docs/en/project.md)**: goals, state, plan, rules.
+
+| Topic | Pages |
+|---|---|
+| How it works | [From the sensors to the outputs](docs/en/data_flow.md), [algorithms](docs/en/engine_control.md), [architecture](docs/en/architecture.md) |
+| Tables | [Calibration guide](docs/en/calibration_guide.md) by task, [reference](docs/en/calibration_tables.md) of all 1,039 items, [differences](docs/en/calibration_variants.md) between the two calibrations |
+| Code and memory | [Code map](docs/en/code_map.md), [RAM map](docs/en/ram_map.md), [code bases](docs/en/code_bases.md), [free space](docs/en/free_space.md) |
+| Hardware | [Inputs and outputs](docs/en/io_map.md), [connector](docs/en/pcm_connector.md), [companion chip and CCD bus](docs/en/ccd_and_link.md) |
+| Diagnostics | [Scan tool, tests, ISO 9141 / J1979](docs/en/diagnostics.md), [fault codes](docs/en/fault_codes.md) |
+| Quality of the original | [What was found](docs/en/stock_findings.md), [main program against interrupts](docs/en/isr_races.md), [results in the simulator](docs/en/emulation_results.md) |
+| Working on it | [Building, workflow](docs/en/building.md), [simulator](emulator/README.md) |
 
 ## Status
 
-- Byte-identical rebuild of 17 images on four code bases (B4CC 2, B559 11, B4F3 3, B4C2 1), checked in CI.
-- 20,018 instructions identified. All code reached through pointer tables is now traced; only 7
-  instructions in four unreferenced fragments remain, marked as dead code.
-- 616 routine headers with call graph; 209 routines described by hand, 198 of them checked (fully or partly) against the
-  code instruction by instruction (`[reviewed]`), the rest based on the original names (`[from name]`).
-- 460 calibration tables named and formatted; 3D maps and curves are laid out row by row.
-- RAM map with readers and writers of every address; every directly accessed address is named.
-  Where the meaning is not decoded, the name says who owns the variable (`MonEvap_0205`) or that it
-  is shared (`AlternatorDutyFiltered`).
+- **Rebuilding:** 17 images on four code bases (B4CC 2, B559 11, B4F3 3, B4C2 1), byte for byte, checked in CI.
+- **Code:** 20,018 instructions in 615 routines, all described. 601 descriptions were compared with the code instruction by instruction; the 14 others, monitors and theft alarm, were checked
+  along their data flow only. 7 instructions in four fragments are never reached.
+- **Calibration:** 1,039 items described in English and Russian, with unit, axis and reader.
+- **RAM and I/O:** all 615 used addresses named and described, with scale and bits.
+- **Checked in the simulator:** 697 checks, all passed, on the 17 original images; the runs reach 70 % of the instructions of 5007033.
+- **Not done:** nothing has been confirmed on a real controller yet. The undocumented chips (I/O device at `$0400`, companion chip) are described only as far as the program shows what they do.
+  Code base B588, a different generation of 1993, is not ported.
 
-Help is welcome: improving the knowledge base means editing `annotations/routines.md` or
-`annotations/comments.txt`, regenerating and checking that the build is still byte-identical.
+To improve a description, edit `annotations/` and run `python tools/regenerate.py`.
 
 ## Roadmap
 
-1. Finish annotating the code. Done: engine position and scheduling, fuel, spark, knock, idle,
-   fault codes, DRB / ISO 9141 / J1979 protocols, the companion chip link and CCD messages. Open: the
-   meaning of the received CCD messages and of the variables that only have owner names.
-2. Map the hardware completely. Done: connector pinout, timer pins, A/D channels, output drivers.
-   Open: most switch input bits, the fuel level input, the registers of the I/O device at $0400 and
-   the companion chip, which cannot be decoded further without their documentation.
-3. Port the annotations to the other code bases. Done: B559 (all annotations carried over, its own
-   additions named, differences documented), B4F3 and B4C2. Open: B588, a different 1993 generation.
-4. "Enhanced Edition": a modified firmware for the same hardware (higher resolution tables, wideband
-   input, faster logging, better diagnostics). Built on top of the verified source. The OBD-II
-   monitors already in the code but never scheduled are the natural starting point for OBD-II.
+1. Run Enhanced C4 in the simulator with the same checks as the original.
+2. An "OEM Bugfix" build: only corrections of the [errors found](docs/en/stock_findings.md).
+3. Gain processor time, there is almost none left at 6000 rpm.
+4. Bench test with a real controller.
+5. Enhanced functions one by one: 16-bit MAP, wider maps, wideband input, logging.
+
+Details and reasons: [project page](docs/en/project.md).
 
 ## Credits and legal
 

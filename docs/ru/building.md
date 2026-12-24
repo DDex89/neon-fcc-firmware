@@ -9,6 +9,7 @@
   `a13e7e728a3dd5a9ba468bf479119e0bc23e70fd`, который зеркало больше не отдаёт (SHA-256 и
   происхождение — в [VASM_ARCHIVES.md](../../tools/third-party/VASM_ARCHIVES.md)).
 - Для перегенерации исходника (необязательно): `pip install capstone` и дампы ПЗУ (см. `roms/README.md`).
+- Для эмулятора (необязательно): компилятор C (`gcc` или `clang`), см. [emulator/README.md](../../emulator/README.ru.md).
 
 ## Сборка vasm
 
@@ -68,34 +69,55 @@ SHA-256 каждого образа с хешем из `annotations/variants.jso
 дополнительных инструментов. Они получаются из двух входов:
 
 1. Дамп ПЗУ каждого варианта (в репозиторий не входит).
-2. База аннотаций в `annotations/`:
-   - `rom_labels.json`, `ram_symbols.json` — имена кода, данных и ячеек ОЗУ;
-   - `tables.json` — описания калибровочных таблиц (имя, тип, оси, описание);
-   - `code_seeds.json` — дополнительные точки входа в код, которые статический анализ сам не находит;
-   - `pointer_words.json` — слова данных, которые являются указателями и выводятся как метки;
-   - `modules.json` — разбивка адресного пространства на файлы исходника;
-   - `routines.md` — имена и описания подпрограмм (пишутся вручную);
-   - `comments.txt` — комментарии к отдельным командам, по одному на строку: `АДРЕС  текст`.
+2. База аннотаций в `annotations/`. Все адреса — базы B4CC:
+
+| Файл | Что в нём | Куда идёт |
+|---|---|---|
+| `routines.md` | имена и описания подпрограмм, пишутся вручную | шапки в `src/`, карта кода |
+| `rom_labels.json`, `ram_symbols.json` | имена кода, данных и ячеек ОЗУ | везде |
+| `cal_items.json` | каждый элемент калибровки: текст на английском и русском, единица, входная величина `x`, единица результата `y` | справочник калибровок, комментарии |
+| `ram_desc.json`, `ram_bits.json` | каждый адрес ОЗУ и ввода-вывода: смысл, масштаб, значение битов | карта ОЗУ, комментарии |
+| `tables.json` | имя, вид и оси таблиц из файлов MP Tune | раскладка `src/cal/` |
+| `code_seeds.json`, `indirect.json`, `pointer_words.json` | точки входа, которые статический анализ не находит, цели косвенных переходов, слова-указатели | дизассемблер, карта кода |
+| `modules.json` | разбивка адресного пространства на файлы исходника | `src/code/` |
+| `isr_races.json` | вердикты по кандидатам `tools/isr_races.py` | [isr_races.md](isr_races.md) |
+| `variants.json` | образы базы и их хэши | сборка |
+| `comments.txt` (не обязателен) | комментарии к отдельным командам, `АДРЕС  текст` | `src/` |
+| `bases/<база>/` | карта адресов другой базы, заметки по её собственному коду | `src_b559/` и остальные |
 
 `tools/gen_source.py` дизассемблирует код рекурсивным обходом: начинает с векторов прерываний и
 точек входа и проходит по всем ветвлениям и вызовам. Затем каждый байт выводится либо как команда,
 либо как данные, с метками, шапками подпрограмм и автоматическими комментариями: смысл аппаратного
 регистра или калибровочной таблицы, краткое описание вызываемой подпрограммы.
 
-Рекомендуемый порядок работы:
+Никогда не правьте `src*/` вручную: следующая генерация всё перезапишет.
+
+## Порядок работы
 
 ```sh
-# правим annotations/routines.md (например, описываем подпрограмму)
-python tools/gen_source.py --roms roms
-python tools/gen_cal_docs.py --roms roms
-python tools/gen_fault_docs.py --roms roms
-python tools/gen_ram_docs.py --roms roms
-python tools/build.py           # по-прежнему должно быть OK для всех вариантов
+# 1. изменить annotations/ (например, описать подпрограмму в routines.md или элемент в cal_items.json)
+# 2. сгенерировать исходники всех баз и все генерируемые страницы, собрать 17 образов, проверить ссылки
+python tools/regenerate.py
+# 3. то же, и проверить, что сборки FCC Enhanced не изменились: они правят сгенерированный исходник по тексту
+python tools/regenerate.py --enhanced
+# 4. только после изменений эмулятора или самих проверок (около 10 минут на двух ядрах)
+python emulator/test_stock.py --docs
 ```
 
-Пока аннотации развиваются, не правьте `src/` вручную: следующая перегенерация затрёт правку.
-Позже, для доработанной версии «Enhanced Edition», исходник будет отделён в свою ветку и
-поддерживаться вручную.
+`regenerate.py` запускает `gen_source.py` для каждой базы, затем `gen_cal_docs.py`, `gen_fault_docs.py`, `gen_ram_docs.py`, `gen_code_map.py` и `isr_races.py --docs`. Каждый можно запустить и отдельно.
+Нужны все 17 дампов в `roms/`. Ожидаемые хэши сборок Enhanced лежат в `enhanced/build_hashes.json`; после намеренного изменения `enhanced/` они сохраняются ключами `--enhanced --accept`.
+
+| Генерируется, вручную не править | Чем |
+|---|---|
+| `src/`, `src_b559/`, `src_b4f3/`, `src_b4c2/` | `gen_source.py` |
+| `calibration_tables.md`, `calibration_variants.md` | `gen_cal_docs.py`, `cal_units.py` (масштабы) |
+| `ram_map.md` | `gen_ram_docs.py` |
+| `fault_codes.md` | `gen_fault_docs.py` |
+| `code_map.md` | `gen_code_map.py` |
+| `isr_races.md` | `isr_races.py --docs` |
+| `emulation_results.md` | `emulator/test_stock.py --docs` |
+
+Всё остальное в `docs/` пишется вручную, всегда на двух языках.
 
 ## Другие кодовые базы
 
@@ -120,10 +142,10 @@ ROM-операндами, затем сравнивая после перево�
 калибровки, которые используют совпавшие инструкции:
 
 ```sh
-python tools/port_base.py --base B559 --ref roms/5269718.bin --img roms_b559/4874154.bin \
-    --cal-img roms_b559/4874164.bin \
+python tools/port_base.py --base B559 --ref roms/5269718.bin --img roms/4874154.bin \
+    --cal-img 4874164.bin \
     --code-ref 1200:B4CD,E229:FFD6 --code-img 1200:B55A,E229:FFD6
-python tools/gen_source.py --roms roms_b559 --base B559
+python tools/gen_source.py --roms roms --base B559
 python tools/build.py --base B559
 ```
 

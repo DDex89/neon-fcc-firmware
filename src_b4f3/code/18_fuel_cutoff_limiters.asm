@@ -12,12 +12,27 @@
 ;---------------------------------------------------------------------------------------------------
 ; ControlEngineCutout_MM  ($704C)
 ;
-; Fuel cut-off decisions: rev limiter, speed limiter, overboost/MAP and limp-mode limits. [from
-; name]
+; Decides whether fuel is cut: rev limit, speed limit, closed-throttle cut, deceleration cut, high
+; MAP. [reviewed]
 ;
-; Uses REVLMT5/REVLMT6 (normal rev limiter cut/restore), SPDLMH/SPDLML (speed limiter) and the
-; limp-in rev limits for a failed MAP or TPS sensor. The cut is applied per revolution
-; (ShutOffEngineForThisRotation).
+; $69 bit 2 = fuel is cut, bit 3 = the reason is the deceleration cut on the move. While fuel
+; flows the cut starts when
+; - the closed-throttle request ($6A bit 1, DecideToUseDecelFuelCut) stands and the engine speed
+;   is COMNRP above the target;
+; - MAP exceeds barometric pressure by MPSHFT for TRNTIM passes, or by MPSHFT + MPSHFA at once
+;   (reports $D51B);
+; - the speed reaches VariableRevLimit (never in B4CC) or the rev limit that applies: REVLMT2 with
+;   a failed MAP sensor and the throttle THRTHR above its closed value; REVLMT4 when MAP is above
+;   3/4 of barometric pressure although the throttle reads closed, or with a failed throttle
+;   sensor below RVLSPD; REVLMT6 otherwise;
+; - the speed reaches SPDLMH and the engine speed SPDRPM;
+; - on the move ($66 bit 6): rpm, vehicle speed, coolant and run time above DFRPM2, DFS20M,
+;   DFSTMH, DFSTMRH, MAP not above DFSMPH, no sensor fault, and the A/C clutch open unless LC8F3
+;   bit 5 is set. Each has its own lower limit for the return of the fuel (DFRPM1 / DFRPMX over
+;   coolant and alternator load, DFS20L, DFSTML, DFSMPL, REVLMT / REVLMT3 / REVLMT5, SPDLML,
+;   SPDRPM2). A deceleration cut also resets the short-term trim. With the engine stopped the
+;   flags are cleared. The cylinders are masked in the crank interrupt (CylinderCutCounters,
+;   FuelReturnEvents).
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -140,7 +155,7 @@ Cutout_CheckRevLimiters:
         cmpb    <TpsVolts
         bcs     Cutout_CheckRevLimitingValues
 L70E0:
-        ldx     #REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit at high load or with a failed throttle sensor: fuel cut
+        ldx     #REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit with MAP above 3/4 of barometric pressure although the throttle rea
         brclr   <b58_IPL1,#$40,Cutout_ThrottleSensorOK ; fault flag: throttle sensor
         ldaa    <Temp0
         cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD: Speed below which the high-load rev limit applies with a failed throttle senso
@@ -344,7 +359,7 @@ Cutout_DetermineLimpModeCutoutRPM:
         cmpb    <TpsVolts
         bcs     L722C
 L720B:
-        ldx     #REVLMT3_MapAbove75PctAndIdleSwitchClosed2000 ; REVLMT3: Rev limit at high load or with a failed throttle sensor: fuel returns
+        ldx     #REVLMT3_MapAbove75PctAndIdleSwitchClosed2000 ; REVLMT3: Rev limit with MAP above 3/4 of barometric pressure although the throttle rea
         brclr   <b58_IPL1,#$40,L721B                 ; fault flag: throttle sensor
         ldaa    <Temp0
         cmpa    >RVLSPD_CarSpeedForRevLimitWithTBOff ; RVLSPD: Speed below which the high-load rev limit applies with a failed throttle senso

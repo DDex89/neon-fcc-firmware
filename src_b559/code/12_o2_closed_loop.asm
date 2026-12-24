@@ -12,12 +12,22 @@
 ;---------------------------------------------------------------------------------------------------
 ; HandleO2Processing_MM  ($48E7)
 ;
-; Narrow-band O2 feedback: open/closed loop decision and the rich/lean ramp controller. [reviewed
-; - data flow]
+; O2 control: open or closed loop, switching of the sensor, steps of the short-term trim.
+; [reviewed]
 ;
-; The controller kicks the mixture rich or lean (PRIRMP/SECRMP kick tables per RPM x MAP cell)
-; until the O2 sensor toggles; the secondary ramp also updates the adaptive memory cells. See
-; docs/en/closed_loop.md.
+; 1. Open ($66 bit 4) below MAPDEC, while a lean-out or its delay runs, or during enrichment.
+; 2. Entry ($65 bit 4 clear): coolant above CLTEMP, delay CLTIME expired, sensor above O2HIGH or
+;    below O2LOW (at once) or beyond O2TLMH / O2TLML for O2TIME. A signal that stays between
+;    O2MIDL and O2MIDH leads back to the waiting state.
+; 3. The sensor counts as rich above LC44D, lean below LC44E; in between nothing changes. The
+;    monitors use their own limits.
+; 4. Learning is allowed ($66 bit 2 clear) between MAPDEC and MAPLIM, below RPMLIM / RPMLM2,
+;    without enrichment, and only when the trim exceeds CALTHP (idle CALTHN) in the present
+;    direction.
+; 5. At a change of the sensor the trim goes back by the first step PRIRMP of the ramp cell less
+;    the count of steps made; while it stays on one side ModifyO2FeedbackCountVar... adds SECRMP
+;    after the time given there. Limits O2LIMH / O2LIML. FuelSystemStatus for the scan tool: 2
+;    closed, 4 open by load or deceleration, 8 open by a fault.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -664,8 +674,16 @@ L4CA4:
 ;---------------------------------------------------------------------------------------------------
 ; AdaptiveMemory_UpdateCellIfRequired  ($4CA9)
 ;
-; Adaptive (learned) fuel correction: updates the current RPM/MAP cell (AutoCalCell0-12). [from
-; name]
+; Learns the long-term fuel trim and publishes the cell in use as ValueFromAdaptiveMemory.
+; [reviewed]
+;
+; X points to the cell chosen by AdaptiveMemory_DetermineWhichCellApplies_MM. During the cylinder
+; trim phase of purge the cells CL1PTR..CL3PTR are replaced by the three injector trims $26-$28,
+; and the short-term trim starts from zero. Every AMUPDT (closed throttle AMUPDI) crank events, if
+; learning is allowed ($66 bit 2 and $49E bit 4 clear) and the pulse is longer than PWMIN, the
+; cell moves by CELCHG in the direction of the short-term trim, limited to AMLIMH / AMLIML. The
+; countdown AdaptiveCellEventCounter is taken in one step with interrupts masked. The secondary
+; air monitor can replace the published value by the trim of cylinder 2.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -943,11 +961,11 @@ L4E3B:
 HandleAmTimer_MM:
         brclr   <BitFlags71,#$80,AMTimer_EngineRunning ; engine not running (stopped or cranking)
         ldaa    <CoolantTemp
-        ldx     #AMTPSW_TempPointToEnableSelectedAMTimer ; AMTPSW: Time to long-term learning over the coolant temperature at the start (x 2.75 s
+        ldx     #AMTPSW_TempPointToEnableSelectedAMTimer ; AMTPSW: Time to long-term learning over the coolant temperature at the start
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop
         ldaa    <CoolantTemp
-        ldx     #CLTIME_ClosedLoopTimeFromEngTempAtStartup_FromTemp ; CLTIME: Time to closed loop over the coolant temperature at the start (x 2.75 s)
+        ldx     #CLTIME_ClosedLoopTimeFromEngTempAtStartup_FromTemp ; CLTIME: Time to closed loop over the coolant temperature at the start
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Timer_CLTIME_ClosedLoopTimer
         bclr    <BitFlags65,#$20                     ; closed-loop timer CLTIME expired
@@ -975,7 +993,7 @@ AMTimer_EngineRunning:
 L4E6F:
         bne     L4E7B
         ldaa    <CoolantTemp
-        ldx     #AMTPSW_TempPointToEnableSelectedAMTimer ; AMTPSW: Time to long-term learning over the coolant temperature at the start (x 2.75 s
+        ldx     #AMTPSW_TempPointToEnableSelectedAMTimer ; AMTPSW: Time to long-term learning over the coolant temperature at the start
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Timer_O2CNTR_CountdownFromAbove196FtoEnableClosedLoop
 L4E7B:

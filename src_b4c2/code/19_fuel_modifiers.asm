@@ -12,13 +12,15 @@
 ;---------------------------------------------------------------------------------------------------
 ; CalculatePartThrottleEnrichmentAndLatency_MM  ($72C7)
 ;
-; Throttle enrichment factor (part throttle / WOT) and injector latency. [reviewed - data flow]
+; Throttle enrichment, injector dead time and injection timing code. [reviewed]
 ;
-; Runs in the main loop. Chooses between the part-throttle map PTEADJ (RPM x MAPPTE) and the WOT
-; map WOTENR (RPM x MAPWOT) using the RPMMAP switch point, and moves ThrottleEnrichmentFactor
-; towards the target in steps (PTENRP / PTENRN engine pulses per step, PTENRD step size, PTENUM
-; before returning to the part-throttle spark map). It also looks up the injector latency
-; InjectorLatencyPW from BATOFF vs battery voltage.
+; Part throttle: MAP above RPMMAP(rpm) lets ThrottleEnrichmentRamp rise by one every PTENRP crank
+; events up to LC090 (at once above LC08E rpm, else after LC08F steps), below it falls every
+; PTENRN events by PTENRD. The enrichment is the smaller of ramp and map PTEADJ(rpm, MAPPTE). Full
+; throttle ($65 bit 0): WOTENR(rpm, MAPWOT), plus LC0BB after a long time at high rpm with a hot
+; engine. The result in ThrottleEnrichmentFactor acts as 1 + n / 256; at full throttle the loop is
+; opened and the short-term trim cleared. InjectorLatencyPW = BATOFF(battery). The rest ($7428)
+; selects InjTimingCode from coolant, idle state, rpm and MAP bands (LBD71-LBD9A).
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -561,12 +563,23 @@ L769F:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateSumOfAllFuelModifiers_MM  ($7670)
 ;
-; Product of all slow fuel corrections, stored in SumOfFuelModifiers. [reviewed - partially]
+; Product of all slow fuel corrections, stored in SumOfFuelModifiers; factors are 1 + n/256 unless
+; noted. [reviewed]
 ;
-; Cold enrichment from the 3D tables CLDLDP (off idle) / CLDLDI (idle) and CURV3D (coolant x time
-; since start, with heat-soak correction after a stall), barometric compensation BAROCP,
-; barometric enrichment BARENR x BARMAP x BARRPM, charge-air temperature enrichment AIRTMP x
-; AIRMAP x AIRRPM, and the closed-loop/adaptive factor.
+; 1. FuelTrimSum = long-term trim of the active cell + share of the learned cylinder trims that is
+;    still being faded out after a warm start (CylTrimRampA / B).
+; 2. BaseFuelModifier = 1 + (CLDLDx / 64 + CURV3D / 128) x (0.5 + BAROCP / 256). CLDLDx: CLDLDP,
+;    closed throttle CLDLDI, over coolant and MAP; CURV3D over coolant (after the heat soak
+;    correction) and time since start; BAROCP = 128 changes nothing.
+; 3. x altitude: BARENR(baro) x BARMAP(MAP) x BARRPM(rpm).
+; 4. x charge temperature: AIRTMP(temperature) x AIRMAP(MAP) x AIRRPM(rpm).
+; 5. x TransientLeanoutFactor / 256 while a closing throttle leans out; x rich idle request
+;    (Timer_RichIdle).
+; 6. x FuelTrimSum / 2: not at full throttle ($65 bit 0), during throttle enrichment only when it
+;    enriches. x short-term trim / 2.
+; 7. EGR open ($66 bit 0): minus PEFMUL(vacuum) x LC510(rpm), because exhaust gas takes the place
+;    of fresh air.
+; 8. FuelPressureFactor = MAPFAC(vacuum), kept separately and applied to the pulse width later.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -752,11 +765,11 @@ L77E6:
         bcc     L77F7
         clra
 L77F7:
-        ldx     #PEFMUL_PumpingEfficiencyMAPMultiplier ; PEFMUL: Volumetric efficiency correction over MAP
+        ldx     #PEFMUL_PumpingEfficiencyMAPMultiplier ; PEFMUL: Fuel reduction with the EGR valve open (exhaust gas replaces fresh air), over
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <EngineRpm_HB
-        ldx     #PEFTBL_PumpingEfficiency            ; PEFTBL: Volumetric efficiency correction over engine speed
+        ldx     #PEFTBL_PumpingEfficiency            ; PEFTBL: Fuel reduction with the EGR valve open: factor over engine speed
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         mul

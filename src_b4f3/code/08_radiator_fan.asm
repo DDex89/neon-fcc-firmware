@@ -12,7 +12,13 @@
 ;---------------------------------------------------------------------------------------------------
 ; ControlFan_MM  ($29EB)
 ;
-; Radiator fan relay control from coolant temperature, vehicle speed and A/C state. [from name]
+; Runs the radiator fan state machine. [reviewed]
+;
+; FanState ($1FB): bits 0-3 state, bit 4 engine running or cooling after a stop. With the engine
+; stopped the state is restarted at 1 when it was above; Timer_RadSteamingCountdown keeps bit 4
+; off while hot coolant is cooled down after the stop. The state routine comes from the table at
+; $2A25 (32 entries). Does nothing during the actuator tests 8 and $14. The states wait until idle
+; control has made the load step for the relay (AisLoadFlagsRequested / Applied bits 6 and 7).
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

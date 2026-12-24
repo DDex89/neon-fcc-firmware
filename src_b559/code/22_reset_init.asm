@@ -118,7 +118,7 @@ L8E7B:
         stab    <CurrentAisPosition
         ldaa    #$80
         staa    <IdleAirLearned
-        jsr     >EraseErrorCodes                     ; Clears all stored fault codes.
+        jsr     >EraseErrorCodes                     ; Clears the fault memory: the eight list places, the fault flags $58-$5A, the key-on counte
         ldaa    >KNADF2_DefaultKnockVoltsAverage2    ; KNADF2: Start value of the average knock voltage
         clrb
         std     <AverageKnockVolts

@@ -97,7 +97,9 @@ The `Trap_*` stubs record a cause in `TrapCause` and use a separate recovery pat
 
 ## Main loop and scheduler
 
-`MainProgramLoop` runs once every **$1500 ticks = 10.75 ms**. That is the "x 11 ms" unit that
+`MainProgramLoop` is meant to run once every **$1500 ticks = 10.75 ms**. If a pass takes longer the next one starts at once, and that is
+the normal case: 11.5 ms (B4CC) or 12 to 14 ms (other bases) at idle and 35 to 47 ms at 6000 rpm in the simulator
+([processor load](stock_findings.md#2-processor-load)). That is the "x 11 ms" unit that
 appears in many calibration constants.
 
 1. `MainSubLoop` runs on every pass: COP watchdog kick, heartbeat on $0409, period measurements,
@@ -112,7 +114,13 @@ appears in many calibration constants.
    reaches the next 10.75 ms slot.
 
 Time-critical work (fuel and spark scheduling relative to crankshaft position, knock sampling, coil
-dwell) runs in the interrupt handlers, not in the main loop.
+dwell) runs in the interrupt handlers, not in the main loop. The way from the sensors to the outputs, with the order of all
+routines, is on the page [data_flow.md](data_flow.md).
+
+## Code that never runs
+
+In B4CC 3,559 of 20,018 instructions (8,829 bytes) are not reached from any vector: the OBD-II monitors, purge control, cylinder trims, the
+variable rev limit and some sensor checks. The factory code bases call them. The list is in [code_map.md](code_map.md).
 
 ## Table formats
 

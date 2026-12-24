@@ -711,7 +711,7 @@ L5275:
         ldaa    >PPROG
         bita    #$01
         bne     L528F
-        jsr     >EraseErrorCodes                     ; Clears all stored fault codes.
+        jsr     >EraseErrorCodes                     ; Clears the fault memory: the eight list places, the fault flags $58-$5A, the key-on counte
         clra
         staa    <LastCrankEventTime_LB
         ldaa    #$E0
@@ -1083,7 +1083,7 @@ L5419:
         ldaa    >PPROG
         bita    #$01
         bne     L5426
-        bsr     EraseErrorCodes                      ; Clears all stored fault codes.
+        bsr     EraseErrorCodes                      ; Clears the fault memory: the eight list places, the fault flags $58-$5A, the key-on counte
 L5422:
         ldaa    #$F0
         bra     L5428
@@ -1098,7 +1098,9 @@ L5428:
 ;---------------------------------------------------------------------------------------------------
 ; EraseErrorCodes  ($53FB)
 ;
-; Clears all stored fault codes. [from name]
+; Clears the fault memory: the eight list places, the fault flags $58-$5A, the key-on counters,
+; freeze frame, trip and warm-up counters, results of the O2 tests and the bitmap $0135-$0148.
+; [reviewed]
 ;
 ; Called from: ClearErrorCodes, DRB_ResetLearnedValues, IsoFinishResponse, ResetInterrupt
 ;---------------------------------------------------------------------------------------------------

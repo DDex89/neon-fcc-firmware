@@ -20,7 +20,7 @@ SECTIONS = [
     (0xBE95, "Running fuel and its corrections", "Рабочее топливо и поправки"),
     (0xC2F3, "Transient fuel, asynchronous pulse", "Переходное топливо, асинхронный впрыск"),
     (0xC449, "Closed loop and fuel adaptation", "Замкнутый контур и адаптация топлива"),
-    (0xC4F9, "Pumping efficiency, knock enrichment", "Поправка наполнения, обогащение при детонации"),
+    (0xC4F9, "EGR fuel correction, knock enrichment", "Поправка топлива при EGR, обогащение при детонации"),
     (0xC522, "Fuel cut and limiters", "Отсечка топлива и ограничители"),
     (0xC580, "Idle speed and idle air valve", "Холостой ход и клапан РХХ"),
     (0xC893, "Radiator fan and A/C", "Вентилятор радиатора и кондиционер"),
@@ -55,8 +55,10 @@ SECTIONS = [
 XUNIT = {"CoolantTemp": "C", "ChargeTemp": "C", "AmbientAirTemp": "C", "BatteryTemp": "C", "StartCoolantTemp": "C",
          "EngineRpm_HB": "rpm", "MapValue": "map", "BaroPressure": "map", "vacuum": "map", "BatteryVolts": "V",
          "TPSOverMINTHR": "tps", "TpsVolts": "tps", "KeyOnOrEngineRunningTime": "t275", "AfterStartEnrichmentTime": "t275",
-         "VehicleSpeedScaled": "mphS", "CruiseSpeedSetpoint": "mphS", "speedS": "mphS", "KnockVolts": "adc"}
-XNAME = {"speedS": ("vehicle speed", "скорость"), "vacuum": ("vacuum", "разрежение"), "speed error": ("speed error", "ошибка скорости"),
+         "VehicleSpeedScaled": "mphS", "rpm4": "rpm4", "speedH": "mphH", "throttle change": "tps", "valve steps": "steps", "CruiseSpeedSetpoint": "mphS", "speedS": "mphS", "KnockVolts": "adc"}
+XNAME = {"speedS": ("vehicle speed", "скорость"), "speedH": ("vehicle speed", "скорость"), "rpm4": ("engine speed", "обороты"),
+         "throttle change": ("throttle change", "изменение дросселя"), "valve steps": ("valve steps", "шаги клапана"),
+         "crank events": ("crank events", "события коленвала"), "throttle estimate": ("estimated value", "оценка по дросселю и оборотам"), "vacuum": ("vacuum", "разрежение"), "speed error": ("speed error", "ошибка скорости"),
          "rpm change": ("rpm change", "изменение оборотов"), "MAP difference": ("MAP difference", "разность MAP"),
          "purge value": ("calculated value", "расчётное значение")}
 WEAK = ("", "desc", "desc.", "description", "detailed description", "detailed_description")
@@ -68,8 +70,8 @@ HDR = {
             "the others).",
             "The text says what the code does with the item, not what an old definition file calls it. Names in capitals come "
             "from the MP Tune definition files. An item called `LCxxx` in the source has no name there. The scale of a value "
-            "is in the table at the end. Curves are given as x→y points: x in the unit that is named, or raw, y always as a "
-            "raw number (for spark and trims values above 127 are negative: value - 256). Between two points the ECU "
+            "is in the table at the end. Curves are given as x→y points: x and y in the units that are named, or "
+            "as raw numbers where no unit is named (signed values above 127 are negative: value - 256). Between two points the ECU "
             "interpolates, outside them it holds the end value. \"Read by\" lists the first routines that use the item; `-` "
             "means that no instruction of the ROM was found that reads it. Bytes between two items that nothing reads are "
             "not listed."],
@@ -81,8 +83,8 @@ HDR = {
             "базы; в других базах те же данные лежат по сдвинутым адресам (см. `src_b559/` и остальные).",
             "Текст говорит, что с этими данными делает код, а не как их называет старый файл определений. Имена заглавными "
             "буквами взяты из файлов MP Tune. Если в исходнике данные называются `LCxxx`, имени там нет. Масштаб значений — в "
-            "таблице в конце. Кривые даны точками x→y: x в указанной единице или исходным числом, y всегда исходным числом (для "
-            "УОЗ и коррекций значения больше 127 отрицательные: значение - 256). Между точками ЭБУ интерполирует, за краями держит "
+            "таблице в конце. Кривые даны точками x→y: x и y в указанных единицах, а если единицы нет — исходным числом "
+            "(значения со знаком больше 127 отрицательные: значение - 256). Между точками ЭБУ интерполирует, за краями держит "
             "крайнее значение. «Где читается» — первые процедуры, которые используют данные; `-` означает, что ни одна "
             "инструкция ПЗУ, которая их читает, не найдена. Байты между элементами, которые никто не читает, не показаны."],
            ["Адрес", "Имя", "Для чего", "5269718", "5007033", "Где читается"], "то же", "x = ", "Единицы и масштабы",
@@ -139,7 +141,7 @@ def references(rom_path):
     return by, xvar, ptr, index
 
 
-def value(img, a, unit, size, lang, xv=None):
+def value(img, a, unit, size, lang, xv=None, yu=None):
     b = img[a - BASE:a - BASE + size]
     n = UNITS[unit][0]
     if n:
@@ -153,9 +155,8 @@ def value(img, a, unit, size, lang, xv=None):
         p = curve(img[a - BASE:a - BASE + 130])
         if p:
             u = XUNIT.get(xv)
-            if not u:
-                return ", ".join("%d→%d" % q for q in p)
-            return ", ".join("%s→%d" % (convert(u, q[0], lang).split(" ")[0], q[1]) for q in p)
+            num = lambda w, v: convert(w, v, lang).rstrip("°").split(" ")[0] if w else "%d" % v
+            return "; ".join("%s→%s" % (num(u, q[0]), num(yu, q[1])) for q in p)
     if unit == "3d":
         r, c = img[a - BASE], img[a - BASE + 1]
         return "%d x %d" % (r, c)
@@ -208,7 +209,7 @@ def main():
 
     def cell(img, a, lang):
         return value(img, a, items.get(a, {}).get("unit") or {"3": "n", "5": "mask", "4": "n16", "0": "2d", "2": "2d", "7": "3d"}.get(
-            tables.get(a, {}).get("type"), "list"), size[a], lang, xof(a))
+            tables.get(a, {}).get("type"), "list"), size[a], lang, xof(a), items.get(a, {}).get("y"))
 
     def same(a):
         return A[a - BASE:a - BASE + size[a]] == B[a - BASE:a - BASE + size[a]]
@@ -233,7 +234,8 @@ def main():
             if unit == "2d" and xv and not xv.startswith(("Temp", "DRB")):
                 n = XNAME[xv][0 if lang == "en" else 1] if xv in XNAME else "`%s`" % xv
                 u = UNITS[XUNIT[xv]][4 if lang == "en" else 5] if xv in XUNIT else ""
-                d += " (%s%s%s)" % (xeq, n, ", " + u if u else "")
+                yu = items.get(a, {}).get("y")
+                d += " (%s%s%s%s)" % (xeq, n, ", " + u if u else "", "; y: " + UNITS[yu][4 if lang == "en" else 5] if yu else "")
             out.append("| `$%04X` | `%s` | %s | %s | %s | %s |" % (
                 a, name(a), d.replace("|", "/"), cell(A, a, lang), eq if same(a) else cell(B, a, lang),
                 where(a, lang)))

@@ -275,7 +275,13 @@ L250D:
 ;---------------------------------------------------------------------------------------------------
 ; ControlAirConditioning_MM  ($250E)
 ;
-; A/C compressor clutch relay control, including cut-out at wide open throttle. [from name]
+; Runs the A/C clutch state machine. [reviewed]
+;
+; AcState ($1FC): bits 0-3 state, table at $2420. If the engine is stopped or $6E bit 2 (A/C
+; present) is clear, the clutch is opened and the state set to 2 (minimum off time). Does nothing
+; during the actuator tests 9 and $14. States: 0/4 wait until the idle load step is gone, 1 open,
+; 2 minimum off time, 3/7 off and waiting for a reason to switch on, 5/6 cut-out at open throttle,
+; $A/$B on.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

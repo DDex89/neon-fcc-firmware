@@ -12,7 +12,18 @@
 ;---------------------------------------------------------------------------------------------------
 ; ControlAlternator  ($131E)
 ;
-; Alternator field control (the controller regulates charging voltage directly). [from name]
+; Alternator regulator, called from the 1.9 ms tick; also samples MAP for the scan tool.
+; [reviewed]
+;
+; Regulation starts above 672 rpm and stops below 448 rpm. The battery is read again at every
+; call; the difference to TargetBatteryVolts (1/16 V) gives the duty through the bits of
+; Timer_AlternatorDutyCycle: 3 or more below the target = always on, 2 = 7/8, 1 = 3/4, equal = on
+; every second call, 1 above = 1/4, 2 above = 1/8, 3 or more = off. Below 65 counts (about 4 V)
+; the field is only switched on in a quarter of the main loop passes. BTVHYS catches a sudden drop
+; of the reading while switching off. The field output is $0400 bit 2 with a strobe on $0402 bit
+; 2. Every 128 calls AlternatorDutyFiltered and AlternatorLoadFiltered are updated. The second
+; half ($1402) converts AN0, stores ObdMapValue, keeps the smallest and largest MAP between two
+; events (MAPTemp_A, MAPTemp_B) and continues with the ISO 9141 and DRB output handlers.
 ;---------------------------------------------------------------------------------------------------
 ControlAlternator:
         sei

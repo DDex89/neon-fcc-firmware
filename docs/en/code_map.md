@@ -55,7 +55,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | [Cruise control](#meffe) | `$EFFE` | 2190 |  | Button decoding, set, coast, resume, accelerate, speed controller with vacuum and vent pulses, learning of the start duty. |
 | [Loop counters, arithmetic, COP watchdog, break-in mode](#mf88c) | `$F88C` | 989 | 77 | Loop counters, multiplication and curve look-up, period calculation, COP service, factory break-in mode. |
 | [Variable rev limiter and copyright string](#mfc69) | `$FC69` | 877 | 369 | Rev limit from throttle, speed and barometer. Not run in B4CC. |
-| [Interrupt vector table](#mffd6) | `$FFD6` | 42 |  | Interrupt vectors. |
+| Interrupt vector table | `$FFD6` | 42 |  | Interrupt vectors. |
 | Total | | 49623 | 8829 | |
 
 ## Routines
@@ -75,7 +75,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$131E` | `ControlAlternator` | 138 | TOC1 | Alternator field control (the controller regulates charging voltage directly). |
+| `$131E` | `ControlAlternator` | 138 | TOC1 | Alternator regulator, called from the 1.9 ms tick; also samples MAP for the scan tool. |
 | `$13A8` | `TurnAlternatorOn` | 12 | TOC1 | Alternator field on: writes PORTA-side bit 2 of $0400, latches it with a pulse on $0402 bit 2, remembers the state in BitFlags72 bit 2 and counts the "on" ticks in AlternatorOnCount. |
 | `$13B4` | `TurnAlternatorOff` | 151 | TOC1 | Alternator field off, with the same latch pulse. |
 | `$144B` | `XmitRequestedRamLocation_DRBII` | 137 | TOC1 | DRB II fast logging inside the TOC1 interrupt: the scan tool sends an address byte and the ECU answers with the RAM byte at that address, at 62500 baud. |
@@ -177,7 +177,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | `$2408` | `ObdFfPid0D_Speed` | 24 | TOC1 | Freeze frame PID $0D: stored vehicle speed, scaled to km/h with factor $CE/256. |
 | `$2480` | `UpdateAcCoolantBand_SM` | 36 | loop, G | A/C control: coolant temperature band for the compressor, with hysteresis LC8A5-LC8AA, kept in CoolingDemandFlags bits 6-7. |
 | `$24E4` | `UpdateAcPressureBand_SM` | 42 | G | A/C control: refrigerant pressure band with hysteresis LC8AB-LC8B0, kept in CoolingDemandFlags bits 4-5. |
-| `$250E` | `ControlAirConditioning_MM` | 47 | loop | A/C compressor clutch relay control, including cut-out at wide open throttle. |
+| `$250E` | `ControlAirConditioning_MM` | 47 | loop | Runs the A/C clutch state machine. |
 | `$253D` | `AcState0_4_WaitLoadReleased` | 14 | loop | A/C states 0 and 4: the clutch stays on until the idle control has released the A/C load step (AisLoadFlagsApplied bit 5), then the next state. |
 | `$254B` | `AcState1_ClutchOff` | 12 | loop | A/C state 1: clutch off. Starts the minimum off time AcMinOffTimer from LC8C0. |
 | `$2557` | `AcState2_MinimumOffTime` | 42 | loop | A/C state 2: waits for the minimum off time. |
@@ -211,7 +211,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$29EB` | `ControlFan_MM` | 58 | loop | Radiator fan relay control from coolant temperature, vehicle speed and A/C state. |
+| `$29EB` | `ControlFan_MM` | 58 | loop | Runs the radiator fan state machine. |
 | `$2A65` | `FanState0_16_WaitLoadReleased` | 49 | loop | Fan states 0 and 16: waits until the idle control has released the fan load step, then the next state. |
 | `$2A96` | `FanState1_17_Off` | 13 | loop | Fan states 1 and 17: both relays off. |
 | `$2AA3` | `FanState_Settle` | 15 | loop | Fan states 2, 6, 14, 18, 22 and 30: wait for the settling time. |
@@ -288,13 +288,13 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | `$32E1` | `CalculateTargetIdleSpeed_MM` | 544 | loop | Target idle speed. |
 | `$3501` | `CountIdleLoadTimes_MM` | 19 | loop | Counts the times since the last A/C switch-off (TimeSinceAcOff) and since the last power steering load (TimeSincePowerSteeringLoad), both saturating. |
 | `$3514` | `ControlAIS_MM` | 95 | loop | Idle air control dispatcher: runs the AIS state in the low nibble of AISSubIndex. |
-| `$3593` | `AisState_Unused` | 7 | loop | States 2, 3 and 7-11: not used; clear the state nibble back to state 0. |
-| `$359A` | `AisState0_EngineStopped` | 19 | loop | State 0, key on with the engine stopped: holds BYTEc580 + CALPOS (with BaroAISComp); moves to state 1 once RPM reaches BYTEc581. |
-| `$35AD` | `AisState1_Cranking` | 30 | loop | State 1, cranking / start: AISTRT (coolant temperature) + CALPOS with baro compensation; hands over to the running states through SelectAisStateA when the motor has reached its target. |
+| `$3593` | `AisState_Unused` | 7 | loop | Unused idle valve states: go back to state 0. |
+| `$359A` | `AisState0_EngineStopped` | 19 | loop | Idle valve, state 0: engine stopped. |
+| `$35AD` | `AisState1_Cranking` | 30 | loop | Idle valve, state 1: cranking. Position AISTRT(coolant) + CALPOS with altitude correction, at most AISHLM. |
 | `$35CB` | `AisPosition_ScaleAndStore` | 32 | loop | Scales the idle valve position in A with the altitude factor BaroAISComp, limits it to AISHLM, stores it as DesiredNewAisPosition and clears the load flags. |
-| `$35EB` | `AisState15_MapLimpIn` | 19 | loop | State 15, MAP sensor failure (b58_IPL1 bit 5 or 7, set by VerifyOperationOfMapSensor_MM): fixed position of $20 steps, load flags cleared. |
-| `$35FE` | `AisState4_ThrottleOpen` | 127 | loop | State 4, throttle open: position from CalculateAisOpenThrottlePosition (speed MPHPOS, RPM RPMPOS, 3D table, cold CLDPOS, throttle THRPOS). |
-| `$367D` | `AisState12_ThrottleOpen` | 158 | loop | State 12: as state 4, and applies the load-step records (AdjustAISPosition_A/B). |
+| `$35EB` | `AisState15_MapLimpIn` | 19 | loop | Idle valve, state 15: MAP sensor failed. |
+| `$35FE` | `AisState4_ThrottleOpen` | 127 | loop | Idle valve, state 4: throttle open, a load step has been made and its delay is running. |
+| `$367D` | `AisState12_ThrottleOpen` | 158 | loop | Idle valve, state 12: throttle open, the normal state. |
 | `$371B` | `AIS_Init00DF` | 10 | loop | Loads the delay AisMapFollowDelay before the idle valve follows MAP during deceleration. |
 | `$3725` | `CalculateAisOpenThrottlePosition` | 140 | loop | Idle valve position with the throttle open: 3D table LC690 over speed and rpm, not below the coolant (LC64C) and throttle (LC663) values, plus alternator load (LC7A0), A/C (LC6AC) and run time (LC639). |
 | `$37B1` | `AisOpenThrottle_ScaleAndStore` | 45 | loop | Scales the open-throttle position with the altitude factor, limits it to AISHLM and stores it. |
@@ -307,14 +307,14 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | `$3858` | `AisLoadStep_FanOff_C778` | 4 | loop | AIS load step getter: fans switch off, throttle open (LC778). |
 | `$385C` | `AisLoadStep_FanOff_C777` | 4 | loop | AIS load step getter: fans switch off, throttle open (LC777). |
 | `$3860` | `AisLoadStep_FanDown_C776` | 4 | loop | AIS load step getter: fan goes from the high to the low stage, throttle open (LC776). |
-| `$3864` | `AisState5_ClosedThrottle` | 106 | loop | State 5, throttle closed: closed-loop idle speed control (CalculateAisPosition1), A/C compensation, decel fuel cut decision, load steps. |
-| `$38CE` | `AisState13_ClosedThrottle` | 201 | loop | State 13: as state 5, with the load-step records. |
-| `$3997` | `DecideToUseDecelFuelCut` | 72 | loop | Decides whether deceleration fuel cut-off is allowed. |
+| `$3864` | `AisState5_ClosedThrottle` | 106 | loop | Idle valve, state 5: throttle closed, a load step has been made and its delay is running. |
+| `$38CE` | `AisState13_ClosedThrottle` | 201 | loop | Idle valve, state 13: throttle closed, the normal state: idle speed control. |
+| `$3997` | `DecideToUseDecelFuelCut` | 72 | loop | Closed-throttle fuel cut: decision with hysteresis. |
 | `$39DF` | `CalculateAisPosition1` | 41 | loop | Reference MAP for closed-throttle control: the learned idle air value (IdleAirLearned / 4 + DANOM) times the crank period, plus the alternator load steps. |
 | `$3A08` | `IncDecAISACCompensationCounter` | 24 | loop | Counts in Counter_AISACCompensation how long the A/C load has been applied (one count per 32 loops). |
 | `$3A20` | `IdleAirLearning_ClosedThrottle` | 216 | loop | Idle air learning, warm engine at a stable idle: adapts the A/C step AISACCompensation with the compressor on, otherwise the learned idle air value IdleAirLearned from MAP, and moves both valve position counters step by step towards the calibrated position CALPOS. |
 | `$3AF8` | `AisZeroPositionGuard` | 33 | loop | Idle valve zero guard: with position and target both at zero, every 128 loops it calls the position 2 steps so that the valve is driven closed again. |
-| `$3B19` | `UpdateIdleRpmDelta` | 636 | loop | Once per cylinder event computes the engine speed change for the idle control: IdleRpmDelta_HB, scaled by the crank period, filtered into IdleRpmChangeFiltered_HB. |
+| `$3B19` | `UpdateIdleRpmDelta` | 636 | loop | Idle speed control, called once per pass by the closed-throttle states; calculates once per crank event group ($76 bit 1). |
 | `$3D95` | `MultiplyTempvar1ByA_Unsign_C` | 20 | loop | Multiplies A by the altitude factor and adds the result, limited to $FF (third copy of the same helper). |
 | `$3E22` | `AisLoadStep_PowerSteeringOn` | 4 | loop | AIS load step getter: power steering load on, throttle closed (LC77A). |
 | `$3E26` | `AisLoadStep_PowerSteeringOff` | 4 | loop | AIS load step getter: power steering load off, throttle closed (LC77B). |
@@ -328,9 +328,9 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | `$3E7C` | `AisLoadStep_FanDown_C770` | 4 | loop | AIS load step getter: fan goes from the high to the low stage, throttle closed (LC770). |
 | `$3E80` | `AisLoadStep_GearOn` | 24 | loop | AIS load step getter: gear engaged, table LC628 over coolant with altitude correction. |
 | `$3E98` | `AisLoadStep_GearOff` | 25 | loop | AIS load step getter: park or neutral, table LC619 over coolant as a negative value. |
-| `$3EB1` | `AisState6_SpeedControl` | 100 | loop | State 6, speed control active (BitFlags66 bit 6, set by ControlCruiseServo1_MM). |
+| `$3EB1` | `AisState6_SpeedControl` | 100 | loop | Idle valve, state 6: throttle closed while driving, delay of a load step running. |
 | `$3F15` | `Dead_3F15` | 1 | **never** | Lone RTS just before AisState14_SpeedControl; nothing references it (dead). |
-| `$3F16` | `AisState14_SpeedControl` | 170 | loop | State 14: as state 6, with the load-step records. |
+| `$3F16` | `AisState14_SpeedControl` | 170 | loop | Idle valve, state 14: throttle closed while driving, the normal state. |
 | `$3FC0` | `CalculateDecelMapReference` | 163 | loop | Reference MAP for deceleration with the throttle closed and the car moving: sum of the DACAL term, run time (LC7DE), coolant (LC7ED), A/C (LC7CB) and power steering (LC7DA), scaled by the crank period, plus rpm, coolant and altitude terms and the alternator load. |
 | `$4063` | `CalculateAisPosition2` | 103 | loop | Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the accessory loads, with rpm table LCBE8. |
 | `$40CA` | `AdjustAisToDecelMapReference` | 200 | loop | Deceleration: moves the idle valve so that MAP follows MAPReferenceValueAIS. |
@@ -376,7 +376,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$48E7` | `HandleO2Processing_MM` | 98 | loop | Narrow-band O2 feedback: open/closed loop decision and the rich/lean ramp controller. |
+| `$48E7` | `HandleO2Processing_MM` | 98 | loop | O2 control: open or closed loop, switching of the sensor, steps of the short-term trim. |
 | `$4949` | `O2_ValidSignal_OutsideMiddleRange` | 10 | loop | O2 sensor signal outside the middle range: closed loop starts, unless the ECU tests the sensor heater circuit at that moment (OutputBits2 bit 0). |
 | `$4953` | `O2_InvalidSignal_InMiddleRange` | 31 | loop | O2 sensor signal inside the middle range before closed loop: delays the start of closed loop with the limits O2TLMH and O2TLML and the time O2TIME. |
 | `$4972` | `O2_StopUsingFeedback` | 10 | loop | Open loop: clears the short-term trim and its ramp counter. |
@@ -392,7 +392,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | `$4C34` | `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` | 52 | loop | Limit check of the short-term trim for the case without overflow. |
 | `$4C68` | `DontUpdateO2FeedbackCount` | 1 | loop | Common return without a trim change. |
 | `$4C69` | `DetermineRampCellFromRPMandMAP` | 64 | loop | Selects the O2 ramp cell: 3 RPM bands x 3 MAP bands, or the idle cell. |
-| `$4CA9` | `AdaptiveMemory_UpdateCellIfRequired` | 226 | loop | Adaptive (learned) fuel correction: updates the current RPM/MAP cell (AutoCalCell0-12). |
+| `$4CA9` | `AdaptiveMemory_UpdateCellIfRequired` | 226 | loop | Learns the long-term fuel trim and publishes the cell in use as ValueFromAdaptiveMemory. |
 | `$4D8B` | `AdaptiveMemory_DetermineWhichCellApplies_MM` | 51 | loop | Selects the adaptive memory cell for the current operating point. |
 | `$4DBE` | `AdaptiveCell_SelectNotIdle` | 69 | loop | Selects the adaptive fuel cell when the engine is not at idle: MAP column (limits up to LC4E3 with hysteresis DLTMAP) and rpm row (R1 with DLTRPM). |
 | `$4E03` | `ClearO2SensorFeedbackCounterSigned_MM` | 57 | loop | Resets the closed-loop feedback counter in a defined condition. |
@@ -442,7 +442,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | `$535C` | `DRB_SetTimingMode` | 34 | scan | DRB command $21: parameter 0 ends and any other value starts the basic timing mode (BitFlags6B bit 5). |
 | `$537E` | `DRB_SendWordValue` | 45 | scan | DRB command $22: sends a 16-bit value, high byte then low byte: 1 engine speed, 2 injector pulse width, 3 target idle speed. |
 | `$53AB` | `DRB_ResetLearnedValues` | 129 | scan | DRB command $23, engine stopped only: 1 clears the fault codes, 2 clears the adaptive fuel cells and cylinder trims, 3 resets the idle valve position counter, 4 resets the lowest throttle value to MTHRMX, $0B clears the learned camshaft offset in EEPROM ($B61D). |
-| `$542C` | `EraseErrorCodes` | 184 | loop, scan, TOC1 | Clears all stored fault codes. |
+| `$542C` | `EraseErrorCodes` | 184 | loop, scan, TOC1 | Clears the fault memory: the eight list places, the fault flags $58-$5A, the key-on counters, freeze frame, trip and warm-up counters, results of the O2 tests and the bitmap $0135-$0148. |
 | `$54E4` | `DRB_OverrideOutput` | 53 | scan | DRB command with output override: parameter 1 selects the output (1 purge, 3 secondary air, 4 EGR), parameter 2 the state (0 normal, 1 on, 2 off). |
 | `$5519` | `DrbOverrideTimeout_MM` | 20 | E | Counts DrbOverrideTimer. After $AE steps without a new command the output override ends. |
 | `$552D` | `ActuatorTestMode_MM` | 34 | loop | Runs the DRB actuator test selected by ATMOffset (set by DRB command $13). |
@@ -575,14 +575,14 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$6D87` | `CalculatePartThrottleTransientFuel` | 48 | loop | Transient fuel: accelerator-pump style enrichment and deceleration lean-out. |
+| `$6D87` | `CalculatePartThrottleTransientFuel` | 48 | loop | Transient fuel for throttle, MAP and idle valve. |
 | `$6DB7` | `TransFuel_CalculateIncreasingMAPTransientFuel` | 33 | loop | Transient fuel, MAP rising: enrichment from the MAP change above MAPTRG times the coolant factor LC307. |
 | `$6DD8` | `TransFuel_CalculateDecreasingMAPTransientFuel` | 129 | loop | Transient fuel, MAP falling: lean-out factor for deceleration by coolant (LC328). |
 | `$6E59` | `TransFuel_IncludeTPSTransients` | 70 | loop | Transient fuel, throttle opening: adds the throttle change above POSTRG times the coolant factor LC2F5. |
 | `$6E9F` | `TransFuel_CalculateDecreasingTPSTransientFuel` | 57 | loop | Transient fuel, throttle closing: lean-out factor by coolant (LC316) with hysteresis. |
 | `$6ED8` | `TransFuel_ClearLeanOutFactor` | 1 | loop | Transient fuel: no throttle lean-out. |
 | `$6ED9` | `TransFuel_StoreLeanOutFactor` | 166 | loop | Transient fuel: combines the MAP and throttle lean-out factors, updates the throttle average, stores the pulse width and calculates the extra fuel for idle valve moves. |
-| `$6F7F` | `CalculateInjectorPulsewidthForStarting_MM` | 185 | loop | Cranking fuel: pulse width from coolant temperature, engine position pulses, RPM and baro. |
+| `$6F7F` | `CalculateInjectorPulsewidthForStarting_MM` | 185 | loop | Cranking fuel, main loop, only while the engine is not running. |
 | `$7038` | `ThrottleFlooredWhileStarting_UnloadFuel` | 20 | loop | Clear flood: full throttle while cranking gives no fuel. |
 
 ### <a id="m704c"></a>Fuel cut-off: rev, speed, overboost and limp-mode limiters
@@ -591,7 +591,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$704C` | `ControlEngineCutout_MM` | 29 | loop | Fuel cut-off decisions: rev limiter, speed limiter, overboost/MAP and limp-mode limits. |
+| `$704C` | `ControlEngineCutout_MM` | 29 | loop | Decides whether fuel is cut: rev limit, speed limit, closed-throttle cut, deceleration cut, high MAP. |
 | `$7069` | `Cutout_SpeedIsBelow128Mph` | 41 | loop | Fuel cut: overboost, engine speed and vehicle speed limits. |
 | `$7092` | `ShutOffEngineForThisRotation` | 10 | loop | Fuel cut: cuts the fuel for this pass. |
 | `$709C` | `Cutout_BeginOverboostTimerCountdown` | 26 | loop | Overboost: MAP below barometric pressure plus MPSHFT, reloads the delay TRNTIM. |
@@ -612,11 +612,11 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$72F8` | `CalculatePartThrottleEnrichmentAndLatency_MM` | 326 | loop | Throttle enrichment factor (part throttle / WOT) and injector latency. |
+| `$72F8` | `CalculatePartThrottleEnrichmentAndLatency_MM` | 326 | loop | Throttle enrichment, injector dead time and injection timing code. |
 | `$743E` | `PTESaveFractionToThrottleFactor` | 1 | loop | Part throttle enrichment: takes B as the enrichment factor. |
 | `$743F` | `PTEStoreThorttleFactor` | 11 | loop | Stores the enrichment factor and clears a lean short-term trim while it is active. |
 | `$744A` | `PTELookupLatency` | 595 | loop | Injector dead time from battery voltage (LBEA5). |
-| `$76A1` | `CalculateSumOfAllFuelModifiers_MM` | 401 | loop | Product of all slow fuel corrections, stored in SumOfFuelModifiers. |
+| `$76A1` | `CalculateSumOfAllFuelModifiers_MM` | 401 | loop | Product of all slow fuel corrections, stored in SumOfFuelModifiers; factors are 1 + n/256 unless noted. |
 | `$7832` | `AllowForHeatSoakAfterStall` | 9 | loop | Raises the effective coolant temperature after a short stall (RUNTMP vs time stopped, limited by RUNLMT). |
 | `$783B` | `ColdStartTempCompensation` | 18 | loop | Adds a table value (LBE8A over A) to the coolant temperature, limited to RUNLMT. |
 | `$784D` | `DealWithSpecialIdle_SetBasicTiming_MM` | 35 | loop | Open-loop enrichment for the DRB set-up modes at closed throttle. |
@@ -630,25 +630,25 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$78EC` | `Isr_PAI_CamPhase` | 106 | PAI | Pulse accumulator input (PA7) edge interrupt: cam sensor edge, used for cylinder identification. |
+| `$78EC` | `Isr_PAI_CamPhase` | 106 | PAI | Camshaft edge (PA7, pulse accumulator input, both edges): fixes the position in the 720 degree cycle. |
 | `$7956` | `Isr_PAOV` | 15 | PAOV | Pulse accumulator overflow interrupt: counts overflows in $047B. |
 | `$7965` | `Isr_TIC3` | 24 | TIC3 | Input capture 3 interrupt: restarts the timer-overflow count ($0478) used to measure long periods. |
 | `$797D` | `Isr_TOF` | 17 | TOF | Timer overflow interrupt: increments the overflow counter $0478 used with input capture 3. |
-| `$798E` | `Isr_TIC1_CrankEvent` | 314 | TIC1 | Input capture 1 (PA2) interrupt: crank sensor edge - the main engine position event. |
-| `$7AC8` | `CrankInterrupt_FallingEdge` | 178 | TIC1 | Crank event handler, falling edge: period bookkeeping, rev limit, MAP checks, spark scatter, injector hand-off. |
-| `$7B7A` | `ScheduleIgnitionCoils` | 569 | TIC1 | Arms the coil timers: writes TOC3/TOC5, sets the TCTL1 pin actions, enables OC3I/OC5I in TMSK1 and uses CFORC to force a pin state. |
-| `$7DD3` | `CrankInterrupt_HandleCamSensorRisingEdgeA` | 646 | TIC1 | Crank event handler for event phase 1 (49 degree BTDC slot, probable): injector scheduling for the next cylinder group. |
+| `$798E` | `Isr_TIC1_CrankEvent` | 314 | TIC1 | Crankshaft edge (PA2, input capture 1, rising edge at the end of a slot): the main event of the program. |
+| `$7AC8` | `CrankInterrupt_FallingEdge` | 178 | TIC1 | Crank event phase 0, 69 degrees BTDC: start of a cylinder group. |
+| `$7B7A` | `ScheduleIgnitionCoils` | 569 | TIC1 | Sets the coil timers for the coming spark (phase 0). |
+| `$7DD3` | `CrankInterrupt_HandleCamSensorRisingEdgeA` | 646 | TIC1 | Crank event phase 1, 49 degrees BTDC: corrects the spark time and starts injections. |
 | `$8059` | `CheckCamCrankAlignment_SM` | 464 | C | Compares the camshaft sensor with the crankshaft: measures the angle of the cam edge, learns the offset in EEPROM ($B61D) and reports P1390 (timing belt skipped), P1391, P0340 or P0335. |
-| `$8275` | `CrankInterrupt_HandleCamSensorRisingEdgeB` | 96 | TIC1 | Crank event handler for event phase 2 (29 degree BTDC slot, probable): injector scheduling, adaptive retard index and running-time counters. |
+| `$8275` | `CrankInterrupt_HandleCamSensorRisingEdgeB` | 96 | TIC1 | Crank event phase 2, 29 degrees BTDC: last correction of the spark time, start-to-run decision, injections. |
 | `$82D5` | `CrankFuel_ToCommonEnd` | 271 | **never** | Crank interrupt, coil part: the engine turns too slowly for scheduling, jumps to the common end. |
-| `$83E4` | `CrankInterrupt_CalculateFuel` | 274 | TIC1 | Crank event handler for event phase 3 (9 degree BTDC slot, probable): the main crank-synchronous calculation. |
-| `$84F6` | `CrankMapRpmUpdate` | 1072 | TIC1 | Crank-synchronous update: converts the MAP sample to MapValue and computes engine RPM from the period between edges. |
-| `$8926` | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` | 367 | TIC1 | Shared knock-retard accumulator update in the crank interrupt (phase 3). |
+| `$83E4` | `CrankInterrupt_CalculateFuel` | 274 | TIC1 | Crank event phase 3, 9 degrees BTDC: speed, MAP, knock and the new pulse width; the longest part of the crank work. |
+| `$84F6` | `CrankMapRpmUpdate` | 1072 | TIC1 | New MapValue and EngineRpm. |
+| `$8926` | `CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT` | 367 | TIC1 | Adds knock retard (crank phase 3). |
 | `$8A95` | `CalculateInjectorPulsewidthForEngineRunning` | 160 | TIC1 | Running fuel: base injector pulse width from MAP and RPM, then all multiplicative corrections. |
 | `$8B35` | `LOAD_MAX_INJ_PULSEWIDTH` | 3 | TIC1 | Limits the injector pulse width to the maximum. |
 | `$8B38` | `HandleTransitionFromStartToRun` | 16 | TIC1 | Blends cranking fuel into running fuel after the engine starts. |
 | `$8B48` | `TransitionFromStartToRunComplete` | 5 | TIC1 | End of the change from starting fuel to running fuel. |
-| `$8B4D` | `IncludeInjectorLatency` | 439 | TIC1 | Final injector pulse width: fuel-pressure factor, injector latency, per-cylinder masks, hand-off to the injector driver. |
+| `$8B4D` | `IncludeInjectorLatency` | 439 | TIC1 | Finishes the pulse width and starts the injections of phase 3. |
 | `$8D0A` | `NextCylinderMask` | 21 | TIC1 | Points X at the injector clear mask for cylinder number B (1-4) in InjCylinderClearMasks. |
 | `$8D1F` | `CylinderCutPattern` | 96 | TIC1 | Fuel return after a cut: gives the cylinder pattern (table LC55F) from the rpm error and FuelReturnEvents, so that the cylinders come back one after another. |
 
@@ -674,7 +674,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
 | `$8DEB` | `ResetInterrupt` | 341 | loop | Power-on / reset entry point. |
-| `$8F58` | `StoreMAPVoltsAndCalcMAPValue` | 808 | loop | MAP sensor sampling (synchronised with engine position) and conversion. |
+| `$8F58` | `StoreMAPVoltsAndCalcMAPValue` | 808 | loop | Start-up: puts the first MAP reading into all MAP variables and sets the barometric pressure. |
 
 ### <a id="m9280"></a>Main program loop, sub-loops and O2 heater / response monitors
 
@@ -706,7 +706,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 |---|---|---|---|---|
 | `$9BAB` | `VerifyOperationOfDownstreamO2Sensor_MM` | 191 | **never** | Downstream O2 sensor check (fault code 21, the ErrBytes_CODE21_f descriptor). |
 | `$9C6A` | `ControlPurgeSolenoid_MM` | 766 | **never** | Canister purge duty: on/off times for the companion chip register frame $58. |
-| `$9F68` | `DetermineIndividualInjectorTrims_MM` | 38 | **never** | Individual cylinder fuel trims (CL1PTR..CLTRP4). |
+| `$9F68` | `DetermineIndividualInjectorTrims_MM` | 38 | **never** | Checks the learned fuel trims of cylinders 2, 1 and 3 against the long-term trim. |
 | `$9F8E` | `FindCyl1Trim` | 37 | **never** | Cylinder trim 1: compares the learned trim with its cell and sets the limit flag. |
 | `$9FB3` | `FindCyl3Trim` | 40 | **never** | Cylinder trim 3: compares the learned trim with its cell and sets the limit flag. |
 | `$9FDB` | `IncludeCylTrimWithAdaptiveCells` | 245 | loop | Key-on: combines the cylinder trims with the adaptive cells, limits the cells, and prepares the trim ramp for a cold engine (CylTrimRampA/B, LC4F6-LC4F8). |
@@ -725,7 +725,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$A677` | `ControlPTU_MM` | 14 | loop | Torque converter lock-up (part-throttle unlock, PTU) control for automatic transmissions. |
+| `$A677` | `ControlPTU_MM` | 14 | loop | Lock-up clutch of the torque converter, automatic without transmission controller (CONFIG bit 5, CONFIG2 bit 5 clear). |
 | `$A685` | `PTU_Main` | 17 | loop | Torque converter lock-up: remembers MAP for the change check. |
 | `$A696` | `PTU_CheckThrottleForLock` | 44 | loop | Lock-up: needs an open throttle, warm engine, gear engaged and a minimum speed. |
 | `$A6C2` | `PTU_CheckMAPThresholdsForLock` | 41 | loop | Lock-up: a fast MAP drop or rise releases the clutch. |
@@ -740,7 +740,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
 | `$A74B` | `CalculateSparkAdvance_MM` | 97 | loop | Spark advance calculation (main loop). |
-| `$A7AC` | `CalculateIdleAdvance` | 192 | loop | Closed-throttle (idle) spark advance. |
+| `$A7AC` | `CalculateIdleAdvance` | 192 | loop | Spark with a closed throttle. |
 | `$A86C` | `STORE_SPARK_ADV` | 4 | loop | Stores the idle spark advance. |
 | `$A870` | `SparkAdvance_BadO2` | 46 | loop | Idle spark: no correction from the O2 trim. |
 | `$A89E` | `ClearKnockVoltsAvgCounter` | 42 | loop | No spark correction from the engine speed change. |
@@ -762,13 +762,13 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$AC21` | `Interrupt_DwellTimerA` | 78 | TOC3 | Output compare 3 (PA5) interrupt: ignition coil channel A. |
-| `$AC6F` | `Interrupt_DwellTimerB` | 78 | TOC5 | Output compare 5 (PA3) interrupt: ignition coil channel B (see Interrupt_DwellTimerA). |
+| `$AC21` | `Interrupt_DwellTimerA` | 78 | TOC3 | Output compare 3, coil of cylinders 2 and 3 (PA5): after the dwell has started, sets the time of the spark. |
+| `$AC6F` | `Interrupt_DwellTimerB` | 78 | TOC5 | Output compare 5, coil of cylinders 1 and 4 (PA3). |
 | `$ACBD` | `CoilDwellDecay_SM` | 28 | F | Lets the dwell time of one coil fall by 2 counts per pass, alternating between CoilDwellTime_A and CoilDwellTime_B. |
-| `$ACD9` | `CalculateKnockRetard_MM` | 166 | loop | Knock detection: compares the knock sample with the background average (main loop). |
-| `$AD7F` | `CalculateAverageKnockVolts_SM` | 145 | C | Running average of the knock sensor background level (window: KNAMAP, KNARPM, KNACLT ...). |
+| `$ACD9` | `CalculateKnockRetard_MM` | 166 | loop | Knock: limit, threshold, return and learning (main loop). |
+| `$AD7F` | `CalculateAverageKnockVolts_SM` | 145 | C | Average of the knock signal in quiet running, the reference for the knock threshold. |
 | `$AE10` | `DecrementAdaptiveRetardFactor` | 13 | loop | AdaptiveRetardIndex -= ARSUBC, not below zero (the adaptive knock retard decays). |
-| `$AE1D` | `Isr_TOC4_KnockSample` | 34 | TOC4 | Output compare 4 interrupt: samples the knock sensor at the end of the knock window. |
+| `$AE1D` | `Isr_TOC4_KnockSample` | 34 | TOC4 | End of the knock window: one A/D conversion of AN3 into KnockVolts, zero with a stopped engine; closes the window gate $0403 bit 3. |
 | `$AE3F` | `MonitorMisfire` | 364 | **never** | OBD-II monitor. Misfire (P0300-P0304). |
 | `$AFAB` | `LookupValueFor0476_SM` | 69 | C | Threshold MisfireRpmDropLimit for the per-event RPM and MAP change checks in CrankMapRpmUpdate. |
 | `$AFF0` | `ReadVssPin` | 10 | TIC2 | Reads the vehicle speed sensor pin and compares it with the selected edge. |
@@ -829,7 +829,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$E4F7` | `CheckThrottleRoutine_MM` | 53 | loop | Throttle position processing: minimum-throttle learning (MINTHR), idle / WOT detection, TPS faults. |
+| `$E4F7` | `CheckThrottleRoutine_MM` | 53 | loop | Throttle: sensor check, relative opening, full throttle, learning of the closed value. |
 | `$E52C` | `CheckThrottle_BadTpsSignal` | 16 | loop | Throttle sensor out of range: reports code 24 (high or low). |
 | `$E53C` | `CheckThrottle_ErrorAlreadyFlagged` | 68 | loop | Throttle sensor failed: substitute value from MAP and barometric pressure. |
 | `$E580` | `CheckThrottle_AtFullThrottle` | 167 | loop | Wide open throttle flag. Then the lowest throttle value of the session is set at start and slowly corrected. |
@@ -864,7 +864,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | `$ECD7` | `ObdSimilarConditions` | 46 | **never** | OBD-II "similar conditions" test against the record at X: sets bit 6 of X+2 if MAP is within $18 and RPM within $0C of the stored values and the closed-loop state matches. |
 | `$ED05` | `ObdSaveConditions` | 22 | **never** | Stores the current RPM, MAP and closed-loop state in the similar-conditions record at X. |
 | `$ED1B` | `ClearXtoXPlus3` | 8 | D | Clears three bytes of a similar-conditions record. |
-| `$ED24` | `ObdMisfireMilLogic` | 137 | **never** | MIL handling for misfire: sets ObdStatusFlags bit 3 (blink) while a catalyst-damaging misfire is present, and turns the MIL off after enough good trips. [inferred] |
+| `$ED24` | `ObdMisfireMilLogic` | 137 | **never** | Flashing of the MIL for a misfire that damages the catalyst, and switching the MIL off after good trips. |
 | `$EDAD` | `ObdWarmupCycleCheck` | 35 | **never** | Counts an OBD-II warm-up cycle once per trip: coolant at least $C7 and at least $16 above StartCoolantTemp. |
 | `$EDD0` | `ObdAutoClearCodes` | 68 | **never** | After 40 warm-up cycles without the MIL, erases the codes, the confirmed bits of all monitors, the fault list $001B-$0022 and the bitmap $0135-$0148. |
 | `$EE14` | `ObdUpdateReadiness` | 165 | **never** | Maintains ObdMonitorsComplete ($0100) in J1979 PID $01 byte D order: a bit is cleared when its monitor has completed. |
@@ -906,7 +906,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | `$FB10` | `GetControlFeedback_DetermineIfShutdownRequired_MM` | 182 | loop | Key-off shutdown sequence. |
 | `$FBC6` | `Dead_FBC6` | 15 | **never** | JMP back into the serial wait loop; nothing references it (dead). |
 | `$FBD5` | `ResetCOPTimer` | 29 | loop, B, C, D, E, F, G, H, TIC1 | Kicks both watchdogs. |
-| `$FBF2` | `Lookup5ByteTable` | 8 | **never** | 2D lookup for tables with 5-byte records (16-bit outputs). |
+| `$FBF2` | `Lookup5ByteTable` | 8 | **never** | Curve with 16-bit results: records of 5 bytes (x, y high, y low, slope high, slope low). |
 | `$FBFA` | `Lookup5ByteTable_Enter` | 20 | **never** | Second entry of Lookup5ByteTable. Not reached in B4CC. |
 | `$FC0E` | `ScaleYbyD_resultD` | 45 | loop, TIC1 | D = Y x D / 256 (16 x 16 bit fractional multiply), saturating at $FFFF. |
 | `$FC3B` | `FilterTPSbyB` | 46 | **never** | First order filter for a 16-bit value at X with weight B. |
@@ -917,7 +917,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 
 | Address | Routine | Bytes | Runs in | What it does |
 |---|---|---|---|---|
-| `$FC69` | `CalculateVariableRevLimit_MM` | 44 | **never** | Variable rev limiter (rev limit that depends on vehicle speed / TPS / MAP state). |
+| `$FC69` | `CalculateVariableRevLimit_MM` | 44 | **never** | Variable rev limit. |
 | `$FC95` | `JumpTo_VarRevLimit_Return` | 3 | **never** | Variable engine speed limit: no change. |
 | `$FC98` | `JumpTo_VarRevLimitOnNow` | 6 | **never** | Variable engine speed limit: throttle sensor failed, use the fixed limits. |
 | `$FC9E` | `TPSandMAP_OK` | 41 | **never** | Variable engine speed limit: chooses the base limit from MAP and throttle. |
@@ -979,7 +979,7 @@ long as the feature is not wanted back ([free space](free_space.md)).
 | `$9881` | 810 | `MonitorO2Response` | OBD-II monitor. Upstream O2 response (P0133). |
 | `$9BAB` | 191 | `VerifyOperationOfDownstreamO2Sensor_MM` | Downstream O2 sensor check (fault code 21, the ErrBytes_CODE21_f descriptor). |
 | `$9C6A` | 766 | `ControlPurgeSolenoid_MM` | Canister purge duty: on/off times for the companion chip register frame $58. |
-| `$9F68` | 38 | `DetermineIndividualInjectorTrims_MM` | Individual cylinder fuel trims (CL1PTR..CLTRP4). |
+| `$9F68` | 38 | `DetermineIndividualInjectorTrims_MM` | Checks the learned fuel trims of cylinders 2, 1 and 3 against the long-term trim. |
 | `$9F8E` | 37 | `FindCyl1Trim` | Cylinder trim 1: compares the learned trim with its cell and sets the limit flag. |
 | `$9FB3` | 40 | `FindCyl3Trim` | Cylinder trim 3: compares the learned trim with its cell and sets the limit flag. |
 | `$A0DB` | 61 | `CalculatePurgeFlowFactors` | Purge: air flow index from pulse width and rpm (PurgeAirFlow), base duty from LC8F4 and a vacuum factor from LC907. |
@@ -1001,17 +1001,17 @@ long as the feature is not wanted back ([free space](free_space.md)).
 | `$ECBC` | 27 | `EraseErorrCodes` | Clears the stored codes and the freeze frame. |
 | `$ECD7` | 46 | `ObdSimilarConditions` | OBD-II "similar conditions" test against the record at X: sets bit 6 of X+2 if MAP is within $18 and RPM within $0C of the stored values and the closed-loop state matches. |
 | `$ED05` | 22 | `ObdSaveConditions` | Stores the current RPM, MAP and closed-loop state in the similar-conditions record at X. |
-| `$ED24` | 137 | `ObdMisfireMilLogic` | MIL handling for misfire: sets ObdStatusFlags bit 3 (blink) while a catalyst-damaging misfire is present, and turns the MIL off after enough good trips. [inferred] |
+| `$ED24` | 137 | `ObdMisfireMilLogic` | Flashing of the MIL for a misfire that damages the catalyst, and switching the MIL off after good trips. |
 | `$EDAD` | 35 | `ObdWarmupCycleCheck` | Counts an OBD-II warm-up cycle once per trip: coolant at least $C7 and at least $16 above StartCoolantTemp. |
 | `$EDD0` | 68 | `ObdAutoClearCodes` | After 40 warm-up cycles without the MIL, erases the codes, the confirmed bits of all monitors, the fault list $001B-$0022 and the bitmap $0135-$0148. |
 | `$EE14` | 165 | `ObdUpdateReadiness` | Maintains ObdMonitorsComplete ($0100) in J1979 PID $01 byte D order: a bit is cleared when its monitor has completed. |
 | `$EEB9` | 26 | `ObdTestTripResult` | OBD-II: carry set when the monitor of the record in Y has finished with the result that the lamp logic needs. |
 | `$EED3` | 215 | `ObdTripEndLogic` | End-of-trip logic: once the engine has run long enough ($2C) and the O2 response and secondary air monitors are no longer enabled, marks the trip complete (ObdStatusFlags bit 6). |
 | `$EFD1` | 45 | `ObdEvalBitFlags69` | Sets or clears BitFlags69 bit 5 from three condition lists at $EFAA, $EFBB and $EFCC (EvalConditionList). |
-| `$FBF2` | 8 | `Lookup5ByteTable` | 2D lookup for tables with 5-byte records (16-bit outputs). |
+| `$FBF2` | 8 | `Lookup5ByteTable` | Curve with 16-bit results: records of 5 bytes (x, y high, y low, slope high, slope low). |
 | `$FBFA` | 20 | `Lookup5ByteTable_Enter` | Second entry of Lookup5ByteTable. Not reached in B4CC. |
 | `$FC3B` | 46 | `FilterTPSbyB` | First order filter for a 16-bit value at X with weight B. |
-| `$FC69` | 44 | `CalculateVariableRevLimit_MM` | Variable rev limiter (rev limit that depends on vehicle speed / TPS / MAP state). |
+| `$FC69` | 44 | `CalculateVariableRevLimit_MM` | Variable rev limit. |
 | `$FC9E` | 41 | `TPSandMAP_OK` | Variable engine speed limit: chooses the base limit from MAP and throttle. |
 | `$FCC7` | 189 | `StoreVariableRevLimit` | Variable engine speed limit: MAP limit from rpm and throttle with coolant, alternator, A/C and power steering terms. |
 | `$FD84` | 17 | `TurnOffVariableRevLimit` | Variable engine speed limit ends, counters cleared. |

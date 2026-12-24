@@ -9,6 +9,7 @@
   `a13e7e728a3dd5a9ba468bf479119e0bc23e70fd`, which the mirror no longer serves (SHA-256 and
   provenance in [VASM_ARCHIVES.md](../../tools/third-party/VASM_ARCHIVES.md)).
 - To regenerate the source (optional): `pip install capstone` and the ROM dumps (see `roms/README.md`).
+- For the simulator (optional): a C compiler (`gcc` or `clang`), see [emulator/README.md](../../emulator/README.md).
 
 ## Building vasm
 
@@ -68,34 +69,55 @@ The files in `src/` are generated, and committed so that anyone can read and bui
 extra tools. They are produced from two inputs:
 
 1. A ROM dump of each variant (not included in the repository).
-2. The annotation database in `annotations/`:
-   - `rom_labels.json`, `ram_symbols.json` - names of code, data and RAM locations;
-   - `tables.json` - calibration table definitions (name, type, axes, description);
-   - `code_seeds.json` - extra code entry points that static analysis cannot find by itself;
-   - `pointer_words.json` - data words that are pointers and should be printed as labels;
-   - `modules.json` - how the address space is split into source files;
-   - `routines.md` - routine names and descriptions (hand-written);
-   - `comments.txt` - per-instruction comments, one per line: `ADDR  text`.
+2. The annotation database in `annotations/`. All addresses are those of B4CC:
+
+| File | Contents | Goes to |
+|---|---|---|
+| `routines.md` | names and descriptions of the routines, written by hand | headers in `src/`, code map |
+| `rom_labels.json`, `ram_symbols.json` | names of code, data and RAM locations | everywhere |
+| `cal_items.json` | every calibration item: English and Russian text, unit, input variable `x`, unit of the result `y` | calibration reference, comments |
+| `ram_desc.json`, `ram_bits.json` | every RAM and I/O address: meaning, scale, meaning of the bits | RAM map, comments |
+| `tables.json` | name, type and axes of the tables from the MP Tune files | layout of `src/cal/` |
+| `code_seeds.json`, `indirect.json`, `pointer_words.json` | entry points that static analysis cannot find, targets of indirect jumps, data words that are pointers | disassembly, code map |
+| `modules.json` | split of the address space into source files | `src/code/` |
+| `isr_races.json` | verdicts for the candidates of `tools/isr_races.py` | [isr_races.md](isr_races.md) |
+| `variants.json` | the images of the base with their hashes | build |
+| `comments.txt` (optional) | comments for single instructions, `ADDR  text` | `src/` |
+| `bases/<base>/` | address map to another code base, notes for its own code | `src_b559/` and the others |
 
 `tools/gen_source.py` disassembles the code by recursive descent: it starts from the interrupt vectors
 and the code seeds and follows every branch and call. It then prints every byte as either an
 instruction or data, with labels, routine headers and automatic comments: the meaning of a hardware
 register or calibration table, and a one-line summary of the called routine.
 
-Recommended workflow:
+Never edit `src*/` by hand: the next regeneration overwrites it.
+
+## Workflow
 
 ```sh
-# edit annotations/routines.md (for example, describe a routine)
-python tools/gen_source.py --roms roms
-python tools/gen_cal_docs.py --roms roms
-python tools/gen_fault_docs.py --roms roms
-python tools/gen_ram_docs.py --roms roms
-python tools/build.py           # must still say OK for every variant
+# 1. change annotations/ (for example describe a routine in routines.md or an item in cal_items.json)
+# 2. generate the sources of all bases and all generated pages, build the 17 images, check the links
+python tools/regenerate.py
+# 3. the same, and check that the FCC Enhanced builds did not change: they patch the generated source by text
+python tools/regenerate.py --enhanced
+# 4. only after changes of the simulator or of the checks (about 10 minutes on two cores)
+python emulator/test_stock.py --docs
 ```
 
-Never edit `src/` by hand while the annotations are still being developed: the next regeneration
-would overwrite the edit. Later, for the modified "Enhanced Edition", the source will be forked and
-maintained by hand.
+`regenerate.py` runs `gen_source.py` for each base, then `gen_cal_docs.py`, `gen_fault_docs.py`, `gen_ram_docs.py`, `gen_code_map.py` and `isr_races.py --docs`. Each of them can also be started alone.
+It needs all 17 ROM dumps in `roms/`. The expected hashes of the Enhanced builds are in `enhanced/build_hashes.json`; after an intended change of `enhanced/` they are stored with `--enhanced --accept`.
+
+| Generated, do not edit | From |
+|---|---|
+| `src/`, `src_b559/`, `src_b4f3/`, `src_b4c2/` | `gen_source.py` |
+| `calibration_tables.md`, `calibration_variants.md` | `gen_cal_docs.py`, `cal_units.py` (scales) |
+| `ram_map.md` | `gen_ram_docs.py` |
+| `fault_codes.md` | `gen_fault_docs.py` |
+| `code_map.md` | `gen_code_map.py` |
+| `isr_races.md` | `isr_races.py --docs` |
+| `emulation_results.md` | `emulator/test_stock.py --docs` |
+
+Everything else in `docs/` is written by hand, always in both languages.
 
 ## Other code bases
 
@@ -120,10 +142,10 @@ operands masked first, then compared after translation) and derives the calibrat
 pairs of calibration addresses that matching instructions use:
 
 ```sh
-python tools/port_base.py --base B559 --ref roms/5269718.bin --img roms_b559/4874154.bin \
-    --cal-img roms_b559/4874164.bin \
+python tools/port_base.py --base B559 --ref roms/5269718.bin --img roms/4874154.bin \
+    --cal-img 4874164.bin \
     --code-ref 1200:B4CD,E229:FFD6 --code-img 1200:B55A,E229:FFD6
-python tools/gen_source.py --roms roms_b559 --base B559
+python tools/gen_source.py --roms roms --base B559
 python tools/build.py --base B559
 ```
 

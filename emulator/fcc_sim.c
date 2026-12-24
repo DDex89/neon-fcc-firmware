@@ -237,19 +237,23 @@ void wr8(u16 a, u8 v) {
 
 /* ---------------------------------------------------------------- engine */
 /* Crank signal at the CPU pins: low during a slot, rising edge at its end. Rising edges at 69, 49, 29 and 9 degrees before
- * every TDC; the slot before the first edge is 60 degrees wide for every second cylinder, otherwise SLOT degrees. */
+ * every TDC; the slot before the first edge is 60 degrees wide for every second cylinder, otherwise SLOT degrees.
+ * The edge after a wide slot comes 1.13 degrees early: the firmware calculates the speed of these groups with 61.13 instead of
+ * 60 degrees ($CB90/$CB92 against $CB94/$CB96). */
 #define SLOT 5.0
+#define EARLY 1.13
+static double in_crankinv, in_caminv;     /* 1: the input circuit inverts the signal */
 static int crank_level(double a) {
     double t = fmod(a, 180); int g = (int)(a / 180);
     static const double e[4] = {111, 131, 151, 171};
-    for (int k = 0; k < 4; k++) { double w = (k == 0 && (g & 1)) ? 60 : SLOT; if (t >= e[k] - w && t < e[k]) return 0; }
-    return 1; }
+    for (int k = 0; k < 4; k++) { int wide = k == 0 && (g & 1); double w = wide ? 60 : SLOT, x = wide ? e[k] - EARLY : e[k]; if (t >= x - w && t < x) return in_crankinv > 0.5; }
+    return in_crankinv < 0.5; }
 /* Camshaft windows of 210, 150, 150 and 210 crank degrees */
-static int cam_level(double a) { if (in_fault_cam > 0.5) return 0; return (a >= 260 && a < 410) || a >= 560 || a < 50; }
+static int cam_level(double a) { if (in_fault_cam > 0.5) return 0; return ((a >= 260 && a < 410) || a >= 560 || a < 50) ^ (in_caminv > 0.5); }
 static double edges[40]; static int n_edges;
 static int cmpd(const void *a, const void *b) { double x = *(double *)a, y = *(double *)b; return x < y ? -1 : x > y; }
 static void make_edges(void) {
-    for (int g = 0; g < 4; g++) for (int k = 0; k < 4; k++) { double e = g * 180 + 111 + 20 * k, w = (k == 0 && (g & 1)) ? 60 : SLOT; edges[n_edges++] = e - w; edges[n_edges++] = e; }
+    for (int g = 0; g < 4; g++) for (int k = 0; k < 4; k++) { int wide = k == 0 && (g & 1); double e = g * 180 + 111 + 20 * k - (wide ? EARLY : 0), w = wide ? 60 : SLOT; edges[n_edges++] = e - w; edges[n_edges++] = e; }
     double c[4] = {50, 260, 410, 560}; for (int k = 0; k < 4; k++) edges[n_edges++] = c[k] + 0.01;
     qsort(edges, (size_t)n_edges, sizeof *edges, cmpd); }
 
@@ -398,7 +402,7 @@ typedef struct { double t; char k[24]; double v; char s[500]; } Step;
 static Step *steps; static int n_steps;
 typedef struct { const char *n; double *p; } Var;
 static const Var vars[] = { {"key", &in_key}, {"starter", &in_starter}, {"tps", &in_tps}, {"gear", &in_gear}, {"clutch", &in_clutch}, {"ac", &in_ac}, {"ambient", &in_amb}, {"baro", &in_baro},
-    {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
+    {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
     {"coolant", &ect}, {"coilms", &coil_sat_ms}, {"injgain", &inj_gain}, {"map", &map_kpa}, {0, 0} };
 
 int main(int argc, char **argv) {

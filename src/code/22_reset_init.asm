@@ -118,7 +118,7 @@ L8E7B:
         stab    <CurrentAisPosition
         ldaa    #$80
         staa    <IdleAirLearned
-        jsr     >EraseErrorCodes                     ; Clears all stored fault codes.
+        jsr     >EraseErrorCodes                     ; Clears the fault memory: the eight list places, the fault flags $58-$5A, the key-on counte
         ldaa    >KNADF2_DefaultKnockVoltsAverage2    ; KNADF2: Start value of the average knock voltage
         clrb
         std     <AverageKnockVolts
@@ -191,7 +191,12 @@ L8F1D:
 ;---------------------------------------------------------------------------------------------------
 ; StoreMAPVoltsAndCalcMAPValue  ($8F58)
 ;
-; MAP sensor sampling (synchronised with engine position) and conversion. [from name]
+; Start-up: puts the first MAP reading into all MAP variables and sets the barometric pressure.
+; [reviewed]
+;
+; A = A/D value. BaroPressure takes the present MAP if it was zero (cold RAM), otherwise the
+; default BARDFT. Then it starts the A/D scan of AN4-AN7, sets SCI to 7812.5 baud and chooses the
+; pull-up ranges of the two temperature sensors from their first reading (below $40: hot range).
 ;---------------------------------------------------------------------------------------------------
 StoreMAPVoltsAndCalcMAPValue:
         staa    <MapVolts

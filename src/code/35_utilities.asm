@@ -622,7 +622,12 @@ LFBDF:
 ;---------------------------------------------------------------------------------------------------
 ; Lookup5ByteTable  ($FBF2)
 ;
-; 2D lookup for tables with 5-byte records (16-bit outputs). [from name]
+; Curve with 16-bit results: records of 5 bytes (x, y high, y low, slope high, slope low).
+; [reviewed]
+;
+; In: A = x, X = first record. Below the first x its y is returned, else D = y + (A - x) x slope /
+; 256. There is no count, so the last x of a table must be $FF. Second entry
+; Lookup5ByteTable_Enter.
 ;---------------------------------------------------------------------------------------------------
 Lookup5ByteTable:
         ldab    #$05

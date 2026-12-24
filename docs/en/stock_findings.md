@@ -13,9 +13,9 @@ sequence was executed on both sides, **[car]** seen on hardware. Nothing on this
 |---|---|---|---|---|
 | 1 | Knock retard is switched off by the calibration | 5269718, 5007033 | No protection against knock | high, one byte |
 | 2 | The processor is full: at 6000 rpm the main loop runs 3 to 4 times slower than intended | all | Slow corrections come late, all times counted in passes stretch | high for every extension |
-| 3 | A crank edge can be lost above 5,500 rpm | all | One spark and two injections missing, sometimes code 11 / P1391 | high |
+| 3 | A crank edge can be lost above 5,800 rpm | all | One spark and two injections missing, sometimes code 11 / P1391 | high |
 | 4 | Two lost updates between main program and interrupts | all | A step of knock retard, a delay after the start | medium, repairs exist in C4 |
-| 5 | Engine speed reads 0.9 % high | all | The limiter cuts about 70 rpm early | low |
+| 5 | One tooth of the crank wheel is 1.1° off, and the firmware knows it | all | None in the car; matters for every simulator of the crank signal | for the bench |
 | 6 | Scan tool command `$14 $4B` crashes the program | all | Restart of the controller within milliseconds | low, simple |
 | 7 | A wrong bit in CCD message `$A4` | all | Depends on a fuel memory cell | low |
 | 8 | A start within 0.7 s after the battery was connected stalls | all | Engine dies once | low |
@@ -40,15 +40,15 @@ The main loop is meant to run every 10.75 ms. The interrupt handlers for cranksh
 
 | rpm | In interrupts | Mean pass of the main loop | Longest pass |
 |---|---|---|---|
-| 900 | 32 % | 11.5 ms | 15 ms |
-| 2000 | 41 % | 13.7 ms | 18 ms |
-| 3000 | 51 % | 16.1 ms | 20 ms |
-| 4000 | 59 % | 19.0 ms | 23 ms |
-| 5000 | 69 % | 25.1 ms | 30 ms |
-| 6000 | 77 % | 34.6 ms | 40 ms |
-| 7000 | 86 % | 55.9 ms | 69 ms |
+| 900 | 32 % | 11.5 ms | 16 ms |
+| 2000 | 41 % | 13.7 ms | 16 ms |
+| 3000 | 51 % | 16.3 ms | 20 ms |
+| 4000 | 59 % | 19.0 ms | 25 ms |
+| 5000 | 69 % | 25.0 ms | 30 ms |
+| 6000 | 77 % | 34.6 ms | 44 ms |
+| 7000 | 86 % | 55.2 ms | 68 ms |
 
-The factory images with OBD-II monitors (B559, B4F3) need 14 ms already at idle and 43 ms at 6000 rpm. While the fuel is cut at the rev limit
+The factory images with OBD-II monitors (B559, B4F3) need 12 to 14 ms already at idle and 38 to 47 ms at 6000 rpm. While the fuel is cut at the rev limit
 single passes last up to 0.2 s. The watchdog survives this because above 5504 rpm it is also served in the crank interrupt. [code, sim]
 
 What follows from it:
@@ -59,7 +59,7 @@ What follows from it:
 - There is **no spare time for additions** at high speed. Every extension has to save time elsewhere first.
 
 The number can be checked on a real controller without opening it: DRB command `$15 $04 $54` returns the longest pass since the start in units of
-0.512 ms. The simulation of 5007033 gives 28 at idle and 79 after 6000 rpm; one slot is 21. This is the best single test of how well the simulator
+0.512 ms. The simulation of 5007033 gives 27 at idle, 39 after 3000 rpm and 87 after 6000 rpm; one slot is 21. This is the best single test of how well the simulator
 matches the hardware.
 
 ## 3. Lost crank edges at high speed
@@ -68,10 +68,10 @@ At 6000 rpm the teeth of a group are 0.55 ms apart. The handler of the first too
 it is served first, because `HPRIO` is set to `$2B` (OC1 before IC1), and takes another 0.45 ms. Then the next edge arrives before the last one was read and
 is lost. [code, sim]
 
-At constant speed the 17 images lose up to about 7 edges per second at certain speeds between 5,500 and 7,200 rpm (mostly near 6,300-6,500 and 6,800-6,900),
+At constant speed the 17 images lose up to 2 edges per second at certain speeds between 5,800 and 7,100 rpm (mostly near 6,400-6,500 and 6,700-6,900),
 at others none, depending on how tick and teeth meet. [sim, `edges`] The firmware notices it, drops synchronisation and finds it again
-within the same revolution: one spark and two injections are missing each time. Repeated losses store code 11 / P1391 (intermittent loss of camshaft or crankshaft signal); this happens in the simulator in 2 of 17 full-throttle
-runs and in 8 of 17 runs with a slow sweep.
+within the same revolution: one spark and two injections are missing each time. Repeated losses store code 11 / P1391 (intermittent loss of camshaft or crankshaft signal); this happens in the simulator in 1 of 17 full-throttle
+runs and in 4 of 17 runs with a slow sweep.
 
 The lengths of the handlers come from the instruction count and are reliable; the answer time of the companion chip, which is served in the tick, is assumed. A P1391
 without a fault in the wiring after driving at high speed would fit.
@@ -83,11 +83,17 @@ Repair for Enhanced: IC1 before OC1 (`HPRIO` `$28`), or a shorter tick.
 66 candidates were examined, two variables can matter: `KnockRetardSum_AllCyls` loses a step of retard, `Timer_CountdownFromStartRunForAisFeedback` loses the delay
 before idle control. [proven] Details in [isr_races.md](isr_races.md). The first has no effect in 5269718 and 5007033 as long as finding 1 stands.
 
-## 5. Engine speed
+## 5. The uneven tooth
 
-The rpm is calculated from the time of half a revolution with two pairs of constants, one per half (`$CB90`/`$CB92` = `$0749`/`$817C`, `$CB94`/`$CB96` = `$0727`/`$0E00`, the
-same in all images). The result is 0.6 to 1.0 % high on average and changes by about 2 % from half to half. [sim, `speed`] So 7168 in `REVLMT6` cuts at about 7,100 rpm, and
-an idle target of 840 gives 832. The two halves are presumably corrected for the different edges of the signal; with a real sensor the difference may be smaller.
+The speed is calculated from the time between the first and the last tooth of a group, nominally 60°, times three. The constants for the two kinds of groups are
+different: 120,000,000 for cylinders 2 and 3 (`$CB94`-`$CB97`), which is exactly 60°, and 122,257,788 for cylinders 1 and 4 (`$CB90`-`$CB93`), which is 61.13°. [code] So in the groups
+that begin with the wide slot the first edge comes 1.13° early, at 70.1° instead of 69° before top dead centre. All 17 images have the same numbers.
+
+The simulator confirms it: with ideal teeth the calculated speed jumps by 1.9 % from half turn to half turn and is 0.9 % too high on average; with the 1.13° it is right within
+0.02 %, idle speed and rev limit hit their targets. [sim, `speed`]
+
+**A bench that generates the crank signal should shift this one edge by 1.13°**, otherwise the controller sees an engine whose speed swings by 1.9 % every half turn, and
+idle spark control and the misfire monitor react to it.
 
 ## 6. Scan tool command `$14 $4B`
 
@@ -102,7 +108,7 @@ random. Who reads it is not known. [code]
 
 ## 8. First start after the battery was disconnected
 
-With empty RAM the controller first drives the idle valve fully closed, 223 steps, about 1.3 s. If the engine is started 0.3 or 0.7 s after key-on, it fires with a closed valve and dies; from 1.0 s on it
+With empty RAM the controller first drives the idle valve fully closed, 223 steps, about 1.3 s. If the engine is started 0.3 s after key-on (in most images also 0.7 s), it fires with a closed valve and dies; from 1.0 s on it
 starts normally. [sim, `early`] Turning the key on and waiting two seconds avoids it.
 
 ## 9. Leftovers of the development
@@ -127,6 +133,7 @@ starts normally. [sim, `early`] Turning the key on and waiting two seconds avoid
 | Engine stops when the camshaft signal is lost while running, but starts without it | While running, the cam edges confirm the phase; without them synchronisation is given up and the start sequence begins, which works without the sensor and stores P0340. [sim, `cam`] That the restart does not succeed while the engine is still turning depends on the engine model |
 | MAP sensor shorted while driving: no code | The voltage check runs only between 400 and 1500 rpm with the throttle nearly closed. At idle code 14 is stored, but before that the engine may stall on the wrong mixture. [code; sim, `mapv`] |
 | Coolant sensor fails on a warm engine: idle rises, mixture very rich for some seconds | The substitute value is about 21 °C. The idle valve opens for it, and the extra fuel for the opening valve is that of a cold engine. [code; sim, `ect`] |
+| Cold engine idles 20 to 40 rpm off the target for minutes, automatic images most | Dead band of the idle control, set by the calibration; up to 88 rpm in 4874159. The fine correction starts only at 66 °C coolant, in 5013113 never ([details](engine_control.md#how-exactly-the-idle-speed-is-held)). [code, sim] |
 | Service 4 of J1979 gives no answer with the engine running | Clearing faults is refused above 0 rpm. [code, sim] |
 | 12° at the timing light although the map says otherwise | Basic timing mode, DRB `$21 $01`. It stays until `$21 $00` |
 | 5013113 shows a wrong vehicle speed in another car | It counts two edges per pulse of the speed sensor (CONFIG2 bit 5), for a sensor with 4 pulses per turn; other cars have 8. Its A/C request is active high, the cruise buttons have other voltages. [code, sim] |

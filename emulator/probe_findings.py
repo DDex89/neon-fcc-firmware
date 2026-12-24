@@ -101,12 +101,26 @@ def knock(img):
         max(b.col("KnockRetardSum_AllCyls", 12, 16)) / 2, a.at("adv", 15), b.at("adv", 15), img.byte(img.addr(0xBB86)) * 105 / 256)
 
 
+def polarity(img):
+    """Signal polarity at the CPU pins, and which coil output fires for which cylinders."""
+    o = []
+    for c, m in ((0, 0), (0, 1), (1, 0), (1, 1)):
+        r = run(img, "0 crankinv %d\n0 caminv %d\n" % (c, m) + START + "20 end", events=True)
+        s = {}
+        for x in r.events:
+            f = x.split()
+            if f[1] == "spark" and float(f[0]) > 15:
+                s.setdefault("PA3" if f[2] == "A" else "PA5", set()).add("1-4" if int(f[-1]) % 2 == 0 else "2-3")
+        o.append("crank %s, cam %s: %.0f rpm %s %s" % ("inverted" if c else "normal", "inverted" if m else "normal", r.at("rpm", 19), " ".join("%s=%s" % (k, "/".join(sorted(v))) for k, v in sorted(s.items())), ",".join(r.faults())))
+    return "; ".join(o)
+
+
 def early(img):
     """First start after the battery was disconnected: starter 0.3 to 3 s after key-on."""
     return "; ".join("%.1f s: %.0f rpm" % (d, run(img, "0 key 1\n0 coolant 85\n%.1f starter 1\n%.1f starter 0\n%.1f end" % (d, d + 1, d + 9)).at("rpm", d + 8.9)) for d in (0.3, 0.7, 1.0, 1.5, 2.0, 3.0))
 
 
-PROBES = [speed, edges, load, cold_reads, hang, drb4b, cam, mapv, ect, knock, early]
+PROBES = [speed, edges, load, cold_reads, hang, drb4b, cam, mapv, ect, knock, polarity, early]
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

@@ -27,6 +27,9 @@ UNITS = {   # code: (bytes, factor, offset, decimals, text en, text ru, note en,
     "pw16": (2, 0.004, 0, 2, "ms", "мс", "raw x 4 us", "код x 4 мкс"),
     "t275": (1, 2.752, 0, 0, "s", "с", "raw x 2.75 s", "код x 2,75 с"),
     "steps": (1, 1, 0, 0, "steps", "шагов", "idle valve steps", "шаги РХХ"),
+    "stepsS": (1, 1, 0, 0, "steps", "шагов", "signed, idle valve steps", "со знаком, шаги РХХ"),
+    "rpm4": (1, 4, 0, 0, "rpm", "об/мин", "raw x 4", "код x 4"),
+    "us16": (1, 0.016, 0, 2, "ms", "мс", "raw x 16 us", "код x 16 мкс"),
     "mask": (1, None, 0, 0, "", "", "bit mask", "битовая маска"),
     "list": (0, None, 0, 0, "", "", "list of bytes", "список байт"),
     "step": (0, None, 0, 0, "", "", "step table: count, then (limit, value)", "ступенчатая таблица: число строк, затем (граница, значение)"),
@@ -40,7 +43,7 @@ def convert(unit, raw, lang="en"):
     _, k, off, dec, en, ru, _, _ = UNITS[unit]
     if k is None:
         return ""
-    if unit in ("deg", "trim") and raw > 127:
+    if unit in ("deg", "trim", "stepsS") and raw > 127:
         raw -= 256
     s = "%.*f" % (dec, raw * k + off)
     if lang == "ru":

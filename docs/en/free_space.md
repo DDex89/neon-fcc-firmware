@@ -51,7 +51,13 @@ endurance is limited, so it suits learned values saved at key-off rather than li
 
 ## Processor time
 
-The main loop runs every 10.75 ms and records its longest pass in `LoopTimeWorst` (RAM $0454, in
-units of 256 timer ticks, so $15 would mean a full slot). Reading that byte over the DRB link on a
-running engine is the simplest way to see how much time is left before adding work to the main
-loop. Work in the interrupt handlers (fuel and spark scheduling) is not covered by this number.
+There is hardly any. The main loop is planned for 10.75 ms per pass and needs 11.5 ms already at idle in B4CC, 14 ms in B559 and B4F3; at
+6000 rpm the interrupts take 77 % of the time and a pass lasts 35 to 47 ms. [simulator, table in [stock_findings.md](stock_findings.md#2-processor-load)]
+New work in the main loop therefore delays spark and fuel corrections, new work in the crank interrupt or in the 1.9 ms tick makes lost
+crank edges more likely.
+
+`LoopTimeWorst` (RAM $0454) keeps the longest pass since the start in units of 256 timer ticks (0.512 ms); $15 is a full slot. Reading that byte
+over the DRB link (`$15 $04 $54`) is the way to measure it on a real controller; the simulator gives $1B at idle, $27 after 3000 and $57 after 6000 rpm for 5007033.
+
+Time can be gained from the code that is called but does nothing useful in a given car (automatic transmission, cruise control, factory break-in,
+secondary air), from the 1.9 ms tick and from the table lookups.

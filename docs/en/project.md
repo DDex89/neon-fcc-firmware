@@ -1,0 +1,61 @@
+# The project: goals, state, plan, rules
+
+[Русская версия](../ru/project.md)
+
+## Goal
+
+1. A complete, readable and rebuildable description of the original 1995 Neon FCC firmware.
+2. On this basis **FCC Enhanced**: the same controller with corrected errors, better tables, wideband input, logging and boost support, each part optional.
+
+The original source stays untouched for ever. It is the reference that everything else is measured against.
+
+## State
+
+| Part | State |
+|---|---|
+| Rebuilding | 17 images on four code bases, byte for byte |
+| Code | All 20,018 instructions assigned to 615 routines, every routine described |
+| Calibration | All 1,039 items described, English and Russian, with unit and reader |
+| RAM and I/O | All 615 addresses named and described, with scale and bits |
+| Original in the simulator | 697 checks on 17 images, none failed; 70 % of the reachable instructions of 5007033 executed |
+| Findings | [10 points](stock_findings.md) worth knowing, two confirmed races |
+| Hardware | **Nothing confirmed on a real controller yet.** The meaning of parts of the undocumented chips is inferred |
+| FCC Enhanced | No recommended image. Rev C to C3 withdrawn, C4 is an experiment in source form |
+
+## Plan
+
+In this order, because each step carries the next:
+
+| # | Step | Why now | Ready when |
+|---|---|---|---|
+| 1 | Run Enhanced C4 in the simulator, with the same checks as the original | So far only single routines of it were executed. The simulator shows the whole controller, and the same scenarios on original and C4 show every unwanted difference | All stock checks pass, differences explained |
+| 2 | "OEM Bugfix" build: only corrections, no new functions (findings 3, 4, 6, 7, checksum report) | Small, can be compared with the original line by line, a base for everything else | Same checks, corrected effects shown |
+| 3 | Gain processor time | Finding 2: at 6000 rpm there is none, every extension needs it | Main loop at 6000 rpm clearly below the original |
+| 4 | Bench test with a real controller | Confirms the assumptions of the simulator: loop time, idle current, link timing, signal polarity | Values of `$15 $04 $54` and the scenarios agree |
+| 5 | Enhanced functions one by one: MAP16, wider maps, wideband, logging | Each optional, each with its own checks | Checks and documentation per function |
+
+Measurements on the hardware that would help most, in this order: the loop time `$15 $04 $54` at idle and at 3000 rpm; a recording of the SPI lines with the companion chip; crank and cam signals at the
+connector together with the coil outputs.
+
+## Who does what
+
+| | |
+|---|---|
+| Dmitry (DDex89) | Owner. Decides goals and releases, does the hardware work |
+| Claude | Leads the project: analysis, simulator, order of the work, documentation, integration of Enhanced |
+| Codex | Refines single points on request; its results are checked here before they enter |
+
+## Rules
+
+1. `src/`, `src_b559/`, `src_b4f3/`, `src_b4c2/` are generated. Change `annotations/`, then run `tools/regenerate.py` ([building.md](building.md#workflow)). All 17 images must stay identical.
+2. An error of the original is written down in [stock_findings.md](stock_findings.md), never repaired in `src/`. Repairs go to `enhanced/`, separated into OEM Bugfix, Enhanced Bugfix, Enhanced Features, Experimental.
+3. After changing annotations the Enhanced builds are repeated (`regenerate.py --enhanced`), because they patch the generated source by text.
+4. Every statement carries its evidence: [code], [sim], [inferred]. Assumptions are not written as facts.
+5. Documentation exists in English and Russian, comments in the code in English.
+6. No Enhanced image is recommended before it has passed the simulator checks, and none for an engine before a bench test.
+7. Work goes straight to `main`. CI builds are started only when they are needed (`[skip ci]` in the message otherwise).
+
+## Related repositories
+
+ECU-Test-Bench (bench and sensor simulation, private), recore-sbec3 (the 1996 controller, private). What was moved here from there is listed in [docs/migration](../migration/README.md); the research
+entries are in the [register](../../registry/RESEARCH_REGISTER.md).

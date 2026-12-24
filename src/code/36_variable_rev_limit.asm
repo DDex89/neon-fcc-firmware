@@ -12,12 +12,16 @@
 ;---------------------------------------------------------------------------------------------------
 ; CalculateVariableRevLimit_MM  ($FC69)
 ;
-; Variable rev limiter (rev limit that depends on vehicle speed / TPS / MAP state). [from name]
+; Variable rev limit. [reviewed]
 ;
-; Writes VariableRevLimit from vehicle speed, baro (VarRevLimitBaroFactor) and the TPS table
-; RevLimitFromTPSOverMinThr. Not called in B4CC; B559, B4F3 and B4C2 call it from MainSubLoop. In
-; B4CC VariableRevLimit keeps the value $FF set at reset, so the fuel cut-off checks against it
-; never trigger and only the fixed rev limits act. [reviewed]
+; Not called in B4CC (VariableRevLimit keeps $FF from reset); B559, B4F3 and B4C2 call it from
+; MainSubLoop. With a failed throttle sensor the limit is on at once, with a failed MAP sensor it
+; follows the throttle curve $CDCF. Otherwise, above VarRevLimitRPMRef, the MAP expected for rpm
+; and throttle (map $CE21 with corrections for coolant, alternator duty, A/C and power steering)
+; is compared with the real MAP. If the real MAP stays above it for $CE76 passes, $36 bit 7 is set
+; and the limit follows the throttle curve $CDCF: more air than the throttle position explains,
+; for example a throttle that sticks. MAP above VarRevLimitBaroFactor x barometric pressure with a
+; closed throttle limits to REVLMT4.
 ;---------------------------------------------------------------------------------------------------
 CalculateVariableRevLimit_MM:
         ldaa    >SystemStatusFlags
@@ -77,7 +81,7 @@ TPSandMAP_OK:
         ldaa    <MapValue
         cmpa    >VarRevLimitMAPRef
         bls     LFCB9
-        ldaa    >REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit at high load or with a failed throttle sensor: fuel cut
+        ldaa    >REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit with MAP above 3/4 of barometric pressure although the throttle rea
         bra     StoreVariableRevLimit
 
 LFCB9:
@@ -219,7 +223,7 @@ LFD9F:
         ldaa    <MapValue
         cmpa    >VarRevLimitMAPRef
         bls     LFDB8
-        ldaa    >REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit at high load or with a failed throttle sensor: fuel cut
+        ldaa    >REVLMT4_MapAbove75PctAndThrLimpin2000 ; REVLMT4: Rev limit with MAP above 3/4 of barometric pressure although the throttle rea
         staa    >VariableRevLimit
         bset    <BitFlags36,#$80                     ; stuck throttle rev limit active
         bra     VarRevLimit_Return

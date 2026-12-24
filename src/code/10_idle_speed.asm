@@ -12,11 +12,18 @@
 ;---------------------------------------------------------------------------------------------------
 ; CalculateTargetIdleSpeed_MM  ($32E1)
 ;
-; Target idle speed. [reviewed - data flow]
+; Target idle speed. [reviewed]
 ;
-; AISPN (park/neutral or manual) or AISCLD (drive, automatic only) vs coolant temperature, with
-; time- and load-dependent adders (decel airflow curve TIMED2 and further small tables), giving
-; TargetIdleSpeedHB.
+; First part: normal or high idle ($77 bit 7). High idle whenever one of these holds: intake air
+; above LC5D1, A/C or power steering in use or only just switched off, low battery or high
+; alternator duty, ambient or coolant temperature outside the limits LC5DA-LC5E1, run time below
+; LC5D3, baro below LC5E7, mileage below LC5E4. LC5E7 = $FF in 16 of the 17 images, so they always
+; use the high idle; only 5013113 has real limits (LC5E4 = $0131, LC5E7 = $E0). Second part: AISPN
+; or, with a gear engaged, AISCLD over coolant; in high idle at least LC5BB / LC5C6 over intake
+; air and LC5E8 / LC5E9; requests of the transmission controller LC5EA, LC5EB; plus TIMED2 over
+; run time. Rolling idle ($66 bit 3): offset LC886 / LC887, falling by ISPDCY. IDLDEF with a
+; coolant fault or in basic timing, 384 rpm in the minimum air mode. The scan tool can set the
+; target. Unit 1/8 rpm.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -170,7 +177,7 @@ L33F7:
         jmp     >L3500
 
 L33FA:
-        ldx     #AISCLD_IdleSpeedDrive_FromTemp      ; AISCLD: Target idle speed over coolant temperature, gear engaged (x 8 rpm)
+        ldx     #AISCLD_IdleSpeedDrive_FromTemp      ; AISCLD: Target idle speed over coolant temperature, gear engaged
         brset   <BitFlags_GearSwitches,#$08,L3445    ; gear engaged (automatic only)
         ldaa    <DRBPointer1
         cmpa    #$19
@@ -199,7 +206,7 @@ L3429:
         brset   <BitFlags6b,#$20,L34B6               ; DRB: basic timing mode
         ldaa    #$30
         brset   <BitFlags6b,#$10,L34B6               ; DRB: minimum idle air mode
-        ldx     #AISPN_IdleSpeedParkNeutral_FromTemp ; AISPN: Target idle speed over coolant temperature, P/N or manual (x 8 rpm)
+        ldx     #AISPN_IdleSpeedParkNeutral_FromTemp ; AISPN: Target idle speed over coolant temperature, P/N or manual
 L3445:
         ldaa    <CoolantTemp
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -411,7 +418,7 @@ AISSubroutineTable:
 ;---------------------------------------------------------------------------------------------------
 ; AisState_Unused  ($3593)
 ;
-; States 2, 3 and 7-11: not used; clear the state nibble back to state 0. [reviewed - data flow]
+; Unused idle valve states: go back to state 0. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisState_Unused:
         ldaa    <AISSubIndex
@@ -423,8 +430,8 @@ AisState_Unused:
 ;---------------------------------------------------------------------------------------------------
 ; AisState0_EngineStopped  ($359A)
 ;
-; State 0, key on with the engine stopped: holds BYTEc580 + CALPOS (with BaroAISComp); moves to
-; state 1 once RPM reaches BYTEc581. [reviewed - data flow]
+; Idle valve, state 0: engine stopped. Position LC580 + CALPOS with altitude correction; goes to
+; state 1 when the engine runs or turns faster than LC581. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisState0_EngineStopped:
         brset   <BitFlags71,#$80,L35A5               ; engine not running (stopped or cranking)
@@ -441,9 +448,9 @@ L35A8:
 ;---------------------------------------------------------------------------------------------------
 ; AisState1_Cranking  ($35AD)
 ;
-; State 1, cranking / start: AISTRT (coolant temperature) + CALPOS with baro compensation; hands
-; over to the running states through SelectAisStateA when the motor has reached its target.
-; [reviewed - data flow]
+; Idle valve, state 1: cranking. Position AISTRT(coolant) + CALPOS with altitude correction, at
+; most AISHLM. When the engine runs and the valve has arrived, SelectAisStateA chooses the running
+; state. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisState1_Cranking:
         brset   <BitFlags71,#$80,L35BE               ; engine not running (stopped or cranking)
@@ -491,8 +498,8 @@ L35E0:
 ;---------------------------------------------------------------------------------------------------
 ; AisState15_MapLimpIn  ($35EB)
 ;
-; State 15, MAP sensor failure (b58_IPL1 bit 5 or 7, set by VerifyOperationOfMapSensor_MM): fixed
-; position of $20 steps, load flags cleared. [reviewed - data flow]
+; Idle valve, state 15: MAP sensor failed. Fixed position of 32 steps, no load steps, until the
+; sensor is good again. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisState15_MapLimpIn:
         ldaa    #$20
@@ -512,8 +519,13 @@ L35FD:
 ;---------------------------------------------------------------------------------------------------
 ; AisState4_ThrottleOpen  ($35FE)
 ;
-; State 4, throttle open: position from CalculateAisOpenThrottlePosition (speed MPHPOS, RPM
-; RPMPOS, 3D table, cold CLDPOS, throttle THRPOS). [reviewed - data flow]
+; Idle valve, state 4: throttle open, a load step has been made and its delay is running.
+; [reviewed]
+;
+; Sets the delay LC83D for the next closing, takes over the gear flag at once, clears the power
+; steering step and lets the fan and A/C flags follow after AisLoadDelay_FanAc. Position from
+; CalculateAisOpenThrottlePosition. Ends in SelectAisStateA, or SelectAisStateB while requested
+; and applied load flags differ.
 ;---------------------------------------------------------------------------------------------------
 AisState4_ThrottleOpen:
         jsr     >AIS_Init00DF                        ; Loads the delay AisMapFollowDelay before the idle valve follows MAP during deceleration.
@@ -590,8 +602,11 @@ L367C:
 ;---------------------------------------------------------------------------------------------------
 ; AisState12_ThrottleOpen  ($367D)
 ;
-; State 12: as state 4, and applies the load-step records (AdjustAISPosition_A/B). [reviewed -
-; data flow]
+; Idle valve, state 12: throttle open, the normal state. [reviewed]
+;
+; Tries the eight load step records at $37DE in turn (fan A, B, both, A/C on; A/C off; fan off,
+; one stage down) with AdjustAISPosition_A / _B; the first that matches is made. A cut-out of the
+; A/C at open throttle (states 5 and 6) removes its step without delay.
 ;---------------------------------------------------------------------------------------------------
 AisState12_ThrottleOpen:
         ldaa    >AcState
@@ -946,11 +961,16 @@ AisLoadStep_FanDown_C776:
 ;---------------------------------------------------------------------------------------------------
 ; AisState5_ClosedThrottle  ($3864)
 ;
-; State 5, throttle closed: closed-loop idle speed control (CalculateAisPosition1), A/C
-; compensation, decel fuel cut decision, load steps. [reviewed - data flow]
+; Idle valve, state 5: throttle closed, a load step has been made and its delay is running.
+; [reviewed]
+;
+; Calls the fuel cut decision, both MAP references, the counter for the A/C step and
+; IdleAirLearning_ClosedThrottle; lets the applied load flags follow the requested ones after
+; their delays; then gear step, AisZeroPositionGuard and UpdateIdleRpmDelta, which contains the
+; actual speed control.
 ;---------------------------------------------------------------------------------------------------
 AisState5_ClosedThrottle:
-        jsr     >DecideToUseDecelFuelCut             ; Decides whether deceleration fuel cut-off is allowed.
+        jsr     >DecideToUseDecelFuelCut             ; Closed-throttle fuel cut: decision with hysteresis.
         jsr     >CalculateAisPosition1               ; Reference MAP for closed-throttle control: the learned idle air value (IdleAirLearned / 4
         jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
         jsr     >IncDecAISACCompensationCounter      ; Counts in Counter_AISACCompensation how long the A/C load has been applied (one count per
@@ -1011,10 +1031,14 @@ L38CB:
 ;---------------------------------------------------------------------------------------------------
 ; AisState13_ClosedThrottle  ($38CE)
 ;
-; State 13: as state 5, with the load-step records. [reviewed - data flow]
+; Idle valve, state 13: throttle closed, the normal state: idle speed control. [reviewed]
+;
+; Like state 5, but tries the ten load step records at $3DA9..$3E03 (power steering, fan, A/C; on
+; and off) and the two gear records at $3E0D / $3E17. The power steering step is only given below
+; LC77C rpm.
 ;---------------------------------------------------------------------------------------------------
 AisState13_ClosedThrottle:
-        jsr     >DecideToUseDecelFuelCut             ; Decides whether deceleration fuel cut-off is allowed.
+        jsr     >DecideToUseDecelFuelCut             ; Closed-throttle fuel cut: decision with hysteresis.
         jsr     >CalculateAisPosition1               ; Reference MAP for closed-throttle control: the learned idle air value (IdleAirLearned / 4
         jsr     >CalculateAisPosition2               ; Lowest allowed MAP during deceleration (DecelMapLimit): the same calculation without the a
         jsr     >IncDecAISACCompensationCounter      ; Counts in Counter_AISACCompensation how long the A/C load has been applied (one count per
@@ -1093,7 +1117,7 @@ L3967:
         jsr     >AdjustAISPosition_B                 ; Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsReq
 L3982:
         jsr     >AisZeroPositionGuard                ; Idle valve zero guard: with position and target both at zero, every 128 loops it calls the
-        jsr     >UpdateIdleRpmDelta                  ; Once per cylinder event computes the engine speed change for the idle control: IdleRpmDelt
+        jsr     >UpdateIdleRpmDelta                  ; Idle speed control, called once per pass by the closed-throttle states; calculates once pe
         ldaa    <AisLoadFlagsRequested
         eora    <AisLoadFlagsApplied
         bne     L3993
@@ -1109,11 +1133,14 @@ L3996:
 ;---------------------------------------------------------------------------------------------------
 ; DecideToUseDecelFuelCut  ($3997)
 ;
-; Decides whether deceleration fuel cut-off is allowed. [reviewed - data flow]
+; Closed-throttle fuel cut: decision with hysteresis. [reviewed]
 ;
-; Requires closed-throttle deceleration with RPM between the DCLRPL / DCLRPH limits relative to
-; the target idle speed, coolant above DCLMCT and running time above DCLMER; sets the decel flags
-; used by the fuel code. Called from the AIS decel logic.
+; Not with a throttle fault, not with an engaged gear (automatic), only after DCLMER run time and
+; above DCLMCT. More than DCLRPH above the target speed sets the request $6A bit 1; it stays until
+; the difference is down to DCLRPL. With the A/C clutch on (and LC5D6 bit 3 clear) the clutch is
+; opened first: LC57F is loaded into AcClutchOnDelay and no request is made. While the request
+; stands, and in the A/C case, $76 bit 4 restarts the filter of the idle control.
+; ControlEngineCutout_MM makes the cut.
 ;
 ; Called from: AisState13_ClosedThrottle, AisState5_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
@@ -1387,9 +1414,27 @@ L3B18:
 ;---------------------------------------------------------------------------------------------------
 ; UpdateIdleRpmDelta  ($3B19)
 ;
-; Once per cylinder event computes the engine speed change for the idle control: IdleRpmDelta_HB,
-; scaled by the crank period, filtered into IdleRpmChangeFiltered_HB. The rest is the
-; proportional, integral and derivative calculation of the idle controller. [reviewed]
+; Idle speed control, called once per pass by the closed-throttle states; calculates once per
+; crank event group ($76 bit 1). [reviewed]
+;
+; 1. Speed change since the last event, scaled by the crank period, optionally filtered (LC6CC),
+;    gives ModifiedDeltaRPMFractionReducing (128 = steady).
+; 2. Speed error in steps of 16 rpm: IdleRpmErrorIndex = 64 + error / 16. LC6CD (P/N) or LC6EC
+;    (gear) turns it into IdleRpmErrorTerm.
+; 3. EngineIdleIncrDecrBit7 = 1. - 2. (128 = nothing to do, above 128 the valve must close). The
+;    value is summed in IdleRpmIntegral; when the sum exceeds LC71A(MAP) + LC70B(coolant) it is
+;    cleared and one correction is made.
+; 4. Correction in valve steps: LC747 x LC756 closing, LC729 x LC738 opening, rounded to whole
+;    steps.
+; 5. If that is less than one step, the error lies in the **dead band**. Then, only with the car
+;    at rest and coolant above LB9D2, the spark takes over: IdleStepResidue changes by the first
+;    byte of LB9AA / LB9BD (0.5 degrees per count), and when it would exceed LB9D0 the valve moves
+;    by one step instead (the spark goes back by LB9D1).
+; 6. During rolling idle ($66 bit 3) the valve is kept between LC64C + CALPOS - LC885 and + LC884.
+;
+; Nothing is done while a load step is pending. With a cold engine the dead band is therefore a
+; permanent error: 8 to 88 rpm, depending on the calibration (table in
+; docs/en/emulation_results.md).
 ;
 ; Called from: AisState13_ClosedThrottle
 ;---------------------------------------------------------------------------------------------------
@@ -1590,10 +1635,10 @@ L3C57:
         ldab    <VehicleSpeed_HB
         bne     L3CBC
         ldab    <CoolantTemp
-        cmpb    >LB9D2                               ; Idle: coolant above which the valve step rest is given to the spark
+        cmpb    >LB9D2                               ; Idle: coolant above which errors inside the dead band are corrected with the spark (ca
         bls     L3CBC
         ldab    >IdleStepResidue
-        subb    >LB9AA                               ; Idle: spark taken back for a downward idle error, curve over the rest of the valve ste
+        subb    >LB9AA                               ; Idle, inside the dead band, speed too high: spark taken back per correction. Only the
         bvc     L3C9C
         tstb
         bpl     L3C9A
@@ -1608,13 +1653,13 @@ L3C9C:
         bpl     L3CA2
         negb
 L3CA2:
-        cmpb    >LB9D0                               ; Idle: largest spark change per cylinder event from the valve step rest
+        cmpb    >LB9D0                               ; Idle, inside the dead band: largest spark correction; beyond it the valve moves by one
         bhi     L3CAB
         ldab    <Temp1
         bra     L3CB7
 
 L3CAB:
-        ldab    >LB9D1                               ; Idle: valve steps taken when the spark correction is at its limit
+        ldab    >LB9D1                               ; Idle: spark correction that remains, with the opposite sign, after such a valve step
         pshb
         ldab    <DesiredNewAisPosition
         beq     L3CB6
@@ -1654,10 +1699,10 @@ L3CCD:
         ldab    <VehicleSpeed_HB
         bne     L3D28
         ldab    <CoolantTemp
-        cmpb    >LB9D2                               ; Idle: coolant above which the valve step rest is given to the spark
+        cmpb    >LB9D2                               ; Idle: coolant above which errors inside the dead band are corrected with the spark (ca
         bls     L3D28
         ldab    >IdleStepResidue
-        addb    >LB9BD                               ; Idle: spark added for an upward idle error, curve over the rest of the valve step
+        addb    >LB9BD                               ; Idle, inside the dead band, speed too low: spark added per correction. Only the first
         bvc     L3D05
         tstb
         bpl     L3D03
@@ -1672,13 +1717,13 @@ L3D05:
         bpl     L3D0B
         negb
 L3D0B:
-        cmpb    >LB9D0                               ; Idle: largest spark change per cylinder event from the valve step rest
+        cmpb    >LB9D0                               ; Idle, inside the dead band: largest spark correction; beyond it the valve moves by one
         bhi     L3D14
         ldab    <Temp1
         bra     L3D23
 
 L3D14:
-        ldab    >LB9D1                               ; Idle: valve steps taken when the spark correction is at its limit
+        ldab    >LB9D1                               ; Idle: spark correction that remains, with the opposite sign, after such a valve step
         negb
         pshb
         ldab    <DesiredNewAisPosition
@@ -2039,8 +2084,11 @@ L3EAF:
 ;---------------------------------------------------------------------------------------------------
 ; AisState6_SpeedControl  ($3EB1)
 ;
-; State 6, speed control active (BitFlags66 bit 6, set by ControlCruiseServo1_MM). [reviewed -
-; data flow]
+; Idle valve, state 6: throttle closed while driving, delay of a load step running. [reviewed]
+;
+; The valve follows a manifold pressure instead of a speed: CalculateDecelMapReference gives the
+; wanted MAP, AdjustAisToDecelMapReference moves the valve towards it. Used above MPHREF and
+; during speed control (SelectAisStateA). Load flags as in state 5.
 ;---------------------------------------------------------------------------------------------------
 AisState6_SpeedControl:
         bclr    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested
@@ -2111,7 +2159,8 @@ Dead_3F15:
 ;---------------------------------------------------------------------------------------------------
 ; AisState14_SpeedControl  ($3F16)
 ;
-; State 14: as state 6, with the load-step records. [reviewed - data flow]
+; Idle valve, state 14: throttle closed while driving, the normal state. Like state 6, and tries
+; the load step records at $3DA9..$3E03. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 AisState14_SpeedControl:
         bclr    <BitFlags6a,#$02                     ; closed-throttle fuel cut requested

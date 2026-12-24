@@ -12,17 +12,18 @@
 ;---------------------------------------------------------------------------------------------------
 ; CalculatePartThrottleTransientFuel  ($6D56)
 ;
-; Transient fuel: accelerator-pump style enrichment and deceleration lean-out. [reviewed - data
-; flow]
+; Transient fuel for throttle, MAP and idle valve. [reviewed]
 ;
-; Runs in the main loop. Compares MAP and TPS with their filtered averages (time constants AETIME,
-; THRTCN, LMAPTC, LOTIME vs coolant). A rise above MAPTRG / POSTRG (limited by MAPMAX / THRMAX)
-; gives an additive pulse Pulsewidth_PartThrottleEnrichment_HB = delta x AESLOP or POSSLP (vs
-; coolant). A fall gives the lean-out factors (LOTTHR, NEGSL2, triggers LOTTRG/LOTRG2/DECTRG with
-; hysteresis, minimum RPM LOTRPM) and inhibits the O2 controller for DCELTM afterwards. When the
-; idle valve has to open by at least POSTIG steps, extra fuel is set: (AISPL1(coolant) x
-; AISPL2(steps) / 64 + AISPL1) x 16 counts of 4 us; it falls by AISNLC(coolant) per ignition
-; event. A closing valve changes nothing.
+; Rising MAP: (rise - MAPTRG, at most MAPMAX) x AESLOP(coolant); not with CONFIG bit 1 and a
+; closed throttle. Opening throttle: (rise - POSTRG, at most THRMAX) x POSSLP(coolant); both are
+; added. The references MapPrevious and TpsAverageValue follow in the crank interrupt (rising) or
+; here every 8 passes (falling) with LC33D, LC348, LMAPTC, LOTIME, which sets the length of the
+; enrichment. Falling MAP: above LOTRPM, on the move, in gear (automatic), a fall beyond DECTRG or
+; DTRG2 gives the lean-out factor DECEL(coolant); falling throttle beyond LOTTRG or LOTRG2 the
+; factor LOTTHR; the product goes to TransientLeanoutFactor and opens the loop, DCELTM holds it
+; open. When the idle valve has to open by at least POSTIG steps with a closed throttle: extra
+; fuel = (AISPL2(coolant) x LC43A(steps) / 64 + AISPL2) x 16 counts of 4 us; it falls by
+; AISNLC(coolant) per cylinder event. A closing valve changes nothing.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -349,15 +350,14 @@ L6F7E:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateInjectorPulsewidthForStarting_MM  ($6F4E)
 ;
-; Cranking fuel: pulse width from coolant temperature, engine position pulses, RPM and baro.
-; [reviewed - data flow]
+; Cranking fuel, main loop, only while the engine is not running. [reviewed]
 ;
-; Runs in the main loop. Uses STRTFL (vs coolant, limited by STRLMT), STFTMP/STFTM2, EPPMUL (vs
-; engine position pulses since start), STFBAR (baro) and the RPM factors STFLID (closed throttle)
-; / STFLOI (open throttle): start fuel = [STRTFL^2 x (1 - STFBAR - STFTMP) x EPPMUL + BATOFF x 4]
-; x 4 us. It also sets Factor_StartFuelDecayIntoRunFuel from SFDCAY, applies the heat-soak
-; correction (AllowForHeatSoakAfterStall) and cuts fuel while the throttle is opened more than
-; UNLOAD above MINTHR ("clear flood", ThrottleFlooredWhileStarting_UnloadFuel).
+; STRTFL(coolant)^2, with a closed throttle not colder than STRLMT and after a short stop with the
+; heat-soak correction; x factor over rpm (STFLID open, STFLOI closed throttle); x (1 -
+; EPPMUL(events) x STFTMP(coolant)); x (1 - STFBAR(baro) x STFTM2(coolant)); x 4. No fuel with the
+; throttle more than UNLOAD above its closed value (clear flood). SFDCAY gives the rate at which
+; this value turns into the running fuel. Leaves the coolant temperature of the last pass in
+; CoolantTempCopy1 for the closed-loop delay.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

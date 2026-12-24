@@ -12,8 +12,15 @@
 ;---------------------------------------------------------------------------------------------------
 ; ControlPTU_MM  ($A6E8)
 ;
-; Torque converter lock-up (part-throttle unlock, PTU) control for automatic transmissions. [from
-; name]
+; Lock-up clutch of the torque converter, automatic without transmission controller (CONFIG bit 5,
+; CONFIG2 bit 5 clear). OutputBits2 bit 5 set = open. [reviewed]
+;
+; Opens at once with a closed throttle, below PTUMTP coolant, without an engaged gear, when MAP
+; rises by PTUMP3 within the sample time (mask PTUCNI) below PTUMSP, or when MAP falls by the
+; limit at $CAEA (after a throttle opening of at least PTUDTP) or $CAEB. Closes when the throttle
+; lies between two curves over vehicle speed: upper limit $CB0C, lower limit $CB1F while open,
+; $CAEE and $CB01 while locked (hysteresis), and after the wait PTUCNH / PTUCNL (above / below
+; PTUMSP).
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

@@ -1006,7 +1006,7 @@ L20A1:
 L20A7:
         oraa    #$40
         staa    >IsoReqService
-        jsr     >EraseErrorCodes                     ; Clears all stored fault codes.
+        jsr     >EraseErrorCodes                     ; Clears the fault memory: the eight list places, the fault flags $58-$5A, the key-on counte
         ldx     #$0492
         jmp     >IsoFinishResponse
 

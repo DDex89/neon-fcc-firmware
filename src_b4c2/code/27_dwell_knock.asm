@@ -12,12 +12,13 @@
 ;---------------------------------------------------------------------------------------------------
 ; Interrupt_DwellTimerA  ($AC17)  -- interrupt vector: TOC3
 ;
-; Output compare 3 (PA5) interrupt: ignition coil channel A. [reviewed - partially]
+; Output compare 3, coil of cylinders 2 and 3 (PA5): after the dwell has started, sets the time of
+; the spark. [reviewed]
 ;
-; The Neon 2.0 uses two ignition coils in wasted-spark mode. OC3 and OC5 drive the two coil
-; drivers directly: the pin action in TCTL1 switches between "start dwell" and "fire", and the
-; compare value sets the time. The events are armed from ScheduleIgnitionCoils in the crank event
-; handlers.
+; Nothing is done without synchronisation, in slow mode, for the other coil, or while the phase
+; for the final correction is still to come (advance above 49, 29 or 9 degrees decides how many
+; phases to wait). Otherwise the pin action is changed from start to fire and dwell is added to
+; the compare value. The interrupt is switched off again.
 ;---------------------------------------------------------------------------------------------------
 Interrupt_DwellTimerA:
         ldx     #REGS
@@ -65,8 +66,7 @@ LAC6B:
 ;---------------------------------------------------------------------------------------------------
 ; Interrupt_DwellTimerB  ($AC65)  -- interrupt vector: TOC5
 ;
-; Output compare 5 (PA3) interrupt: ignition coil channel B (see Interrupt_DwellTimerA). [reviewed
-; - partially]
+; Output compare 5, coil of cylinders 1 and 4 (PA3). Same as Interrupt_DwellTimerA. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Interrupt_DwellTimerB:
         ldx     #REGS
@@ -141,13 +141,14 @@ LACD8:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateKnockRetard_MM  ($ACCF)
 ;
-; Knock detection: compares the knock sample with the background average (main loop). [reviewed -
-; data flow]
+; Knock: limit, threshold, return and learning (main loop). [reviewed]
 ;
-; Builds KnockSensorThreshold from DLTKNK(RPM) plus AverageKnockVolts, saturated at $FF. Sets
-; $00CA to the applied-retard ceiling (RETMAX or KNKLIM, or zero at low RPM). Decrements the
-; shared accumulator $00C9 on the INCSRT counter mask. Crank code performs the actual
-; threshold/gate test.
+; KnockRetardLimit: 0 below KNKRPM; KNKLIM below KLMRPM with the throttle more than THRKNK open;
+; otherwise RETMAX(MAP), with a sensor fault its last value. KnockSensorThreshold =
+; AverageKnockVolts + DLTKNK(rpm), at most $FF. Every INCSRT passes the sum loses one count (0.5
+; degrees); a crank interrupt in between can be lost (docs/en/isr_races.md). Learning: above
+; ARMINT coolant and ARMPIC MAP, retard above TOTKRT for ARTM5P steps raises AdaptiveRetardIndex
+; by ARINDX; it falls by ARSUBC every 256 passes (DecrementAdaptiveRetardFactor).
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -249,8 +250,13 @@ LAD7E:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateAverageKnockVolts_SM  ($AD75)
 ;
-; Running average of the knock sensor background level (window: KNAMAP, KNARPM, KNACLT ...). [from
-; name]
+; Average of the knock signal in quiet running, the reference for the knock threshold. [reviewed]
+;
+; Updated only below KNAMAP, between KNARPM and KNARPX, above KNACLT coolant, below KNAIAT intake
+; air and after KNAERT run time, with a steady throttle (both filtered values within KNATPS),
+; without a gear change and without a MAP or throttle fault. First-order filter with weight
+; KNADFT, limited to KNAMIN..KNAMAX. In 5007033 the rpm and coolant windows are set out of reach,
+; so the start value KNADF2 stays.
 ;
 ; Called from: SubLoopB
 ;---------------------------------------------------------------------------------------------------
@@ -358,11 +364,8 @@ LAE19:
 ;---------------------------------------------------------------------------------------------------
 ; Isr_TOC4_KnockSample  ($AE13)  -- interrupt vector: TOC4
 ;
-; Output compare 4 interrupt: samples the knock sensor at the end of the knock window. [reviewed -
-; partially]
-;
-; Starts an A/D conversion on channel 3, waits a few cycles and stores ADR1 in KnockVolts (or zero
-; while the engine is not running, BitFlags71 bit 7). The value feeds CalculateKnockRetard_MM.
+; End of the knock window: one A/D conversion of AN3 into KnockVolts, zero with a stopped engine;
+; closes the window gate $0403 bit 3. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 Isr_TOC4_KnockSample:
         brclr   <BitFlags71,#$80,LAE24               ; engine not running (stopped or cranking)

@@ -12,8 +12,21 @@
 ;---------------------------------------------------------------------------------------------------
 ; CheckThrottleRoutine_MM  ($E4F7)
 ;
-; Throttle position processing: minimum-throttle learning (MINTHR), idle / WOT detection, TPS
-; faults. [from name]
+; Throttle: sensor check, relative opening, full throttle, learning of the closed value.
+; [reviewed]
+;
+; 1. A reading below THRLOW or from THRHIG on is a fault ($D5B3, $D5BB). With a stored fault
+;    MINTHR is $33 and the throttle is taken as closed or, when MAP is within MPTHR of barometric
+;    pressure, as fully open.
+; 2. TPSOverMINTHR = TpsVolts - MINTHR. Full throttle ($65 bit 0) from MINTHR + DLTPRP(rpm) on, at
+;    most 4.1 V; it ends TPSOFS below.
+; 3. Learning: at a start below 928 rpm MINTHR goes up by MININC if the reading is far enough
+;    above; a reading below MINTHR for CTMNTI passes takes it down by one, with a pause of MAXCNT;
+;    with the brake on, rpm above RPMTHR and MAP below MAPTHR (coasting) it goes up by one per
+;    closing, at most to MTHRMX.
+; 4. $65 bit 7 = throttle open: set above MINTHR + MTHRCL, cleared below MINTHR + MTHROP. Opening
+;    sets the MAP reference OCTAE lower so that transient fuel starts at once; closing loads the
+;    idle feedback delay (DLYTIM, LC57C or DLYTM3 by vehicle speed and rpm).
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------

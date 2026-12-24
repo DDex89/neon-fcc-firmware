@@ -561,8 +561,8 @@
 },
 "007A": {
 "unit": "rpm16",
-"en": "Engine speed, 16 bit; the high byte alone is 32 rpm per count. Reads about 0.9 % high",
-"ru": "Обороты двигателя, 16 бит; один старший байт — 32 об/мин на единицу. Завышены примерно на 0,9 %"
+"en": "Engine speed, 16 bit; the high byte alone is 32 rpm per count",
+"ru": "Обороты двигателя, 16 бит; один старший байт — 32 об/мин на единицу"
 },
 "007B": {
 "unit": "n",
@@ -716,7 +716,7 @@
 },
 "009E": {
 "unit": "n",
-"en": "Throttle enrichment in use, x (1 + n/128)",
+"en": "Throttle enrichment in use, x (1 + n/256)",
 "ru": "Действующее обогащение по дросселю"
 },
 "009F": {

@@ -146,8 +146,10 @@ def main():
             ins = addr[bisect.bisect_left(addr, lo):bisect.bisect_left(addr, hi)]
             d = size([x for x in ins if x not in everything and x not in trap_reach])
             tot[0] += hi - lo; tot[1] += d
-            o.append("| [%s](#m%s) | `$%04X` | %d | %s | %s |" % (
-                m["title"] if lang == "en" else m["title_ru"], m["start"].lower(), lo, hi - lo, d or "", m["desc"][L]))
+            name = m["title"] if lang == "en" else m["title_ru"]
+            if any(lo <= a < hi for a in ents):
+                name = "[%s](#m%s)" % (name, m["start"].lower())
+            o.append("| %s | `$%04X` | %d | %s | %s |" % (name, lo, hi - lo, d or "", m["desc"][L]))
         o += ["| %s | | %d | %d | |" % (t["total"], *tot), "", "## " + t["rout"], ""]
         for m, lo, hi in zip(mods, starts, starts[1:]):
             rows = [a for a in ents if lo <= a < hi]

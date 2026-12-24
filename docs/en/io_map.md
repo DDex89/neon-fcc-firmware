@@ -19,13 +19,14 @@ handles the CCD bus, the idle air stepper, the lamps and the switch inputs; see
 | PA0 | IC3 | Crank sensor, falling edges (slot width) | 25 | [inferred] |
 | PA1 | IC2 | Vehicle speed sensor | 5 | [code] |
 | PA2 | IC1 | Crank sensor, rising edges: main engine event | 25 | [code] |
-| PA3 | OC5 | Ignition coil driver (ATM test `$01`) | 21 or 1 | [code] |
+| PA3 | OC5 | Ignition coil of cylinders 1 and 4 (ATM test `$01`) | 21 | [code], cylinders and pin [inferred] |
 | PA4 | OC4 | Knock window timer; also forced high at the start of an ISO 9141 session | — | [code] |
-| PA5 | OC3 | Ignition coil driver (ATM test `$02`) | 1 or 21 | [code] |
+| PA5 | OC3 | Ignition coil of cylinders 2 and 3 (ATM test `$02`) | 1 | [code], cylinders and pin [inferred] |
 | PA6 | OC2 / output | Intake air temperature sensor pull-up range: set selects the cold range (table `TMPTL1`), clear the hot range (`TMPTL2`); switched by `CheckAndFilterChargeTempSensor_SM` | — | [code] |
 | PA7 | PAI | Cam sensor, both edges | 26 | [code] |
 
-Which OC pin drives coil #1 (pin 21) and which drives coil #2 (pin 1) is not known yet.
+The cylinder pairs follow from the [simulator](../../emulator/README.md): with the crank and cam pattern of the Chrysler chart PA3 fires at the
+dead centres of cylinders 1 and 4. The pins assume that Chrysler's coil #1 is the one of cylinders 1 and 4.
 
 ## A/D converter (port E)
 
@@ -114,7 +115,7 @@ matches an octal serial low-side switch with diagnostics. [code]
 | 3 | Radiator fan relay | ATM test `$08` | 19 | [code] |
 | 4 | Fuel pump relay | Switched together with bit 2 by `ControlAsdRelay_MM` | 38 | [inferred] |
 | 5 | Secondary air pump output. The driver fault of this bit is code 36, P0412; OBD-II PID `$12` reports it as secondary air status | `ControlSecondaryAir_MM` ($B290), ATM test `$15`, DRB override target 3 | no pin on the Neon connector | [code] |
-| 6, 7 | Speed control vacuum and vent solenoids (order not confirmed) | Speed control routine, ATM tests `$0C`, `$1A`, `$1B` | 40, 60 | [code] |
+| 6, 7 | Speed control: bit 6 vent, bit 7 vacuum solenoid. Both 0 = vacuum, `$80` = hold, both 1 = vent; the order follows from the hold state, in which only the vent solenoid is energised (closed) | Speed control routine, ATM tests `$0C`, `$1A`, `$1B` | 40, 60 | [code] |
 
 ## Companion chip outputs: `OutputBits2` ($00EE)
 

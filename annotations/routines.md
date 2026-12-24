@@ -63,14 +63,14 @@ Re-arms TOC1, clears its flag and runs jobs that need a faster rate than the 10.
 starting with the alternator field duty-cycle timer (Timer_AlternatorDutyCycle).
 
 ## 78EC Isr_PAI_CamPhase
-Pulse accumulator input (PA7) edge interrupt: cam sensor edge, used for cylinder identification. [reviewed - partially]
+Camshaft edge (PA7, pulse accumulator input, both edges): fixes the position in the 720 degree cycle. [reviewed]
 
-Each interrupt flips the armed edge (PACTL PEDGE) so both edges of the cam signal are seen. On the
-edge it reads the level of the crank signal on PA2 (the TIC1 pin): that level tells which half of the
-engine cycle the cam edge belongs to, and the routine sets the phase index CrankEventCounter ($0449,
-= $07 or $0F) and the synchronisation flags SyncFlags74/SyncFlags75. Roles inferred from the code: the
-original disassembly called this the crank sensor and TIC1 the cam sensor, but the event dispatching
-is done by TIC1 and the phase decision here.
+The edge counts only if the pin has the level that belongs to the armed edge. The level of the crank signal on PA2 at that
+moment selects the position: on the rising cam edge a high crank level gives CrankEventCounter 7 and SyncFlags74 = 1, a low
+level (inside a slot) 15 and SyncFlags74 = 3; both set the sync bits 6 and 7 of $75. A falling cam edge sets the low bits of the
+counter to 3. In all cases $75 bit 5 (synchronised) and phase 3 are set, so the next crank edge is phase 0 of a group.
+At the first synchronisation a running actuator test is stopped. CamCrankBalance loses 4 counts here and gains one per
+crank edge; the check in CheckCamCrankAlignment_SM finds a missing signal from it.
 
 ## 7956 Isr_PAOV
 Pulse accumulator overflow interrupt: counts overflows in $047B. [reviewed]
@@ -86,34 +86,33 @@ one 131 ms timer cycle (needed during cranking).
 Timer overflow interrupt: increments the overflow counter $0478 used with input capture 3. [reviewed]
 
 ## 798E Isr_TIC1_CrankEvent
-Input capture 1 (PA2) interrupt: crank sensor edge - the main engine position event. [reviewed - partially]
+Crankshaft edge (PA2, input capture 1, rising edge at the end of a slot): the main event of the program. [reviewed]
 
-Time-stamps the edge (TIC1) and measures it against the last input capture 3 time and the number of
-timer overflows since the previous pulse. Reset programs TCTL2 = $1A: IC1 captures rising edges and
-IC3 falling edges, so TIC1 - TIC3 is the low time before this rising edge. That separates the slots
-inside a group (short low time) from the first edge after the long gap between groups. Each group of
-the crank wheel has four rising edges, one per event phase (see docs/en/engine_control.md). When the engine is
-synchronised (SyncFlags75 bit 5 or 6, depending on the phase bit in SyncFlags74 bit 7) it increments
-CrankEventCounter and calls one of four handlers from CrankPickupIntrAddressTable, selected by the
-low two bits of SyncFlags75: CrankInterrupt_FallingEdge, CrankInterrupt_HandleCamSensorRisingEdgeA,
-CrankInterrupt_HandleCamSensorRisingEdgeB and CrankInterrupt_CalculateFuel. Fuel and spark for the
-next cylinder are scheduled from these handlers.
+1. The slot width is TIC1 - TIC3 (IC3 sees the falling edge at the start of the slot). Slots shorter than 48 us (24 us when the
+   engine turns fast) are noise and ignored.
+2. With a camshaft fault stored ($5A bit 3) the position is taken from the crank signal alone: a slot longer than a quarter of the
+   edge period is the 60 degree one and starts the count.
+3. Otherwise the phase in $75 bits 0-1 is advanced. While cam edges are being used the level of PA7 must agree with the
+   expected half of the cycle; if not, $75 bits 5 and 6 (synchronised) are cleared, $71 bit 1 (direct coil mode) is set and the
+   cam edge is waited for again.
+4. When synchronised, CrankEventCounter is increased and one of four handlers is called from CrankPickupIntrAddressTable: phase 0
+   CrankInterrupt_FallingEdge (69 degrees BTDC), 1 ..._HandleCamSensorRisingEdgeA (49), 2 ..._HandleCamSensorRisingEdgeB (29),
+   3 CrankInterrupt_CalculateFuel (9).
+It runs with interrupts masked for up to 1.8 ms.
 
 ## AE1D Isr_TOC4_KnockSample
-Output compare 4 interrupt: samples the knock sensor at the end of the knock window. [reviewed - partially]
-
-Starts an A/D conversion on channel 3, waits a few cycles and stores ADR1 in KnockVolts (or zero
-while the engine is not running, BitFlags71 bit 7). The value feeds CalculateKnockRetard_MM.
+End of the knock window: one A/D conversion of AN3 into KnockVolts, zero with a stopped engine; closes the window gate
+$0403 bit 3. [reviewed]
 
 ## AC21 Interrupt_DwellTimerA
-Output compare 3 (PA5) interrupt: ignition coil channel A. [reviewed - partially]
+Output compare 3, coil of cylinders 2 and 3 (PA5): after the dwell has started, sets the time of the spark. [reviewed]
 
-The Neon 2.0 uses two ignition coils in wasted-spark mode. OC3 and OC5 drive the two coil drivers
-directly: the pin action in TCTL1 switches between "start dwell" and "fire", and the compare value
-sets the time. The events are armed from ScheduleIgnitionCoils in the crank event handlers.
+Nothing is done without synchronisation, in slow mode, for the other coil, or while the phase for the final correction is still to
+come (advance above 49, 29 or 9 degrees decides how many phases to wait). Otherwise the pin action is changed from start to fire and dwell is
+added to the compare value. The interrupt is switched off again.
 
 ## AC6F Interrupt_DwellTimerB
-Output compare 5 (PA3) interrupt: ignition coil channel B (see Interrupt_DwellTimerA). [reviewed - partially]
+Output compare 5, coil of cylinders 1 and 4 (PA3). Same as Interrupt_DwellTimerA. [reviewed]
 
 ## AFFA Interrupt_SpeedometerSignal
 Input capture 2: vehicle speed sensor pulse. [reviewed]
@@ -182,52 +181,66 @@ Sub-loop H of the round-robin scheduler, requested every 2.75 s (at most one sub
 Calls ResetCOPTimer, DecrementAdaptiveRetardFactor and four counters.
 
 ## 7B7A ScheduleIgnitionCoils
-Arms the coil timers: writes TOC3/TOC5, sets the TCTL1 pin actions, enables OC3I/OC5I in TMSK1 and uses CFORC to force a pin state. [reviewed - partially]
+Sets the coil timers for the coming spark (phase 0). [reviewed]
+
+The advance is limited to -20..+54 degrees and may be replaced in development mode. Slow engine ($71 bit 1, crank period above
+LB822 or not yet below LB821 / LB823 for LB824 / LB825 events): nothing is timed here, the coils are switched directly at the crank
+edges. Otherwise spark time = edge + period x (69 degrees - advance) / 180 degrees, dwell start = spark time - dwell, dwell = 3.0 ms +
+CoilDwellTime x 16 us. $74 bit 0 selects the coil: 0 = PA3 (OC5, cylinders 1 and 4), 1 = PA5 (OC3, cylinders 2 and 3). The
+other coil gets the start of its next dwell half a turn later. TOC compare values, pin actions in TCTL1 (1 = start, 0 = fire) and
+CFORC for times that have already passed.
 
 ## 7AC8 CrankInterrupt_FallingEdge
-Crank event handler, falling edge: period bookkeeping, rev limit, MAP checks, spark scatter, injector hand-off. [reviewed - data flow]
+Crank event phase 0, 69 degrees BTDC: start of a cylinder group. [reviewed]
 
-Called from Isr_TIC1_CrankEvent when the event phase (SyncFlags75 low bits) is 0 - most likely the
-69 degree BTDC slot, the first of the group. Updates the
-overflow counts and the pulse-width / period measurements (TimerOverflowsBetweenCrankEvents,
-CrankEventPeriod_HB), checks the normal rev limiter (REVLMT6), runs the MAP sensor
-plausibility checks (MPDELT, MPDELA, MPRPML/MPRPMH, MPDAGL/MPDAGH), applies idle spark scatter
-(HandleSparkScatter) and writes the injector pulse-width registers for the cylinders due next.
+- serves the watchdog above 5504 rpm, because the main loop is then too slow;
+- cuts fuel at once at REVLMT6;
+- advances the cylinder number (SyncFlags74 bits 0-1) and closes the measurement of the cam position;
+- starts the A/D scan of AN0-AN3, measures the time of the last 180 degrees;
+- spark = CalculatedSparkAdvance - min(KnockRetardSum_AllCyls, KnockRetardLimit), then the idle correction (HandleSparkScatter),
+  and falls into ScheduleIgnitionCoils;
+- at $7CE8: takes the MAP reading, looks for a MAP signal that does not move (MPDELT, MPDELA, MPRPML..MPRPMH, MPDAGL..MPDAGH)
+  and continues with the injection timing at $7F35.
 
 ## 7DD3 CrankInterrupt_HandleCamSensorRisingEdgeA
-Crank event handler for event phase 1 (49 degree BTDC slot, probable): injector scheduling for the next cylinder group. [reviewed - data flow]
+Crank event phase 1, 49 degrees BTDC: corrects the spark time and starts injections. [reviewed]
 
-Despite the historical name it runs from the crank event interrupt. It selects the cylinders in
-InjCylinderMask, scales the pulse width and writes the injector registers and $0410.
+Repeats the spark calculation with the time of the last 20 degrees (49 degrees - advance) x 8 / 256 of that time, so a change of speed
+is followed, and handles the case that the compare time has passed or that the coil has to be switched directly. A 20 degree
+time above 10.2 ms sets the direct mode. Without cam signal it also checks that the wide slot is where it should be.
+The part from $7F35 on is common to phases 0, 1 and 2: the injection timing code (InjTimingCode) and CrankEventCounter are compared with the
+table at $822D; the cylinder whose turn it is gets its pulse. $CD marks cylinders already served, $CE those served by the early
+timing. With a fuel cut the skip pattern (LC549, LC554, LC55F) decides whether this cylinder is left out. The first pulses after a start go to
+all cylinders (StartInjectionStep).
 
 ## 8275 CrankInterrupt_HandleCamSensorRisingEdgeB
-Crank event handler for event phase 2 (29 degree BTDC slot, probable): injector scheduling, adaptive retard index and running-time counters. [reviewed - data flow]
+Crank event phase 2, 29 degrees BTDC: last correction of the spark time, start-to-run decision, injections. [reviewed]
+
+Same spark calculation as phase 1 with 29 degrees. Then the marks in $CD of the cylinder that has finished are cleared (table $826D).
+When the crank period falls below LBD72 while the engine counts as stopped ($71 bit 7), the engine is running from now on:
+run time = 0, the idle feedback delay is loaded from LC582, and ARSUB2 is taken from the learned knock retard. A period above LBD73 sets
+the stopped state again. Continues at $7F35 with the injections.
 
 ## 83E4 CrankInterrupt_CalculateFuel
-Crank event handler for event phase 3 (9 degree BTDC slot, probable): the main crank-synchronous calculation. [reviewed - partially]
+Crank event phase 3, 9 degrees BTDC: speed, MAP, knock and the new pulse width; the longest part of the crank work. [reviewed]
 
-- Engine speed from the measured period (EngineRpm_HB, EngineRpmFilteredX2_HB, DeltaRpmFiltered_HB).
-- Starts an A/D scan of channels 0-3 (ADCTL = $10) so MAP is sampled at a fixed crank angle.
-- Arms the knock window: TOC4 = last edge time + 2 x (edge-to-edge time) x TimeToAngleAdvanceConvFactor
-  / 256, i.e. a fixed fraction of the tooth period after the edge; Isr_TOC4_KnockSample reads the
-  sensor when it expires.
-- Forces the coil output of the active pair through CFORC (FOC3 or FOC5, chosen by SyncFlags74 bit 0)
-  when BitFlags71 bit 1 requests it.
-- Calculates the running fuel (MAPHI, PRTTBL, modifiers, transient factors), the shared knock
-  retard (KNKMAP, KNKRPM, MAXRTD, RTRDRT) and writes the injector pulse-width registers.
+In this order: start of the cam position measurement; A/D scan; direct switching of the coil in slow mode; knock window (TOC4 = edge +
+2 x time of the last 60 degrees x TimeToAngleAdvanceConvFactor / 256); event counters; MAP mean of two samples, or the substitute
+SimulateMapReadingFromTPSandRPM when the sensor failed or is out of range between 384 and 1472 rpm with a closed throttle; engine speed; the
+misfire monitor (without effect in B4CC, because its flags are never set); tachometer pulse; coil current check ($0410 bit 1): a missing event adds 6 to the
+dwell of that coil or, in slow mode, reports the coil; knock retard ($8936); filters of throttle, MAP and speed; the pulse
+width ($8A95) and IncludeInjectorLatency.
 
 ## 8B4D IncludeInjectorLatency
-Final injector pulse width: fuel-pressure factor, injector latency, per-cylinder masks, hand-off to the injector driver. [reviewed - partially]
+Finishes the pulse width and starts the injections of phase 3. [reviewed]
 
-The injectors are not timed by the HC11 output compares. The final pulse width (4 us per count,
-latency added as InjectorLatencyPW x 4, so 16 us per count of latency) is written as a 16-bit value into the registers of the
-external I/O device - $0424 (cylinder 1), $0428 (cylinder 2), $042C (cylinder 3), $0430
-(cylinder 4) - for the cylinders selected in InjCylinderMask (bit 0 = cyl 4, bit 1 = cyl 2,
-bit 2 = cyl 1, bit 3 = cyl 3, i.e. the 1-3-4-2 firing order). The write itself starts the pulse; the
-device ends it. If the pulse is longer than $7D (0.5 ms) and the ASD voltage is present ($0400 bit 4),
-$04 is written to IODev_InjectorCommand ($0410): that clears the "turn-off seen" event, which
-VerifyOperationOfFuelInjectorDrivers_MM checks when all injectors are off again. The extra fuel for an opening
-idle valve (Pulsewidth_AISEnrichment_HB) loses AisEnrichmentDecayStep here at every event.
+pulse x FuelPressureFactor, development override, stored as InjectorPulsewidth (4 us per count, without dead time); the extra fuel for the
+idle valve falls by AisEnrichmentDecayStep. Then the cylinders for this event are found from InjTimingCode and
+CrankEventCounter ($822D), or, with timing code bit 7, for the early injection after a throttle change with the factor LBD9B over rpm.
+Cylinders left out by the fuel cut pattern are removed from InjCylinderMask. The dead time InjectorLatencyPW x 4 is added
+and the result written to $0430 (cylinder 4, mask bit 0), $0428 (2, bit 1), $0424 (1, bit 2), $042C (3, bit 3). The write
+starts the pulse, the device ends it. With a pulse above 0.5 ms and ASD voltage present $0410 bit 2 is cleared for the
+turn-off check.
 
 ## 8A95 CalculateInjectorPulsewidthForEngineRunning
 Running fuel: base injector pulse width from MAP and RPM, then all multiplicative corrections. [reviewed]
@@ -249,50 +262,61 @@ Speed-density calculation:
 Injector latency (BATOFF vs battery voltage) is added afterwards in IncludeInjectorLatency.
 
 ## 6F7F CalculateInjectorPulsewidthForStarting_MM
-Cranking fuel: pulse width from coolant temperature, engine position pulses, RPM and baro. [reviewed - data flow]
+Cranking fuel, main loop, only while the engine is not running. [reviewed]
 
-Runs in the main loop. Uses STRTFL (vs coolant, limited by STRLMT), STFTMP/STFTM2, EPPMUL (vs engine
-position pulses since start), STFBAR (baro) and the RPM factors STFLID (closed throttle) / STFLOI
-(open throttle): start fuel = [STRTFL^2 x (1 - STFBAR - STFTMP) x EPPMUL + BATOFF x 4] x 4 us. It also
-sets Factor_StartFuelDecayIntoRunFuel from SFDCAY, applies the heat-soak correction
-(AllowForHeatSoakAfterStall) and cuts fuel while the throttle is opened more than UNLOAD above MINTHR
-("clear flood", ThrottleFlooredWhileStarting_UnloadFuel).
+STRTFL(coolant)^2, with a closed throttle not colder than STRLMT and after a short stop with the heat-soak correction; x factor over rpm
+(STFLID open, STFLOI closed throttle); x (1 - EPPMUL(events) x STFTMP(coolant)); x (1 - STFBAR(baro) x STFTM2(coolant)); x 4. No fuel with
+the throttle more than UNLOAD above its closed value (clear flood). SFDCAY gives the rate at which this value turns into the running
+fuel. Leaves the coolant temperature of the last pass in CoolantTempCopy1 for the closed-loop delay.
 
 ## 76A1 CalculateSumOfAllFuelModifiers_MM
-Product of all slow fuel corrections, stored in SumOfFuelModifiers. [reviewed - partially]
+Product of all slow fuel corrections, stored in SumOfFuelModifiers; factors are 1 + n/256 unless noted. [reviewed]
 
-Cold enrichment from the 3D tables CLDLDP (off idle) / CLDLDI (idle) and CURV3D (coolant x time since
-start, with heat-soak correction after a stall), barometric compensation BAROCP, barometric
-enrichment BARENR x BARMAP x BARRPM, charge-air temperature enrichment AIRTMP x AIRMAP x AIRRPM,
-and the closed-loop/adaptive factor.
+1. FuelTrimSum = long-term trim of the active cell + share of the learned cylinder trims that is still being faded out after a warm start (CylTrimRampA / B).
+2. BaseFuelModifier = 1 + (CLDLDx / 64 + CURV3D / 128) x (0.5 + BAROCP / 256). CLDLDx: CLDLDP, closed throttle CLDLDI, over coolant and MAP; CURV3D over coolant (after
+   the heat soak correction) and time since start; BAROCP = 128 changes nothing.
+3. x altitude: BARENR(baro) x BARMAP(MAP) x BARRPM(rpm).
+4. x charge temperature: AIRTMP(temperature) x AIRMAP(MAP) x AIRRPM(rpm).
+5. x TransientLeanoutFactor / 256 while a closing throttle leans out; x rich idle request (Timer_RichIdle).
+6. x FuelTrimSum / 2: not at full throttle ($65 bit 0), during throttle enrichment only when it enriches. x short-term trim / 2.
+7. EGR open ($66 bit 0): minus PEFMUL(vacuum) x LC510(rpm), because exhaust gas takes the place of fresh air.
+8. FuelPressureFactor = MAPFAC(vacuum), kept separately and applied to the pulse width later.
 
 ## 6D87 CalculatePartThrottleTransientFuel
-Transient fuel: accelerator-pump style enrichment and deceleration lean-out. [reviewed - data flow]
+Transient fuel for throttle, MAP and idle valve. [reviewed]
 
-Runs in the main loop. Compares MAP and TPS with their filtered averages (time constants AETIME,
-THRTCN, LMAPTC, LOTIME vs coolant). A rise above MAPTRG / POSTRG (limited by MAPMAX / THRMAX) gives an
-additive pulse Pulsewidth_PartThrottleEnrichment_HB = delta x AESLOP or POSSLP (vs coolant). A fall
-gives the lean-out factors (LOTTHR, NEGSL2, triggers LOTTRG/LOTRG2/DECTRG with hysteresis, minimum
-RPM LOTRPM) and inhibits the O2 controller for DCELTM afterwards. When the idle
-valve has to open by at least POSTIG steps, extra fuel is set: (AISPL1(coolant) x AISPL2(steps) / 64 +
-AISPL1) x 16 counts of 4 us; it falls by AISNLC(coolant) per ignition event. A closing valve changes
-nothing.
+Rising MAP: (rise - MAPTRG, at most MAPMAX) x AESLOP(coolant); not with CONFIG bit 1 and a closed throttle. Opening throttle: (rise - POSTRG, at most
+THRMAX) x POSSLP(coolant); both are added. The references MapPrevious and TpsAverageValue follow in the crank interrupt (rising) or here
+every 8 passes (falling) with LC33D, LC348, LMAPTC, LOTIME, which sets the length of the enrichment.
+Falling MAP: above LOTRPM, on the move, in gear (automatic), a fall beyond DECTRG or DTRG2 gives the lean-out factor DECEL(coolant); falling
+throttle beyond LOTTRG or LOTRG2 the factor LOTTHR; the product goes to TransientLeanoutFactor and opens the loop, DCELTM holds it open.
+When the idle valve has to open by at least POSTIG steps with a closed throttle: extra fuel = (AISPL2(coolant) x LC43A(steps) / 64 + AISPL2) x 16
+counts of 4 us; it falls by AISNLC(coolant) per cylinder event. A closing valve changes nothing.
 
 ## 72F8 CalculatePartThrottleEnrichmentAndLatency_MM
-Throttle enrichment factor (part throttle / WOT) and injector latency. [reviewed - data flow]
+Throttle enrichment, injector dead time and injection timing code. [reviewed]
 
-Runs in the main loop. Chooses between the part-throttle map PTEADJ (RPM x MAPPTE) and the WOT map
-WOTENR (RPM x MAPWOT) using the RPMMAP switch point, and moves ThrottleEnrichmentFactor towards the
-target in steps (PTENRP / PTENRN engine pulses per step, PTENRD step size, PTENUM before returning to
-the part-throttle spark map). It also looks up the injector latency InjectorLatencyPW from BATOFF vs
-battery voltage.
+Part throttle: MAP above RPMMAP(rpm) lets ThrottleEnrichmentRamp rise by one every PTENRP crank events up to LC090 (at once above LC08E rpm, else after LC08F
+steps), below it falls every PTENRN events by PTENRD. The enrichment is the smaller of ramp and map PTEADJ(rpm, MAPPTE). Full throttle
+($65 bit 0): WOTENR(rpm, MAPWOT), plus LC0BB after a long time at high rpm with a hot engine. The result in ThrottleEnrichmentFactor acts as
+1 + n / 256; at full throttle the loop is opened and the short-term trim cleared.
+InjectorLatencyPW = BATOFF(battery). The rest ($7459) selects InjTimingCode from coolant, idle state, rpm and MAP bands (LBD71-LBD9A).
 
 ## 704C ControlEngineCutout_MM
-Fuel cut-off decisions: rev limiter, speed limiter, overboost/MAP and limp-mode limits. [from name]
+Decides whether fuel is cut: rev limit, speed limit, closed-throttle cut, deceleration cut, high MAP. [reviewed]
 
-Uses REVLMT5/REVLMT6 (normal rev limiter cut/restore), SPDLMH/SPDLML (speed limiter) and the limp-in
-rev limits for a failed MAP or TPS sensor. The cut is applied per revolution
-(ShutOffEngineForThisRotation).
+$69 bit 2 = fuel is cut, bit 3 = the reason is the deceleration cut on the move. While fuel flows the cut starts when
+- the closed-throttle request ($6A bit 1, DecideToUseDecelFuelCut) stands and the engine speed is COMNRP above the target;
+- MAP exceeds barometric pressure by MPSHFT for TRNTIM passes, or by MPSHFT + MPSHFA at once (reports $D51B);
+- the speed reaches VariableRevLimit (never in B4CC) or the rev limit that applies: REVLMT2 with a failed MAP sensor and
+  the throttle THRTHR above its closed value; REVLMT4 when MAP is above 3/4 of barometric pressure although the throttle
+  reads closed, or with a failed throttle sensor below RVLSPD; REVLMT6 otherwise;
+- the speed reaches SPDLMH and the engine speed SPDRPM;
+- on the move ($66 bit 6): rpm, vehicle speed, coolant and run time above DFRPM2, DFS20M, DFSTMH, DFSTMRH, MAP not above
+  DFSMPH, no sensor fault, and the A/C clutch open unless LC8F3 bit 5 is set.
+Each has its own lower limit for the return of the fuel (DFRPM1 / DFRPMX over coolant and alternator load, DFS20L, DFSTML,
+DFSMPL, REVLMT / REVLMT3 / REVLMT5, SPDLML, SPDRPM2). A deceleration cut also resets the short-term trim. With the engine
+stopped the flags are cleared. The cylinders are masked in the crank interrupt (CylinderCutCounters, FuelReturnEvents).
 
 ## 8B38 HandleTransitionFromStartToRun
 Blends cranking fuel into running fuel after the engine starts. [reviewed]
@@ -310,11 +334,12 @@ computed pulse width is replaced by DebugTemp1 (a word, or a byte times 256 if b
 halved). Normally the routine returns the value unchanged.
 
 ## 3997 DecideToUseDecelFuelCut
-Decides whether deceleration fuel cut-off is allowed. [reviewed - data flow]
+Closed-throttle fuel cut: decision with hysteresis. [reviewed]
 
-Requires closed-throttle deceleration with RPM between the DCLRPL / DCLRPH limits relative to the
-target idle speed, coolant above DCLMCT and running time above DCLMER; sets the decel flags used by the
-fuel code. Called from the AIS decel logic.
+Not with a throttle fault, not with an engaged gear (automatic), only after DCLMER run time and above DCLMCT. More than DCLRPH above the target speed sets the
+request $6A bit 1; it stays until the difference is down to DCLRPL. With the A/C clutch on (and LC5D6 bit 3 clear) the clutch is opened first: LC57F is
+loaded into AcClutchOnDelay and no request is made. While the request stands, and in the A/C case, $76 bit 4 restarts the filter of the idle control.
+ControlEngineCutout_MM makes the cut.
 
 ## 7832 AllowForHeatSoakAfterStall
 Raises the effective coolant temperature after a short stall (RUNTMP vs time stopped, limited by RUNLMT). [reviewed]
@@ -347,12 +372,12 @@ open / off idle - the same flag that selects the idle O2 cell) chooses the path:
 Both paths end in STORE_SPARK_ADV, which stores CalculatedSparkAdvance.
 
 ## A7AC CalculateIdleAdvance
-Closed-throttle (idle) spark advance. [reviewed - data flow]
+Spark with a closed throttle. [reviewed]
 
-HOTMRP (RPM x MAP) plus the charge-air / MAP correction IDLIAT x ILDMAP, the coolant corrections
-IDLADV / IDLAD2, and a closed-loop trim from the O2 feedback counter (ADO2C1 / ADO2C2, limits
-ADO2CL / ADO2CH). The fast idle-speed spark corrections (HandleSparkScatter) are applied separately
-in the crank interrupt.
+HOTMRP(rpm, MAP) + IDLIAT(intake air) x ILDMAP(MAP) + IDLADV(coolant), or IDLAD2 above IDLADR rpm or just after a gear change (until the trend
+of the speed has passed MDRPMA / MDRPMB or the hold time is over). In closed loop with a trim between ADO2CH and ADO2CL a correction from ADO2C1 / ADO2C2: spark is
+added while the mixture is taken lean. Every sum is limited to one signed byte. While coasting (LBC34 and the limits before it allow it) a
+correction from the change of speed LBD40 / LBD4B. CalculateSparkAdvance_MM adds the rest of the idle valve step above LB9D2 coolant.
 
 ## A8C8 LookupNormalAdvance
 Off-idle advance: main map, vacuum adder, adaptive retard and the retard functions. [reviewed]
@@ -369,18 +394,28 @@ Off-idle advance: main map, vacuum adder, adaptive retard and the retard functio
 Each addition saturates to a signed byte ($7F / $80).
 
 ## ACD9 CalculateKnockRetard_MM
-Knock detection: compares the knock sample with the background average (main loop). [reviewed - data flow]
+Knock: limit, threshold, return and learning (main loop). [reviewed]
 
-Builds KnockSensorThreshold from DLTKNK(RPM) plus AverageKnockVolts, saturated at $FF. Sets $00CA to the applied-retard ceiling (RETMAX or KNKLIM, or zero at low RPM). Decrements the shared accumulator $00C9 on the INCSRT counter mask. Crank code performs the actual threshold/gate test.
+KnockRetardLimit: 0 below KNKRPM; KNKLIM below KLMRPM with the throttle more than THRKNK open; otherwise RETMAX(MAP), with a sensor fault its last value.
+KnockSensorThreshold = AverageKnockVolts + DLTKNK(rpm), at most $FF. Every INCSRT passes the sum loses one count (0.5 degrees); a crank
+interrupt in between can be lost (docs/en/isr_races.md). Learning: above ARMINT coolant and ARMPIC MAP, retard above TOTKRT for ARTM5P steps
+raises AdaptiveRetardIndex by ARINDX; it falls by ARSUBC every 256 passes (DecrementAdaptiveRetardFactor).
 
 ## 8926 CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT
-Shared knock-retard accumulator update in the crank interrupt (phase 3). [reviewed - data flow]
+Adds knock retard (crank phase 3). [reviewed]
 
-Tests KNKMAP, KNKRPM, throttle and sensor voltage excess. RTRDRT uses the excess voltage; INNBNK/INNBSK scale the increment. MAXRTD caps $00C9, and the scheduler subtracts min($00C9,$00CA). No independent cylinder accumulator is demonstrated. Recovery occurs in the main loop via INCSRT. This code shares the
-crank-synchronous path with the running fuel calculation.
+Entry of the coil fault report; from $8936 on: if the knock average was not updated in this pass ($6F bit 2), MAP is above KNKMAP, rpm above
+KNKRPM and the throttle open, the part of KnockVolts above KnockSensorThreshold gives a value from RTRDRT, multiplied by
+INNBNK (no retard so far) or INNBSK. It is added to KnockRetardSum_AllCyls, at most to MAXRTD(MAP). One sum for all cylinders. It
+is taken back in CalculateKnockRetard_MM.
 
 ## AD7F CalculateAverageKnockVolts_SM
-Running average of the knock sensor background level (window: KNAMAP, KNARPM, KNACLT ...). [from name]
+Average of the knock signal in quiet running, the reference for the knock threshold. [reviewed]
+
+Updated only below KNAMAP, between KNARPM and KNARPX, above KNACLT coolant, below KNAIAT intake air and after KNAERT run
+time, with a steady throttle (both filtered values within KNATPS), without a gear change and without a MAP or throttle fault.
+First-order filter with weight KNADFT, limited to KNAMIN..KNAMAX. In 5007033 the rpm and coolant windows are set out of reach,
+so the start value KNADF2 stays.
 
 ## 56E7 CaculateChecksum
 ROM self test: 8-bit sum of $1200-$B5FF and $B800-$FFFF must equal the byte at $B805. [reviewed]
@@ -395,20 +430,37 @@ fault descriptor at $D4F3 (code 53, internal controller failure). In 5269718 and
 16-bit sum of RAM $0005-$0036 and $0100-$014D, used to validate RAM on a warm start. [reviewed]
 
 ## 48E7 HandleO2Processing_MM
-Narrow-band O2 feedback: open/closed loop decision and the rich/lean ramp controller. [reviewed - data flow]
+O2 control: open or closed loop, switching of the sensor, steps of the short-term trim. [reviewed]
 
-The controller kicks the mixture rich or lean (PRIRMP/SECRMP kick tables per RPM x MAP cell) until
-the O2 sensor toggles; the secondary ramp also updates the adaptive memory cells. See
-docs/en/closed_loop.md.
+1. Open ($66 bit 4) below MAPDEC, while a lean-out or its delay runs, or during enrichment.
+2. Entry ($65 bit 4 clear): coolant above CLTEMP, delay CLTIME expired, sensor above O2HIGH or below O2LOW (at once) or beyond O2TLMH / O2TLML for
+   O2TIME. A signal that stays between O2MIDL and O2MIDH leads back to the waiting state.
+3. The sensor counts as rich above LC44D, lean below LC44E; in between nothing changes. The monitors use their own limits.
+4. Learning is allowed ($66 bit 2 clear) between MAPDEC and MAPLIM, below RPMLIM / RPMLM2, without enrichment, and only when the trim exceeds
+   CALTHP (idle CALTHN) in the present direction.
+5. At a change of the sensor the trim goes back by the first step PRIRMP of the ramp cell less the count of steps made; while it stays on one side
+   ModifyO2FeedbackCountVar... adds SECRMP after the time given there. Limits O2LIMH / O2LIML.
+FuelSystemStatus for the scan tool: 2 closed, 4 open by load or deceleration, 8 open by a fault.
 
 ## 4CA9 AdaptiveMemory_UpdateCellIfRequired
-Adaptive (learned) fuel correction: updates the current RPM/MAP cell (AutoCalCell0-12). [from name]
+Learns the long-term fuel trim and publishes the cell in use as ValueFromAdaptiveMemory. [reviewed]
+
+X points to the cell chosen by AdaptiveMemory_DetermineWhichCellApplies_MM. During the cylinder trim phase of purge the
+cells CL1PTR..CL3PTR are replaced by the three injector trims $26-$28, and the short-term trim starts from zero.
+Every AMUPDT (closed throttle AMUPDI) crank events, if learning is allowed ($66 bit 2 and $49E bit 4 clear) and the pulse
+is longer than PWMIN, the cell moves by CELCHG in the direction of the short-term trim, limited to AMLIMH / AMLIML. The
+countdown AdaptiveCellEventCounter is taken in one step with interrupts masked. The secondary air monitor can replace the
+published value by the trim of cylinder 2.
 
 ## 32E1 CalculateTargetIdleSpeed_MM
-Target idle speed. [reviewed - data flow]
+Target idle speed. [reviewed]
 
-AISPN (park/neutral or manual) or AISCLD (drive, automatic only) vs coolant temperature, with time-
-and load-dependent adders (decel airflow curve TIMED2 and further small tables), giving TargetIdleSpeedHB.
+First part: normal or high idle ($77 bit 7). High idle whenever one of these holds: intake air above LC5D1, A/C or power steering in use or only just switched off, low battery or
+high alternator duty, ambient or coolant temperature outside the limits LC5DA-LC5E1, run time below LC5D3, baro below LC5E7, mileage below LC5E4. LC5E7 = $FF
+in 16 of the 17 images, so they always use the high idle; only 5013113 has real limits (LC5E4 = $0131, LC5E7 = $E0).
+Second part: AISPN or, with a gear engaged, AISCLD over coolant; in high idle at least LC5BB / LC5C6 over intake air and LC5E8 / LC5E9; requests of the
+transmission controller LC5EA, LC5EB; plus TIMED2 over run time. Rolling idle ($66 bit 3): offset LC886 / LC887, falling by ISPDCY. IDLDEF with a coolant fault
+or in basic timing, 384 rpm in the minimum air mode. The scan tool can set the target. Unit 1/8 rpm.
 
 ## 3514 ControlAIS_MM
 Idle air control dispatcher: runs the AIS state in the low nibble of AISSubIndex. [reviewed]
@@ -452,18 +504,35 @@ on/off logic at $B290 (OutputDriverBits bit 5, coolant / MAP / rpm windows $CAB6
 code base; which of the two switches the purge solenoid at pin 16 is not confirmed.
 
 ## 9F68 DetermineIndividualInjectorTrims_MM
-Individual cylinder fuel trims (CL1PTR..CLTRP4). [from name]
+Checks the learned fuel trims of cylinders 2, 1 and 3 against the long-term trim. [reviewed]
 
-Not called in B4CC; B559, B4F3 and B4C2 call it from MainSubLoop. [reviewed]
+A trim that is larger than its memory cell (CLnPTR) by CLnLMT sets a bit in CylTrimFlags (bits 5, 4, 3); CLnINC is the hysteresis. The bits stop the EVAP monitor and
+start the settling after a warm start. Not called in B4CC; B559, B4F3 and B4C2 call it from MainSubLoop.
 
 ## A677 ControlPTU_MM
-Torque converter lock-up (part-throttle unlock, PTU) control for automatic transmissions. [from name]
+Lock-up clutch of the torque converter, automatic without transmission controller (CONFIG bit 5, CONFIG2 bit 5 clear).
+OutputBits2 bit 5 set = open. [reviewed]
+
+Opens at once with a closed throttle, below PTUMTP coolant, without an engaged gear, when MAP rises by PTUMP3 within the
+sample time (mask PTUCNI) below PTUMSP, or when MAP falls by the limit at $CAE6 (after a throttle opening of at least PTUDTP) or
+$CAE7. Closes when the throttle lies between two curves over vehicle speed: upper limit $CB08, lower limit $CB1B while open, $CAEA
+and $CAFD while locked (hysteresis), and after the wait PTUCNH / PTUCNL (above / below PTUMSP).
 
 ## 29EB ControlFan_MM
-Radiator fan relay control from coolant temperature, vehicle speed and A/C state. [from name]
+Runs the radiator fan state machine. [reviewed]
+
+FanState ($1FB): bits 0-3 state, bit 4 engine running or cooling after a stop. With the engine stopped the state is
+restarted at 1 when it was above; Timer_RadSteamingCountdown keeps bit 4 off while hot coolant is cooled down after the stop.
+The state routine comes from the table at $2A25 (32 entries). Does nothing during the actuator tests 8 and $14. The states
+wait until idle control has made the load step for the relay (AisLoadFlagsRequested / Applied bits 6 and 7).
 
 ## 250E ControlAirConditioning_MM
-A/C compressor clutch relay control, including cut-out at wide open throttle. [from name]
+Runs the A/C clutch state machine. [reviewed]
+
+AcState ($1FC): bits 0-3 state, table at $2420. If the engine is stopped or $6E bit 2 (A/C present) is clear, the clutch is
+opened and the state set to 2 (minimum off time). Does nothing during the actuator tests 9 and $14. States: 0/4 wait until
+the idle load step is gone, 1 open, 2 minimum off time, 3/7 off and waiting for a reason to switch on, 5/6 cut-out at open
+throttle, $A/$B on.
 
 ## 1A1F ControlAsdRelay_MM
 ASD and fuel pump relays (OutputDriverBits bits 2 and 4, switched together). [reviewed]
@@ -474,7 +543,15 @@ or running time is below $2D ($5B with coolant below $8F = 15 °C, the fuel pump
 CrankActivityTimer is at most $D2. Sets BitFlags67 bit 7 once the engine has run for a while.
 
 ## 131E ControlAlternator
-Alternator field control (the controller regulates charging voltage directly). [from name]
+Alternator regulator, called from the 1.9 ms tick; also samples MAP for the scan tool. [reviewed]
+
+Regulation starts above 672 rpm and stops below 448 rpm. The battery is read again at every call; the difference to TargetBatteryVolts
+(1/16 V) gives the duty through the bits of Timer_AlternatorDutyCycle: 3 or more below the target = always on, 2 = 7/8, 1 = 3/4,
+equal = on every second call, 1 above = 1/4, 2 above = 1/8, 3 or more = off. Below 65 counts (about 4 V) the field is only
+switched on in a quarter of the main loop passes. BTVHYS catches a sudden drop of the reading while switching off.
+The field output is $0400 bit 2 with a strobe on $0402 bit 2. Every 128 calls AlternatorDutyFiltered and AlternatorLoadFiltered
+are updated. The second half ($1402) converts AN0, stores ObdMapValue, keeps the smallest and largest MAP between two events
+(MAPTemp_A, MAPTemp_B) and continues with the ISO 9141 and DRB output handlers.
 
 ## FA9D Lookup4ByteTable
 2D table lookup with linear interpolation ("point-slope" format). [reviewed]
@@ -484,7 +561,10 @@ Input: A = x, X = table. Table: count n, then n-1 records (x_i, y_i, slope_hi, s
 returns y_i + (x - x_i) x slope / 256 in A (and B). Slope is a 16-bit value in 1/256 units.
 
 ## FBF2 Lookup5ByteTable
-2D lookup for tables with 5-byte records (16-bit outputs). [from name]
+Curve with 16-bit results: records of 5 bytes (x, y high, y low, slope high, slope low). [reviewed]
+
+In: A = x, X = first record. Below the first x its y is returned, else D = y + (A - x) x slope / 256. There is no count, so the
+last x of a table must be $FF. Second entry Lookup5ByteTable_Enter.
 
 ## B3CA Lookup3DTableRoutine
 3D table lookup with bilinear interpolation, variant with the column axis stored in the table. [reviewed]
@@ -552,7 +632,11 @@ MAP transfer function: A = (A x $F4 + $15DC) / 256, saturating at $FF. [reviewed
 That is MAP value = 0.953 x MAP volts count + 21.9. Used for MapValue and for the baro reading.
 
 ## 8F58 StoreMAPVoltsAndCalcMAPValue
-MAP sensor sampling (synchronised with engine position) and conversion. [from name]
+Start-up: puts the first MAP reading into all MAP variables and sets the barometric pressure. [reviewed]
+
+A = A/D value. BaroPressure takes the present MAP if it was zero (cold RAM), otherwise the default BARDFT. Then it starts the
+A/D scan of AN4-AN7, sets SCI to 7812.5 baud and chooses the pull-up ranges of the two temperature sensors from their first
+reading (below $40: hot range).
 
 ## E85D HandleBaroReadRequirement_MM
 Barometric pressure: key-on reading and slow tracking while running. [reviewed]
@@ -565,14 +649,26 @@ down when it is not and the throttle is at least MaxTPSForBaroRead above MINTHR 
 MinTimerBaroRead_B). Timer_BaroReadInterval paces the steps.
 
 ## E4F7 CheckThrottleRoutine_MM
-Throttle position processing: minimum-throttle learning (MINTHR), idle / WOT detection, TPS faults. [from name]
+Throttle: sensor check, relative opening, full throttle, learning of the closed value. [reviewed]
+
+1. A reading below THRLOW or from THRHIG on is a fault ($D5B3, $D5BB). With a stored fault MINTHR is $33 and the throttle is
+   taken as closed or, when MAP is within MPTHR of barometric pressure, as fully open.
+2. TPSOverMINTHR = TpsVolts - MINTHR. Full throttle ($65 bit 0) from MINTHR + DLTPRP(rpm) on, at most 4.1 V; it ends TPSOFS below.
+3. Learning: at a start below 928 rpm MINTHR goes up by MININC if the reading is far enough above; a reading below MINTHR for
+   CTMNTI passes takes it down by one, with a pause of MAXCNT; with the brake on, rpm above RPMTHR and MAP below MAPTHR (coasting) it goes
+   up by one per closing, at most to MTHRMX.
+4. $65 bit 7 = throttle open: set above MINTHR + MTHRCL, cleared below MINTHR + MTHROP. Opening sets the MAP reference OCTAE lower
+   so that transient fuel starts at once; closing loads the idle feedback delay (DLYTIM, LC57C or DLYTM3 by vehicle speed and rpm).
 
 ## FC69 CalculateVariableRevLimit_MM
-Variable rev limiter (rev limit that depends on vehicle speed / TPS / MAP state). [from name]
+Variable rev limit. [reviewed]
 
-Writes VariableRevLimit from vehicle speed, baro (VarRevLimitBaroFactor) and the TPS table
-RevLimitFromTPSOverMinThr. Not called in B4CC; B559, B4F3 and B4C2 call it from MainSubLoop. In B4CC VariableRevLimit keeps the value $FF
-set at reset, so the fuel cut-off checks against it never trigger and only the fixed rev limits act. [reviewed]
+Not called in B4CC (VariableRevLimit keeps $FF from reset); B559, B4F3 and B4C2 call it from MainSubLoop. With a failed throttle
+sensor the limit is on at once, with a failed MAP sensor it follows the throttle curve $CDCF. Otherwise, above VarRevLimitRPMRef,
+the MAP expected for rpm and throttle (map $CE21 with corrections for coolant, alternator duty, A/C and power steering) is compared with the
+real MAP. If the real MAP stays above it for $CE76 passes, $36 bit 7 is set and the limit follows the throttle curve $CDCF: more air than
+the throttle position explains, for example a throttle that sticks. MAP above VarRevLimitBaroFactor x barometric pressure with
+a closed throttle limits to REVLMT4.
 
 ## 552D ActuatorTestMode_MM
 Runs the DRB actuator test selected by ATMOffset (set by DRB command $13). [reviewed]
@@ -592,7 +688,8 @@ byte-mode download handlers first, and does nothing while a high-speed or downlo
 (DRBSerialMode bits 6-7).
 
 ## 542C EraseErrorCodes
-Clears all stored fault codes. [from name]
+Clears the fault memory: the eight list places, the fault flags $58-$5A, the key-on counters, freeze frame, trip and warm-up
+counters, results of the O2 tests and the bitmap $0135-$0148. [reviewed]
 
 ## 5A29 SendOutputDriverByte
 Sends the relay/solenoid command byte to the SPI output driver and reads back its status. [reviewed]
@@ -699,34 +796,53 @@ clears ObdStatusFlags bits 0-6 and bit 7 of $0130 and $012C. Called from
 StoreMAPVoltsAndCalcMAPValue.
 
 ## 3593 AisState_Unused
-States 2, 3 and 7-11: not used; clear the state nibble back to state 0. [reviewed - data flow]
+Unused idle valve states: go back to state 0. [reviewed]
 
 ## 359A AisState0_EngineStopped
-State 0, key on with the engine stopped: holds BYTEc580 + CALPOS (with BaroAISComp); moves to state 1 once RPM reaches BYTEc581. [reviewed - data flow]
+Idle valve, state 0: engine stopped. Position LC580 + CALPOS with altitude correction; goes to state 1 when the engine runs or
+turns faster than LC581. [reviewed]
 
 ## 35AD AisState1_Cranking
-State 1, cranking / start: AISTRT (coolant temperature) + CALPOS with baro compensation; hands over to the running states through SelectAisStateA when the motor has reached its target. [reviewed - data flow]
+Idle valve, state 1: cranking. Position AISTRT(coolant) + CALPOS with altitude correction, at most AISHLM. When the engine
+runs and the valve has arrived, SelectAisStateA chooses the running state. [reviewed]
 
 ## 35FE AisState4_ThrottleOpen
-State 4, throttle open: position from CalculateAisOpenThrottlePosition (speed MPHPOS, RPM RPMPOS, 3D table, cold CLDPOS, throttle THRPOS). [reviewed - data flow]
+Idle valve, state 4: throttle open, a load step has been made and its delay is running. [reviewed]
+
+Sets the delay LC83D for the next closing, takes over the gear flag at once, clears the power steering step and lets the fan and A/C flags follow
+after AisLoadDelay_FanAc. Position from CalculateAisOpenThrottlePosition. Ends in SelectAisStateA, or SelectAisStateB while requested and applied load
+flags differ.
 
 ## 3864 AisState5_ClosedThrottle
-State 5, throttle closed: closed-loop idle speed control (CalculateAisPosition1), A/C compensation, decel fuel cut decision, load steps. [reviewed - data flow]
+Idle valve, state 5: throttle closed, a load step has been made and its delay is running. [reviewed]
+
+Calls the fuel cut decision, both MAP references, the counter for the A/C step and IdleAirLearning_ClosedThrottle; lets the applied load flags follow the
+requested ones after their delays; then gear step, AisZeroPositionGuard and UpdateIdleRpmDelta, which contains the actual speed control.
 
 ## 3EB1 AisState6_SpeedControl
-State 6, speed control active (BitFlags66 bit 6, set by ControlCruiseServo1_MM). [reviewed - data flow]
+Idle valve, state 6: throttle closed while driving, delay of a load step running. [reviewed]
+
+The valve follows a manifold pressure instead of a speed: CalculateDecelMapReference gives the wanted MAP, AdjustAisToDecelMapReference moves the valve towards it. Used
+above MPHREF and during speed control (SelectAisStateA). Load flags as in state 5.
 
 ## 367D AisState12_ThrottleOpen
-State 12: as state 4, and applies the load-step records (AdjustAISPosition_A/B). [reviewed - data flow]
+Idle valve, state 12: throttle open, the normal state. [reviewed]
+
+Tries the eight load step records at $37DE in turn (fan A, B, both, A/C on; A/C off; fan off, one stage down) with AdjustAISPosition_A / _B; the first that
+matches is made. A cut-out of the A/C at open throttle (states 5 and 6) removes its step without delay.
 
 ## 38CE AisState13_ClosedThrottle
-State 13: as state 5, with the load-step records. [reviewed - data flow]
+Idle valve, state 13: throttle closed, the normal state: idle speed control. [reviewed]
+
+Like state 5, but tries the ten load step records at $3DA9..$3E03 (power steering, fan, A/C; on and off) and the two gear records at $3E0D / $3E17. The power steering
+step is only given below LC77C rpm.
 
 ## 3F16 AisState14_SpeedControl
-State 14: as state 6, with the load-step records. [reviewed - data flow]
+Idle valve, state 14: throttle closed while driving, the normal state. Like state 6, and tries the load step records at
+$3DA9..$3E03. [reviewed]
 
 ## 35EB AisState15_MapLimpIn
-State 15, MAP sensor failure (b58_IPL1 bit 5 or 7, set by VerifyOperationOfMapSensor_MM): fixed position of $20 steps, load flags cleared. [reviewed - data flow]
+Idle valve, state 15: MAP sensor failed. Fixed position of 32 steps, no load steps, until the sensor is good again. [reviewed]
 
 ## 4192 SelectAisStateA
 Picks the running AIS state from the set 12-14 and stores it in the low nibble of AISSubIndex. [reviewed]
@@ -939,12 +1055,13 @@ $040B, $040C and $040F bits 4-7; $0407 = $1B, $0408 bits 4-7 set, $040A bits 0/1
 2/5/7 cleared, $040D = $33. The meaning of the device registers is not known.
 
 ## 84F6 CrankMapRpmUpdate
-Crank-synchronous update: converts the MAP sample to MapValue and computes engine RPM from the period between edges. [reviewed - data flow]
+New MapValue and EngineRpm. [reviewed]
 
-Called with A = previous MAP volts (averaged with MapVolts). Keeps the last three RPM values in
-RpmHistory0-2 and the previous period in CrankPeriodPrev, which the (dormant) misfire monitor uses.
-RPM = RpmScaleA/B (or calibration $CB94/$CB96 when SyncFlags74 bit 0 is set) divided by the period.
-Original name GET_AVERAGE_MAP_READING.
+A = A/D value of MAP; the mean with MapVolts, taken 60 degrees earlier, is converted. The speed comes from the time of the 60 degrees between
+phase 0 and phase 3, multiplied by 3: EngineRpm = K / time. K has two values: 120,000,000 for the groups of cylinders 2 and 3, which is exactly 60 degrees, and
+122,257,788 for those of cylinders 1 and 4, which corresponds to 61.1 degrees: the edge after the wide slot comes about 1.1 degrees
+earlier than its nominal place. RpmScaleA/B in RAM hold the second value, the misfire monitor can learn it. The last three speeds are kept
+in RpmHistory0-2.
 
 ## EA6B EvalConditionList
 Evaluates a condition list at X (count, then 4-byte entries: RAM pointer, mask, operation) and returns Z clear if all hold. [reviewed]
@@ -964,11 +1081,12 @@ and calls ThrowNonCriticalError with the record's descriptor. A pass goes to Obd
 healing).
 
 ## ED24 ObdMisfireMilLogic
-MIL handling for misfire: sets ObdStatusFlags bit 3 (blink) while a catalyst-damaging misfire is present, and turns the MIL off after enough good trips. [inferred]
+Flashing of the MIL for a misfire that damages the catalyst, and switching the MIL off after good trips. [reviewed]
 
-Uses the misfire similar-conditions record at $0129 and a timer from TABLEcc79(RPM). The MIL
-(ObdStatusFlags bit 7) is cleared when ObdGoodTripCount >= 3 and neither the misfire nor the fuel
-system record has a pending fault.
+MisfireMilFlasher: bits 0-6 count down one half period (constant at $ED23), bit 7 is the lamp phase. At the start of each period: ObdStatusFlags bit 4 (damaging misfire) is
+taken over and cleared, and MisfireMilHoldCount is raised to LCC73(rpm); while that count is not used up the lamp flashes. Without a pending misfire (MisfireCondFlags bit 1) both
+are cleared at once. The MIL request (ObdStatusFlags bit 7) is withdrawn when the lamp is not flashing, ObdGoodTripCount is at least 3 and neither the misfire nor the fuel system record
+is pending.
 
 ## EDAD ObdWarmupCycleCheck
 Counts an OBD-II warm-up cycle once per trip: coolant at least $C7 and at least $16 above StartCoolantTemp. Sets ObdStatusFlags bit 5 and increments WarmupCycleCount. [reviewed]
@@ -1734,9 +1852,19 @@ Idle valve zero guard: with position and target both at zero, every 128 loops it
 2 steps so that the valve is driven closed again. [reviewed]
 
 ## 3B19 UpdateIdleRpmDelta
-Once per cylinder event computes the engine speed change for the idle control: IdleRpmDelta_HB,
-scaled by the crank period, filtered into IdleRpmChangeFiltered_HB. The rest is the proportional,
-integral and derivative calculation of the idle controller. [reviewed]
+Idle speed control, called once per pass by the closed-throttle states; calculates once per crank event group ($76 bit 1). [reviewed]
+
+1. Speed change since the last event, scaled by the crank period, optionally filtered (LC6CC), gives ModifiedDeltaRPMFractionReducing (128 = steady).
+2. Speed error in steps of 16 rpm: IdleRpmErrorIndex = 64 + error / 16. LC6CD (P/N) or LC6EC (gear) turns it into IdleRpmErrorTerm.
+3. EngineIdleIncrDecrBit7 = 1. - 2. (128 = nothing to do, above 128 the valve must close). The value is summed in IdleRpmIntegral; when the sum exceeds
+   LC71A(MAP) + LC70B(coolant) it is cleared and one correction is made.
+4. Correction in valve steps: LC747 x LC756 closing, LC729 x LC738 opening, rounded to whole steps.
+5. If that is less than one step, the error lies in the **dead band**. Then, only with the car at rest and coolant above LB9D2, the spark takes over: IdleStepResidue
+   changes by the first byte of LB9AA / LB9BD (0.5 degrees per count), and when it would exceed LB9D0 the valve moves by one step instead (the spark goes back by LB9D1).
+6. During rolling idle ($66 bit 3) the valve is kept between LC64C + CALPOS - LC885 and + LC884.
+
+Nothing is done while a load step is pending. With a cold engine the dead band is therefore a permanent error: 8 to 88 rpm, depending on the calibration
+(table in docs/en/emulation_results.md).
 
 ## 3D95 MultiplyTempvar1ByA_Unsign_C
 Multiplies A by the altitude factor and adds the result, limited to $FF (third copy of the same

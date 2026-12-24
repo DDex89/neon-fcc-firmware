@@ -206,7 +206,7 @@ LEA4B:
         jmp     >LE9C9
 
 LEA58:
-        jsr     >ObdMisfireMilLogic                  ; MIL handling for misfire: sets ObdStatusFlags bit 3 (blink) while a catalyst-damaging misf
+        jsr     >ObdMisfireMilLogic                  ; Flashing of the MIL for a misfire that damages the catalyst, and switching the MIL off aft
         jsr     >ObdWarmupCycleCheck                 ; Counts an OBD-II warm-up cycle once per trip: coolant at least $C7 and at least $16 above
         jsr     >ObdAutoClearCodes                   ; After 40 warm-up cycles without the MIL, erases the codes, the confirmed bits of all monit
         jsr     >ObdTripEndLogic                     ; End-of-trip logic: once the engine has run long enough ($2C) and the O2 response and secon
@@ -729,12 +729,15 @@ LED23:
 ;---------------------------------------------------------------------------------------------------
 ; ObdMisfireMilLogic  ($ED24)
 ;
-; MIL handling for misfire: sets ObdStatusFlags bit 3 (blink) while a catalyst-damaging misfire is
-; present, and turns the MIL off after enough good trips. [inferred]
+; Flashing of the MIL for a misfire that damages the catalyst, and switching the MIL off after
+; good trips. [reviewed]
 ;
-; Uses the misfire similar-conditions record at $0129 and a timer from TABLEcc79(RPM). The MIL
-; (ObdStatusFlags bit 7) is cleared when ObdGoodTripCount >= 3 and neither the misfire nor the
-; fuel system record has a pending fault.
+; MisfireMilFlasher: bits 0-6 count down one half period (constant at $ED23), bit 7 is the lamp
+; phase. At the start of each period: ObdStatusFlags bit 4 (damaging misfire) is taken over and
+; cleared, and MisfireMilHoldCount is raised to LCC73(rpm); while that count is not used up the
+; lamp flashes. Without a pending misfire (MisfireCondFlags bit 1) both are cleared at once. The
+; MIL request (ObdStatusFlags bit 7) is withdrawn when the lamp is not flashing, ObdGoodTripCount
+; is at least 3 and neither the misfire nor the fuel system record is pending.
 ;
 ; Called from: ObdMonitorScheduler
 ;---------------------------------------------------------------------------------------------------

@@ -190,31 +190,29 @@
 "en": "Spark advance correction over coolant and MAP, open throttle"
 },
 "B9AA": {
-"unit": "2d",
-"ru": "Холостой ход: уменьшение УОЗ при ошибке вниз, кривая по остатку шага РХХ",
-"en": "Idle: spark taken back for a downward idle error, curve over the rest of the valve step",
-"x": "IdleStepResidue"
+"unit": "deg",
+"ru": "Холостой ход, внутри зоны нечувствительности, обороты выше цели: уменьшение УОЗ за одну поправку. Читается только первый байт; дальше лежит подобие кривой, которую никто не использует",
+"en": "Idle, inside the dead band, speed too high: spark taken back per correction. Only the first byte is read; what follows is laid out like a curve but never used"
 },
 "B9BD": {
-"unit": "2d",
-"ru": "Холостой ход: увеличение УОЗ при ошибке вверх, кривая по остатку шага РХХ",
-"en": "Idle: spark added for an upward idle error, curve over the rest of the valve step",
-"x": "IdleStepResidue"
+"unit": "deg",
+"ru": "Холостой ход, внутри зоны нечувствительности, обороты ниже цели: увеличение УОЗ за одну поправку. Читается только первый байт",
+"en": "Idle, inside the dead band, speed too low: spark added per correction. Only the first byte is read"
 },
 "B9D0": {
-"unit": "n",
-"ru": "Холостой ход: наибольшее изменение УОЗ за одно событие от остатка шага РХХ",
-"en": "Idle: largest spark change per cylinder event from the valve step rest"
+"unit": "deg",
+"ru": "Холостой ход, внутри зоны нечувствительности: наибольшая поправка УОЗ, дальше клапан делает один шаг",
+"en": "Idle, inside the dead band: largest spark correction; beyond it the valve moves by one step"
 },
 "B9D1": {
-"unit": "n",
-"ru": "Холостой ход: шаги РХХ, когда поправка УОЗ упёрлась в предел",
-"en": "Idle: valve steps taken when the spark correction is at its limit"
+"unit": "deg",
+"ru": "Холостой ход: поправка УОЗ, которая остаётся после такого шага клапана",
+"en": "Idle: spark correction that remains, with the opposite sign, after such a valve step"
 },
 "B9D2": {
 "unit": "C",
-"ru": "Холостой ход: температура ОЖ, выше которой остаток шага РХХ отдаётся зажиганию",
-"en": "Idle: coolant above which the valve step rest is given to the spark"
+"ru": "Холостой ход: температура ОЖ, выше которой ошибка внутри зоны нечувствительности исправляется зажиганием (машина стоит)",
+"en": "Idle: coolant above which errors inside the dead band are corrected with the spark (car at rest)"
 },
 "B9D3": {
 "unit": "rpm",
@@ -234,12 +232,16 @@
 "B9D6": {
 "unit": "2d",
 "ru": "Поправка УОЗ холостого хода по температуре ОЖ, обычный случай",
-"en": "Idle spark correction over coolant, normal case"
+"en": "Idle spark correction over coolant, normal case",
+"x": "CoolantTemp",
+"y": "deg"
 },
 "B9E5": {
 "unit": "2d",
 "ru": "Поправка УОЗ холостого хода по температуре ОЖ, низкие обороты или сразу после смены передачи",
-"en": "Idle spark correction over coolant, low rpm or just after a gear change"
+"en": "Idle spark correction over coolant, low rpm or just after a gear change",
+"x": "CoolantTemp",
+"y": "deg"
 },
 "B9F4": {
 "unit": "C",
@@ -260,25 +262,29 @@
 "unit": "2d",
 "ru": "Добавка УОЗ, когда обороты ниже целевых, передача включена",
 "en": "Idle spark added when the engine speed is below the target, gear engaged",
-"x": "EngineIdleIncrDecrBit7"
+"x": "EngineIdleIncrDecrBit7",
+"y": "deg"
 },
 "BA0C": {
 "unit": "2d",
 "ru": "Уменьшение УОЗ, когда обороты выше целевых, передача включена",
 "en": "Idle spark taken back when the engine speed is above the target, gear engaged",
-"x": "EngineIdleIncrDecrBit7"
+"x": "EngineIdleIncrDecrBit7",
+"y": "deg"
 },
 "BA1F": {
 "unit": "2d",
 "ru": "Добавка УОЗ, когда обороты ниже целевых, P/N",
 "en": "Idle spark added when the engine speed is below the target, park or neutral",
-"x": "EngineIdleIncrDecrBit7"
+"x": "EngineIdleIncrDecrBit7",
+"y": "deg"
 },
 "BA32": {
 "unit": "2d",
 "ru": "Уменьшение УОЗ, когда обороты выше целевых, P/N",
 "en": "Idle spark taken back when the engine speed is above the target, park or neutral",
-"x": "EngineIdleIncrDecrBit7"
+"x": "EngineIdleIncrDecrBit7",
+"y": "deg"
 },
 "BA45": {
 "unit": "trim",
@@ -294,52 +300,64 @@
 "unit": "2d",
 "ru": "Поправка УОЗ холостого хода по кратковременной коррекции топлива, передача выключена",
 "en": "Idle spark correction over the short-term fuel trim, no gear engaged",
-"x": "Counter_O2SensorFeedbackCount_Signed + $80"
+"x": "Counter_O2SensorFeedbackCount_Signed + $80",
+"y": "deg"
 },
 "BA5E": {
 "unit": "2d",
 "ru": "Поправка УОЗ холостого хода по кратковременной коррекции топлива, передача включена",
 "en": "Idle spark correction over the short-term fuel trim, gear engaged",
-"x": "Counter_O2SensorFeedbackCount_Signed + $80"
+"x": "Counter_O2SensorFeedbackCount_Signed + $80",
+"y": "deg"
 },
 "BA75": {
 "unit": "2d",
 "ru": "Добавка УОЗ при работающем EGR, по разрежению",
 "en": "Spark advance added while EGR flows, over manifold vacuum",
-"x": "vacuum"
+"x": "vacuum",
+"y": "deg"
 },
 "BA8C": {
 "unit": "2d",
 "ru": "Поправка УОЗ по температуре впуска, умножается на BASMAP и BASRPM",
 "en": "Spark correction over intake air temperature, multiplied by BASMAP and BASRPM",
-"x": "ChargeTemp"
+"x": "ChargeTemp",
+"y": "deg"
 },
 "BA9B": {
 "unit": "2d",
 "ru": "Множитель по MAP для поправки УОЗ по температуре впуска",
-"en": "Factor over MAP for the intake air spark correction"
+"en": "Factor over MAP for the intake air spark correction",
+"x": "MapValue",
+"y": "pct"
 },
 "BAAA": {
 "unit": "2d",
 "ru": "Множитель по оборотам для поправки УОЗ по температуре впуска",
 "en": "Factor over rpm for the intake air spark correction",
-"x": "EngineRpm_HB"
+"x": "EngineRpm_HB",
+"y": "pct"
 },
 "BAC1": {
 "unit": "2d",
 "ru": "Поправка УОЗ холостого хода по температуре впуска",
 "en": "Idle spark correction over intake air temperature",
-"x": "ChargeTemp"
+"x": "ChargeTemp",
+"y": "deg"
 },
 "BAC8": {
 "unit": "2d",
 "ru": "Множитель по MAP для поправки УОЗ холостого хода по температуре впуска",
-"en": "Factor over MAP for the intake air correction of the idle spark"
+"en": "Factor over MAP for the intake air correction of the idle spark",
+"x": "MapValue",
+"y": "pct"
 },
 "BACF": {
 "unit": "2d",
 "ru": "Добавка УОЗ по таймеру обогащения на частичной нагрузке",
-"en": "Spark advance added over the part throttle enrichment timer"
+"en": "Spark advance added over the part throttle enrichment timer",
+"x": "ThrottleEnrichmentRamp",
+"y": "deg"
 },
 "BAE6": {
 "unit": "3d",
@@ -414,12 +432,15 @@
 "BB93": {
 "unit": "2d",
 "ru": "Порог напряжения датчика детонации по оборотам",
-"en": "Knock threshold voltage over engine speed"
+"en": "Knock threshold voltage over engine speed",
+"x": "EngineRpm_HB",
+"y": "adc"
 },
 "BBAA": {
 "unit": "2d",
 "ru": "Уменьшение УОЗ на вольт сигнала датчика детонации",
-"en": "Knock retard per volt of knock signal"
+"en": "Knock retard per volt of knock signal",
+"x": "KnockVolts"
 },
 "BBB1": {
 "unit": "deg",
@@ -464,22 +485,30 @@
 "BBBE": {
 "unit": "2d",
 "ru": "Наибольший отскок УОЗ по MAP",
-"en": "Largest knock retard over MAP"
+"en": "Largest knock retard over MAP",
+"x": "MapValue",
+"y": "deg"
 },
 "BBC9": {
 "unit": "2d",
 "ru": "Наибольший отскок УОЗ по MAP",
-"en": "Largest knock retard over MAP"
+"en": "Largest knock retard over MAP",
+"x": "MapValue",
+"y": "deg"
 },
 "BBD4": {
 "unit": "2d",
 "ru": "Выученный отскок УОЗ по MAP, масштабируется AdaptiveRetardIndex",
-"en": "Learned knock retard over MAP, scaled with AdaptiveRetardIndex"
+"en": "Learned knock retard over MAP, scaled with AdaptiveRetardIndex",
+"x": "MapValue",
+"y": "deg"
 },
 "BBEF": {
 "unit": "2d",
 "ru": "Выученный отскок УОЗ по оборотам, масштабируется AdaptiveRetardIndex",
-"en": "Learned knock retard over rpm, scaled with AdaptiveRetardIndex"
+"en": "Learned knock retard over rpm, scaled with AdaptiveRetardIndex",
+"x": "EngineRpm_HB",
+"y": "deg"
 },
 "BC0A": {
 "unit": "map",
@@ -554,7 +583,9 @@
 "BC18": {
 "unit": "2d",
 "ru": "Отскок УОЗ по скорости открытия дросселя, без выученной детонации",
-"en": "Spark retard over the throttle opening rate, without learned knock"
+"en": "Spark retard over the throttle opening rate, without learned knock",
+"x": "throttle change",
+"y": "deg"
 },
 "BC23": {
 "unit": "map",
@@ -579,7 +610,9 @@
 "BC27": {
 "unit": "2d",
 "ru": "Отскок УОЗ по скорости открытия дросселя, с выученной детонацией",
-"en": "Spark retard over the throttle opening rate, with learned knock"
+"en": "Spark retard over the throttle opening rate, with learned knock",
+"x": "throttle change",
+"y": "deg"
 },
 "BC32": {
 "unit": "C",
@@ -629,28 +662,35 @@
 "BC3B": {
 "unit": "2d",
 "ru": "Наибольшее ожидание сообщения коробки о передаче, по температуре ОЖ",
-"en": "Longest wait for the gear message of the transmission controller, over coolant"
+"en": "Longest wait for the gear message of the transmission controller, over coolant",
+"x": "CoolantTemp"
 },
 "BC46": {
 "unit": "2d",
 "ru": "Отскок при рывке трансмиссии: порог изменения оборотов по отношению скорость/обороты (передаче)",
-"en": "Driveline shock retard: rpm change that starts it, over the speed/rpm ratio (gear)"
+"en": "Driveline shock retard: rpm change that starts it, over the speed/rpm ratio (gear)",
+"x": "SpeedToRpmRatio"
 },
 "BC5D": {
 "unit": "2d",
 "ru": "Отскок при рывке трансмиссии: множитель по отношению скорость/обороты",
 "en": "Driveline shock retard: factor over the speed/rpm ratio",
-"x": "SpeedToRpmRatio"
+"x": "SpeedToRpmRatio",
+"y": "pct"
 },
 "BC74": {
 "unit": "2d",
 "ru": "Отскок при рывке трансмиссии: множитель по температуре ОЖ",
-"en": "Driveline shock retard: factor over coolant temperature"
+"en": "Driveline shock retard: factor over coolant temperature",
+"x": "CoolantTemp",
+"y": "pct"
 },
 "BC8B": {
 "unit": "2d",
 "ru": "Отскок при рывке трансмиссии: множитель по оборотам",
-"en": "Driveline shock retard: factor over rpm"
+"en": "Driveline shock retard: factor over rpm",
+"x": "EngineRpm_HB",
+"y": "pct"
 },
 "BC9E": {
 "unit": "3d",
@@ -665,12 +705,15 @@
 "BCE0": {
 "unit": "2d",
 "ru": "Отскок от плавного роста оборотов: множитель по температуре ОЖ",
-"en": "Retard from a steady rpm rise: factor over coolant temperature"
+"en": "Retard from a steady rpm rise: factor over coolant temperature",
+"x": "CoolantTemp",
+"y": "pct"
 },
 "BCEF": {
 "unit": "2d",
 "ru": "Отскок от плавного роста оборотов: порог изменения оборотов по отношению скорость/обороты",
-"en": "Retard from a steady rpm rise: lowest rpm change over the speed/rpm ratio"
+"en": "Retard from a steady rpm rise: lowest rpm change over the speed/rpm ratio",
+"x": "SpeedToRpmRatio"
 },
 "BD06": {
 "unit": "3d",
@@ -696,13 +739,15 @@
 "unit": "2d",
 "ru": "Добавка УОЗ холостого хода при падении оборотов",
 "en": "Idle spark added for falling rpm",
-"x": "rpm change"
+"x": "rpm change",
+"y": "deg"
 },
 "BD4B": {
 "unit": "2d",
 "ru": "Уменьшение УОЗ холостого хода при росте оборотов",
 "en": "Idle spark taken back for rising rpm",
-"x": "rpm change"
+"x": "rpm change",
+"y": "deg"
 },
 "BD69": {
 "unit": "map",
@@ -712,7 +757,9 @@
 "BD6A": {
 "unit": "2d",
 "ru": "Отскок УОЗ по скорости автомобиля",
-"en": "Spark retard over vehicle speed"
+"en": "Spark retard over vehicle speed",
+"x": "speedS",
+"y": "deg"
 },
 "BD71": {
 "unit": "C",
@@ -781,9 +828,10 @@
 },
 "BD9B": {
 "unit": "2d",
-"ru": "Самый поздний конец впрыска по оборотам",
-"en": "Latest injection end over rpm",
-"x": "EngineRpm_HB"
+"ru": "Ранний впрыск (только для кодов $F1-$F5): доля длительности по оборотам",
+"en": "Early injection (timing codes $F1-$F5 only): share of the pulse width over rpm",
+"x": "EngineRpm_HB",
+"y": "pct"
 },
 "BDAA": {
 "unit": "C",
@@ -803,12 +851,14 @@
 "BDAD": {
 "unit": "2d",
 "ru": "Подготовительный впрыск при включении зажигания, по температуре ОЖ",
-"en": "Prime pulse at key-on over coolant temperature"
+"en": "Prime pulse at key-on over coolant temperature",
+"x": "CoolantTemp"
 },
 "BDBC": {
 "unit": "2d",
 "ru": "Пусковое топливо по температуре ОЖ. Длительность, мкс = [STRTFL² × (1 − STFBAR − STFTMP) × EPPMUL + BATOFF × 4] × 4",
-"en": "Start fuel over coolant temperature. Pulse width in us = [STRTFL^2 x (1 - STFBAR - STFTMP) x EPPMUL + BATOFF x 4] x 4"
+"en": "Start fuel over coolant temperature. Pulse width in us = [STRTFL^2 x (1 - STFBAR - STFTMP) x EPPMUL + BATOFF x 4] x 4",
+"x": "CoolantTemp"
 },
 "BDE3": {
 "unit": "C",
@@ -818,39 +868,50 @@
 "BDE4": {
 "unit": "2d",
 "ru": "Множитель пускового топлива по оборотам, дроссель закрыт",
-"en": "Starting fuel factor over rpm, throttle closed"
+"en": "Starting fuel factor over rpm, throttle closed",
+"x": "rpm4",
+"y": "pct"
 },
 "BE0B": {
 "unit": "2d",
 "ru": "Множитель пускового топлива по оборотам, дроссель открыт",
-"en": "Starting fuel factor over rpm, throttle open"
+"en": "Starting fuel factor over rpm, throttle open",
+"x": "rpm4",
+"y": "pct"
 },
 "BE32": {
 "unit": "2d",
 "ru": "Уменьшение пускового топлива за время прокрутки: множитель по температуре ОЖ",
 "x": "CoolantTemp",
-"en": "Start fuel reduction over cranking time: factor over coolant temperature"
+"en": "Start fuel reduction over cranking time: factor over coolant temperature",
+"y": "pct"
 },
 "BE41": {
 "unit": "2d",
 "ru": "Уменьшение пускового топлива по числу импульсов при прокрутке",
-"en": "Start fuel reduction over the number of crank events"
+"en": "Start fuel reduction over the number of crank events",
+"x": "crank events",
+"y": "pct"
 },
 "BE5C": {
 "unit": "2d",
 "ru": "Высотная поправка пускового топлива: множитель по температуре ОЖ",
 "x": "CoolantTemp",
-"en": "Altitude correction of the start fuel: factor over coolant temperature"
+"en": "Altitude correction of the start fuel: factor over coolant temperature",
+"y": "pct"
 },
 "BE63": {
 "unit": "2d",
 "ru": "Уменьшение пускового топлива по атмосферному давлению",
-"en": "Start fuel reduction over barometric pressure"
+"en": "Start fuel reduction over barometric pressure",
+"x": "BaroPressure",
+"y": "pct"
 },
 "BE8A": {
 "unit": "2d",
 "ru": "Поправка к температуре ОЖ после короткой остановки (нагрев от горячего двигателя), по времени работы до остановки",
-"en": "Coolant temperature correction after a short stop (heat soak), over the run time before the stop"
+"en": "Coolant temperature correction after a short stop (heat soak), over the run time before the stop",
+"x": "EngineRunningTimeBeforeStall"
 },
 "BE95": {
 "unit": "C",
@@ -866,7 +927,9 @@
 "BEA5": {
 "unit": "2d",
 "ru": "Время открытия форсунки по напряжению батареи",
-"en": "Injector dead time over battery voltage"
+"en": "Injector dead time over battery voltage",
+"x": "BatteryVolts",
+"y": "us16"
 },
 "BEB8": {
 "unit": "n",
@@ -882,7 +945,8 @@
 "unit": "2d",
 "ru": "Поправка длительности впрыска по перепаду давления на форсунке (атмосферное минус MAP)",
 "x": "vacuum",
-"en": "Pulse width correction for the pressure across the injector (barometric pressure minus MAP)"
+"en": "Pulse width correction for the pressure across the injector (barometric pressure minus MAP)",
+"y": "pct"
 },
 "BEC9": {
 "unit": "3d",
@@ -932,7 +996,9 @@
 "C091": {
 "unit": "2d",
 "ru": "Граница MAP по оборотам между обычным режимом и обогащением на большой нагрузке",
-"en": "MAP limit over rpm between normal running and high-load enrichment"
+"en": "MAP limit over rpm between normal running and high-load enrichment",
+"x": "EngineRpm_HB",
+"y": "map"
 },
 "C0A8": {
 "unit": "tps",
@@ -943,7 +1009,8 @@
 "unit": "2d",
 "ru": "Полный дроссель: открытие по оборотам, при котором он распознаётся",
 "en": "Wide open throttle: throttle opening over rpm at which it is recognised",
-"x": "EngineRpm_HB"
+"x": "EngineRpm_HB",
+"y": "tps"
 },
 "C0B4": {
 "unit": "tps",
@@ -1004,38 +1071,50 @@
 "C27E": {
 "unit": "2d",
 "ru": "Высотная поправка топлива при прогреве",
-"en": "Altitude correction of the warm-up fuel"
+"en": "Altitude correction of the warm-up fuel",
+"x": "BaroPressure"
 },
 "C28D": {
 "unit": "2d",
 "ru": "Поправка топлива по атмосферному давлению",
-"en": "Fuel correction over barometric pressure"
+"en": "Fuel correction over barometric pressure",
+"x": "BaroPressure",
+"y": "pct"
 },
 "C29C": {
 "unit": "2d",
 "ru": "Множитель по MAP для поправки BARENR",
-"en": "Factor over MAP for BARENR"
+"en": "Factor over MAP for BARENR",
+"x": "MapValue",
+"y": "pct"
 },
 "C2AB": {
 "unit": "2d",
 "ru": "Множитель по оборотам для поправки BARENR",
-"en": "Factor over engine speed for BARENR"
+"en": "Factor over engine speed for BARENR",
+"x": "EngineRpm_HB",
+"y": "pct"
 },
 "C2CA": {
 "unit": "2d",
 "ru": "Поправка топлива по температуре впуска",
 "x": "ChargeTemp",
-"en": "Fuel correction over intake air temperature"
+"en": "Fuel correction over intake air temperature",
+"y": "pct"
 },
 "C2DD": {
 "unit": "2d",
 "ru": "Множитель по MAP для поправки AIRTMP",
-"en": "Factor over MAP for AIRTMP"
+"en": "Factor over MAP for AIRTMP",
+"x": "MapValue",
+"y": "pct"
 },
 "C2E8": {
 "unit": "2d",
 "ru": "Множитель по оборотам для поправки AIRTMP",
-"en": "Factor over engine speed for AIRTMP"
+"en": "Factor over engine speed for AIRTMP",
+"x": "EngineRpm_HB",
+"y": "pct"
 },
 "C2F3": {
 "unit": "tps",
@@ -1077,7 +1156,9 @@
 "C316": {
 "unit": "2d",
 "ru": "Обеднение при закрытии дросселя, по температуре ОЖ (0 = без обеднения)",
-"en": "Lean-out for a closing throttle over coolant temperature (0 = none)"
+"en": "Lean-out for a closing throttle over coolant temperature (0 = none)",
+"x": "CoolantTemp",
+"y": "pct"
 },
 "C325": {
 "unit": "tps",
@@ -1097,7 +1178,9 @@
 "C328": {
 "unit": "2d",
 "ru": "Замедление, MAP падает: множитель обеднения по температуре ОЖ",
-"en": "Deceleration, MAP falling: lean-out factor over coolant temperature"
+"en": "Deceleration, MAP falling: lean-out factor over coolant temperature",
+"x": "CoolantTemp",
+"y": "pct"
 },
 "C337": {
 "unit": "map",
@@ -1127,24 +1210,30 @@
 "C33D": {
 "unit": "2d",
 "ru": "MAP растёт: вес, с которым сглаженный MAP догоняет текущий, по температуре ОЖ (длительность обогащения)",
-"en": "MAP rising: weight with which the filtered MAP follows, over coolant (length of the enrichment)"
+"en": "MAP rising: weight with which the filtered MAP follows, over coolant (length of the enrichment)",
+"x": "CoolantTemp",
+"y": "pct"
 },
 "C348": {
 "unit": "2d",
 "ru": "Дроссель открывается: вес, с которым среднее дросселя догоняет текущее, по температуре ОЖ (длительность обогащения)",
-"en": "Throttle opening: weight with which the throttle average follows, over coolant (length of the enrichment)"
+"en": "Throttle opening: weight with which the throttle average follows, over coolant (length of the enrichment)",
+"x": "CoolantTemp",
+"y": "pct"
 },
 "C353": {
 "unit": "2d",
 "ru": "Вес, с которым сглаженный MAP догоняет падение, по температуре ОЖ",
 "x": "CoolantTemp",
-"en": "Filter weight of MAP while it falls, over coolant temperature"
+"en": "Filter weight of MAP while it falls, over coolant temperature",
+"y": "pct"
 },
 "C35A": {
 "unit": "2d",
 "ru": "Вес, с которым среднее дросселя догоняет закрытие, по температуре ОЖ",
 "x": "CoolantTemp",
-"en": "Filter weight of the throttle while it closes, over coolant temperature"
+"en": "Filter weight of the throttle while it closes, over coolant temperature",
+"y": "pct"
 },
 "C361": {
 "unit": "n",
@@ -1159,7 +1248,8 @@
 "C363": {
 "unit": "2d",
 "ru": "Асинхронный впрыск: множитель по температуре ОЖ",
-"en": "Asynchronous fuel pulse: factor over coolant temperature"
+"en": "Asynchronous fuel pulse: factor over coolant temperature",
+"x": "CoolantTemp"
 },
 "C372": {
 "unit": "2d",
@@ -1170,7 +1260,8 @@
 "C381": {
 "unit": "2d",
 "ru": "Асинхронный впрыск: номер столбца по открытию дросселя (старшие четыре бита)",
-"en": "Asynchronous fuel pulse: column number over throttle opening (upper four bits)"
+"en": "Asynchronous fuel pulse: column number over throttle opening (upper four bits)",
+"x": "TPSOverMINTHR"
 },
 "C3A4": {
 "unit": "2d",
@@ -1203,7 +1294,8 @@
 "C43A": {
 "unit": "2d",
 "ru": "Топливо на движение РХХ: множитель по числу шагов",
-"en": "Extra fuel for idle valve moves: factor over the number of steps"
+"en": "Extra fuel for idle valve moves: factor over the number of steps",
+"x": "valve steps"
 },
 "C449": {
 "unit": "n",
@@ -1277,8 +1369,10 @@
 },
 "C458": {
 "unit": "2d",
-"ru": "Время до замкнутого контура по температуре ОЖ при пуске (x 2,75 с)",
-"en": "Time to closed loop over the coolant temperature at the start (x 2.75 s)"
+"ru": "Время до замкнутого контура по температуре ОЖ при пуске",
+"en": "Time to closed loop over the coolant temperature at the start",
+"x": "CoolantTemp",
+"y": "t275"
 },
 "C46B": {
 "unit": "trim",
@@ -1352,8 +1446,10 @@
 },
 "C4D0": {
 "unit": "2d",
-"ru": "Время до обучения долговременной коррекции по температуре ОЖ (x 2,75 с)",
-"en": "Time to long-term learning over the coolant temperature at the start (x 2.75 s)"
+"ru": "Время до обучения долговременной коррекции по температуре ОЖ",
+"en": "Time to long-term learning over the coolant temperature at the start",
+"x": "CoolantTemp",
+"y": "t275"
 },
 "C4DF": {
 "unit": "map",
@@ -1482,14 +1578,17 @@
 },
 "C4F9": {
 "unit": "2d",
-"ru": "Поправка наполнения по MAP",
-"en": "Volumetric efficiency correction over MAP"
+"ru": "Уменьшение топлива при открытом EGR (отработавшие газы занимают место воздуха), по разрежению",
+"en": "Fuel reduction with the EGR valve open (exhaust gas replaces fresh air), over vacuum",
+"x": "vacuum",
+"y": "pct"
 },
 "C510": {
 "unit": "2d",
-"ru": "Поправка наполнения по оборотам",
+"ru": "Уменьшение топлива при открытом EGR: множитель по оборотам",
 "x": "EngineRpm_HB",
-"en": "Volumetric efficiency correction over engine speed"
+"en": "Fuel reduction with the EGR valve open: factor over engine speed",
+"y": "pct"
 },
 "C51F": {
 "unit": "n",
@@ -1565,13 +1664,15 @@
 "unit": "2d",
 "ru": "Конец отсечки при замедлении: обороты по температуре ОЖ",
 "x": "CoolantTemp",
-"en": "End of the deceleration fuel cut: engine speed over coolant temperature"
+"en": "End of the deceleration fuel cut: engine speed over coolant temperature",
+"y": "rpm"
 },
 "C53E": {
 "unit": "2d",
 "ru": "Конец отсечки при замедлении: обороты по нагрузке генератора",
 "x": "AlternatorLoadFiltered",
-"en": "End of the deceleration fuel cut: engine speed over alternator load"
+"en": "End of the deceleration fuel cut: engine speed over alternator load",
+"y": "rpm"
 },
 "C549": {
 "unit": "step",
@@ -1620,13 +1721,13 @@
 },
 "C56F": {
 "unit": "rpm",
-"ru": "Ограничитель оборотов при большой нагрузке или отказе ДПДЗ: возврат топлива",
-"en": "Rev limit at high load or with a failed throttle sensor: fuel returns"
+"ru": "Предел оборотов, когда MAP выше 3/4 атмосферного при «закрытом» дросселе или датчик дросселя отказал на малой скорости: топливо возвращается",
+"en": "Rev limit with MAP above 3/4 of barometric pressure although the throttle reads closed, or with a failed throttle sensor at low speed: fuel returns"
 },
 "C570": {
 "unit": "rpm",
-"ru": "Ограничитель оборотов при большой нагрузке или отказе ДПДЗ: отсечка",
-"en": "Rev limit at high load or with a failed throttle sensor: fuel cut"
+"ru": "Предел оборотов, когда MAP выше 3/4 атмосферного при «закрытом» дросселе или датчик дросселя отказал на малой скорости: отсечка",
+"en": "Rev limit with MAP above 3/4 of barometric pressure although the throttle reads closed, or with a failed throttle sensor at low speed: fuel cut"
 },
 "C571": {
 "unit": "rpm",
@@ -1717,36 +1818,43 @@
 "unit": "2d",
 "ru": "Положение РХХ при пуске по температуре ОЖ",
 "x": "CoolantTemp",
-"en": "Idle valve position at the start over coolant temperature"
+"en": "Idle valve position at the start over coolant temperature",
+"y": "steps"
 },
 "C59A": {
 "unit": "2d",
 "ru": "Целевые обороты: добавка по времени после пуска",
-"en": "Target idle speed: addition over run time after a start"
+"en": "Target idle speed: addition over run time after a start",
+"x": "KeyOnOrEngineRunningTime",
+"y": "rpm8"
 },
 "C5A5": {
 "unit": "2d",
-"ru": "Целевые обороты холостого хода по температуре ОЖ, P/N или механика (x 8 об/мин)",
+"ru": "Целевые обороты холостого хода по температуре ОЖ, P/N или механика",
 "x": "CoolantTemp",
-"en": "Target idle speed over coolant temperature, P/N or manual (x 8 rpm)"
+"en": "Target idle speed over coolant temperature, P/N or manual",
+"y": "rpm8"
 },
 "C5B0": {
 "unit": "2d",
-"ru": "Целевые обороты холостого хода по температуре ОЖ, передача включена (x 8 об/мин)",
+"ru": "Целевые обороты холостого хода по температуре ОЖ, передача включена",
 "x": "CoolantTemp",
-"en": "Target idle speed over coolant temperature, gear engaged (x 8 rpm)"
+"en": "Target idle speed over coolant temperature, gear engaged",
+"y": "rpm8"
 },
 "C5BB": {
 "unit": "2d",
 "ru": "Целевые обороты по температуре впуска, P/N, повышенный холостой ход",
 "en": "Target idle speed over intake air temperature, park or neutral, high idle",
-"x": "ChargeTemp"
+"x": "ChargeTemp",
+"y": "rpm8"
 },
 "C5C6": {
 "unit": "2d",
 "ru": "Целевые обороты по температуре впуска, передача включена, повышенный холостой ход",
 "en": "Target idle speed over intake air temperature, gear engaged, high idle",
-"x": "ChargeTemp"
+"x": "ChargeTemp",
+"y": "rpm8"
 },
 "C5D1": {
 "unit": "C",
@@ -1881,27 +1989,34 @@
 "C5EC": {
 "unit": "2d",
 "ru": "Переход в P/N: время удержания холостого хода по температуре ОЖ",
-"en": "Gear change to park or neutral: idle hold time over coolant"
+"en": "Gear change to park or neutral: idle hold time over coolant",
+"x": "CoolantTemp"
 },
 "C5FB": {
 "unit": "2d",
 "ru": "Включение передачи: время удержания холостого хода по температуре ОЖ",
-"en": "Gear engaged: idle hold time over coolant"
+"en": "Gear engaged: idle hold time over coolant",
+"x": "CoolantTemp"
 },
 "C60A": {
 "unit": "2d",
 "ru": "Смена передачи: время удержания шага РХХ и УОЗ по температуре ОЖ",
-"en": "Gear change: hold time of the idle valve step and spark over coolant"
+"en": "Gear change: hold time of the idle valve step and spark over coolant",
+"x": "CoolantTemp"
 },
 "C619": {
 "unit": "2d",
 "ru": "Уменьшение шагов РХХ в P/N, по температуре ОЖ",
-"en": "Idle valve steps taken back in park or neutral, over coolant"
+"en": "Idle valve steps taken back in park or neutral, over coolant",
+"x": "CoolantTemp",
+"y": "stepsS"
 },
 "C628": {
 "unit": "2d",
 "ru": "Добавка шагов РХХ при включённой передаче, по температуре ОЖ",
-"en": "Idle valve steps added for an engaged gear, over coolant"
+"en": "Idle valve steps added for an engaged gear, over coolant",
+"x": "CoolantTemp",
+"y": "steps"
 },
 "C637": {
 "unit": "C",
@@ -1916,27 +2031,36 @@
 "C639": {
 "unit": "2d",
 "ru": "Открытый дроссель: шаги РХХ по времени после пуска",
-"en": "Open throttle: idle valve steps over run time after a start"
+"en": "Open throttle: idle valve steps over run time after a start",
+"x": "KeyOnOrEngineRunningTime",
+"y": "steps"
 },
 "C64C": {
 "unit": "2d",
 "ru": "Открытый дроссель: наименьшее положение РХХ по температуре ОЖ",
-"en": "Open throttle: lowest idle valve position over coolant temperature"
+"en": "Open throttle: lowest idle valve position over coolant temperature",
+"x": "CoolantTemp",
+"y": "steps"
 },
 "C663": {
 "unit": "2d",
 "ru": "Открытый дроссель: положение РХХ по открытию дросселя",
-"en": "Open throttle: idle valve position over throttle opening"
+"en": "Open throttle: idle valve position over throttle opening",
+"x": "TPSOverMINTHR",
+"y": "steps"
 },
 "C672": {
 "unit": "2d",
 "ru": "Высотная поправка положения РХХ",
-"en": "Altitude correction of the idle valve position"
+"en": "Altitude correction of the idle valve position",
+"x": "BaroPressure",
+"y": "steps"
 },
 "C681": {
 "unit": "2d",
 "ru": "Кривая порога открытия дросселя для смены состояния РХХ",
-"en": "Number of steps by which the throttle must be open to change the idle state, curve"
+"en": "Number of steps by which the throttle must be open to change the idle state, curve",
+"x": "TPSOverMINTHR"
 },
 "C690": {
 "unit": "3d",
@@ -1946,7 +2070,9 @@
 "C6AC": {
 "unit": "2d",
 "ru": "Открытый дроссель: шаги РХХ на кондиционер по скорости",
-"en": "Open throttle: idle valve steps for the A/C over vehicle speed"
+"en": "Open throttle: idle valve steps for the A/C over vehicle speed",
+"x": "VehicleSpeedScaled",
+"y": "steps"
 },
 "C6BF": {
 "unit": "pct",
@@ -1962,7 +2088,8 @@
 "unit": "2d",
 "ru": "Начальное выученное значение шага кондиционера по температуре воздуха",
 "en": "Learned A/C step value at key-on over ambient temperature",
-"x": "AmbientAirTemp"
+"x": "AmbientAirTemp",
+"y": "steps"
 },
 "C6CC": {
 "unit": "pct",
@@ -1984,12 +2111,14 @@
 "C70B": {
 "unit": "2d",
 "ru": "Регулятор холостого хода: порог накопленной ошибки по температуре ОЖ",
-"en": "Idle control: threshold of the summed error over coolant temperature"
+"en": "Idle control: threshold of the summed error over coolant temperature",
+"x": "CoolantTemp"
 },
 "C71A": {
 "unit": "2d",
 "ru": "Регулятор холостого хода: порог накопленной ошибки по MAP",
-"en": "Idle control: threshold of the summed error over MAP"
+"en": "Idle control: threshold of the summed error over MAP",
+"x": "MapValue"
 },
 "C729": {
 "unit": "2d",
@@ -2001,7 +2130,8 @@
 "unit": "2d",
 "ru": "Регулятор холостого хода, открытие: множитель по отклонению оборотов",
 "en": "Idle control, opening: factor over rpm error",
-"x": "IdleRpmErrorIndex"
+"x": "IdleRpmErrorIndex",
+"y": "pct"
 },
 "C747": {
 "unit": "2d",
@@ -2013,7 +2143,8 @@
 "unit": "2d",
 "ru": "Регулятор холостого хода, закрытие: множитель по отклонению оборотов",
 "en": "Idle control, closing: factor over rpm error",
-"x": "IdleRpmErrorIndex"
+"x": "IdleRpmErrorIndex",
+"y": "pct"
 },
 "C765": {
 "unit": "n",
@@ -2138,12 +2269,16 @@
 "C77D": {
 "unit": "2d",
 "ru": "Дроссель закрыт: шаги кондиционера по выученному значению AISACCompensation",
-"en": "Throttle closed: A/C steps over the learned value AISACCompensation"
+"en": "Throttle closed: A/C steps over the learned value AISACCompensation",
+"x": "AISACCompensation",
+"y": "steps"
 },
 "C78C": {
 "unit": "2d",
 "ru": "Дроссель закрыт: шаги при выключении кондиционера по выученному значению",
-"en": "Throttle closed: A/C off steps over the learned value"
+"en": "Throttle closed: A/C off steps over the learned value",
+"x": "AISACCompensation",
+"y": "steps"
 },
 "C79F": {
 "unit": "pct",
@@ -2153,7 +2288,9 @@
 "C7A0": {
 "unit": "2d",
 "ru": "Шаги РХХ по нагрузке генератора",
-"en": "Idle valve steps over the alternator load steps"
+"en": "Idle valve steps over the alternator load steps",
+"x": "AisAlternatorLoadSteps",
+"y": "steps"
 },
 "C7AF": {
 "unit": "3d",
@@ -2163,7 +2300,9 @@
 "C7CB": {
 "unit": "2d",
 "ru": "Опорный MAP при замедлении: добавка на кондиционер",
-"en": "Deceleration MAP reference: addition for the A/C"
+"en": "Deceleration MAP reference: addition for the A/C",
+"x": "AISACCompensation",
+"y": "map"
 },
 "C7DA": {
 "unit": "n",
@@ -2188,28 +2327,37 @@
 "C7DE": {
 "unit": "2d",
 "ru": "Опорный MAP при замедлении: добавка по времени после пуска",
-"en": "Deceleration MAP reference: addition over run time after a start"
+"en": "Deceleration MAP reference: addition over run time after a start",
+"x": "KeyOnOrEngineRunningTime",
+"y": "map"
 },
 "C7ED": {
 "unit": "2d",
 "ru": "Опорный MAP при замедлении: добавка по температуре ОЖ",
-"en": "Deceleration MAP reference: addition over coolant temperature"
+"en": "Deceleration MAP reference: addition over coolant temperature",
+"x": "CoolantTemp",
+"y": "map"
 },
 "C808": {
 "unit": "2d",
 "ru": "Опорный MAP при замедлении: добавка по оборотам",
-"en": "Deceleration MAP target: addition over engine speed"
+"en": "Deceleration MAP target: addition over engine speed",
+"x": "EngineRpm_HB",
+"y": "map"
 },
 "C81B": {
 "unit": "2d",
 "ru": "Опорный MAP при замедлении: множитель по температуре ОЖ",
 "x": "CoolantTemp",
-"en": "Deceleration MAP target: factor over coolant temperature"
+"en": "Deceleration MAP target: factor over coolant temperature",
+"y": "pct"
 },
 "C82A": {
 "unit": "2d",
 "ru": "Опорный MAP при замедлении: поправка по атмосферному давлению",
-"en": "Deceleration MAP target: barometric correction"
+"en": "Deceleration MAP target: barometric correction",
+"x": "BaroPressure",
+"y": "map"
 },
 "C839": {
 "unit": "map",
@@ -2250,25 +2398,29 @@
 "unit": "2d",
 "ru": "Замедление, быстрая фаза: шаги закрытия по превышению MAP",
 "en": "Deceleration, fast phase: closing steps over the MAP excess",
-"x": "MAP difference"
+"x": "MAP difference",
+"y": "stepsS"
 },
 "C84F": {
 "unit": "2d",
 "ru": "Замедление, быстрая фаза: шаги открытия по недостатку MAP",
 "en": "Deceleration, fast phase: opening steps over the missing MAP",
-"x": "MAP difference"
+"x": "MAP difference",
+"y": "stepsS"
 },
 "C85E": {
 "unit": "2d",
 "ru": "Замедление, медленная фаза: шаги закрытия по превышению MAP",
 "en": "Deceleration, slow phase: closing steps over the MAP excess",
-"x": "MAP difference"
+"x": "MAP difference",
+"y": "stepsS"
 },
 "C86D": {
 "unit": "2d",
 "ru": "Замедление, медленная фаза: шаги открытия по недостатку MAP",
 "en": "Deceleration, slow phase: opening steps over the missing MAP",
-"x": "MAP difference"
+"x": "MAP difference",
+"y": "stepsS"
 },
 "C87C": {
 "unit": "n",
@@ -2710,7 +2862,8 @@
 "unit": "2d",
 "ru": "Продувка: множитель по разрежению во впуске",
 "en": "Purge: factor over manifold vacuum",
-"x": "vacuum"
+"x": "vacuum",
+"y": "pct"
 },
 "C926": {
 "unit": "2d",
@@ -2899,7 +3052,8 @@
 "unit": "2d",
 "ru": "Круиз: множитель предела вакуума по изменению ошибки",
 "en": "Cruise: factor of the vacuum limit over the change of the error",
-"x": "speed error"
+"x": "speed error",
+"y": "pct"
 },
 "C9F8": {
 "unit": "2d",
@@ -2911,18 +3065,21 @@
 "unit": "2d",
 "ru": "Круиз: множитель предела сброса по изменению ошибки",
 "en": "Cruise: factor of the vent limit over the change of the error",
-"x": "speed error"
+"x": "speed error",
+"y": "pct"
 },
 "CA0E": {
 "unit": "2d",
 "ru": "Круиз: первый импульс вакуума по заданной скорости",
-"en": "Cruise: first vacuum pulse over the set speed"
+"en": "Cruise: first vacuum pulse over the set speed",
+"x": "CruiseSpeedSetpoint"
 },
 "CA1D": {
 "unit": "2d",
 "ru": "Круиз: множитель первого импульса по разрежению",
 "en": "Cruise: factor of the first pulse over manifold vacuum",
-"x": "vacuum"
+"x": "vacuum",
+"y": "pct"
 },
 "CA34": {
 "unit": "2d",
@@ -2933,7 +3090,8 @@
 "CA53": {
 "unit": "2d",
 "ru": "Круиз: часть зоны нечувствительности по открытию дросселя",
-"en": "Cruise: dead zone part over the throttle opening"
+"en": "Cruise: dead zone part over the throttle opening",
+"x": "TPSOverMINTHR"
 },
 "CA5E": {
 "unit": "2d",
@@ -3010,7 +3168,8 @@
 "unit": "2d",
 "ru": "Круиз: наибольшее открытие дросселя для импульсов вакуума, по скорости",
 "en": "Cruise: highest throttle opening for vacuum pulses, over vehicle speed",
-"x": "speedS"
+"x": "speedS",
+"y": "tps"
 },
 "CA8D": {
 "unit": "n",
@@ -3277,7 +3436,8 @@
 "unit": "2d",
 "ru": "Атмосферное давление, двигатель работает: потеря давления во впуске по оборотам",
 "en": "Barometric pressure, engine running: pressure drop of the intake over rpm",
-"x": "EngineRpm_HB"
+"x": "EngineRpm_HB",
+"y": "map"
 },
 "CADE": {
 "unit": "map",
@@ -3343,25 +3503,29 @@
 "unit": "2d",
 "ru": "Блокировка включена: верхний предел дросселя по скорости",
 "x": "speedS",
-"en": "Lock-up on: upper throttle limit over speed"
+"en": "Lock-up on: upper throttle limit over speed",
+"y": "tps"
 },
 "CAFD": {
 "unit": "2d",
 "ru": "Блокировка включена: нижний предел дросселя по скорости",
 "x": "speedS",
-"en": "Lock-up on: lower throttle limit over speed"
+"en": "Lock-up on: lower throttle limit over speed",
+"y": "tps"
 },
 "CB08": {
 "unit": "2d",
 "ru": "Блокировка выключена: верхний предел дросселя по скорости",
 "x": "speedS",
-"en": "Lock-up off: upper throttle limit over speed"
+"en": "Lock-up off: upper throttle limit over speed",
+"y": "tps"
 },
 "CB1B": {
 "unit": "2d",
 "ru": "Блокировка выключена: нижний предел дросселя по скорости",
 "x": "speedS",
-"en": "Lock-up off: lower throttle limit over speed"
+"en": "Lock-up off: lower throttle limit over speed",
+"y": "tps"
 },
 "CB26": {
 "unit": "tps",
@@ -3915,7 +4079,8 @@
 "unit": "2d",
 "ru": "Наименьший MAP при замедлении по оборотам",
 "en": "Lowest MAP during deceleration over rpm",
-"x": "EngineRpm_HB"
+"x": "EngineRpm_HB",
+"y": "map"
 },
 "CBFB": {
 "unit": "2d",
@@ -3931,7 +4096,8 @@
 "CC46": {
 "unit": "2d",
 "ru": "Монитор пропусков: координата MAP для таблицы LCC12",
-"en": "Misfire monitor: MAP coordinate of the table LCC12"
+"en": "Misfire monitor: MAP coordinate of the table LCC12",
+"x": "MapValue"
 },
 "CC59": {
 "unit": "2d",
@@ -4531,7 +4697,9 @@
 "CD4A": {
 "unit": "2d",
 "ru": "Замещающий MAP по дросселю и оборотам при отказе датчика MAP",
-"en": "Substitute MAP over throttle and rpm when the MAP sensor has failed"
+"en": "Substitute MAP over throttle and rpm when the MAP sensor has failed",
+"x": "throttle estimate",
+"y": "adc"
 },
 "CD61": {
 "unit": "map",
@@ -4606,7 +4774,9 @@
 "CD94": {
 "unit": "2d",
 "ru": "Проверка датчика скорости: обороты по MAP, при которых автомобиль должен ехать",
-"en": "Vehicle speed sensor check: lowest rpm over MAP at which the car must move"
+"en": "Vehicle speed sensor check: lowest rpm over MAP at which the car must move",
+"x": "MapValue",
+"y": "rpm"
 },
 "CDA3": {
 "unit": "C",
@@ -4737,12 +4907,15 @@
 "unit": "2d",
 "ru": "Ограничитель оборотов по скорости при отказе ДПДЗ",
 "en": "Rev limit over vehicle speed with a failed throttle sensor",
-"x": "speedS"
+"x": "speedS",
+"y": "rpm"
 },
 "CDCF": {
 "unit": "2d",
 "ru": "Ограничитель оборотов по дросселю, когда воздуха больше, чем должно быть",
-"en": "Rev limit over throttle opening when more air flows than the throttle explains"
+"en": "Rev limit over throttle opening when more air flows than the throttle explains",
+"x": "TPSOverMINTHR",
+"y": "rpm"
 },
 "CDDE": {
 "unit": "step",
@@ -4758,7 +4931,8 @@
 "CE06": {
 "unit": "2d",
 "ru": "Проверка дросселя: координата дросселя для таблицы LCE21",
-"en": "Stuck throttle check: throttle coordinate of the table LCE21"
+"en": "Stuck throttle check: throttle coordinate of the table LCE21",
+"x": "TPSOverMINTHR"
 },
 "CE21": {
 "unit": "3d",
@@ -4769,12 +4943,15 @@
 "unit": "2d",
 "ru": "Проверка дросселя: добавка MAP по температуре ОЖ",
 "en": "Stuck throttle check: MAP addition over coolant temperature",
-"x": "CoolantTemp"
+"x": "CoolantTemp",
+"y": "map"
 },
 "CE64": {
 "unit": "2d",
 "ru": "Проверка дросселя: добавка MAP по скважности генератора",
-"en": "Stuck throttle check: MAP addition over alternator duty"
+"en": "Stuck throttle check: MAP addition over alternator duty",
+"x": "AlternatorDutyFiltered",
+"y": "map"
 },
 "CE73": {
 "unit": "map",
@@ -4830,7 +5007,8 @@
 "CE8F": {
 "unit": "2d",
 "ru": "Напряжение на выходе ASD: поправка по напряжению батареи",
-"en": "ASD output voltage: correction over battery voltage"
+"en": "ASD output voltage: correction over battery voltage",
+"x": "BatteryVolts"
 },
 "CEA2": {
 "unit": "pct",
@@ -4875,22 +5053,26 @@
 "CEAA": {
 "unit": "2d",
 "ru": "Напряжение ASD: наименьшее допустимое по напряжению батареи, бит 5 CONFIG2 сброшен",
-"en": "ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear"
+"en": "ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear",
+"x": "BatteryVolts"
 },
 "CEB1": {
 "unit": "2d",
 "ru": "Напряжение ASD: наибольшее допустимое по напряжению батареи, бит 5 CONFIG2 сброшен",
-"en": "ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear"
+"en": "ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear",
+"x": "BatteryVolts"
 },
 "CEB8": {
 "unit": "2d",
 "ru": "Напряжение ASD: наименьшее допустимое, бит 5 CONFIG2 установлен",
-"en": "ASD output voltage: lowest valid value, CONFIG2 bit 5 set"
+"en": "ASD output voltage: lowest valid value, CONFIG2 bit 5 set",
+"x": "BatteryVolts"
 },
 "CEBF": {
 "unit": "2d",
 "ru": "Напряжение ASD: наибольшее допустимое, бит 5 CONFIG2 установлен",
-"en": "ASD output voltage: highest valid value, CONFIG2 bit 5 set"
+"en": "ASD output voltage: highest valid value, CONFIG2 bit 5 set",
+"x": "BatteryVolts"
 },
 "CEC6": {
 "unit": "adc",
@@ -5045,42 +5227,50 @@
 "CEEB": {
 "unit": "2d",
 "ru": "Координата MAP для таблиц топлива и УОЗ",
-"en": "MAP coordinate of the fuel and spark tables"
+"en": "MAP coordinate of the fuel and spark tables",
+"x": "MapValue"
 },
 "CEFE": {
 "unit": "2d",
 "ru": "Координата MAP для таблиц полного дросселя",
-"en": "MAP coordinate for the full-throttle tables"
+"en": "MAP coordinate for the full-throttle tables",
+"x": "MapValue"
 },
 "CF11": {
 "unit": "2d",
 "ru": "Координата MAP для таблицы обогащения на частичной нагрузке",
-"en": "MAP coordinate for the part-throttle enrichment map"
+"en": "MAP coordinate for the part-throttle enrichment map",
+"x": "MapValue"
 },
 "CF24": {
 "unit": "2d",
 "ru": "Координата MAP для таблицы холодного двигателя, не холостой ход",
-"en": "MAP coordinate for the cold fuel map, off idle"
+"en": "MAP coordinate for the cold fuel map, off idle",
+"x": "MapValue"
 },
 "CF37": {
 "unit": "2d",
 "ru": "Координата MAP для таблицы холодного двигателя, холостой ход",
-"en": "MAP coordinate for the cold fuel map, idle"
+"en": "MAP coordinate for the cold fuel map, idle",
+"x": "MapValue"
 },
 "CF4A": {
 "unit": "2d",
 "ru": "Координата MAP для таблицы УОЗ по температуре BASADV",
-"en": "MAP coordinate of the coolant spark table BASADV"
+"en": "MAP coordinate of the coolant spark table BASADV",
+"x": "MapValue"
 },
 "CF5D": {
 "unit": "2d",
 "ru": "Координата оборотов для 3D-таблиц",
-"en": "Engine speed coordinate for the 3D maps"
+"en": "Engine speed coordinate for the 3D maps",
+"x": "EngineRpm_HB"
 },
 "CF80": {
 "unit": "2d",
 "ru": "Координата времени для таблицы прогрева CURV3D",
-"en": "Time coordinate for the warm-up map CURV3D"
+"en": "Time coordinate for the warm-up map CURV3D",
+"x": "AfterStartEnrichmentTime"
 },
 "CFB9": {
 "unit": "2d",
@@ -5091,7 +5281,8 @@
 "CFCC": {
 "unit": "2d",
 "ru": "Координата скорости для таблицы РХХ на открытом дросселе",
-"en": "Vehicle speed coordinate of the open-throttle idle valve table"
+"en": "Vehicle speed coordinate of the open-throttle idle valve table",
+"x": "speedH"
 },
 "CFDF": {
 "unit": "2d",
@@ -5114,7 +5305,8 @@
 "D010": {
 "unit": "2d",
 "ru": "Координата отношения скорость/обороты для таблицы LBCBA",
-"en": "Speed/rpm ratio coordinate of the table LBCBA"
+"en": "Speed/rpm ratio coordinate of the table LBCBA",
+"x": "SpeedToRpmRatio"
 },
 "D023": {
 "unit": "2d",
@@ -5199,8 +5391,10 @@
 },
 "E00E": {
 "unit": "2d",
-"ru": "Целевое напряжение зарядки по температуре батареи (около 1/16 В на единицу)",
-"en": "Target charging voltage over battery temperature (about 1/16 V per count)"
+"ru": "Целевое напряжение зарядки по температуре батареи",
+"en": "Target charging voltage over battery temperature",
+"x": "BatteryTemp",
+"y": "V"
 },
 "E019": {
 "unit": "n",
@@ -5275,16 +5469,22 @@
 "E1E4": {
 "unit": "2d",
 "ru": "Температура батареи и воздуха по показанию датчика",
-"en": "Battery and ambient temperature over the sensor reading"
+"en": "Battery and ambient temperature over the sensor reading",
+"x": "AmbientAirTempVolts",
+"y": "C"
 },
 "E1FF": {
 "unit": "2d",
 "ru": "Температура ОЖ и впуска по показанию датчика, холодный диапазон",
-"en": "Coolant and intake air temperature over the sensor reading, cold range"
+"en": "Coolant and intake air temperature over the sensor reading, cold range",
+"x": "LastCoolantTempVolts",
+"y": "C"
 },
 "E21A": {
 "unit": "2d",
 "ru": "Температура ОЖ и впуска по показанию датчика, горячий диапазон",
-"en": "Coolant and intake air temperature over the sensor reading, hot range"
+"en": "Coolant and intake air temperature over the sensor reading, hot range",
+"x": "LastCoolantTempVolts",
+"y": "C"
 }
 }

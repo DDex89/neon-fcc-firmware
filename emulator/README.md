@@ -64,6 +64,7 @@ One line per event: time in seconds, key, value. The run ends at `end`.
 | `tpsv`, `mapv`, `ectv`, `iatv`, `ambv`, `cruisev` | force the sensor voltage, 0-5 V |
 | `knock` | knock sensor signal, A/D counts |
 | `nocam` | 1: no camshaft signal |
+| `crankinv`, `caminv` | 1: crankshaft or camshaft signal inverted |
 | `driverfault`, `linkfault` | bits that the output driver or the companion chip reports back wrong |
 | `linkmute`, `linkwait` | companion chip dead; its answer time in us |
 | `switches` | switch byte of the companion chip, hex: `20` gear engaged (automatic), `40` brake, `80` power steering |
@@ -88,13 +89,16 @@ in every interrupt.
 | CPU | Motorola documentation. Checked against the independent core of the repository: 30,324 random cases of 304 opcodes without a difference. The V flag after `DAA` is undefined, `FDIV` overflow was not compared |
 | Timers, A/D, SPI, SCI, COP, EEPROM | Motorola documentation, only the modes that the firmware uses |
 | E = 2 MHz | Follows from the baud rates of the diagnostic link |
-| Crank and cam pattern | Derived from the tables of the firmware ([engine_control.md](../docs/en/engine_control.md)); the firmware synchronises to it and the measured spark angle agrees with the command (median difference 0.3 to 0.6 degrees). Not compared with a real sensor recording |
+| Crank and cam pattern | Derived from the tables of the firmware ([engine_control.md](../docs/en/engine_control.md)); one edge per turn is 1.13 degrees early, as the speed constants of the firmware demand; the firmware synchronises to it and the measured spark angle agrees with the command (median difference 0.3 to 0.6 degrees). Not compared with a real sensor recording |
 | I/O device `$0400`, companion chip | No documentation exists. The behaviour is what the firmware expects: ready bit, checksums, code complement, injector events. **The answer time of the companion chip (20 us per byte) is a guess**; between 5 and 50 us the results stay the same |
 | 4 us per pulse width count | Inferred, see [engine_control.md](../docs/en/engine_control.md) |
 | Injector flow | Chosen so that the fuel trim at warm idle is small. So the simulator **cannot tell whether a calibration is rich or lean** by a few percent |
 | Engine | Mean value model: air through throttle and idle valve, manifold filling, volumetric efficiency, fuel film in the port, torque from charge, mixture and spark angle, friction, coolant. Plausible numbers of a 2.0 litre engine, none measured on a Neon |
+| Mixture after a start below 0 °C | The model stays lean: after a start at -20 °C the short-term trim reaches +20 to +25 %, near its limit, and the oxygen sensor can stay in its middle range so long that the firmware drops the closed loop for a moment (speed dips by about 250 rpm). This comes from the model and says nothing about the original |
 | Vehicle | 1150 kg, manual gearbox of the Neon. The images for the automatic are driven with the same gearbox and the gear switch closed |
 | Knock, misfire, catalyst, EVAP, EGR | Not modelled. Knock can only be injected as a signal |
+
+What was measured for the [findings](../docs/en/stock_findings.md) can be repeated with `python3 emulator/probe_findings.py NAME --parts all`; `--help` lists the probes.
 
 What the simulator can show: that code paths work together, that timing and state machines hold, which fault is stored for which
 electrical failure, how the protocols answer. What it cannot show: emissions, power, drivability and anything that depends on the

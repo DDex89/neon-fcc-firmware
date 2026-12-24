@@ -82,12 +82,15 @@ LA7A7:
 ;---------------------------------------------------------------------------------------------------
 ; CalculateIdleAdvance  ($A7D3)
 ;
-; Closed-throttle (idle) spark advance. [reviewed - data flow]
+; Spark with a closed throttle. [reviewed]
 ;
-; HOTMRP (RPM x MAP) plus the charge-air / MAP correction IDLIAT x ILDMAP, the coolant corrections
-; IDLADV / IDLAD2, and a closed-loop trim from the O2 feedback counter (ADO2C1 / ADO2C2, limits
-; ADO2CL / ADO2CH). The fast idle-speed spark corrections (HandleSparkScatter) are applied
-; separately in the crank interrupt.
+; HOTMRP(rpm, MAP) + IDLIAT(intake air) x ILDMAP(MAP) + IDLADV(coolant), or IDLAD2 above IDLADR
+; rpm or just after a gear change (until the trend of the speed has passed MDRPMA / MDRPMB or the
+; hold time is over). In closed loop with a trim between ADO2CH and ADO2CL a correction from
+; ADO2C1 / ADO2C2: spark is added while the mixture is taken lean. Every sum is limited to one
+; signed byte. While coasting (LBC34 and the limits before it allow it) a correction from the
+; change of speed LBD40 / LBD4B. CalculateSparkAdvance_MM adds the rest of the idle valve step
+; above LB9D2 coolant.
 ;---------------------------------------------------------------------------------------------------
 CalculateIdleAdvance:
         ldab    <RPMRescaledfor3D
@@ -692,7 +695,7 @@ StoreKnockVoltsAvgCounter:
         ldaa    <VehicleSpeed_HB
         bne     CheckAndSetMinSparkAdvance
         ldaa    <CoolantTemp
-        cmpa    >LB9D2                               ; Idle: coolant above which the valve step rest is given to the spark
+        cmpa    >LB9D2                               ; Idle: coolant above which errors inside the dead band are corrected with the spark (ca
         bls     CheckAndSetMinSparkAdvance
         ldaa    >IdleStepResidue
         aba

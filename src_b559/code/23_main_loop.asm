@@ -109,37 +109,37 @@ MainSubLoop:
         jsr     >OdometerInitAndEmrCheck_MM          ; Emission maintenance reminder (EMR): keeps a mileage record in the internal EEPROM.
         jsr     >FactoryBreakInMode_MM               ; Factory mode of a new controller: counts starts in EEPROM ($B613), leaves the mode after 7
         jsr     >EepromWriteStep_MM                  ; Writes one byte to the internal EEPROM.
-        jsr     >CheckThrottleRoutine_MM             ; Throttle position processing: minimum-throttle learning (MINTHR), idle / WOT detection, TP
+        jsr     >CheckThrottleRoutine_MM             ; Throttle: sensor check, relative opening, full throttle, learning of the closed value.
         jsr     >HandleBaroReadRequirement_MM        ; Barometric pressure: key-on reading and slow tracking while running.
-        jsr     >CalculateInjectorPulsewidthForStarting_MM ; Cranking fuel: pulse width from coolant temperature, engine position pulses, RPM and baro.
+        jsr     >CalculateInjectorPulsewidthForStarting_MM ; Cranking fuel, main loop, only while the engine is not running.
         jsr     >UpdateGearSwitch_MM                 ; Gear switch of the automatic transmission: SwitchInputs bit 5 set means a gear is engaged
         jsr     >ResetAverageValues_MM               ; With a stopped engine recalculates the engine speed from the time since the last cam pulse
         jsr     >RescaleEngineRPM_MM                 ; Converts engine RPM to the 3D-table column coordinate RPMRescaledfor3D.
         jsr     >IncrementBadMAPCounter_MM           ; Counts BadMAPCounter up every 16 loops while the engine runs.
         jsr     >ControlCruiseServo0_MM              ; Cruise control switches: chooses the voltage table for the switch ladder by CONFIG2, needs
         jsr     >ControlCruiseServo1_MM              ; Counts the idle feedback delay down.
-        jsr     >ControlAirConditioning_MM           ; A/C compressor clutch relay control, including cut-out at wide open throttle.
-        jsr     >ControlFan_MM                       ; Radiator fan relay control from coolant temperature, vehicle speed and A/C state.
+        jsr     >ControlAirConditioning_MM           ; Runs the A/C clutch state machine.
+        jsr     >ControlFan_MM                       ; Runs the radiator fan state machine.
         jsr     >CalculateTargetIdleSpeed_MM         ; Target idle speed.
         jsr     >ControlAIS_MM                       ; Idle air control dispatcher: runs the AIS state in the low nibble of AISSubIndex.
         jsr     >ControlAsdRelay_MM                  ; ASD and fuel pump relays (OutputDriverBits bits 2 and 4, switched together).
         jsr     >CalculateSparkAdvance_MM            ; Spark advance calculation (main loop).
-        jsr     >CalculatePartThrottleEnrichmentAndLatency_MM ; Throttle enrichment factor (part throttle / WOT) and injector latency.
+        jsr     >CalculatePartThrottleEnrichmentAndLatency_MM ; Throttle enrichment, injector dead time and injection timing code.
         jsr     >HandleAmTimer_MM                    ; Key-on set-up of the closed-loop timers.
-        jsr     >HandleO2Processing_MM               ; Narrow-band O2 feedback: open/closed loop decision and the rich/lean ramp controller.
+        jsr     >HandleO2Processing_MM               ; O2 control: open or closed loop, switching of the sensor, steps of the short-term trim.
         jsr     >ModifyO2FeedbackCountVarToMaintainStoich_MM ; Selects the closed-loop ramp step for the current O2 side.
         jsr     >AdaptiveMemory_DetermineWhichCellApplies_MM ; Selects the adaptive memory cell for the current operating point.
         jsr     >ClearO2SensorFeedbackCounterSigned_MM ; Resets the closed-loop feedback counter in a defined condition.
         jsr     >ControlPurgeSolenoid_MM             ; Evaporative canister purge solenoid control.
-        jsr     >DetermineIndividualInjectorTrims_MM ; Individual cylinder fuel trims (CL1PTR..CLTRP4).
+        jsr     >DetermineIndividualInjectorTrims_MM ; Checks the learned fuel trims of cylinders 2, 1 and 3 against the long-term trim.
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
-        jsr     >AdaptiveMemory_UpdateCellIfRequired ; Adaptive (learned) fuel correction: updates the current RPM/MAP cell (AutoCalCell0-12).
+        jsr     >AdaptiveMemory_UpdateCellIfRequired ; Learns the long-term fuel trim and publishes the cell in use as ValueFromAdaptiveMemory.
         jsr     >DealWithSpecialIdle_SetBasicTiming_MM ; Open-loop enrichment for the DRB set-up modes at closed throttle.
-        jsr     >ControlEngineCutout_MM              ; Fuel cut-off decisions: rev limiter, speed limiter, overboost/MAP and limp-mode limits.
-        jsr     >CalculatePartThrottleTransientFuel  ; Transient fuel: accelerator-pump style enrichment and deceleration lean-out.
-        jsr     >CalculateSumOfAllFuelModifiers_MM   ; Product of all slow fuel corrections, stored in SumOfFuelModifiers.
+        jsr     >ControlEngineCutout_MM              ; Decides whether fuel is cut: rev limit, speed limit, closed-throttle cut, deceleration cut
+        jsr     >CalculatePartThrottleTransientFuel  ; Transient fuel for throttle, MAP and idle valve.
+        jsr     >CalculateSumOfAllFuelModifiers_MM   ; Product of all slow fuel corrections, stored in SumOfFuelModifiers; factors are 1 + n/256
         jsr     >ObdMonitorScheduler                 ; Runs the ten OBD-II monitors from the table at $E939.
-        jsr     >CalculateKnockRetard_MM             ; Knock detection: compares the knock sample with the background average (main loop).
+        jsr     >CalculateKnockRetard_MM             ; Knock: limit, threshold, return and learning (main loop).
         jsr     >GetControlFeedback_DetermineIfShutdownRequired_MM ; Key-off shutdown sequence.
         jsr     >CheckForErrorsAndSetCodes_MM        ; Charging fault, voltage too high: battery more than $10 above target reports $D519.
         jsr     >VerifyOperationOfBatteryVoltage_MM  ; Battery charging check, entry.
@@ -155,9 +155,9 @@ MainSubLoop:
         ldd     #$AAA5
         std     <RetainedRamSum_HB
         cli
-        jsr     >CalculateVariableRevLimit_MM        ; Variable rev limiter (rev limit that depends on vehicle speed / TPS / MAP state).
+        jsr     >CalculateVariableRevLimit_MM        ; Variable rev limit.
         jsr     >DetermineTargetBatteryVoltage_MM    ; Target charging voltage from battery temperature (table LE00E), corrected by the learned B
-        jsr     >ControlPTU_MM                       ; Torque converter lock-up (part-throttle unlock, PTU) control for automatic transmissions.
+        jsr     >ControlPTU_MM                       ; Lock-up clutch of the torque converter, automatic without transmission controller (CONFIG
         jsr     >ExhGasRecirc_MM                     ; EGR solenoid control: enables EGR within RPM, MAP, coolant and time windows.
         jsr     >ProcessErrorBits_WorkWithData_MM    ; Reports the faults that the interrupts left in CrankFaultRequests: for each set bit, takes
         jsr     >UpdateErrorTimersAndPossiblyClearErrors_MM ; Counts the maturing faults and the fault clear timer every 256 loops.
@@ -207,7 +207,7 @@ SubLoopB:
         jsr     >IncrementDeltaRPMCounter_SM         ; Counts Counter_DeltaEngineRPM_1 up (saturating) while the throttle is closed.
         jsr     >LookupValueFor0476_SM               ; Threshold MisfireRpmDropLimit for the per-event RPM and MAP change checks in CrankMapRpmUp
         jsr     >CheckCamCrankAlignment_SM           ; Compares the camshaft sensor with the crankshaft: measures the angle of the cam edge, lear
-        jsr     >CalculateAverageKnockVolts_SM       ; Running average of the knock sensor background level (window: KNAMAP, KNARPM, KNACLT ...).
+        jsr     >CalculateAverageKnockVolts_SM       ; Average of the knock signal in quiet running, the reference for the knock threshold.
         rts
 
 
