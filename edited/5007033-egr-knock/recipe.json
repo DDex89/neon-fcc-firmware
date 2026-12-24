@@ -1,0 +1,42 @@
+{
+ "base": "5007033",
+ "tag": "EDITED 5007033 EGR+KNOCK R1",
+ "title": [
+  "Mopar Performance 5007033 (SOHC, manual) with EGR and knock control",
+  "Mopar Performance 5007033 (SOHC, механика) с EGR и защитой от детонации"
+ ],
+ "steps": [
+  {
+   "copy": [
+    "EGR21",
+    "EGR22",
+    "EGR23",
+    "EGR27",
+    "CB36"
+   ],
+   "from": "5269709",
+   "why": "EGR windows of the factory image 5007033 was made from; Mopar had moved them out of reach"
+  },
+  {
+   "copy": [
+    "KNKMAP",
+    "KNARPM",
+    "KNARPX",
+    "KNACLT",
+    "KNAIAT",
+    "DLTKNK"
+   ],
+   "from": "5269709",
+   "why": "knock detection: load limit, background noise, threshold voltage"
+  },
+  {
+   "copy": [
+    "ARMPIC",
+    "ARMINT"
+   ],
+   "from": "5269709",
+   "why": "learned knock retard"
+  }
+ ],
+ "sha256": "ac1b06373e2f98a75183fa5bc1a9f8b5c606b19a601e01d770e2a2122bae4a9c"
+}

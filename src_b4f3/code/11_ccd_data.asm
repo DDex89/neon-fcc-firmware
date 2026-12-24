@@ -226,7 +226,7 @@ L4609:
         bclr    <LinkStatusFlags,#$80                ; link: CCD message done
         ldaa    <CountdownTimerFromKeyOn
         bne     L4628
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$04
         beq     CCD_HandleAlarm
         bclr    <CCDFlags5,#$20                      ; theft alarm: fuel is blocked

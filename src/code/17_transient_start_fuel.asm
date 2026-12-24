@@ -46,7 +46,7 @@ L6D93:
         staa    <Factor_LeanoutOrEnrichTime_MAP
         clra
         staa    >TransientLeanoutFactor_Map
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$02
         beq     TransFuel_CalculateIncreasingMAPTransientFuel
         brset   <BitFlags65,#$80,TransFuel_CalculateIncreasingMAPTransientFuel ; throttle open (off idle)
@@ -92,7 +92,7 @@ TransFuel_CalculateDecreasingMAPTransientFuel:
         ldaa    <EngineRpm_HB
         cmpa    >LOTRPM_MinRpmForMapLeanout          ; LOTRPM: Lowest engine speed for the lean-out from MAP
         bcs     L6E2C
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$20
         beq     L6DF6
         brclr   <BitFlags_GearSwitches,#$08,L6E2C    ; gear engaged (automatic only)
@@ -114,7 +114,7 @@ L6E0D:
         ldaa    >DCELTM_O2CNTRInhibitAfterLeanoutDone ; DCELTM: Passes after the lean-out in which closed loop is held off
         staa    <Timer_O2InhibitSwitchingRichIdleToClosedLoop
         ldaa    <CoolantTemp
-        ldx     #NEGSL2_DeltaMAPLeanout_FromTemp     ; DECEL: Deceleration, MAP falling: lean-out factor over coolant temperature
+        ldx     #NEGSL2_DeltaMAPLeanout_FromTemp     ; DECEL: Deceleration, MAP falling: lean-out factor over coolant temperature (0 = none)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         bra     L6E2D
 

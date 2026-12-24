@@ -86,13 +86,49 @@
 },
 "B811": {
 "unit": "mask",
-"ru": "Конфигурация автомобиля: бит 5 автомат, бит 7 вентилятор вместе с кондиционером, бит 1 переходное топливо по MAP и дросселю, бит 2 одометр по CCD",
-"en": "Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan relay follows the A/C, bit 1 MAP and throttle transients, bit 2 CCD odometer message"
+"ru": "Конфигурация автомобиля: бит 5 автомат, бит 7 тест кондиционера включает и вентилятор, бит 6 отметка EGR, но её никто не читает, бит 2 сигнализация выключена, бит 1 переходное топливо",
+"en": "Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switches a fan relay, bit 6 marks EGR but is never read, bit 2 theft alarm off, bit 1 transient fuel",
+"bits": {
+"1": [
+"MAP and throttle transient fuel: no MAP enrichment with a closed throttle",
+"Переходное топливо: без обогащения по MAP при закрытом дросселе"
+],
+"2": [
+"Theft alarm off: the CCD alarm logic is not run",
+"Сигнализация выключена: логика охраны по CCD не выполняется"
+],
+"5": [
+"Automatic transmission: gear switch, gear tables, lock-up",
+"Автомат: выключатель передачи, таблицы передач, блокировка"
+],
+"6": [
+"Marks a car with EGR. No instruction reads this bit; EGR works by EGR21-EGR27 alone",
+"Отметка «машина с EGR». Ни одна команда её не читает; EGR работает только по EGR21-EGR27"
+],
+"7": [
+"A/C clutch test of the scan tool also switches a fan relay",
+"Тест муфты кондиционера со сканера включает и реле вентилятора"
+]
+}
 },
 "B812": {
 "unit": "mask",
 "ru": "Конфигурация автомобиля 2: бит 5 второй вариант аппаратуры (полярность входов, датчики, выход блокировки), бит 6 датчик давления кондиционера и второе реле вентилятора, бит 7 без монитора вторичного воздуха",
-"en": "Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sensors, lock-up output), bit 6 A/C pressure sensor and second fan relay, bit 7 no secondary air monitor"
+"en": "Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sensors, lock-up output), bit 6 A/C pressure sensor and second fan relay, bit 7 no secondary air monitor",
+"bits": {
+"5": [
+"Second hardware variant (Sebring / Avenger): polarities, speed sensor, sensors, fan output, lock-up",
+"Второй вариант обвязки (Sebring / Avenger): полярности, датчик скорости, датчики, выход вентилятора, блокировка"
+],
+"6": [
+"A/C pressure sensor and second fan relay on the charge lamp output",
+"Датчик давления кондиционера и второе реле вентилятора на выходе лампы зарядки"
+],
+"7": [
+"No secondary air monitor",
+"Без монитора вторичного воздуха"
+]
+}
 },
 "B813": {
 "unit": "n16",
@@ -182,27 +218,60 @@
 "B829": {
 "unit": "3d",
 "ru": "Базовый УОЗ по оборотам и MAP, прогретый двигатель, холостой ход и частичная нагрузка",
-"en": "Base spark advance over rpm and MAP, warm engine, idle and part throttle"
+"en": "Base spark advance over rpm and MAP, warm engine, idle and part throttle",
+"rows": [
+"MapValue",
+"CEEB"
+],
+"cols": [
+"EngineRpm_HB",
+"CF5D"
+],
+"y": "deg"
 },
 "B94D": {
 "unit": "3d",
 "ru": "Поправка УОЗ по температуре ОЖ и MAP при открытой дроссельной заслонке",
-"en": "Spark advance correction over coolant and MAP, open throttle"
+"en": "Spark advance correction over coolant and MAP, open throttle",
+"rows": [
+"MapValue",
+"CF4A"
+],
+"cols": [
+"CoolantTemp",
+null
+],
+"y": "deg"
 },
 "B9AA": {
 "unit": "deg",
 "ru": "Холостой ход, внутри зоны нечувствительности, обороты выше цели: уменьшение УОЗ за одну поправку. Читается только первый байт; дальше лежит подобие кривой, которую никто не использует",
-"en": "Idle, inside the dead band, speed too high: spark taken back per correction. Only the first byte is read; what follows is laid out like a curve but never used"
+"en": "Idle, inside the dead band, speed too high: spark taken back per correction. Only the first byte is read; what follows is laid out like a curve but never used",
+"lim": [
+0,
+127,
+"added with a signed overflow test"
+]
 },
 "B9BD": {
 "unit": "deg",
 "ru": "Холостой ход, внутри зоны нечувствительности, обороты ниже цели: увеличение УОЗ за одну поправку. Читается только первый байт",
-"en": "Idle, inside the dead band, speed too low: spark added per correction. Only the first byte is read"
+"en": "Idle, inside the dead band, speed too low: spark added per correction. Only the first byte is read",
+"lim": [
+0,
+127,
+"added with a signed overflow test"
+]
 },
 "B9D0": {
 "unit": "deg",
 "ru": "Холостой ход, внутри зоны нечувствительности: наибольшая поправка УОЗ, дальше клапан делает один шаг",
-"en": "Idle, inside the dead band: largest spark correction; beyond it the valve moves by one step"
+"en": "Idle, inside the dead band: largest spark correction; beyond it the valve moves by one step",
+"lim": [
+0,
+127,
+"compared with an absolute value"
+]
 },
 "B9D1": {
 "unit": "deg",
@@ -234,14 +303,16 @@
 "ru": "Поправка УОЗ холостого хода по температуре ОЖ, обычный случай",
 "en": "Idle spark correction over coolant, normal case",
 "x": "CoolantTemp",
-"y": "deg"
+"y": "deg",
+"interp": "signed"
 },
 "B9E5": {
 "unit": "2d",
 "ru": "Поправка УОЗ холостого хода по температуре ОЖ, низкие обороты или сразу после смены передачи",
 "en": "Idle spark correction over coolant, low rpm or just after a gear change",
 "x": "CoolantTemp",
-"y": "deg"
+"y": "deg",
+"interp": "signed"
 },
 "B9F4": {
 "unit": "C",
@@ -301,14 +372,16 @@
 "ru": "Поправка УОЗ холостого хода по кратковременной коррекции топлива, передача выключена",
 "en": "Idle spark correction over the short-term fuel trim, no gear engaged",
 "x": "Counter_O2SensorFeedbackCount_Signed + $80",
-"y": "deg"
+"y": "deg",
+"interp": "signed"
 },
 "BA5E": {
 "unit": "2d",
 "ru": "Поправка УОЗ холостого хода по кратковременной коррекции топлива, передача включена",
 "en": "Idle spark correction over the short-term fuel trim, gear engaged",
 "x": "Counter_O2SensorFeedbackCount_Signed + $80",
-"y": "deg"
+"y": "deg",
+"interp": "signed"
 },
 "BA75": {
 "unit": "2d",
@@ -322,14 +395,16 @@
 "ru": "Поправка УОЗ по температуре впуска, умножается на BASMAP и BASRPM",
 "en": "Spark correction over intake air temperature, multiplied by BASMAP and BASRPM",
 "x": "ChargeTemp",
-"y": "deg"
+"y": "deg",
+"interp": "signed"
 },
 "BA9B": {
 "unit": "2d",
-"ru": "Множитель по MAP для поправки УОЗ по температуре впуска",
-"en": "Factor over MAP for the intake air spark correction",
+"ru": "Множитель по MAP для поправки УОЗ по температуре впуска (0 означает 100 %)",
+"en": "Factor over MAP for the intake air spark correction (0 stands for 100 %)",
 "x": "MapValue",
-"y": "pct"
+"y": "pct",
+"interp": "zero256"
 },
 "BAAA": {
 "unit": "2d",
@@ -343,7 +418,8 @@
 "ru": "Поправка УОЗ холостого хода по температуре впуска",
 "en": "Idle spark correction over intake air temperature",
 "x": "ChargeTemp",
-"y": "deg"
+"y": "deg",
+"interp": "signed"
 },
 "BAC8": {
 "unit": "2d",
@@ -362,7 +438,16 @@
 "BAE6": {
 "unit": "3d",
 "ru": "Наибольший УОЗ по оборотам и MAP (предел по детонации)",
-"en": "Largest spark advance over rpm and MAP (knock limit)"
+"en": "Largest spark advance over rpm and MAP (knock limit)",
+"rows": [
+"MapValue",
+"CEFE"
+],
+"cols": [
+"EngineRpm_HB",
+"CF5D"
+],
+"y": "deg"
 },
 "BB86": {
 "unit": "map",
@@ -652,7 +737,8 @@
 "BC39": {
 "unit": "n",
 "ru": "Отскок при рывке трансмиссии: изменение оборотов, при котором заканчивается удержание",
-"en": "Driveline shock retard: rpm change that ends the hold phase"
+"en": "Driveline shock retard: rpm change that ends the hold phase",
+"signed": true
 },
 "BC3A": {
 "unit": "n",
@@ -695,12 +781,30 @@
 "BC9E": {
 "unit": "3d",
 "ru": "Отскок при рывке трансмиссии: начальный отскок по изменению оборотов и MAP",
-"en": "Driveline shock retard: first retard over rpm change and MAP"
+"en": "Driveline shock retard: first retard over rpm change and MAP",
+"rows": [
+"MapValue",
+"raw"
+],
+"cols": [
+"rpm change",
+"CFFD"
+],
+"y": "deg"
 },
 "BCBA": {
 "unit": "3d",
 "ru": "Отскок при рывке трансмиссии: затухание по времени и передаче",
-"en": "Driveline shock retard: fade-out over time and gear"
+"en": "Driveline shock retard: fade-out over time and gear",
+"rows": [
+"SpeedToRpmRatio",
+"D010"
+],
+"cols": [
+"DeltaRpmRetardTime",
+"D023"
+],
+"y": "pct"
 },
 "BCE0": {
 "unit": "2d",
@@ -718,12 +822,30 @@
 "BD06": {
 "unit": "3d",
 "ru": "Отскок от плавного роста оборотов: верхний предел по оборотам и MAP",
-"en": "Retard from a steady rpm rise: upper limit over rpm and MAP"
+"en": "Retard from a steady rpm rise: upper limit over rpm and MAP",
+"rows": [
+"MapValue",
+"raw"
+],
+"cols": [
+"EngineRpm_HB",
+"CFB9"
+],
+"y": "deg"
 },
 "BD22": {
 "unit": "3d",
 "ru": "Отскок от плавного роста оборотов: усиление по оборотам и MAP",
-"en": "Retard from a steady rpm rise: gain over rpm and MAP"
+"en": "Retard from a steady rpm rise: gain over rpm and MAP",
+"rows": [
+"MapValue",
+"raw"
+],
+"cols": [
+"EngineRpm_HB",
+"CFB9"
+],
+"y": "pct"
 },
 "BD3E": {
 "unit": "n",
@@ -951,12 +1073,30 @@
 "BEC9": {
 "unit": "3d",
 "ru": "Множитель наполнения для рабочего топлива по оборотам и MAP",
-"en": "Volumetric efficiency factor of the running fuel over rpm and MAP"
+"en": "Volumetric efficiency factor of the running fuel over rpm and MAP",
+"rows": [
+"MapValue",
+"CEEB"
+],
+"cols": [
+"EngineRpm_HB",
+"CF5D"
+],
+"y": "ve"
 },
 "BFED": {
 "unit": "3d",
 "ru": "Обогащение на частичной нагрузке по оборотам и MAP",
-"en": "Part throttle enrichment over rpm and MAP"
+"en": "Part throttle enrichment over rpm and MAP",
+"rows": [
+"MapValue",
+"CF11"
+],
+"cols": [
+"EngineRpm_HB",
+"CF5D"
+],
+"y": "pct"
 },
 "C089": {
 "unit": "n",
@@ -1046,22 +1186,58 @@
 "C0CA": {
 "unit": "3d",
 "ru": "Обогащение на полном дросселе по оборотам и MAP",
-"en": "Full-throttle enrichment over rpm and MAP"
+"en": "Full-throttle enrichment over rpm and MAP",
+"rows": [
+"MapValue",
+"CEFE"
+],
+"cols": [
+"EngineRpm_HB",
+"CF5D"
+],
+"y": "pct"
 },
 "C166": {
 "unit": "3d",
 "ru": "Топливо при прогреве по температуре ОЖ и времени работы",
-"en": "Warm-up fuel over coolant temperature and run time"
+"en": "Warm-up fuel over coolant temperature and run time",
+"rows": [
+"AfterStartEnrichmentTime",
+"CF80"
+],
+"cols": [
+"CoolantTemp",
+null
+],
+"y": "pct128"
 },
 "C1C3": {
 "unit": "3d",
 "ru": "Топливо холодного двигателя по температуре ОЖ и MAP, не холостой ход",
-"en": "Cold engine fuel over coolant temperature and MAP, off idle"
+"en": "Cold engine fuel over coolant temperature and MAP, off idle",
+"rows": [
+"MapValue",
+"CF24"
+],
+"cols": [
+"CoolantTemp",
+null
+],
+"y": "pct64"
 },
 "C220": {
 "unit": "3d",
 "ru": "Топливо холодного двигателя по температуре ОЖ и MAP, холостой ход",
-"en": "Cold engine fuel over coolant temperature and MAP, idle"
+"en": "Cold engine fuel over coolant temperature and MAP, idle",
+"rows": [
+"MapValue",
+"CF37"
+],
+"cols": [
+"CoolantTemp",
+null
+],
+"y": "pct64"
 },
 "C27D": {
 "unit": "pct",
@@ -1158,7 +1334,8 @@
 "ru": "Обеднение при закрытии дросселя, по температуре ОЖ (0 = без обеднения)",
 "en": "Lean-out for a closing throttle over coolant temperature (0 = none)",
 "x": "CoolantTemp",
-"y": "pct"
+"y": "pct",
+"interp": "zero256"
 },
 "C325": {
 "unit": "tps",
@@ -1177,10 +1354,11 @@
 },
 "C328": {
 "unit": "2d",
-"ru": "Замедление, MAP падает: множитель обеднения по температуре ОЖ",
-"en": "Deceleration, MAP falling: lean-out factor over coolant temperature",
+"ru": "Сброс газа, MAP падает: множитель обеднения по температуре ОЖ (0 = нет)",
+"en": "Deceleration, MAP falling: lean-out factor over coolant temperature (0 = none)",
 "x": "CoolantTemp",
-"y": "pct"
+"y": "pct",
+"interp": "zero256"
 },
 "C337": {
 "unit": "map",
@@ -1270,9 +1448,17 @@
 "x": "AsyncFuel_TpsRise"
 },
 "C3C7": {
-"unit": "list",
-"ru": "Асинхронный впрыск: карта 9 x 9 базовой длительности; первые три байта относятся к нулевой строке",
-"en": "Asynchronous fuel pulse: 9 x 9 map of base pulse lengths; the first three bytes are zero-row entries"
+"unit": "3d",
+"ru": "Асинхронный впрыск: базовая длительность, 9 строк (открытие дросселя, LC381) x 9 столбцов (изменение дросселя, LC3A4); читается без интерполяции",
+"en": "Asynchronous fuel pulse: base pulse length, 9 rows (throttle opening, LC381) x 9 columns (throttle change, LC3A4); read without interpolation",
+"rows": [
+"step",
+"direct"
+],
+"cols": [
+"step",
+"direct"
+]
 },
 "C41B": {
 "unit": "steps",
@@ -1377,12 +1563,22 @@
 "C46B": {
 "unit": "trim",
 "ru": "Верхний предел кратковременной коррекции (со знаком)",
-"en": "Upper limit of the short-term trim (signed)"
+"en": "Upper limit of the short-term trim (signed)",
+"lim": [
+0,
+127,
+"upper limit of a signed value"
+]
 },
 "C46C": {
 "unit": "trim",
 "ru": "Нижний предел кратковременной коррекции (со знаком)",
-"en": "Lower limit of the short-term trim (signed)"
+"en": "Lower limit of the short-term trim (signed)",
+"lim": [
+-128,
+0,
+"lower limit of a signed value"
+]
 },
 "C46D": {
 "unit": "map",
@@ -1397,7 +1593,12 @@
 "C46F": {
 "unit": "n",
 "ru": "Сброс кратковременной коррекции: изменение дросселя относительно среднего",
-"en": "Reset of the short-term trim: throttle change since the average"
+"en": "Reset of the short-term trim: throttle change since the average",
+"lim": [
+0,
+127,
+"compared signed (BLE)"
+]
 },
 "C470": {
 "unit": "map",
@@ -1504,7 +1705,12 @@
 "C4E9": {
 "unit": "n",
 "ru": "Ячейки адаптации: шаг изменения",
-"en": "Adaptive cells: size of one change"
+"en": "Adaptive cells: size of one change",
+"lim": [
+1,
+127,
+"step of the long-term trim, 0 stops the learning, above 127 it turns round"
+]
 },
 "C4EA": {
 "unit": "n",
@@ -1524,7 +1730,12 @@
 "C4ED": {
 "unit": "trimd",
 "ru": "Ячейки адаптации: наименьшая кратковременная коррекция для обучения, холостой ход",
-"en": "Adaptive cells: smallest short-term trim that is learned, idle"
+"en": "Adaptive cells: smallest short-term trim that is learned, idle",
+"lim": [
+0,
+127,
+"read as a signed byte"
+]
 },
 "C4EE": {
 "unit": "map",
@@ -1554,12 +1765,22 @@
 "C4F4": {
 "unit": "trim",
 "ru": "Верхний предел долговременной коррекции (со знаком)",
-"en": "Upper limit of the long-term trim (signed)"
+"en": "Upper limit of the long-term trim (signed)",
+"lim": [
+0,
+127,
+"upper limit of a signed value"
+]
 },
 "C4F5": {
 "unit": "trim",
 "ru": "Нижний предел долговременной коррекции (со знаком)",
-"en": "Lower limit of the long-term trim (signed)"
+"en": "Lower limit of the long-term trim (signed)",
+"lim": [
+-128,
+0,
+"lower limit of a signed value"
+]
 },
 "C4F6": {
 "unit": "C",
@@ -1884,7 +2105,17 @@
 "C5D6": {
 "unit": "mask",
 "ru": "Опции: бит 2 обработка ДК на холостом ходу, бит 3 не отключать муфту кондиционера при замедлении",
-"en": "Options: bit 2 O2 processing at idle, bit 3 no A/C clutch cut on deceleration"
+"en": "Options: bit 2 O2 processing at idle, bit 3 no A/C clutch cut on deceleration",
+"bits": {
+"2": [
+"O2 processing also at idle",
+"Обработка ДК и на холостом ходу"
+],
+"3": [
+"Fuel cut on deceleration does not wait for the A/C clutch",
+"Отсечка на замедлении не ждёт муфту кондиционера"
+]
+}
 },
 "C5D7": {
 "unit": "n",
@@ -2009,7 +2240,8 @@
 "ru": "Уменьшение шагов РХХ в P/N, по температуре ОЖ",
 "en": "Idle valve steps taken back in park or neutral, over coolant",
 "x": "CoolantTemp",
-"y": "stepsS"
+"y": "stepsS",
+"interp": "signed"
 },
 "C628": {
 "unit": "2d",
@@ -2065,7 +2297,16 @@
 "C690": {
 "unit": "3d",
 "ru": "Открытый дроссель: положение РХХ по скорости и оборотам",
-"en": "Open throttle: idle valve position over vehicle speed and rpm"
+"en": "Open throttle: idle valve position over vehicle speed and rpm",
+"rows": [
+"speedH",
+"CFCC"
+],
+"cols": [
+"EngineRpm_HB",
+"CFB9"
+],
+"y": "steps"
 },
 "C6AC": {
 "unit": "2d",
@@ -2124,7 +2365,8 @@
 "unit": "2d",
 "ru": "Регулятор холостого хода, открытие: шаги по управляющему значению",
 "en": "Idle control, opening: steps over the control value",
-"x": "EngineIdleIncrDecrBit7"
+"x": "EngineIdleIncrDecrBit7",
+"interp": "steps"
 },
 "C738": {
 "unit": "2d",
@@ -2137,7 +2379,8 @@
 "unit": "2d",
 "ru": "Регулятор холостого хода, закрытие: шаги по управляющему значению",
 "en": "Idle control, closing: steps over the control value",
-"x": "EngineIdleIncrDecrBit7"
+"x": "EngineIdleIncrDecrBit7",
+"interp": "steps"
 },
 "C756": {
 "unit": "2d",
@@ -2295,7 +2538,16 @@
 "C7AF": {
 "unit": "3d",
 "ru": "Нагрузка генератора в шагах по скважности и оборотам",
-"en": "Alternator load steps over alternator duty and rpm"
+"en": "Alternator load steps over alternator duty and rpm",
+"rows": [
+"AlternatorLoadFiltered",
+"CFEE"
+],
+"cols": [
+"EngineRpm_HB",
+"CFDF"
+],
+"y": "steps"
 },
 "C7CB": {
 "unit": "2d",
@@ -2399,28 +2651,32 @@
 "ru": "Замедление, быстрая фаза: шаги закрытия по превышению MAP",
 "en": "Deceleration, fast phase: closing steps over the MAP excess",
 "x": "MAP difference",
-"y": "stepsS"
+"y": "stepsS",
+"interp": "signed"
 },
 "C84F": {
 "unit": "2d",
 "ru": "Замедление, быстрая фаза: шаги открытия по недостатку MAP",
 "en": "Deceleration, fast phase: opening steps over the missing MAP",
 "x": "MAP difference",
-"y": "stepsS"
+"y": "stepsS",
+"interp": "signed"
 },
 "C85E": {
 "unit": "2d",
 "ru": "Замедление, медленная фаза: шаги закрытия по превышению MAP",
 "en": "Deceleration, slow phase: closing steps over the MAP excess",
 "x": "MAP difference",
-"y": "stepsS"
+"y": "stepsS",
+"interp": "signed"
 },
 "C86D": {
 "unit": "2d",
 "ru": "Замедление, медленная фаза: шаги открытия по недостатку MAP",
 "en": "Deceleration, slow phase: opening steps over the missing MAP",
 "x": "MAP difference",
-"y": "stepsS"
+"y": "stepsS",
+"interp": "signed"
 },
 "C87C": {
 "unit": "n",
@@ -2485,7 +2741,12 @@
 "C88A": {
 "unit": "steps",
 "ru": "Наибольшее положение РХХ",
-"en": "Highest idle valve position"
+"en": "Highest idle valve position",
+"lim": [
+0,
+223,
+"number of steps of the idle valve; the start-up closes it by 223 steps"
+]
 },
 "C88B": {
 "unit": "steps",
@@ -2850,7 +3111,17 @@
 "C8F3": {
 "unit": "mask",
 "ru": "Опции: бит 5 состояние кондиционера для отсечки, биты 6-7 кривая продувки на холостом ходу",
-"en": "Options: bit 5 A/C state for the deceleration cut, bits 6-7 purge curve at idle"
+"en": "Options: bit 5 A/C state for the deceleration cut, bits 6-7 purge curve at idle",
+"bits": {
+"5": [
+"Fuel cut on deceleration independent of the A/C clutch",
+"Отсечка на замедлении не зависит от муфты кондиционера"
+],
+"6": [
+"Purge curve on deceleration",
+"Кривая продувки на замедлении"
+]
+}
 },
 "C8F4": {
 "unit": "2d",
@@ -2946,17 +3217,32 @@
 "C98F": {
 "unit": "n",
 "ru": "Ячейка адаптации, к которой относится коррекция цилиндра 2",
-"en": "Adaptive cell that belongs to the trim of cylinder 2"
+"en": "Adaptive cell that belongs to the trim of cylinder 2",
+"lim": [
+0,
+13,
+"number of an adaptive cell, a larger number reads other RAM"
+]
 },
 "C990": {
 "unit": "n",
 "ru": "Ячейка адаптации, к которой относится коррекция цилиндра 1",
-"en": "Adaptive cell that belongs to the trim of cylinder 1"
+"en": "Adaptive cell that belongs to the trim of cylinder 1",
+"lim": [
+0,
+13,
+"number of an adaptive cell, a larger number reads other RAM"
+]
 },
 "C991": {
 "unit": "n",
 "ru": "Ячейка адаптации, к которой относится коррекция цилиндра 3",
-"en": "Adaptive cell that belongs to the trim of cylinder 3"
+"en": "Adaptive cell that belongs to the trim of cylinder 3",
+"lim": [
+0,
+13,
+"number of an adaptive cell, a larger number reads other RAM"
+]
 },
 "C992": {
 "unit": "trimd",
@@ -3034,7 +3320,8 @@
 "unit": "2d",
 "ru": "Круиз: время сброса по превышению скорости, обычный режим",
 "en": "Cruise: vent time over the speed excess, normal",
-"x": "speed error"
+"x": "speed error",
+"interp": "signed"
 },
 "C9D3": {
 "unit": "2d",
@@ -3235,7 +3522,21 @@
 "CAA3": {
 "unit": "mask",
 "ru": "Опции круиза: бит 0 тип набора кнопок, бит 6 без шага скорости, бит 7 без изменения сервопривода при малой уставке",
-"en": "Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo change on a small set"
+"en": "Cruise options: bit 0 switch ladder type, bit 6 no speed step, bit 7 no servo change on a small set",
+"bits": {
+"0": [
+"Cruise buttons: type of the switch ladder",
+"Кнопки круиза: тип резистивной цепочки"
+],
+"6": [
+"Cruise: no speed step with a short press",
+"Круиз: без шага скорости на короткое нажатие"
+],
+"7": [
+"Cruise: no servo change when the set speed is close",
+"Круиз: сервопривод не трогается, если скорость близка к заданной"
+]
+}
 },
 "CAA4": {
 "unit": "n",
@@ -3280,7 +3581,8 @@
 "CAAC": {
 "unit": "n",
 "ru": "Обучение круиза: смещение точки регулирования",
-"en": "Cruise learning: speed offset of the control point"
+"en": "Cruise learning: speed offset of the control point",
+"signed": true
 },
 "CAAD": {
 "unit": "n",
@@ -3290,32 +3592,46 @@
 "CAAE": {
 "unit": "n",
 "ru": "Обучение круиза: накопленная ошибка, выше которой поправка растёт",
-"en": "Cruise learning: summed error above which the offset is raised"
+"en": "Cruise learning: summed error above which the offset is raised",
+"signed": true
 },
 "CAAF": {
 "unit": "n",
 "ru": "Обучение круиза: накопленная ошибка, ниже которой поправка уменьшается (со знаком)",
-"en": "Cruise learning: summed error below which the offset is lowered (signed)"
+"en": "Cruise learning: summed error below which the offset is lowered (signed)",
+"signed": true
 },
 "CAB0": {
 "unit": "n",
 "ru": "Обучение круиза: шаг вверх",
-"en": "Cruise learning: step up"
+"en": "Cruise learning: step up",
+"lim": [
+0,
+127,
+"added, then compared signed (BLE)"
+]
 },
 "CAB1": {
 "unit": "n",
 "ru": "Обучение круиза: шаг вниз",
-"en": "Cruise learning: step down"
+"en": "Cruise learning: step down",
+"lim": [
+0,
+127,
+"subtracted, then compared signed (BGE)"
+]
 },
 "CAB2": {
 "unit": "n",
 "ru": "Обучение круиза: наибольшая поправка",
-"en": "Cruise learning: highest offset"
+"en": "Cruise learning: highest offset",
+"signed": true
 },
 "CAB3": {
 "unit": "n",
 "ru": "Обучение круиза: наименьшая поправка (со знаком)",
-"en": "Cruise learning: lowest offset (signed)"
+"en": "Cruise learning: lowest offset (signed)",
+"signed": true
 },
 "CAB4": {
 "unit": "n",
@@ -3726,12 +4042,22 @@
 "CB59": {
 "unit": "trimd",
 "ru": "Монитор EGR: наименьшее изменение коррекции, означающее поток",
-"en": "EGR monitor: smallest trim change with EGR off that means flow"
+"en": "EGR monitor: smallest trim change with EGR off that means flow",
+"lim": [
+0,
+127,
+"compared signed (BLT)"
+]
 },
 "CB5A": {
 "unit": "trimd",
 "ru": "Монитор EGR: наибольшее допустимое изменение коррекции",
-"en": "EGR monitor: largest trim change that is accepted"
+"en": "EGR monitor: largest trim change that is accepted",
+"lim": [
+0,
+127,
+"compared signed (BGT)"
+]
 },
 "CB5B": {
 "unit": "n",
@@ -4043,12 +4369,22 @@
 "CBE1": {
 "unit": "map",
 "ru": "Монитор пропусков: падение MAP за событие",
-"en": "Misfire monitor: MAP fall per event"
+"en": "Misfire monitor: MAP fall per event",
+"lim": [
+0,
+127,
+"compared signed (BLT)"
+]
 },
 "CBE2": {
 "unit": "map",
 "ru": "Монитор пропусков: рост MAP за событие",
-"en": "Misfire monitor: MAP rise per event"
+"en": "Misfire monitor: MAP rise per event",
+"lim": [
+0,
+127,
+"compared signed (BLT)"
+]
 },
 "CBE3": {
 "unit": "rpm",
@@ -4068,7 +4404,8 @@
 "CBE6": {
 "unit": "n",
 "ru": "Монитор пропусков: рост после падения, отменяющий пропуск, смещение (со знаком)",
-"en": "Misfire monitor: rise after the drop that cancels a misfire, offset (signed)"
+"en": "Misfire monitor: rise after the drop that cancels a misfire, offset (signed)",
+"signed": true
 },
 "CBE7": {
 "unit": "n",
@@ -4091,7 +4428,15 @@
 "CC12": {
 "unit": "3d",
 "ru": "Монитор пропусков: порог падения оборотов по оборотам и MAP",
-"en": "Misfire monitor: rpm drop limit over rpm and MAP"
+"en": "Misfire monitor: rpm drop limit over rpm and MAP",
+"rows": [
+"MapValue",
+"CC46"
+],
+"cols": [
+"EngineRpm_HB",
+"CC59"
+]
 },
 "CC46": {
 "unit": "2d",
@@ -4294,7 +4639,17 @@
 "CCA9": {
 "unit": "mask",
 "ru": "Опции монитора отклика ДК: бит 7 без условия по кондиционеру, бит 6 продувка остаётся включённой",
-"en": "O2 response monitor options: bit 7 no A/C condition, bit 6 purge stays on"
+"en": "O2 response monitor options: bit 7 no A/C condition, bit 6 purge stays on",
+"bits": {
+"6": [
+"O2 response monitor: purge stays on during the test",
+"Монитор отклика ДК: продувка остаётся включённой"
+],
+"7": [
+"O2 response monitor: no A/C condition",
+"Монитор отклика ДК: без условия по кондиционеру"
+]
+}
 },
 "CCAA": {
 "unit": "o2",
@@ -4514,7 +4869,12 @@
 "CCE9": {
 "unit": "trimd",
 "ru": "Тест вторичного воздуха: шаг коррекции, пока ДК после катализатора бедный",
-"en": "Secondary air test: trim step while the downstream sensor stays lean"
+"en": "Secondary air test: trim step while the downstream sensor stays lean",
+"lim": [
+0,
+127,
+"subtracted with a signed overflow test"
+]
 },
 "CCEA": {
 "unit": "n",
@@ -4549,7 +4909,13 @@
 "CCF0": {
 "unit": "mask",
 "ru": "Тест вторичного воздуха: бит 0 включает монитор",
-"en": "Secondary air test: bit 0 enables the monitor"
+"en": "Secondary air test: bit 0 enables the monitor",
+"bits": {
+"0": [
+"Secondary air monitor enabled",
+"Монитор вторичного воздуха включён"
+]
+}
 },
 "CCF1": {
 "unit": "n",
@@ -4937,7 +5303,16 @@
 "CE21": {
 "unit": "3d",
 "ru": "Проверка дросселя: наибольший ожидаемый MAP по оборотам и дросселю",
-"en": "Stuck throttle check: highest expected MAP over rpm and throttle"
+"en": "Stuck throttle check: highest expected MAP over rpm and throttle",
+"rows": [
+"EngineRpm_HB",
+"CDEB"
+],
+"cols": [
+"TPSOverMINTHR",
+"CE06"
+],
+"y": "map"
 },
 "CE55": {
 "unit": "2d",
@@ -4961,7 +5336,17 @@
 "CE74": {
 "unit": "mask",
 "ru": "Опции проверки дросселя: бит 7 только при нажатом тормозе, бит 6 условие при пуске",
-"en": "Stuck throttle check options: bit 7 only with the brake applied, bit 6 start condition"
+"en": "Stuck throttle check options: bit 7 only with the brake applied, bit 6 start condition",
+"bits": {
+"6": [
+"Stuck throttle check: different start condition",
+"Проверка дросселя: другое условие запуска"
+],
+"7": [
+"Stuck throttle check only with the brake applied",
+"Проверка дросселя только при нажатом тормозе"
+]
+}
 },
 "CE75": {
 "unit": "map",
@@ -5008,7 +5393,8 @@
 "unit": "2d",
 "ru": "Напряжение на выходе ASD: поправка по напряжению батареи",
 "en": "ASD output voltage: correction over battery voltage",
-"x": "BatteryVolts"
+"x": "BatteryVolts",
+"interp": "signed"
 },
 "CEA2": {
 "unit": "pct",

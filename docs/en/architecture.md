@@ -37,8 +37,8 @@ size of the `.bin` dumps.
 | `$B802-$B805` | Part number in BCD, for example `05 00 70 33` = 05007033. **$B805 is also the ROM checksum target.** |
 | `$B806` | Revision |
 | `$B807-$B80B` | RFI number and revision |
-| `$B811` | Configuration flags: bit 7 A/C, bit 6 EGR, bit 5 automatic transmission, bit 2 alarm disable, bit 1 early TPS transient fuel |
-| `$B812` | Configuration flags 2 (bit 4 transient fuel, bit 6 O2) |
+| `$B811` | Configuration flags: bit 7 A/C test also switches a fan relay, bit 6 marks a car with EGR (never read), bit 5 automatic transmission, bit 2 theft alarm off, bit 1 no MAP enrichment with a closed throttle |
+| `$B812` | Configuration flags 2: bit 5 second hardware variant (Sebring / Avenger), bit 6 A/C pressure sensor and second fan relay, bit 7 no secondary air monitor |
 | `$B813-$B816` | CCD bus configuration |
 | `$B817-$B819` | Masks of the faults that light the check-engine lamp |
 

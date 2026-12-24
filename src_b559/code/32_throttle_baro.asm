@@ -332,7 +332,7 @@ LE6D8:
         clr     >Counter_IdleControl2
 LE6E0:
         clrb
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$20
         beq     LE737
         brset   <SwitchInputs,#$20,LE6FA             ; gear engaged (automatic: drive or reverse)

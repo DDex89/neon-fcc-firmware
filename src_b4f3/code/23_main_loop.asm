@@ -902,7 +902,7 @@ L98BB:
         jmp     >L9B66
 
 L98BE:
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$20
         beq     L98D2
         brset   <BitFlags_GearSwitches,#$08,L98D2    ; gear engaged (automatic only)
@@ -1269,7 +1269,7 @@ L9BA6:
 L9BB2:
         bset    <BitFlagsFF,#$04                     ; high idle at the last pass
 L9BB5:
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$20
         beq     L9BC0
         brclr   <BitFlags_GearSwitches,#$08,L98D1    ; gear engaged (automatic only)

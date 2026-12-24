@@ -1260,7 +1260,7 @@ L3A1F:
 IdleAirLearning_ClosedThrottle:
         ldab    <Timer_CountdownFromStartRunForAisFeedback
         bne     L3A8A
-        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bitb    #$20
         beq     L3A2F
         brclr   <SwitchInputs,#$20,L3A8A             ; gear engaged (automatic: drive or reverse)

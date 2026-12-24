@@ -314,8 +314,9 @@ Fuel is cut for whole engine revolutions:
 ## Emissions
 
 - **EGR** (`ExhGasRecirc_MM`): the solenoid is enabled when RPM, MAP (depending on baro), coolant
-  temperature and time since start are inside the `EGR21`..`EGR27` windows, and only if
-  configuration bit $B811.6 is set.
+  temperature and time since start are inside the `EGR21`..`EGR27` windows. Configuration bit $B811.6 marks a car with EGR,
+  but no instruction of any of the 17 images reads it. [code] All 15 factory images have open windows, so all of them drive the
+  solenoid, add spark (`ADVNGM`) and take away fuel (`PEFMUL`); in 5269718 and 5007033 the windows are out of reach.
 - **Canister purge** (`ControlPurgeSolenoid_MM`, $9C6A): duty from the air flow (pulse width x rpm), the
   vacuum and a learned factor that follows the short-term trim. The on and off times go to the companion
   chip in register frame $58; `OutputBits2` bit 7 closes the valve. In the adaptive cells of cylinders 1

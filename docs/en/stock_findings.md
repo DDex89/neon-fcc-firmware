@@ -21,6 +21,9 @@ sequence was executed on both sides, **[car]** seen on hardware. Nothing on this
 | 8 | A start within 0.7 s after the battery was connected stalls | all | Engine dies once | low |
 | 9 | Development mode left on | 5007033 | Spark and injection can be overridden over the diagnostic link | decide |
 | 10 | Checksum error is not reported | 5269718, 5007033 | A damaged ROM goes unnoticed | decide |
+| 11 | The option bit "EGR" is never read | all | EGR also runs in the images that are not marked for it: spark +4 to +8°, fuel -3 to -11 % | know it |
+| 12 | Rev limit: return above the cut | 5007033 | The limiter switches twice as often | low, one byte |
+| 13 | Cold deceleration almost without fuel | 5269718 | Below -7 °C the injection stops for up to 0.8 s when the throttle closes | low, one byte |
 
 ## 1. No knock control in the two racing images
 
@@ -125,6 +128,25 @@ starts normally. [sim, `early`] Turning the key on and waiting two seconds avoid
 ## 10. Checksum
 
 5269718 and 5007033 calculate the ROM checksum at every start, but the fault descriptor is disabled. The other images store code 53. [code]
+
+## 11. EGR
+
+Bit 6 of `CONFIG` `$B811` is set in the images for cars with EGR (4874155, 4874157, 4874159, 5007033). In none of the 17 images does an instruction test it: 16 instructions load the byte, they test bits 1, 2, 5 and 7. [code]
+The solenoid follows only the windows `EGR21`-`EGR27`, and with it `ADVNGM` (more spark) and `PEFMUL` (less fuel). They are open in all 15 factory images. On a car without the valve the program
+therefore corrects for exhaust gas that never comes; the closed loop gives the fuel back, the extra spark stays. [code; sim, `compare_cal.py`]
+
+To switch EGR off, move the windows out of reach, as 5269718 and 5007033 do (`EGR21` = 253, `EGR23` = 254). To switch it on in 5007033, copy the five values of 5269709
+([edited/5007033-egr-knock](../../edited/5007033-egr-knock/README.md)).
+
+## 12. Swapped limits
+
+In 5007033 `REVLMT6` (cut) is 7168 rpm and `REVLMT5` (return) 7200 rpm, `REVLMT4` and `REVLMT3` likewise. In every other image the return is lower. So there is no hysteresis: at the limiter the cut changes
+14 times per second instead of 7. [code, sim] Harmless, perhaps even smoother; `REVLMT5` = 223 (7136 rpm) would be the usual order.
+
+## 13. Cold deceleration in 5269718
+
+`LC328` is the factor by which fuel is taken away when MAP falls, over coolant temperature. 0 means "no lean-out". The other images with this shape have 0 below -7 °C, 5269718 has 1, which means 1/256. In the simulator
+the factor stays at 1 for 0.8 s after closing the throttle at -15 °C, at +20 °C it is 0.73. [code, sim] Most likely a typing error of the calibration engineer.
 
 ## Behaviour that looks like an error but is not
 

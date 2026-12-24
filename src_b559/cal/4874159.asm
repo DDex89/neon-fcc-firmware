@@ -206,8 +206,8 @@ CODE10_:
 
 ; ==================================================================================================
 ; CONFIG - ConfigurationFlags
-;   Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan relay follows the
-;   A/C, bit 1 MAP and throttle transients, bit 2 CCD odometer message
+;   Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switches a fan relay,
+;   bit 6 marks EGR but is never read, bit 2 theft alarm off, bit 1 transient fuel
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = IN 0 255 X | y = OUT 0 255 Y
 ; ==================================================================================================
@@ -643,7 +643,7 @@ BASCHG_BaseAdvanceProductFromChargeTemp:
 
 ; ==================================================================================================
 ; BASMAP - BaseAdvanceProductFromMAP
-;   Factor over MAP for the intake air spark correction
+;   Factor over MAP for the intake air spark correction (0 stands for 100 %)
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = MAP -14.7 0 psi | y = factor -0.5 0.5 ratio
 ;   value scale (MP Tune display, approximate): raw x 0.003906 -0.5 ratio
@@ -2149,7 +2149,7 @@ LOTHYS_LeanoutDeltaThrottleHysteresis:
 
 ; ==================================================================================================
 ; DECEL - DecelLeanoutFactorMAP_FromTemp
-;   Deceleration, MAP falling: lean-out factor over coolant temperature
+;   Deceleration, MAP falling: lean-out factor over coolant temperature (0 = none)
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing MAP LO
 ;   axes: x = Temp -200 260 degrees | y = out_desc 0 100 percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 percent
@@ -4522,12 +4522,18 @@ PurgeTable2_OffIdle:
 ; Purge: valve duty over the calculated value, idle
 PurgeTable3_IdlePurging:
         dcb.b   31,$FF
+
+; Purge delay after a start: colder than this no purge until the next start
 PurgeDelayTempCold:
-        dc.b    $6E
+        dc.b    $6E                         ; 110 = -18 °C
+
+; Purge delay after a start: colder than this the delay C985 applies, warmer none
 PurgeDelayTempWarm:
-        dc.b    $8A
+        dc.b    $8A                         ; 138 = 10 °C
+
+; Purge delay after a start, counts of 2.75 s with the throttle closed
 PurgeDelayTime:
-        dc.b    $02,$21
+        dc.w    $0221                       ; 545
 
 ; Purge learning also at closed throttle when not zero
 LC983:
@@ -5628,10 +5634,14 @@ EGR27_ExhGasRecircConstFromCoolantTemp:
 ; EGR: coolant at start above which it only needs the closed loop
 LCB36:
         dc.b    $BC                         ; 188 = 60 °C
+
+; EGR: once on, it stays on down to this coolant temperature
 EgrTempOff:
-        dc.b    $73
+        dc.b    $73                         ; 115 = -13 °C
+
+; EGR only above this coolant temperature
 EgrTempOn:
-        dc.b    $74
+        dc.b    $74                         ; 116 = -12 °C
 
 ; EGR: delay after a start over coolant temperature
 LCB37:

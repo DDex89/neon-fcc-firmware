@@ -104,7 +104,7 @@ python tools/regenerate.py --enhanced
 python emulator/test_stock.py --docs
 ```
 
-`regenerate.py` runs `gen_source.py` for each base, then `gen_cal_docs.py`, `gen_fault_docs.py`, `gen_ram_docs.py`, `gen_code_map.py` and `isr_races.py --docs`. Each of them can also be started alone.
+`regenerate.py` runs `gen_source.py` for each base, then `gen_cal_docs.py`, `gen_fault_docs.py`, `gen_ram_docs.py`, `gen_code_map.py`, `isr_races.py --docs`, `gen_xdf.py` with `xdfcheck.py`, `gen_map_docs.py` and `make_cal.py --all`. Each of them can also be started alone.
 It needs all 17 ROM dumps in `roms/`. The expected hashes of the Enhanced builds are in `enhanced/build_hashes.json`; after an intended change of `enhanced/` they are stored with `--enhanced --accept`.
 
 | Generated, do not edit | From |
@@ -114,6 +114,9 @@ It needs all 17 ROM dumps in `roms/`. The expected hashes of the Enhanced builds
 | `ram_map.md` | `gen_ram_docs.py` |
 | `fault_codes.md` | `gen_fault_docs.py` |
 | `code_map.md` | `gen_code_map.py` |
+| `calibration_maps.md`, `mopar_changes.md` | `gen_map_docs.py` |
+| `xdf/*.xdf` | `gen_xdf.py` |
+| `edited/*/changes.md`, `changes.ru.md` | `make_cal.py` |
 | `isr_races.md` | `isr_races.py --docs` |
 | `emulation_results.md` | `emulator/test_stock.py --docs` |
 

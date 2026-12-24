@@ -517,7 +517,7 @@ L920D:
 L921A:
         cmpa    >PurgeDelayTempWarm                  ; Colder than PurgeDelayTempWarm: delay = PurgeDelayTime, otherwise no delay
         bcc     L9225
-        ldd     >PurgeDelayTime
+        ldd     >PurgeDelayTime                      ; Purge delay after a start, counts of 2.75 s with the throttle closed
         std     >PurgeDelayTimer
 L9225:
         ldx     #REGS

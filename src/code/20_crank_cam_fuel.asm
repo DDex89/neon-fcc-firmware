@@ -1671,7 +1671,7 @@ L843D:
         brset   <IPL2,#$04,L8490                     ; gear switch check finished
         brset   <b5a_IPL3,#$02,L8490                 ; fault flag: gear switch, also set for a manual gearbox
         brset   <IPL1,#$08,L8490                     ; gear event count ended
-        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bitb    #$20
         beq     L848D
         ldd     <EngineRpm_HB

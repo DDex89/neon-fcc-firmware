@@ -434,7 +434,7 @@ L75AF:
 L75B0:
         addb    <Temp1
         addb    #$03
-        ldx     #$C3C7                               ; Asynchronous fuel pulse: 9 x 9 map of base pulse lengths; the first three bytes are ze
+        ldx     #$C3C7                               ; Asynchronous fuel pulse: base pulse length, 9 rows (throttle opening, LC381) x 9 colum
         abx
         ldaa    $00,x
         beq     L754C

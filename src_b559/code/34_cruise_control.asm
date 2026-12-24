@@ -255,7 +255,7 @@ LF14B:
 
 LF172:
         inc     >CruiseOffReason
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$20
         beq     LF188
         brclr   <SwitchInputs,#$20,LF1A7             ; gear engaged (automatic: drive or reverse)

@@ -59,9 +59,16 @@ tools/
   gen_ram_docs.py         regenerate the RAM map
   gen_code_map.py         regenerate the code map (modules, routines, where they run)
   isr_races.py            find races between the main program and interrupts
+  gen_xdf.py              TunerPro definitions xdf/ of all images; xdfcheck.py checks them
+  fixcal.py               after an edit in TunerPro: slopes, checksum, check of the changes
+  make_cal.py             build an edited calibration from a recipe (edited/)
+  gen_map_docs.py         regenerate the pages with the maps and the changes of Mopar
+  calib.py                access to every calibration item of every image, used by the four above
   fccdis.py               code/data separation (recursive descent disassembler core)
   import_lloyd.py         one-time import of Robert Lloyd's annotations
 docs/en, docs/ru          documentation (English / Russian), start with docs/en/README.md
+xdf/                      TunerPro definitions of the 17 original images (generated)
+edited/                   edited calibrations on the original program (R&D): recipes, changes, measurements
 enhanced/                 FCC Enhanced, the modified firmware (experimental)
 registry/                 local research register (JSON + generated Markdown, split from the bench register 2026-12-22)
 research/                 FCC stock research and the HC11 emulator moved from ECU-Test-Bench (core: research/tools/verify_fcc_binary_isr.mjs)
@@ -92,7 +99,8 @@ No ROM dump is needed to build. Dumps are only needed to regenerate the source w
 | Topic | Pages |
 |---|---|
 | How it works | [From the sensors to the outputs](docs/en/data_flow.md), [algorithms](docs/en/engine_control.md), [architecture](docs/en/architecture.md) |
-| Tables | [Calibration guide](docs/en/calibration_guide.md) by task, [reference](docs/en/calibration_tables.md) of all 1,039 items, [differences](docs/en/calibration_variants.md) between the two calibrations |
+| Tables | [Calibration guide](docs/en/calibration_guide.md) by task, [maps with real axes](docs/en/calibration_maps.md), [reference](docs/en/calibration_tables.md) of all 1,039 items, [what Mopar changed](docs/en/mopar_changes.md) |
+| Editing | [TunerPro](docs/en/tunerpro.md), [edited calibrations](edited/README.md) |
 | Code and memory | [Code map](docs/en/code_map.md), [RAM map](docs/en/ram_map.md), [code bases](docs/en/code_bases.md), [free space](docs/en/free_space.md) |
 | Hardware | [Inputs and outputs](docs/en/io_map.md), [connector](docs/en/pcm_connector.md), [companion chip and CCD bus](docs/en/ccd_and_link.md) |
 | Diagnostics | [Scan tool, tests, ISO 9141 / J1979](docs/en/diagnostics.md), [fault codes](docs/en/fault_codes.md) |

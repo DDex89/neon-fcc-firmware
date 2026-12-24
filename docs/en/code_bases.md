@@ -51,8 +51,10 @@ Applications and revision letters come from the "Neon Code Families" spreadsheet
 - **EEPROM window:** several images carry data in $B600-$B7FF. That range is the HC11's internal
   EEPROM, which the CPU sees instead of the chip, so these bytes have no effect; they show that the
   file was read from a programmed ECU or saved by a tool.
-- 4874157 (SOHC racing) and 4874164 (DOHC racing) have EGR enabled; their rev B, 5269718, has it off.
-- The Mopar 5007033 keeps the EGR bit in CONFIG set, but its EGR windows (`EGR21`, `EGR23`, `EGR27`
+- **"EGR" in the CONFIG column is only a mark.** No instruction reads that bit; EGR works by the windows `EGR21`-`EGR27` alone, and these are open in all 15 factory images,
+  also in those without the mark. [code]
+- 5269718 has the EGR windows closed, the racing images before it (4874157, 4874164) had them open.
+- **5007033 was made from 5269709** (or its twin 5269646): of about 1,040 items only 45 differ, all listed in [mopar_changes.md](mopar_changes.md). Its EGR windows (`EGR21`, `EGR23`, `EGR27`
   and the byte after it) are set to $FD/$FE, which the engine never reaches, so EGR is never enabled.
 
 The calibration layout differs between code bases (for example the fault descriptor table is at

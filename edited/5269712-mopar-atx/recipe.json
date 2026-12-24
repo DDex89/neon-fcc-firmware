@@ -1,0 +1,69 @@
+{
+ "base": "5269712",
+ "tag": "EDITED 5269712 MOPAR ATX R1",
+ "title": [
+  "Factory automatic 5269712 (SOHC) with the spark and enrichment of Mopar Performance",
+  "Заводской автомат 5269712 (SOHC) с зажиганием и обогащением Mopar Performance"
+ ],
+ "steps": [
+  {
+   "copy": [
+    "BASADV",
+    "ADOTFN",
+    "PTENRP",
+    "C08E",
+    "RPMMAP",
+    "DLTPRP"
+   ],
+   "from": "5007033",
+   "why": "these items are the same in 5269712 and in the original of 5007033, so the values of Mopar fit exactly"
+  },
+  {
+   "delta": "WOTMRP",
+   "old": "5269709",
+   "new": "5007033",
+   "why": "full-throttle spark: the rows from 92 kPa are the same in both originals, the row at 85 kPa differs a little"
+  },
+  {
+   "cap": "WOTMRP",
+   "rows": [
+    6,
+    8
+   ],
+   "by_row": 5,
+   "why": "the rule of Mopar's own map: from 92 kPa not more spark than at 85 kPa. The automatic is more careful at 85 kPa than the manual, so without this step the spark would rise with the load"
+  },
+  {
+   "delta": "WOTENR",
+   "old": "5269709",
+   "new": "5007033",
+   "min": 0,
+   "why": "full-throttle enrichment: 1 to 2 % leaner from 2500 rpm"
+  },
+  {
+   "delta": "PTEADJ",
+   "old": "5269709",
+   "new": "5007033",
+   "rows": [
+    4,
+    8
+   ],
+   "why": "6 % enrichment at low speed and high load. The three cells of 100 % at 46 kPa and 540 to 740 rpm are left out: with a gear engaged the automatic idles there"
+  },
+  {
+   "curve": "BASCHG",
+   "points": [
+    [
+     160,
+     0
+    ],
+    [
+     210,
+     247
+    ]
+   ],
+   "why": "retard with hot intake air halved, as Mopar did"
+  }
+ ],
+ "sha256": "d2f2c4f8381d838ce22338205778908e4a7bf646c67cb651ef7c660b9b83d5a4"
+}

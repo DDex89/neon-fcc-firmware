@@ -7,7 +7,8 @@
 | Что нужно | Что читать |
 |---|---|
 | понять, как работает блок | [data_flow.md](data_flow.md), затем [engine_control.md](engine_control.md) |
-| узнать, что делает таблица и как её менять | [calibration_guide.md](calibration_guide.md), затем запись в [calibration_tables.md](calibration_tables.md) |
+| узнать, что делает таблица и как её менять | [calibration_guide.md](calibration_guide.md), [calibration_maps.md](calibration_maps.md), затем запись в [calibration_tables.md](calibration_tables.md) |
+| изменить калибровку | [tunerpro.md](tunerpro.md), [отредактированные калибровки](../../edited/README.ru.md) |
 | найти подпрограмму, читать код | [code_map.md](code_map.md), затем `src/code/` |
 | узнать, что лежит по адресу ОЗУ | [ram_map.md](ram_map.md) |
 | подключить сканер, понять код ошибки | [diagnostics.md](diagnostics.md), [fault_codes.md](fault_codes.md) |
@@ -25,6 +26,9 @@
 | [engine_control.md](engine_control.md) | Алгоритмы: положение, топливо, зажигание, детонация, холостой ход, обратная связь, пределы, круиз | вручную |
 | [calibration_guide.md](calibration_guide.md) | Таблицы по задачам, побочные действия | вручную |
 | [calibration_tables.md](calibration_tables.md) | Все 1039 элементов калибровки: назначение, единица, значение, кто читает | генерируется |
+| [calibration_maps.md](calibration_maps.md) | Все 18 карт с настоящими осями, четыре образа рядом | генерируется |
+| [mopar_changes.md](mopar_changes.md) | Что изменил Mopar: 5269709 против 5007033 | генерируется |
+| [tunerpro.md](tunerpro.md) | Файлы XDF, наклоны и контрольная сумма, пределы ввода | вручную |
 | [calibration_variants.md](calibration_variants.md) | Отличия 5269718 и 5007033 | генерируется |
 | [ram_map.md](ram_map.md) | Все 615 переменных и адресов ввода-вывода: смысл, масштаб, биты, кто читает и пишет | генерируется |
 | [code_map.md](code_map.md) | 37 модулей, 615 подпрограмм, где какая выполняется; код, который не выполняется | генерируется |

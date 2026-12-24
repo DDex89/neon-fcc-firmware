@@ -408,9 +408,9 @@ def write_docs(parts, cov):
 
 def work(job):
     """All groups of one image, in a process of its own."""
-    part, only = job
+    part, only, path = job
     results.clear(); numbers.clear(); cover.clear()
-    im = Image(part)
+    im = Image(part, path)
     for f in ALL:
         if not only or f.__name__[2:] in only.split(","):
             f(im)
@@ -420,12 +420,16 @@ def work(job):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("parts", nargs="*"); ap.add_argument("--docs", action="store_true"); ap.add_argument("--only", help="group names, comma separated")
+    ap.add_argument("--image", metavar="PART=FILE", action="append", help="an edited image; PART is the original it was made from")
     a = ap.parse_args()
-    parts = a.parts or [p for ps in BASES.values() for p in ps]
+    files = dict(x.split("=", 1) for x in a.image or [])
+    parts = a.parts or list(files) or [p for ps in BASES.values() for p in ps]
+    if files and a.docs:
+        ap.error("--docs is for the original images")
     with multiprocessing.Pool() as pool:
-        for res, num, cov in pool.imap(work, [(p, a.only) for p in parts]):
+        for res, num, cov in pool.imap(work, [(p, a.only, files.get(p)) for p in parts]):
             results += res; numbers.update(num); cover.update(cov)
-    cov = coverage(Image("5007033")) if "5007033" in parts and not a.only else None
+    cov = coverage(Image("5007033")) if "5007033" in parts and not a.only and not files else None
     if cov:
         print("coverage of 5007033: %d of %d reachable instructions, %d outside the decoded code: %s" % (cov[0], cov[1], len(cov[3]), ["%04X" % x for x in cov[3][:8]]))
         print("routines not reached:", ", ".join("%s" % m[1] for m in cov[4]))

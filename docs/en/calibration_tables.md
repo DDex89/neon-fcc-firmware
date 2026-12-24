@@ -68,7 +68,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$B80E` | `CODE12` | Identification byte, only sent to the scan tool | `$18` (24) | same | pointer at `$524E` |
 | `$B80F` | `CODE11_` | Identification byte, only sent to the scan tool | `$D5` (213) | `$95` (149) | pointer at `$5250` |
 | `$B810` | `CODE10_` | Identification byte, only sent to the scan tool | `$01` (1) | same | pointer at `$5252` |
-| `$B811` | `CONFIG` | Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan relay follows the A/C, bit 1 MAP and throttle transients, bit 2 CCD odometer message | `$86` | `$C7` | `IdleAirLearning_ClosedThrottle`, `PrepareCCDDataForXmit_MM_2` … |
+| `$B811` | `CONFIG` | Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switches a fan relay, bit 6 marks EGR but is never read, bit 2 theft alarm off, bit 1 transient fuel | `$86` | `$C7` | `IdleAirLearning_ClosedThrottle`, `PrepareCCDDataForXmit_MM_2` … |
 | `$B812` | `CONFIG2` | Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sensors, lock-up output), bit 6 A/C pressure sensor and second fan relay, bit 7 no secondary air monitor | `$80` | same | `LinkSendInitFrame`, `IsoValidateRequest` … |
 | `$B813` | `CCDCFG` | CCD: two data bytes of the vehicle configuration message | `$0BD0` (3024) | same | `CCD_ConfigConst1` |
 | `$B814` | `CCDCF2` | CCD: second byte of that message | `$D0` (208) | same | - |
@@ -119,7 +119,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$BA5E` | `ADO2C2` | Idle spark correction over the short-term fuel trim, gear engaged (x = `Counter_O2SensorFeedbackCount_Signed + $80`; y: °) | 26→1.0; 113→1.0; 128→0.0; 143→-1.0; 230→-1.0 | 26→2.0; 113→2.0; 128→0.0; 143→-2.0; 230→-2.0 | `CalculateIdleAdvance` |
 | `$BA75` | `ADVNGM` | Spark advance added while EGR flows, over manifold vacuum (x = vacuum, kPa; y: °) | 8.6→0.0; 13.1→4.0; 20.1→5.0; 33.2→6.0; 46.3→8.0 | same | `LookupNormalAdvance` |
 | `$BA8C` | `BASCHG` | Spark correction over intake air temperature, multiplied by BASMAP and BASRPM (x = `ChargeTemp`, °C; y: °) | -18→2.0; 32→0.0; 60→-2.0; 82→-5.0 | 32→0.0; 82→-3.5 | `CalculateSparkAdvance_MM` |
-| `$BA9B` | `BASMAP` | Factor over MAP for the intake air spark correction (x = `MapValue`, kPa; y: %) | 59.9→50; 73.0→0 | 66.4→50; 79.6→100 | `CalculateSparkAdvance_MM` |
+| `$BA9B` | `BASMAP` | Factor over MAP for the intake air spark correction (0 stands for 100 %) (x = `MapValue`, kPa; y: %) | 59.9→50; 73.0→0 | 66.4→50; 79.6→100 | `CalculateSparkAdvance_MM` |
 | `$BAAA` | `BASRPM` | Factor over rpm for the intake air spark correction (x = `EngineRpm_HB`, rpm; y: %) | 1504→80; 2496→100 | 544→100; 608→40; 896→40; 1216→71; 4992→100; 6016→71 | `CalculateSparkAdvance_MM` |
 | `$BAC1` | `IDLIAT` | Idle spark correction over intake air temperature (x = `ChargeTemp`, °C; y: °) | 127→0.0 | same | `CalculateIdleAdvance` |
 | `$BAC8` | `ILDMAP` | Factor over MAP for the intake air correction of the idle spark (x = `MapValue`, kPa; y: %) | 66.4→38; 73.0→100 | 104.6→100 | `CalculateIdleAdvance` |
@@ -307,7 +307,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$C325` | `LOTTRG` | Throttle closing that starts the lean-out | `$15` = 0.41 V | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
 | `$C326` | `LOTRG2` | Second limit of the throttle closing; between the limits the lean-out fades | `$19` = 0.49 V | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
 | `$C327` | `LOTHYS` | Hysteresis of the throttle closing limits | `$03` = 0.06 V | same | `TransFuel_CalculateDecreasingTPSTransientFuel` |
-| `$C328` | `DECEL` | Deceleration, MAP falling: lean-out factor over coolant temperature (x = `CoolantTemp`, °C; y: %) | -7→0; -1→38; 18→84; 66→88 | -7→0; -1→75; 18→84; 66→96 | `TransFuel_CalculateDecreasingMAPTransientFuel` |
+| `$C328` | `DECEL` | Deceleration, MAP falling: lean-out factor over coolant temperature (0 = none) (x = `CoolantTemp`, °C; y: %) | -7→0; -1→38; 18→84; 66→88 | -7→0; -1→75; 18→84; 66→96 | `TransFuel_CalculateDecreasingMAPTransientFuel` |
 | `$C337` | `DECTRG` | MAP fall that starts the lean-out | `$15` = 8.6 kPa | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
 | `$C338` | `DTRG2` | MAP fall for the full lean-out | `$19` = 10.3 kPa | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
 | `$C339` | `DECHYS` | Hysteresis of the MAP fall limits | `$04` = 1.6 kPa | same | `TransFuel_CalculateDecreasingMAPTransientFuel` |
@@ -323,7 +323,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$C372` | `LC372` | Asynchronous fuel pulse: factor over intake air temperature (x = `ChargeTemp`, °C) | 66→32; 93→96 | same | `PTELookupLatency` |
 | `$C381` | `LC381` | Asynchronous fuel pulse: column number over throttle opening (upper four bits) (x = `TPSOverMINTHR`, V) | 0.00→16; 0.18→32; 0.35→48; 0.51→64; 0.67→80; 0.82→96; 1.31→112; 1.80→128; 2.20→144 | same | `PTELookupLatency` |
 | `$C3A4` | `LC3A4` | Asynchronous fuel pulse: row number over throttle change (upper four bits) (x = `AsyncFuel_TpsRise`) | 2→16; 3→32; 4→48; 5→64; 6→80; 7→96; 14→112; 20→128; 30→144 | same | `PTELookupLatency` |
-| `$C3C7` | `LC3C7` | Asynchronous fuel pulse: 9 x 9 map of base pulse lengths; the first three bytes are zero-row entries | `09 09 00 09 0A 0B 0C 0D 0E 0E 0E 0F 09 09 0A 0B 0C 0D 0D 0E 0F 08 09 0A` … | same | `PTELookupLatency` |
+| `$C3C7` | `LC3C7` | Asynchronous fuel pulse: base pulse length, 9 rows (throttle opening, LC381) x 9 columns (throttle change, LC3A4); read without interpolation | 9 x 9 | same | `PTELookupLatency` |
 | `$C41B` | `POSTIG` | Smallest idle valve movement that adds fuel | `$05` = 5 steps | same | `TransFuel_StoreLeanOutFactor` |
 | `$C41C` | `AISPL2` | Fuel for an opening idle valve: factor over coolant temperature (x = `CoolantTemp`, °C) | 27→32; 49→15 | same | `TransFuel_StoreLeanOutFactor` |
 | `$C42B` | `AISNLC` | Idle valve fuel: decay of the extra fuel per ignition event (x 4 us), over coolant temperature (x = `CoolantTemp`, °C) | 127→16 | same | `TransFuel_StoreLeanOutFactor` |
@@ -1385,7 +1385,7 @@ The text says what the code does with the item, not what an old definition file 
 | s | 1 | raw x 2.75 s | 18 |
 | steps | 1 | idle valve steps | 23 |
 | `mask` | 1 | bit mask | 26 |
-| `list` |  | list of bytes | 17 |
+| `list` |  | list of bytes | 16 |
 | `step` |  | step table: count, then (limit, value) | 3 |
 | `2d` |  | curve | 185 |
-| `3d` |  | map | 17 |
+| `3d` |  | map | 18 |

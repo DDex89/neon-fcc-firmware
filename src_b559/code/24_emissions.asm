@@ -709,7 +709,7 @@ LA048:
         bcc     LA052
         bset    <CylTrim_Flags_1,#$40                ; cylinder trims frozen for this start
 LA052:
-        ldx     #CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldx     #CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         brclr   $00,x,#$20,LA070
         ldaa    <AutoCalCell12idle
         cmpa    <AutoCalCellEnd

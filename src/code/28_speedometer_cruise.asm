@@ -283,7 +283,7 @@ LB17B:
 LB188:
         cmpa    <VehicleSpeedScaled
         bcc     LB177
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$20
         bne     LB1C0
         ldaa    >AISMPH_RollingAisMaxSpeed           ; AISMPH: Rolling idle, manual gearbox: highest speed

@@ -218,8 +218,8 @@ CODE10_:
 
 ; ==================================================================================================
 ; CONFIG - ConfigurationFlags
-;   Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan relay follows the
-;   A/C, bit 1 MAP and throttle transients, bit 2 CCD odometer message
+;   Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switches a fan relay,
+;   bit 6 marks EGR but is never read, bit 2 theft alarm off, bit 1 transient fuel
 ;   group: 0 - Setup / Cal Configuration
 ;   axes: x = IN 0 255 X | y = OUT 0 255 Y
 ; ==================================================================================================
@@ -651,7 +651,7 @@ BASCHG_BaseAdvanceProductFromChargeTemp:
 
 ; ==================================================================================================
 ; BASMAP - BaseAdvanceProductFromMAP
-;   Factor over MAP for the intake air spark correction
+;   Factor over MAP for the intake air spark correction (0 stands for 100 %)
 ;   group: 2 - Spark / Normal Advance
 ;   axes: x = MAP -14.7 0 psi | y = factor -0.5 0.5 ratio
 ;   value scale (MP Tune display, approximate): raw x 0.003906 -0.5 ratio
@@ -2174,7 +2174,7 @@ LOTHYS_LeanoutDeltaThrottleHysteresis:
 
 ; ==================================================================================================
 ; DECEL - DecelLeanoutFactorMAP_FromTemp
-;   Deceleration, MAP falling: lean-out factor over coolant temperature
+;   Deceleration, MAP falling: lean-out factor over coolant temperature (0 = none)
 ;   group: 1 - Fuel / Transient Enrichment / Decel LO / Decreasing MAP LO
 ;   axes: x = Temp -200 260 degrees | y = out_desc 0 100 percent
 ;   value scale (MP Tune display, approximate): raw x 0.3906 percent

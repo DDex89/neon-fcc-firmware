@@ -1429,7 +1429,7 @@ L55D2:
 ; Actuator test 9: A/C clutch relay. With CONFIG bit 7 the radiator fan runs as well. [reviewed]
 ;---------------------------------------------------------------------------------------------------
 ATM_ACClutchRelay:
-        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldab    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bitb    #$80
         beq     L55DF
         bclr    <OutputDriverBits,#$08               ; radiator fan relay

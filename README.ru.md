@@ -58,9 +58,16 @@ tools/
   gen_ram_docs.py         генерация карты ОЗУ
   gen_code_map.py         генерация карты кода (модули, подпрограммы, откуда вызываются)
   isr_races.py            поиск гонок между основной программой и прерываниями
+  gen_xdf.py              определения TunerPro xdf/ для всех образов; xdfcheck.py их проверяет
+  fixcal.py               после правки в TunerPro: наклоны, контрольная сумма, проверка изменений
+  make_cal.py             сборка отредактированной калибровки по рецепту (edited/)
+  gen_map_docs.py         генерация страниц с картами и с изменениями Mopar
+  calib.py                доступ к любому элементу калибровки любого образа, основа для четырёх выше
   fccdis.py               отделение кода от данных (дизассемблер рекурсивного обхода)
   import_lloyd.py         разовый импорт аннотаций Роберта Ллойда
 docs/en, docs/ru          документация (английская / русская), начинать с docs/ru/README.md
+xdf/                      определения TunerPro для 17 оригинальных образов (генерируются)
+edited/                   отредактированные калибровки на оригинальной программе (R&D): рецепты, изменения, измерения
 enhanced/                 FCC Enhanced, изменённая прошивка (эксперимент)
 registry/                 локальный реестр исследований (JSON и собранный из него Markdown, выделен из реестра стенда 22.12.2026)
 research/                 исследования стокового FCC и эмулятор HC11, перенесённые из ECU-Test-Bench (ядро: research/tools/verify_fcc_binary_isr.mjs)
@@ -91,7 +98,8 @@ docs/migration/           что перенесено сюда, с хэшами 
 | Тема | Страницы |
 |---|---|
 | Как это работает | [От датчиков до выходов](docs/ru/data_flow.md), [алгоритмы](docs/ru/engine_control.md), [архитектура](docs/ru/architecture.md) |
-| Таблицы | [Руководство по калибровкам](docs/ru/calibration_guide.md) по задачам, [справочник](docs/ru/calibration_tables.md) всех 1039 элементов, [различия](docs/ru/calibration_variants.md) двух калибровок |
+| Таблицы | [Руководство по калибровкам](docs/ru/calibration_guide.md) по задачам, [карты с настоящими осями](docs/ru/calibration_maps.md), [справочник](docs/ru/calibration_tables.md) всех 1039 элементов, [что изменил Mopar](docs/ru/mopar_changes.md) |
+| Правка | [TunerPro](docs/ru/tunerpro.md), [отредактированные калибровки](edited/README.ru.md) |
 | Код и память | [Карта кода](docs/ru/code_map.md), [карта ОЗУ](docs/ru/ram_map.md), [кодовые базы](docs/ru/code_bases.md), [свободное место](docs/ru/free_space.md) |
 | Железо | [Входы и выходы](docs/ru/io_map.md), [разъём](docs/ru/pcm_connector.md), [вспомогательная микросхема и шина CCD](docs/ru/ccd_and_link.md) |
 | Диагностика | [Сканер, тесты, ISO 9141 / J1979](docs/ru/diagnostics.md), [коды ошибок](docs/ru/fault_codes.md) |

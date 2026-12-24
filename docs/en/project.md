@@ -18,7 +18,8 @@ The original source stays untouched for ever. It is the reference that everythin
 | Calibration | All 1,039 items described, English and Russian, with unit and reader |
 | RAM and I/O | All 615 addresses named and described, with scale and bits |
 | Original in the simulator | 697 checks on 17 images, none failed; 70 % of the reachable instructions of 5007033 executed |
-| Findings | [10 points](stock_findings.md) worth knowing, two confirmed races |
+| Editing | TunerPro definitions for all 17 images with limits; two [edited calibrations](../../edited/README.md) on the original program, checked in the simulator |
+| Findings | [13 points](stock_findings.md) worth knowing, two confirmed races |
 | Hardware | **Nothing confirmed on a real controller yet.** The meaning of parts of the undocumented chips is inferred |
 | FCC Enhanced | No recommended image. Rev C to C3 withdrawn, C4 is an experiment in source form |
 

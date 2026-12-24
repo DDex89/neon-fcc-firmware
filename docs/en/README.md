@@ -7,7 +7,8 @@
 | You want to | Read |
 |---|---|
 | understand how the controller works | [data_flow.md](data_flow.md), then [engine_control.md](engine_control.md) |
-| know what a table does and how to change it | [calibration_guide.md](calibration_guide.md), then the entry in [calibration_tables.md](calibration_tables.md) |
+| know what a table does and how to change it | [calibration_guide.md](calibration_guide.md), [calibration_maps.md](calibration_maps.md), then the entry in [calibration_tables.md](calibration_tables.md) |
+| edit a calibration | [tunerpro.md](tunerpro.md), [edited calibrations](../../edited/README.md) |
 | find a routine or read the code | [code_map.md](code_map.md), then `src/code/` |
 | know what a RAM address means | [ram_map.md](ram_map.md) |
 | connect a scan tool, understand a fault code | [diagnostics.md](diagnostics.md), [fault_codes.md](fault_codes.md) |
@@ -25,7 +26,10 @@
 | [engine_control.md](engine_control.md) | Algorithms: position, fuel, spark, knock, idle, closed loop, limits, cruise | by hand |
 | [calibration_guide.md](calibration_guide.md) | Tables by task, side effects | by hand |
 | [calibration_tables.md](calibration_tables.md) | All 1,039 calibration items: purpose, unit, value, reader | generated |
+| [calibration_maps.md](calibration_maps.md) | All 18 maps with real axes, four images side by side | generated |
+| [mopar_changes.md](mopar_changes.md) | What Mopar changed: 5269709 against 5007033 | generated |
 | [calibration_variants.md](calibration_variants.md) | Differences between 5269718 and 5007033 | generated |
+| [tunerpro.md](tunerpro.md) | XDF files, slopes and checksum, limits of the input | by hand |
 | [ram_map.md](ram_map.md) | All 615 variables and I/O addresses: meaning, scale, bits, who reads and writes | generated |
 | [code_map.md](code_map.md) | 37 modules, 615 routines, where each one runs; code that never runs | generated |
 | [io_map.md](io_map.md) | CPU pins, A/D channels, registers of the external device, output driver | by hand |

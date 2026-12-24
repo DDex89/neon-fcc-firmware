@@ -42,7 +42,7 @@ LA75A:
         jsr     >Lookup3DTableRoutine                ; 3D table lookup with bilinear interpolation, variant with the column axis stored in the ta
         staa    <Temp0
         ldaa    <MapValue
-        ldx     #BASMAP_BaseAdvanceProductFromMAP    ; BASMAP: Factor over MAP for the intake air spark correction
+        ldx     #BASMAP_BaseAdvanceProductFromMAP    ; BASMAP: Factor over MAP for the intake air spark correction (0 stands for 100 %)
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp1
         ldaa    <EngineRpm_HB

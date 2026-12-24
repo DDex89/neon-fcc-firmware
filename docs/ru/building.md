@@ -104,7 +104,7 @@ python tools/regenerate.py --enhanced
 python emulator/test_stock.py --docs
 ```
 
-`regenerate.py` запускает `gen_source.py` для каждой базы, затем `gen_cal_docs.py`, `gen_fault_docs.py`, `gen_ram_docs.py`, `gen_code_map.py` и `isr_races.py --docs`. Каждый можно запустить и отдельно.
+`regenerate.py` запускает `gen_source.py` для каждой базы, затем `gen_cal_docs.py`, `gen_fault_docs.py`, `gen_ram_docs.py`, `gen_code_map.py`, `isr_races.py --docs`, `gen_xdf.py` с `xdfcheck.py`, `gen_map_docs.py` и `make_cal.py --all`. Каждый можно запустить и отдельно.
 Нужны все 17 дампов в `roms/`. Ожидаемые хэши сборок Enhanced лежат в `enhanced/build_hashes.json`; после намеренного изменения `enhanced/` они сохраняются ключами `--enhanced --accept`.
 
 | Генерируется, вручную не править | Чем |
@@ -114,6 +114,9 @@ python emulator/test_stock.py --docs
 | `ram_map.md` | `gen_ram_docs.py` |
 | `fault_codes.md` | `gen_fault_docs.py` |
 | `code_map.md` | `gen_code_map.py` |
+| `calibration_maps.md`, `mopar_changes.md` | `gen_map_docs.py` |
+| `xdf/*.xdf` | `gen_xdf.py` |
+| `edited/*/changes.md`, `changes.ru.md` | `make_cal.py` |
 | `isr_races.md` | `isr_races.py --docs` |
 | `emulation_results.md` | `emulator/test_stock.py --docs` |
 

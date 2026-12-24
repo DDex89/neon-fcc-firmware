@@ -1,0 +1,7 @@
+{
+ "C983": {"unit": "C", "en": "Purge delay after a start: colder than this no purge until the next start", "ru": "Задержка продувки после пуска: холоднее этого продувки не будет до следующего пуска"},
+ "C984": {"unit": "C", "en": "Purge delay after a start: colder than this the delay C985 applies, warmer none", "ru": "Задержка продувки после пуска: холоднее этого действует задержка C985, теплее её нет"},
+ "C985": {"unit": "n16", "en": "Purge delay after a start, counts of 2.75 s with the throttle closed", "ru": "Задержка продувки после пуска, по 2,75 с при закрытом дросселе"},
+ "CB3B": {"unit": "C", "en": "EGR: once on, it stays on down to this coolant temperature", "ru": "EGR: включённая работает до этой температуры ОЖ"},
+ "CB3C": {"unit": "C", "en": "EGR only above this coolant temperature", "ru": "EGR только выше этой температуры ОЖ"}
+}

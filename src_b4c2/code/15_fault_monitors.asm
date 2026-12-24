@@ -1266,7 +1266,7 @@ CheckVehicleSpeedSensor_MM:
         ldaa    <CoolantTemp
         cmpa    >ERRTMP_CoolantTempLimitforErrorCodeSetting ; ERRTMP: Vehicle speed sensor check: lowest coolant temperature
         bcs     L5E8C
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$20
         beq     L5E5E
         brclr   <BitFlags_GearSwitches,#$08,L5E8C    ; gear engaged (automatic only)
@@ -1851,7 +1851,7 @@ L61CB:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L61DC
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$20
         bne     L61DF
 L61DC:
@@ -2374,7 +2374,7 @@ L6578:
 ;---------------------------------------------------------------------------------------------------
 IncrementOrClearNormalOpCounter_SM:
         brset   <b5a_IPL3,#$02,L65CC                 ; fault flag: gear switch, also set for a manual gearbox
-        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 one radiator fan re
+        ldaa    >CONFIG_ConfigurationFlags           ; CONFIG: Vehicle configuration: bit 5 automatic transmission, bit 7 A/C test also switc
         bita    #$20
         beq     L65C6
         ldaa    >VehicleSpeed_HB

@@ -32,6 +32,8 @@ def generate():
     for g in ("gen_cal_docs.py", "gen_fault_docs.py", "gen_ram_docs.py", "gen_code_map.py"):
         py("tools/" + g, "--roms", "roms")
     py("tools/isr_races.py", "--docs")
+    py("tools/gen_xdf.py")
+    py("tools/gen_map_docs.py")
 
 
 def build():
@@ -75,7 +77,7 @@ def anchors(path):
 
 
 def links():
-    files = [f for p in ("*.md", "docs/en/*.md", "docs/ru/*.md", "emulator/*.md", "research/README.md", "roms/*.md", "enhanced/README.md")
+    files = [f for p in ("*.md", "docs/en/*.md", "docs/ru/*.md", "emulator/*.md", "edited/*.md", "edited/*/*.md", "research/README.md", "roms/*.md", "enhanced/README.md")
              for f in glob.glob(os.path.join(ROOT, p))]
     seen, n = {}, 0
     for f in files:
@@ -100,6 +102,8 @@ if __name__ == "__main__":
     if not a.check:
         generate()
     build()
+    print("TunerPro definitions: " + ("checked" if "PROBLEM" not in py("tools/xdfcheck.py") else "problems"))
+    print(py("tools/make_cal.py", "--all").strip())
     if a.enhanced:
         enhanced(a.accept)
     links()

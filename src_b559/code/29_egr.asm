@@ -50,12 +50,12 @@ LB1DF:
         ldaa    <BatteryTemp
 LB262:
         brset   <OutputDriverBits,#$02,LB26E         ; EGR on: keep it on down to EgrTempOff; EGR off: enable only above EgrTempOn
-        cmpa    >EgrTempOn
+        cmpa    >EgrTempOn                           ; EGR only above this coolant temperature
         bhi     LB273
         jmp     >LB256
 
 LB26E:
-        cmpa    >EgrTempOff
+        cmpa    >EgrTempOff                          ; EGR: once on, it stays on down to this coolant temperature
         bcs     LB256
 LB273:
         ldaa    >StartCoolantTemp
