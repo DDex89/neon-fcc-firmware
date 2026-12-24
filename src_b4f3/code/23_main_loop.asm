@@ -217,15 +217,15 @@ SubLoopB:
 ; Sub-loop C of the round-robin scheduler, requested every 86 ms (at most one sub-loop per main-
 ; loop pass). [reviewed]
 ;
-; Calls ResetCOPTimer, CalculateMaxRPMxMaxMAPFraction_MM, CheckHighAsdVoltsCondition_SM, coolant
-; and charge temperature A/D and limp-in, Set_ErrorBits_16_MM,
-; IncrementOrClearDiagFaultCounter_SM, and CheckTcmMessages_MM when CONFIG2 bit 5 is set (B559,
-; B4F3, B4C2 add the MAP and knock signal checks).
+; Calls ResetCOPTimer, CalculateMaxRPMxMaxMAPFraction_MM, TrackLowFuelLevel_SM, coolant and charge
+; temperature A/D and limp-in, Set_ErrorBits_16_MM, IncrementOrClearDiagFaultCounter_SM, and
+; CheckTcmMessages_MM when CONFIG2 bit 5 is set (B559, B4F3, B4C2 add the MAP and knock signal
+; checks).
 ;---------------------------------------------------------------------------------------------------
 SubLoopC:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >CalculateMaxRPMxMaxMAPFraction_MM   ; Calculated load for OBD-II: engine speed relative to REVLMT6 times MAP relative to baromet
-        jsr     >CheckHighAsdVoltsCondition_SM       ; ASD voltage check: a high voltage with the engine running latches VssPulseCheck bit 2.
+        jsr     >TrackLowFuelLevel_SM                ; Remembers a nearly empty tank in LowFuelState bit 2 and takes back the check-engine lamp t
         jsr     >A2DAndStoreCoolantAndChargeTempVolts_SM ; A/D of the coolant and charge temperature sensors.
         jsr     >UseDefaultCoolantTempLimpIn_MM      ; Coolant sensor out-of-range fault and limp-in value (code 22).
         jsr     >UseDefaultChargeTempLimpIn_MM       ; Charge (intake air) temperature sensor out-of-range fault and limp-in value (code 23).
@@ -285,7 +285,7 @@ TempSensorSubLoop_F:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >CheckAndFilterCoolantTempSensor_SM  ; Coolant temperature: conversion, pull-up range switching and filter.
         jsr     >CheckAndFilterChargeTempSensor_SM   ; Charge temperature: conversion, pull-up range switching and filter.
-        jsr     >A2DAndStoreAmbientTempVolts_SM      ; A/D of multiplexer input 10: the ASD output voltage.
+        jsr     >A2DAndStoreAmbientTempVolts_SM      ; A/D of multiplexer input 10: the fuel level sensor and a temperature input.
         jsr     >CheckAndFilterAmbientTempSensor_SM  ; A/D of multiplexer input 11: the ambient / battery temperature sensor.
         jsr     >UpdateFanCoolantBand_SM             ; Fan control: coolant temperature band with hysteresis LC893-LC898, kept in CoolingDemandFl
         jsr     >UpdateFanSpeedBand_SM               ; Fan control: vehicle speed band with hysteresis LC899-LC8A0, kept in CoolingDemandFlags bi
@@ -295,9 +295,9 @@ TempSensorSubLoop_F:
         jsr     >IncrementOrClearNormalOpCounter_SM  ; Park/neutral switch check: the car drives under load above LCDA9 while the switch still sa
         jsr     >CheckGeneratorFieldFeedback_SM      ; Alternator field output check: toggles the field output, reads it back on $0400 bit 2 and
         jsr     >CheckPowerSteeringSwitch_SM         ; Power steering pressure switch check: switch closed while the car drives fast reports $D87
-        jsr     >DetectHighAsdVolts_SM               ; ASD voltage check: reports $D99B when the filtered value moves too much or stays above LCE
-        jsr     >CheckAnalog0170Limits_SM            ; ASD output voltage too low for the battery voltage (tables LCEAA, LCEB8): reports $D98B.
-        jsr     >CheckAnalog0170Limits2_SM           ; ASD output voltage too high for the battery voltage (tables LCEB1, LCEBF): reports $D993.
+        jsr     >CheckFuelLevelNoChange_SM           ; Fuel level sensor: no change over miles, code 42, descriptor $D99B.
+        jsr     >CheckFuelLevelVoltsLow_SM           ; Fuel level sensor voltage too low for the battery voltage (tables LCEAA, LCEB8): code 42,
+        jsr     >CheckFuelLevelVoltsHigh_SM          ; Fuel level sensor voltage too high for the battery voltage (tables LCEB1, LCEBF): code 42,
         rts
 
 
@@ -307,15 +307,15 @@ TempSensorSubLoop_F:
 ; Sub-loop G of the round-robin scheduler, requested every 1.38 s (at most one sub-loop per main-
 ; loop pass). [reviewed]
 ;
-; Calls ResetCOPTimer, the purge on/off logic at $B2B7, two counters and the ASD voltage
-; processing FilterAsdVolts_SM.
+; Calls ResetCOPTimer, the purge on/off logic at $B2B7, two counters and the fuel level processing
+; FilterFuelLevel_SM.
 ;---------------------------------------------------------------------------------------------------
 SubLoopG:
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >ControlSecondaryAir_MM              ; Secondary air pump output (OutputDriverBits bit 5): windows for coolant, MAP and rpm with
         jsr     >AcStateCountdown_SM                 ; Counts AcState bits 5-7 down.
         jsr     >FanStateCountdown_MM                ; Counts FanState bits 5-7 down.
-        jsr     >FilterAsdVolts_SM                   ; ASD supply voltage processing.
+        jsr     >FilterFuelLevel_SM                  ; Fuel level: conversion, correction for the battery voltage, filter.
         rts
 
 
@@ -339,13 +339,13 @@ SubLoopH:
 ;---------------------------------------------------------------------------------------------------
 ; MonitorO2HeaterUp  ($9470)
 ;
-; OBD-II monitor. Upstream O2 heater (P0135). The test itself runs after key-off in
-; KeyOffO2HeaterTest; this routine only disables the monitor (status bit 7) while related faults
-; are stored and the MIL is on. [reviewed - data flow]
+; OBD-II monitor, upstream O2 heater (P0135): only switches the monitor off. [reviewed]
 ;
-; Status byte ObdMonStatus_O2HeaterUp: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
-; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
-; would run it, and nothing calls the scheduler in this code base.
+; While the check-engine lamp is on ($011A bit 7) and one of the faults $0142.6, $013B.6 or
+; $013A.0 is stored, the enable bit of ObdMonStatus_O2HeaterUp is cleared. The test itself is
+; KeyOffO2HeaterTest. Status byte $0113: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4
+; pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+; ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 ;---------------------------------------------------------------------------------------------------
 MonitorO2HeaterUp:
         ldy     #$0113
@@ -359,12 +359,12 @@ MonitorO2HeaterUp:
 ;---------------------------------------------------------------------------------------------------
 ; MonitorO2HeaterDown  ($9485)
 ;
-; OBD-II monitor. Downstream O2 heater (P0141). As MonitorO2HeaterUp, for the downstream sensor.
-; [reviewed - data flow]
+; OBD-II monitor, downstream O2 heater (P0141): only switches the monitor off. [reviewed]
 ;
-; Status byte ObdMonStatus_O2HeaterDown: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
-; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
-; would run it, and nothing calls the scheduler in this code base.
+; As MonitorO2HeaterUp, faults $0141.0 and $0143.6. Status byte $0114: bit 7 enabled, 6 completed
+; on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to
+; report. Called only by ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run
+; it.
 ;---------------------------------------------------------------------------------------------------
 MonitorO2HeaterDown:
         ldy     #$0114
@@ -384,15 +384,26 @@ L947A:
 ;---------------------------------------------------------------------------------------------------
 ; KeyOffO2HeaterTest  ($94A2)
 ;
-; After-key-off sequence, including the O2 heater test. [reviewed - data flow]
+; Sequence after key-off: holds the power and tests the O2 heaters by letting the sensors cool and
+; heating them again. [reviewed]
 ;
-; Holds the controller powered (OutputBits2 bit 0, confirmed by LinkInputWordHi bit 0), turns the
-; ASD relay on (it powers the O2 heaters), waits LCC97, samples the sensors (O2LoadTestSample),
-; waits up to LCC99 and samples again. A heater passes when the reading rose by at least LCCA0
-; (upstream) / LCCA1 (downstream); the result goes to the status bytes $0113/$0114. Called from
-; GetControlFeedback_DetermineIfShutdownRequired_MM, so this test does run at every key-off when
-; the heater monitors are enabled, but only the dormant scheduler would turn its result into a
-; code.
+; Runs when at least one of the monitors $0113 / $0114 is enabled, the battery has LCC95 and the
+; engine ran for LCC96. A cold O2 sensor has a high resistance, so under a load it is the measured
+; voltage that shows the temperature: the value of a cold sensor is higher.
+;
+; 1. Injector and coil outputs off, power hold on (OutputBits2 bit 0, answered by LinkInputWordHi
+;    bit 0, at most 15 tries), ASD relay off: heaters without current.
+; 2. After LCC97: start value = reading under load (O2LoadTestSample) of both sensors. A start
+;    value above LCC9E / LCC9F ends the test.
+; 3. Cooling, a sample every 1.6 s: a rise of LCCA0 / LCCA1 marks a sensor as cooled. When one has
+;    cooled and the other reads above LCCA8, the other is left out. Limit LCC9B.
+; 4. ASD relay on, the heaters work. LCC9D samples; a sensor passes when its reading fell in LCCA6
+;    / LCCA7 samples or by LCCA4 / LCCA5 in all.
+; 5. Passed: status bit 6. Not passed: bits 6 and 3, and bit 0 if the monitor was pending.
+;
+; Ends at once when the key is switched on or after LCC99. Called from
+; GetControlFeedback_DetermineIfShutdownRequired_MM, so it runs in every code base when the
+; monitors are enabled; in B4CC nothing turns the result into a code.
 ;
 ; Called from: GetControlFeedback_DetermineIfShutdownRequired_MM
 ;---------------------------------------------------------------------------------------------------
@@ -878,15 +889,24 @@ O2RespRateMask:
 ;---------------------------------------------------------------------------------------------------
 ; MonitorO2Response  ($98A8)
 ;
-; OBD-II monitor. Upstream O2 response (P0133). Enabled after a time at speed (LCCAD/LCCAE),
-; engine time LCCAB, coolant LCCAC, in adaptive cell LCCB4, closed loop, steady state, RPM inside
-; LCCB2-LCCB1 and the cell's trim inside LCCB0-LCCAF. Counts O2 voltage steps larger than LCCC1
-; and lean/rich switches; passes on LCCC2 steps or LCCC4 switches, fails when LCCC5 elapses first.
-; Sample rate mask O2RespRateMask ($3F at $98A7). [reviewed - data flow]
+; OBD-II monitor, upstream O2 response (P0133): counts how lively the sensor is while the car
+; idles in gear. [reviewed]
 ;
-; Status byte ObdMonStatus_O2Response: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
-; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
-; would run it, and nothing calls the scheduler in this code base.
+; Conditions, in this order: gear engaged (automatic); once per trip a speed of LCCAD for LCCAE
+; samples; adaptive cell LCCB4 and not decelerating; wait O2RespSpeedTimer; run time LCCAB,
+; coolant LCCAC; no conflicting monitor; idle-up unchanged, otherwise wait LCCB3; long-term trim
+; of the cell between LCCB0 and LCCAF; A/C clutch unchanged, otherwise wait LCCC9; no A/C request
+; (LCCA9 bit 7 drops this); closed loop; purge off; rpm LCCB2 to LCCB1. If one is lost the block
+; is thrown away and the trim put back (LCCC6-LCCC8).
+;
+; Every 64th pass: a voltage change of LCCC1 or more since the last pass counts as a step, a
+; change of side as a switch. Only full blocks of LCCC0 samples count. **Passed** with LCCC2 steps
+; or LCCC4 switches in all, if at least $1E samples ran and the voltage once exceeded LCCAA.
+; **Failed** when LCCC5 is reached first, or when LCCAA was never exceeded. The test uses its own
+; switching points and ramps (LCCB6-LCCBF). Results for service $05: ObdO2Test1Result,
+; ObdO2Test2Result (time / 4). Status byte $010E: bit 7 enabled, 6 completed on this trip, 5
+; confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called
+; only by ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 ;---------------------------------------------------------------------------------------------------
 MonitorO2Response:
         clr     >Temp0

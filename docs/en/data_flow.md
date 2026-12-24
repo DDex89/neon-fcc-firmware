@@ -105,11 +105,11 @@ sequenceDiagram
 |---|---|---|
 | A | 2 passes | CCD transmit, debouncing A/C and power steering, gear switch |
 | B | 4 | rpm change, cam / crank check, average knock voltage |
-| C | 8 | load fraction, ASD voltage, A/D of the temperature sensors, transmission messages |
+| C | 8 | load fraction, watch on the fuel level, A/D of the temperature sensors, transmission messages |
 | D | 16 | time limits of the scan tool override, battery counter |
 | E | 32 | dwell time falls |
 | F | 64 | all temperatures: conversion, filter, sensor check; bands for fan and A/C; checks of generator field and power steering switch |
-| G | 128 | secondary air, A/C and fan delays, ASD filter |
+| G | 128 | secondary air, A/C and fan delays, fuel level filter |
 | H | 256 | learned knock retard falls, idle load times, A/C timer |
 
 ## Outputs

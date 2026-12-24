@@ -103,18 +103,17 @@ No ROM dump is needed to build. Dumps are only needed to regenerate the source w
 | Editing | [TunerPro](docs/en/tunerpro.md), [edited calibrations](edited/README.md) |
 | Code and memory | [Code map](docs/en/code_map.md), [RAM map](docs/en/ram_map.md), [code bases](docs/en/code_bases.md), [free space](docs/en/free_space.md) |
 | Hardware | [Inputs and outputs](docs/en/io_map.md), [connector](docs/en/pcm_connector.md), [companion chip and CCD bus](docs/en/ccd_and_link.md) |
-| Diagnostics | [Scan tool, tests, ISO 9141 / J1979](docs/en/diagnostics.md), [fault codes](docs/en/fault_codes.md) |
+| Diagnostics | [Scan tool, tests, ISO 9141 / J1979](docs/en/diagnostics.md), [fault codes](docs/en/fault_codes.md), [OBD-II monitors and drive cycle](docs/en/obd_monitors.md) |
 | Quality of the original | [What was found](docs/en/stock_findings.md), [main program against interrupts](docs/en/isr_races.md), [results in the simulator](docs/en/emulation_results.md) |
 | Working on it | [Building, workflow](docs/en/building.md), [simulator](emulator/README.md) |
 
 ## Status
 
 - **Rebuilding:** 17 images on four code bases (B4CC 2, B559 11, B4F3 3, B4C2 1), byte for byte, checked in CI.
-- **Code:** 20,018 instructions in 615 routines, all described. 601 descriptions were compared with the code instruction by instruction; the 14 others, monitors and theft alarm, were checked
-  along their data flow only. 7 instructions in four fragments are never reached.
+- **Code:** 20,018 instructions in 615 routines, all described and compared with the code instruction by instruction. 7 instructions in four fragments are never reached.
 - **Calibration:** 1,039 items described in English and Russian, with unit, axis and reader.
 - **RAM and I/O:** all 615 used addresses named and described, with scale and bits.
-- **Checked in the simulator:** 697 checks, all passed, on the 17 original images; the runs reach 70 % of the instructions of 5007033.
+- **Checked in the simulator:** 791 checks, all passed, on the 17 original images; the runs reach 73 % of the instructions of 5007033.
 - **Not done:** nothing has been confirmed on a real controller yet. The undocumented chips (I/O device at `$0400`, companion chip) are described only as far as the program shows what they do.
   Code base B588, a different generation of 1993, is not ported.
 

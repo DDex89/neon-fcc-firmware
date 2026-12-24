@@ -1055,7 +1055,7 @@ L53E4:
         staa    <ValueFromAdaptiveMemory
         staa    <PurgePhaseTimer
         bclr    <CylTrimFlags,#$3F                   ; cylinder 2 trim above its limit; cylinder 1 trim above its limit; cylinder 3 trim above its limit; cylinder 2 trim has been learned; cylinder 1 trim has been learned; cylinder 3 trim has been learned
-        bclr    <CylTrim_Flags_1,#$3F                ; cylinder 2 cell: trim phase next
+        bclr    <CylTrim_Flags_1,#$3F                ; cylinder 2 cell: trim phase next; cylinder 2 cell: phase with purge off finished; cylinder 1 cell: phase with purge off finished; cylinder 3 cell: phase with purge off finished
         staa    <Cyl2_InjPWTrim
         staa    <Cyl1_InjPWTrim
         staa    <Cyl3_InjPWTrim

@@ -261,8 +261,9 @@ Dead_68BD:
 ;
 ; Works through the EEPROM words from EEPROM1 up to EEPROM3 (with $5AA5 as a validity mark), finds
 ; the newest record, writes the next one through DRBOffsetStored_HB/LB and sets fault code 62 when
-; no valid record is found. It compares the record with $1C9C, $2757 and $3938, probably the
-; reminder points. Not called in B4CC; B559 calls it from MainSubLoop.
+; no valid record is found. One record = 65536 pulses of the speed sensor = 8.192 miles. The
+; reminder points $1C9C, $2757 and $3938 are 60,000, 82,500 and 120,000 miles. Not called in B4CC;
+; B559 calls it from MainSubLoop.
 ;---------------------------------------------------------------------------------------------------
 OdometerInitAndEmrCheck_MM:
         ldaa    >PPROG
@@ -495,19 +496,20 @@ L6A21:
 ;---------------------------------------------------------------------------------------------------
 ; MonitorEgrFlow  ($6A22)
 ;
-; OBD-II monitor. EGR flow (P0401). Needs engine time LCB44, coolant LCB5E, speed above
-; LCB5F/LCB60, closed loop, steady state, vacuum EgrMonVacuumMin and MAP / TPS / RPM windows
-; (first phase $CB46-$CB4B, EGR18 / EGR9 / EGR15; second phase $CB50-$CB55, EGR16 / EGR19A /
-; EGR17A, each a low/high pair checked by EGR_CheckHiLoLimits). Averages the O2 feedback count
-; with EGR in its normal state (EGR_Temp_1) and with EGR switched (EGR_Temp_2), weighted by
-; EgrMonFilterWeight; passes when the difference falls inside EgrMonResultMin/EgrMonResultMax
-; after EgrMonSampleCount2 samples, fault after EgrMonFaultCount fails. Several MP Tune long names
-; in this block do not fit the code; the names here follow the code and the tables keep the MP
-; Tune long name in their description. DRB override target 4 suspends it. [reviewed - data flow]
+; OBD-II monitor, EGR flow (P0401): switches EGR off while driving and looks at the short-term
+; trim. [reviewed]
 ;
-; Status byte ObdMonStatus_Egr: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0
-; fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it,
-; and nothing calls the scheduler in this code base.
+; Conditions: run time LCB44, coolant LCB5E, speed LCB5F (once started LCB60), closed loop, no
+; conflicting monitor, EGR not switched by its own control ($DD bit 4), vacuum LCB45, no DRB test
+; of the solenoid. Phase 1, EGR on: MAP, throttle and rpm in LCB46-LCB4B, trim below LCB4E, LCB4C
+; samples, mean value EGR_Temp_1 (filter LCB4F). Phase 2, status bit 2 makes ExhGasRecirc_MM close
+; the valve: windows LCB50-LCB55, mean value EGR_Temp_2. With flow the mixture gets leaner without
+; the gas, so the trim rises. **Passed** when the difference lies between LCB59 and LCB5A at
+; sample LCB56, otherwise a failed try; LCB5B tries make a failed test. Leaving a window
+; (EGR_CheckHiLoLimits drops the return address) starts from the beginning. Status byte $0115: bit
+; 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2
+; test running, 0 fault to report. Called only by ObdMonitorScheduler, which nothing calls in
+; B4CC; B559, B4F3 and B4C2 run it.
 ;---------------------------------------------------------------------------------------------------
 MonitorEgrFlow:
         ldaa    >DrbOverrideTarget

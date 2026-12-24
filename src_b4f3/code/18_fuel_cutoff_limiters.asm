@@ -396,32 +396,34 @@ L7241:
 
 
 ;---------------------------------------------------------------------------------------------------
-; FilterAsdVolts_SM  ($7242)
+; FilterFuelLevel_SM  ($7242)
 ;
-; ASD supply voltage processing. [reviewed]
+; Fuel level: conversion, correction for the battery voltage, filter. [reviewed]
 ;
-; Converts AsdOutputVolts and BatteryVolts through TABLEce82 and TABLEce95, combines them and
-; filters the result into AsdVoltsFiltered with weight LCE94 (with a start-up delay
-; AsdVoltsCheckDelay). Sets SystemStatusFlags bit 5 above LCEA3 and clears it below LCEA4. Runs in
-; SubLoopG.
+; FuelLevelVolts goes through LCE7C (5 x (reading - 128)), the correction LCE8F(BatteryVolts) is
+; added, because the sender is fed from the battery voltage, and the sum is filtered with the
+; weight LCEA2 into FuelLevelFiltered. A high value means little fuel. Above LCEA3
+; SystemStatusFlags bit 5 is set, below LCEA4 it is cleared: at 14.1 V these are 3.14 V and 3.11
+; V. The bit stands in the list of blocking conditions of nine of the ten OBD-II monitors, so none
+; of them runs with a nearly empty tank. Runs in SubLoopG, after the delay FuelLevelCheckDelay.
 ;
 ; Called from: SubLoopG
 ;---------------------------------------------------------------------------------------------------
-FilterAsdVolts_SM:
-        ldaa    >AsdVoltsCheckDelay
+FilterFuelLevel_SM:
+        ldaa    >FuelLevelCheckDelay
         beq     L7284
         deca
-        staa    >AsdVoltsCheckDelay
+        staa    >FuelLevelCheckDelay
         beq     L7250
         jmp     >L72F7
 
 L7250:
-        ldaa    >AsdOutputVolts
-        ldx     #TABLEce82                           ; ASD output voltage: conversion of the reading
+        ldaa    >FuelLevelVolts
+        ldx     #TABLEce82                           ; Fuel level: conversion of the reading
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         psha
         ldaa    <BatteryVolts
-        ldx     #TABLEce95                           ; ASD output voltage: correction over battery voltage
+        ldx     #TABLEce95                           ; Fuel level: correction over battery voltage
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         pula
         tstb
@@ -437,25 +439,25 @@ L726D:
         bcc     L7272
         ldaa    #$FF
 L7272:
-        staa    >AsdVoltsCorrected_AtStart
-        staa    >AsdVoltsCorrected
-        staa    >AsdVoltsCorrected_Previous
+        staa    >FuelLevelAtStart
+        staa    >FuelLevelCorrected
+        staa    >FuelLevelPrevious
         ldab    >SystemStatusFlags
         bitb    #$10
         beq     L7284
-        staa    <AsdVoltsFiltered
+        staa    <FuelLevelFiltered
 L7284:
-        ldaa    >AsdVoltsCorrected
-        staa    >AsdVoltsCorrected_Previous
-        ldaa    >AsdOutputVolts
-        ldx     #TABLEce82                           ; ASD output voltage: conversion of the reading
+        ldaa    >FuelLevelCorrected
+        staa    >FuelLevelPrevious
+        ldaa    >FuelLevelVolts
+        ldx     #TABLEce82                           ; Fuel level: conversion of the reading
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        staa    >AsdVoltsCorrected
+        staa    >FuelLevelCorrected
         ldaa    <BatteryVolts
-        ldx     #TABLEce95                           ; ASD output voltage: correction over battery voltage
+        ldx     #TABLEce95                           ; Fuel level: correction over battery voltage
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
         staa    <Temp0
-        ldaa    >AsdVoltsCorrected
+        ldaa    >FuelLevelCorrected
         ldab    <Temp0
         bpl     L72AE
         negb
@@ -469,15 +471,15 @@ L72AE:
         bcc     L72B3
         ldaa    #$FF
 L72B3:
-        staa    >AsdVoltsCorrected
+        staa    >FuelLevelCorrected
         ldaa    #$FF
-        suba    >LCE94                               ; ASD output voltage: filter weight
-        ldab    <AsdVoltsFiltered
+        suba    >LCE94                               ; Fuel level: filter weight
+        ldab    <FuelLevelFiltered
         mul
         adca    #$00
         psha
-        ldaa    >LCE94                               ; ASD output voltage: filter weight
-        ldab    >AsdVoltsCorrected
+        ldaa    >LCE94                               ; Fuel level: filter weight
+        ldab    >FuelLevelCorrected
         mul
         adca    #$00
         pulb
@@ -485,12 +487,12 @@ L72B3:
         bcc     L72D0
         ldaa    #$FF
 L72D0:
-        staa    <AsdVoltsFiltered
+        staa    <FuelLevelFiltered
         ldaa    >SystemStatusFlags
         bita    #$08
         bne     L72F7
-        ldaa    <AsdVoltsFiltered
-        cmpa    >LCEA3                               ; ASD output voltage: high above
+        ldaa    <FuelLevelFiltered
+        cmpa    >LCEA3                               ; Fuel level: tank nearly empty above, OBD-II monitors stop
         bls     L72EA
         ldaa    >SystemStatusFlags
         oraa    #$20
@@ -498,7 +500,7 @@ L72D0:
         bra     L72F7
 
 L72EA:
-        cmpa    >LCEA4                               ; ASD output voltage: normal below
+        cmpa    >LCEA4                               ; Fuel level: enough fuel again below
         bcc     L72F7
         ldaa    >SystemStatusFlags
         anda    #$DF

@@ -357,13 +357,13 @@ L90AB:
         ldx     #REGS
         ldy     #$0400
         ldd     $31,x                                ; ADR1: A/D result 1
-        staa    >AsdOutputVolts
+        staa    >FuelLevelVolts
         stab    >AmbientAirTempVolts
-        ldaa    >LCEA9                               ; ASD voltage check: delay at key-on, 0 = none
+        ldaa    >LCEA9                               ; Fuel level: delay at key-on, 0 = none
         bne     L90C3
         inca
 L90C3:
-        staa    >AsdVoltsCheckDelay
+        staa    >FuelLevelCheckDelay
         ldx     <RetainedRamSum_HB
         cpx     #$AAA5
         beq     L90D5

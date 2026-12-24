@@ -16,7 +16,7 @@ Pinout of the 1995 Neon FCC engine controller, from the wiring diagram, supplied
 | 10 | K22 | OR/DB | Throttle position sensor signal |
 | 11 | A14 | RD/WT | Fused B+ |
 | 12 |  |  | Empty |
-| 13 | G4 | DB | Fuel level sensor signal |
+| 13 | G4 | DB | Fuel level sensor signal, see [io_map.md](io_map.md#fuel-level) |
 | 14 | K60 | YL/BK | IAC #2 driver |
 | 15 | K39 | GY/RD | IAC #3 driver |
 | 16 | K52 | PK/BK | EVAP purge solenoid control |

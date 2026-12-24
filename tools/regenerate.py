@@ -34,6 +34,7 @@ def generate():
     py("tools/isr_races.py", "--docs")
     py("tools/gen_xdf.py")
     py("tools/gen_map_docs.py")
+    py("tools/gen_monitor_docs.py")
 
 
 def build():

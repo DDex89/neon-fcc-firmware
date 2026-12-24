@@ -53,21 +53,21 @@ LB031:
         ldaa    >SystemStatusFlags
         bita    #$20
         beq     LB043
-        ldaa    <VssPulsesWithHighAsdVolts
+        ldaa    <LowFuelDistance
         cmpa    #$FF
         beq     LB053
         inca
-        staa    <VssPulsesWithHighAsdVolts
+        staa    <LowFuelDistance
         bra     LB053
 
 LB043:
-        ldaa    >VssPulseCheck
+        ldaa    >LowFuelState
         bita    #$04
         beq     LB053
         anda    #$03
         cmpa    #$03
         bcc     LB053
-        inc     >VssPulseCheck
+        inc     >LowFuelState
 LB053:
         ldd     #$0640
         brset   <BitFlags73,#$10,LB05D               ; low vehicle speed (below about 30 km/h, 40 while set): other speed calculation

@@ -37,7 +37,7 @@ The text says what the code does with the item, not what an old definition file 
 - [Purge flow monitor](#sCD2F)
 - [Sensor limits, limp-in values, checks](#sCD4A)
 - [Stuck throttle check, variable rev limit](#sCDBE)
-- [ASD output voltage](#sCE7C)
+- [Fuel level](#sCE7C)
 - [MAP, thermostat, charging and O2 checks](#sCEC6)
 - [Coordinates of the 3D maps](#sCEEB)
 - [Development mode, fast data](#sD03E)
@@ -1100,7 +1100,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$CCE0` | `LCCE0` | Secondary air test: ramp values | `00 00 00 00` | same | `O2HasNotToggled` |
 | `$CCE4` | `LCCE4` | Secondary air test: step values, rich and lean side | `00 00 01 01` | same | `ModifyO2FeedbackCountVarToMaintainStoich_MM` |
 | `$CCE8` | `LCCE8` | Secondary air test: highest trim | `$00` = 0.0 % | same | `DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1` |
-| `$CCE9` | `LCCE9` | Secondary air test: trim step while the downstream sensor stays lean | `$00` = 0.0 % | same | `DecrementDSO2SensorDiagnosticCounter_MM` |
+| `$CCE9` | `LCCE9` | Secondary air test: trim step down while the upstream sensor reads rich | `$00` = 0.0 % | same | `DecrementDSO2SensorDiagnosticCounter_MM` |
 | `$CCEA` | `LCCEA` | Secondary air test: time per trim step | `$00` (0) | same | `SecAirTest6_Begin`, `DecrementDSO2SensorDiagnosticCounter_MM` |
 | `$CCEB` | `LCCEB` | Secondary air test: upstream sensor voltage needed for the step | `$00` = 0.00 V | same | `DecrementDSO2SensorDiagnosticCounter_MM` |
 | `$CCEC` | `LCCEC` | Secondary air test: start of the step number | `$00` (0) | same | `SecAirTest8_SetTrim` |
@@ -1225,24 +1225,24 @@ The text says what the code does with the item, not what an old definition file 
 
 <a id="sCE7C"></a>
 
-## ASD output voltage
+## Fuel level
 
 | Address | Name | What it is for | 5269718 | 5007033 | Read by |
 |---|---|---|---|---|---|
-| `$CE7C` | `LCE7C` | ASD output voltage: conversion of the reading (x = `AsdOutputVolts`) | 128→0; 179→255 | same | `FilterAsdVolts_SM` |
-| `$CE8F` | `LCE8F` | ASD output voltage: correction over battery voltage (x = `BatteryVolts`, V) | 12.2→111; 14.1→0; 14.5→210 | same | `FilterAsdVolts_SM` |
-| `$CEA2` | `LCEA2` | ASD output voltage: filter weight | `$18` = 9 % | same | `FilterAsdVolts_SM` |
-| `$CEA3` | `LCEA3` | ASD output voltage: high above | `$A0` (160) | same | `FilterAsdVolts_SM` |
-| `$CEA4` | `LCEA4` | ASD output voltage: normal below | `$9A` (154) | same | `DetectHighAsdVolts_SM`, `FilterAsdVolts_SM` |
-| `$CEA5` | `LCEA5` | ASD voltage check: speed sensor pulses with a high value before the fault | `$0C` (12) | same | `DetectHighAsdVolts_SM` |
-| `$CEA6` | `LCEA6` | ASD voltage check: largest change between two readings | `$16` (22) | same | `DetectHighAsdVolts_SM` |
-| `$CEA7` | `LCEA7` | ASD voltage check: largest change since the start | `$1A` (26) | same | `DetectHighAsdVolts_SM` |
-| `$CEA8` | `LCEA8` | ASD voltage check: speed pulses before the monitor data are cleared | `$02` (2) | same | `CheckHighAsdVoltsCondition_SM` |
-| `$CEA9` | `LCEA9` | ASD voltage check: delay at key-on, 0 = none | `$02` (2) | same | `StoreMAPVoltsAndCalcMAPValue` |
-| `$CEAA` | `LCEAA` | ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear (x = `BatteryVolts`, V) | 5.1→5; 15.2→18 | same | `CheckAnalog0170Limits_SM` |
-| `$CEB1` | `LCEB1` | ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear (x = `BatteryVolts`, V) | 5.1→53; 15.2→183 | same | `CheckAnalog0170Limits2_SM` |
-| `$CEB8` | `LCEB8` | ASD output voltage: lowest valid value, CONFIG2 bit 5 set (x = `BatteryVolts`, V) | 5.1→11; 15.2→33 | same | `CheckAnalog0170Limits_SM` |
-| `$CEBF` | `LCEBF` | ASD output voltage: highest valid value, CONFIG2 bit 5 set (x = `BatteryVolts`, V) | 5.1→71; 15.2→212 | same | `CheckAnalog0170Limits2_SM` |
+| `$CE7C` | `LCE7C` | Fuel level: conversion of the reading (x = `FuelLevelVolts`) | 128→0; 179→255 | same | `FilterFuelLevel_SM` |
+| `$CE8F` | `LCE8F` | Fuel level: correction over battery voltage (x = `BatteryVolts`, V) | 12.2→111; 14.1→0; 14.5→210 | same | `FilterFuelLevel_SM` |
+| `$CEA2` | `LCEA2` | Fuel level: filter weight | `$18` = 9 % | same | `FilterFuelLevel_SM` |
+| `$CEA3` | `LCEA3` | Fuel level: tank nearly empty above, OBD-II monitors stop | `$A0` (160) | same | `FilterFuelLevel_SM` |
+| `$CEA4` | `LCEA4` | Fuel level: enough fuel again below | `$9A` (154) | same | `CheckFuelLevelNoChange_SM`, `FilterFuelLevel_SM` |
+| `$CEA5` | `LCEA5` | Fuel level check: distance with a nearly empty tank and no change before the fault, x 65536 speed pulses (8.2 miles) | `$0C` (12) | same | `CheckFuelLevelNoChange_SM` |
+| `$CEA6` | `LCEA6` | Fuel level check: change between two readings that proves a moving sender | `$16` (22) | same | `CheckFuelLevelNoChange_SM` |
+| `$CEA7` | `LCEA7` | Fuel level check: rise since the start that proves a moving sender | `$1A` (26) | same | `CheckFuelLevelNoChange_SM` |
+| `$CEA8` | `LCEA8` | Fuel level: distance after refuelling before the lamp of the low-fuel time goes out, x 65536 speed pulses (8.2 miles) | `$02` (2) | same | `TrackLowFuelLevel_SM` |
+| `$CEA9` | `LCEA9` | Fuel level: delay at key-on, 0 = none | `$02` (2) | same | `StoreMAPVoltsAndCalcMAPValue` |
+| `$CEAA` | `LCEAA` | Fuel level sensor: lowest valid reading over battery voltage, CONFIG2 bit 5 clear (x = `BatteryVolts`, V) | 5.1→5; 15.2→18 | same | `CheckFuelLevelVoltsLow_SM` |
+| `$CEB1` | `LCEB1` | Fuel level sensor: highest valid reading over battery voltage, CONFIG2 bit 5 clear (x = `BatteryVolts`, V) | 5.1→53; 15.2→183 | same | `CheckFuelLevelVoltsHigh_SM` |
+| `$CEB8` | `LCEB8` | Fuel level sensor: lowest valid reading, CONFIG2 bit 5 set (x = `BatteryVolts`, V) | 5.1→11; 15.2→33 | same | `CheckFuelLevelVoltsLow_SM` |
+| `$CEBF` | `LCEBF` | Fuel level sensor: highest valid reading, CONFIG2 bit 5 set (x = `BatteryVolts`, V) | 5.1→71; 15.2→212 | same | `CheckFuelLevelVoltsHigh_SM` |
 
 <a id="sCEC6"></a>
 

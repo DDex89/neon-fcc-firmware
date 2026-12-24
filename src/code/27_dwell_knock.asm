@@ -392,16 +392,18 @@ LAE31:
 ;---------------------------------------------------------------------------------------------------
 ; MonitorMisfire  ($AE3F)
 ;
-; OBD-II monitor. Misfire (P0300-P0304). Evaluates blocks of 100 crank events counted by the
-; crank-synchronous code (MisfireEventCount, MisfireCount100): more than LCBD2 misfires in 100
-; events is catalyst damaging (ObdStatusFlags bit 4, MIL blink), more than LCBD3 in 500 events is
-; an emission failure. Cylinders in the high nibbles of MisfireCylBits / MisfireCylConfirmed. Not
-; run during a cold start (StartCoolantTemp below LCBE0, until coolant rises LCBDF). [reviewed -
-; data flow]
+; OBD-II monitor, misfire (P0300-P0304): evaluates the blocks of 100 crank events that the crank
+; interrupt counts. [reviewed]
 ;
-; Status byte ObdMonStatus_Misfire: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
-; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
-; would run it, and nothing calls the scheduler in this code base.
+; More than LCBD2 misfires in 100 events damages the catalyst: status bits 6, 3 and 0,
+; ObdStatusFlags bit 4 (lamp blinks), report at once. More than LCBD3 in 5 blocks raises the
+; emissions: bits 6 and 3, bit 0 only if the monitor was pending. The cylinders are kept in the
+; high nibbles of MisfireCylBits / MisfireCylConfirmed. A cold start below LCBE0 blocks the
+; counting until the coolant has risen by LCBDF. Healing: with a stored failure ($012B bit 7) the
+; blocks under similar conditions are counted separately; 5 clean blocks count one good trip in
+; MisfireCondCount, up to $7F. Status byte $0119: bit 7 enabled, 6 completed on this trip, 5
+; confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called
+; only by ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 ;---------------------------------------------------------------------------------------------------
 MonitorMisfire:
         ldaa    <BitFlagsE5

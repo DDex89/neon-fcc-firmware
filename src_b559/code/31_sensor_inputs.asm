@@ -93,10 +93,10 @@ LE26C:
 ;---------------------------------------------------------------------------------------------------
 ; A2DAndStoreAmbientTempVolts_SM  ($E27C)
 ;
-; A/D of multiplexer input 10: the ASD output voltage. [reviewed]
+; A/D of multiplexer input 10: the fuel level sensor and a temperature input. [reviewed]
 ;
-; Despite the original name it stores ADR1 (AN4 with selection 10, the ASD output voltage) in
-; AsdOutputVolts and ADR2 in the byte after it.
+; Stores ADR1 (AN4 with selection 10, the fuel level) in FuelLevelVolts and ADR2 (AN5, the
+; temperature input of code 44) in the byte after it.
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
@@ -113,7 +113,7 @@ LE28F:
         cmpa    #$0A
         bcs     LE28F
         ldd     >ADR1
-        std     >AsdOutputVolts
+        std     >FuelLevelVolts
         cli
         rts
 

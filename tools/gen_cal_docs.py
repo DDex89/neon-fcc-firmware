@@ -45,7 +45,7 @@ SECTIONS = [
     (0xCD2F, "Purge flow monitor", "Монитор продувки"),
     (0xCD4A, "Sensor limits, limp-in values, checks", "Пределы датчиков, аварийные значения, проверки"),
     (0xCDBE, "Stuck throttle check, variable rev limit", "Проверка дросселя, переменный ограничитель"),
-    (0xCE7C, "ASD output voltage", "Напряжение на выходе ASD"),
+    (0xCE7C, "Fuel level", "Уровень топлива"),
     (0xCEC6, "MAP, thermostat, charging and O2 checks", "Проверки MAP, термостата, зарядки, ДК"),
     (0xCEEB, "Coordinates of the 3D maps", "Координаты 3D-таблиц"),
     (0xD03E, "Development mode, fast data", "Режим разработки, быстрые данные"),

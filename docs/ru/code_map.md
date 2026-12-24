@@ -261,7 +261,7 @@
 
 | Адрес | Подпрограмма | Байт | Где работает | Что делает |
 |---|---|---|---|---|
-| `$2F58` | `MonitorSecondaryAir` | 117 | **никогда** | OBD-II monitor. Secondary air (P0411). |
+| `$2F58` | `MonitorSecondaryAir` | 117 | **никогда** | OBD-II monitor, secondary air (P0411): state machine SecAirTestState, table at $2F3A. |
 | `$2FCD` | `SecAirTest_CheckFuelSteady` | 59 | **никогда** | Secondary air test: the test goes on only while no transient fuel, deceleration leaning or asynchronous pulse is active and the pulse width rises by less than LCCF4. |
 | `$3008` | `SecAirTest0_Start` | 4 | **никогда** | Secondary air test, state 0: start. |
 | `$300C` | `SecAirTest1_WaitPumpOn` | 25 | **никогда** | Secondary air test, state 1: waits until the pump run time SecAirRunTimer is at or below LCCEE, then stores the current pulse width. |
@@ -340,7 +340,7 @@
 | `$41C4` | `SelectAisStateB` | 50 | loop | Same as SelectAisStateA, but picks from the set 4-6. |
 | `$41F6` | `AdjustAISPosition_A` | 75 | loop | Applies one AIS load-step record (X): adds the step returned by the record's getter. |
 | `$4241` | `AdjustAISPosition_B` | 73 | loop | Same as AdjustAISPosition_A but removes the step and clears the +3 bits in AisLoadFlagsRequested. |
-| `$428A` | `MonitorCatalyst` | 533 | **никогда** | OBD-II monitor. Catalyst efficiency (P0422). |
+| `$428A` | `MonitorCatalyst` | 533 | **никогда** | OBD-II monitor, catalyst (P0422): compares the switches of the downstream sensor with those of the upstream one. |
 
 ### <a id="m449f"></a>Сообщения CCD
 
@@ -350,7 +350,7 @@
 |---|---|---|---|---|
 | `$45D2` | `PrepareCCDDataForXmit_MM_1` | 48 | B | Builds the next CCD message from the 128-slot schedule CCDDataStream_1 (index CcdTxSlot). |
 | `$4602` | `PrepareCCDDataForXmit_MM_2` | 39 | loop | Handles a received CCD message: calls CCDDataStream_2[CcdRxId & $0F]. |
-| `$4629` | `CCD_HandleAlarm` | 218 | loop | Vehicle theft alarm logic over CCD, kept in EEPROM4 bits 0-1. |
+| `$4629` | `CCD_HandleAlarm` | 218 | loop | Theft alarm over CCD: allows or blocks the fuel. |
 | `$4703` | `CcdRx1_TheftAlarm` | 10 | loop | Received CCD message with ID low nibble 1: sets CCDFlags5 bit 6 (and CCDFlags4 bit 4 unless CCDFlags6 bit 7). |
 | `$470D` | `CCD_Return_A` | 1 | loop | Empty CCD receive handler. |
 | `$470E` | `CCD_Return_B` | 1 | loop | Empty CCD receive handler. |
@@ -527,10 +527,10 @@
 | `$5FC3` | `ResetErrorCodeIfTimerExpired` | 20 | loop, D, TIC1 | Counts FaultClearTimer for the fault number in A. |
 | `$5FD7` | `SELECT_ERROR_BIT_POSITION_ROUT` | 24 | loop, D, TIC1 | Turns the fault number in A into a bit mask and clears that bit in the IPL1 storage byte. |
 | `$5FEF` | `CountRamValuesFrom05to38` | 31 | loop | 16-bit sum of RAM $0005-$0036 and $0100-$014D, used to validate RAM on a warm start. |
-| `$600E` | `CheckHighAsdVoltsCondition_SM` | 109 | D | ASD voltage check: a high voltage with the engine running latches VssPulseCheck bit 2. |
-| `$607B` | `DetectHighAsdVolts_SM` | 95 | G | ASD voltage check: reports $D99B when the filtered value moves too much or stays above LCEA4 for LCEA5 speed pulses. |
-| `$60DA` | `CheckAnalog0170Limits_SM` | 72 | G | ASD output voltage too low for the battery voltage (tables LCEAA, LCEB8): reports $D98B. |
-| `$6122` | `CheckAnalog0170Limits2_SM` | 64 | G | ASD output voltage too high for the battery voltage (tables LCEB1, LCEBF): reports $D993. |
+| `$600E` | `TrackLowFuelLevel_SM` | 109 | D | Remembers a nearly empty tank in LowFuelState bit 2 and takes back the check-engine lamp that was lit in that time. |
+| `$607B` | `CheckFuelLevelNoChange_SM` | 95 | G | Fuel level sensor: no change over miles, code 42, descriptor $D99B. |
+| `$60DA` | `CheckFuelLevelVoltsLow_SM` | 72 | G | Fuel level sensor voltage too low for the battery voltage (tables LCEAA, LCEB8): code 42, descriptor $D98B. |
+| `$6122` | `CheckFuelLevelVoltsHigh_SM` | 64 | G | Fuel level sensor voltage too high for the battery voltage (tables LCEB1, LCEBF): code 42, descriptor $D993. |
 | `$6162` | `CalculateMaxRPMxMaxMAPFraction_MM` | 30 | D | Calculated load for OBD-II: engine speed relative to REVLMT6 times MAP relative to barometric pressure. |
 | `$6180` | `CheckErrorMaskingAndSetCodes_MM` | 463 | **никогда** | Torque converter clutch system monitor (code 37, P0740, descriptor $D983). |
 | `$634F` | `Set_ErrorBits_16_MM` | 54 | D | Coolant did not reach LC474 within LC475 after the start: reports $D8E3 (closed-loop temperature not reached). |
@@ -559,7 +559,7 @@
 | `$68BE` | `OdometerInitAndEmrCheck_MM` | 221 | **никогда** | Emission maintenance reminder (EMR): keeps a mileage record in the internal EEPROM. |
 | `$699B` | `ReadPreviousOdometerEntry` | 20 | **никогда** | Reads the odometer entry before the one with offset B in the EEPROM ring at $B600 and returns it plus one. |
 | `$69AF` | `EepromWriteStep_MM` | 115 | loop | Writes one byte to the internal EEPROM. |
-| `$6A22` | `MonitorEgrFlow` | 197 | **никогда** | OBD-II monitor. EGR flow (P0401). Needs engine time LCB44, coolant LCB5E, speed above LCB5F/LCB60, closed loop, steady state, vacuum EgrMonVacuumMin and MAP / TPS / RPM windows (first phase $CB46-$CB4B, EGR18 / EGR9 / EGR15; second phase $CB50-$CB55, EGR16 / EGR19A / EGR17A, each a low/high pair checked by EGR_CheckHiLoLimits). |
+| `$6A22` | `MonitorEgrFlow` | 197 | **никогда** | OBD-II monitor, EGR flow (P0401): switches EGR off while driving and looks at the short-term trim. |
 | `$6AE7` | `EGR_CheckHiLoLimits` | 35 | **никогда** | Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outside. |
 | `$6B0A` | `EGR_ResetEGRVars` | 19 | **никогда** | EGR monitor: starts a test, copies the filtered trim. |
 | `$6B1D` | `EgrMon_Accumulate` | 116 | **никогда** | EGR monitor: accumulates MAP, throttle, rpm and trim limits during the test and decides pass or fail at the end. |
@@ -606,7 +606,7 @@
 | `$71BF` | `Cutout_TurnFuelBackOn` | 12 | loop | Fuel comes back. |
 | `$71CB` | `Cutout_BeginOverboostTimerCountdownAgain` | 33 | loop | Overboost while fuel is cut: reloads the delay. |
 | `$71EC` | `Cutout_DetermineLimpModeCutoutRPM` | 86 | loop | Fuel is cut by a limiter: comes back when engine speed and vehicle speed are below the lower limits (REVLMT1, 3, 5, SPDLML). |
-| `$7242` | `FilterAsdVolts_SM` | 182 | H | ASD supply voltage processing. |
+| `$7242` | `FilterFuelLevel_SM` | 182 | H | Fuel level: conversion, correction for the battery voltage, filter. |
 
 ### <a id="m72f8"></a>Поправки топлива
 
@@ -694,11 +694,11 @@
 | `$93F8` | `TempSensorSubLoop_F` | 49 | G | Sub-loop F of the round-robin scheduler, requested every 0.69 s (at most one sub-loop per main-loop pass). |
 | `$9429` | `SubLoopG` | 16 | H | Sub-loop G of the round-robin scheduler, requested every 1.38 s (at most one sub-loop per main-loop pass). |
 | `$9439` | `SubLoopH` | 16 | loop | Sub-loop H of the round-robin scheduler, requested every 2.75 s (at most one sub-loop per main-loop pass). |
-| `$9449` | `MonitorO2HeaterUp` | 21 | **никогда** | OBD-II monitor. Upstream O2 heater (P0135). |
-| `$945E` | `MonitorO2HeaterDown` | 29 | **никогда** | OBD-II monitor. Downstream O2 heater (P0141). |
-| `$947B` | `KeyOffO2HeaterTest` | 862 | loop | After-key-off sequence, including the O2 heater test. |
+| `$9449` | `MonitorO2HeaterUp` | 21 | **никогда** | OBD-II monitor, upstream O2 heater (P0135): only switches the monitor off. |
+| `$945E` | `MonitorO2HeaterDown` | 29 | **никогда** | OBD-II monitor, downstream O2 heater (P0141): only switches the monitor off. |
+| `$947B` | `KeyOffO2HeaterTest` | 862 | loop | Sequence after key-off: holds the power and tests the O2 heaters by letting the sensors cool and heating them again. |
 | `$97D9` | `O2LoadTestSample` | 167 | loop | Samples both O2 sensors twice for the after-key-off O2 heater test: once with OutputBits2 bit 3 set and once with it cleared, waiting for the companion chip to confirm through LinkInputWordHi bit 3. |
-| `$9881` | `MonitorO2Response` | 810 | **никогда** | OBD-II monitor. Upstream O2 response (P0133). |
+| `$9881` | `MonitorO2Response` | 810 | **никогда** | OBD-II monitor, upstream O2 response (P0133): counts how lively the sensor is while the car idles in gear. |
 
 ### <a id="m9bab"></a>Продувка и мониторы
 
@@ -714,11 +714,11 @@
 | `$9FDB` | `IncludeCylTrimWithAdaptiveCells` | 245 | loop | Key-on: combines the cylinder trims with the adaptive cells, limits the cells, and prepares the trim ramp for a cold engine (CylTrimRampA/B, LC4F6-LC4F8). |
 | `$A0D0` | `LimitAdaptiveCell` | 11 | loop | Limits one adaptive cell (index B) to at most A. |
 | `$A0DB` | `CalculatePurgeFlowFactors` | 61 | **никогда** | Purge: air flow index from pulse width and rpm (PurgeAirFlow), base duty from LC8F4 and a vacuum factor from LC907. |
-| `$A118` | `MonitorEvapPurgeFlow` | 443 | **никогда** | OBD-II monitor. EVAP purge flow (P0441). |
+| `$A118` | `MonitorEvapPurgeFlow` | 443 | **никогда** | OBD-II monitor, purge flow (P0441): opens the purge valve at idle and looks for a reaction. |
 | `$A2D3` | `EvapMon_Abort` | 47 | **никогда** | Purge flow monitor: conditions lost, ends the test without a result. |
 | `$A302` | `EvapMon_FailedPass` | 52 | **никогда** | Purge flow monitor: no reaction to full purge duty. |
-| `$A337` | `MonitorFuelSystemRich` | 552 | **никогда** | OBD-II monitor. Fuel system rich (P0172). |
-| `$A55F` | `MonitorFuelSystemLean` | 189 | **никогда** | OBD-II monitor. Fuel system lean (P0171). |
+| `$A337` | `MonitorFuelSystemRich` | 552 | **никогда** | OBD-II monitor, fuel system too rich (P0172). |
+| `$A55F` | `MonitorFuelSystemLean` | 189 | **никогда** | OBD-II monitor, fuel system too lean (P0171). |
 | `$A61C` | `FuelSysLean_FailedPass` | 91 | **никогда** | Fuel system monitor, lean: counts a failed test, saves the engine conditions and sets the fault bits. |
 
 ### <a id="ma677"></a>Блокировка гидротрансформатора
@@ -771,7 +771,7 @@
 | `$AD7F` | `CalculateAverageKnockVolts_SM` | 145 | C | Average of the knock signal in quiet running, the reference for the knock threshold. |
 | `$AE10` | `DecrementAdaptiveRetardFactor` | 13 | loop | AdaptiveRetardIndex -= ARSUBC, not below zero (the adaptive knock retard decays). |
 | `$AE1D` | `Isr_TOC4_KnockSample` | 34 | TOC4 | End of the knock window: one A/D conversion of AN3 into KnockVolts, zero with a stopped engine; closes the window gate $0403 bit 3. |
-| `$AE3F` | `MonitorMisfire` | 364 | **никогда** | OBD-II monitor. Misfire (P0300-P0304). |
+| `$AE3F` | `MonitorMisfire` | 364 | **никогда** | OBD-II monitor, misfire (P0300-P0304): evaluates the blocks of 100 crank events that the crank interrupt counts. |
 | `$AFAB` | `LookupValueFor0476_SM` | 69 | C | Threshold MisfireRpmDropLimit for the per-event RPM and MAP change checks in CrankMapRpmUpdate. |
 | `$AFF0` | `ReadVssPin` | 10 | TIC2 | Reads the vehicle speed sensor pin and compares it with the selected edge. |
 
@@ -815,7 +815,7 @@
 | `$E229` | `A2DAndStoreBatteryVolts_MM` | 19 | loop | Battery voltage A/D. |
 | `$E23C` | `A2DAndStoreCoolantAndChargeTempVolts_SM` | 28 | D | A/D of the coolant and charge temperature sensors. |
 | `$E258` | `A2DAndStoreTPS_and_CruiseVolts_MM` | 36 | loop | A/D of TPS and the cruise switches, plus multiplexer input 01. |
-| `$E27C` | `A2DAndStoreAmbientTempVolts_SM` | 32 | G | A/D of multiplexer input 10: the ASD output voltage. |
+| `$E27C` | `A2DAndStoreAmbientTempVolts_SM` | 32 | G | A/D of multiplexer input 10: the fuel level sensor and a temperature input. |
 | `$E29C` | `CheckAndFilterAmbientTempSensor_SM` | 27 | loop, G | A/D of multiplexer input 11: the ambient / battery temperature sensor. |
 | `$E2B7` | `UpdateBatteryAndAmbientTemp_SM` | 199 | loop, G | Battery temperature and ambient temperature: range checks (code 44 at $D71B), conversion with table TMPAMB, steps of at most $10 per pass. |
 | `$E37E` | `UseDefaultCoolantTempLimpIn_MM` | 69 | D | Coolant sensor out-of-range fault and limp-in value (code 22). |
@@ -857,7 +857,7 @@
 | `$EA9F` | `ToggleBitsAbyXPlus3` | 5 | **никогда** | Table helper: takes the masked bits that are not set. |
 | `$EAA4` | `SetAllLessThanXPlus3` | 11 | **никогда** | Table helper: true when A is not above the limit in the record. |
 | `$EAAF` | `SetAllGrtrThanXPlus3` | 11 | **никогда** | Table helper: true when A is not below the limit in the record. |
-| `$EABA` | `ObdProcessMonitorResult` | 350 | **никогда** | Two-trip handling of a finished monitor (record at Y). |
+| `$EABA` | `ObdProcessMonitorResult` | 350 | **никогда** | Two-trip handling of a finished monitor. |
 | `$EC18` | `ObdCountGoodTrip` | 25 | **никогда** | OBD-II: counts a trip without a new emission fault. |
 | `$EC31` | `ObdClearGoodTrips` | 10 | loop, B, C, D, G | OBD-II: clears the count of good trips. |
 | `$EC3B` | `ObdMisfireSelectCode` | 75 | **никогда** | OBD-II misfire: chooses the code for one cylinder or for several cylinders (P0300) from MisfireCylConfirmed. |
@@ -871,7 +871,7 @@
 | `$EDD0` | `ObdAutoClearCodes` | 68 | **никогда** | After 40 warm-up cycles without the MIL, erases the codes, the confirmed bits of all monitors, the fault list $001B-$0022 and the bitmap $0135-$0148. |
 | `$EE14` | `ObdUpdateReadiness` | 165 | **никогда** | Maintains ObdMonitorsComplete ($0100) in J1979 PID $01 byte D order: a bit is cleared when its monitor has completed. |
 | `$EEB9` | `ObdTestTripResult` | 26 | **никогда** | OBD-II: carry set when the monitor of the record in Y has finished with the result that the lamp logic needs. |
-| `$EED3` | `ObdTripEndLogic` | 215 | **никогда** | End-of-trip logic: once the engine has run long enough ($2C) and the O2 response and secondary air monitors are no longer enabled, marks the trip complete (ObdStatusFlags bit 6). |
+| `$EED3` | `ObdTripEndLogic` | 215 | **никогда** | End of a trip, once per start. |
 | `$EFD1` | `ObdEvalBitFlags69` | 45 | **никогда** | Sets or clears BitFlags69 bit 5 from three condition lists at $EFAA, $EFBB and $EFCC (EvalConditionList). |
 
 ### <a id="meffe"></a>Круиз-контроль
@@ -941,7 +941,7 @@ B4CC из B559; сами подпрограммы остались в ПЗУ. Б
 | `$14D4` | 143 | `XmitRequestedRamLocation_DRBIII` | DRB III variant of the fast logging. |
 | `$289C` | 19 | `AcRequest_Off4_Unused` | A/C request: go to state 4. No table entry points here. |
 | `$2E81` | 14 | `FanGoTo4_StoppedB_Unused` | Fan request, engine stopped, from relay B: go to state 4. |
-| `$2F58` | 117 | `MonitorSecondaryAir` | OBD-II monitor. Secondary air (P0411). |
+| `$2F58` | 117 | `MonitorSecondaryAir` | OBD-II monitor, secondary air (P0411): state machine SecAirTestState, table at $2F3A. |
 | `$2FCD` | 59 | `SecAirTest_CheckFuelSteady` | Secondary air test: the test goes on only while no transient fuel, deceleration leaning or asynchronous pulse is active and the pulse width rises by less than LCCF4. |
 | `$300C` | 25 | `SecAirTest1_WaitPumpOn` | Secondary air test, state 1: waits until the pump run time SecAirRunTimer is at or below LCCEE, then stores the current pulse width. |
 | `$3025` | 34 | `SecAirTest2_WaitLeanA` | Secondary air test, state 2: the downstream O2 voltage must stay at or below LCCD3 (lean) for LCCDD passes. |
@@ -959,7 +959,7 @@ B4CC из B559; сами подпрограммы остались в ПЗУ. Б
 | `$3209` | 56 | `SecAirTest13_PumpOnWaitLean` | Secondary air test, state 13: switches the pump on and expects a lean downstream sensor within LCCD9 passes. |
 | `$3241` | 111 | `SecAirTest14_Pass` | Secondary air test, state 14: passed. |
 | `$32B0` | 49 | `DecrementDSO2SensorDiagnosticCounter_MM` | Downstream O2 sensor diagnostic counter (rich-signal timing). |
-| `$428A` | 533 | `MonitorCatalyst` | OBD-II monitor. Catalyst efficiency (P0422). |
+| `$428A` | 533 | `MonitorCatalyst` | OBD-II monitor, catalyst (P0422): compares the switches of the downstream sensor with those of the upstream one. |
 | `$5A0C` | 29 | `CheckCompanionChip_Unused` | Companion chip check: when LinkStatusFlags bit 2 is set, reports $D703 (code 53, P0605) and pulses $0409 bit 3. |
 | `$5B01` | 9 | `Dead_5B01` | Short delay loop (Y = 7); nothing references it (dead). |
 | `$5D87` | 48 | `CheckIfCheckEngineLightShouldBeOn_A_MM` | Charge-warning lamp control when CONFIG2 bit 5 is clear (OutputBits2 bit 4). |
@@ -970,34 +970,34 @@ B4CC из B559; сами подпрограммы остались в ПЗУ. Б
 | `$64B9` | 49 | `IncrementOrClearKnockDiagCounter_SM` | Knock sensor signal check (fault code 16). |
 | `$68BE` | 221 | `OdometerInitAndEmrCheck_MM` | Emission maintenance reminder (EMR): keeps a mileage record in the internal EEPROM. |
 | `$699B` | 20 | `ReadPreviousOdometerEntry` | Reads the odometer entry before the one with offset B in the EEPROM ring at $B600 and returns it plus one. |
-| `$6A22` | 197 | `MonitorEgrFlow` | OBD-II monitor. EGR flow (P0401). Needs engine time LCB44, coolant LCB5E, speed above LCB5F/LCB60, closed loop, steady state, vacuum EgrMonVacuumMin and MAP / TPS / RPM windows (first phase $CB46-$CB4B, EGR18 / EGR9 / EGR15; second phase $CB50-$CB55, EGR16 / EGR19A / EGR17A, each a low/high pair checked by EGR_CheckHiLoLimits). |
+| `$6A22` | 197 | `MonitorEgrFlow` | OBD-II monitor, EGR flow (P0401): switches EGR off while driving and looks at the short-term trim. |
 | `$6AE7` | 35 | `EGR_CheckHiLoLimits` | Checks A against the low/high limit pair at 0,X and 1,X; aborts the caller (PULX) if outside. |
 | `$6B0A` | 19 | `EGR_ResetEGRVars` | EGR monitor: starts a test, copies the filtered trim. |
 | `$6B1D` | 116 | `EgrMon_Accumulate` | EGR monitor: accumulates MAP, throttle, rpm and trim limits during the test and decides pass or fail at the end. |
 | `$6B91` | 50 | `EgrMon_FailedPass` | EGR monitor: counts a failed test. |
 | `$6C36` | 9 | `DownloadHandler_Start` | Code download, byte mode: collects the address and data bytes. |
-| `$9449` | 21 | `MonitorO2HeaterUp` | OBD-II monitor. Upstream O2 heater (P0135). |
-| `$945E` | 29 | `MonitorO2HeaterDown` | OBD-II monitor. Downstream O2 heater (P0141). |
-| `$9881` | 810 | `MonitorO2Response` | OBD-II monitor. Upstream O2 response (P0133). |
+| `$9449` | 21 | `MonitorO2HeaterUp` | OBD-II monitor, upstream O2 heater (P0135): only switches the monitor off. |
+| `$945E` | 29 | `MonitorO2HeaterDown` | OBD-II monitor, downstream O2 heater (P0141): only switches the monitor off. |
+| `$9881` | 810 | `MonitorO2Response` | OBD-II monitor, upstream O2 response (P0133): counts how lively the sensor is while the car idles in gear. |
 | `$9BAB` | 191 | `VerifyOperationOfDownstreamO2Sensor_MM` | Downstream O2 sensor check (fault code 21, the ErrBytes_CODE21_f descriptor). |
 | `$9C6A` | 766 | `ControlPurgeSolenoid_MM` | Canister purge duty: on/off times for the companion chip register frame $58. |
 | `$9F68` | 38 | `DetermineIndividualInjectorTrims_MM` | Checks the learned fuel trims of cylinders 2, 1 and 3 against the long-term trim. |
 | `$9F8E` | 37 | `FindCyl1Trim` | Cylinder trim 1: compares the learned trim with its cell and sets the limit flag. |
 | `$9FB3` | 40 | `FindCyl3Trim` | Cylinder trim 3: compares the learned trim with its cell and sets the limit flag. |
 | `$A0DB` | 61 | `CalculatePurgeFlowFactors` | Purge: air flow index from pulse width and rpm (PurgeAirFlow), base duty from LC8F4 and a vacuum factor from LC907. |
-| `$A118` | 443 | `MonitorEvapPurgeFlow` | OBD-II monitor. EVAP purge flow (P0441). |
+| `$A118` | 443 | `MonitorEvapPurgeFlow` | OBD-II monitor, purge flow (P0441): opens the purge valve at idle and looks for a reaction. |
 | `$A2D3` | 47 | `EvapMon_Abort` | Purge flow monitor: conditions lost, ends the test without a result. |
 | `$A302` | 52 | `EvapMon_FailedPass` | Purge flow monitor: no reaction to full purge duty. |
-| `$A337` | 552 | `MonitorFuelSystemRich` | OBD-II monitor. Fuel system rich (P0172). |
-| `$A55F` | 189 | `MonitorFuelSystemLean` | OBD-II monitor. Fuel system lean (P0171). |
+| `$A337` | 552 | `MonitorFuelSystemRich` | OBD-II monitor, fuel system too rich (P0172). |
+| `$A55F` | 189 | `MonitorFuelSystemLean` | OBD-II monitor, fuel system too lean (P0171). |
 | `$A61C` | 91 | `FuelSysLean_FailedPass` | Fuel system monitor, lean: counts a failed test, saves the engine conditions and sets the fault bits. |
-| `$AE3F` | 364 | `MonitorMisfire` | OBD-II monitor. Misfire (P0300-P0304). |
+| `$AE3F` | 364 | `MonitorMisfire` | OBD-II monitor, misfire (P0300-P0304): evaluates the blocks of 100 crank events that the crank interrupt counts. |
 | `$E72A` | 8 | `GearSwitch_UpdateHoldTimer` | Loads GearChangeHoldTimer and sets BitFlags67 bit 1 when the input at $040E bit 0 is low. |
 | `$E9C5` | 166 | `ObdMonitorScheduler` | Runs the ten OBD-II monitors from the table at $E939. |
 | `$EA6B` | 41 | `EvalConditionList` | Evaluates a condition list at X (count, then 4-byte entries: RAM pointer, mask, operation) and returns Z clear if all hold. |
 | `$EAA4` | 11 | `SetAllLessThanXPlus3` | Table helper: true when A is not above the limit in the record. |
 | `$EAAF` | 11 | `SetAllGrtrThanXPlus3` | Table helper: true when A is not below the limit in the record. |
-| `$EABA` | 350 | `ObdProcessMonitorResult` | Two-trip handling of a finished monitor (record at Y). |
+| `$EABA` | 350 | `ObdProcessMonitorResult` | Two-trip handling of a finished monitor. |
 | `$EC18` | 25 | `ObdCountGoodTrip` | OBD-II: counts a trip without a new emission fault. |
 | `$EC3B` | 75 | `ObdMisfireSelectCode` | OBD-II misfire: chooses the code for one cylinder or for several cylinders (P0300) from MisfireCylConfirmed. |
 | `$ECBC` | 27 | `EraseErorrCodes` | Clears the stored codes and the freeze frame. |
@@ -1008,7 +1008,7 @@ B4CC из B559; сами подпрограммы остались в ПЗУ. Б
 | `$EDD0` | 68 | `ObdAutoClearCodes` | After 40 warm-up cycles without the MIL, erases the codes, the confirmed bits of all monitors, the fault list $001B-$0022 and the bitmap $0135-$0148. |
 | `$EE14` | 165 | `ObdUpdateReadiness` | Maintains ObdMonitorsComplete ($0100) in J1979 PID $01 byte D order: a bit is cleared when its monitor has completed. |
 | `$EEB9` | 26 | `ObdTestTripResult` | OBD-II: carry set when the monitor of the record in Y has finished with the result that the lamp logic needs. |
-| `$EED3` | 215 | `ObdTripEndLogic` | End-of-trip logic: once the engine has run long enough ($2C) and the O2 response and secondary air monitors are no longer enabled, marks the trip complete (ObdStatusFlags bit 6). |
+| `$EED3` | 215 | `ObdTripEndLogic` | End of a trip, once per start. |
 | `$EFD1` | 45 | `ObdEvalBitFlags69` | Sets or clears BitFlags69 bit 5 from three condition lists at $EFAA, $EFBB and $EFCC (EvalConditionList). |
 | `$FBF2` | 8 | `Lookup5ByteTable` | Curve with 16-bit results: records of 5 bytes (x, y high, y low, slope high, slope low). |
 | `$FBFA` | 20 | `Lookup5ByteTable_Enter` | Second entry of Lookup5ByteTable. Not reached in B4CC. |

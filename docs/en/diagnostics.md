@@ -129,18 +129,26 @@ Each monitor's status byte uses the same bits: 7 enabled this trip, 6 completed,
 
 | Monitor | Runs when | Method | Verdict |
 |---|---|---|---|
-| O2 heaters (P0135, P0141) | After key-off, power held (`KeyOffO2HeaterTest`) | ASD on to heat the sensors; samples both sensors with and without a load switched onto the lines (`O2LoadTestSample`) | Passes when the readings rise by `LCCA0`/`LCCA1`. This test **does run** at each key-off; in B4CC its result is never reported because the scheduler is dormant |
-| O2 response (P0133) | Warm engine, time at speed, adaptive cell `LCCB4`, closed loop, steady state, RPM window | Counts large voltage steps (`LCCC1`) and lean/rich switches | Pass on `LCCC2` steps or `LCCC4` switches; fail when `LCCC5` elapses first |
-| Catalyst (P0422) | Warm engine, catalyst warm estimate (driving above `LCB6E`), MAP/RPM windows, closed loop | Purge forced off, settle `LCB6C`, measure `LCB74` | Result against `LCB76` (stricter after earlier fails) |
-| EGR flow (P0401) | Warm engine, speed, closed loop, steady state, vacuum and MAP/TPS/RPM windows | Short-term fuel trim averaged with EGR normal, then with EGR switched | Difference inside the window at `$CB59/$CB5A` = flow; fault after `LCB5B` fails |
+| O2 heaters (P0135, P0141) | After key-off, power held (`KeyOffO2HeaterTest`), battery `LCC95`, engine ran for `LCC96` | Heaters off: the sensors cool and their reading under a test load rises. Then ASD relay on: the heaters work and the reading must fall again | Passes when the reading falls by `LCCA4`/`LCCA5` or in `LCCA6`/`LCCA7` samples. This test **does run** at each key-off, up to 5 minutes; in B4CC its result is never reported because the scheduler is dormant |
+| O2 response (P0133) | Warm engine, has driven above `LCCAD` for a while, then idle cell `LCCB4`, closed loop, rpm window, purge off | Counts large voltage steps (`LCCC1`) and lean/rich switches with its own switching points | Pass on `LCCC2` steps or `LCCC4` switches; fail when `LCCC5` elapses first |
+| Catalyst (P0422) | Warm engine, catalyst warm estimate (driving with open throttle above `LCB6E`), MAP/RPM windows, closed loop | Settle `LCB6C`, then count for `LCB74` how often the downstream and the upstream sensor switch | Fails when downstream / upstream exceeds `LCB76`, which gets stricter after earlier failures. Several failed measurements make one failed trip |
+| EGR flow (P0401) | Warm engine, speed, closed loop, EGR active, vacuum and MAP/TPS/RPM windows | Mean short-term trim with EGR on, then the valve is closed and the trim is averaged again | Flow is there when the trim rises by `$CB59` to `$CB5A` (+7 to +18 %); fault after `LCB5B` failed tries |
 | EVAP purge flow (P0441) | Idle in adaptive cell `LCD39`, stable battery and AIS loads | Purge duty ramped up from closed | Change in AIS position, O2 trim or RPM = flow; no change by duty `LCD35` = fail |
-| Fuel system rich / lean (P0172, P0171) | Closed loop, steady state | (short-term + adaptive trim) / 2 against coolant-dependent limits `TABLEcd00` / `TABLEcd1e`; per-cylinder trims | Fail after `LCD2A` / `LCD28` passes beyond the limit; heals under similar conditions |
+| Fuel system rich / lean (P0172, P0171) | Closed loop, steady state | (1 + short-term trim) x (1 + long-term trim) against coolant-dependent limits: in most images 0.71 rich, 1.40 lean on a warm engine | Lean: fails after `LCD28` passes. Rich: the short-term trim is set to 0 and must run away again (`LCD2C` readings below the limit of 0.75 within `LCD2B` passes). Heals under similar conditions |
 | Misfire (P0300-P0304) | Not during a cold start | Crank-synchronous code counts misfires per 100 crank events | More than `LCBD2` per 100 = catalyst damaging (blink); more than `LCBD3` per 500 = emission failure |
 | Secondary air (P0411) | CONFIG2 bit 7 clear | State machine at `POINTER2f3a` | Descriptor disabled on the Neon |
 
 The variables of each monitor are named in the [RAM map](ram_map.md) (`Cat…`, `Evap…`, `Egr…`,
 `O2Resp…`, `FuelSys…`, `Misfire…`). Thresholds are calibration bytes in the `$CB44`-`$CD41` range;
-most have no MP Tune name yet.
+most have no MP Tune name.
+
+**[obd_monitors.md](obd_monitors.md)** lists the drive cycle and what blocks each monitor, for every image. No monitor runs while the [fuel level](io_map.md#fuel-level) reads "nearly empty".
+
+### The mileage record
+
+The images with monitors also keep the mileage. Every 65,536 pulses of the speed sensor (8.192 miles) `OdometerInitAndEmrCheck_MM` writes the next number into a ring of eight words in the internal EEPROM,
+`$B600`-`$B60F`; the newest is the highest one whose predecessor is one lower. Read it with DRB command `$15 $B6 $00` … `$0F`; number x 8.192 = miles, x 13.18 = kilometres. At 7,324, 10,071 and
+14,648 (60,000, 82,500 and 120,000 miles) the emission maintenance reminder is set. A blank or damaged ring stores code 62. 5269718 and 5007033 do not count. [code, sim]
 
 ## ISO 9141 / SAE J1979 (generic OBD-II)
 

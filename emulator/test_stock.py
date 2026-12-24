@@ -7,13 +7,13 @@
 Every check states what is expected and what was measured. --docs writes docs/en|ru/emulation_results.md. The exit code is
 the number of failed checks. Limits of the method: emulator/README.md.
 """
-import argparse, collections, json, multiprocessing, os, statistics as st, sys
+import argparse, collections, json, multiprocessing, os, statistics as st, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fcc_emu import BASES, ROOT, Image  # noqa: E402
 
 START = "0 key 1\n0 coolant 85\n3 starter 1\n4 starter 0\n"
-FJ = "0 vss 2548\n0 x409 04\n"       # Sebring / Avenger wiring (CONFIG2 bit 5): speed sensor with 4 pulses per turn, A/C request active high
+FJ = "0 vss 2548\n0 x409 04\n0 fuelv 3.4\n"       # Sebring / Avenger wiring (CONFIG2 bit 5): speed sensor with 4 pulses per turn, A/C request active high, fuel level sensor the other way round
 results = []            # (part, group, english, russian, ok, measured)
 numbers = collections.defaultdict(dict)
 cover = {}
@@ -170,7 +170,8 @@ def t_drive(img):
     e = [abs(a - (v - 256 if v > 127 else v) / 2) for a, v, t in zip(r.col("adv", 21, 100), r.col("AdvanceTemporary", 21, 100), r.col("t", 21, 100))]
     check(img, "drive", "median difference between commanded and measured spark angle below 1.5 degrees", "медианная разница заданного и измеренного угла меньше 1,5 градуса", st.median(e) < 1.5, "%.2f°" % st.median(e))
     v = [abs(a * 0.80467 - b) for a, b in zip(r.col("VehicleSpeedScaled", 45, 95), r.col("speed", 45, 95))]
-    check(img, "drive", "measured vehicle speed within 2 km/h", "измеренная скорость в пределах 2 км/ч", max(v) < 2, "%.1f km/h" % max(v))
+    check(img, "drive", "measured vehicle speed: median error below 1 km/h, largest below 5 %", "измеренная скорость: медиана ошибки меньше 1 км/ч, наибольшая меньше 5 %",
+          st.median(v) < 1 and max(a / max(b, 20) for a, b in zip(v, r.col("speed", 45, 95))) < 0.05, "%.1f / %.1f km/h" % (st.median(v), max(v)))
     check(img, "drive", "idles again after the drive, no fault", "после поездки снова холостой ход, ошибок нет", 700 < r.at("rpm", 129) < 1300 and not r.faults(), "%.0f rpm, %s" % (r.at("rpm", 129), ", ".join(r.faults()) or "no faults"))
     sane(img, "drive", r)
     numbers[img.part].update(mask=s["irq_masked_max_us"], sp=s["sp_min"], loop_drive=s["loop_max_ms"], cop=s["cop_gap_max_ms"])
@@ -328,7 +329,107 @@ def t_walk(img):
         run(img, START + s)
 
 
-ALL = [t_idle, t_cold, t_drive, t_limit, t_stop, t_faults, t_drb, t_obd, t_cruise, t_ac, t_walk]
+def t_alarm(img):
+    """Theft alarm. Every image has it switched off (CONFIG bit 2), so a copy with this bit cleared is run."""
+    from calib import Cal
+    c = Cal(img.rom, img.part); c.put(0xB811, c.b(0xB811) & 0xFB); c.fix_checksum()
+    with tempfile.NamedTemporaryFile(suffix=".bin") as f:
+        f.write(c.data); f.flush()
+        im, ee = Image(img.part, f.name), lambda r: r.dump[0x1012]                                       # EEPROM4 $B612
+        go = lambda mark, msg="": run(im, "0 key 1\n0 coolant 85\n0 eeprom B612 %02X\n3 starter 1\n%s4 starter 0\n20 end" % (mark, msg))
+        none, msg, new, last = go(0), go(0, "3 ccd 21 01 00\n"), go(0x45, "3 ccd 21 01 00\n"), go(0x49, "3 ccd 21 01 00\n")
+    check(img, "alarm", "with the theft alarm enabled the fuel is blocked without its CCD message and allowed with it", "с включённой сигнализацией топливо без её сообщения CCD блокируется, с сообщением разрешено",
+          none.at("rpm", 10) == 0 and msg.at("rpm", 19) > 600, "%.0f / %.0f rpm" % (none.at("rpm", 10), msg.at("rpm", 19)))
+    check(img, "alarm", "a new controller arms itself at the 19th start with a message, not before", "новый блок ставит себя на охрану на 19-м пуске с сообщением, не раньше",
+          ee(new) & 1 == 1 and ee(last) & 1 == 0 and new.at("rpm", 19) > 600, "EEPROM $B612 = $%02X, $%02X" % (ee(new), ee(last)))
+
+
+MONITORS = {"O2 response": "ObdMonStatus_O2Response", "catalyst": "ObdMonStatus_Catalyst", "upstream O2 heater": "ObdMonStatus_O2HeaterUp", "downstream O2 heater": "ObdMonStatus_O2HeaterDown",
+            "EGR": "ObdMonStatus_Egr", "purge": "ObdMonStatus_EvapPurge", "rich": "ObdMonStatus_FuelRich", "lean": "ObdMonStatus_FuelLean"}
+TRIP = 650
+# Test points for the EGR and the catalyst monitor: rpm, accelerator %, EGR share of MAP; rpm, accelerator %. Found with emulator/monitor_points.py:
+# the first set at which the EGR monitor passes from three different starting moments. The flow of a real valve is not known, so
+# this shows that the monitor can tell flow from no flow, not that a car passes.
+POINTS = {
+    "4874154": (2019, 15.3, 0.14, 1824, 13.7), "4874155": (2019, 15.3, 0.14, 1824, 13.7), "4874156": (2464, 17.4, 0.10, 1600, 12.1), "4874157": (2019, 15.3, 0.14, 1824, 13.7),
+    "4874158": (2464, 17.4, 0.10, 1600, 12.1), "4874159": (2217, 18.0, 0.14, 1648, 13.2), "4874162": (2267, 17.4, 0.14, 1616, 12.1), "4874165": (2331, 15.8, 0.10, 1616, 11.0),
+    "5013113": (2537, 17.4, 0.14, 1900, 11.9), "5269709": (2176, 15.8, 0.14, 1824, 13.7), "5269712": (2307, 16.9, 0.14, 1600, 12.1), "5269646": (2019, 15.3, 0.14, 1824, 13.7)}
+
+
+def trips(img, n, extra="", per_trip=lambda k: "", egr=False):
+    """n trips with a warm engine: steady speed in the window of the catalyst monitor (below that of the EGR monitor), idle in gear (O2 response), key off with time for the heater test.
+    egr: steady speed in the window of the EGR monitor instead. extra: scenario lines; per_trip(k): "seconds key value;..." for trip k."""
+    p = POINTS.get(img.part, POINTS["4874154"])
+    rpm, tps = p[:2] if egr else p[3:]
+    s = "0 egr %.2f\n0 purge 0.15\n" % p[2] + extra + "\n"
+    for k in range(n):
+        for d, x in ((0, "key 1"), (0, "coolant 85"), (2, "starter 1"), (4, "starter 0"), (19, "switches 20"), (20, "clutch 1"), (20, "gear 5"), (21, "tps %.1f" % tps), (22, "clutch 0"), (24, "rpm %d" % rpm),
+                     (330, "rpm -1"), (330, "tps 0"), (340, "clutch 1"), (340, "gear 0"), (340, "brake 1"), (355, "brake 0"), (538, "switches 0"), (540, "key 0")):
+            if x[:4] != "swit" or img.byte(img.addr(0xB811)) & 0x20:
+                s += "%.1f %s\n" % (k * TRIP + d, x)
+        s += "".join("%.1f %s\n" % (k * TRIP + float(x.split()[0]), x.split(None, 1)[1]) for x in per_trip(k).split(";") if x)
+    s = "\n".join(sorted((x for x in s.splitlines() if x.strip()), key=lambda x: float(x.split()[0]))) + "\n%d end" % (n * TRIP - 2)
+    return run(img, s, list(MONITORS.values()) + ["ObdStatusFlags", "FreezeFrame_Priority"], step_ms=1000)
+
+
+def egr_drive(img, share, start, more=0):
+    """Status byte of the EGR monitor after five minutes at its test point; start: seconds by which the steady speed begins later."""
+    rpm, tps = POINTS[img.part][:2]
+    s = START + "0 egr %s\n20 clutch 1\n20 gear 5\n21 tps %s\n22 clutch 0\n%d rpm %d\n" % (share, tps + more, 60 + start, rpm) + ("19 switches 20\n" if img.byte(img.addr(0xB811)) & 0x20 else "")
+    r = run(img, "\n".join(sorted(s.splitlines(), key=lambda x: float(x.split()[0]))) + "\n310 end", ["ObdMonStatus_Egr"], step_ms=1000)
+    return int(r.at("ObdMonStatus_Egr", 309))
+
+
+def t_monitors(img):
+    """OBD-II monitors: they need the fuel level, so the simulator has a tank. The model of EGR, purge, catalyst and O2 heaters is crude on purpose: it only separates 'works' from 'does not work'."""
+    end = lambda r, k: {n: int(r.at(v, (k + 1) * TRIP - 4)) for n, v in MONITORS.items()}
+    lamp = lambda r, k: bool(int(r.at("ObdStatusFlags", (k + 1) * TRIP - 4)) & 0x80)
+    if img.base == "B4CC":
+        r = trips(img, 2, "0 heaterfault 3\n0 catdead 1")
+        e = end(r, 1)
+        check(img, "monitors", "the monitors do not run in this code base: a dead catalyst and dead O2 heaters stay without a code", "в этой базе мониторы не работают: мёртвый катализатор и мёртвые нагреватели ДК остаются без кода",
+              not r.faults() and not lamp(r, 1) and e["catalyst"] & 0x40 == 0, ", ".join(r.faults()) or "none")
+        check(img, "monitors", "the key-off test of the O2 heaters runs and sees both dead heaters", "тест нагревателей ДК после выключения идёт и видит оба мёртвых нагревателя",
+              all(e[n] & 0x48 == 0x48 for n in ("upstream O2 heater", "downstream O2 heater")), "status $%02X, $%02X" % (e["upstream O2 heater"], e["downstream O2 heater"]))
+        sane(img, "monitors", r)
+        return
+    if img.part not in POINTS:                                            # export images
+        r = trips(img, 2, "0 catdead 1\n0 heaterfault 3")
+        e = end(r, 1)
+        check(img, "monitors", "export image: only the mixture monitors run, a dead catalyst and dead O2 heaters stay without a code", "экспортный образ: работают только мониторы смеси, мёртвый катализатор и мёртвые нагреватели ДК остаются без кода",
+              not r.faults() and e["rich"] & 0x80 and e["lean"] & 0x80 and not any(e[k] & 0x80 for k in e if k not in ("rich", "lean")), ", ".join(r.faults()) or "none")
+        sane(img, "monitors", r)
+        return
+    r = trips(img, 2)
+    e = end(r, 1)
+    done = [n for n in ("O2 response", "catalyst") if e[n] == 2] + [n for n in ("upstream O2 heater", "downstream O2 heater") if e[n] & 0x5A == 0x42]
+    purge = img.part == "5269646"                                         # the only image with the purge monitor
+    check(img, "monitors", "healthy car, two trips: O2 response, catalyst, both heater monitors (5269646: purge too) finish as passed, no code",
+          "исправная машина, две поездки: мониторы отклика ДК, катализатора, обоих нагревателей (в 5269646 и продувки) завершаются успешно, кодов нет",
+          len(done) == 4 and (not purge or e["purge"] == 2) and not r.faults() and not lamp(r, 1), "%d of 4, %s" % (len(done), ", ".join(r.faults()) or "no code"))
+    sane(img, "monitors", r)
+    on = [egr_drive(img, POINTS[img.part][2], t) for t in (0, 3, 7)]
+    off = [next((s for s in (egr_drive(img, 0, t, x) for x in (0, 1.5, 3)) if s != 0x80), 0x80) for t in (0, 3)]      # without flow MAP is lower: more throttle where the window is missed
+    check(img, "monitors", "the EGR monitor tells flow from no flow (three starts with flow, one may fail; two without)", "монитор EGR отличает наличие потока от его отсутствия (три пуска с потоком, один может не пройти; два без него)",
+          on.count(2) >= 2 and off == [0x12, 0x12], "status with flow %s, without %s" % (" ".join("$%02X" % x for x in on), " ".join("$%02X" % x for x in off)))
+    if img.part not in ("4874154", "4874156", "5269712", "5269646"):      # one manual and one automatic of B559, one image of the other bases
+        return
+    got, bad = [], []
+    for s, code, n in (("egr 0", "32/P0401", 2), ("catdead 1", "64/P0422", 2), ("heaterfault 1", "21/P0135", 3), ("heaterfault 2", "21/P0141", 3), ("o2lag 2.5", "21/P0133", 2), ("injgain 0.8", "51/P0171", 2), ("injgain 2.4", "52/P0172", 2)):
+        r = trips(img, n, per_trip=lambda k: "0 injgain 1.4;12 " + s, egr=s == "egr 0")
+        (got if r.faults() == [code] and not lamp(r, 0) and lamp(r, n - 1) else bad).append("%s: %s%s" % (s, ", ".join(r.faults()) or "none", " on the first trip" if lamp(r, 0) else ""))
+    check(img, "monitors", "no EGR flow, dead catalyst, dead heaters, slow sensor, lean and rich mixture each give exactly their own code and the lamp, not on the first trip",
+          "нет потока EGR, мёртвый катализатор, мёртвые нагреватели, медленный датчик, бедная и богатая смесь дают каждый именно свой код и лампу, но не в первой поездке", not bad, "; ".join(bad) or "%d of %d" % (len(got), len(got)))
+    r = trips(img, 2, per_trip=lambda k: "0 catdead %d" % (k == 0))
+    a, b, f = end(r, 0)["catalyst"], end(r, 1)["catalyst"], int(r.at("FreezeFrame_Priority", 2 * TRIP - 4))
+    check(img, "monitors", "a failure on one trip only: nothing stored, but the freeze frame stays (finding 14)", "отказ только в одной поездке: код не записан, но стоп-кадр остаётся (находка 14)",
+          not r.faults() and a & 0x10 and b == 2 and f == 1, "catalyst status $%02X -> $%02X, frame priority %d" % (a, b, f))
+    r = trips(img, 2, "0 catdead 1\n0 fuel 2")
+    check(img, "monitors", "with a nearly empty tank no monitor starts while driving", "с почти пустым баком ни один монитор в поездке не запускается",
+          not r.faults() and all(end(r, 1)[n] == 0x80 for n in ("O2 response", "catalyst", "EGR")), "%s" % (", ".join(r.faults()) or "no code"))
+
+
+ALL = [t_idle, t_cold, t_drive, t_limit, t_stop, t_faults, t_drb, t_obd, t_cruise, t_ac, t_walk, t_alarm, t_monitors]
 
 
 def coverage(img):

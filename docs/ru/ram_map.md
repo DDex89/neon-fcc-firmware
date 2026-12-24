@@ -21,8 +21,8 @@
 | `$0008` | `IdleAirLearned` | Выученное значение воздуха холостого хода (DACAL), сохраняется |  | 4: CalculateAisPosition1, CalculateAisPosition2, CalculateDecelMapReference, IdleAirLearning_ClosedThrottle | 2: IdleAirLearning_ClosedThrottle, ResetInterrupt |
 | `$0009` | `CurrentAisPosition` | Текущее положение РХХ | шагов = шаги РХХ | 8: AdjustAisToDecelMapReference, AisDriveRoutine, AisState1_Cranking, AisZeroPositionGuard … | 6: AisDriveRoutine, AisZeroPositionGuard, DRB_ResetLearnedValues, IdleAirLearning_ClosedThrottle … |
 | `$000A` | `BitFlags_GearSwitches` | Передача, кондиционер и ГУР, см. биты | флаги | 38: AdaptiveMemory_DetermineWhichCellApplies_MM, AisDriveRoutine, AisState12_ThrottleOpen, AisState13_ClosedThrottle … | 16: AisDriveRoutine, CalculateIdleAdvance, DRB_ResetLearnedValues, DebounceAcAndPowerSteeringSwitches_SM … |
-| `$000B` | `AsdVoltsFiltered` | Сглаженное напряжение за реле ASD для проверки на завышенное напряжение | В = код / 16, приближённо | 4: DetectHighAsdVolts_SM, FilterAsdVolts_SM | 2: FilterAsdVolts_SM |
-| `$000C` | `VssPulsesWithHighAsdVolts` | Импульсы датчика скорости при завышенном напряжении ASD |  | 2: DetectHighAsdVolts_SM, Interrupt_SpeedometerSignal | 2: DetectHighAsdVolts_SM, Interrupt_SpeedometerSignal |
+| `$000B` | `FuelLevelFiltered` | Уровень топлива, исправленный по напряжению батареи и сглаженный: чем больше, тем меньше топлива |  | 4: CheckFuelLevelNoChange_SM, FilterFuelLevel_SM | 2: FilterFuelLevel_SM |
+| `$000C` | `LowFuelDistance` | Путь с почти пустым баком, единица 65536 импульсов скорости (13,2 км) |  | 2: CheckFuelLevelNoChange_SM, Interrupt_SpeedometerSignal | 2: CheckFuelLevelNoChange_SM, Interrupt_SpeedometerSignal |
 | `$000D` | `AutoCalCell0` | Долговременная коррекция ячейки 0, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
 | `$000E` | `AutoCalCell1` | Долговременная коррекция ячейки 1, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
 | `$000F` | `AutoCalCell2` | Долговременная коррекция ячейки 2, со знаком; сохраняется | % = код со знаком / 512 | 0 | 0 |
@@ -118,7 +118,7 @@
 | `$006D` | `BitFlags6D` | Флаги РХХ, ламп и SPI | флаги | 9: AdjustAisToDecelMapReference, CheckIfCheckEngineLightShouldBeOn_B_MM, CheckOutputDriver_AcClutch, DebounceAcAndPowerSteeringSwitches_SM … | 7: AIS_Init00DF, AdjustAisToDecelMapReference, CheckIfCheckEngineLightShouldBeOn_B_MM, DebounceAcAndPowerSteeringSwitches_SM … |
 | `$006E` | `BitFlags6E` | Флаги вторичного воздуха и заднего датчика O2 | флаги | 11: AcSelectNextState, AcState15_On_HighDemand, ControlAirConditioning_MM, MonitorEgrFlow … | 16: AcSelectNextState, AcState15_On_HighDemand, AcState6_CutoutTimeout, MonitorEgrFlow … |
 | `$006F` | `IPL1` | Флаги детонации и мониторов | флаги | 17: BatteryVoltage_LowChargeTest, CALC_SPARK_RETARD_BASED_ON_KNOCK_VOLT, CCD_ToggleFlags, CheckForErrorsAndSetCodes_MM … | 12: BatteryVoltage_LowChargeTest, CalculateAverageKnockVolts_SM, CheckForErrorsAndSetCodes_MM, CheckGeneratorFieldFeedback_SM … |
-| `$0070` | `IPL2` | Флаги фазы уменьшения угла, обогащения и ошибок зарядки | флаги | 17: CalculatePartThrottleEnrichmentAndLatency_MM, CheckAnalog0170Limits2_SM, CheckAnalog0170Limits_SM, CheckConditionsForDeltaRPMRetard … | 22: BatteryVoltage_LowChargeTest, CalculatePartThrottleEnrichmentAndLatency_MM, CheckAnalog0170Limits2_SM, CheckAnalog0170Limits_SM … |
+| `$0070` | `IPL2` | Флаги фазы уменьшения угла, обогащения и ошибок зарядки | флаги | 17: CalculatePartThrottleEnrichmentAndLatency_MM, CheckConditionsForDeltaRPMRetard, CheckFuelLevelVoltsHigh_SM, CheckFuelLevelVoltsLow_SM … | 22: BatteryVoltage_LowChargeTest, CalculatePartThrottleEnrichmentAndLatency_MM, CheckConditionsForDeltaRPMRetard, CheckForErrorsAndSetCodes_MM … |
 | `$0071` | `BitFlags71` | Состояние двигателя: бит 7 не работает, бит 4 пусковое топливо, бит 1 потеря синхронизации | флаги | 77: AisState0_EngineStopped, AisState1_Cranking, CCD_HandleAlarm, CCD_SwitchState … | 15: ControlCruiseServo1_MM, CrankFuel_ToCommonEnd, CrankInterrupt_HandleCamSensorRisingEdgeA, CrankInterrupt_HandleCamSensorRisingEdgeB … |
 | `$0072` | `BitFlags72` | Флаги записи EEPROM, генератора и сканера | флаги | 31: BatteryVoltage_LowChargeTest, CCD_HandleAlarm, CheckCamCrankAlignment_SM, CheckGeneratorFieldFeedback_SM … | 45: ATM_GeneratorField, BatteryVoltage_LowChargeTest, CCD_HandleAlarm, CheckCamCrankAlignment_SM … |
 | `$0073` | `BitFlags73` | Флаги датчика скорости и CCD | флаги | 9: CruiseSwitch_NoButton, DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1, Interrupt_SpeedometerSignal, LinkSendInitFrame … | 16: CruiseSwitch_NoButton, Interrupt_SpeedometerSignal, OdometerInitAndEmrCheck_MM, SwitchOrStayOpenLoop … |
@@ -325,7 +325,7 @@
 | `$014A` | `CoolantTempCopy1` | Температура ОЖ в конце работы, для следующего пуска | °C = код - 128 | 2: StoreMAPVoltsAndCalcMAPValue | 1: CalculateInjectorPulsewidthForStarting_MM |
 | `$014B` | `RoughRoadRpmFiltered_HB` | Сглаженная неравномерность оборотов (плохая дорога) |  | 5: CrankMapRpmUpdate, ResetAverageValues_MM | 1: ResetAverageValues_MM |
 | `$014C` | `RoughRoadRpmFiltered_LB` | Младший байт `RoughRoadRpmFiltered_HB` |  | 4: CrankMapRpmUpdate, ResetAverageValues_MM | 1: ResetAverageValues_MM |
-| `$014D` | `VssPulseCheck` | Бит 2: было завышенное напряжение ASD | флаги | 1: Interrupt_SpeedometerSignal | 1: Interrupt_SpeedometerSignal |
+| `$014D` | `LowFuelState` | Бит 2: бак был почти пуст; биты 0-1: путь после заправки, единица 65536 импульсов скорости | флаги | 1: Interrupt_SpeedometerSignal | 1: Interrupt_SpeedometerSignal |
 | `$014E` | `CrankActivityTimer` | Обратный отсчёт после события коленвала; при 0 реле ASD выключается |  | 2: ControlAsdRelay_MM, IncrementLoopCounters_MM | 3: IncrementLoopCounters_MM, Isr_PAI_CamPhase, Isr_TIC1_CrankEvent |
 | `$014F` | `MinimumTimerCountBeforeMainloopCanContinue` | Время таймера, когда начнётся следующий проход главного цикла |  | 2: MainProgramLoop | 1: SetupMainLoopCounter |
 | `$0150` | `SubLoopRequests` | Запрошенные подциклы, бит 0 = A ... бит 7 = H | флаги | 3: IncrementLoopCounters_MM, MainProgramLoop | 2: IncrementLoopCounters_MM, MainProgramLoop |
@@ -359,7 +359,7 @@
 | `$016D` | `LastChargeTempVolts` | Напряжение датчика температуры воздуха | В = код x 5/255 В | 4: CheckAndFilterChargeTempSensor_SM, StoreMAPVoltsAndCalcMAPValue, UseDefaultChargeTempLimpIn_MM | 2: A2DAndStoreCoolantAndChargeTempVolts_SM, StoreMAPVoltsAndCalcMAPValue |
 | `$016E` | `AnalogMux01_AN4` | Вход AN4 при выборе 01, не используется | В = код x 5/255 В | 0 | 2: A2DAndStoreTPS_and_CruiseVolts_MM, StoreMAPVoltsAndCalcMAPValue |
 | `$016F` | `DownstreamO2Volts` | Напряжение заднего датчика O2 | В = код x 5/255 В | 12: ObdPid15_O2Sensor2, SCI_DSO2SensorVolts, SecAirTest10_WaitRich, SecAirTest12_HoldRich … | 2: A2DAndStoreTPS_and_CruiseVolts_MM, StoreMAPVoltsAndCalcMAPValue |
-| `$0170` | `AsdOutputVolts` | Напряжение за реле ASD | В = код x 5/255 В | 6: CheckAnalog0170Limits2_SM, CheckAnalog0170Limits_SM, FilterAsdVolts_SM | 2: A2DAndStoreAmbientTempVolts_SM, StoreMAPVoltsAndCalcMAPValue |
+| `$0170` | `FuelLevelVolts` | Напряжение датчика уровня топлива: высокое = бак пуст, в 5013113 наоборот | В = код x 5/255 В | 6: CheckFuelLevelVoltsHigh_SM, CheckFuelLevelVoltsLow_SM, FilterFuelLevel_SM | 2: A2DAndStoreAmbientTempVolts_SM, StoreMAPVoltsAndCalcMAPValue |
 | `$0171` | `AmbientAirTempVolts` | Напряжение датчика наружной температуры | В = код x 5/255 В | 5: StoreMAPVoltsAndCalcMAPValue, UpdateBatteryAndAmbientTemp_SM | 2: A2DAndStoreAmbientTempVolts_SM, StoreMAPVoltsAndCalcMAPValue |
 | `$0172` | `AnalogMux11_AN4` | Вход AN4 при выборе 11 | В = код x 5/255 В | 0 | 1: CheckAndFilterAmbientTempSensor_SM |
 | `$0173` | `BatteryTempVolts` | Напряжение датчика температуры батареи | В = код x 5/255 В | 3: StoreMAPVoltsAndCalcMAPValue, UpdateBatteryAndAmbientTemp_SM | 1: CheckAndFilterAmbientTempSensor_SM |
@@ -519,7 +519,7 @@
 | `$0215` | `Counter_BatteryVoltsOK` | Проверка зарядки: время вне пределов |  | 2: IncrementBatteryVoltsOKCounter_MM | 2: IncrementBatteryVoltsOKCounter_MM |
 | `$0216` | `TcmMessageTimeout` | Время после последнего сообщения контроллера коробки |  | 1: CheckTcmMessages_MM | 2: CcdRx4_TcmLoad, CheckTcmMessages_MM |
 | `$0217` | `PowerSteeringSwitchDebounce` | Антидребезг выключателя ГУР |  | 2: DebounceAcAndPowerSteeringSwitches_SM | 2: DebounceAcAndPowerSteeringSwitches_SM |
-| `$0218` | `AsdVoltsCheckDelay` | Задержка до проверки напряжения ASD |  | 3: CheckHighAsdVoltsCondition_SM, DetectHighAsdVolts_SM, FilterAsdVolts_SM | 2: FilterAsdVolts_SM, StoreMAPVoltsAndCalcMAPValue |
+| `$0218` | `FuelLevelCheckDelay` | Задержка до оценки уровня топлива |  | 3: CheckFuelLevelNoChange_SM, FilterFuelLevel_SM, TrackLowFuelLevel_SM | 2: FilterFuelLevel_SM, StoreMAPVoltsAndCalcMAPValue |
 | `$0219` | `ObdMapValue` | MAP для сканера, берётся раз за событие | кПа = код x 0,410 | 2: CaptureFreezeFrame, ObdPid0B_Map | 1: TurnAlternatorOff |
 | `$021A` | `CoolantTempUnfiltered` | Температура ОЖ до фильтра | °C = код - 128 | 2: CaptureFreezeFrame, ObdPid05_Coolant | 2: CheckAndFilterCoolantTempSensor_SM, StoreMAPVoltsAndCalcMAPValue |
 | `$021B` | `ChargeTempUnfiltered` | Температура воздуха до фильтра | °C = код - 128 | 1: ObdPid0F_IntakeAirTemp | 2: CheckAndFilterChargeTempSensor_SM, StoreMAPVoltsAndCalcMAPValue |
@@ -666,14 +666,14 @@
 | `$04B3` | `DiagCounter_DSO2SensorSigned` | Коррекция от заднего датчика O2, со знаком | % = код со знаком / 512 | 4: DIDNT_2SCOMPLEMENT_OVERFLOW_UNDERFLOW1, DecrementDSO2SensorDiagnosticCounter_MM, SecAirTest10_WaitRich, SecAirTest12_HoldRich | 2: DecrementDSO2SensorDiagnosticCounter_MM, SecAirTest8_SetTrim |
 | `$04B4` | `DiagCounter_DSO2SensorDiagnostics` | Время между шагами этой коррекции |  | 1: DecrementDSO2SensorDiagnosticCounter_MM | 3: DecrementDSO2SensorDiagnosticCounter_MM, SecAirTest6_Begin |
 | `$04B5` | `DiagCounter_KnockSensorActive` | Проверка датчика детонации: время вне пределов |  | 1: IncrementOrClearKnockDiagCounter_SM | 2: IncrementOrClearKnockDiagCounter_SM |
-| `$04B6` | `SystemStatusFlags` | Флаги состояния системы, см. биты | флаги | 27: CalculateTargetIdleSpeed_MM, CalculateVariableRevLimit_MM, CheckAnalog0170Limits2_SM, CheckAnalog0170Limits_SM … | 15: CalculateTargetIdleSpeed_MM, CheckAnalog0170Limits2_SM, CheckAnalog0170Limits_SM, CheckThrottle_AtFullThrottle … |
+| `$04B6` | `SystemStatusFlags` | Флаги состояния системы, см. биты | флаги | 27: CalculateTargetIdleSpeed_MM, CalculateVariableRevLimit_MM, CheckFuelLevelNoChange_SM, CheckFuelLevelVoltsHigh_SM … | 15: CalculateTargetIdleSpeed_MM, CheckFuelLevelNoChange_SM, CheckFuelLevelVoltsHigh_SM, CheckFuelLevelVoltsLow_SM … |
 | `$04B7` | `VarRevLimitCounterA` | Переменный ограничитель: задержка включения |  | 1: StoreVariableRevLimit | 3: StoreVariableRevLimit, TurnOffVariableRevLimit |
 | `$04B8` | `VarRevLimitCounterB` | Переменный ограничитель: задержка выключения |  | 1: StoreVariableRevLimit | 2: StoreVariableRevLimit, TurnOffVariableRevLimit |
 | `$04B9` | `VariableRevLimit` | Переменный ограничитель оборотов; в B4CC $FF | об/мин = код x 32 | 2: Cutout_DetermineLimpModeCutoutRPM, Cutout_SetOBCodeAndShutdown | 9: CalculateVariableRevLimit_MM, StoreMAPVoltsAndCalcMAPValue, StoreVariableRevLimit, TurnOffVariableRevLimit … |
 | `$04BA` | `VarRevLimitMAPRef` | Переменный ограничитель: порог MAP по барометру | кПа = код x 0,410 | 3: StoreVariableRevLimit, TPSandMAP_OK, TurnOnVariableRevLimitNow | 1: CalculateVariableRevLimit_MM |
-| `$04BB` | `AsdVoltsCorrected` | Напряжение за реле ASD, исправленное | В = код / 16, приближённо | 4: DetectHighAsdVolts_SM, FilterAsdVolts_SM | 3: FilterAsdVolts_SM |
-| `$04BC` | `AsdVoltsCorrected_Previous` | То же, шаг назад | В = код / 16, приближённо | 1: DetectHighAsdVolts_SM | 2: FilterAsdVolts_SM |
-| `$04BD` | `AsdVoltsCorrected_AtStart` | То же, в начале | В = код / 16, приближённо | 1: DetectHighAsdVolts_SM | 1: FilterAsdVolts_SM |
+| `$04BB` | `FuelLevelCorrected` | Уровень топлива, исправленный по напряжению батареи |  | 4: CheckFuelLevelNoChange_SM, FilterFuelLevel_SM | 3: FilterFuelLevel_SM |
+| `$04BC` | `FuelLevelPrevious` | То же, шаг назад |  | 1: CheckFuelLevelNoChange_SM | 2: FilterFuelLevel_SM |
+| `$04BD` | `FuelLevelAtStart` | То же, в начале |  | 1: CheckFuelLevelNoChange_SM | 1: FilterFuelLevel_SM |
 | `$04BE` | `Timer_ThermostatDiagnostics` | Проверка термостата: время |  | 1: VerifyOperationOfThermostat_MM | 3: StoreMAPVoltsAndCalcMAPValue, UseDefaultCoolantTempLimpIn_MM, VerifyOperationOfThermostat_MM |
 | `$04BF` | `DebugRAM` | Режим разработки: флаги | флаги | 2: DebugMode_InjectorOverride, DebugMode_SparkOverride | 0 |
 | `$04C0` | `DebugTemp0` | Режим разработки: угол опережения |  | 1: DebugMode_SparkOverride | 0 |
@@ -951,8 +951,8 @@
 | Бит | Значение |
 |---|---|
 | 7 | запрос лампы зарядки из-за неисправности |
-| 6 | флаг неисправности: низкое напряжение на выходе ASD |
-| 5 | флаг неисправности: высокое напряжение на выходе ASD |
+| 6 | флаг неисправности: низкое напряжение датчика уровня топлива |
+| 5 | флаг неисправности: высокое напряжение датчика уровня топлива |
 | 4 | тест вторичного воздуха со своими шагами ДК |
 | 3 | MAP выше границы большой нагрузки |
 | 2 | проверка датчика передачи закончена |
@@ -1074,6 +1074,9 @@
 | 7 | первый заход в ячейку коррекции после пуска |
 | 6 | коррекции цилиндров заморожены на этот пуск |
 | 5 | ячейка цилиндра 2: дальше фаза обучения |
+| 2 | ячейка цилиндра 2: фаза без продувки закончена |
+| 1 | ячейка цилиндра 1: фаза без продувки закончена |
+| 0 | ячейка цилиндра 3: фаза без продувки закончена |
 
 ### `$00DB` `CylTrim_Flags_2`
 
@@ -1310,6 +1313,12 @@
 | 6 | условия совпали, снятие возможно |
 | 1 | созревает ошибка пропусков |
 
+### `$014D` `LowFuelState`
+
+| Бит | Значение |
+|---|---|
+| 2 | бак был почти пуст |
+
 ### `$0187` `FuelSysMonFlags`
 
 | Бит | Значение |
@@ -1371,9 +1380,9 @@
 |---|---|
 | 7 | целевые холостые обороты заданы сканером |
 | 6 | отсечка топлива переменным ограничителем |
-| 5 | напряжение за ASD слишком высокое |
-| 4 | холодный старт ОЗУ, первое измерение ASD задаёт опору |
-| 3 | проверка напряжения ASD остановлена ошибкой |
+| 5 | бак почти пуст, мониторы OBD-II остановлены |
+| 4 | холодный старт ОЗУ, первое чтение уровня топлива задаёт фильтр |
+| 3 | уровень топлива не учитывается из-за неисправности |
 | 2 | соленоид блокировки включался (проверка проскальзывания) |
 | 1 | опорная точка дросселя сброшена холодным стартом ОЗУ |
 | 0 | запрошена лампа зарядки |

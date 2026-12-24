@@ -17,8 +17,8 @@ AverageKnockVolts                            equ $0006  ; Average knock sensor l
 IdleAirLearned                               equ $0008  ; Learned idle air value (DACAL), retained
 CurrentAisPosition                           equ $0009  ; Present idle valve position
 BitFlags_GearSwitches                        equ $000A  ; Gear, A/C and power steering state, see the bits
-AsdVoltsFiltered                             equ $000B  ; Filtered ASD output voltage, compared with the limits of the high-voltage check
-VssPulsesWithHighAsdVolts                    equ $000C  ; Speed sensor pulses while the ASD voltage was high
+FuelLevelFiltered                            equ $000B  ; Fuel level, corrected for the battery voltage and filtered: a high value means little fuel
+LowFuelDistance                              equ $000C  ; Distance with a nearly empty tank, in 65536 speed pulses (8.2 miles)
 AutoCalCell0                                 equ $000D  ; Long-term trim of adaptive cell 0, signed; retained
 AutoCalCell1                                 equ $000E  ; Long-term trim of adaptive cell 1, signed; retained
 AutoCalCell2                                 equ $000F  ; Long-term trim of adaptive cell 2, signed; retained
@@ -301,7 +301,7 @@ SecAirFaultPasses                            equ $0149  ; Secondary air: failed 
 CoolantTempCopy1                             equ $014A  ; Coolant temperature at the end of the run, for the restart
 RoughRoadRpmFiltered_HB                      equ $014B  ; Filtered engine speed roughness (rough road)
 RoughRoadRpmFiltered_LB                      equ $014C  ; Low byte of RoughRoadRpmFiltered_HB
-VssPulseCheck                                equ $014D  ; Bit 2: high ASD voltage was seen
+LowFuelState                                 equ $014D  ; Bit 2: the tank was nearly empty; bits 0-1: distance since refuelling, in 65536 speed pulses
 CrankActivityTimer                           equ $014E  ; Counts down after the last crank event; ASD relay goes off at 0
 MinimumTimerCountBeforeMainloopCanContinue   equ $014F  ; Timer value at which the next main loop pass starts
 SubLoopRequests                              equ $0150  ; Requested sub-loops, bit 0 = A ... bit 7 = H
@@ -335,7 +335,7 @@ LastCoolantTempVolts                         equ $016C  ; Coolant temperature se
 LastChargeTempVolts                          equ $016D  ; Intake air temperature sensor voltage
 AnalogMux01_AN4                              equ $016E  ; Input AN4 with selection 01, not used
 DownstreamO2Volts                            equ $016F  ; Downstream O2 sensor voltage
-AsdOutputVolts                               equ $0170  ; Voltage behind the ASD relay
+FuelLevelVolts                               equ $0170  ; Fuel level sensor voltage: high = tank empty, in 5013113 the other way round
 AmbientAirTempVolts                          equ $0171  ; Ambient temperature sensor voltage
 AnalogMux11_AN4                              equ $0172  ; Input AN4 with selection 11
 BatteryTempVolts                             equ $0173  ; Battery temperature sensor voltage
@@ -481,7 +481,7 @@ HotHighRpmHoldTime_HB                        equ $0213  ; Hold time before that 
 Counter_BatteryVoltsOK                       equ $0215  ; Charging check: time out of range
 TcmMessageTimeout                            equ $0216  ; Time since the last transmission controller message
 PowerSteeringSwitchDebounce                  equ $0217  ; Debounce of the power steering switch
-AsdVoltsCheckDelay                           equ $0218  ; Delay before the ASD voltage is checked
+FuelLevelCheckDelay                          equ $0218  ; Delay before the fuel level is evaluated
 ObdMapValue                                  equ $0219  ; MAP for the scan tool, taken once per event
 CoolantTempUnfiltered                        equ $021A  ; Coolant temperature before filtering
 ChargeTempUnfiltered                         equ $021B  ; Intake air temperature before filtering
@@ -611,9 +611,9 @@ VarRevLimitCounterA                          equ $04B7  ; Variable rev limit: on
 VarRevLimitCounterB                          equ $04B8  ; Variable rev limit: off delay
 VariableRevLimit                             equ $04B9  ; Variable rev limit; $FF in B4CC
 VarRevLimitMAPRef                            equ $04BA  ; Variable rev limit: MAP limit from the barometer
-AsdVoltsCorrected                            equ $04BB  ; Voltage behind the ASD relay, corrected
-AsdVoltsCorrected_Previous                   equ $04BC  ; Same, one step ago
-AsdVoltsCorrected_AtStart                    equ $04BD  ; Same, at the start
+FuelLevelCorrected                           equ $04BB  ; Fuel level, corrected for the battery voltage
+FuelLevelPrevious                            equ $04BC  ; Same, one step ago
+FuelLevelAtStart                             equ $04BD  ; Same, at the start
 Timer_ThermostatDiagnostics                  equ $04BE  ; Thermostat check: time
 DebugRAM                                     equ $04BF  ; Development mode: flags
 DebugTemp0                                   equ $04C0  ; Development mode: spark advance

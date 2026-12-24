@@ -137,6 +137,12 @@ FLASH = {
     0x76: ("Fuel pump resistor bypass relay", "Реле шунта резистора бензонасоса"),
     0x77: ("Speed control relay", "Реле круиз-контроля"),
 }
+# Descriptors whose flash code has several meanings; the text follows from the routine that reports them.
+INDEX = {
+    149: ("Fuel level sensor voltage too low", "Датчик уровня топлива: слишком низкое напряжение"),
+    150: ("Fuel level sensor voltage too high", "Датчик уровня топлива: слишком высокое напряжение"),
+    151: ("Fuel level does not change over miles", "Уровень топлива не меняется с пробегом"),
+}
 
 T = {
     "en": dict(
@@ -290,6 +296,8 @@ def main():
             pc = "P%02X%02X" % (d[6], d[7]) if (d[6] or d[7]) else ""
             if pc in PCODE:
                 mean = PCODE[pc][L]
+            elif d[0] in INDEX:
+                mean = "*%s*" % INDEX[d[0]][L]
             elif d[2] in FLASH:
                 mean = "*%s*" % FLASH[d[2]][L]
             else:

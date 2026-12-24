@@ -511,7 +511,7 @@ LFB2A:
         rts
 
 LFB30:
-        jsr     >KeyOffO2HeaterTest                  ; After-key-off sequence, including the O2 heater test.
+        jsr     >KeyOffO2HeaterTest                  ; Sequence after key-off: holds the power and tests the O2 heaters by letting the sensors co
         sei
         jsr     >ResetCOPTimer                       ; Kicks both watchdogs.
         jsr     >CaculateChecksum                    ; ROM self test: 8-bit sum of $1200-$B5FF and $B800-$FFFF must equal the byte at $B805.

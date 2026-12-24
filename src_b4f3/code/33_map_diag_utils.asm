@@ -196,7 +196,7 @@ LEA31:
         brclr   $00,x,#$40,LEA4B
         bset    $00,x,#$02
         pshy
-        jsr     >ObdProcessMonitorResult             ; Two-trip handling of a finished monitor (record at Y).
+        jsr     >ObdProcessMonitorResult             ; Two-trip handling of a finished monitor.
         puly
 LEA4B:
         ldab    #$0E
@@ -209,7 +209,7 @@ LEA58:
         jsr     >ObdMisfireMilLogic                  ; Flashing of the MIL for a misfire that damages the catalyst, and switching the MIL off aft
         jsr     >ObdWarmupCycleCheck                 ; Counts an OBD-II warm-up cycle once per trip: coolant at least $C7 and at least $16 above
         jsr     >ObdAutoClearCodes                   ; After 40 warm-up cycles without the MIL, erases the codes, the confirmed bits of all monit
-        jsr     >ObdTripEndLogic                     ; End-of-trip logic: once the engine has run long enough ($2C) and the O2 response and secon
+        jsr     >ObdTripEndLogic                     ; End of a trip, once per start.
         jsr     >ObdUpdateReadiness                  ; Maintains ObdMonitorsComplete ($0100) in J1979 PID $01 byte D order: a bit is cleared when
         jsr     >ObdEvalBitFlags69                   ; Sets or clears BitFlags69 bit 5 from three condition lists at $EFAA, $EFBB and $EFCC (Eval
         rts
@@ -323,14 +323,22 @@ LEAB7:
 ;---------------------------------------------------------------------------------------------------
 ; ObdProcessMonitorResult  ($EABA)
 ;
-; Two-trip handling of a finished monitor (record at Y). [reviewed - data flow]
+; Two-trip handling of a finished monitor. Y = record (status address at +2, options at +4, fault
+; descriptor at +6). [reviewed]
 ;
-; Status bit 3 = failed this trip. First failure: sets status bit 4 (pending) and captures a
-; freeze frame with priority 1 (2 for the misfire / fuel system records). A failure while pending
-; (or a one-trip monitor, mask bit 6): sets ObdStatusFlags bit 7 (MIL), status bit 5 (confirmed),
-; clears WarmupCycleCount, stores LastEmissionFault, captures a freeze frame with priority 3 (4)
-; and calls ThrowNonCriticalError with the record's descriptor. A pass goes to ObdCountGoodTrip
-; (pass / healing).
+; Failed (status bit 3): the good trips are cleared if the fault is already confirmed with the
+; lamp on. First failure: status bit 4 (pending) and a freeze frame of priority 1 (2 for the
+; records with option bit 7: misfire, fuel system). Second failure in a row, or option bit 6 (one
+; trip) with status bit 0: unless a monitor of higher priority is pending, lamp on (ObdStatusFlags
+; bit 7), WarmupCycleCount = 0, status bit 5 instead of 4 and 0, freeze frame of priority 3 (4),
+; LastEmissionFault, and ThrowNonCriticalError. For a misfire ObdMisfireSelectCode picks the code
+; of the cylinder.
+;
+; Passed: ObdCountGoodTrip; bit 4 is cleared, for misfire and fuel system only after a good trip
+; under similar conditions or 80 good trips (after 3 the record itself is released). Then the
+; freeze frame of this unconfirmed fault should be erased, but the compare at $EC09 takes the high
+; byte of the descriptor address ($D8) instead of the fault number, so EraseErorrCodes is never
+; reached. In both cases status bits 6 and 3 are cleared.
 ;
 ; Called from: ObdMonitorScheduler
 ;---------------------------------------------------------------------------------------------------
@@ -714,7 +722,7 @@ LED1A:
 ;
 ; Clears three bytes of a similar-conditions record. [reviewed]
 ;
-; Called from: CheckHighAsdVoltsCondition_SM, ObdProcessMonitorResult, ObdTripEndLogic
+; Called from: ObdProcessMonitorResult, ObdTripEndLogic, TrackLowFuelLevel_SM
 ;---------------------------------------------------------------------------------------------------
 ClearXtoXPlus3:
         clra
@@ -997,13 +1005,17 @@ LEED2:
 ;---------------------------------------------------------------------------------------------------
 ; ObdTripEndLogic  ($EED3)
 ;
-; End-of-trip logic: once the engine has run long enough ($2C) and the O2 response and secondary
-; air monitors are no longer enabled, marks the trip complete (ObdStatusFlags bit 6). [reviewed -
-; data flow]
+; End of a trip, once per start. [reviewed]
 ;
-; Then re-reports the last emission fault where needed, clears pending flags of the misfire and
-; fuel system monitors after ObdGoodTripCount >= $50 and erases a freeze frame that belongs to a
-; healed misfire or fuel system fault.
+; When the engine has run for $2C (2 minutes) and the monitors for O2 response and secondary air
+; are finished (enable bit clear): ObdStatusFlags bit 6. If no good trip was counted yet and the
+; last emission fault has no monitor of its own (descriptor flag bit 3 clear, or misfire / fuel
+; system without a stored failure), a good trip is counted for it. From 80 good trips on, the
+; pending bits and the stored conditions of misfire, rich and lean are cleared, and a freeze frame
+; of these faults with a priority below 3 is erased.
+;
+; In the block for "lean" the last branch goes back to its own beginning ($EF70) instead of to the
+; end. Without effect, because the bit that was tested has just been cleared.
 ;
 ; Called from: ObdMonitorScheduler
 ;---------------------------------------------------------------------------------------------------

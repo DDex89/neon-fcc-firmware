@@ -43,7 +43,7 @@
   <CATEGORY index="0x20" name="Purge flow monitor" />
   <CATEGORY index="0x21" name="Sensor limits, limp-in values, checks" />
   <CATEGORY index="0x22" name="Stuck throttle check, variable rev limit" />
-  <CATEGORY index="0x23" name="ASD output voltage" />
+  <CATEGORY index="0x23" name="Fuel level" />
   <CATEGORY index="0x24" name="MAP, thermostat, charging and O2 checks" />
   <CATEGORY index="0x25" name="Coordinates of the 3D maps" />
   <CATEGORY index="0x26" name="Development mode, fast data" />
@@ -16647,8 +16647,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x455" flags="0xC">
-  <title>LCCE9 Secondary air test: trim step while the downstream sensor stays lean</title>
-  <description>Secondary air test: trim step while the downstream sensor stays lean. $CCE9. Entry limited: subtracted with a signed overflow test.</description>
+  <title>LCCE9 Secondary air test: trim step down while the upstream sensor reads rich</title>
+  <description>Secondary air test: trim step down while the upstream sensor reads rich. $CCE9. Entry limited: subtracted with a signed overflow test.</description>
   <CATEGORYMEM index="0" category="31" />
   <EMBEDDEDDATA mmedaddress="0xBAE9" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>%</units>
@@ -18278,8 +18278,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFTABLE uniqueid="0x4B4" flags="0x30">
-  <title>LCE7C ASD output voltage: conversion of the reading</title>
-  <description>ASD output voltage: conversion of the reading. $CE7C. x = AsdOutputVolts. Below the first and above the last x the end value holds; x must rise. Room for 5 points.</description>
+  <title>LCE7C Fuel level: conversion of the reading</title>
+  <description>Fuel level: conversion of the reading. $CE7C. x = FuelLevelVolts. Below the first and above the last x the end value holds; x must rise. Room for 5 points.</description>
   <CATEGORYMEM index="0" category="36" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -18316,8 +18316,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x4B5" flags="0x30">
-  <title>LCE8F ASD output voltage: correction over battery voltage</title>
-  <description>ASD output voltage: correction over battery voltage. $CE8F. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 5 points.</description>
+  <title>LCE8F Fuel level: correction over battery voltage</title>
+  <description>Fuel level: correction over battery voltage. $CE8F. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 5 points.</description>
   <CATEGORYMEM index="0" category="36" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -18354,8 +18354,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFCONSTANT uniqueid="0x4B6" flags="0xC">
-  <title>LCEA2 ASD output voltage: filter weight</title>
-  <description>ASD output voltage: filter weight. $CEA2.</description>
+  <title>LCEA2 Fuel level: filter weight</title>
+  <description>Fuel level: filter weight. $CEA2.</description>
   <CATEGORYMEM index="0" category="36" />
   <EMBEDDEDDATA mmedaddress="0xBCA2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>%</units>
@@ -18368,8 +18368,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x4B7" flags="0xC">
-  <title>LCEA3 ASD output voltage: high above</title>
-  <description>ASD output voltage: high above. $CEA3.</description>
+  <title>LCEA3 Fuel level: tank nearly empty above, OBD-II monitors stop</title>
+  <description>Fuel level: tank nearly empty above, OBD-II monitors stop. $CEA3.</description>
   <CATEGORYMEM index="0" category="36" />
   <EMBEDDEDDATA mmedaddress="0xBCA3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -18382,8 +18382,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x4B8" flags="0xC">
-  <title>LCEA4 ASD output voltage: normal below</title>
-  <description>ASD output voltage: normal below. $CEA4.</description>
+  <title>LCEA4 Fuel level: enough fuel again below</title>
+  <description>Fuel level: enough fuel again below. $CEA4.</description>
   <CATEGORYMEM index="0" category="36" />
   <EMBEDDEDDATA mmedaddress="0xBCA4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -18396,8 +18396,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x4B9" flags="0xC">
-  <title>LCEA5 ASD voltage check: speed sensor pulses with a high value before the fault</title>
-  <description>ASD voltage check: speed sensor pulses with a high value before the fault. $CEA5.</description>
+  <title>LCEA5 Fuel level check: distance with a nearly empty tank and no change before the fault, x 65536 ...</title>
+  <description>Fuel level check: distance with a nearly empty tank and no change before the fault, x 65536 speed pulses (8.2 miles). $CEA5.</description>
   <CATEGORYMEM index="0" category="36" />
   <EMBEDDEDDATA mmedaddress="0xBCA5" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -18410,8 +18410,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x4BA" flags="0xC">
-  <title>LCEA6 ASD voltage check: largest change between two readings</title>
-  <description>ASD voltage check: largest change between two readings. $CEA6.</description>
+  <title>LCEA6 Fuel level check: change between two readings that proves a moving sender</title>
+  <description>Fuel level check: change between two readings that proves a moving sender. $CEA6.</description>
   <CATEGORYMEM index="0" category="36" />
   <EMBEDDEDDATA mmedaddress="0xBCA6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -18424,8 +18424,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x4BB" flags="0xC">
-  <title>LCEA7 ASD voltage check: largest change since the start</title>
-  <description>ASD voltage check: largest change since the start. $CEA7.</description>
+  <title>LCEA7 Fuel level check: rise since the start that proves a moving sender</title>
+  <description>Fuel level check: rise since the start that proves a moving sender. $CEA7.</description>
   <CATEGORYMEM index="0" category="36" />
   <EMBEDDEDDATA mmedaddress="0xBCA7" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -18438,8 +18438,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x4BC" flags="0xC">
-  <title>LCEA8 ASD voltage check: speed pulses before the monitor data are cleared</title>
-  <description>ASD voltage check: speed pulses before the monitor data are cleared. $CEA8.</description>
+  <title>LCEA8 Fuel level: distance after refuelling before the lamp of the low-fuel time goes out, x 65536 ...</title>
+  <description>Fuel level: distance after refuelling before the lamp of the low-fuel time goes out, x 65536 speed pulses (8.2 miles). $CEA8.</description>
   <CATEGORYMEM index="0" category="36" />
   <EMBEDDEDDATA mmedaddress="0xBCA8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -18452,8 +18452,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x4BD" flags="0xC">
-  <title>LCEA9 ASD voltage check: delay at key-on, 0 = none</title>
-  <description>ASD voltage check: delay at key-on, 0 = none. $CEA9.</description>
+  <title>LCEA9 Fuel level: delay at key-on, 0 = none</title>
+  <description>Fuel level: delay at key-on, 0 = none. $CEA9.</description>
   <CATEGORYMEM index="0" category="36" />
   <EMBEDDEDDATA mmedaddress="0xBCA9" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -18466,8 +18466,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFTABLE uniqueid="0x4BE" flags="0x30">
-  <title>LCEAA ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear</title>
-  <description>ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear. $CEAA. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 2 points.</description>
+  <title>LCEAA Fuel level sensor: lowest valid reading over battery voltage, CONFIG2 bit 5 clear</title>
+  <description>Fuel level sensor: lowest valid reading over battery voltage, CONFIG2 bit 5 clear. $CEAA. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 2 points.</description>
   <CATEGORYMEM index="0" category="36" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -18504,8 +18504,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x4BF" flags="0x30">
-  <title>LCEB1 ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear</title>
-  <description>ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear. $CEB1. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 2 points.</description>
+  <title>LCEB1 Fuel level sensor: highest valid reading over battery voltage, CONFIG2 bit 5 clear</title>
+  <description>Fuel level sensor: highest valid reading over battery voltage, CONFIG2 bit 5 clear. $CEB1. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 2 points.</description>
   <CATEGORYMEM index="0" category="36" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -18542,8 +18542,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x4C0" flags="0x30">
-  <title>LCEB8 ASD output voltage: lowest valid value, CONFIG2 bit 5 set</title>
-  <description>ASD output voltage: lowest valid value, CONFIG2 bit 5 set. $CEB8. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 2 points.</description>
+  <title>LCEB8 Fuel level sensor: lowest valid reading, CONFIG2 bit 5 set</title>
+  <description>Fuel level sensor: lowest valid reading, CONFIG2 bit 5 set. $CEB8. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 2 points.</description>
   <CATEGORYMEM index="0" category="36" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -18580,8 +18580,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x4C1" flags="0x30">
-  <title>LCEBF ASD output voltage: highest valid value, CONFIG2 bit 5 set</title>
-  <description>ASD output voltage: highest valid value, CONFIG2 bit 5 set. $CEBF. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 2 points.</description>
+  <title>LCEBF Fuel level sensor: highest valid reading, CONFIG2 bit 5 set</title>
+  <description>Fuel level sensor: highest valid reading, CONFIG2 bit 5 set. $CEBF. x = battery voltage. Below the first and above the last x the end value holds; x must rise. Room for 2 points.</description>
   <CATEGORYMEM index="0" category="36" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />

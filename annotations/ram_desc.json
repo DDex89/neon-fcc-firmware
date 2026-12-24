@@ -50,14 +50,14 @@
 "ru": "Передача, кондиционер и ГУР, см. биты"
 },
 "000B": {
-"unit": "V",
-"en": "Filtered ASD output voltage, compared with the limits of the high-voltage check",
-"ru": "Сглаженное напряжение за реле ASD для проверки на завышенное напряжение"
+"unit": "n",
+"en": "Fuel level, corrected for the battery voltage and filtered: a high value means little fuel",
+"ru": "Уровень топлива, исправленный по напряжению батареи и сглаженный: чем больше, тем меньше топлива"
 },
 "000C": {
 "unit": "n",
-"en": "Speed sensor pulses while the ASD voltage was high",
-"ru": "Импульсы датчика скорости при завышенном напряжении ASD"
+"en": "Distance with a nearly empty tank, in 65536 speed pulses (8.2 miles)",
+"ru": "Путь с почти пустым баком, единица 65536 импульсов скорости (13,2 км)"
 },
 "000D": {
 "unit": "trim",
@@ -1471,8 +1471,8 @@
 },
 "014D": {
 "unit": "mask",
-"en": "Bit 2: high ASD voltage was seen",
-"ru": "Бит 2: было завышенное напряжение ASD"
+"en": "Bit 2: the tank was nearly empty; bits 0-1: distance since refuelling, in 65536 speed pulses",
+"ru": "Бит 2: бак был почти пуст; биты 0-1: путь после заправки, единица 65536 импульсов скорости"
 },
 "014E": {
 "unit": "n",
@@ -1641,8 +1641,8 @@
 },
 "0170": {
 "unit": "adc",
-"en": "Voltage behind the ASD relay",
-"ru": "Напряжение за реле ASD"
+"en": "Fuel level sensor voltage: high = tank empty, in 5013113 the other way round",
+"ru": "Напряжение датчика уровня топлива: высокое = бак пуст, в 5013113 наоборот"
 },
 "0171": {
 "unit": "adc",
@@ -2371,8 +2371,8 @@
 },
 "0218": {
 "unit": "n",
-"en": "Delay before the ASD voltage is checked",
-"ru": "Задержка до проверки напряжения ASD"
+"en": "Delay before the fuel level is evaluated",
+"ru": "Задержка до оценки уровня топлива"
 },
 "0219": {
 "unit": "map",
@@ -3020,17 +3020,17 @@
 "ru": "Переменный ограничитель: порог MAP по барометру"
 },
 "04BB": {
-"unit": "V",
-"en": "Voltage behind the ASD relay, corrected",
-"ru": "Напряжение за реле ASD, исправленное"
+"unit": "n",
+"en": "Fuel level, corrected for the battery voltage",
+"ru": "Уровень топлива, исправленный по напряжению батареи"
 },
 "04BC": {
-"unit": "V",
+"unit": "n",
 "en": "Same, one step ago",
 "ru": "То же, шаг назад"
 },
 "04BD": {
-"unit": "V",
+"unit": "n",
 "en": "Same, at the start",
 "ru": "То же, в начале"
 },

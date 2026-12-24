@@ -37,9 +37,10 @@
 | [ccd_and_link.md](ccd_and_link.md) | Companion chip protocol, CCD messages | by hand |
 | [diagnostics.md](diagnostics.md) | DRB commands, actuator tests, ISO 9141 / J1979, monitors | by hand |
 | [fault_codes.md](fault_codes.md) | 160 fault descriptors with flash codes and P-codes | generated |
+| [obd_monitors.md](obd_monitors.md) | OBD-II monitors: which image runs which, drive cycle, what blocks them | generated |
 | [code_bases.md](code_bases.md) | The program versions and all known part numbers | by hand |
 | [stock_findings.md](stock_findings.md) | Errors, leftovers and surprises of the original | by hand |
-| [emulation_results.md](emulation_results.md) | 697 checks of 17 original images in the simulator | generated |
+| [emulation_results.md](emulation_results.md) | 791 checks of 17 original images in the simulator | generated |
 | [isr_races.md](isr_races.md) | Main program against interrupts, all candidates with verdict | generated, verdicts by hand |
 | [free_space.md](free_space.md) | Free ROM, RAM, EEPROM and processor time | by hand |
 | [building.md](building.md) | Building, how the source is generated, workflow | by hand |

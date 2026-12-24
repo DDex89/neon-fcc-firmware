@@ -680,7 +680,7 @@ L5B05:
 ; increments ObdDtcCount on first setting and captures a freeze frame (CaptureFreezeFrame).
 ; Returns carry set when the fault was stored. See docs/en/fault_codes.md.
 ;
-; Called from: BatteryVoltage_LowChargeTest, CaculateChecksum, CheckAnalog0170Limits2_SM, CheckAnalog0170Limits_SM, CheckCamCrankAlignment_SM, CheckCompanionChip_Unused, CheckErrorMaskingAndSetCodes_MM, CheckForErrorsAndSetCodes_MM ... (45 total)
+; Called from: BatteryVoltage_LowChargeTest, CaculateChecksum, CheckCamCrankAlignment_SM, CheckCompanionChip_Unused, CheckErrorMaskingAndSetCodes_MM, CheckForErrorsAndSetCodes_MM, CheckFuelLevelNoChange_SM, CheckFuelLevelVoltsHigh_SM ... (45 total)
 ;---------------------------------------------------------------------------------------------------
 ThrowNonCriticalError:
         ldaa    $00,y
@@ -1567,19 +1567,22 @@ L6007:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CheckHighAsdVoltsCondition_SM  ($5FDD)
+; TrackLowFuelLevel_SM  ($5FDD)
 ;
-; ASD voltage check: a high voltage with the engine running latches VssPulseCheck bit 2. When it
-; lasted long enough it clears the pending misfire and fuel system similar-condition records.
-; [reviewed]
+; Remembers a nearly empty tank in LowFuelState bit 2 and takes back the check-engine lamp that
+; was lit in that time. [reviewed]
+;
+; After refuelling the car must drive LCEA8 x 65536 speed pulses (2 = 16 miles), or the engine is
+; started again; then ObdStatusFlags bit 7 (lamp) and the stored conditions of confirmed misfire
+; and fuel system faults are cleared. A fault of the sensor itself ends the watch.
 ;
 ; Called from: SubLoopC
 ;---------------------------------------------------------------------------------------------------
-CheckHighAsdVoltsCondition_SM:
+TrackLowFuelLevel_SM:
         ldx     #$014D
         brclr   $00,x,#$04,L601E
         brset   <BitFlags71,#$80,L6059               ; engine not running (stopped or cranking)
-        ldaa    >AsdVoltsCheckDelay
+        ldaa    >FuelLevelCheckDelay
         bne     L607A
 L601E:
         ldx     #$014D
@@ -1606,7 +1609,7 @@ L6046:
         brclr   $00,x,#$04,L607A
         ldaa    $00,x
         anda    #$03
-        cmpa    >LCEA8                               ; ASD voltage check: speed pulses before the monitor data are cleared
+        cmpa    >LCEA8                               ; Fuel level: distance after refuelling before the lamp of the low-fuel time goes out, x
         bcs     L607A
         bclr    $00,x,#$04
         bclr    $00,x,#$03
@@ -1626,38 +1629,43 @@ L607A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; DetectHighAsdVolts_SM  ($604A)
+; CheckFuelLevelNoChange_SM  ($604A)
 ;
-; ASD voltage check: reports $D99B when the filtered value moves too much or stays above LCEA4 for
-; LCEA5 speed pulses. [reviewed]
+; Fuel level sensor: no change over miles, code 42, descriptor $D99B. [reviewed]
+;
+; LowFuelDistance counts only while the tank reads nearly empty. It is cleared as soon as the
+; reading moves: more than LCEA6 between two readings, more than LCEA7 since the start, or below
+; LCEA4. At LCEA5 x 65536 speed pulses (22 = 180 miles) the fault is reported and the level is
+; ignored from then on (SystemStatusFlags bit 3), so a stuck sender does not stop the OBD-II
+; monitors for ever.
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-DetectHighAsdVolts_SM:
+CheckFuelLevelNoChange_SM:
         brset   <BitFlags71,#$80,L60D9               ; engine not running (stopped or cranking)
-        ldaa    >AsdVoltsCheckDelay
+        ldaa    >FuelLevelCheckDelay
         bne     L60D9
-        ldaa    <AsdVoltsFiltered
-        suba    >AsdVoltsCorrected_AtStart
+        ldaa    <FuelLevelFiltered
+        suba    >FuelLevelAtStart
         bcs     L6090
-        cmpa    >LCEA7                               ; ASD voltage check: largest change since the start
+        cmpa    >LCEA7                               ; Fuel level check: rise since the start that proves a moving sender
         bhi     L60A5
 L6090:
-        ldaa    >AsdVoltsCorrected_Previous
-        suba    >AsdVoltsCorrected
+        ldaa    >FuelLevelPrevious
+        suba    >FuelLevelCorrected
         bpl     L6099
         nega
 L6099:
-        cmpa    >LCEA6                               ; ASD voltage check: largest change between two readings
+        cmpa    >LCEA6                               ; Fuel level check: change between two readings that proves a moving sender
         bhi     L60A5
-        ldaa    <AsdVoltsFiltered
-        cmpa    >LCEA4                               ; ASD output voltage: normal below
+        ldaa    <FuelLevelFiltered
+        cmpa    >LCEA4                               ; Fuel level: enough fuel again below
         bcc     L60A8
 L60A5:
-        clr     >VssPulsesWithHighAsdVolts
+        clr     >LowFuelDistance
 L60A8:
-        ldaa    <VssPulsesWithHighAsdVolts
-        cmpa    >LCEA5                               ; ASD voltage check: speed sensor pulses with a high value before the fault
+        ldaa    <LowFuelDistance
+        cmpa    >LCEA5                               ; Fuel level check: distance with a nearly empty tank and no change before the fault, x
         bcs     L60D1
         ldaa    >SystemStatusFlags
         bita    #$08
@@ -1683,37 +1691,37 @@ L60D9:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CheckAnalog0170Limits_SM  ($60A9)
+; CheckFuelLevelVoltsLow_SM  ($60A9)
 ;
-; ASD output voltage too low for the battery voltage (tables LCEAA, LCEB8): reports $D98B.
-; [reviewed]
+; Fuel level sensor voltage too low for the battery voltage (tables LCEAA, LCEB8): code 42,
+; descriptor $D98B. [reviewed]
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-CheckAnalog0170Limits_SM:
-        brset   <IPL2,#$40,L6121                     ; fault flag: ASD output voltage low
+CheckFuelLevelVoltsLow_SM:
+        brset   <IPL2,#$40,L6121                     ; fault flag: fuel level sensor voltage low
         brset   <BitFlags71,#$80,L6121               ; engine not running (stopped or cranking)
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L60F8
         ldaa    <BatteryVolts
-        ldx     #TABLEceb0                           ; ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear
+        ldx     #TABLEceb0                           ; Fuel level sensor: lowest valid reading over battery voltage, CONFIG2 bit 5 clear
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        cmpa    >AsdOutputVolts
+        cmpa    >FuelLevelVolts
         bcs     L6121
         bra     L6105
 
 L60F8:
         ldaa    <BatteryVolts
-        ldx     #TABLEcebe                           ; ASD output voltage: lowest valid value, CONFIG2 bit 5 set
+        ldx     #TABLEcebe                           ; Fuel level sensor: lowest valid reading, CONFIG2 bit 5 set
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        cmpa    >AsdOutputVolts
+        cmpa    >FuelLevelVolts
         bcs     L6121
 L6105:
         ldy     #ErrBytes_CODE_D98B
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L6121
-        bset    <IPL2,#$40                           ; fault flag: ASD output voltage low
+        bset    <IPL2,#$40                           ; fault flag: fuel level sensor voltage low
         ldaa    >SystemStatusFlags
         oraa    #$08
         staa    >SystemStatusFlags
@@ -1725,37 +1733,37 @@ L6121:
 
 
 ;---------------------------------------------------------------------------------------------------
-; CheckAnalog0170Limits2_SM  ($60F1)
+; CheckFuelLevelVoltsHigh_SM  ($60F1)
 ;
-; ASD output voltage too high for the battery voltage (tables LCEB1, LCEBF): reports $D993.
-; [reviewed]
+; Fuel level sensor voltage too high for the battery voltage (tables LCEB1, LCEBF): code 42,
+; descriptor $D993. [reviewed]
 ;
 ; Called from: TempSensorSubLoop_F
 ;---------------------------------------------------------------------------------------------------
-CheckAnalog0170Limits2_SM:
-        brset   <IPL2,#$20,L6161                     ; fault flag: ASD output voltage high
+CheckFuelLevelVoltsHigh_SM:
+        brset   <IPL2,#$20,L6161                     ; fault flag: fuel level sensor voltage high
         brset   <BitFlags71,#$80,L6161               ; engine not running (stopped or cranking)
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
         bita    #$20
         bne     L6140
         ldaa    <BatteryVolts
-        ldx     #TABLEceb7                           ; ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear
+        ldx     #TABLEceb7                           ; Fuel level sensor: highest valid reading over battery voltage, CONFIG2 bit 5 clear
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        cmpa    >AsdOutputVolts
+        cmpa    >FuelLevelVolts
         bhi     L6161
         bra     L614D
 
 L6140:
         ldaa    <BatteryVolts
-        ldx     #TABLEcec5                           ; ASD output voltage: highest valid value, CONFIG2 bit 5 set
+        ldx     #TABLEcec5                           ; Fuel level sensor: highest valid reading, CONFIG2 bit 5 set
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        cmpa    >AsdOutputVolts
+        cmpa    >FuelLevelVolts
         bhi     L6161
 L614D:
         ldy     #ErrBytes_CODE_D993
         jsr     >ThrowNonCriticalError               ; Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has mature
         bcc     L6161
-        bset    <IPL2,#$20                           ; fault flag: ASD output voltage high
+        bset    <IPL2,#$20                           ; fault flag: fuel level sensor voltage high
         ldaa    >SystemStatusFlags
         anda    #$DF
         staa    >SystemStatusFlags

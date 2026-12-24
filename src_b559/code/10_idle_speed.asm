@@ -2731,16 +2731,21 @@ L4289:
 ;---------------------------------------------------------------------------------------------------
 ; MonitorCatalyst  ($428A)
 ;
-; OBD-II monitor. Catalyst efficiency (P0422). Needs coolant LCB61 and an estimated warm catalyst
-; (CatWarmupEstimate builds up with driving above LCB6E, hysteresis LCB71/LCB73 in IPL1 bit 1),
-; MAP and RPM inside the LCB64/LCB68 windows, closed loop. Forces OutputDriverBits bit 5
-; (secondary air output off), settles for LCB6C, measures for LCB74 and compares the result with
-; LCB76[fail count]. Fail counts in CatFailCounts, passing trips for MIL healing in CatPassTrips
-; (LCB7C). [reviewed - data flow]
+; OBD-II monitor, catalyst (P0422): compares the switches of the downstream sensor with those of
+; the upstream one. [reviewed]
 ;
-; Status byte ObdMonStatus_Catalyst: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
-; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
-; would run it, and nothing calls the scheduler in this code base.
+; Conditions: coolant once above LCB61; CatWarmupEstimate above LCB71 (released below LCB73): it
+; rises by LCB70 every 2.75 s with open throttle above LCB6E, else falls by LCB72, limit LCB6F; no
+; conflicting monitor; MAP and rpm in the window LCB64, once started LCB68; closed loop. From
+; failure LCB83 on it uses O2 ramps of its own (LCB86, LCB8A). The secondary air output is set,
+; wait LCB6C, count for LCB74.
+;
+; ratio = downstream / upstream switches x 256. Above LCB76[number of failures, at most 2]: failed
+; measurement; LE01E of these in a row make a failed test, LCB82 failed tests the fault. Below:
+; passed; while the lamp is on for this fault, the ratio must also be below LCB7C[CatPassTrips],
+; otherwise it is measured again. Status byte $0111: bit 7 enabled, 6 completed on this trip, 5
+; confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called
+; only by ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 ;---------------------------------------------------------------------------------------------------
 MonitorCatalyst:
         ldy     #$0111

@@ -98,7 +98,7 @@ The `Trap_*` stubs record a cause in `TrapCause` and use a separate recovery pat
 ## Main loop and scheduler
 
 `MainProgramLoop` is meant to run once every **$1500 ticks = 10.75 ms**. If a pass takes longer the next one starts at once, and that is
-the normal case: 11.5 ms (B4CC) or 12 to 14 ms (other bases) at idle and 35 to 47 ms at 6000 rpm in the simulator
+the normal case: 11.5 ms (B4CC) or 14 ms (other bases) at idle and 35 or 44 ms at 6000 rpm in the simulator
 ([processor load](stock_findings.md#2-processor-load)). That is the "x 11 ms" unit that
 appears in many calibration constants.
 

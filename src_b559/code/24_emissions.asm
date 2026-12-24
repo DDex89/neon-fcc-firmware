@@ -848,14 +848,19 @@ LA115:
 ;---------------------------------------------------------------------------------------------------
 ; MonitorEvapPurgeFlow  ($A189)
 ;
-; OBD-II monitor. EVAP purge flow (P0441). At idle in adaptive cell LCD39 with stable battery
-; volts and AIS loads, stores the O2 trim, RPM and AIS position, then ramps the purge duty
-; (EvapPurgeDuty, LCD31 per step). Passes when the AIS position (LCD32), O2 trim (LCD33) or RPM
-; (LCD34) moves enough; fails when the duty reaches LCD35 without a change. [reviewed - data flow]
+; OBD-II monitor, purge flow (P0441): opens the purge valve at idle and looks for a reaction.
+; [reviewed]
 ;
-; Status byte ObdMonStatus_EvapPurge: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
-; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
-; would run it, and nothing calls the scheduler in this code base.
+; A cylinder trim above its limit (CylTrimFlags bits 3-5) ends the test as passed. Otherwise at
+; idle in cell LCD39, after both trim phases of this cell (purge off, purge on), without power
+; steering, no return to high idle: alternator duty within LCD41 and battery within LCD40 of the
+; start, no load step pending. After LCD3A and a mean value of trim and speed over LCD30 (both x
+; 2.75 s, filter LCD2F) the duty EvapPurgeDuty rises by LCD31 every 4th pass. **Passed** when the
+; idle valve has closed by more than LCD32 steps, or the trim fell by more than LCD33, or the
+; speed by more than LCD34. **Failed** when the duty reaches LCD35; LCD49 of these (EvapFailCount)
+; make a failed test. Status byte $0116: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4
+; pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+; ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 ;---------------------------------------------------------------------------------------------------
 MonitorEvapPurgeFlow:
         ldx     #$0116
@@ -878,7 +883,7 @@ LA136:
 
 LA139:
         brclr   <BitFlags37,#$04,LA136               ; cylinder trim phase finished in the idle cell
-        brclr   <CylTrim_Flags_1,#$04,LA136
+        brclr   <CylTrim_Flags_1,#$04,LA136          ; cylinder 2 cell: phase with purge off finished
         ldaa    <PointerIntoAdaptiveMemory
         cmpa    >LCD39                               ; Purge monitor: adaptive cell in which it runs (idle, park or neutral)
         bne     LA136
@@ -1140,14 +1145,18 @@ FuelSysHealLimit:
 ;---------------------------------------------------------------------------------------------------
 ; MonitorFuelSystemRich  ($A3A8)
 ;
-; OBD-II monitor. Fuel system rich (P0172). Combined trim (short-term / 2 + adaptive / 2) against
-; TABLEcd00(coolant) with hysteresis LCD29; rich for LCD2A passes sets the suspected bit, then the
-; per-cylinder trims are checked against CylTrimTable3. Healing under similar conditions (record
-; $012D) after FuelSysHealLimit ($1D at $A3A7) counts. [reviewed - data flow]
+; OBD-II monitor, fuel system too rich (P0172). [reviewed]
 ;
-; Status byte ObdMonStatus_FuelRich: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
-; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
-; would run it, and nothing calls the scheduler in this code base.
+; FuelSysTrimSum = (1 + short-term trim / 512) x (1 + long-term trim / 512). Below 2 x
+; LCCFA(coolant) counts as rich, once counted with the hysteresis LCD29. After LCD2A passes the
+; short-term trim is set to 0 and the test phase starts (status bit 2): the sum of the short-term
+; trim and the largest of cell and cylinder trims is compared with LCD09(coolant). LCD2C passes
+; below it: failed; otherwise the phase ends after LCD2B without a result. This separates a rich
+; mixture from purge vapour. Each result is followed by the pause LCD2D. Healing: with a stored
+; failure, $1D passes under similar conditions (rpm, MAP, warm-up as in record $012D) count one
+; good trip. Status byte $0117: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending
+; from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+; ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 ;---------------------------------------------------------------------------------------------------
 MonitorFuelSystemRich:
         ldab    >ObdMonStatus_FuelRich
@@ -1431,12 +1440,13 @@ LA55E:
 ;---------------------------------------------------------------------------------------------------
 ; MonitorFuelSystemLean  ($A5D0)
 ;
-; OBD-II monitor. Fuel system lean (P0171). As the rich monitor with TABLEcd1e, hysteresis LCD27
-; and LCD28 passes. [reviewed - data flow]
+; OBD-II monitor, fuel system too lean (P0171). [reviewed]
 ;
-; Status byte ObdMonStatus_FuelLean: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
-; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
-; would run it, and nothing calls the scheduler in this code base.
+; FuelSysTrimSum as in the rich monitor; above 2 x LCD18(coolant) counts as lean, once counted
+; with the hysteresis LCD27. LCD28 passes: failed, no second phase. Never sets "passed" except by
+; healing under similar conditions. Status byte $0118: bit 7 enabled, 6 completed on this trip, 5
+; confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called
+; only by ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 ;---------------------------------------------------------------------------------------------------
 MonitorFuelSystemLean:
         ldaa    >ObdMonStatus_FuelLean

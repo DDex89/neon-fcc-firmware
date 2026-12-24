@@ -153,7 +153,7 @@ Calls ResetCOPTimer, IncrementDeltaRPMCounter_SM, LookupValueFor0476_SM, CheckCa
 ## 93C1 SubLoopC
 Sub-loop C of the round-robin scheduler, requested every 86 ms (at most one sub-loop per main-loop pass). [reviewed]
 
-Calls ResetCOPTimer, CalculateMaxRPMxMaxMAPFraction_MM, CheckHighAsdVoltsCondition_SM, coolant and charge temperature A/D and limp-in, Set_ErrorBits_16_MM, IncrementOrClearDiagFaultCounter_SM, and CheckTcmMessages_MM when CONFIG2 bit 5 is set (B559, B4F3, B4C2 add the MAP and knock signal checks).
+Calls ResetCOPTimer, CalculateMaxRPMxMaxMAPFraction_MM, TrackLowFuelLevel_SM, coolant and charge temperature A/D and limp-in, Set_ErrorBits_16_MM, IncrementOrClearDiagFaultCounter_SM, and CheckTcmMessages_MM when CONFIG2 bit 5 is set (B559, B4F3, B4C2 add the MAP and knock signal checks).
 
 ## 93E4 SubLoopD
 Sub-loop D of the round-robin scheduler, requested every 172 ms (at most one sub-loop per main-loop pass). [reviewed]
@@ -173,7 +173,7 @@ Calls ResetCOPTimer, the coolant, charge and ambient temperature filters and che
 ## 9429 SubLoopG
 Sub-loop G of the round-robin scheduler, requested every 1.38 s (at most one sub-loop per main-loop pass). [reviewed]
 
-Calls ResetCOPTimer, the purge on/off logic at $B290, two counters and the ASD voltage processing FilterAsdVolts_SM.
+Calls ResetCOPTimer, the purge on/off logic at $B290, two counters and the fuel level processing FilterFuelLevel_SM.
 
 ## 9439 SubLoopH
 Sub-loop H of the round-robin scheduler, requested every 2.75 s (at most one sub-loop per main-loop pass). [reviewed]
@@ -725,54 +725,90 @@ counter (short-term trim), ValueFromAdaptiveMemory (long-term trim), $0219, Engi
 VehicleSpeed_HB. The priority is kept in FreezeFrame_Priority. EraseErorrCodes clears the frame.
 
 ## 9449 MonitorO2HeaterUp
-OBD-II monitor. Upstream O2 heater (P0135). The test itself runs after key-off in KeyOffO2HeaterTest; this routine only disables the monitor (status bit 7) while related faults are stored and the MIL is on. [reviewed - data flow]
+OBD-II monitor, upstream O2 heater (P0135): only switches the monitor off. [reviewed]
 
-Status byte ObdMonStatus_O2HeaterUp: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+While the check-engine lamp is on ($011A bit 7) and one of the faults $0142.6, $013B.6 or $013A.0 is stored, the enable bit of ObdMonStatus_O2HeaterUp is cleared. The test itself is
+KeyOffO2HeaterTest. Status byte $0113: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## 945E MonitorO2HeaterDown
-OBD-II monitor. Downstream O2 heater (P0141). As MonitorO2HeaterUp, for the downstream sensor. [reviewed - data flow]
+OBD-II monitor, downstream O2 heater (P0141): only switches the monitor off. [reviewed]
 
-Status byte ObdMonStatus_O2HeaterDown: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+As MonitorO2HeaterUp, faults $0141.0 and $0143.6. Status byte $0114: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## 9881 MonitorO2Response
-OBD-II monitor. Upstream O2 response (P0133). Enabled after a time at speed (LCCAD/LCCAE), engine time LCCAB, coolant LCCAC, in adaptive cell LCCB4, closed loop, steady state, RPM inside LCCB2-LCCB1 and the cell's trim inside LCCB0-LCCAF. Counts O2 voltage steps larger than LCCC1 and lean/rich switches; passes on LCCC2 steps or LCCC4 switches, fails when LCCC5 elapses first. Sample rate mask O2RespRateMask ($3F at $9880). [reviewed - data flow]
+OBD-II monitor, upstream O2 response (P0133): counts how lively the sensor is while the car idles in gear. [reviewed]
 
-Status byte ObdMonStatus_O2Response: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+Conditions, in this order: gear engaged (automatic); once per trip a speed of LCCAD for LCCAE samples; adaptive cell LCCB4 and not decelerating; wait O2RespSpeedTimer; run time LCCAB, coolant
+LCCAC; no conflicting monitor; idle-up unchanged, otherwise wait LCCB3; long-term trim of the cell between LCCB0 and LCCAF; A/C clutch unchanged, otherwise wait LCCC9; no A/C request
+(LCCA9 bit 7 drops this); closed loop; purge off; rpm LCCB2 to LCCB1. If one is lost the block is thrown away and the trim put back (LCCC6-LCCC8).
+
+Every 64th pass: a voltage change of LCCC1 or more since the last pass counts as a step, a change of side as a switch. Only full blocks of LCCC0 samples count. **Passed** with LCCC2 steps or LCCC4
+switches in all, if at least $1E samples ran and the voltage once exceeded LCCAA. **Failed** when LCCC5 is reached first, or when LCCAA was never exceeded. The test uses its own switching points
+and ramps (LCCB6-LCCBF). Results for service $05: ObdO2Test1Result, ObdO2Test2Result (time / 4). Status byte $010E: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## 2F58 MonitorSecondaryAir
-OBD-II monitor. Secondary air (P0411). State machine (SecAirTestState, table POINTER2f3a); runs only with CONFIG2 bit 7 clear. Drives OutputDriverBits bit 5, the secondary air output. The descriptor is disabled in both Neon images. [reviewed - data flow]
+OBD-II monitor, secondary air (P0411): state machine SecAirTestState, table at $2F3A. [reviewed]
 
-Status byte ObdMonStatus_SecondaryAir: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+Off with CONFIG2 bit 7, which 16 images set, or without LCCF0 bit 0, which is clear in all 17: the test never runs and its constants are 0. After the start (states 0-5): while the pump runs the downstream
+sensor must stay lean (at most LCCD3) for LCCDD, and after the pump has stopped it must rise above LCCD3 within the same time: passed. Otherwise the second test in closed loop (states 6-14): the short-term
+trim is held at its value minus LCCDF until the downstream sensor stays rich (above LCCD2) for LCCDB; if it does not, steps with the O2 ramps LCCE0 / LCCE4, at most LCCEF. Then the pump output is switched on, and the
+sensor must fall below LCCD3 within LCCD9: passed. LCCF2 failed tries make a failed test, LCCF3 of these the fault. The loss of a condition (SecAirTest_CheckConditions: closed loop, slow, warm, no gear, pump
+off, catalyst warm) goes back to state 6. Status byte $0112: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## A118 MonitorEvapPurgeFlow
-OBD-II monitor. EVAP purge flow (P0441). At idle in adaptive cell LCD39 with stable battery volts and AIS loads, stores the O2 trim, RPM and AIS position, then ramps the purge duty (EvapPurgeDuty, LCD31 per step). Passes when the AIS position (LCD32), O2 trim (LCD33) or RPM (LCD34) moves enough; fails when the duty reaches LCD35 without a change. [reviewed - data flow]
+OBD-II monitor, purge flow (P0441): opens the purge valve at idle and looks for a reaction. [reviewed]
 
-Status byte ObdMonStatus_EvapPurge: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+A cylinder trim above its limit (CylTrimFlags bits 3-5) ends the test as passed. Otherwise at idle in cell LCD39, after both trim phases of this cell (purge off, purge on), without power steering, no return to high
+idle: alternator duty within LCD41 and battery within LCD40 of the start, no load step pending. After LCD3A and a mean value of trim and speed over LCD30 (both x 2.75 s, filter LCD2F) the duty EvapPurgeDuty rises by LCD31 every 4th pass.
+**Passed** when the idle valve has closed by more than LCD32 steps, or the trim fell by more than LCD33, or the speed by more than LCD34. **Failed** when the duty reaches LCD35; LCD49 of these (EvapFailCount)
+make a failed test. Status byte $0116: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## 428A MonitorCatalyst
-OBD-II monitor. Catalyst efficiency (P0422). Needs coolant LCB61 and an estimated warm catalyst (CatWarmupEstimate builds up with driving above LCB6E, hysteresis LCB71/LCB73 in IPL1 bit 1), MAP and RPM inside the LCB64/LCB68 windows, closed loop. Forces OutputDriverBits bit 5 (secondary air output off), settles for LCB6C, measures for LCB74 and compares the result with LCB76[fail count]. Fail counts in CatFailCounts, passing trips for MIL healing in CatPassTrips (LCB7C). [reviewed - data flow]
+OBD-II monitor, catalyst (P0422): compares the switches of the downstream sensor with those of the upstream one. [reviewed]
 
-Status byte ObdMonStatus_Catalyst: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+Conditions: coolant once above LCB61; CatWarmupEstimate above LCB71 (released below LCB73): it rises by LCB70 every 2.75 s with open throttle above LCB6E, else falls by LCB72, limit LCB6F; no conflicting
+monitor; MAP and rpm in the window LCB64, once started LCB68; closed loop. From failure LCB83 on it uses O2 ramps of its own (LCB86, LCB8A). The secondary air output is set, wait LCB6C, count for LCB74.
+
+ratio = downstream / upstream switches x 256. Above LCB76[number of failures, at most 2]: failed measurement; LE01E of these in a row make a failed test, LCB82 failed tests the fault. Below: passed; while the lamp is
+on for this fault, the ratio must also be below LCB7C[CatPassTrips], otherwise it is measured again. Status byte $0111: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## 6A22 MonitorEgrFlow
-OBD-II monitor. EGR flow (P0401). Needs engine time LCB44, coolant LCB5E, speed above LCB5F/LCB60, closed loop, steady state, vacuum EgrMonVacuumMin and MAP / TPS / RPM windows (first phase $CB46-$CB4B, EGR18 / EGR9 / EGR15; second phase $CB50-$CB55, EGR16 / EGR19A / EGR17A, each a low/high pair checked by EGR_CheckHiLoLimits). Averages the O2 feedback count with EGR in its normal state (EGR_Temp_1) and with EGR switched (EGR_Temp_2), weighted by EgrMonFilterWeight; passes when the difference falls inside EgrMonResultMin/EgrMonResultMax after EgrMonSampleCount2 samples, fault after EgrMonFaultCount fails. Several MP Tune long names in this block do not fit the code; the names here follow the code and the tables keep the MP Tune long name in their description. DRB override target 4 suspends it. [reviewed - data flow]
+OBD-II monitor, EGR flow (P0401): switches EGR off while driving and looks at the short-term trim. [reviewed]
 
-Status byte ObdMonStatus_Egr: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+Conditions: run time LCB44, coolant LCB5E, speed LCB5F (once started LCB60), closed loop, no conflicting monitor, EGR not switched by its own control ($DD bit 4), vacuum LCB45, no DRB test of the solenoid.
+Phase 1, EGR on: MAP, throttle and rpm in LCB46-LCB4B, trim below LCB4E, LCB4C samples, mean value EGR_Temp_1 (filter LCB4F). Phase 2, status bit 2 makes ExhGasRecirc_MM close the valve: windows LCB50-LCB55, mean
+value EGR_Temp_2. With flow the mixture gets leaner without the gas, so the trim rises. **Passed** when the difference lies between LCB59 and LCB5A at sample LCB56, otherwise a failed try; LCB5B tries
+make a failed test. Leaving a window (EGR_CheckHiLoLimits drops the return address) starts from the beginning. Status byte $0115: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## A337 MonitorFuelSystemRich
-OBD-II monitor. Fuel system rich (P0172). Combined trim (short-term / 2 + adaptive / 2) against TABLEcd00(coolant) with hysteresis LCD29; rich for LCD2A passes sets the suspected bit, then the per-cylinder trims are checked against CylTrimTable3. Healing under similar conditions (record $012D) after FuelSysHealLimit ($1D at $A336) counts. [reviewed - data flow]
+OBD-II monitor, fuel system too rich (P0172). [reviewed]
 
-Status byte ObdMonStatus_FuelRich: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+FuelSysTrimSum = (1 + short-term trim / 512) x (1 + long-term trim / 512). Below 2 x LCCFA(coolant) counts as rich, once counted with the hysteresis LCD29. After LCD2A passes the short-term trim is set to 0 and the
+test phase starts (status bit 2): the sum of the short-term trim and the largest of cell and cylinder trims is compared with LCD09(coolant). LCD2C passes below it: failed; otherwise the phase ends after LCD2B without a result. This separates a rich
+mixture from purge vapour. Each result is followed by the pause LCD2D. Healing: with a stored failure, $1D passes under similar conditions (rpm, MAP, warm-up as in record $012D) count one good trip. Status byte $0117: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## A55F MonitorFuelSystemLean
-OBD-II monitor. Fuel system lean (P0171). As the rich monitor with TABLEcd1e, hysteresis LCD27 and LCD28 passes. [reviewed - data flow]
+OBD-II monitor, fuel system too lean (P0171). [reviewed]
 
-Status byte ObdMonStatus_FuelLean: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+FuelSysTrimSum as in the rich monitor; above 2 x LCD18(coolant) counts as lean, once counted with the hysteresis LCD27. LCD28 passes: failed, no second phase. Never sets "passed" except by healing under similar
+conditions. Status byte $0118: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## AE3F MonitorMisfire
-OBD-II monitor. Misfire (P0300-P0304). Evaluates blocks of 100 crank events counted by the crank-synchronous code (MisfireEventCount, MisfireCount100): more than LCBD2 misfires in 100 events is catalyst damaging (ObdStatusFlags bit 4, MIL blink), more than LCBD3 in 500 events is an emission failure. Cylinders in the high nibbles of MisfireCylBits / MisfireCylConfirmed. Not run during a cold start (StartCoolantTemp below LCBE0, until coolant rises LCBDF). [reviewed - data flow]
+OBD-II monitor, misfire (P0300-P0304): evaluates the blocks of 100 crank events that the crank interrupt counts. [reviewed]
 
-Status byte ObdMonStatus_Misfire: bit 7 enabled, 6 completed this trip, 3 failed, 2 test running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler would run it, and nothing calls the scheduler in this code base.
+More than LCBD2 misfires in 100 events damages the catalyst: status bits 6, 3 and 0, ObdStatusFlags bit 4 (lamp blinks), report at once. More than LCBD3 in 5 blocks raises the emissions: bits 6 and 3, bit 0 only if
+the monitor was pending. The cylinders are kept in the high nibbles of MisfireCylBits / MisfireCylConfirmed. A cold start below LCBE0 blocks the counting until the coolant has risen by LCBDF. Healing: with a stored
+failure ($012B bit 7) the blocks under similar conditions are counted separately; 5 clean blocks count one good trip in MisfireCondCount, up to $7F. Status byte $0119: bit 7 enabled, 6 completed on this trip, 5 confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called only by
+ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 
 ## E9C5 ObdMonitorScheduler
 Runs the ten OBD-II monitors from the table at $E939. Called from MainSubLoop in B559, B4F3 and B4C2; not called in B4CC. [reviewed]
@@ -941,10 +977,15 @@ CheckTcmMessages_MM counts TcmMessageTimeout up; at $75 it reports code 66 (no C
 Received CCD message with ID low nibble 8: stores data byte 1 in TcmGearByte. [reviewed]
 
 ## 4629 CCD_HandleAlarm
-Vehicle theft alarm logic over CCD, kept in EEPROM4 bits 0-1. [reviewed - data flow]
+Theft alarm over CCD: allows or blocks the fuel. Not run with CONFIG bit 2, which is set in all 17 images. [reviewed]
 
-Runs only when the alarm is not disabled by CONFIG bit 2. Counts in CCDFlags6 and arms or disarms
-using the messages handled by CcdRx1_TheftAlarm.
+EEPROM4 ($B612): bit 0 = alarm still being learned, bit 1 = messages were missing, bits 2-6 = number of starts with a message. CCDFlags5: bit 6 message received, 7 fuel allowed, 4 decided for this start, 5 fuel blocked.
+CCDFlags6: time without a message, 43 ms per count.
+
+- A message allows the fuel, removes a block and clears EEPROM bit 1. If none comes for 4.9 s ($71) while the fuel is allowed, bit 1 is set.
+- First decision with the engine running. Bit 0 set (new controller): never blocks; every start with a message counts, on the 19th bit 0 is cleared and the controller expects the alarm from then on.
+  Bit 0 clear and bit 1 set: allowed. Both clear: only with a message.
+- Decided and not allowed: after 1.9 s ($2D) without a message the fuel is blocked.
 
 ## 476E CCD_EngineRPM
 CCD message $E4: EngineRpm_HB, MapValue. [reviewed]
@@ -1071,14 +1112,15 @@ SetAllGrtrThanXPlus3. Used by ObdMonitorScheduler for the three per-monitor cond
 by ObdEvalBitFlags69. Original name CalculateSomething.
 
 ## EABA ObdProcessMonitorResult
-Two-trip handling of a finished monitor (record at Y). [reviewed - data flow]
+Two-trip handling of a finished monitor. Y = record (status address at +2, options at +4, fault descriptor at +6). [reviewed]
 
-Status bit 3 = failed this trip. First failure: sets status bit 4 (pending) and captures a freeze
-frame with priority 1 (2 for the misfire / fuel system records). A failure while pending (or a
-one-trip monitor, mask bit 6): sets ObdStatusFlags bit 7 (MIL), status bit 5 (confirmed),
-clears WarmupCycleCount, stores LastEmissionFault, captures a freeze frame with priority 3 (4)
-and calls ThrowNonCriticalError with the record's descriptor. A pass goes to ObdCountGoodTrip (pass /
-healing).
+Failed (status bit 3): the good trips are cleared if the fault is already confirmed with the lamp on. First failure: status bit 4 (pending) and a freeze frame of priority 1 (2 for the records with option bit 7: misfire, fuel
+system). Second failure in a row, or option bit 6 (one trip) with status bit 0: unless a monitor of higher priority is pending, lamp on (ObdStatusFlags bit 7), WarmupCycleCount = 0, status bit 5 instead of 4 and 0, freeze frame of
+priority 3 (4), LastEmissionFault, and ThrowNonCriticalError. For a misfire ObdMisfireSelectCode picks the code of the cylinder.
+
+Passed: ObdCountGoodTrip; bit 4 is cleared, for misfire and fuel system only after a good trip under similar conditions or 80 good trips (after 3 the record itself is released). Then the freeze frame of this
+unconfirmed fault should be erased, but the compare at $EC09 takes the high byte of the descriptor address ($D8) instead of the fault number, so EraseErorrCodes is never reached. In both cases status
+bits 6 and 3 are cleared.
 
 ## ED24 ObdMisfireMilLogic
 Flashing of the MIL for a misfire that damages the catalyst, and switching the MIL off after good trips. [reviewed]
@@ -1095,11 +1137,13 @@ Counts an OBD-II warm-up cycle once per trip: coolant at least $C7 and at least 
 After 40 warm-up cycles without the MIL, erases the codes, the confirmed bits of all monitors, the fault list $001B-$0022 and the bitmap $0135-$0148. Runs only with the engine stopped. [reviewed]
 
 ## EED3 ObdTripEndLogic
-End-of-trip logic: once the engine has run long enough ($2C) and the O2 response and secondary air monitors are no longer enabled, marks the trip complete (ObdStatusFlags bit 6). [reviewed - data flow]
+End of a trip, once per start. [reviewed]
 
-Then re-reports the last emission fault where needed, clears pending flags of the misfire and
-fuel system monitors after ObdGoodTripCount >= $50 and erases a freeze frame that belongs to a
-healed misfire or fuel system fault.
+When the engine has run for $2C (2 minutes) and the monitors for O2 response and secondary air are finished (enable bit clear): ObdStatusFlags bit 6. If no good trip was counted yet and the last emission fault has no monitor of
+its own (descriptor flag bit 3 clear, or misfire / fuel system without a stored failure), a good trip is counted for it. From 80 good trips on, the pending bits and the stored conditions of misfire, rich and lean are
+cleared, and a freeze frame of these faults with a priority below 3 is erased.
+
+In the block for "lean" the last branch goes back to its own beginning ($EF70) instead of to the end. Without effect, because the bit that was tested has just been cleared.
 
 ## EE14 ObdUpdateReadiness
 Maintains ObdMonitorsComplete ($0100) in J1979 PID $01 byte D order: a bit is cleared when its monitor has completed. [reviewed]
@@ -1124,14 +1168,19 @@ Bit 3 most likely switches a load onto the sensor lines; a hot sensor has a low 
 resistance and moves less under load.
 
 ## 947B KeyOffO2HeaterTest
-After-key-off sequence, including the O2 heater test. [reviewed - data flow]
+Sequence after key-off: holds the power and tests the O2 heaters by letting the sensors cool and heating them again. [reviewed]
 
-Holds the controller powered (OutputBits2 bit 0, confirmed by LinkInputWordHi bit 0), turns the
-ASD relay on (it powers the O2 heaters), waits LCC97, samples the sensors (O2LoadTestSample), waits
-up to LCC99 and samples again. A heater passes when the reading rose by at least LCCA0
-(upstream) / LCCA1 (downstream); the result goes to the status bytes $0113/$0114. Called from
-GetControlFeedback_DetermineIfShutdownRequired_MM, so this test does run at every key-off when the
-heater monitors are enabled, but only the dormant scheduler would turn its result into a code.
+Runs when at least one of the monitors $0113 / $0114 is enabled, the battery has LCC95 and the engine ran for LCC96. A cold O2 sensor has a high resistance, so under a load it is
+the measured voltage that shows the temperature: the value of a cold sensor is higher.
+
+1. Injector and coil outputs off, power hold on (OutputBits2 bit 0, answered by LinkInputWordHi bit 0, at most 15 tries), ASD relay off: heaters without current.
+2. After LCC97: start value = reading under load (O2LoadTestSample) of both sensors. A start value above LCC9E / LCC9F ends the test.
+3. Cooling, a sample every 1.6 s: a rise of LCCA0 / LCCA1 marks a sensor as cooled. When one has cooled and the other reads above LCCA8, the other is left out. Limit LCC9B.
+4. ASD relay on, the heaters work. LCC9D samples; a sensor passes when its reading fell in LCCA6 / LCCA7 samples or by LCCA4 / LCCA5 in all.
+5. Passed: status bit 6. Not passed: bits 6 and 3, and bit 0 if the monitor was pending.
+
+Ends at once when the key is switched on or after LCC99. Called from GetControlFeedback_DetermineIfShutdownRequired_MM, so it runs in every code base when the monitors are enabled;
+in B4CC nothing turns the result into a code.
 
 ## 5D87 CheckIfCheckEngineLightShouldBeOn_A_MM
 Charge-warning lamp control when CONFIG2 bit 5 is clear (OutputBits2 bit 4). [reviewed]
@@ -1153,7 +1202,7 @@ Emission maintenance reminder (EMR): keeps a mileage record in the internal EEPR
 
 Works through the EEPROM words from EEPROM1 up to EEPROM3 (with $5AA5 as a validity mark), finds the
 newest record, writes the next one through DRBOffsetStored_HB/LB and sets fault code 62 when no valid
-record is found. It compares the record with $1C9C, $2757 and $3938, probably the reminder points. Not called in B4CC; B559
+record is found. One record = 65536 pulses of the speed sensor = 8.192 miles. The reminder points $1C9C, $2757 and $3938 are 60,000, 82,500 and 120,000 miles. Not called in B4CC; B559
 calls it from MainSubLoop.
 
 ## 5F02 VerifyOperationOfAmbientTempSensor_MM
@@ -1230,12 +1279,12 @@ While the engine is not running it loads the AM timer from AMTPSW(coolant) and t
 timer CLTIME from coolant temperature, clears BitFlags65 bit 5 and sets FuelSystemStatus to 1 (open
 loop).
 
-## 7242 FilterAsdVolts_SM
-ASD supply voltage processing. [reviewed]
+## 7242 FilterFuelLevel_SM
+Fuel level: conversion, correction for the battery voltage, filter. [reviewed]
 
-Converts AsdOutputVolts and BatteryVolts through TABLEce82 and TABLEce95, combines them and filters
-the result into AsdVoltsFiltered with weight LCE94 (with a start-up delay AsdVoltsCheckDelay). Sets
-SystemStatusFlags bit 5 above LCEA3 and clears it below LCEA4. Runs in SubLoopG.
+FuelLevelVolts goes through LCE7C (5 x (reading - 128)), the correction LCE8F(BatteryVolts) is added, because the sender is fed from the battery voltage, and the sum is filtered with the
+weight LCEA2 into FuelLevelFiltered. A high value means little fuel. Above LCEA3 SystemStatusFlags bit 5 is set, below LCEA4 it is cleared: at 14.1 V these are 3.14 V and 3.11 V. The bit stands
+in the list of blocking conditions of nine of the ten OBD-II monitors, so none of them runs with a nearly empty tank. Runs in SubLoopG, after the delay FuelLevelCheckDelay.
 
 ## 784D DealWithSpecialIdle_SetBasicTiming_MM
 Open-loop enrichment for the DRB set-up modes at closed throttle. [reviewed]
@@ -1278,10 +1327,9 @@ selection is the downstream O2 sensor), ADR3/ADR4 to LastTpsVolts (AN6 TPS, AN7 
 ladder).
 
 ## E27C A2DAndStoreAmbientTempVolts_SM
-A/D of multiplexer input 10: the ASD output voltage. [reviewed]
+A/D of multiplexer input 10: the fuel level sensor and a temperature input. [reviewed]
 
-Despite the original name it stores ADR1 (AN4 with selection 10, the ASD output voltage) in
-AsdOutputVolts and ADR2 in the byte after it.
+Stores ADR1 (AN4 with selection 10, the fuel level) in FuelLevelVolts and ADR2 (AN5, the temperature input of code 44) in the byte after it.
 
 ## E29C CheckAndFilterAmbientTempSensor_SM
 A/D of multiplexer input 11: the ambient / battery temperature sensor. [reviewed]
@@ -2318,20 +2366,24 @@ Counts FaultClearTimer for the fault number in A. When it runs out the fault fla
 ## 5FD7 SELECT_ERROR_BIT_POSITION_ROUT
 Turns the fault number in A into a bit mask and clears that bit in the IPL1 storage byte. [reviewed]
 
-## 600E CheckHighAsdVoltsCondition_SM
-ASD voltage check: a high voltage with the engine running latches VssPulseCheck bit 2. When it
-lasted long enough it clears the pending misfire and fuel system similar-condition records.
-[reviewed]
+## 600E TrackLowFuelLevel_SM
+Remembers a nearly empty tank in LowFuelState bit 2 and takes back the check-engine lamp that was lit in that time. [reviewed]
 
-## 607B DetectHighAsdVolts_SM
-ASD voltage check: reports $D99B when the filtered value moves too much or stays above LCEA4 for
-LCEA5 speed pulses. [reviewed]
+After refuelling the car must drive LCEA8 x 65536 speed pulses (2 = 16 miles), or the engine is started again; then ObdStatusFlags bit 7 (lamp) and the stored conditions of confirmed misfire
+and fuel system faults are cleared. A fault of the sensor itself ends the watch.
 
-## 60DA CheckAnalog0170Limits_SM
-ASD output voltage too low for the battery voltage (tables LCEAA, LCEB8): reports $D98B. [reviewed]
+## 607B CheckFuelLevelNoChange_SM
+Fuel level sensor: no change over miles, code 42, descriptor $D99B. [reviewed]
 
-## 6122 CheckAnalog0170Limits2_SM
-ASD output voltage too high for the battery voltage (tables LCEB1, LCEBF): reports $D993. [reviewed]
+LowFuelDistance counts only while the tank reads nearly empty. It is cleared as soon as the reading moves: more than LCEA6 between two readings, more than LCEA7 since the start, or
+below LCEA4. At LCEA5 x 65536 speed pulses (22 = 180 miles) the fault is reported and the level is ignored from then on (SystemStatusFlags bit 3), so a stuck sender does not
+stop the OBD-II monitors for ever.
+
+## 60DA CheckFuelLevelVoltsLow_SM
+Fuel level sensor voltage too low for the battery voltage (tables LCEAA, LCEB8): code 42, descriptor $D98B. [reviewed]
+
+## 6122 CheckFuelLevelVoltsHigh_SM
+Fuel level sensor voltage too high for the battery voltage (tables LCEB1, LCEBF): code 42, descriptor $D993. [reviewed]
 
 ## 6162 CalculateMaxRPMxMaxMAPFraction_MM
 Calculated load for OBD-II: engine speed relative to REVLMT6 times MAP relative to barometric

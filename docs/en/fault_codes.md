@@ -191,9 +191,9 @@ An emission-related fault also captures a **freeze frame** at `$011E`-`$0126` (`
 | 146 | `$D973` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 13.2 |  |
 | 147 | `$D97B` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 13.3 |  |
 | 148 | `$D983` | 37 | P0740 | Torque converter clutch system | — | `03` P3 | 5 | 13.4 | `CheckErrorMaskingAndSetCodes_MM` |
-| 149 | `$D98B` | 42 |  | *ASD relay / supply* | — | `03` P3 | 5 | 13.5 | `CheckAnalog0170Limits_SM` |
-| 150 | `$D993` | 42 |  | *ASD relay / supply* | — | `03` P3 | 1 | 13.6 | `CheckAnalog0170Limits2_SM` |
-| 151 | `$D99B` | 42 |  | *ASD relay / supply* | yes | `83` P3 | 1 | 13.7 | `DetectHighAsdVolts_SM` |
+| 149 | `$D98B` | 42 |  | *Fuel level sensor voltage too low* | — | `03` P3 | 5 | 13.5 | `CheckFuelLevelVoltsLow_SM` |
+| 150 | `$D993` | 42 |  | *Fuel level sensor voltage too high* | — | `03` P3 | 1 | 13.6 | `CheckFuelLevelVoltsHigh_SM` |
+| 151 | `$D99B` | 42 |  | *Fuel level does not change over miles* | yes | `83` P3 | 1 | 13.7 | `CheckFuelLevelNoChange_SM` |
 | 152 | `$D9A3` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 12.0 |  |
 | 153 | `$D9AB` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 12.1 |  |
 | 154 | `$D9B3` | 53 |  | *Internal controller failure* | — | `00`  | 1 | 12.2 |  |

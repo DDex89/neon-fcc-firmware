@@ -626,12 +626,12 @@
    "тест вторичного воздуха со своими шагами ДК"
   ],
   "5": [
-   "fault flag: ASD output voltage high",
-   "флаг неисправности: высокое напряжение на выходе ASD"
+   "fault flag: fuel level sensor voltage high",
+   "флаг неисправности: высокое напряжение датчика уровня топлива"
   ],
   "6": [
-   "fault flag: ASD output voltage low",
-   "флаг неисправности: низкое напряжение на выходе ASD"
+   "fault flag: fuel level sensor voltage low",
+   "флаг неисправности: низкое напряжение датчика уровня топлива"
   ],
   "7": [
    "charge lamp request from a fault",
@@ -873,6 +873,18 @@
   ]
  },
  "00DA": {
+  "0": [
+   "cylinder 3 cell: phase with purge off finished",
+   "ячейка цилиндра 3: фаза без продувки закончена"
+  ],
+  "1": [
+   "cylinder 1 cell: phase with purge off finished",
+   "ячейка цилиндра 1: фаза без продувки закончена"
+  ],
+  "2": [
+   "cylinder 2 cell: phase with purge off finished",
+   "ячейка цилиндра 2: фаза без продувки закончена"
+  ],
   "5": [
    "cylinder 2 cell: trim phase next",
    "ячейка цилиндра 2: дальше фаза обучения"
@@ -1394,6 +1406,12 @@
    "условия сохранены"
   ]
  },
+ "014D": {
+  "2": [
+   "tank was nearly empty",
+   "бак был почти пуст"
+  ]
+ },
  "0187": {
   "1": [
    "lean result counted",
@@ -1538,16 +1556,16 @@
    "соленоид блокировки включался (проверка проскальзывания)"
   ],
   "3": [
-   "ASD voltage check stopped by a fault",
-   "проверка напряжения ASD остановлена ошибкой"
+   "fuel level ignored because of a fault",
+   "уровень топлива не учитывается из-за неисправности"
   ],
   "4": [
-   "RAM cold start, first ASD reading sets the reference",
-   "холодный старт ОЗУ, первое измерение ASD задаёт опору"
+   "RAM cold start, first fuel level reading sets the filter",
+   "холодный старт ОЗУ, первое чтение уровня топлива задаёт фильтр"
   ],
   "5": [
-   "ASD voltage too high",
-   "напряжение за ASD слишком высокое"
+   "tank nearly empty, OBD-II monitors stopped",
+   "бак почти пуст, мониторы OBD-II остановлены"
   ],
   "6": [
    "fuel cut by the variable rev limit",

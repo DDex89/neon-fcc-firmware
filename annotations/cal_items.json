@@ -4868,8 +4868,8 @@ null
 },
 "CCE9": {
 "unit": "trimd",
-"ru": "Тест вторичного воздуха: шаг коррекции, пока ДК после катализатора бедный",
-"en": "Secondary air test: trim step while the downstream sensor stays lean",
+"ru": "Тест вторичного воздуха: шаг уменьшения коррекции, пока ДК до катализатора показывает богатую смесь",
+"en": "Secondary air test: trim step down while the upstream sensor reads rich",
 "lim": [
 0,
 127,
@@ -5385,79 +5385,79 @@ null
 },
 "CE7C": {
 "unit": "2d",
-"ru": "Напряжение на выходе ASD: пересчёт показания",
-"en": "ASD output voltage: conversion of the reading",
-"x": "AsdOutputVolts"
+"ru": "Уровень топлива: пересчёт показания",
+"en": "Fuel level: conversion of the reading",
+"x": "FuelLevelVolts"
 },
 "CE8F": {
 "unit": "2d",
-"ru": "Напряжение на выходе ASD: поправка по напряжению батареи",
-"en": "ASD output voltage: correction over battery voltage",
+"ru": "Уровень топлива: поправка по напряжению батареи",
+"en": "Fuel level: correction over battery voltage",
 "x": "BatteryVolts",
 "interp": "signed"
 },
 "CEA2": {
 "unit": "pct",
-"ru": "Напряжение на выходе ASD: вес фильтра",
-"en": "ASD output voltage: filter weight"
+"ru": "Уровень топлива: вес фильтра",
+"en": "Fuel level: filter weight"
 },
 "CEA3": {
 "unit": "n",
-"ru": "Напряжение на выходе ASD: высокое выше",
-"en": "ASD output voltage: high above"
+"ru": "Уровень топлива: бак почти пуст выше, мониторы OBD-II останавливаются",
+"en": "Fuel level: tank nearly empty above, OBD-II monitors stop"
 },
 "CEA4": {
 "unit": "n",
-"ru": "Напряжение на выходе ASD: нормальное ниже",
-"en": "ASD output voltage: normal below"
+"ru": "Уровень топлива: топлива снова достаточно ниже",
+"en": "Fuel level: enough fuel again below"
 },
 "CEA5": {
 "unit": "n",
-"ru": "Проверка напряжения ASD: число импульсов скорости при высоком значении до неисправности",
-"en": "ASD voltage check: speed sensor pulses with a high value before the fault"
+"ru": "Проверка уровня топлива: путь с почти пустым баком без изменения до неисправности, x 65536 импульсов скорости (13,2 км)",
+"en": "Fuel level check: distance with a nearly empty tank and no change before the fault, x 65536 speed pulses (8.2 miles)"
 },
 "CEA6": {
 "unit": "n",
-"ru": "Проверка напряжения ASD: наибольшее изменение между чтениями",
-"en": "ASD voltage check: largest change between two readings"
+"ru": "Проверка уровня топлива: изменение между чтениями, доказывающее, что датчик живой",
+"en": "Fuel level check: change between two readings that proves a moving sender"
 },
 "CEA7": {
 "unit": "n",
-"ru": "Проверка напряжения ASD: наибольшее изменение с начала",
-"en": "ASD voltage check: largest change since the start"
+"ru": "Проверка уровня топлива: рост с начала поездки, доказывающий, что датчик живой",
+"en": "Fuel level check: rise since the start that proves a moving sender"
 },
 "CEA8": {
 "unit": "n",
-"ru": "Проверка напряжения ASD: число импульсов скорости до сброса данных мониторов",
-"en": "ASD voltage check: speed pulses before the monitor data are cleared"
+"ru": "Уровень топлива: путь после заправки до снятия лампы, зажжённой при пустом баке, x 65536 импульсов скорости (13,2 км)",
+"en": "Fuel level: distance after refuelling before the lamp of the low-fuel time goes out, x 65536 speed pulses (8.2 miles)"
 },
 "CEA9": {
 "unit": "n",
-"ru": "Проверка напряжения ASD: задержка при включении, 0 = нет",
-"en": "ASD voltage check: delay at key-on, 0 = none"
+"ru": "Уровень топлива: задержка при включении, 0 = нет",
+"en": "Fuel level: delay at key-on, 0 = none"
 },
 "CEAA": {
 "unit": "2d",
-"ru": "Напряжение ASD: наименьшее допустимое по напряжению батареи, бит 5 CONFIG2 сброшен",
-"en": "ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear",
+"ru": "Датчик уровня топлива: наименьшее допустимое показание по напряжению батареи, бит 5 CONFIG2 сброшен",
+"en": "Fuel level sensor: lowest valid reading over battery voltage, CONFIG2 bit 5 clear",
 "x": "BatteryVolts"
 },
 "CEB1": {
 "unit": "2d",
-"ru": "Напряжение ASD: наибольшее допустимое по напряжению батареи, бит 5 CONFIG2 сброшен",
-"en": "ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear",
+"ru": "Датчик уровня топлива: наибольшее допустимое показание по напряжению батареи, бит 5 CONFIG2 сброшен",
+"en": "Fuel level sensor: highest valid reading over battery voltage, CONFIG2 bit 5 clear",
 "x": "BatteryVolts"
 },
 "CEB8": {
 "unit": "2d",
-"ru": "Напряжение ASD: наименьшее допустимое, бит 5 CONFIG2 установлен",
-"en": "ASD output voltage: lowest valid value, CONFIG2 bit 5 set",
+"ru": "Датчик уровня топлива: наименьшее допустимое показание, бит 5 CONFIG2 установлен",
+"en": "Fuel level sensor: lowest valid reading, CONFIG2 bit 5 set",
 "x": "BatteryVolts"
 },
 "CEBF": {
 "unit": "2d",
-"ru": "Напряжение ASD: наибольшее допустимое, бит 5 CONFIG2 установлен",
-"en": "ASD output voltage: highest valid value, CONFIG2 bit 5 set",
+"ru": "Датчик уровня топлива: наибольшее допустимое показание, бит 5 CONFIG2 установлен",
+"en": "Fuel level sensor: highest valid reading, CONFIG2 bit 5 set",
 "x": "BatteryVolts"
 },
 "CEC6": {

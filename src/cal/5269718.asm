@@ -6533,7 +6533,7 @@ LCCE7:
 LCCE8:
         dc.b    $00                         ; 0 = 0.0 %
 
-; Secondary air test: trim step while the downstream sensor stays lean
+; Secondary air test: trim step down while the upstream sensor reads rich
 LCCE9:
         dc.b    $00                         ; 0 = 0.0 %
 
@@ -7065,14 +7065,14 @@ LCE7A:
 LCE7B:
         dc.b    $01                         ; 1
 
-; ASD output voltage: conversion of the reading
+; Fuel level: conversion of the reading
 TABLEce82:
         dc.b    $02,$80,$00
 LCE7F:
         dc.b    $05,$00,$B3,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
-; ASD output voltage: correction over battery voltage
+; Fuel level: correction over battery voltage
 TABLEce95:
         dc.b    $03                     ; 3 breakpoints (x, y, slope16 ... last x, y)
         dc.b    $C3,$6F,$FC,$6B            ; x=195 y=111 slope=$FC6B
@@ -7080,57 +7080,57 @@ TABLEce95:
         dc.b    $E8,$D2                    ; x=232 y=210 (end)
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
-; ASD output voltage: filter weight
+; Fuel level: filter weight
 LCE94:
         dc.b    $18                         ; 24 = 9 %
 
-; ASD output voltage: high above
+; Fuel level: tank nearly empty above, OBD-II monitors stop
 LCEA3:
         dc.b    $A0                         ; 160
 
-; ASD output voltage: normal below
+; Fuel level: enough fuel again below
 LCEA4:
         dc.b    $9A                         ; 154
 
-; ASD voltage check: speed sensor pulses with a high value before the fault
+; Fuel level check: distance with a nearly empty tank and no change before the fault, x 65536 speed pulses (8.2 miles)
 LCEA5:
         dc.b    $0C                         ; 12
 
-; ASD voltage check: largest change between two readings
+; Fuel level check: change between two readings that proves a moving sender
 LCEA6:
         dc.b    $16                         ; 22
 
-; ASD voltage check: largest change since the start
+; Fuel level check: rise since the start that proves a moving sender
 LCEA7:
         dc.b    $1A                         ; 26
 
-; ASD voltage check: speed pulses before the monitor data are cleared
+; Fuel level: distance after refuelling before the lamp of the low-fuel time goes out, x 65536 speed pulses (8.2 miles)
 LCEA8:
         dc.b    $02                         ; 2
 
-; ASD voltage check: delay at key-on, 0 = none
+; Fuel level: delay at key-on, 0 = none
 LCEA9:
         dc.b    $02                         ; 2
 
-; ASD output voltage: lowest valid value over battery voltage, CONFIG2 bit 5 clear
+; Fuel level sensor: lowest valid reading over battery voltage, CONFIG2 bit 5 clear
 TABLEceb0:
         dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
         dc.b    $51,$05,$00,$15            ; x= 81 y=  5 slope=$0015
         dc.b    $F3,$12                    ; x=243 y= 18 (end)
 
-; ASD output voltage: highest valid value over battery voltage, CONFIG2 bit 5 clear
+; Fuel level sensor: highest valid reading over battery voltage, CONFIG2 bit 5 clear
 TABLEceb7:
         dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
         dc.b    $51,$35,$00,$CD            ; x= 81 y= 53 slope=$00CD
         dc.b    $F3,$B7                    ; x=243 y=183 (end)
 
-; ASD output voltage: lowest valid value, CONFIG2 bit 5 set
+; Fuel level sensor: lowest valid reading, CONFIG2 bit 5 set
 TABLEcebe:
         dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
         dc.b    $51,$0B,$00,$23            ; x= 81 y= 11 slope=$0023
         dc.b    $F3,$21                    ; x=243 y= 33 (end)
 
-; ASD output voltage: highest valid value, CONFIG2 bit 5 set
+; Fuel level sensor: highest valid reading, CONFIG2 bit 5 set
 TABLEcec5:
         dc.b    $02                     ; 2 breakpoints (x, y, slope16 ... last x, y)
         dc.b    $51,$47,$00,$DF            ; x= 81 y= 71 slope=$00DF

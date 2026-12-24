@@ -35,7 +35,7 @@ static u64 bad_write[64]; static int n_bad; static u16 bad_addr[64], bad_pc[64];
 static u8 written[0x1000]; static int uninit_n; static u16 uninit_addr[64], uninit_pc[64];
 
 /* ---------------------------------------------------------------- scenario inputs and engine state */
-static double in_key, in_starter, in_tps, in_gear, in_ac, in_amb = 20, in_baro = 100, in_knock, in_brake, in_heat = 1, in_clutch, in_grade, in_speed = -1, in_o2mode, in_bat, in_rpm = -1, in_fault_cam, in_iso, in_tpsv = -1, in_mapv = -1, in_ectv = -1, in_iatv = -1, in_ambv = -1, in_drvfault, in_linkfault, in_maph = -1, in_cruisev = -1, in_vss = 4971, in_ps, in_linkwait = 20;
+static double in_key, in_starter, in_tps, in_gear, in_ac, in_amb = 20, in_baro = 100, in_knock, in_brake, in_heat = 1, in_clutch, in_grade, in_speed = -1, in_o2mode, in_bat, in_rpm = -1, in_fault_cam, in_iso, in_tpsv = -1, in_mapv = -1, in_ectv = -1, in_iatv = -1, in_ambv = -1, in_fuel = 50, in_fuelv = -1, in_drvfault, in_linkfault, in_maph = -1, in_cruisev = -1, in_vss = 4971, in_ps, in_linkwait = 20, in_egr, in_purge, in_catdead, in_o2lag = 0.04, in_heaterfault, egr_kpa, o2temp[2];
 static double rpm, map_kpa = 100, ect = 20, iat = 20, vbat = 12.4, lambda_ = 1, o2v = 0.45, o2v2 = 0.45, speed_kmh, theta, run_s;
 static double o2_line[64]; static int o2_pos;
 static u8 inv_map[256], inv_hot[256], inv_cold[256], inv_amb[256]; static int have_inv;
@@ -62,19 +62,22 @@ static double dead_us(double v) {     /* injector dead time over battery voltage
 
 static u8 clamp8(double v) { return v <= 0 ? 0 : v >= 255 ? 255 : (u8)(v + 0.5); }
 
+/* key-off heater test: with the test load on (OutputBits2 bit 3) a cold sensor, which has a high resistance, reads a higher voltage */
+static double o2_load(int k) { return out_ee & 8 ? 0.4 + 2.5 * (1 - o2temp[k]) : 0; }
+
 /* analogue inputs, raw A/D value */
 static u8 adc_in(int ch) {
     int sel = io[0] & 3; double t;
     switch (ch) {
-    case 0: if (in_mapv >= 0) return clamp8(in_mapv * 51); return inv_map[clamp8(map_kpa * 256 / 105)];
+    case 0: if (in_mapv >= 0) return clamp8(in_mapv * 51); return inv_map[clamp8((map_kpa + egr_kpa) * 256 / 105)];
     case 1: return clamp8(vbat * 16);
-    case 2: return clamp8(o2v * 51);
+    case 2: return clamp8((o2v + o2_load(0)) * 51);
     case 3: return clamp8(20 + in_knock);
     case 4: if (sel == 0) { if (in_ectv >= 0) return clamp8(in_ectv * 51); t = ect + 128; return (io[0] & 0x80) ? inv_cold[clamp8(t)] : inv_hot[clamp8(t)]; }
-            if (sel == 2) return clamp8((drv_latch & 4) ? 0 : vbat * 16);       /* voltage behind the ASD relay */
+            if (sel == 2) return clamp8((in_fuelv >= 0 ? in_fuelv : vbat / 14.1 * (3.25 - 0.026 * in_fuel)) * 51);   /* fuel level sensor, fed from the battery: empty = high */
             return 0;
     case 5: if (sel == 0) { if (in_iatv >= 0) return clamp8(in_iatv * 51); t = iat + 128; return (pin_a & 0x40) ? inv_cold[clamp8(t)] : inv_hot[clamp8(t)]; }
-            if (sel == 1) return clamp8(o2v2 * 51);
+            if (sel == 1) return clamp8((o2v2 + o2_load(1)) * 51);
             if (in_ambv >= 0) return clamp8(in_ambv * 51); return inv_amb[clamp8(in_amb + 128)];
     case 6: if (in_tpsv >= 0) return clamp8(in_tpsv * 51); return clamp8((0.72 + thr() / 100 * 3.5) * 51);
     default: if (in_cruisev >= 0) return clamp8(in_cruisev * 51); return 0xF8;                                                       /* cruise switches: no button */
@@ -279,6 +282,9 @@ static void cylinder_event(int tdc) {         /* at TDC number tdc (0..3): burn 
     double m = ve(rpm, map_kpa) * map_kpa * 1000 * 0.0005 / (287 * (iat + 273 + 25));             /* kg air */
     double f = fuel_us[c] * 1e-6 * 2.35e-3 * inj_gain;                                            /* kg fuel, 2.35 g/s */
     fuel_last[c] = fuel_us[c]; fuel_us[c] = 0; fuel_g += f * 1000;
+    /* purge: fuel vapour through the EVAP solenoid, by its duty and the vacuum. Only a plausible amount, for the purge monitor */
+    double duty = out_ee & 0x80 || p58_on + p58_off == 0 ? 0 : p58_on / (double)(p58_on + p58_off);
+    f += in_purge * duty * (in_baro - map_kpa) / 65 * m / 14.7;
     /* fuel film in the port (x-tau model): share x lands on the wall and evaporates with the time constant tau; a cold engine also
        burns only a part of the fuel that reaches it */
     static double film[4]; double cl = ect < 80 ? 80 - ect : 0, x = FILM_X0 + FILM_X1 * cl, tau = FILM_T0 + FILM_T1 * cl, dt = rpm > 30 ? 120 / rpm : 4;
@@ -309,6 +315,8 @@ static void plant(void) {
     double th = thr() / 100 * 82 * 3.14159 / 180, area = 2.2 + 0.19 * ais_pos + 2100 * (1 - cos(th)) / (1 - cos(82 * 3.14159 / 180)) * 0.72;
     double mi = thr_flow(area), rho = map_kpa * 1000 / (287 * (iat + 273 + 25)), mo = ve(rpm, map_kpa) * rho * 0.002 * rpm / 120;
     map_kpa += (mi - mo) * 287 * (iat + 298) / 0.0032 * dt / 1000; if (map_kpa > in_baro) map_kpa = in_baro; if (map_kpa < 12) map_kpa = 12; if (in_maph >= 0) map_kpa = in_maph;
+    /* EGR: exhaust gas adds to the manifold pressure without adding air. Only a plausible amount, for the EGR monitor */
+    { double e = in_egr > 0 && drv_latch & 2 && thr() > 2 && map_kpa < 0.85 * in_baro ? in_egr * map_kpa : 0; egr_kpa += (e - egr_kpa) * (1 - exp(-dt / 0.3)); }
     /* torque balance */
     double wheel = 0, J = 0.20, ratio = 0; static const double gr[6] = {0, 3.54, 2.13, 1.36, 1.03, 0.81}; int g = (int)in_gear;
     if (g > 0 && in_clutch < 0.5) ratio = gr[g] * 3.55 / 0.29;                 /* engine rad per metre */
@@ -333,7 +341,8 @@ static void plant(void) {
     static double acc; acc += dt; while (acc > 0.004) { acc -= 0.004; o2_pos = (o2_pos + 1) & 63; o2_line[o2_pos] = lambda_; }
     double lx = o2_line[(o2_pos - 28) & 63], hot = run_s > 15 ? 1 : run_s / 15, tgt = 0.45 - hot * 0.40 * tanh((lx - 1) * 70);
     if (in_o2mode == 1) tgt = 0.05; else if (in_o2mode == 2) tgt = 0.85; else if (in_o2mode == 3) tgt = 0.45;
-    o2v += (tgt - o2v) * (1 - exp(-dt / 0.04)); o2v2 += (o2v - o2v2) * (1 - exp(-dt / 2.5));
+    o2v += (tgt - o2v) * (1 - exp(-dt / in_o2lag)); o2v2 += (o2v - o2v2) * (1 - exp(-dt / (in_catdead > 0 ? 0.1 : 2.5)));
+    for (int k = 0; k < 2; k++) { int on = rpm > 400 || (!(drv_latch & 4) && !((int)in_heaterfault >> k & 1)); o2temp[k] += (on - o2temp[k]) * (1 - exp(-dt / (on ? 15 : 90))); }
     if (rpm > 400) run_s += dt; else run_s = 0;
     /* coil current limit reached: the flag that the dwell control reads */
     for (int k = 0; k < 2; k++) if (coil_lvl[k] && (t - coil_on_at[k]) * 1000 > coil_sat_ms * 13.5 / vbat) io[16] |= 2; }
@@ -402,7 +411,7 @@ typedef struct { double t; char k[24]; double v; char s[500]; } Step;
 static Step *steps; static int n_steps;
 typedef struct { const char *n; double *p; } Var;
 static const Var vars[] = { {"key", &in_key}, {"starter", &in_starter}, {"tps", &in_tps}, {"gear", &in_gear}, {"clutch", &in_clutch}, {"ac", &in_ac}, {"ambient", &in_amb}, {"baro", &in_baro},
-    {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
+    {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"fuel", &in_fuel}, {"egr", &in_egr}, {"purge", &in_purge}, {"catdead", &in_catdead}, {"o2lag", &in_o2lag}, {"heaterfault", &in_heaterfault}, {"fuelv", &in_fuelv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
     {"coolant", &ect}, {"coilms", &coil_sat_ms}, {"injgain", &inj_gain}, {"map", &map_kpa}, {0, 0} };
 
 int main(int argc, char **argv) {
@@ -412,7 +421,7 @@ int main(int argc, char **argv) {
         else if (o == 'a') { unsigned q[6]; if (sscanf(v, "%x,%x,%x,%x,%x,%x", q, q + 1, q + 2, q + 3, q + 4, q + 5) == 6) { pmain = q[0]; pmap = q[1]; plut = q[2]; xamb = q[3]; xcold = q[4]; xhot = q[5]; } } }
     FILE *f = romf ? fopen(romf, "rb") : 0; if (!f || !scen) { fprintf(stderr, "usage: fcc_sim -r rom -s scenario [-t trace.csv -w name:addr:size,... -i ms] [-e events.txt] [-c coverage.bin] [-d ram.bin]\n"); return 2; }
     memset(mem, 0xFF, sizeof mem); if (fread(mem + 0x1200, 1, 0xEE00, f) != 0xEE00) return 3; fclose(f); memset(mem, 0, 0x1000);
-    memset(ee, 0xFF, sizeof ee); srand(1); for (int k = 0; k < 0x1000; k++) mem[k] = (u8)(rand() >> 7);       /* power-up RAM: noise */
+    memset(ee, 0xFF, sizeof ee); for (int k = 0; k < 8; k++) ee[2 * k] = (u8)(1000 + k >> 8), ee[2 * k + 1] = (u8)(1000 + k);   /* mileage record of a unit with 8,250 miles, else code 62 */ srand(1); for (int k = 0; k < 0x1000; k++) mem[k] = (u8)(rand() >> 7);       /* power-up RAM: noise */
     f = fopen(scen, "r"); if (!f) return 4; char line[600]; steps = calloc(4096, sizeof *steps);
     while (fgets(line, sizeof line, f)) { Step s = {0}; char rest[500] = ""; if (line[0] == '#' || sscanf(line, "%lf %23s %499[^\n]", &s.t, s.k, rest) < 2) continue; s.v = atof(rest); snprintf(s.s, sizeof s.s, "%s", rest); steps[n_steps++] = s; }
     fclose(f);

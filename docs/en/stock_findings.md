@@ -24,6 +24,8 @@ sequence was executed on both sides, **[car]** seen on hardware. Nothing on this
 | 11 | The option bit "EGR" is never read | all | EGR also runs in the images that are not marked for it: spark +4 to +8°, fuel -3 to -11 % | know it |
 | 12 | Rev limit: return above the cut | 5007033 | The limiter switches twice as often | low, one byte |
 | 13 | Cold deceleration almost without fuel | 5269718 | Below -7 °C the injection stops for up to 0.8 s when the throttle closes | low, one byte |
+| 14 | The freeze frame of an unconfirmed fault is never erased | B559, B4F3, B4C2 | The scan tool shows a freeze frame although no fault is stored | low, simple |
+| 15 | A nearly empty tank switches off all OBD-II monitors | B559, B4F3, B4C2 | Intended by OBD-II; matters for test benches and engine swaps without the sensor | know it |
 
 ## 1. No knock control in the two racing images
 
@@ -51,7 +53,7 @@ The main loop is meant to run every 10.75 ms. The interrupt handlers for cranksh
 | 6000 | 77 % | 34.6 ms | 44 ms |
 | 7000 | 86 % | 55.2 ms | 68 ms |
 
-The factory images with OBD-II monitors (B559, B4F3) need 12 to 14 ms already at idle and 38 to 47 ms at 6000 rpm. While the fuel is cut at the rev limit
+The factory images with running OBD-II monitors (B559, B4F3, B4C2) need 14 ms already at idle, 44 ms at 6000 rpm and 70 ms at 7000 rpm. While the fuel is cut at the rev limit
 single passes last up to 0.2 s. The watchdog survives this because above 5504 rpm it is also served in the crank interrupt. [code, sim]
 
 What follows from it:
@@ -147,6 +149,21 @@ In 5007033 `REVLMT6` (cut) is 7168 rpm and `REVLMT5` (return) 7200 rpm, `REVLMT4
 
 `LC328` is the factor by which fuel is taken away when MAP falls, over coolant temperature. 0 means "no lean-out". The other images with this shape have 0 below -7 °C, 5269718 has 1, which means 1/256. In the simulator
 the factor stays at 1 for 0.8 s after closing the throttle at -15 °C, at +20 °C it is 0.73. [code, sim] Most likely a typing error of the calibration engineer.
+
+## 14. Freeze frame without a fault
+
+When a monitor passes after one failed trip, `ObdProcessMonitorResult` takes back the pending fault and wants to erase the freeze frame that belongs to it. The compare at `$EC09` (`cmpa 6,y`) reads the high byte of the
+address of the fault descriptor, always `$D6` or `$D8`, instead of the fault number behind that address. Fault numbers end at 159, so the two are never equal and the frame stays. [code] In the simulator EGR fails on one trip and works on the next:
+no code, no lamp, but the frame is still there with priority 1. [sim, `test_stock.py --only monitors`]
+
+A confirmed fault replaces the frame, 40 warm-ups or clearing the codes remove it. The correction would be `ldx 6,y` and `cmpa 0,x` as in the rest of the routine. Dormant in B4CC.
+
+## 15. Fuel level and monitors
+
+The analog input that earlier versions of this documentation called "ASD output voltage" is the [fuel level sensor](io_map.md#fuel-level). While it reads "nearly empty" (above 3.14 V at 14.1 V battery; in 5013113 below 2.80 V), bit 0 of `ObdStatusFlags` is set for
+nine of the ten monitors, and none of them starts. After refuelling the car must drive 16 miles, then a lamp that came on with the empty tank goes out. The sensor fault "no change over miles" ends the block. [code, sim]
+
+A bench or a car without the sensor should hold the input between 0 and 2.5 V (5013113: about 3.4 V). An open input was not tested, its level depends on the circuit in front of the processor.
 
 ## Behaviour that looks like an error but is not
 

@@ -42,7 +42,7 @@ both at once. Results are stored as 16-bit pairs (ADR1:ADR2 and ADR3:ADR4).
 | AN3 | Knock signal, single conversion in `Isr_TOC4_KnockSample` (`ADCTL = $03`), probably after an interface circuit | | 27 | [code] |
 | AN4, select `00` | Coolant temperature; the pull-up range is switched with `$0400` bit 7 | `LastCoolantTempVolts` ($016C) | 28 | [code] |
 | AN4, select `01` | Read but never used | `AnalogMux01_AN4` ($016E) | ? | [code] |
-| AN4, select `10` | ASD relay output voltage, checked against battery voltage (fault code 42) and used for the injector supply | `AsdOutputVolts` ($0170) | 42 | [inferred] |
+| AN4, select `10` | Fuel level sensor, evaluated relative to the battery voltage. High voltage = tank empty (5013113: low voltage), see [below](#fuel-level) | `FuelLevelVolts` ($0170) | 13 | [code] use, [inferred] signal and pin |
 | AN4, select `11` | Read but never used | `AnalogMux11_AN4` ($0172) | ? | [code] |
 | AN5, select `00` | Intake air temperature (`ChargeTemp` in the original names); the pull-up range is switched with PA6 | `LastChargeTempVolts` ($016D) | 6 | [code] signal, [inferred] pin |
 | AN5, select `01` | Downstream O2 sensor | `DownstreamO2Volts` ($016F) | 7 | [code] |
@@ -51,8 +51,22 @@ both at once. Results are stored as 16-bit pairs (ADR1:ADR2 and ADR3:ADR4).
 | AN6 | Throttle position (TPS) | `LastTpsVolts` ($0174) | 10 | [code] |
 | AN7 | Speed control switches (one resistor ladder) | `CruiseControlSwitchStateAnalog` ($0175) | 31 | [code] |
 
-The fuel level sensor (pin 13) is not used anywhere in the code. If it is wired to the controller,
-the likely places are the two AN4 inputs that are read but never used.
+### Fuel level
+
+Until 24 December 2026 this page called the input "ASD relay output voltage". That was wrong. What the code does with it fits only the fuel level sensor:
+its three faults are the three fuel level faults of flash code 42 (voltage too low, voltage too high, no change over miles), the last one counts speed sensor
+pulses, and a "high" value blocks the OBD-II monitors, which is what a nearly empty tank does. The voltage behind the ASD relay is read as a
+digital signal, bit 4 of the [I/O device](#external-io-device-at-0400).
+
+| At 14.1 V battery | Neon (16 images) | 5013113 (Sebring, Avenger; CONFIG2 bit 5) |
+|---|---|---|
+| Valid range | 0.33 to 3.31 V | 0.60 to 3.86 V |
+| Tank nearly empty: `SystemStatusFlags` bit 5, no OBD-II monitor runs (B559, B4F3, B4C2) | above 3.14 V | **below** 2.80 V |
+| Enough fuel again | below 3.11 V | above 2.86 V |
+
+All limits move with the battery voltage, because the sensor is fed from it. The faults for the voltage range are disabled in the calibration, only "no change over miles"
+is active: 22 x 65536 speed pulses, 180 miles with a nearly empty tank and an unchanged reading. On a Neon image 0 V means a full tank and stores nothing.
+For a test bench: 1 to 2.5 V, with 5013113 3.4 V.
 
 ## Discrete inputs
 

@@ -237,10 +237,19 @@ L4628:
 ;---------------------------------------------------------------------------------------------------
 ; CCD_HandleAlarm  ($4629)
 ;
-; Vehicle theft alarm logic over CCD, kept in EEPROM4 bits 0-1. [reviewed - data flow]
+; Theft alarm over CCD: allows or blocks the fuel. Not run with CONFIG bit 2, which is set in all
+; 17 images. [reviewed]
 ;
-; Runs only when the alarm is not disabled by CONFIG bit 2. Counts in CCDFlags6 and arms or
-; disarms using the messages handled by CcdRx1_TheftAlarm.
+; EEPROM4 ($B612): bit 0 = alarm still being learned, bit 1 = messages were missing, bits 2-6 =
+; number of starts with a message. CCDFlags5: bit 6 message received, 7 fuel allowed, 4 decided
+; for this start, 5 fuel blocked. CCDFlags6: time without a message, 43 ms per count.
+;
+; - A message allows the fuel, removes a block and clears EEPROM bit 1. If none comes for 4.9 s
+;   ($71) while the fuel is allowed, bit 1 is set.
+; - First decision with the engine running. Bit 0 set (new controller): never blocks; every start
+;   with a message counts, on the 19th bit 0 is cleared and the controller expects the alarm from
+;   then on. Bit 0 clear and bit 1 set: allowed. Both clear: only with a message.
+; - Decided and not allowed: after 1.9 s ($2D) without a message the fuel is blocked.
 ;---------------------------------------------------------------------------------------------------
 CCD_HandleAlarm:
         ldaa    >PPROG

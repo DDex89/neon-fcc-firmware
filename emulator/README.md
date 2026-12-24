@@ -18,6 +18,7 @@ they revealed about the firmware is in [docs/en/stock_findings.md](../docs/en/st
 | `fcc_sim.c` | Peripherals, external chips, engine, vehicle, scenario player. One C file, no dependencies |
 | `fcc_emu.py` | Python side: builds the simulator, knows the 17 images and the names from `annotations/`, returns traces and faults |
 | `test_stock.py` | The checks of the original images; `--docs` rewrites the results page |
+| `monitor_points.py` | Searches the throttle and load at which the EGR and catalyst monitors of an image run; the results are the test points in `test_stock.py` |
 | `core_vectors.c`, `core_compare.mjs` | Comparison with the second, independent core in `research/tools/verify_fcc_binary_isr.mjs` |
 
 ## Run it
@@ -25,8 +26,8 @@ they revealed about the firmware is in [docs/en/stock_findings.md](../docs/en/st
 Needs a C compiler and Python 3. The images are taken from `build/` after `tools/build.py`, otherwise from `roms/<part>.bin`.
 
 ```
-python3 emulator/test_stock.py                       # all 17 images, about 8 minutes on two cores
-python3 emulator/test_stock.py 5007033               # one image, about a minute
+python3 emulator/test_stock.py                       # all 17 images, about 25 minutes on two cores
+python3 emulator/test_stock.py 5007033               # one image, one to three minutes
 python3 emulator/test_stock.py 5007033 --only idle,cruise
 python3 emulator/test_stock.py --docs                # and write docs/en|ru/emulation_results.md
 ```
@@ -57,6 +58,11 @@ One line per event: time in seconds, key, value. The run ends at `end`.
 | `key`, `starter`, `clutch`, `brake`, `ac` | 0 or 1 |
 | `tps` | accelerator, % |
 | `gear`, `grade` | 0-5; slope in % |
+| `fuel`, `fuelv` | tank, % (default 50); voltage of the fuel level sensor instead |
+| `egr` | exhaust gas that flows with the EGR valve open, as a share of MAP: 0 (default) or about 0.1 |
+| `purge` | fuel vapour through the purge solenoid as a share of the engine's fuel at full duty and idle vacuum: 0 (default) or about 0.15, for the purge monitor of 5269646 |
+| `catdead`, `o2lag`, `heaterfault` | 1: catalyst without effect; time constant of the upstream O2 sensor, s; dead heater, 1 upstream, 2 downstream, 3 both |
+| `injgain` | fuel per injector opening time, 1.4 = fits the calibration |
 | `coolant`, `ambient`, `baro` | °C, °C, kPa |
 | `battery` | volts, fixed instead of the alternator model |
 | `rpm`, `speed`, `maphold` | force engine speed, vehicle speed, MAP instead of the model |
@@ -96,7 +102,9 @@ in every interrupt.
 | Engine | Mean value model: air through throttle and idle valve, manifold filling, volumetric efficiency, fuel film in the port, torque from charge, mixture and spark angle, friction, coolant. Plausible numbers of a 2.0 litre engine, none measured on a Neon |
 | Mixture after a start below 0 °C | The model stays lean: after a start at -20 °C the short-term trim reaches +20 to +25 %, near its limit, and the oxygen sensor can stay in its middle range so long that the firmware drops the closed loop for a moment (speed dips by about 250 rpm). This comes from the model and says nothing about the original |
 | Vehicle | 1150 kg, manual gearbox of the Neon. The images for the automatic are driven with the same gearbox and the gear switch closed |
-| Knock, misfire, catalyst, EVAP, EGR | Not modelled. Knock can only be injected as a signal |
+| Catalyst, EGR, O2 heaters | Only "works" or "does not work", enough to see what the OBD-II monitors decide. EGR adds pressure to the manifold; a dead catalyst lets the downstream sensor follow the upstream one; a cold sensor reads a higher voltage under the test load. The amounts are assumptions |
+| Knock, misfire, EVAP | Not modelled. Knock can only be injected as a signal |
+| Mileage record in the EEPROM | A unit with 8,250 miles; a blank EEPROM gives code 62 |
 
 What was measured for the [findings](../docs/en/stock_findings.md) can be repeated with `python3 emulator/probe_findings.py NAME --parts all`; `--help` lists the probes.
 

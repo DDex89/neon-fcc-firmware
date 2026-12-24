@@ -12,13 +12,20 @@
 ;---------------------------------------------------------------------------------------------------
 ; MonitorSecondaryAir  ($2F27)
 ;
-; OBD-II monitor. Secondary air (P0411). State machine (SecAirTestState, table POINTER2f3a); runs
-; only with CONFIG2 bit 7 clear. Drives OutputDriverBits bit 5, the secondary air output. The
-; descriptor is disabled in both Neon images. [reviewed - data flow]
+; OBD-II monitor, secondary air (P0411): state machine SecAirTestState, table at $2F09. [reviewed]
 ;
-; Status byte ObdMonStatus_SecondaryAir: bit 7 enabled, 6 completed this trip, 3 failed, 2 test
-; running, 0 fault to report. Part of the dormant OBD-II monitor set: only ObdMonitorScheduler
-; would run it, and nothing calls the scheduler in this code base.
+; Off with CONFIG2 bit 7, which 16 images set, or without LCCF0 bit 0, which is clear in all 17:
+; the test never runs and its constants are 0. After the start (states 0-5): while the pump runs
+; the downstream sensor must stay lean (at most LCCD3) for LCCDD, and after the pump has stopped
+; it must rise above LCCD3 within the same time: passed. Otherwise the second test in closed loop
+; (states 6-14): the short-term trim is held at its value minus LCCDF until the downstream sensor
+; stays rich (above LCCD2) for LCCDB; if it does not, steps with the O2 ramps LCCE0 / LCCE4, at
+; most LCCEF. Then the pump output is switched on, and the sensor must fall below LCCD3 within
+; LCCD9: passed. LCCF2 failed tries make a failed test, LCCF3 of these the fault. The loss of a
+; condition (SecAirTest_CheckConditions: closed loop, slow, warm, no gear, pump off, catalyst
+; warm) goes back to state 6. Status byte $0112: bit 7 enabled, 6 completed on this trip, 5
+; confirmed, 4 pending from an earlier trip, 3 failed, 2 test running, 0 fault to report. Called
+; only by ObdMonitorScheduler, which nothing calls in B4CC; B559, B4F3 and B4C2 run it.
 ;---------------------------------------------------------------------------------------------------
 MonitorSecondaryAir:
         ldaa    >CONFIG2_ConfigurationFlags2         ; CONFIG2: Vehicle configuration 2: bit 5 second hardware variant (switch polarity, sens
@@ -614,7 +621,7 @@ L32C9:
         ldaa    >DiagCounter_DSO2SensorSigned
         cmpa    #$80
         beq     L32E0
-        suba    >LCCE9                               ; Secondary air test: trim step while the downstream sensor stays lean
+        suba    >LCCE9                               ; Secondary air test: trim step down while the upstream sensor reads rich
         bvc     L32DD
         ldaa    #$80
 L32DD:

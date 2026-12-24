@@ -17,9 +17,9 @@ The original source stays untouched for ever. It is the reference that everythin
 | Code | All 20,018 instructions assigned to 615 routines, every routine described |
 | Calibration | All 1,039 items described, English and Russian, with unit and reader |
 | RAM and I/O | All 615 addresses named and described, with scale and bits |
-| Original in the simulator | 697 checks on 17 images, none failed; 70 % of the reachable instructions of 5007033 executed |
+| Original in the simulator | 791 checks on 17 images, none failed; 73 % of the reachable instructions of 5007033 executed |
 | Editing | TunerPro definitions for all 17 images with limits; two [edited calibrations](../../edited/README.md) on the original program, checked in the simulator |
-| Findings | [13 points](stock_findings.md) worth knowing, two confirmed races |
+| Findings | [15 points](stock_findings.md) worth knowing, two confirmed races |
 | Hardware | **Nothing confirmed on a real controller yet.** The meaning of parts of the undocumented chips is inferred |
 | FCC Enhanced | No recommended image. Rev C to C3 withdrawn, C4 is an experiment in source form |
 
@@ -30,7 +30,7 @@ In this order, because each step carries the next:
 | # | Step | Why now | Ready when |
 |---|---|---|---|
 | 1 | Run Enhanced C4 in the simulator, with the same checks as the original | So far only single routines of it were executed. The simulator shows the whole controller, and the same scenarios on original and C4 show every unwanted difference | All stock checks pass, differences explained |
-| 2 | "OEM Bugfix" build: only corrections, no new functions (findings 3, 4, 6, 7, checksum report) | Small, can be compared with the original line by line, a base for everything else | Same checks, corrected effects shown |
+| 2 | "OEM Bugfix" build: only corrections, no new functions (findings 3, 4, 6, 7, 14, checksum report) | Small, can be compared with the original line by line, a base for everything else | Same checks, corrected effects shown |
 | 3 | Gain processor time | Finding 2: at 6000 rpm there is none, every extension needs it | Main loop at 6000 rpm clearly below the original |
 | 4 | Bench test with a real controller | Confirms the assumptions of the simulator: loop time, idle current, link timing, signal polarity | Values of `$15 $04 $54` and the scenarios agree |
 | 5 | Enhanced functions one by one: MAP16, wider maps, wideband, logging | Each optional, each with its own checks | Checks and documentation per function |
