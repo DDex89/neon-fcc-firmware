@@ -4,7 +4,7 @@
 
 24 December 2026. **Checked in the simulator only, not on a controller and not in a car.** No image is published; everybody builds from his own original.
 
-This build adds no function and changes no calibration value. It removes errors of the program that were [found](../../docs/en/stock_findings.md) and proven during the analysis. It exists for all 17 images on the four code bases and is meant
+This build adds no function and changes no calibration value, except the switch of code 53 in two images (number 7). It removes errors of the program that were [found](../../docs/en/stock_findings.md) and proven during the analysis. It exists for all 17 images on the four code bases and is meant
 as the starting point for everything that follows. The MAP sensor stays the original one.
 
 ## What is repaired
