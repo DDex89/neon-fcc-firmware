@@ -17,7 +17,7 @@
    ```
 
    It lists every change with old and new value, makes the slopes of the curves, writes the checksum and refuses an image with damage.
-4. Try it: `python emulator/test_stock.py --image 5007033=fixed.bin` runs the 41 checks of the original, `python emulator/compare_cal.py 5007033 new=5007033:fixed.bin` shows spark, mixture, EGR and knock
+4. Try it: `python emulator/test_stock.py --image 5007033=fixed.bin` runs the checks of the original (45 to 49, depending on the image; one to five minutes), `python emulator/compare_cal.py 5007033 new=5007033:fixed.bin` shows spark, mixture, EGR and knock
    retard next to the original.
 5. Program `fixed.bin`.
 

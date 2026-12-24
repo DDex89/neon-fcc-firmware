@@ -65,3 +65,8 @@ of the manual car and the gear switch closed; torque converter and lock-up are n
 | 4500 | 98 | 23.1 -> 16.3° | 27.5 -> 21.6° | 20.9 -> 16.6° |
 
 Knock control takes 6 to 9° back, as in the factory image.
+
+### OBD-II monitors
+
+The catalyst, O2 sensor and O2 heater monitors behave as in the original. The EGR monitor passed in two of three simulated starts, the original 5269712 in three of three; without EGR flow both fail every time. The engine model is too simple to
+say whether P0401 becomes more likely on a car, so read the code after the first longer drives. A code needs two failed trips.

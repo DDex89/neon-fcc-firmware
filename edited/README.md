@@ -6,8 +6,8 @@
 
 | Folder | What it is | State |
 |---|---|---|
-| [5007033-egr-knock](5007033-egr-knock/README.md) | Mopar Performance (SOHC, manual) with EGR and knock control | 41 simulator checks passed; not tested on hardware |
-| [5269712-mopar-atx](5269712-mopar-atx/README.md) | factory automatic (SOHC) with the spark and enrichment of Mopar Performance; EGR and knock control are those of the factory | 41 simulator checks passed; not tested on hardware |
+| [5007033-egr-knock](5007033-egr-knock/README.md) | Mopar Performance (SOHC, manual) with EGR and knock control | 46 simulator checks passed; not tested on hardware |
+| [5269712-mopar-atx](5269712-mopar-atx/README.md) | factory automatic (SOHC) with the spark and enrichment of Mopar Performance; EGR and knock control are those of the factory | 49 simulator checks passed; not tested on hardware |
 
 Each folder holds a `recipe.json` (what is taken from where and why), the generated list of changes with old and new values, and a README with the measurements. The images are built locally and not
 committed, like the original ROMs ([roms/README.md](../roms/README.md)):
