@@ -47,6 +47,7 @@ static double fuel_g, dist_m; static double coil_sat_ms = 3.2;
 static double last_plant; static double next_edge_deg; static int edge_ix; static u64 edge_at, plant_at, vss_at = ~0ull; static double vss_phase;
 static int cam_lvl, crank_lvl;
 static FILE *evt;
+static double in_noasd;                   /* 1: pin 42 gets no voltage when the ASD relay is switched on (nothing connected) */
 static u8 io[64]; static u64 link_ready; static int link_last, link_n; static u8 link_rx[5]; static u8 link_reg_prev; static u8 sw_inputs, ee_hi, ee_lo, link_err; static u8 drv_latch = 0xEB;
 static u8 out_ee, out_ef, p58_off, p58_on, r48; static int ccd_tx_n; static u64 ccd_ids[256]; static u8 ccd_in[8][3]; static int ccd_in_n;
 static u8 txlog[65536]; static int txn; static u8 rxq[4096]; static int rxn, rxp; static u64 rx_next; static double rx_gap = 0.018;       /* a scan tool waits for the echo of every byte */
@@ -175,7 +176,7 @@ u8 rd8(u16 a) {
     if (a < 0x1000) {
         if (a >= 0x400 && a < 0x438) {
             switch (a) {
-            case 0x400: return (u8)((io[0] & 0xA7) | (now < link_ready ? 8 : 0) | ((drv_latch & 4) ? 0 : 0x10) | (in_key > 0.5 ? 0 : 0x40));
+            case 0x400: return (u8)((io[0] & 0xA7) | (now < link_ready ? 8 : 0) | ((drv_latch & 4) || in_noasd > 0.5 ? 0 : 0x10) | (in_key > 0.5 ? 0 : 0x40));
             case 0x401: { u8 v = 0; for (int c = 0; c < 4; c++) if (inj_open_until[c] > sec()) v |= (u8)(0x10 << c); return v; }   /* injector on */
             case 0x410: inj_flags(); return io[16];
             case 0x409: /* bit 2 low: A/C request; bit 1: cruise main switch of the second wiring */ return (u8)(((io[9] & 0xF9) | (in_ac > 0.5 ? 0 : 4)) ^ x409);
@@ -233,7 +234,7 @@ void wr8(u16 a, u8 v) {
     case HPRIO: if (cpu.cc & CC_I) mem[a] = v;                                /* PSEL can be written only while interrupts are masked */
         if (evt) fprintf(evt, "%.6f hprio %02X %s, now %02X\n", now / EHZ, v, cpu.cc & CC_I ? "taken" : "ignored", mem[a]); return;
     case ADCTL: mem[a] = v & 0x3F; adc_start = now; adc_busy = 1; return;
-    case SPDR: { u8 ret = 0xFF; if (!(io[3] & 4)) { ret = (u8)(drv_latch ^ (u8)in_drvfault); drv_latch = v; } else if (!(REG(PORTD) & 0x20)) ret = link_xfer(v);
+    case SPDR: { u8 ret = 0xFF; if (!(io[3] & 4)) { ret = (u8)(drv_latch ^ (u8)in_drvfault); if (evt && v != drv_latch) fprintf(evt, "%.6f out %02X\n", sec(), v); drv_latch = v; } else if (!(REG(PORTD) & 0x20)) ret = link_xfer(v);
                  spi_rx = ret; spif = 0; spi_done = now + 16; return; }
     case SCDR: if (txn < 65535) txlog[txn++] = v; tx_busy = 1; tx_done = now + (u64)(char_time() * EHZ); if (evt) fprintf(evt, "%.6f tx %02X\n", sec(), v); resched(); return;
     case COPRST: if (v == 0x55) cop_armed = 1; else if (v == 0xAA && cop_armed) { double g = (double)(now - cop_last) / EHZ * 1000; if (g > cop_gap_max && cop_last) cop_gap_max = g; cop_last = now; cop_armed = 0; cop_at = now + (32768ull << 2 * (REG(OPTION) & 3)); resched(); } return;
@@ -249,19 +250,30 @@ void wr8(u16 a, u8 v) {
 #define SLOT 5.0
 #define EARLY 1.13
 static double in_crankinv, in_caminv;     /* 1: the input circuit inverts the signal */
+/* Pattern of a signal generator instead of the geometry above (scenario key "pattern"): levels at the CONNECTOR, valid from each
+ * angle on. The input circuit of the controller inverts both signals (scope picture of the car against what the firmware needs). */
+static struct { double a; int crank, cam; } pat[128]; static int n_pat;
+static double in_edgegrid;                /* the generator changes its outputs only every so many us; 0 = at the exact moment */
+static int pat_at(double a) { int k = n_pat - 1; while (k > 0 && pat[k].a > a) k--; return pat[k].a > a ? n_pat - 1 : k; }
 static int crank_level(double a) {
+    if (n_pat) return pat[pat_at(a)].crank ^ (in_crankinv < 0.5);
     double t = fmod(a, 180); int g = (int)(a / 180);
     static const double e[4] = {111, 131, 151, 171};
     for (int k = 0; k < 4; k++) { int wide = k == 0 && (g & 1); double w = wide ? 60 : SLOT, x = wide ? e[k] - EARLY : e[k]; if (t >= x - w && t < x) return in_crankinv > 0.5; }
     return in_crankinv < 0.5; }
 /* Camshaft windows of 210, 150, 150 and 210 crank degrees */
-static int cam_level(double a) { if (in_fault_cam > 0.5) return 0; return ((a >= 260 && a < 410) || a >= 560 || a < 50) ^ (in_caminv > 0.5); }
-static double edges[40]; static int n_edges;
+static int cam_level(double a) { if (in_fault_cam > 0.5) return 0; if (n_pat) return pat[pat_at(a)].cam ^ (in_caminv < 0.5); return ((a >= 260 && a < 410) || a >= 560 || a < 50) ^ (in_caminv > 0.5); }
+static double edges[140]; static int n_edges;
 static int cmpd(const void *a, const void *b) { double x = *(double *)a, y = *(double *)b; return x < y ? -1 : x > y; }
 static void make_edges(void) {
     for (int g = 0; g < 4; g++) for (int k = 0; k < 4; k++) { int wide = k == 0 && (g & 1); double e = g * 180 + 111 + 20 * k - (wide ? EARLY : 0), w = wide ? 60 : SLOT; edges[n_edges++] = e - w; edges[n_edges++] = e; }
     double c[4] = {50, 260, 410, 560}; for (int k = 0; k < 4; k++) edges[n_edges++] = c[k] + 0.01;
     qsort(edges, (size_t)n_edges, sizeof *edges, cmpd); }
+static int load_pattern(const char *name) {   /* lines: angle,crank,cam over 720 degrees, angle 0 = a TDC, # = comment */
+    FILE *f = fopen(name, "r"); char l[200]; if (!f) return 0; n_pat = 0;
+    while (fgets(l, sizeof l, f) && n_pat < 128) if (sscanf(l, "%lf,%d,%d", &pat[n_pat].a, &pat[n_pat].crank, &pat[n_pat].cam) == 3) n_pat++;
+    fclose(f); if (!n_pat) return 0;
+    n_edges = 0; for (int k = 0; k < n_pat; k++) edges[n_edges++] = pat[k].a; return 1; }
 
 static double thr_flow(double area_mm2) {   /* kg/s through the throttle plate */
     double p0 = in_baro * 1000, r = map_kpa / in_baro, psi;
@@ -350,10 +362,12 @@ static void plant(void) {
     /* coil current limit reached: the flag that the dwell control reads */
     for (int k = 0; k < 2; k++) if (coil_lvl[k] && (t - coil_on_at[k]) * 1000 > coil_sat_ms * 13.5 / vbat) io[16] |= 2; }
 
+static u64 edge_raw;                      /* exact moment of the edge, before edgegrid */
 static void next_edge(void) {
-    if (rpm < 1) { edge_at = ~0ull; return; }
+    if (rpm < 1) { edge_at = edge_raw = ~0ull; return; }
     double best = 1e9, a = theta; for (int k = 0; k < n_edges; k++) { double d = edges[k] - a; if (d < 1e-7) d += 720; if (d < best) best = d; }
-    edge_at = now + 1 + (u64)(best / (rpm * 6) * EHZ); }
+    edge_at = now + 1 + (u64)(best / (rpm * 6) * EHZ); edge_raw = edge_at;
+    if (in_edgegrid > 0) { u64 g = (u64)(in_edgegrid * 1e-6 * EHZ + 0.5); edge_at = (edge_at + g - 1) / g * g; } }
 static void sample_levels(void) {
     double a = fmod(theta + 1e-6, 720);           /* an edge that is reached within the rounding error counts as reached */
     int c = cam_level(a), k = crank_level(a);
@@ -373,7 +387,7 @@ static void events_due(void) {
     if (now >= tof_at) { REG(TFLG2) |= 0x80; tof_at += 65536ull << 2; }
     if (tx_busy && now >= tx_done) { tx_busy = 0; if (in_iso > 0.5) { rx_byte = txlog[txn - 1]; rx_full = 1; if (iso_from >= 0 && ++iso_key == 3) { rxq[rxn++] = (u8)~rx_byte; rx_next = now + (u64)(0.032 * EHZ); } } }          /* one-wire line: the ECU hears itself */
     if (rxp < rxn && now >= rx_next) { rx_byte = rxq[rxp++]; rx_full = 1; rx_next = now + (u64)((char_time() + rx_gap) * EHZ); if (evt) fprintf(evt, "%.6f rx %02X\n", sec(), rx_byte); }
-    if (now >= edge_at || now >= plant_at) { plant(); sample_levels(); next_edge(); plant_at = now + 1000; }
+    if (now >= edge_at || now >= plant_at) { plant(); if (in_edgegrid <= 0 || now >= edge_at || now < edge_raw) { sample_levels(); next_edge(); } plant_at = now + 1000; }
     if (speed_kmh > 0.5) { if (vss_at == ~0ull) vss_at = now + 1000;                       /* square wave, in_vss pulses per km (default 8000 per mile) */
         if (now >= vss_at) { in_edge(1, !(pin_a >> 1 & 1)); vss_at = now + (u64)(EHZ / (speed_kmh / 3600 * in_vss) / 2); } } else vss_at = ~0ull;
     if (now >= cop_at) { cop_expired = 1; cop_at = ~0ull; }
@@ -416,7 +430,7 @@ typedef struct { double t; char k[24]; double v; char s[500]; } Step;
 static Step *steps; static int n_steps;
 typedef struct { const char *n; double *p; } Var;
 static const Var vars[] = { {"key", &in_key}, {"starter", &in_starter}, {"tps", &in_tps}, {"gear", &in_gear}, {"clutch", &in_clutch}, {"ac", &in_ac}, {"ambient", &in_amb}, {"baro", &in_baro},
-    {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"fuel", &in_fuel}, {"egr", &in_egr}, {"purge", &in_purge}, {"catdead", &in_catdead}, {"o2lag", &in_o2lag}, {"heaterfault", &in_heaterfault}, {"fuelv", &in_fuelv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
+    {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"edgegrid", &in_edgegrid}, {"noasd", &in_noasd}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"fuel", &in_fuel}, {"egr", &in_egr}, {"purge", &in_purge}, {"catdead", &in_catdead}, {"o2lag", &in_o2lag}, {"heaterfault", &in_heaterfault}, {"fuelv", &in_fuelv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
     {"coolant", &ect}, {"coilms", &coil_sat_ms}, {"injgain", &inj_gain}, {"map", &map_kpa}, {0, 0} };
 
 int main(int argc, char **argv) {
@@ -453,6 +467,7 @@ int main(int argc, char **argv) {
             if (!strcmp(s->k, "eeprom")) { unsigned a, b; if (sscanf(s->s, "%x %x", &a, &b) == 2) ee[a & 511] = (u8)b; hit = 1; }
             if (!strcmp(s->k, "iso5")) { iso_addr = (int)strtol(s->s, 0, 16); iso_from = t; iso_key = 0; hit = 1; }
             if (!strcmp(s->k, "mark")) { max_imask = loop_max = cop_gap_max = 0; n_loops = 0; min_sp = 0xFFFF; events = misfires = 0; fuel_g = dist_m = 0; txn = 0; mark_t = t; if (prof) memset(prof, 0, 13 * sizeof *prof); memset(overrun, 0, sizeof overrun); memset(isr_max, 0, sizeof isr_max); memset(isr_sum, 0, sizeof isr_sum); memset(n_irq, 0, sizeof n_irq); memset(inj_n, 0, sizeof inj_n); memset(inj_double, 0, sizeof inj_double); memset(spark_n, 0, sizeof spark_n); hit = 1; }
+            if (!strcmp(s->k, "pattern")) { if (!load_pattern(s->s)) { fprintf(stderr, "no pattern in %s\n", s->s); return 5; } next_edge(); resched(); hit = 1; }
             if (!strcmp(s->k, "reset")) { cpu_reset(0xFFFE); hit = 1; }
             if (!strcmp(s->k, "power")) { if (s->v < 0.5) { for (int k = 0; k < 0x1000; k++) mem[k] = (u8)(rand() >> 7); } cpu_reset(0xFFFE); hit = 1; }
             if (!strcmp(s->k, "end")) { tend = s->t; hit = 1; }

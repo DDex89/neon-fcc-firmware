@@ -2312,8 +2312,8 @@ Output driver check: secondary air pump output (code 36, P0412). [reviewed]
 Output driver check: radiator fan relay A. The descriptor depends on CONFIG2 bit 5. [reviewed]
 
 ## 5BDD StoreFlashCodeInList
-Puts a new flash code at the front of the stored fault list ($001B-$0022), removes an older copy and
-shifts the key-on counters. [reviewed]
+Puts the descriptor number of a new fault (not its flash code) at the front of the stored fault list
+($001B-$0022), removes an older copy and shifts the key-on counters. [reviewed]
 
 ## 5C2F ProcessErrorBits_WorkWithData_MM
 Reports the faults that the interrupts left in CrankFaultRequests: for each set bit, takes the

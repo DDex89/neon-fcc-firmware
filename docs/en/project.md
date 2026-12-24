@@ -36,11 +36,11 @@ In this order, because each step carries the next:
 | 1 | Run Enhanced C4 in the simulator, with the same checks as the original | So far only single routines of it were executed. The simulator shows the whole controller, and the same scenarios on original and C4 show every unwanted difference | **Done 24 Dec 2026:** 46 of 46, 26 of 26 in the direct comparison; all stock checks pass, differences explained |
 | 2 | "OEM Bugfix" build: only corrections, no new functions (findings 4, 6, 7, 10, 14, 16) | Small, can be compared with the original line by line, a base for everything else | **Done 24 Dec 2026:** every repair shown against the original, all checks of the original passed ([report](../../enhanced/oem-bugfix/README.md)) |
 | 3 | Gain processor time | Finding 2: at 6000 rpm there is none, every extension needs it | **Done 24 Dec 2026:** same results, 20 instead of 35 ms per pass at 6000 rpm, for all 17 images and for Enhanced C4 ([report](../../enhanced/oem-fast/README.md)) |
-| 4 | Bench test with a real controller | Confirms the assumptions of the simulator: loop time, idle current, link timing, signal polarity | Values of `$15 $04 $54` and the scenarios agree |
+| 4 | [Test with a real controller](bench_test.md) | Confirms the assumptions of the simulator: order of the interrupts, loop time, relay outputs, signal polarity | **Prepared 25 Dec 2026:** scenarios, expected values for all images, reading tool. Done when level A, B and C agree |
 | 5 | Enhanced functions one by one: MAP16, wider maps, wideband, logging | Each optional, each with its own checks | Checks and documentation per function |
 
-Measurements on the hardware that would help most, in this order: the loop time `$15 $04 $54` at idle and at 3000 rpm; a recording of the SPI lines with the companion chip; crank and cam signals at the
-connector together with the coil outputs.
+Measurements on the hardware that would help most, in this order: `HPRIO` (`$15 $10 $3C`), possible on the table without an engine; the mean main loop pass with a turning crank signal at 900, 3000 and 6000 rpm; crank and cam signals at the connector together with the coil
+outputs; a recording of the SPI lines with the companion chip.
 
 ## Who does what
 

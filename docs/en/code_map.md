@@ -507,7 +507,7 @@ routine texts from `annotations/routines.md`, where the full descriptions are. A
 | `$5AE4` | `CheckOutputDriver_FanRelayA` | 25 | loop | Output driver check: radiator fan relay A. |
 | `$5B01` | `Dead_5B01` | 9 | **never** | Short delay loop (Y = 7); nothing references it (dead). |
 | `$5B0A` | `ThrowNonCriticalError` | 211 | loop, B, C, D, G | Reports a failed test for the fault descriptor at 0,Y; stores the fault when it has matured. |
-| `$5BDD` | `StoreFlashCodeInList` | 82 | loop, B, C, D, G | Puts a new flash code at the front of the stored fault list ($001B-$0022), removes an older copy and shifts the key-on counters. |
+| `$5BDD` | `StoreFlashCodeInList` | 82 | loop, B, C, D, G | Puts the descriptor number of a new fault (not its flash code) at the front of the stored fault list ($001B-$0022), removes an older copy and shifts the key-on counters. |
 | `$5C2F` | `ProcessErrorBits_WorkWithData_MM` | 79 | loop | Reports the faults that the interrupts left in CrankFaultRequests: for each set bit, takes the descriptor from the table at $57F6 and sets the matching flag in IPL1 storage. |
 | `$5C7E` | `SimulateMapReadingFromTps` | 38 | TIC1 | Substitute MAP value from throttle and engine speed, used when the MAP sensor has failed. |
 | `$5CA4` | `CheckForBadMAP` | 28 | TIC1, TOC1 | Returns the default MAP voltage during the first passes after a start while the MAP signal is not trusted. |

@@ -749,7 +749,7 @@ L5B7F:
         clr     $02,x
 L5B83:
         pshy
-        bsr     StoreFlashCodeInList                 ; Puts a new flash code at the front of the stored fault list ($001B-$0022), removes an olde
+        bsr     StoreFlashCodeInList                 ; Puts the descriptor number of a new fault (not its flash code) at the front of the stored
         puly
         clr     >WarmupCycleCount
         ldx     #$0135
@@ -792,8 +792,8 @@ L5BDC:
 ;---------------------------------------------------------------------------------------------------
 ; StoreFlashCodeInList  ($5BDD)
 ;
-; Puts a new flash code at the front of the stored fault list ($001B-$0022), removes an older copy
-; and shifts the key-on counters. [reviewed]
+; Puts the descriptor number of a new fault (not its flash code) at the front of the stored fault
+; list ($001B-$0022), removes an older copy and shifts the key-on counters. [reviewed]
 ;
 ; Called from: ThrowNonCriticalError
 ;---------------------------------------------------------------------------------------------------

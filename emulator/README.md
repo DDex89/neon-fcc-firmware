@@ -24,6 +24,8 @@ they revealed about the firmware is in [docs/en/stock_findings.md](../docs/en/st
 | `equal_check.c` | Runs a routine or a piece of code of two images on the same inputs and compares the results: all inputs where possible, random ones otherwise. For any rewritten HC11 routine |
 | `test_enhanced.py` | Compares a modified image (5007033 or `--part`) with the original: steady points, air pressure, starts, MAP sensor faults, PID `$0B`, limit of injection. For FCC Enhanced and OEM Bugfix |
 | `load_profile.py` | Processor load over engine speed, time per interrupt and main loop pass by routine, also as difference between two images |
+| `bench_expect.py` | What a real FCC should show on the table and on the bench, for all images and builds; writes `bench_expected.json` and the tables of [bench_test.md](../docs/en/bench_test.md). `tools/fcc_peek.py` compares a real controller with them |
+| `patterns/` | Crank and cam signals of generators: `neon95.csv` and `neon95.h` (the Neon), `bench_lab.csv` (what ECU-Test-Bench generates today) |
 | `monitor_points.py` | Searches the throttle and load at which the EGR and catalyst monitors of an image run; the results are the test points in `test_stock.py` |
 | `core_vectors.c`, `core_compare.mjs` | Comparison with the second, independent core in `research/tools/verify_fcc_binary_isr.mjs` |
 
@@ -78,6 +80,8 @@ One line per event: time in seconds, key, value. The run ends at `end`.
 | `knock` | knock sensor signal, A/D counts |
 | `nocam` | 1: no camshaft signal |
 | `crankinv`, `caminv` | 1: crankshaft or camshaft signal inverted |
+| `pattern`, `edgegrid` | crank and cam signal of a generator from a file (`patterns/`), full path; its outputs change only every so many us |
+| `noasd` | 1: no voltage at pin 42 when the ASD relay is on |
 | `driverfault`, `linkfault` | bits that the output driver or the companion chip reports back wrong |
 | `linkmute`, `linkwait` | companion chip dead; its answer time in us |
 | `switches` | switch byte of the companion chip, hex: `20` gear engaged (automatic), `40` brake, `80` power steering |

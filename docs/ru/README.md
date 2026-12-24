@@ -12,7 +12,7 @@
 | найти подпрограмму, читать код | [code_map.md](code_map.md), затем `src/code/` |
 | узнать, что лежит по адресу ОЗУ | [ram_map.md](ram_map.md) |
 | подключить сканер, понять код ошибки | [diagnostics.md](diagnostics.md), [fault_codes.md](fault_codes.md) |
-| сделать стенд или эмулятор датчиков | [io_map.md](io_map.md), [pcm_connector.md](pcm_connector.md), [ccd_and_link.md](ccd_and_link.md) |
+| проверить настоящий контроллер, сделать стенд или эмулятор датчиков | [bench_test.md](bench_test.md), [io_map.md](io_map.md), [pcm_connector.md](pcm_connector.md), [ccd_and_link.md](ccd_and_link.md) |
 | менять прошивку | [building.md](building.md), [free_space.md](free_space.md), [stock_findings.md](stock_findings.md), [isr_races.md](isr_races.md) |
 | проверить образ без машины | [emulator/README.ru.md](../../emulator/README.ru.md) |
 
@@ -40,6 +40,7 @@
 | [obd_monitors.md](obd_monitors.md) | Мониторы OBD-II: какой образ какие запускает, ездовой цикл, что их блокирует | генерируется |
 | [code_bases.md](code_bases.md) | Версии программы и все известные номера | вручную |
 | [stock_findings.md](stock_findings.md) | Ошибки, остатки и неожиданности оригинала | вручную |
+| [bench_test.md](bench_test.md) | Проверка на настоящем контроллере в три уровня: подключение, порядок, ожидаемые значения | вручную, таблицы генерируются |
 | [emulation_results.md](emulation_results.md) | 791 проверка 17 оригинальных образов в эмуляторе | генерируется |
 | [isr_races.md](isr_races.md) | Главная программа против прерываний, все кандидаты с выводом | генерируется, выводы вручную |
 | [free_space.md](free_space.md) | Свободные ПЗУ, ОЗУ, EEPROM и время процессора | вручную |

@@ -12,7 +12,7 @@
 | find a routine or read the code | [code_map.md](code_map.md), then `src/code/` |
 | know what a RAM address means | [ram_map.md](ram_map.md) |
 | connect a scan tool, understand a fault code | [diagnostics.md](diagnostics.md), [fault_codes.md](fault_codes.md) |
-| build a bench or an emulator of the sensors | [io_map.md](io_map.md), [pcm_connector.md](pcm_connector.md), [ccd_and_link.md](ccd_and_link.md) |
+| test a real controller, build a bench or an emulator of the sensors | [bench_test.md](bench_test.md), [io_map.md](io_map.md), [pcm_connector.md](pcm_connector.md), [ccd_and_link.md](ccd_and_link.md) |
 | change the firmware | [building.md](building.md), [free_space.md](free_space.md), [stock_findings.md](stock_findings.md), [isr_races.md](isr_races.md) |
 | test an image without a car | [emulator/README.md](../../emulator/README.md) |
 
@@ -40,6 +40,7 @@
 | [obd_monitors.md](obd_monitors.md) | OBD-II monitors: which image runs which, drive cycle, what blocks them | generated |
 | [code_bases.md](code_bases.md) | The program versions and all known part numbers | by hand |
 | [stock_findings.md](stock_findings.md) | Errors, leftovers and surprises of the original | by hand |
+| [bench_test.md](bench_test.md) | Test with a real controller in three levels: wiring, steps, expected values | by hand, tables generated |
 | [emulation_results.md](emulation_results.md) | 791 checks of 17 original images in the simulator | generated |
 | [isr_races.md](isr_races.md) | Main program against interrupts, all candidates with verdict | generated, verdicts by hand |
 | [free_space.md](free_space.md) | Free ROM, RAM, EEPROM and processor time | by hand |

@@ -26,7 +26,7 @@ calls `DRBFunctionTable[command - $10]`.
 
 | Cmd | Handler | Function | |
 |---|---|---|---|
-| `$10` | `OutputErrorCodes` | Sends the stored fault list (`$001B`-`$0022`, flash codes), then `$FE` and the sum | [code] |
+| `$10` | `OutputErrorCodes` | Sends the stored fault list (`$001B`-`$0022`): the [descriptor numbers](fault_codes.md), not the flash codes, for example `$3A` for code 22 / P0118. Then `$FE` and the sum | [code] |
 | `$11` | `OutputErrorBits` | Sends the two faults that are maturing (`FaultMaturingSlot0`, `FaultMaturingSlot1`) | [code] |
 | `$12` | `SetupHiSpeedDataTransfer` | Switches the SCI to 62500 baud for fast logging | [code] |
 | `$13` | `SetupATM` | Starts actuator test *n* (parameter, up to `$40`); only with a stopped engine. A number without an output is answered with zero | [code] |
