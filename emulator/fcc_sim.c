@@ -35,7 +35,7 @@ static u64 bad_write[64]; static int n_bad; static u16 bad_addr[64], bad_pc[64];
 static u8 written[0x1000]; static int uninit_n; static u16 uninit_addr[64], uninit_pc[64];
 
 /* ---------------------------------------------------------------- scenario inputs and engine state */
-static double in_key, in_starter, in_tps, in_gear, in_ac, in_amb = 20, in_baro = 100, in_knock, in_brake, in_heat = 1, in_clutch, in_grade, in_speed = -1, in_o2mode, in_bat, in_rpm = -1, in_fault_cam, in_iso, in_tpsv = -1, in_mapv = -1, in_ectv = -1, in_iatv = -1, in_ambv = -1, in_drvfault, in_linkfault, in_maph = -1, in_cruisev = -1, in_ps, in_linkwait = 20;
+static double in_key, in_starter, in_tps, in_gear, in_ac, in_amb = 20, in_baro = 100, in_knock, in_brake, in_heat = 1, in_clutch, in_grade, in_speed = -1, in_o2mode, in_bat, in_rpm = -1, in_fault_cam, in_iso, in_tpsv = -1, in_mapv = -1, in_ectv = -1, in_iatv = -1, in_ambv = -1, in_drvfault, in_linkfault, in_maph = -1, in_cruisev = -1, in_vss = 4971, in_ps, in_linkwait = 20;
 static double rpm, map_kpa = 100, ect = 20, iat = 20, vbat = 12.4, lambda_ = 1, o2v = 0.45, o2v2 = 0.45, speed_kmh, theta, run_s;
 static double o2_line[64]; static int o2_pos;
 static u8 inv_map[256], inv_hot[256], inv_cold[256], inv_amb[256]; static int have_inv;
@@ -120,6 +120,7 @@ static void pa_gate(u64 from, u64 to) {
 
 /* ---------------------------------------------------------------- SPI devices */
 static u8 link_header(void) { u8 c = (u8)link_last; return (u8)((~c & 7) << 3 | c); }
+static u8 x409;                        /* $0409 inputs that are inverted: 04 A/C request, 02 cruise main switch */
 static int link_mute;                  /* 1: the chip answers $FF, as if it were dead */
 static u8 link_xfer(u8 out) {         /* one byte to and from the companion chip */
     if (link_mute) return 0xFF;
@@ -173,7 +174,7 @@ u8 rd8(u16 a) {
             case 0x400: return (u8)((io[0] & 0xA7) | (now < link_ready ? 8 : 0) | ((drv_latch & 4) ? 0 : 0x10) | (in_key > 0.5 ? 0 : 0x40));
             case 0x401: { u8 v = 0; for (int c = 0; c < 4; c++) if (inj_open_until[c] > sec()) v |= (u8)(0x10 << c); return v; }   /* injector on */
             case 0x410: inj_flags(); return io[16];
-            case 0x409: return (u8)((io[9] & 0xFB) | (in_ac > 0.5 ? 4 : 0));
+            case 0x409: /* bit 2 low: A/C request; bit 1: cruise main switch of the second wiring */ return (u8)(((io[9] & 0xF9) | (in_ac > 0.5 ? 0 : 4)) ^ x409);
             case 0x40E: return (u8)((io[14] & 0xF7) | 1 | (kline() ? 8 : 0));
             case 0x424: case 0x428: case 0x42C: case 0x430: case 0x425: case 0x429: case 0x42D: case 0x431: {
                 double rem = (inj_open_until[(a - 0x424) >> 2] - sec()) * 1e6; u16 v = rem > 0 ? (u16)(rem / PWUS) : 0; return a & 1 ? v & 255 : v >> 8; }
@@ -260,16 +261,28 @@ static double ve(double n, double p) { double x = (n - 4800) / 4800; return (0.9
 static double inj_gain = 1.4;          /* chosen so that the fuel trim is near zero at idle; not a measured flow */
 static int cyl_of_tdc[4] = {0, 2, 3, 1};     /* firing order 1-3-4-2 as index of the injector registers (cyl 1,2,3,4) */
 
+#ifndef FILM_X0
+#define FILM_X0 0.15
+#define FILM_M0 2.0
+#define FILM_M1 0.15
+#define FILM_X1 0.0050
+#define FILM_T0 0.20
+#define FILM_T1 0.030
+#endif
 static double tq_cyc;                         /* torque of the last combustion event */
 static void cylinder_event(int tdc) {         /* at TDC number tdc (0..3): burn what was metered */
     int c = cyl_of_tdc[tdc]; events++;
     double m = ve(rpm, map_kpa) * map_kpa * 1000 * 0.0005 / (287 * (iat + 273 + 25));             /* kg air */
     double f = fuel_us[c] * 1e-6 * 2.35e-3 * inj_gain;                                            /* kg fuel, 2.35 g/s */
     fuel_last[c] = fuel_us[c]; fuel_us[c] = 0; fuel_g += f * 1000;
-    /* part of the fuel that evaporates in time: small while a cold engine is cranked, nearly all after a few seconds of running */
-    double crank = 0.15 + 0.0075 * (ect + 20), warm = ect < 60 ? 1 - (60 - ect) * 0.0035 : 1; if (crank > 0.95) crank = 0.95; if (crank < 0.12) crank = 0.12;
-    double mix = run_s / 4; if (mix > 1) mix = 1; double cold = crank + (warm - crank) * mix;
-    double lam = f > 0 ? m / (f * cold * 14.7) : 9;
+    /* fuel film in the port (x-tau model): share x lands on the wall and evaporates with the time constant tau; a cold engine also
+       burns only a part of the fuel that reaches it */
+    static double film[4]; double cl = ect < 80 ? 80 - ect : 0, x = FILM_X0 + FILM_X1 * cl, tau = FILM_T0 + FILM_T1 * cl, dt = rpm > 30 ? 120 / rpm : 4;
+    film[c] += x * f; double off = film[c] * (1 - exp(-dt / tau)); film[c] -= off;
+    double cold = ect < 60 ? 1 - (60 - ect) * 0.0035 : 1, crank = 0.15 + 0.0075 * (ect + 20), mix = run_s / (FILM_M0 + FILM_M1 * cl);
+    if (crank < 0.12) crank = 0.12; if (mix > 1) mix = 1; if (crank < cold) cold = crank + (cold - crank) * mix;
+    double vap = ((1 - x) * f + off) * cold;
+    double lam = vap > 0 ? m / (vap * 14.7) : 9;
     double adv = spark_adv[tdc & 1]; spark_adv[tdc & 1] = NAN;
     double q = 0;
     if (lam < 1.6 && lam > 0.45 && !isnan(adv)) {
@@ -293,7 +306,7 @@ static void plant(void) {
     double mi = thr_flow(area), rho = map_kpa * 1000 / (287 * (iat + 273 + 25)), mo = ve(rpm, map_kpa) * rho * 0.002 * rpm / 120;
     map_kpa += (mi - mo) * 287 * (iat + 298) / 0.0032 * dt / 1000; if (map_kpa > in_baro) map_kpa = in_baro; if (map_kpa < 12) map_kpa = 12; if (in_maph >= 0) map_kpa = in_maph;
     /* torque balance */
-    double wheel = 0, J = 0.16, ratio = 0; static const double gr[6] = {0, 3.54, 2.13, 1.36, 1.03, 0.81}; int g = (int)in_gear;
+    double wheel = 0, J = 0.20, ratio = 0; static const double gr[6] = {0, 3.54, 2.13, 1.36, 1.03, 0.81}; int g = (int)in_gear;
     if (g > 0 && in_clutch < 0.5) ratio = gr[g] * 3.55 / 0.29;                 /* engine rad per metre */
     double v = speed_kmh / 3.6, load = 0;
     if (v > 0.05) load = 1150 * 9.81 * 0.012 + 0.42 * v * v * 1.0; load += 1150 * 9.81 * in_grade / 100; if (in_brake > 0.5 && v > 0.05) load += 1150 * 5;
@@ -345,8 +358,8 @@ static void events_due(void) {
     if (tx_busy && now >= tx_done) { tx_busy = 0; if (in_iso > 0.5) { rx_byte = txlog[txn - 1]; rx_full = 1; if (iso_from >= 0 && ++iso_key == 3) { rxq[rxn++] = (u8)~rx_byte; rx_next = now + (u64)(0.032 * EHZ); } } }          /* one-wire line: the ECU hears itself */
     if (rxp < rxn && now >= rx_next) { rx_byte = rxq[rxp++]; rx_full = 1; rx_next = now + (u64)((char_time() + rx_gap) * EHZ); if (evt) fprintf(evt, "%.6f rx %02X\n", sec(), rx_byte); }
     if (now >= edge_at || now >= plant_at) { plant(); sample_levels(); next_edge(); plant_at = now + 1000; }
-    if (speed_kmh > 0.5) { if (vss_at == ~0ull) vss_at = now + 1000;                       /* 8000 pulses per mile, square wave */
-        if (now >= vss_at) { in_edge(1, !(pin_a >> 1 & 1)); vss_at = now + (u64)(EHZ / (speed_kmh / 3.6 * 8000 / 1609.34) / 2); } } else vss_at = ~0ull;
+    if (speed_kmh > 0.5) { if (vss_at == ~0ull) vss_at = now + 1000;                       /* square wave, in_vss pulses per km (default 8000 per mile) */
+        if (now >= vss_at) { in_edge(1, !(pin_a >> 1 & 1)); vss_at = now + (u64)(EHZ / (speed_kmh / 3600 * in_vss) / 2); } } else vss_at = ~0ull;
     if (now >= cop_at) { cop_expired = 1; cop_at = ~0ull; }
     resched(); }
 
@@ -385,7 +398,7 @@ typedef struct { double t; char k[24]; double v; char s[500]; } Step;
 static Step *steps; static int n_steps;
 typedef struct { const char *n; double *p; } Var;
 static const Var vars[] = { {"key", &in_key}, {"starter", &in_starter}, {"tps", &in_tps}, {"gear", &in_gear}, {"clutch", &in_clutch}, {"ac", &in_ac}, {"ambient", &in_amb}, {"baro", &in_baro},
-    {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
+    {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
     {"coolant", &ect}, {"coilms", &coil_sat_ms}, {"injgain", &inj_gain}, {"map", &map_kpa}, {0, 0} };
 
 int main(int argc, char **argv) {
@@ -414,11 +427,12 @@ int main(int argc, char **argv) {
             if (!strcmp(s->k, "send")) { char *p = s->s; unsigned b; int n; if (rxp == rxn) rx_next = now + 1; while (sscanf(p, "%x%n", &b, &n) == 1 && rxn < 4095) { rxq[rxn++] = (u8)b; p += n; } resched(); hit = 1; }
             if (!strcmp(s->k, "ccd") && ccd_in_n < 7) { unsigned a, b, c; if (sscanf(s->s, "%x %x %x", &a, &b, &c) == 3) { ccd_in[ccd_in_n][0] = (u8)a; ccd_in[ccd_in_n][1] = (u8)b; ccd_in[ccd_in_n++][2] = (u8)c; } hit = 1; }
             if (!strcmp(s->k, "switches")) { sw_inputs = (u8)strtol(s->s, 0, 16); hit = 1; }
+            if (!strcmp(s->k, "x409")) { x409 = (u8)strtol(s->s, 0, 16); hit = 1; }
             if (!strcmp(s->k, "linkmute")) { link_mute = (int)s->v; hit = 1; }
             if (!strcmp(s->k, "poke")) { unsigned a, b; if (sscanf(s->s, "%x %x", &a, &b) == 2) mem[a & 0xFFF] = (u8)b; hit = 1; }
             if (!strcmp(s->k, "eeprom")) { unsigned a, b; if (sscanf(s->s, "%x %x", &a, &b) == 2) ee[a & 511] = (u8)b; hit = 1; }
             if (!strcmp(s->k, "iso5")) { iso_addr = (int)strtol(s->s, 0, 16); iso_from = t; iso_key = 0; hit = 1; }
-            if (!strcmp(s->k, "mark")) { max_imask = loop_max = cop_gap_max = 0; min_sp = 0xFFFF; events = misfires = 0; fuel_g = dist_m = 0; txn = 0; mark_t = t; memset(overrun, 0, sizeof overrun); memset(isr_max, 0, sizeof isr_max); memset(isr_sum, 0, sizeof isr_sum); memset(n_irq, 0, sizeof n_irq); memset(inj_n, 0, sizeof inj_n); memset(inj_double, 0, sizeof inj_double); memset(spark_n, 0, sizeof spark_n); hit = 1; }
+            if (!strcmp(s->k, "mark")) { max_imask = loop_max = cop_gap_max = 0; n_loops = 0; min_sp = 0xFFFF; events = misfires = 0; fuel_g = dist_m = 0; txn = 0; mark_t = t; memset(overrun, 0, sizeof overrun); memset(isr_max, 0, sizeof isr_max); memset(isr_sum, 0, sizeof isr_sum); memset(n_irq, 0, sizeof n_irq); memset(inj_n, 0, sizeof inj_n); memset(inj_double, 0, sizeof inj_double); memset(spark_n, 0, sizeof spark_n); hit = 1; }
             if (!strcmp(s->k, "reset")) { cpu_reset(0xFFFE); hit = 1; }
             if (!strcmp(s->k, "power")) { if (s->v < 0.5) { for (int k = 0; k < 0x1000; k++) mem[k] = (u8)(rand() >> 7); } cpu_reset(0xFFFE); hit = 1; }
             if (!strcmp(s->k, "end")) { tend = s->t; hit = 1; }

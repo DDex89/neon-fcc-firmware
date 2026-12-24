@@ -517,7 +517,7 @@ InjTimingMapBand                             equ $044B  ; MAP band of the inject
 InjTimingMapLast                             equ $044C  ; MAP at the last change of the timing code
 InjTimingRpmLast                             equ $044D  ; Engine speed at the last change of the timing code
 InjectorFaultIndex                           equ $044E  ; Injector whose driver is being checked
-AISEnleanmentPW                              equ $044F  ; Fuel reduction for a closing idle valve
+AisEnrichmentDecayStep                       equ $044F  ; Decay of the idle valve extra fuel per ignition event, 4 us per count
 FuelReturnEvents                             equ $0450  ; Events since the fuel came back
 DeltaToDesiredAISPos                         equ $0451  ; Largest wanted opening step of the idle valve
 FuelPressureFactor                           equ $0452  ; Fuel factor from the pressure across the injector

@@ -1,0 +1,111 @@
+# Simulator of the whole control unit
+
+[Русская версия](README.ru.md)
+
+Runs an **unmodified ROM image from reset** on a simulated FCC with a simulated engine: 68HC11 core, timers, A/D converter, SPI and
+SCI, internal EEPROM, the I/O device at `$0400`, the companion chip, the output driver chip, sensors, starter, engine and vehicle.
+The firmware does not know that it is not in a car: it has to start the engine, idle, run closed loop, store faults and answer a
+scan tool by itself.
+
+It was written for the original images. The results are in [docs/en/emulation_results.md](../docs/en/emulation_results.md), what
+they revealed about the firmware is in [docs/en/stock_findings.md](../docs/en/stock_findings.md).
+
+## Files
+
+| File | |
+|---|---|
+| `hc11.h` | 68HC11 core: all instructions with their cycle counts |
+| `fcc_sim.c` | Peripherals, external chips, engine, vehicle, scenario player. One C file, no dependencies |
+| `fcc_emu.py` | Python side: builds the simulator, knows the 17 images and the names from `annotations/`, returns traces and faults |
+| `test_stock.py` | The checks of the original images; `--docs` rewrites the results page |
+| `core_vectors.c`, `core_compare.mjs` | Comparison with the second, independent core in `research/tools/verify_fcc_binary_isr.mjs` |
+
+## Run it
+
+Needs a C compiler and Python 3. The images are taken from `build/` after `tools/build.py`, otherwise from `roms/<part>.bin`.
+
+```
+python3 emulator/test_stock.py                       # all 17 images, about 8 minutes on two cores
+python3 emulator/test_stock.py 5007033               # one image, about a minute
+python3 emulator/test_stock.py 5007033 --only idle,cruise
+python3 emulator/test_stock.py --docs                # and write docs/en|ru/emulation_results.md
+```
+
+A run of your own:
+
+```python
+import sys; sys.path.insert(0, "emulator")
+from fcc_emu import Image
+r = Image("5007033").run("""0 key 1
+0 coolant 85
+3 starter 1
+4 starter 0
+20 ectv 5
+60 end""", watch=["EngineRpm_HB:2", "CoolantTemp", "InjectorPulsewidth_HB:2"], step_ms=100)
+print(r.at("rpm", 59), r.at("InjectorPulsewidth_HB", 59), r.faults())      # ['22/P0118']
+```
+
+`watch` takes the names of the [RAM map](../docs/en/ram_map.md) or hexadecimal addresses, `:2` reads 16 bits. For the other code
+bases the addresses are translated. `Image(name, path="my.bin")` runs another file with the same layout.
+
+## Scenario
+
+One line per event: time in seconds, key, value. The run ends at `end`.
+
+| Key | Value |
+|---|---|
+| `key`, `starter`, `clutch`, `brake`, `ac` | 0 or 1 |
+| `tps` | accelerator, % |
+| `gear`, `grade` | 0-5; slope in % |
+| `coolant`, `ambient`, `baro` | °C, °C, kPa |
+| `battery` | volts, fixed instead of the alternator model |
+| `rpm`, `speed`, `maphold` | force engine speed, vehicle speed, MAP instead of the model |
+| `o2` | 1 sensor always lean, 2 always rich, 3 stuck in the middle |
+| `tpsv`, `mapv`, `ectv`, `iatv`, `ambv`, `cruisev` | force the sensor voltage, 0-5 V |
+| `knock` | knock sensor signal, A/D counts |
+| `nocam` | 1: no camshaft signal |
+| `driverfault`, `linkfault` | bits that the output driver or the companion chip reports back wrong |
+| `linkmute`, `linkwait` | companion chip dead; its answer time in us |
+| `switches` | switch byte of the companion chip, hex: `20` gear engaged (automatic), `40` brake, `80` power steering |
+| `x409` | inputs at `$0409` that are inverted, hex: `04` A/C request, `02` cruise main switch |
+| `vss` | speed sensor pulses per km (default 4971 = 8000 per mile) |
+| `send` | bytes sent by the scan tool, hex |
+| `iso`, `iso5` | 1: an ISO 9141 tester holds the K-line; 5 baud address, hex |
+| `rxgap` | pause between the bytes of the tester, s |
+| `ccd` | message received from the CCD bus, three bytes hex |
+| `poke`, `eeprom` | write one byte into RAM or EEPROM |
+| `reset`, `power` | reset pin; power lost (RAM gets random contents) |
+| `mark` | start the statistics from here |
+
+The statistics include the longest main loop pass, the longest time with interrupts masked, the largest stack depth, COP resets,
+illegal instructions, writes to addresses where nothing is, reads of RAM that was never written, lost crank edges and the time spent
+in every interrupt.
+
+## What is certain and what is assumed
+
+| Part | Source |
+|---|---|
+| CPU | Motorola documentation. Checked against the independent core of the repository: 30,324 random cases of 304 opcodes without a difference. The V flag after `DAA` is undefined, `FDIV` overflow was not compared |
+| Timers, A/D, SPI, SCI, COP, EEPROM | Motorola documentation, only the modes that the firmware uses |
+| E = 2 MHz | Follows from the baud rates of the diagnostic link |
+| Crank and cam pattern | Derived from the tables of the firmware ([engine_control.md](../docs/en/engine_control.md)); the firmware synchronises to it and the measured spark angle agrees with the command (median difference 0.3 to 0.6 degrees). Not compared with a real sensor recording |
+| I/O device `$0400`, companion chip | No documentation exists. The behaviour is what the firmware expects: ready bit, checksums, code complement, injector events. **The answer time of the companion chip (20 us per byte) is a guess**; between 5 and 50 us the results stay the same |
+| 4 us per pulse width count | Inferred, see [engine_control.md](../docs/en/engine_control.md) |
+| Injector flow | Chosen so that the fuel trim at warm idle is small. So the simulator **cannot tell whether a calibration is rich or lean** by a few percent |
+| Engine | Mean value model: air through throttle and idle valve, manifold filling, volumetric efficiency, fuel film in the port, torque from charge, mixture and spark angle, friction, coolant. Plausible numbers of a 2.0 litre engine, none measured on a Neon |
+| Vehicle | 1150 kg, manual gearbox of the Neon. The images for the automatic are driven with the same gearbox and the gear switch closed |
+| Knock, misfire, catalyst, EVAP, EGR | Not modelled. Knock can only be injected as a signal |
+
+What the simulator can show: that code paths work together, that timing and state machines hold, which fault is stored for which
+electrical failure, how the protocols answer. What it cannot show: emissions, power, drivability and anything that depends on the
+real engine or on the electronics around the CPU. A result from here is not a release for a car.
+
+## Checks of the core
+
+```
+gcc -O2 -Iemulator -o build/core_vectors emulator/core_vectors.c
+build/core_vectors 100 > build/vectors.txt && node emulator/core_compare.mjs build/vectors.txt
+```
+
+The older HC11 tools in `research/tools` execute single routines or interrupt handlers for the work on FCC Enhanced. They stay as they
+are and serve as the second opinion for the core.

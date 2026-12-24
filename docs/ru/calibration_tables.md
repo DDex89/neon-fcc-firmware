@@ -326,7 +326,7 @@
 | `$C3C7` | `LC3C7` | Асинхронный впрыск: карта 9 x 9 базовой длительности; первые три байта относятся к нулевой строке | `09 09 00 09 0A 0B 0C 0D 0E 0E 0E 0F 09 09 0A 0B 0C 0D 0D 0E 0F 08 09 0A` … | то же | `PTELookupLatency` |
 | `$C41B` | `POSTIG` | Наименьшее движение РХХ, на которое добавляется топливо | `$05` = 5 шагов | то же | `TransFuel_StoreLeanOutFactor` |
 | `$C41C` | `AISPL2` | Топливо на открытие РХХ: множитель по температуре ОЖ (x = `CoolantTemp`, °C) | 27→32, 49→15 | то же | `TransFuel_StoreLeanOutFactor` |
-| `$C42B` | `AISNLC` | Уменьшение топлива при закрытии РХХ, по температуре ОЖ (x = `CoolantTemp`, °C) | 127→16 | то же | `TransFuel_StoreLeanOutFactor` |
+| `$C42B` | `AISNLC` | Топливо на открытие РХХ: спад добавки за событие зажигания (x 4 мкс), по температуре ОЖ (x = `CoolantTemp`, °C) | 127→16 | то же | `TransFuel_StoreLeanOutFactor` |
 | `$C43A` | `LC43A` | Топливо на движение РХХ: множитель по числу шагов (x = `CoolantTemp`, °C) | -121→1, -98→6 | то же | `TransFuel_StoreLeanOutFactor` |
 
 <a id="sC449"></a>

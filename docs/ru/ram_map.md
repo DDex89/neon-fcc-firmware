@@ -571,7 +571,7 @@
 | `$044C` | `InjTimingMapLast` | MAP при последней смене кода фазы | кПа = код x 0,410 | 2: PTELookupLatency | 2: PTELookupLatency, StoreMAPVoltsAndCalcMAPValue |
 | `$044D` | `InjTimingRpmLast` | Обороты при последней смене кода фазы | об/мин = код x 32 | 2: PTELookupLatency | 1: PTELookupLatency |
 | `$044E` | `InjectorFaultIndex` | Форсунка, чей драйвер проверяется |  | 1: VerifyOperationOfFuelInjectorDrivers_MM | 1: CrankInterrupt_HandleCamSensorRisingEdgeA |
-| `$044F` | `AISEnleanmentPW` | Уменьшение топлива при закрытии РХХ |  | 1: IncludeInjectorLatency | 2: TransFuel_StoreLeanOutFactor |
+| `$044F` | `AisEnrichmentDecayStep` | Спад добавки топлива на РХХ за событие зажигания, 4 мкс на единицу |  | 1: IncludeInjectorLatency | 2: TransFuel_StoreLeanOutFactor |
 | `$0450` | `FuelReturnEvents` | События после возврата топлива |  | 3: CrankInterrupt_CalculateFuel, CrankInterrupt_HandleCamSensorRisingEdgeA, CylinderCutPattern | 5: ControlEngineCutout_MM, CrankInterrupt_CalculateFuel, CrankInterrupt_FallingEdge, Cutout_CheckRevLimitingValues … |
 | `$0451` | `DeltaToDesiredAISPos` | Наибольший требуемый шаг открытия РХХ | шагов = шаги РХХ | 2: TransFuel_StoreLeanOutFactor | 2: TransFuel_StoreLeanOutFactor |
 | `$0452` | `FuelPressureFactor` | Топливный множитель по перепаду давления на форсунке |  | 2: IncludeInjectorLatency, PTELookupLatency | 1: CalculateSumOfAllFuelModifiers_MM |

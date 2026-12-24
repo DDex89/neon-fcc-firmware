@@ -2546,8 +2546,8 @@
 },
 "044F": {
 "unit": "n",
-"en": "Fuel reduction for a closing idle valve",
-"ru": "Уменьшение топлива при закрытии РХХ"
+"en": "Decay of the idle valve extra fuel per ignition event, 4 us per count",
+"ru": "Спад добавки топлива на РХХ за событие зажигания, 4 мкс на единицу"
 },
 "0450": {
 "unit": "n",

@@ -19,9 +19,10 @@
 ; THRTCN, LMAPTC, LOTIME vs coolant). A rise above MAPTRG / POSTRG (limited by MAPMAX / THRMAX)
 ; gives an additive pulse Pulsewidth_PartThrottleEnrichment_HB = delta x AESLOP or POSSLP (vs
 ; coolant). A fall gives the lean-out factors (LOTTHR, NEGSL2, triggers LOTTRG/LOTRG2/DECTRG with
-; hysteresis, minimum RPM LOTRPM) and inhibits the O2 controller for DCELTM afterwards. AIS motor
-; steps also produce a small enrichment or enleanment pulse (AISPL1/AISPL2/AISNLC) so idle mixture
-; follows the air change.
+; hysteresis, minimum RPM LOTRPM) and inhibits the O2 controller for DCELTM afterwards. When the
+; idle valve has to open by at least POSTIG steps, extra fuel is set: (AISPL1(coolant) x
+; AISPL2(steps) / 64 + AISPL1) x 16 counts of 4 us; it falls by AISNLC(coolant) per ignition
+; event. A closing valve changes nothing.
 ;
 ; Called from: MainSubLoop
 ;---------------------------------------------------------------------------------------------------
@@ -306,7 +307,7 @@ L6F24:
 L6F3F:
         cmpa    >POSTIG_MinAisPulseRequireToTriggerEnrichment ; POSTIG: Smallest idle valve movement that adds fuel
         bcs     L6F70
-        clr     >AISEnleanmentPW
+        clr     >AisEnrichmentDecayStep
         ldaa    >DeltaToDesiredAISPos
         ldx     #AISPL1_AISEnrichmentFactorFromAISPulse ; Extra fuel for idle valve moves: factor over the number of steps
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
@@ -336,9 +337,9 @@ L6F66:
 
 L6F70:
         ldaa    <CoolantTemp
-        ldx     #AISNLC_AISEnleanmentPWFromCoolantTemp ; AISNLC: Fuel reduction for a closing idle valve, over coolant temperature
+        ldx     #AISNLC_AISEnleanmentPWFromCoolantTemp ; AISNLC: Idle valve fuel: decay of the extra fuel per ignition event (x 4 us), over coo
         jsr     >Lookup4ByteTable                    ; 2D table lookup with linear interpolation ("point-slope" format).
-        staa    >AISEnleanmentPW
+        staa    >AisEnrichmentDecayStep
 L6F7B:
         clr     >DeltaToDesiredAISPos
 L6F7E:

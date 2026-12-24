@@ -1196,9 +1196,9 @@
 },
 "C42B": {
 "unit": "2d",
-"ru": "Уменьшение топлива при закрытии РХХ, по температуре ОЖ",
+"ru": "Топливо на открытие РХХ: спад добавки за событие зажигания (x 4 мкс), по температуре ОЖ",
 "x": "CoolantTemp",
-"en": "Fuel reduction for a closing idle valve, over coolant temperature"
+"en": "Idle valve fuel: decay of the extra fuel per ignition event (x 4 us), over coolant temperature"
 },
 "C43A": {
 "unit": "2d",

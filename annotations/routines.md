@@ -226,7 +226,8 @@ external I/O device - $0424 (cylinder 1), $0428 (cylinder 2), $042C (cylinder 3)
 bit 2 = cyl 1, bit 3 = cyl 3, i.e. the 1-3-4-2 firing order). The write itself starts the pulse; the
 device ends it. If the pulse is longer than $7D (0.5 ms) and the ASD voltage is present ($0400 bit 4),
 $04 is written to IODev_InjectorCommand ($0410): that clears the "turn-off seen" event, which
-VerifyOperationOfFuelInjectorDrivers_MM checks when all injectors are off again. The AIS-related enrichment/enleanment pulse is handled here too.
+VerifyOperationOfFuelInjectorDrivers_MM checks when all injectors are off again. The extra fuel for an opening
+idle valve (Pulsewidth_AISEnrichment_HB) loses AisEnrichmentDecayStep here at every event.
 
 ## 8A95 CalculateInjectorPulsewidthForEngineRunning
 Running fuel: base injector pulse width from MAP and RPM, then all multiplicative corrections. [reviewed]
@@ -272,8 +273,10 @@ Runs in the main loop. Compares MAP and TPS with their filtered averages (time c
 THRTCN, LMAPTC, LOTIME vs coolant). A rise above MAPTRG / POSTRG (limited by MAPMAX / THRMAX) gives an
 additive pulse Pulsewidth_PartThrottleEnrichment_HB = delta x AESLOP or POSSLP (vs coolant). A fall
 gives the lean-out factors (LOTTHR, NEGSL2, triggers LOTTRG/LOTRG2/DECTRG with hysteresis, minimum
-RPM LOTRPM) and inhibits the O2 controller for DCELTM afterwards. AIS motor steps also produce a
-small enrichment or enleanment pulse (AISPL1/AISPL2/AISNLC) so idle mixture follows the air change.
+RPM LOTRPM) and inhibits the O2 controller for DCELTM afterwards. When the idle
+valve has to open by at least POSTIG steps, extra fuel is set: (AISPL1(coolant) x AISPL2(steps) / 64 +
+AISPL1) x 16 counts of 4 us; it falls by AISNLC(coolant) per ignition event. A closing valve changes
+nothing.
 
 ## 72F8 CalculatePartThrottleEnrichmentAndLatency_MM
 Throttle enrichment factor (part throttle / WOT) and injector latency. [reviewed - data flow]

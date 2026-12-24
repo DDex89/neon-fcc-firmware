@@ -2679,7 +2679,8 @@ TransitionFromStartToRunComplete:
 ; itself starts the pulse; the device ends it. If the pulse is longer than $7D (0.5 ms) and the
 ; ASD voltage is present ($0400 bit 4), $04 is written to IODev_InjectorCommand ($0410): that
 ; clears the "turn-off seen" event, which VerifyOperationOfFuelInjectorDrivers_MM checks when all
-; injectors are off again. The AIS-related enrichment/enleanment pulse is handled here too.
+; injectors are off again. The extra fuel for an opening idle valve (Pulsewidth_AISEnrichment_HB)
+; loses AisEnrichmentDecayStep here at every event.
 ;---------------------------------------------------------------------------------------------------
 IncludeInjectorLatency:
         xgdy
@@ -2689,7 +2690,7 @@ IncludeInjectorLatency:
         jsr     >DebugMode_InjectorOverride          ; Diagnostic override of the injector pulse width.
         std     <InjectorPulsewidth_HB
         ldd     <Pulsewidth_AISEnrichment_HB
-        subb    >AISEnleanmentPW
+        subb    >AisEnrichmentDecayStep
         bcc     L8B6A
         sbca    #$00
         bcc     L8B6A

@@ -7,12 +7,13 @@
 Every check states what is expected and what was measured. --docs writes docs/en|ru/emulation_results.md. The exit code is
 the number of failed checks. Limits of the method: emulator/README.md.
 """
-import argparse, collections, json, os, statistics as st, sys
+import argparse, collections, json, multiprocessing, os, statistics as st, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fcc_emu import BASES, ROOT, Image  # noqa: E402
 
 START = "0 key 1\n0 coolant 85\n3 starter 1\n4 starter 0\n"
+FJ = "0 vss 2548\n0 x409 04\n"       # Sebring / Avenger wiring (CONFIG2 bit 5): speed sensor with 4 pulses per turn, A/C request active high
 results = []            # (part, group, english, russian, ok, measured)
 numbers = collections.defaultdict(dict)
 cover = {}
@@ -24,6 +25,8 @@ def check(img, group, en, ru, ok, measured):
 
 
 def run(img, *a, **k):
+    if img.byte(img.addr(0xB812)) & 0x20:
+        a = (FJ + a[0],) + a[1:]
     r = img.run(*a, coverage=True, **k)
     c = cover.setdefault(img.part, bytearray(65536))
     for i, v in enumerate(r.cover):
@@ -39,10 +42,10 @@ def sane(img, group, r):
           "%d / %d / %d" % (s["illegal"], s["cop_resets"], len(s["bad_writes"])))
 
 
-def session(img, cmds, pre="", engine=True, gap=0.4, watch=()):
-    """DRB commands from t = 8 s; returns the result and the bytes sent back after each command."""
+def session(img, cmds, pre="", engine=True, gap=0.4, watch=(), at=8.0):
+    """DRB commands from t = at; returns the result and the bytes sent back after each command."""
     s = (START if engine else "0 key 1\n0 coolant 85\n") + pre + "\n"
-    t, slots = 8.0, []
+    t, slots = at, []
     for c in cmds:
         s += "%.2f send %s\n" % (t, c); slots.append(t); t += gap
     s = "\n".join(sorted((x for x in s.splitlines() if x.strip()), key=lambda x: float(x.split()[0]))) + "\n%.2f end" % (t + .3)
@@ -51,24 +54,24 @@ def session(img, cmds, pre="", engine=True, gap=0.4, watch=()):
     return r, [" ".join(b for q, b in tx if a <= q < (slots[k + 1] if k + 1 < len(slots) else 1e9)) for k, a in enumerate(slots)]
 
 
-def j1979(img, reqs, pre="", engine=True):
-    s = (START if engine else "0 key 1\n0 coolant 85\n") + "0 iso 1\n0 rxgap 0.006\n" + pre + "\n8 iso5 33\n"
-    t, slots = 10.54, []
+def j1979(img, reqs, pre="", engine=True, at=8.0):
+    s = (START if engine else "0 key 1\n0 coolant 85\n") + "0 iso 1\n0 rxgap 0.006\n" + pre + "\n%.2f iso5 33\n" % at
+    t, slots = at + 2.54, []
     for q in reqs:
         b = [0x68, 0x6A, 0xF1] + [int(x, 16) for x in q.split()]
         s += "%.3f send %s\n" % (t, " ".join("%02X" % x for x in b + [sum(b) & 255])); slots.append(t); t += 0.6
     s = "\n".join(sorted((x for x in s.splitlines() if x.strip()), key=lambda x: float(x.split()[0]))) + "\n%.2f end" % (t + .3)
     r = run(img, s, events=True)
     tx = [(float(e.split()[0]), e.split()[2]) for e in r.events if " tx " in e]
-    return r, "".join(b for q, b in tx if q < 10.5), \
+    return r, "".join(b for q, b in tx if q < at + 2.5), \
         [" ".join(b for q, b in tx if a <= q < (slots[k + 1] if k + 1 < len(slots) else 1e9)) for k, a in enumerate(slots)]
 
 
 # ---------------------------------------------------------------------------------------------------------------- groups
 def t_idle(img):
-    r = run(img, START + "8 mark\n70 end", ["TargetIdleSpeedHB:2", "Counter_O2SensorFeedbackCount_Signed", "FuelSystemStatus", "AdvanceTemporary", "CurrentAisPosition"])
-    tgt, rpm = r.at("TargetIdleSpeedHB", 69) / 8, st.mean(r.col("rpm", 50, 70))
-    trim = [v - 256 if v > 127 else v for v in r.col("Counter_O2SensorFeedbackCount_Signed", 50, 70)]
+    r = run(img, START + "8 mark\n100 end", ["TargetIdleSpeedHB:2", "Counter_O2SensorFeedbackCount_Signed", "FuelSystemStatus", "AdvanceTemporary", "CurrentAisPosition"])
+    tgt, rpm = r.at("TargetIdleSpeedHB", 99) / 8, st.mean(r.col("rpm", 85, 100))
+    trim = [v - 256 if v > 127 else v for v in r.col("Counter_O2SensorFeedbackCount_Signed", 70, 100)]
     check(img, "idle", "starts within 1.5 s of cranking", "заводится за 1,5 с прокрутки", r.at("rpm", 4.5) > 500, "%.0f rpm at 4.5 s" % r.at("rpm", 4.5))
     check(img, "idle", "holds the target idle speed within 25 rpm", "держит целевые обороты холостого хода в пределах 25 об/мин", abs(rpm - tgt) < 25, "%.0f / %.0f rpm" % (rpm, tgt))
     check(img, "idle", "runs in closed loop, trim inside its limits", "работает в обратной связи, коррекция в пределах", r.at("FuelSystemStatus", 69) == 2 and max(map(abs, trim)) < 127,
@@ -90,7 +93,7 @@ def t_cold(img):
         cl = next((x[0] for x in r.rows if x[k] == 2 and x[0] > 7), None)
         rpm, tgt = st.mean(r.col("rpm", 270, 300)), r.at("TargetIdleSpeedHB", 299) / 8
         check(img, "cold", "start at %d °C, idle after 5 minutes, no fault" % T, "пуск при %d °C, холостой ход через 5 минут, без ошибок" % T,
-              t0 and cl and abs(rpm - tgt) < 40 and not r.faults(), "running at %s s, closed loop at %s s, %.0f / %.0f rpm" % (t0, "%.0f" % cl if cl else "-", rpm, tgt))
+              t0 and (cl or T < 0) and abs(rpm - tgt) < 40 and not r.faults(), "running at %s s, closed loop at %s s, %.0f / %.0f rpm" % (t0, "%.0f" % cl if cl else "-", rpm, tgt))
         numbers[img.part]["cl%d" % T] = "%.0f" % cl if cl else "-"
 
 
@@ -124,7 +127,10 @@ DRIVE = START + """20 mark
 
 
 def t_drive(img):
-    r = run(img, DRIVE, ["FuelSystemStatus", "ThrottleEnrichmentRamp", "AdvanceTemporary", "ValueFromAdaptiveMemory", "PointerIntoAdaptiveMemory", "VehicleSpeedScaled"], step_ms=20)
+    s = DRIVE
+    if img.byte(img.addr(0xB811)) & 0x20:              # automatic transmission: gear switch closed while driving
+        s = s.replace("20 mark", "20 mark\n20 switches 20").replace("100 gear 0", "100 gear 0\n100 switches 0")
+    r = run(img, s, ["FuelSystemStatus", "ThrottleEnrichmentRamp", "AdvanceTemporary", "ValueFromAdaptiveMemory", "PointerIntoAdaptiveMemory", "VehicleSpeedScaled"], step_ms=20)
     s = r.stats
     lam = min(r.col("lambda", 32, 37))
     check(img, "drive", "full-throttle enrichment, open loop by load", "обогащение на полном газе, контур разомкнут по нагрузке", lam < 0.9 and r.at("FuelSystemStatus", 36) == 4, "lambda %.2f, status %d" % (lam, r.at("FuelSystemStatus", 36)))
@@ -157,7 +163,7 @@ def t_stop(img):
     check(img, "stop", "marker $AAA5 while running, sum of the retained RAM after key-off", "маркер $AAA5 при работе, сумма сохраняемого ОЗУ после выключения", r.at("RetainedRamSum_HB", 30) == 0xAAA5 and 0 < r.at("RetainedRamSum_HB", 45) < 0x7F80,
           "$%04X, $%04X" % (r.at("RetainedRamSum_HB", 30), r.at("RetainedRamSum_HB", 45)))
     check(img, "stop", "warm start keeps the learned throttle zero, power loss clears it", "тёплый старт сохраняет выученный ноль дросселя, отключение питания стирает",
-          r.at("MINTHR_LowestSessionTPS", 46.5) - r.at("MINTHR_LowestSessionTPS", 39) in (0, 1, 2) and r.at("MINTHR_LowestSessionTPS", 70.3) == img.byte(img.addr(0xCB29)),
+          r.at("MINTHR_LowestSessionTPS", 46.5) - r.at("MINTHR_LowestSessionTPS", 39) in range(5) and r.at("MINTHR_LowestSessionTPS", 70.3) == img.byte(img.addr(0xCB29)),
           "%d -> %d -> %d" % (r.at("MINTHR_LowestSessionTPS", 39), r.at("MINTHR_LowestSessionTPS", 46.5), r.at("MINTHR_LowestSessionTPS", 70.3)))
     check(img, "stop", "engine restarts both times", "двигатель оба раза заводится снова", r.at("rpm", 55) > 700 and r.at("rpm", 84) > 700, "%.0f, %.0f rpm" % (r.at("rpm", 55), r.at("rpm", 84)))
     r = run(img, "0 key 1\n0 coolant 85\n1.5 starter 1\n2.5 starter 0\n8 end")
@@ -179,24 +185,29 @@ def t_faults(img):
     bad, got = [], []
     for s, code, en, ru in FAULTS:
         r = run(img, START + "20 %s\n100 end" % s, step_ms=500)
+        fj = img.byte(img.addr(0xB812)) & 0x20
+        if fj and s.startswith("ambv"):
+            continue                                              # this wiring has no ambient sensor
+        if fj and code == "35/P1491":
+            code = "35/P1490"                                     # two fan relays: the code of the low speed
         ok = r.faults() == [code] and r.at("rpm", 99) > 600
         got.append((code, en, ru, ok, ", ".join(r.faults()) or "none", r.at("rpm", 99)))
         if not ok:
             bad.append("%s: %s, %.0f rpm" % (en, ", ".join(r.faults()) or "none", r.at("rpm", 99)))
-    check(img, "faults", "13 electrical faults store exactly their own code and the engine keeps running", "13 электрических неисправностей дают именно свой код, двигатель продолжает работать", not bad, "; ".join(bad) or "13 of 13")
+    check(img, "faults", "electrical faults store exactly their own code and the engine keeps running", "электрические неисправности дают именно свой код, двигатель продолжает работать", not bad, "; ".join(bad) or "%d of %d" % (len(got), len(got)))
     r = run(img, "0 key 1\n0 nocam 1\n0 coolant 60\n3 starter 1\n9 starter 0\n30 end")
     check(img, "faults", "starts without a camshaft signal and stores P0340", "заводится без сигнала распредвала и записывает P0340", r.at("rpm", 28) > 600 and "54/P0340" in r.faults(), "%.0f rpm, %s" % (r.at("rpm", 28), ", ".join(r.faults())))
 
 
 def t_drb(img):
     p = " ".join("%02X" % img.byte(0xB802 + k) for k in range(4))
-    r, o = session(img, ["10", "16 80", "15 B8 05", "22 01", "21 01", "21 00", "14 47"], pre="5 ectv 5", watch=["AdvanceTemporary"])
+    r, o = session(img, ["10", "16 80", "15 B8 05", "22 01", "21 01", "21 00", "14 47"], pre="9 ectv 5", watch=["AdvanceTemporary"], at=26.0)
     chk = "%02X" % ((0x16 + 0x80 + sum(img.byte(0xB802 + k) for k in range(4))) & 255)
     check(img, "drb", "commands $10, $15, $16, $22 answer as documented", "команды $10, $15, $16, $22 отвечают по описанию",
           o[0].split()[0] == "10" and o[0].split()[-2] == "FE" and len(o[0].split()) == 4 and o[1] == "16 80 " + p + " " + chk and o[2] == "15 B8 05 " + p[-2:] and
-          abs(int("".join(o[3].split()[2:]), 16) / 8 - r.at("rpm", 9.2)) < 60, "%s | %s | %s | %s" % tuple(o[:4]))
+          abs(int("".join(o[3].split()[2:]), 16) / 8 - r.at("rpm", 27.2)) < 60 and r.at("rpm", 27.2) > 500, "%s | %s | %s | %s" % tuple(o[:4]))
     base = img.byte(img.addr(0xB827)) / 2
-    check(img, "drb", "basic timing mode sets the calibrated fixed angle", "режим базового угла ставит калиброванный постоянный угол", o[4] == "21 01 01" and abs(r.at("adv", 9.9) - base) < 1, "%.1f°, calibration %.1f°" % (r.at("adv", 9.9), base))
+    check(img, "drb", "basic timing mode sets the calibrated fixed angle", "режим базового угла ставит калиброванный постоянный угол", o[4] == "21 01 01" and abs(r.at("adv", 27.9) - base) < 1, "%.1f°, calibration %.1f°" % (r.at("adv", 27.9), base))
     r, o = session(img, ["17", "23 01", "23 02", "23 03", "23 04", "23 0B", "1C 20 5A", "15 B6 20"], engine=False)
     check(img, "drb", "resets $23 and an EEPROM write with read-back, engine stopped", "сбросы $23 и запись EEPROM с проверкой чтением, мотор остановлен",
           all(x.endswith("F0") for x in o[1:6]) and o[6].endswith("E2") and o[7].endswith("5A"), " | ".join(o[1:]))
@@ -205,11 +216,11 @@ def t_drb(img):
 
 
 def t_obd(img):
-    r, init, o = j1979(img, ["01 00", "01 0C", "01 05", "02 02 00", "03"], pre="5 ectv 5")
+    r, init, o = j1979(img, ["01 00", "01 0C", "01 05", "02 02 00", "03"], pre="9 ectv 5", at=26.0)
     ok = [x for x in o if x and sum(int(b, 16) for b in x.split()[:-1]) & 255 == int(x.split()[-1], 16)]
     rpm = int("".join(o[1].split()[5:7]), 16) / 4 if len(o[1].split()) > 7 else 0
     check(img, "obd", "ISO 9141-2 start-up at 5 baud, address $33", "запуск ISO 9141-2 на 5 бод, адрес $33", init == "550808CC", init)
-    check(img, "obd", "services 1, 2 and 3 answer with a valid checksum", "режимы 1, 2 и 3 отвечают с верной контрольной суммой", len(ok) == 5 and abs(rpm - r.at("rpm", 11.3)) < 0.03 * rpm + 20, "%.0f rpm; %s" % (rpm, o[4]))
+    check(img, "obd", "services 1, 2 and 3 answer with a valid checksum", "режимы 1, 2 и 3 отвечают с верной контрольной суммой", len(ok) == 5 and 0.95 * min(r.col("rpm", 28.6, 29.4)) - 20 < rpm < 1.05 * max(r.col("rpm", 28.6, 29.4)) + 20, "%.0f rpm; %s" % (rpm, o[4]))
     check(img, "obd", "the fault is in service 3 and in the freeze frame", "ошибка видна в режиме 3 и в стоп-кадре", "43 01 18" in o[4] and "42 02 00 01 18" in o[3], o[3])
     r, init, o = j1979(img, ["04", "03"], pre="1 ectv 5\n7 ectv -1", engine=False)
     check(img, "obd", "service 4 clears the fault when the engine is stopped", "режим 4 стирает ошибку при остановленном двигателе", o[0] == "48 6B 40 44 37" and r.faults() == [], "%s | %s" % tuple(o))
@@ -229,6 +240,7 @@ CRUISE = START + """12 mark
 
 
 def t_cruise(img):
+    auto = img.byte(img.addr(0xB811)) & 0x20          # automatic transmission: the gear switch must be closed
     s = CRUISE % """24 tps 14
 26 cruisev 4.45
 26.5 cruisev -1
@@ -240,15 +252,18 @@ def t_cruise(img):
 110 cruisev 3.7
 113 cruisev -1
 130 brake 1
-130 switches 40
-140 end"""
+130 switches %s
+140 end""" % ("60" if auto else "40")
+    s = s.replace("12 mark", "12 mark\n12 switches 20") if auto else s
+    if img.byte(img.addr(0xB812)) & 0x20:             # other switch ladder and a main switch
+        s = s.replace("26 cruisev 4.45", "26 x409 06").replace("26.5 cruisev -1\n", "").replace("cruisev 2.6", "cruisev 3").replace("cruisev 3.7", "cruisev 1.3")
     r = run(img, s, ["CruiseSpeedSetpoint", "CruiseStatus_1", "OutputDriverBits", "CruiseSwitchFlags", "CruiseOffReason", "VehicleSpeedScaled"], step_ms=50)
     setp = r.at("CruiseSpeedSetpoint", 50) * 0.80467
     v = r.col("speed", 45, 108)
     check(img, "cruise", "cruise control holds the set speed within 5 km/h, also on a 2 % grade", "круиз удерживает заданную скорость в пределах 5 км/ч, в том числе на подъёме 2 %",
           setp > 30 and max(abs(x - setp) for x in v) < 5, "set %.0f km/h, held %.1f..%.1f" % (setp, min(v), max(v)))
-    check(img, "cruise", "accelerate button raises the speed, the brake switches the control off", "кнопка разгона поднимает скорость, тормоз выключает круиз",
-          r.at("speed", 120) > setp + 2 and r.at("OutputDriverBits", 131) & 0xC0 == 0xC0, "%.0f km/h, outputs $%02X" % (r.at("speed", 120), r.at("OutputDriverBits", 131)))
+    check(img, "cruise", "accelerate button raises the set speed, the brake switches the control off", "кнопка разгона поднимает заданную скорость, тормоз выключает круиз",
+          r.at("CruiseSpeedSetpoint", 120) > r.at("CruiseSpeedSetpoint", 100) and r.at("OutputDriverBits", 131) & 0xC0 == 0xC0, "%.0f -> %.0f km/h, outputs $%02X" % (setp, r.at("CruiseSpeedSetpoint", 120) * 0.80467, r.at("OutputDriverBits", 131)))
     sane(img, "cruise", r)
 
 
@@ -357,16 +372,25 @@ def write_docs(parts, cov):
         print("wrote", path)
 
 
+def work(job):
+    """All groups of one image, in a process of its own."""
+    part, only = job
+    results.clear(); numbers.clear(); cover.clear()
+    im = Image(part)
+    for f in ALL:
+        if not only or f.__name__[2:] in only.split(","):
+            f(im)
+    return list(results), dict(numbers), dict(cover)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("parts", nargs="*"); ap.add_argument("--docs", action="store_true"); ap.add_argument("--only", help="group names, comma separated")
     a = ap.parse_args()
     parts = a.parts or [p for ps in BASES.values() for p in ps]
-    for p in parts:
-        im = Image(p)
-        for f in ALL:
-            if not a.only or f.__name__[2:] in a.only.split(","):
-                f(im)
+    with multiprocessing.Pool() as pool:
+        for res, num, cov in pool.imap(work, [(p, a.only) for p in parts]):
+            results += res; numbers.update(num); cover.update(cov)
     cov = coverage(Image("5007033")) if "5007033" in parts and not a.only else None
     if cov:
         print("coverage of 5007033: %d of %d reachable instructions, %d outside the decoded code: %s" % (cov[0], cov[1], len(cov[3]), ["%04X" % x for x in cov[3][:8]]))

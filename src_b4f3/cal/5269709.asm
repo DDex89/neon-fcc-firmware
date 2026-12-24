@@ -2359,7 +2359,7 @@ AISPL2_AISEnrichmentFactorFromCoolantTemp:
 
 ; ==================================================================================================
 ; AISNLC - AISEnleanmentPWFromCoolantTemp
-;   Fuel reduction for a closing idle valve, over coolant temperature
+;   Idle valve fuel: decay of the extra fuel per ignition event (x 4 us), over coolant temperature
 ;   group: Fuel / Transient Enrichment / PumpShot Calculation / AIS PumpShot
 ;   axes: x = CoolantTemp -200 260 degF | y = out_desc 0 255 out
 ; ==================================================================================================

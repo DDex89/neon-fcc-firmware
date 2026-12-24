@@ -1,0 +1,138 @@
+# What was found in the original firmware
+
+Errors, leftovers and surprising behaviour of the original images. `src/` stays the exact copy of the original, so nothing here is
+corrected there; corrections belong to [FCC Enhanced](../../enhanced/README.md).
+
+Evidence: **[code]** read in the program, **[sim]** seen in the [simulator](../../emulator/README.md), **[proven]** the exact command
+sequence was executed on both sides, **[car]** seen on hardware. Nothing on this page is [car] yet. Everything marked [sim] can be repeated with
+`python3 emulator/probe_findings.py <name> --parts all`; the name is given in the text.
+
+## Summary
+
+| # | Finding | Images | Effect | Priority for Enhanced |
+|---|---|---|---|---|
+| 1 | Knock retard is switched off by the calibration | 5269718, 5007033 | No protection against knock | high, one byte |
+| 2 | The processor is full: at 6000 rpm the main loop runs 3 to 4 times slower than intended | all | Slow corrections come late, all times counted in passes stretch | high for every extension |
+| 3 | A crank edge can be lost above 5,500 rpm | all | One spark and two injections missing, sometimes code 11 / P1391 | high |
+| 4 | Two lost updates between main program and interrupts | all | A step of knock retard, a delay after the start | medium, repairs exist in C4 |
+| 5 | Engine speed reads 0.9 % high | all | The limiter cuts about 70 rpm early | low |
+| 6 | Scan tool command `$14 $4B` crashes the program | all | Restart of the controller within milliseconds | low, simple |
+| 7 | A wrong bit in CCD message `$A4` | all | Depends on a fuel memory cell | low |
+| 8 | A start within 0.7 s after the battery was connected stalls | all | Engine dies once | low |
+| 9 | Development mode left on | 5007033 | Spark and injection can be overridden over the diagnostic link | decide |
+| 10 | Checksum error is not reported | 5269718, 5007033 | A damaged ROM goes unnoticed | decide |
+
+## 1. No knock control in the two racing images
+
+`KNKMAP` `$BB86` is the manifold pressure above which knock retard works. In 15 factory images it is `$56` (35 kPa), in 5269718 and
+5007033 `$FE` (104 kPa), a value that an engine without boost does not reach. 5007033 also has the threshold `DLTKNK` at 254, and in
+5269718 the largest retard `MAXRTD` is 0. [code]
+
+With a strong knock signal at 60 % throttle the other images take back 4 to 8°, these two 0°. [sim, `knock`]
+
+For the owner of such a unit it means: the spark map must be safe by itself for the fuel in the tank. It is certainly intended, but
+nobody says so in the documentation of the part.
+
+## 2. Processor load
+
+The main loop is meant to run every 10.75 ms. The interrupt handlers for crankshaft (`Isr_TIC1_CrankEvent`) and the 1.9 ms tick
+(`Isr_TOC1_Periodic`) take a share that grows with engine speed. 5007033, 30 % throttle: [sim, `load`]
+
+| rpm | In interrupts | Mean pass of the main loop | Longest pass |
+|---|---|---|---|
+| 900 | 32 % | 11.5 ms | 15 ms |
+| 2000 | 41 % | 13.7 ms | 18 ms |
+| 3000 | 51 % | 16.1 ms | 20 ms |
+| 4000 | 59 % | 19.0 ms | 23 ms |
+| 5000 | 69 % | 25.1 ms | 30 ms |
+| 6000 | 77 % | 34.6 ms | 40 ms |
+| 7000 | 86 % | 55.9 ms | 69 ms |
+
+The factory images with OBD-II monitors (B559, B4F3) need 14 ms already at idle and 43 ms at 6000 rpm. While the fuel is cut at the rev limit
+single passes last up to 0.2 s. The watchdog survives this because above 5504 rpm it is also served in the crank interrupt. [code, sim]
+
+What follows from it:
+
+- Spark advance, fuel factors and throttle enrichment are calculated in the main loop. At 6000 rpm they are 35 to 70 ms old, 2 to 3 engine
+  cycles. MAP and pulse width are calculated per cylinder event and are not affected.
+- All times given as "x 11 ms" or "x 2.75 s" hold for a pass of 10.75 ms. On the real clock they are longer, at 6000 rpm more than three times.
+- There is **no spare time for additions** at high speed. Every extension has to save time elsewhere first.
+
+The number can be checked on a real controller without opening it: DRB command `$15 $04 $54` returns the longest pass since the start in units of
+0.512 ms. The simulation of 5007033 gives 28 at idle and 79 after 6000 rpm; one slot is 21. This is the best single test of how well the simulator
+matches the hardware.
+
+## 3. Lost crank edges at high speed
+
+At 6000 rpm the teeth of a group are 0.55 ms apart. The handler of the first tooth takes up to 0.7 ms. If in addition the 1.9 ms tick falls between,
+it is served first, because `HPRIO` is set to `$2B` (OC1 before IC1), and takes another 0.45 ms. Then the next edge arrives before the last one was read and
+is lost. [code, sim]
+
+At constant speed the 17 images lose up to about 7 edges per second at certain speeds between 5,500 and 7,200 rpm (mostly near 6,300-6,500 and 6,800-6,900),
+at others none, depending on how tick and teeth meet. [sim, `edges`] The firmware notices it, drops synchronisation and finds it again
+within the same revolution: one spark and two injections are missing each time. Repeated losses store code 11 / P1391 (intermittent loss of camshaft or crankshaft signal); this happens in the simulator in 2 of 17 full-throttle
+runs and in 8 of 17 runs with a slow sweep.
+
+The lengths of the handlers come from the instruction count and are reliable; the answer time of the companion chip, which is served in the tick, is assumed. A P1391
+without a fault in the wiring after driving at high speed would fit.
+
+Repair for Enhanced: IC1 before OC1 (`HPRIO` `$28`), or a shorter tick.
+
+## 4. Races between main program and interrupts
+
+66 candidates were examined, two variables can matter: `KnockRetardSum_AllCyls` loses a step of retard, `Timer_CountdownFromStartRunForAisFeedback` loses the delay
+before idle control. [proven] Details in [isr_races.md](isr_races.md). The first has no effect in 5269718 and 5007033 as long as finding 1 stands.
+
+## 5. Engine speed
+
+The rpm is calculated from the time of half a revolution with two pairs of constants, one per half (`$CB90`/`$CB92` = `$0749`/`$817C`, `$CB94`/`$CB96` = `$0727`/`$0E00`, the
+same in all images). The result is 0.6 to 1.0 % high on average and changes by about 2 % from half to half. [sim, `speed`] So 7168 in `REVLMT6` cuts at about 7,100 rpm, and
+an idle target of 840 gives 832. The two halves are presumably corrected for the different edges of the signal; with a real sensor the difference may be smaller.
+
+## 6. Scan tool command `$14 $4B`
+
+`$14` returns a value by number. For numbers from `$40` the program takes an address from a table of 11 entries, but accepts 12 numbers. `$4B` jumps to `$BD67`, which is data, and
+ends at an illegal instruction. The trap handler restarts the controller with the RAM intact, the engine drops a few cycles and goes on. [code, sim, `drb4b`] A scan tool that tries all
+numbers will trigger it.
+
+## 7. Message `$A4` on the CCD bus
+
+`CCD_SwitchState` sets bit 7 of the second byte from bit 5 of `$0011`. This address was a flag byte in an older program and is an adaptive fuel cell here, so the bit is
+random. Who reads it is not known. [code]
+
+## 8. First start after the battery was disconnected
+
+With empty RAM the controller first drives the idle valve fully closed, 223 steps, about 1.3 s. If the engine is started 0.3 or 0.7 s after key-on, it fires with a closed valve and dies; from 1.0 s on it
+starts normally. [sim, `early`] Turning the key on and waiting two seconds avoids it.
+
+## 9. Leftovers of the development
+
+- `$D03E` = `$01` in 5007033: over the serial link a mode can be entered that replaces spark and pulse width by values from RAM. Without that session nothing happens. Every other
+  image has `$00`. [code]
+- Not called in B4CC: 3,559 instructions, 8,829 bytes, mostly the OBD-II monitors, purge, cylinder trims, variable rev limit ([code_map.md](code_map.md#code-that-is-never-run)). The factory bases call them.
+- Never read: lamp masks `$B817`-`$B819`, wastegate limit `$C525`, `COILLO`/`COILHI` `$CDA7`/`$CDA8`.
+- Never written: `$01DC` (A/C pressure, read by the A/C and fan logic), `$04B2` (compared once).
+- Secondary air: the output is active for one pass after the start, the run times are 0.
+- EGR in 5007033: enabled in `CONFIG`, but its window is outside anything the engine reaches.
+- The fuel cut at high manifold pressure (`MPSHFT`, `MPSHFA`) comes from the turbo program and is set out of reach.
+
+## 10. Checksum
+
+5269718 and 5007033 calculate the ROM checksum at every start, but the fault descriptor is disabled. The other images store code 53. [code]
+
+## Behaviour that looks like an error but is not
+
+| Observation | Explanation |
+|---|---|
+| Engine stops when the camshaft signal is lost while running, but starts without it | While running, the cam edges confirm the phase; without them synchronisation is given up and the start sequence begins, which works without the sensor and stores P0340. [sim, `cam`] That the restart does not succeed while the engine is still turning depends on the engine model |
+| MAP sensor shorted while driving: no code | The voltage check runs only between 400 and 1500 rpm with the throttle nearly closed. At idle code 14 is stored, but before that the engine may stall on the wrong mixture. [code; sim, `mapv`] |
+| Coolant sensor fails on a warm engine: idle rises, mixture very rich for some seconds | The substitute value is about 21 °C. The idle valve opens for it, and the extra fuel for the opening valve is that of a cold engine. [code; sim, `ect`] |
+| Service 4 of J1979 gives no answer with the engine running | Clearing faults is refused above 0 rpm. [code, sim] |
+| 12° at the timing light although the map says otherwise | Basic timing mode, DRB `$21 $01`. It stays until `$21 $00` |
+| 5013113 shows a wrong vehicle speed in another car | It counts two edges per pulse of the speed sensor (CONFIG2 bit 5), for a sensor with 4 pulses per turn; other cars have 8. Its A/C request is active high, the cruise buttons have other voltages. [code, sim] |
+
+## One path without a confirmed effect
+
+With the A/C clutch on, `DecideToUseDecelFuelCut` restarts the idle filter in every pass as long as the engine speed is more than `DCLRPH` above the target (960 rpm in 4874159, 1,408 to 1,984 rpm in the others). So idle control does nothing
+in that range. If the idle valve were stuck wide open there, the speed would stay high until the A/C switches off. In the final engine model the speed always falls below the limit by itself, so this
+is only noted. [code; sim, `hang`]

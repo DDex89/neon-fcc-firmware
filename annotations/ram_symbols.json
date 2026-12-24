@@ -508,7 +508,7 @@
  "044C": "InjTimingMapLast",
  "044D": "InjTimingRpmLast",
  "044E": "InjectorFaultIndex",
- "044F": "AISEnleanmentPW",
+ "044F": "AisEnrichmentDecayStep",
  "0450": "FuelReturnEvents",
  "0451": "DeltaToDesiredAISPos",
  "0452": "FuelPressureFactor",

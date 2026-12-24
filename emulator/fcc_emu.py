@@ -7,7 +7,7 @@
     30 end\"\"\", watch=["EngineRpm_HB:2", "CoolantTemp"])
     r.stats["cop_resets"], r.col("rpm")[-1], r.ram("FaultList0"), r.faults()
 """
-import csv, hashlib, json, os, re, subprocess, sys, tempfile
+import csv, hashlib, json, os, re, subprocess, sys, tempfile, threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -30,9 +30,12 @@ def simulator():
         src = [os.path.join(HERE, f) for f in ("fcc_sim.c", "hc11.h")]
         h = hashlib.sha256(b"".join(open(f, "rb").read() for f in src)).hexdigest()[:12]
         d = os.path.join(ROOT, "build", "emulator"); os.makedirs(d, exist_ok=True)
-        _sim = os.path.join(d, "fcc_sim_" + h)
-        if not os.path.exists(_sim):
-            subprocess.run([os.environ.get("CC", "cc"), "-O2", "-o", _sim, src[0], "-lm"], check=True)
+        exe = os.path.join(d, "fcc_sim_" + h)
+        if not os.path.exists(exe):
+            tmp = "%s.%d.%d" % (exe, os.getpid(), threading.get_ident())      # several runs may compile at the same time
+            subprocess.run([os.environ.get("CC", "cc"), "-O2", "-o", tmp, src[0], "-lm"], check=True)
+            os.replace(tmp, exe)
+        _sim = exe
     return _sim
 
 

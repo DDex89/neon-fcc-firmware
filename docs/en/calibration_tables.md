@@ -326,7 +326,7 @@ The text says what the code does with the item, not what an old definition file 
 | `$C3C7` | `LC3C7` | Asynchronous fuel pulse: 9 x 9 map of base pulse lengths; the first three bytes are zero-row entries | `09 09 00 09 0A 0B 0C 0D 0E 0E 0E 0F 09 09 0A 0B 0C 0D 0D 0E 0F 08 09 0A` … | same | `PTELookupLatency` |
 | `$C41B` | `POSTIG` | Smallest idle valve movement that adds fuel | `$05` = 5 steps | same | `TransFuel_StoreLeanOutFactor` |
 | `$C41C` | `AISPL2` | Fuel for an opening idle valve: factor over coolant temperature (x = `CoolantTemp`, °C) | 27→32, 49→15 | same | `TransFuel_StoreLeanOutFactor` |
-| `$C42B` | `AISNLC` | Fuel reduction for a closing idle valve, over coolant temperature (x = `CoolantTemp`, °C) | 127→16 | same | `TransFuel_StoreLeanOutFactor` |
+| `$C42B` | `AISNLC` | Idle valve fuel: decay of the extra fuel per ignition event (x 4 us), over coolant temperature (x = `CoolantTemp`, °C) | 127→16 | same | `TransFuel_StoreLeanOutFactor` |
 | `$C43A` | `LC43A` | Extra fuel for idle valve moves: factor over the number of steps (x = `CoolantTemp`, °C) | -121→1, -98→6 | same | `TransFuel_StoreLeanOutFactor` |
 
 <a id="sC449"></a>

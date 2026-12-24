@@ -190,8 +190,10 @@ reference. The [qualified nominal selection model](https://github.com/DDex89/ECU
 - **Tip-out:** a fall gives lean-out factors (`LOTTHR`, `NEGSL2`, triggers `LOTTRG`, `LOTRG2`,
   `DECTRG` with hysteresis, time constants `LMAPTC`, `LOTIME`, minimum RPM `LOTRPM`) and holds the O2
   controller for `DCELTM` afterwards.
-- **AIS steps:** opening or closing the idle air motor adds a small enrichment or enleanment pulse
-  (`AISPL1`, `AISPL2`, `AISNLC`), so the idle mixture follows the air change.
+- **AIS steps:** when the idle valve has to open by at least `POSTIG` steps, extra fuel is added at once: `16 x (AISPL1 x
+  AISPL2 / 64 + AISPL1)` counts of 4 us (`AISPL1` over coolant, `AISPL2` over the number of steps). It falls by `AISNLC`
+  counts (over coolant) at every ignition event. At 21 °C and 9 steps this is 3.1 ms on top of 2 ms, gone after 24
+  events. A closing valve does not lean the mixture.
 - **Deceleration fuel cut-off** (`DecideToUseDecelFuelCut`): closed throttle, RPM between `DCLRPL`
   and `DCLRPH` relative to the target idle speed, coolant above `DCLMCT`, running time above `DCLMER`.
 
