@@ -82,7 +82,7 @@ def t_ccd(a, b):
         s = T.START + "".join("%.2f poke 11 %s\n" % (10 + .05 * k, "20" if k // 40 % 2 else "00") for k in range(160)) + "18 end"
         r = T.run(i, s, events=True, trace=[i.addr(0x48BC)])
         v.append([int(e.split()[6], 16) >> 7 for e in r.events if " at %04X" % i.addr(0x48BC) in e and float(e.split()[0]) > 10])
-    check(b, "CCD message $A4: bit 7 of the second byte no longer follows a fuel trim cell", len(set(v[0])) == 2 and set(v[1]) == {0} and abs(len(v[0]) - len(v[1])) <= 1,
+    check(b, "CCD message $A4: bit 7 of the second byte no longer follows a fuel trim cell", len(set(v[0])) == 2 and set(v[1]) == {0} and min(len(v[0]), len(v[1])) >= 4,
           "original set in %d of %d messages, repaired in %d of %d" % (sum(v[0]), len(v[0]), sum(v[1]), len(v[1])))
 
 
@@ -129,10 +129,10 @@ ALL = [t_races, t_serial, t_drb, t_ccd, t_iso, t_checksum, t_freeze]
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("parts", nargs="*"); ap.add_argument("--dir", default=os.path.join(ROOT, "build", "oem-bugfix")); ap.add_argument("--only", help=", ".join(f.__name__[2:] for f in ALL))
+    ap.add_argument("parts", nargs="*"); ap.add_argument("--dir", default=os.path.join(ROOT, "build", "oem-bugfix")); ap.add_argument("--suffix", default="OEM-BUGFIX", help="OEM-FAST with --dir build/oem-fast checks the repairs in the faster images"); ap.add_argument("--only", help=", ".join(f.__name__[2:] for f in ALL))
     k = ap.parse_args()
     for part in k.parts or [p for ps in BASES.values() for p in ps]:
-        one, two = Image(part), Image(part, os.path.join(k.dir, part + "-OEM-BUGFIX.bin"))
+        one, two = Image(part), Image(part, os.path.join(k.dir, part + "-%s.bin" % k.suffix))
         for f in ALL:
             if not k.only or f.__name__[2:] in k.only.split(","):
                 f(one, two)

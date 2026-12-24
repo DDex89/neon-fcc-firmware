@@ -13,7 +13,7 @@ sequence was executed on both sides, **[car]** seen on hardware. Nothing on this
 | # | Finding | Images | Effect | Priority for Enhanced |
 |---|---|---|---|---|
 | 1 | Knock retard is switched off by the calibration | 5269718, 5007033 | No protection against knock | high, one byte |
-| 2 | The processor is full: at 6000 rpm the main loop runs 3 to 4 times slower than intended | all | Slow corrections come late, all times counted in passes stretch | high for every extension |
+| 2 | The processor is full: at 6000 rpm the main loop runs 3 to 4 times slower than intended | all | Slow corrections come late, all times counted in passes stretch | reduced in [OEM Fast](../../enhanced/oem-fast/README.md) |
 | 3 | A crank edge can be lost above 5,600 rpm, rarely | all | One spark and two injections missing; code 11 / P1391 only at a few speeds held for long | comes with the repair of 2 |
 | 4 | Two lost updates between main program and interrupts | all | A step of knock retard, a delay after the start | repaired |
 | 5 | One tooth of the crank wheel is 1.1° off, and the firmware knows it | all | None in the car; matters for every simulator of the crank signal | for the bench |
@@ -28,6 +28,7 @@ sequence was executed on both sides, **[car]** seen on hardware. Nothing on this
 | 14 | The freeze frame of an unconfirmed fault is never erased | B559, B4F3, B4C2 | The scan tool shows a freeze frame although no fault is stored | repaired |
 | 15 | A nearly empty tank switches off all OBD-II monitors | B559, B4F3, B4C2 | Intended by OBD-II; matters for test benches and engine swaps without the sensor | know it |
 | 16 | OBD-II request for stored codes (service `$03`) spoils a register of the 1.9 ms tick | all | For one tick per answer the I/O device is not served | repaired |
+| 17 | Retard against driveline shock takes the map value of the lower gear row instead of the interpolated one | effect in 11 images | Slightly more retard between two gear ratios when the throttle is opened suddenly | low, one byte |
 
 ## 1. No knock control in the two racing images
 
@@ -63,7 +64,7 @@ What follows from it:
 - Spark advance, fuel factors and throttle enrichment are calculated in the main loop. At 6000 rpm they are 35 to 70 ms old, 2 to 3 engine
   cycles. MAP and pulse width are calculated per cylinder event and are not affected.
 - All times given as "x 11 ms" or "x 2.75 s" hold for a pass of 10.75 ms. On the real clock they are longer, at 6000 rpm more than three times.
-- There is **no spare time for additions** at high speed. Every extension has to save time elsewhere first.
+- There is **no spare time for additions** at high speed. Every extension has to save time elsewhere first. That was done: the [OEM Fast](../../enhanced/oem-fast/README.md) build calculates the same values with less work, 66 % and 20 ms at 6000 rpm.
 
 The number can be checked on a real controller without opening it: DRB command `$15 $04 $54` returns the longest pass since the start in units of
 0.512 ms. The simulation of 5007033 gives 26 at idle, 38 after 3000 rpm and 86 after 6000 rpm; one slot is 21. This is the best single test of how well the simulator
@@ -75,15 +76,15 @@ At 6000 rpm the teeth of a group are 0.55 ms apart. The handler of the first too
 starts up to 0.45 ms late; the third edge then arrives before the second was read, and one is lost. [code, sim]
 
 It is rare. At constant speeds from 5200 to 7200 rpm in steps of 100 one of the 17 images loses edges, 5269718 at 6800 rpm, about one per second. [sim, `edges`] A finer search
-(steps of 20 rpm, 15, 40 and 100 % throttle, 4 s each, five images) gives: 5007033 at 2 of 243 points, 5269718 at none; 4874159, 5269712 and 5269646 only at 15 % throttle in two narrow bands,
+(steps of 20 rpm, 15, 40 and 100 % throttle, 4 s each, five images, `edges_fine`) gives: 5007033 at 2 of 243 points, 5269718 at none; 4874159, 5269712 and 5269646 only at 15 % throttle in two narrow bands,
 5620-5640 and 7000-7140 rpm, there up to 12 per second. The firmware notices the loss, drops synchronisation and finds it again within the same revolution: one spark and
-two injections are missing each time. Only in the upper band did repeated losses store a code (P1391, P1294).
+two injections are missing each time. Only in the upper band did repeated losses store a code (P1391).
 During a pull at full throttle to the rev limit 4 of the 17 images lose one or two edges, without a code ([results](emulation_results.md#images)).
 
 The lengths of the handlers come from the instruction count and are reliable; the answer time of the companion chip, which is served in the tick, is assumed.
 
 The order of service is right already: cam sensor first, then crank, then tick. The program wants to change it on every pass of the main loop (`HPRIO` = `$2B`, tick first), but the HC11 takes a write to these bits only while interrupts
-are masked, and here they are not. So the value `$22` from the reset routine stays. Only shorter handlers would help.
+are masked, and here they are not. So the value `$22` from the reset routine stays. Only shorter handlers help: with those of [OEM Fast](../../enhanced/oem-fast/README.md) edges are lost at 2 instead of 17 of the 1,215 points, one each.
 
 > Until 24 December 2026 this page said that edges are lost at many speeds because the tick is served first, and proposed another `HPRIO` value as a repair. That was an error of the simulator, which accepted the write. It is corrected, and
 > the numbers above are new.
@@ -180,6 +181,14 @@ The answer to the OBD-II request for stored codes is built inside the 1.9 ms tic
 
 No lasting effect was seen. It is an error all the same: what the tick reads there depends on the calibration.
 
+## 17. Map of the retard against driveline shock
+
+When the throttle is opened suddenly, `CalculateRetardFromDeltaRPM` takes back spark and lets the retard fade over time and gear, map `$BCBA`: 5 rows for the ratio of speed to rpm, 7 columns for the time. At `$AB47` it calls the map routine, which returns the result in A, and then loads the
+retard itself into A as well. The product is formed with what the routine happened to leave in B, the value of the row below without interpolation between the rows. `LDAB` instead of `LDAA` at `$AB4A` (opcode `$F6` instead of `$B6`) would give the intended product. [code]
+
+So the retard changes in steps from gear row to gear row and is larger in between, at most by the difference of two rows. The map is all zero in 4874156, 4874158, 4874159, 5269712 and 5269738 and has equal rows in 4874165; the other 11 images are affected. It is not repaired
+in OEM Bugfix, because the values of the map were chosen by driving with this error.
+
 ## Behaviour that looks like an error but is not
 
 | Observation | Explanation |
@@ -190,6 +199,7 @@ No lasting effect was seen. It is an error all the same: what the tick reads the
 | Cold engine idles 20 to 40 rpm off the target for minutes, automatic images most | Dead band of the idle control, set by the calibration; up to 88 rpm in 4874159. The fine correction starts only at 66 °C coolant, in 5013113 never ([details](engine_control.md#how-exactly-the-idle-speed-is-held)). [code, sim] |
 | After a reset while driving (supply voltage gone for a moment) the factory images give no fuel until the pedal is released or the engine has slowed down, 12 to 22 s at constant pedal | The learned closed-throttle value is lost, and the start value `MTHRMX` is 1.8 V. A pedal below that counts as closed, so the overrun cut works. Releasing the pedal for a second ends it. 5269718 and 5007033 (1.04 V) and 5013113 go on at once. [code, sim] |
 | Service 4 of J1979 gives no answer with the engine running | Clearing faults is refused above 0 rpm. [code, sim] |
+| The spark jumps by a few degrees at high speed although the calculated angle stands still | The spark time is set at the first crank edge and calculated again at the second, in steps of 0.6°; if less than 64 us remain then, the coil is fired at once, too early. Which case occurs depends on how late the interrupt gets there. 5007033 from 1000 to 7000 rpm: median deviation 0.7° at full throttle, 95 % of the sparks within 2.4°, single ones 4.7°. [code; sim, `spark`] |
 | 12° at the timing light although the map says otherwise | Basic timing mode, DRB `$21 $01`. It stays until `$21 $00` |
 | 5013113 shows a wrong vehicle speed in another car | It counts two edges per pulse of the speed sensor (CONFIG2 bit 5), for a sensor with 4 pulses per turn; other cars have 8. Its A/C request is active high, the cruise buttons have other voltages. [code, sim] |
 

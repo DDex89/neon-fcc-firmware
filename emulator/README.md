@@ -20,6 +20,8 @@ they revealed about the firmware is in [docs/en/stock_findings.md](../docs/en/st
 | `test_stock.py` | The checks of the original images; `--docs` rewrites the results page |
 | `test_oem_bugfix.py` | Shows every repair of [OEM Bugfix](../enhanced/oem-bugfix/README.md) at work: the original must fail, the repaired image must not |
 | `race_check.c` | Two program pieces, main program and interrupt, in every possible interleaving; used by `test_oem_bugfix.py` |
+| `test_oem_fast.py` | Proves that the faster routines of [OEM Fast](../enhanced/oem-fast/README.md) give the same results, and measures the gain |
+| `equal_check.c` | Runs a routine or a piece of code of two images on the same inputs and compares the results: all inputs where possible, random ones otherwise. For any rewritten HC11 routine |
 | `test_enhanced.py` | Compares a modified image (5007033 or `--part`) with the original: steady points, air pressure, starts, MAP sensor faults, PID `$0B`, limit of injection. For FCC Enhanced and OEM Bugfix |
 | `load_profile.py` | Processor load over engine speed, time per interrupt and main loop pass by routine, also as difference between two images |
 | `monitor_points.py` | Searches the throttle and load at which the EGR and catalyst monitors of an image run; the results are the test points in `test_stock.py` |

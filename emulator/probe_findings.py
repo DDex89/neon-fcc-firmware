@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproduces the findings of docs/en/stock_findings.md that were made in the simulator.
 
-    python3 emulator/probe_findings.py [NAME ...] [--parts 5007033,4874159]
+    python3 emulator/probe_findings.py [NAME ...] [--parts 5007033,4874159] [--roms build/oem-fast/%s-OEM-FAST.bin]
 """
 import argparse, os, re, sys
 
@@ -120,15 +120,46 @@ def early(img):
     return "; ".join("%.1f s: %.0f rpm" % (d, run(img, "0 key 1\n0 coolant 85\n%.1f starter 1\n%.1f starter 0\n%.1f end" % (d, d + 1, d + 9)).at("rpm", d + 8.9)) for d in (0.3, 0.7, 1.0, 1.5, 2.0, 3.0))
 
 
-PROBES = [speed, edges, load, cold_reads, hang, drb4b, cam, mapv, ect, knock, polarity, early]
+def edges_fine(img):
+    """Lost crank edges at constant speeds from 5600 to 7200 rpm in steps of 20, throttle 15, 40 and 100 %, 4 s each: speed (edges)."""
+    o = []
+    for tps in (15, 40, 100):
+        s, n = START + "8 clutch 1\n8 tps %d\n" % tps, []
+        for k, v in enumerate(range(5600, 7201, 20)):
+            t = 8 + 4.5 * k; s += "%.1f rpm %d\n%.1f coolant 90\n" % (t, v, t); n.append((t + .5, t + 4.5, v))
+        r = run(img, s + "%.1f end" % (n[-1][1] + 1), events=True, step_ms=200)
+        e = [float(x.split()[0]) for x in r.events if " overrun IC1" in x]
+        c = [(v, sum(a <= x < b for x in e)) for a, b, v in n]
+        o.append("%d %%: %d of %d points %s" % (tps, sum(1 for x in c if x[1]), len(c), ", ".join("%d (%d)" % x for x in c if x[1])))
+    return "; ".join(o)
+
+
+def spark(img):
+    """Delivered against calculated spark angle, 1000 to 7000 rpm in steps of 250, the last 5 of 80 s: median, 95 %, maximum in degrees."""
+    o = []
+    for tps in (6, 100):
+        d = []
+        for n in range(1000, 7001, 250):
+            r = run(img, START + "8 clutch 1\n8 tps %d\n8 rpm %d\n8 coolant 90\n80 end" % (tps, n), ["AdvanceTemporary"], events=True, step_ms=5)
+            a = [(v - 256 if v > 127 else v) / 2 for v in r.col("AdvanceTemporary", 74, 80)]
+            for x in r.events:
+                y = x.split()
+                if y[1] == "spark" and float(y[0]) > 75:
+                    i = int((float(y[0]) - 74) / .005); d.append(min(abs(float(y[4]) - c) for c in a[i - 6:i + 2]))
+        d.sort(); o.append("throttle %d %%: %.1f, %.1f, %.1f" % (tps, d[len(d) // 2], d[int(len(d) * .95)], d[-1]))
+    return "; ".join(o)
+
+
+PROBES = [speed, edges, load, cold_reads, hang, drb4b, cam, mapv, ect, knock, polarity, early, edges_fine, spark]
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("names", nargs="*", help=", ".join(f.__name__ for f in PROBES)); ap.add_argument("--parts", default="5007033")
+    ap.add_argument("--roms", help="file names of other images on the same programs, %%s = part number")
     a = ap.parse_args()
     parts = ALL_PARTS if a.parts == "all" else a.parts.split(",")
     for f in PROBES:
         if not a.names or f.__name__ in a.names:
             print("%s: %s" % (f.__name__, f.__doc__.strip()))
             for p in parts:
-                print("  %s  %s" % (p, f(Image(p))), flush=True)
+                print("  %s  %s" % (p, f(Image(p, a.roms % p if a.roms else None))), flush=True)

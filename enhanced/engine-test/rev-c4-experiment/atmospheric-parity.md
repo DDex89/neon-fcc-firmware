@@ -64,7 +64,7 @@ Full throttle, share of all interrupts and mean main loop pass:
 | 6500 | 83.8 %, 48 ms | 94.8 %, 160 ms | 89.0 %, 95 ms |
 
 What is left, up to 5 points, is the 16-bit pressure and fuel arithmetic in the crank interrupt (722 -> 782 us per interrupt at 6000 rpm). It costs nothing below 6000 rpm; above it the main loop gets slow, so everything it counts takes longer.
-This is step 3 of the [plan](../../../docs/en/project.md#plan). Repeat with `python3 emulator/load_profile.py 5007033 --new IMAGE`.
+That was step 3 of the [plan](../../../docs/en/project.md#plan) and is solved by the next layer, `build_fast_experiment.py`: 71 %, 25 ms at 6000 rpm, faster than the original at every speed ([OEM Fast](../../oem-fast/README.md#enhanced-c4)). Repeat with `python3 emulator/load_profile.py 5007033 --new IMAGE`.
 
 > **Corrected on the evening of 24 December 2026.** The first version of this page said that C4 lost half of its injections at 6000 rpm and crank edges from 5000 rpm. That was an error of the simulator: it let the program change the order of the interrupts at a
 > moment when the HC11 ignores it ([details](../../../docs/en/stock_findings.md#3-lost-crank-edges-at-high-speed)). With the correct order C4 before the repair keeps 798 of 800 injections at 6000 rpm. All numbers here were measured again; the code of this layer did not change.

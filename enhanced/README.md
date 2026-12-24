@@ -7,12 +7,16 @@ Development area for modified 1995 FCC firmware, independent of the byte-identic
 Alpha Rev C to C3 for 5007033 are **withdrawn** (2026-12-23) because of a control-flow defect in the closed-loop code; see
 [the report](engine-test/rev-c4-experiment/o2-branch-targets-repair.md). The working line is the source-only
 [C4 experiment](engine-test/rev-c4-experiment/README.md). Since 2026-12-24 its top layer passes all checks of the original in the simulator of the
-whole controller and behaves like the original up to 111.6 kPa; above that injection is blocked ([report](engine-test/rev-c4-experiment/atmospheric-parity.md)). The staged builder below does not have this defect and does not
+whole controller and behaves like the original up to 111.6 kPa; above that injection is blocked ([report](engine-test/rev-c4-experiment/atmospheric-parity.md)). With the faster arithmetic of [OEM Fast](oem-fast/README.md#enhanced-c4) it also needs less processor time than the original. The staged builder below does not have this defect and does not
 include the C4 overlays. No engine approval.
 
 ## OEM Bugfix — the original with its errors corrected
 
 [oem-bugfix](oem-bugfix/README.md): for all 17 originals, seven repairs, no new function, no calibration change, original MAP sensor. Built locally from the original, checked in the simulator, not on hardware. It is separate from the stages below and does not contain them.
+
+## OEM Fast — the same results in less time
+
+[oem-fast](oem-fast/README.md): OEM Bugfix plus table lookups, scaling and crank interrupt filters written more tightly, equality proven routine by routine. Main loop at 6000 rpm 20 instead of 35 ms. For all 17 originals, and as the top layer of C4. Base for all further extensions.
 
 ## MAP16 — stage 1 (experimental, bench only)
 

@@ -124,7 +124,7 @@ To improve a description, edit `annotations/` and run `python tools/regenerate.p
 
 1. Run Enhanced C4 in the simulator with the same checks as the original. **Done, December 2026.**
 2. An [OEM Bugfix](enhanced/oem-bugfix/README.md) build: only corrections of the [errors found](docs/en/stock_findings.md). **Done, December 2026,** for all 17 images, checked in the simulator only.
-3. Gain processor time, there is almost none left at 6000 rpm.
+3. Gain processor time, there is almost none left at 6000 rpm. **Done, December 2026:** [OEM Fast](enhanced/oem-fast/README.md), same results, main loop 20 instead of 35 ms at 6000 rpm, checked in the simulator only.
 4. Bench test with a real controller.
 5. Enhanced functions one by one: 16-bit MAP, wider maps, wideband input, logging.
 

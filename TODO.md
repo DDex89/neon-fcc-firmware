@@ -17,14 +17,15 @@ The order of the development steps is in the [project plan](docs/en/project.md#p
 ## Next on our side
 
 - [x] "OEM Bugfix" build: step 2 of the plan, [done](enhanced/oem-bugfix/README.md) for all 17 images, simulator only.
-- [ ] Move its repairs into Enhanced C4, together with step 3.
-- [ ] Processor time: step 3. Enhanced C4 needs up to 5 points more than the original ([report](enhanced/engine-test/rev-c4-experiment/atmospheric-parity.md#processor-time)).
+- [x] Processor time: step 3, [done](enhanced/oem-fast/README.md) for all 17 images and, together with the repairs, for Enhanced C4. Simulator only.
+- [ ] Preparation of the bench test (step 4): list of scenarios with expected values for original, OEM Bugfix and OEM Fast.
 
 ## For the SBEC3 project
 
 Found here, to be carried over there; nothing in neon-sbec3-firmware was changed from this side.
 
 - [ ] Check whether the 1996 program still has the errors that the [OEM Bugfix](enhanced/oem-bugfix/README.md) repairs in the FCC: limit of scan tool command `$14`, register Y after OBD-II service `$03`, step back of the knock retard and delay
-      before idle control without interrupt protection, compare of the pending fault before the freeze frame is erased ([findings](docs/en/stock_findings.md) 4, 6, 14, 16). Only one is settled: bit 7 of CCD message `$A4` is unused and always 0 in 05269833.
+      before idle control without interrupt protection, compare of the pending fault before the freeze frame is erased, map of the retard against driveline shock ([findings](docs/en/stock_findings.md) 4, 6, 14, 16, 17). Only one is settled: bit 7 of CCD message `$A4` is unused and always 0 in 05269833.
+- [ ] The faster table lookups, scaling and filters of [OEM Fast](enhanced/oem-fast/README.md) may fit there too: same arithmetic, and the checker `emulator/equal_check.c` works for any HC11 routine.
 
 The long research log of FCC Enhanced is in [enhanced/TODO.md](enhanced/TODO.md).

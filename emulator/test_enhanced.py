@@ -37,19 +37,22 @@ def mean(r, name, t0, t1, top=1e9):
     return st.mean(min(v, top) for v in r.col(name, t0, t1))
 
 
+SETTLE = 30
+
+
 def t_steady(a, b):
     """Held speed, fixed throttle: spark angle, fuel mass, mixture, lost edges, processor load.
     The coolant is held at 90 degrees, a standing car would overheat and store a sensor fault. The fuel is weighed, because the pulse width in RAM is sometimes the value before and sometimes after the injector latency."""
     rows, points = [], [(n, t) for n in (900, 1500, 2500, 3500, 4500, 5500, 6500) for t in (6, 12, 25, 50, 100)]
 
     def one(p):
-        s = order(START + "8 clutch 1\n8 tps %d\n8 rpm %d\n%s30 mark\n42 end" % (p[1], p[0], "".join("%d coolant 90\n" % k for k in range(9, 42)))
+        s = order(START + "8 clutch 1\n8 tps %d\n8 rpm %d\n%s%d mark\n%d end" % (p[1], p[0], "".join("%d coolant 90\n" % k for k in range(9, SETTLE + 12)), SETTLE, SETTLE + 12)
                   + ("" if a.base == "B4CC" else "\n8 speed 60"))      # the other code bases take a standing car at high engine speed for a stuck idle valve and cut the fuel (P1294)
         out = []
         for i in (a, b):
-            r = i.run(s, step_ms=20)
+            r = i.run(s, step_ms=20 if SETTLE < 60 else 50)
             q = r.stats
-            out.append(dict(adv=mean(r, "adv", 30, 42), fuel=q["fuel_g"] / 12, lam=mean(r, "lambda", 30, 42, 3), map=r.at("map", 41),
+            out.append(dict(adv=mean(r, "adv", SETTLE, SETTLE + 12), fuel=q["fuel_g"] / 12, lam=mean(r, "lambda", SETTLE, SETTLE + 12, 3), map=r.at("map", SETTLE + 11),
                             lost=q["capture_overruns"][0], load=100 * sum(q["isr_load"].values()), loop=12000 / q["loops"]))
         return p, out
     with ThreadPoolExecutor(2) as ex:
@@ -62,6 +65,8 @@ def t_steady(a, b):
     d = w(lambda x, y: x["adv"] - y["adv"]); check("spark angle at %d steady points within 1.5 degrees" % len(rows), d[0] <= 1.5, "largest difference %.1f at %d rpm, throttle %d %%" % (d[0], *d[1]))
     d = w(lambda x, y: y["fuel"] / x["fuel"] - 1 if x["map"] > 15 and x["fuel"] else 0)
     check("fuel mass within 3 % (without overrun below 15 kPa)", d[0] <= .03, "largest difference %.1f %% at %d rpm, throttle %d %%" % (100 * d[0], *d[1]))
+    k = [(p, x["map"]) for p, (x, y) in rows if (x["fuel"] < 1e-6) != (y["fuel"] < 1e-6)]
+    check("overrun fuel cut at the same points, or on its edge below 22 kPa", len(k) <= 2 and all(m < 22 for p, m in k), ", ".join("%d rpm %d %% (%.0f kPa) differs" % (*p, m) for p, m in k) or "the same points")
     k = [(y["lost"], x["lost"]) for p, (x, y) in rows]
     check("no lost crank edges where the original loses none, not more in total", all(not p or q for p, q in k) and sum(p for p, q in k) <= sum(q for p, q in k), "%d, original %d" % (sum(p for p, q in k), sum(q for p, q in k)))
     d = max(((y["load"] - x["load"], p) for p, (x, y) in rows)); check("interrupt load at most 6 points above the original", d[0] <= 6, "+%.1f points at %d rpm, throttle %d %%" % (d[0], *d[1]))
@@ -91,17 +96,22 @@ def t_starts(a, b):
     x, y = pair(a, b, s, step_ms=20)
     v = [next((q[0] for q in r.rows if q[0] > 26 and q[1] > 500), None) for r in (x, y)]
     check("starter 0.1 s after the key: fires as early as the original", v[1] is not None and v[1] - v[0] < .3, "%s / %s s" % tuple("%.2f" % (q - 26) if q else "-" for q in v))
-    s = START + "20 clutch 1\n20 gear 4\n21 tps 25\n21.5 clutch 0\n40 reset 1\n60 end"
+    t = 45 if SETTLE < 60 else 40 + SETTLE                 # the enrichment after the restart fades with the passes, see --settle
+    s = START + "20 clutch 1\n20 gear 4\n21 tps 25\n21.5 clutch 0\n40 reset 1\n%d end" % (t + 15)
     x, y = pair(a, b, s, step_ms=20)
-    v = [mean(r, "torque", 45, 58) for r in (x, y)]
+    v = [mean(r, "torque", t, t + 13) for r in (x, y)]
     check("reset while driving: goes on like the original", abs(v[1] - v[0]) < .05 * abs(v[0]), "torque %.0f / %.0f Nm" % tuple(v))
 
 
 def t_faults(a, b):
     for v, code in ((0, "14/P0107"), (5, "14/P0108")):
-        x, y = pair(a, b, START + "20 mapv %d\n40 end" % v, step_ms=20)
-        q = [next((k[0] - 20 for k in r.rows if k[0] > 20 and k[1] < 100), 99) for r in (x, y)]
-        check("MAP sensor %d V at idle: stores %s, runs as long as the original" % (v, code), x.faults() == y.faults() == [code] and abs(q[0] - q[1]) < 1, "%s, %.1f / %.1f s" % (", ".join(y.faults()) or "none", *q))
+        def one(q):                                        # the engine surges before it stalls and may or may not catch itself, in the original too: five moments
+            r = q[0].run(START + "%.2f mapv %d\n40 end" % (20 + q[1], v), step_ms=20)
+            return next((k[0] - 20 - q[1] for k in r.rows if k[0] > 20 + q[1] and k[1] < 100), 99), r.faults()
+        with ThreadPoolExecutor(2) as ex:
+            q = list(ex.map(one, [(i, d) for i in (a, b) for d in (0, .3, .61, .97, 1.5)]))
+        x, y = [k[0] for k in q[:5]], [k[0] for k in q[5:]]
+        check("MAP sensor %d V at idle: stores %s, runs as long as the original" % (v, code), all(k[1] == [code] for k in q) and min(x) - 1 < min(y) and max(y) < max(x) + 1, "%s, %.1f to %.1f / %.1f to %.1f s" % (", ".join(q[5][1]) or "none", min(x), max(x), min(y), max(y)))
         s = START + "20 clutch 1\n20 gear 4\n21 tps 30\n21.5 clutch 0\n30 mapv %d\n60 end" % v
         x, y = pair(a, b, s, step_ms=20)
         q = [mean(r, "torque", 35, 58) for r in (x, y)]
@@ -150,8 +160,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("image"); p.add_argument("--original", help="other image to compare with (default: the original from build/ or roms/)")
     p.add_argument("--part", default="5007033", help="original from which the image was made")
+    p.add_argument("--settle", type=int, default=30, help="steady points: weigh the fuel from this second on, reset while driving: compare the torque this long after it. The enrichment after a start fades with the passes of the main loop, so an image with a faster loop needs 250")
     p.add_argument("--only", help="groups: " + ",".join(GROUPS))
     k = p.parse_args()
+    SETTLE = k.settle
     one, two = Image(k.part, k.original), Image(k.part, k.image)
     for name, f in GROUPS.items():
         if not k.only or name in k.only.split(","):
