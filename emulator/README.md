@@ -22,7 +22,6 @@ they revealed about the firmware is in [docs/en/stock_findings.md](../docs/en/st
 | `race_check.c` | Two program pieces, main program and interrupt, in every possible interleaving; used by `test_oem_bugfix.py` |
 | `test_oem_fast.py` | Proves that the faster routines of [OEM Fast](../enhanced/oem-fast/README.md) give the same results, and measures the gain |
 | `equal_check.c` | Runs a routine or a piece of code of two images on the same inputs and compares the results: all inputs where possible, random ones otherwise. For any rewritten HC11 routine |
-| `test_map16.py`, `map16_check.c` | [MAP16 option](../enhanced/map16-option/README.md): new machine code against a model and against OEM Fast with every input, removal and switch, boost and fuel cut in the whole controller |
 | `test_enhanced.py` | Compares a modified image (5007033 or `--part`) with the original: steady points, air pressure, starts, MAP sensor faults, PID `$0B`, limit of injection. For FCC Enhanced and OEM Bugfix |
 | `load_profile.py` | Processor load over engine speed, time per interrupt and main loop pass by routine, also as difference between two images |
 | `bench_expect.py` | What a real FCC should show on the table and on the bench, for all images and builds; writes `bench_expected.json` and the tables of [bench_test.md](../docs/en/bench_test.md). `tools/fcc_peek.py` compares a real controller with them |
@@ -73,6 +72,7 @@ One line per event: time in seconds, key, value. The run ends at `end`.
 | `purge` | fuel vapour through the purge solenoid as a share of the engine's fuel at full duty and idle vacuum: 0 (default) or about 0.15, for the purge monitor of 5269646 |
 | `catdead`, `o2lag`, `heaterfault` | 1: catalyst without effect; time constant of the upstream O2 sensor, s; dead heater, 1 upstream, 2 downstream, 3 both |
 | `injgain` | fuel per injector opening time, 1.4 = fits the calibration |
+| `injrail` | fuel pressure over the air outside, kPa: the injector then gives less against a high manifold pressure and more against vacuum. 0 (default) = always the same flow |
 | `coolant`, `ambient`, `baro` | °C, °C, kPa. With a standing engine the manifold follows `baro` at once. At a held high speed without vehicle speed the model overheats and the firmware stores a sensor fault: repeat `coolant` every second |
 | `battery` | volts, fixed instead of the alternator model |
 | `rpm`, `speed`, `maphold` | force engine speed, vehicle speed, MAP instead of the model |

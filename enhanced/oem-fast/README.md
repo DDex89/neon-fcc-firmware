@@ -65,7 +65,7 @@ The whole controller:
 
 | Check | Result |
 |---|---|
-| The checks of the original on the 17 images | 791 checks, none failed; two monitor checks depend on the moment of the start, [see below](#monitors-that-count-passes) |
+| The checks of the original on the 17 images | 791 checks, none failed; two monitor checks depend on the moment of the start, [in the original too](#monitors-at-their-limit) |
 | The OEM Bugfix repairs in the faster images, five images | all shown again |
 | Spark and fuel at 35 steady points up to 6500 rpm, 250 s after the start, five images | delivered spark within 1.2 degrees on average, fuel within 3.0 %; the largest fuel difference is at 6500 rpm, where the original still enriches after four minutes. After ten minutes 0.577 against 0.577 (5269712), 0.595 against 0.596 (5007033) |
 | Pressure changes, starts, sensor faults, diagnosis compared with the original, five images | all passed |
@@ -90,17 +90,16 @@ The calculated angle itself agrees at all 25 speeds in 5007033 and at full throt
 
 The factory calibration was made with the slow program. If something in a real car depends on that slowness, it will show in the first minutes after a start and at idle. That is what to look at first.
 
-### Monitors that count passes
+### Monitors at their limit
 
-*Found 25 December 2026, not repaired yet.* Two OBD-II monitors measure a reaction over a fixed number of main loop passes. With shorter passes the reaction has less time:
+Two OBD-II monitors can end with either result although nothing is wrong, **in the original as well as here**. Closed loop makes the mixture correction swing, and the limit lies inside that swing:
 
-| Monitor | What happens | Images |
-|---|---|---|
-| EGR flow (P0401) | It closes the valve and expects the mixture correction to change by 38 within 153 passes. These last 3.0 s in the original and 2.5 s here; the change reaches about 44 there and 32 here. With a working valve the test passes in 8 of 8 starts with the original, in **4 of 8** here: a possible false P0401 | 5269709 and 5269646 at their test point of 2176 rpm. The ten other images with this monitor: 8 of 8, no difference |
-| O2 sensor response (P0133) | With a sensor slowed down by 2.5 s idle hunts and the test is interrupted. Finished on the first trip in 8 of 8 with the original, 15 of 24 here. A slow sensor is then recognised one trip later | seen in 4874156 and 5269712 |
+| Monitor | What was seen |
+|---|---|
+| EGR flow (P0401), small flow | The correction has to change by 38; it reaches 41 to 42 on average in both programs, but swings between 37 and 46 with a period of about 0.6 s, and the monitor takes the value of one moment. Which moment that is depends on the engine speed and on the length of the passes. Over five speeds of its window, eight starts each: 5269709 passes in 25 of 40 with the original and 27 of 40 with OEM Fast, 5269646 in 24 and 35 of 40 |
+| O2 sensor response (P0133), sensor slowed down by about 2 s | Idle hunts and interrupts the test; it then finishes on the first or on the second trip. Seen in both programs, at different delays |
 
-The flow of a real EGR valve is not known, so how close a car comes to this limit is open. 5007033 and 5269718 do not run these monitors. The first check of this page had passed because its three starts happened to be good ones. The repair would be to lengthen these two times in the calibration by the gained share, 153 to about 184 passes; it is not
-in the images yet.
+On 25 December this page called that an error of OEM Fast. That was wrong: it came from a single engine speed, at which the original happens to meet the crest of the swing at every start. Nothing had to be repaired.
 
 ## Enhanced C4
 

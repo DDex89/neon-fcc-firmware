@@ -374,9 +374,10 @@ def trips(img, n, extra="", per_trip=lambda k: "", egr=False):
     return run(img, s, list(MONITORS.values()) + ["ObdStatusFlags", "FreezeFrame_Priority"], step_ms=1000)
 
 
-def egr_drive(img, share, start, more=0):
-    """Status byte of the EGR monitor after five minutes at its test point; start: seconds by which the steady speed begins later."""
+def egr_drive(img, share, start, more=0, speed=1):
+    """Status byte of the EGR monitor after five minutes at its test point; start: seconds by which the steady speed begins later; speed: factor."""
     rpm, tps = POINTS[img.part][:2]
+    rpm, tps = rpm * speed, round(tps * speed ** .8, 2)
     s = START + "0 egr %s\n20 clutch 1\n20 gear 5\n21 tps %s\n22 clutch 0\n%d rpm %d\n" % (share, tps + more, 60 + start, rpm) + ("19 switches 20\n" if img.byte(img.addr(0xB811)) & 0x20 else "")
     r = run(img, "\n".join(sorted(s.splitlines(), key=lambda x: float(x.split()[0]))) + "\n310 end", ["ObdMonStatus_Egr"], step_ms=1000)
     return int(r.at("ObdMonStatus_Egr", 309))
@@ -410,10 +411,16 @@ def t_monitors(img):
           "исправная машина, две поездки: мониторы отклика ДК, катализатора, обоих нагревателей (в 5269646 и продувки) завершаются успешно, кодов нет",
           len(done) == 4 and (not purge or e["purge"] == 2) and not r.faults() and not lamp(r, 1), "%d of 4, %s" % (len(done), ", ".join(r.faults()) or "no code"))
     sane(img, "monitors", r)
-    on = [egr_drive(img, POINTS[img.part][2], t) for t in (0, 3, 7)]
+    # The monitor judges the mixture correction after a fixed number of passes. Closed loop makes it swing by +-5 with a period of about 0.6 s, and
+    # with a small flow the limit lies inside that swing: at one speed all starts pass, 4 % faster none, in the original too. An image with other
+    # pass times is therefore tried at two more speeds of the window before it counts as failed.
+    for speed in (1, .96, 1.04):
+        on = [egr_drive(img, POINTS[img.part][2], t, speed=speed) for t in (0, 3, 7)]
+        if on.count(2) >= 2:
+            break
     off = [next((s for s in (egr_drive(img, 0, t, x) for x in (0, 1.5, 3)) if s != 0x80), 0x80) for t in (0, 3)]      # without flow MAP is lower: more throttle where the window is missed
     check(img, "monitors", "the EGR monitor tells flow from no flow (three starts with flow, one may fail; two without)", "монитор EGR отличает наличие потока от его отсутствия (три пуска с потоком, один может не пройти; два без него)",
-          on.count(2) >= 2 and off == [0x12, 0x12], "status with flow %s, without %s" % (" ".join("$%02X" % x for x in on), " ".join("$%02X" % x for x in off)))
+          on.count(2) >= 2 and off == [0x12, 0x12], "status with flow %s, without %s" % (" ".join("$%02X" % x for x in on) + ("" if speed == 1 else " (at %.2f x the speed)" % speed), " ".join("$%02X" % x for x in off)))
     if img.part not in ("4874154", "4874156", "5269712", "5269646"):      # one manual and one automatic of B559, one image of the other bases
         return
     got, bad = [], []

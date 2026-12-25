@@ -1,0 +1,9 @@
+{
+ "name": "map16",
+ "title": "MAP16 option",
+ "needs": [],
+ "build_folder": "build/oem-fast-map16",
+ "build": [["build_map16_option.py"], ["build_map16_option.py", "5007033", "--sensor", "0.5=0,4.5=250"]],
+ "block": {"address": "DA20", "signature": "4D4150313601", "items": [["switch", 6, 1], ["slope", 7, 2], ["offset", 9, 2], ["end of range", 11, 2], ["fuel cut", 13, 2]]},
+ "sensor_line": {"switch": 6, "slope": 7, "offset": 9}
+}

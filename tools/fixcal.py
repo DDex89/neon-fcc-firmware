@@ -20,6 +20,7 @@ The exit code is the number of errors.
 import argparse, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from options import block, options  # noqa: E402
 from calib import NFAULTS, SPARE, START, TAG, TAGLEN, TARGET, Cal, slope  # noqa: E402
 from cal_units import UNITS, convert  # noqa: E402
 from gen_cal_docs import XUNIT  # noqa: E402
@@ -35,20 +36,17 @@ def show(unit, v):
     return "%d" % v + (" = " + s if s else "")
 
 
-MAP16 = (0xDA20, b"MAP16\x01", (("switch", 6, 1), ("slope", 7, 2), ("offset", 9, 2), ("end of range", 11, 2), ("fuel cut", 13, 2)))   # block of enhanced/map16-option
-
 
 def finish(c, stock):
     """Makes the slopes of c again where points differ from stock. Returns (changes, errors, number of slopes made)."""
     changes, errors, made = [], [], 0
     covered = set()
-    a, sign, items = MAP16
-    if all(bytes(x.data[a - START:a - START + 6]) == sign for x in (c, stock)):
-        for name, o, n in items:
-            u, v = (int.from_bytes(x.data[a + o - START:a + o + n - START], "big") for x in (stock, c))
-            covered.update(range(a + o, a + o + n))
-            if u != v:
-                changes.append("MAP16 option, %s: %d   was %d" % (name, v, u))
+    for o in options():                                # calibration blocks of the options, when both images have them
+        u, v = block(o, stock.data), block(o, c.data)
+        for name, (value, a, n) in (v if u and v else {}).items():
+            covered.update(range(a, a + n))
+            if u[name][0] != value:
+                changes.append("%s, %s: %s" % (o["title"], name, "%d   was %d" % (value, u[name][0]) if n < 3 else "changed"))
     for i in c.items:
         rng = range(i.addr, i.addr + (i.size if i.unit in ("2d", "3d", "list", "step") or i.size < i.bytes else i.bytes))
         covered.update(rng)

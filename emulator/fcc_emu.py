@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import gen_source  # noqa: E402
+from options import block, options  # noqa: E402
 
 BASES = {"B4CC": ["5269718", "5007033"],
          "B559": ["4874154", "4874155", "4874156", "4874157", "4874158", "4874159", "4874160", "4874161", "4874162", "4874165", "5013113"],
@@ -57,10 +58,11 @@ class Image:
 
     def map_line(self):
         """Enhanced images convert MAP with a slope and an offset in the ROM: the matching sensor as A/D counts per kPa and at 0 kPa."""
-        b = self.rom[0xDA20 - 0x1200:0xDA30 - 0x1200]
-        if b[:6] == b"MAP16\x01":                       # option of enhanced/map16-option: switch, slope Q8, offset Q8 + 32768
-            slope, offset = int.from_bytes(b[7:9], "big"), int.from_bytes(b[9:11], "big") - 32768
-            return (256 / 105 * 256 / slope, -offset / slope) if b[6] and (slope, offset) != (244, 5596) else None
+        for o in options():                            # an option with a sensor line in its block: switch, slope Q8, offset Q8 + 32768
+            b = "sensor_line" in o and block(o, self.rom)
+            if b:
+                slope, offset = b["slope"][0], b["offset"][0] - 32768
+                return (256 / 105 * 256 / slope, -offset / slope) if b["switch"][0] and (slope, offset) != (244, 5596) else None
         m = re.search(rb"\x3C\x36\xF6(..)\x3D\xF3(..)\x37\x36\xB6..\x89\x00\x36\x30", self.rom, re.S)     # start of EnhancedMapConvert16
         if self.base != "B4CC" or not m:
             return None

@@ -11,6 +11,8 @@ FCC Enhanced patches the generated source by text, so a new comment in annotatio
 """
 import argparse, glob, hashlib, json, os, re, subprocess, sys, time
 
+from options import options
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASES = [[], ["--base", "B559"], ["--base", "B4F3"], ["--base", "B4C2"]]
 IMAGES = 17
@@ -52,8 +54,9 @@ def enhanced(accept):
     py("enhanced/engine-test/rev-c4-experiment/build_atmospheric_experiment.py", "--out", "build/enhanced-c4", "--bench-only")
     py("enhanced/oem-bugfix/build_oem_bugfix.py")
     py("enhanced/oem-fast/build_oem_fast.py")
-    py("enhanced/map16-option/build_map16_option.py")
-    py("enhanced/map16-option/build_map16_option.py", "5007033", "--sensor", "0.5=0,4.5=250")      # the invented sensor of the tests
+    for o in options():
+        for cmd in o["build"]:
+            py(os.path.relpath(os.path.join(o["folder"], cmd[0]), ROOT), *cmd[1:])
     py("enhanced/engine-test/rev-c4-experiment/build_fast_experiment.py", "--out", "build/enhanced-c4-fast", "--bench-only")
     new = {os.path.relpath(f, ROOT).replace(os.sep, "/"): hashlib.sha256(open(f, "rb").read()).hexdigest()
            for f in sorted(glob.glob(os.path.join(ROOT, "build", "enhanced-*", "**", "*.bin"), recursive=True) + glob.glob(os.path.join(ROOT, "build", "oem-*", "???????-OEM-*.bin"))) if os.path.getmtime(f) >= t}
@@ -84,7 +87,7 @@ def anchors(path):
 
 
 def links():
-    files = [f for p in ("*.md", "docs/en/*.md", "docs/ru/*.md", "emulator/*.md", "edited/*.md", "edited/*/*.md", "research/README.md", "roms/*.md", "enhanced/README.md", "enhanced/oem-*/*.md", "enhanced/map16-option/*.md")
+    files = [f for p in ("*.md", "docs/en/*.md", "docs/ru/*.md", "emulator/*.md", "edited/*.md", "edited/*/*.md", "research/README.md", "roms/*.md", "enhanced/README.md", "enhanced/oem-*/*.md", "enhanced/*-option/*.md")
              for f in glob.glob(os.path.join(ROOT, p))]
     seen, n = {}, 0
     for f in files:

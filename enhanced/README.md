@@ -18,10 +18,27 @@ include the C4 overlays. No engine approval.
 
 [oem-fast](oem-fast/README.md): OEM Bugfix plus table lookups, scaling and crank interrupt filters written more tightly, equality proven routine by routine. Main loop at 6000 rpm 20 instead of 35 ms. For all 17 originals, and as the top layer of C4. Base for all further extensions.
 
-## MAP16 option — the full pressure, with a way back
+## Options
 
-[map16-option](map16-option/README.md): on top of OEM Fast, for all 17 originals. Manifold pressure up to 255 kPa in 16 bits, the MAP sensor in the calibration, an overboost fuel cut that works. Fuel and spark are unchanged, so it is no boost calibration. A switch byte returns to the original arithmetic, `--revert` to OEM Fast. First function
-of the new line; the stages below are the older one, for 5007033 only from stage 2 on.
+New functions come one by one, on top of OEM Fast and for all 17 originals. **Each is one folder** `enhanced/<name>-option` with its code, builder, tests and description. The tools find the folders by themselves, and what other pages say about an option stands between invisible marks. So one that does not prove itself goes away in one step:
+
+```sh
+python3 tools/remove_option.py                  # which options there are
+python3 tools/remove_option.py NAME --dry-run   # what would go
+python3 tools/remove_option.py NAME             # folder, hashes and every mention; then commit
+```
+
+An option that others need is removed together with them (`--all`) or after them. Originals, OEM Bugfix and OEM Fast are never part of it.
+
+<!-- option map16 -->
+**[MAP16](map16-option/README.md)**: manifold pressure up to 255 kPa in 16 bits, the MAP sensor in the calibration, an overboost fuel cut that works. The basis of the others.
+<!-- /option map16 -->
+
+<!-- option fuel16 -->
+**[FUEL16](fuel16-option/README.md)** (needs MAP16): fuel above 104.6 kPa with a table of its own, the lower pressure across the injector and a cut at the limit of the injectors.
+<!-- /option fuel16 -->
+
+The stages below are the older line, for 5007033 only from stage 2 on.
 
 ## MAP16 — stage 1 (experimental, bench only)
 

@@ -24,16 +24,16 @@ With the original sensor nothing changes for the driver: every result is the sam
 
 ## Way back
 
-Nothing of what exists is replaced. If it does not work, take the first line that fits:
+**Out of the repository:** `python3 tools/remove_option.py map16<!-- option fuel16 --> --all<!-- /option fuel16 -->`, then commit. The folder, the hashes and every mention on other pages go; originals, OEM Bugfix and OEM Fast stay as they are ([how it works](../README.md#options)).
+
+**Out of a controller:** put the chip with OEM Fast or the original back, with the original sensor. For a search for errors there are two more ways:
 
 | | How | What you get |
 |---|---|---|
-| **1. Other chip** | Put the OEM Fast or the original chip back, with the original sensor | The state before. Those images are not touched by the option, their hashes are the same as before |
-| **2. Switch** | `python3 enhanced/map16-option/build_map16_option.py --switch off IMAGE`, or in TunerPro `MAP16SW` = 0 and then `fixcal.py`. Two bytes change: `$DA26` and the checksum byte `$FF50` | The arithmetic of the original in the same program. For the original sensor. Tells whether the new arithmetic is to blame |
-| **3. Remove** | `python3 enhanced/map16-option/build_map16_option.py --revert IMAGE` | OEM Fast, byte for byte, with the calibration of the image: tuning that was done in the meantime is kept |
-| **4. Repository** | Everything of the option is in this folder, `emulator/test_map16.py` and `emulator/map16_check.c`. The state before it is commit [`6d31dfc`](https://github.com/DDex89/neon-fcc-firmware/tree/6d31dfc) | |
+| Switch | `python3 enhanced/map16-option/build_map16_option.py --switch off IMAGE`, or in TunerPro `MAP16SW` = 0 and then `fixcal.py` | The arithmetic of the original in the same program, for the original sensor. Tells whether the new arithmetic is to blame |
+| Out of an image | `python3 enhanced/map16-option/build_map16_option.py --revert IMAGE` | OEM Fast, byte for byte, with the calibration of the image: tuning that was done in the meantime is kept |
 
-**With another sensor only 1 and 3 are a way back, together with the original sensor.** Switched off, the program reads the original sensor, whatever is plugged in; with a sensor for 250 kPa it would take 50 kPa for 35 and 100 kPa for 51 and run far too lean. The tool warns about it.
+With another sensor the switch is no way back: switched off, the program reads the original sensor, whatever is plugged in. With a sensor for 250 kPa it would take 50 kPa for 35 and 100 kPa for 51 and run far too lean. The tool warns about it.
 
 ## Build
 
@@ -63,21 +63,20 @@ also enables **code 45**, overboost, which the factory has switched off in all 1
 
 | Check | Result |
 |---|---|
-| New machine code in the 68HC11 core against a model and against OEM Fast, every possible input, 20,000 random sensor lines, all 17 images, two sensors ([map16_check.c](../../emulator/map16_check.c)) | 5.9 million inputs per image, 0 differences |
+| New machine code in the 68HC11 core against a model and against OEM Fast, every possible input, 20,000 random sensor lines, all 17 images, two sensors ([map16_check.c](map16_check.c)) | 5.9 million inputs per image, 0 differences |
 | Does this check notice errors? Six deliberately broken images per part number | all noticed |
 | `--revert` for all 17 images, two sensors, also with an edited calibration | OEM Fast byte for byte, with the edit |
 | `--switch off` | changes `$DA26` and `$FF50` only |
-| The 46 to 49 checks of the original on all 17 images with the option, and on four images each switched off and with a sensor to 255 kPa | all passed but two, which OEM Fast itself does not pass reliably, see below |
+| The 46 to 49 checks of the original on all 17 images with the option, and on four images each switched off and with a sensor to 255 kPa | all passed but two that depend on the moment of the start, see below |
 | Spark, fuel, air pressure, starts, sensor faults and diagnosis against OEM Fast, one image per code base, option on and off, 35 steady points | all passed: fuel within 3 %, calculated spark angle within 1 degree |
 | Manifold at 105 to 200 kPa in the whole controller | pressure right within 1.5 kPa, injection stops above 111.6 kPa, code 45, normal again at 90 kPa |
 
 ```sh
-python3 emulator/test_map16.py                       # option and way back, all images, three minutes
+python3 enhanced/map16-option/test_map16.py                       # option and way back, all images, three minutes
 python3 emulator/test_enhanced.py --part 5007033 --original build/oem-fast/5007033-OEM-FAST.bin --settle 60 build/oem-fast-map16/5007033-OEM-FAST-MAP16.bin
 ```
 
-**The two exceptions belong to OEM Fast, not to this option.** They were found here because more moments were tried than before. In 5269709 and 5269646 the EGR monitor can report a missing flow although the valve works, and with an artificially slow O2 sensor the monitor for it finishes on the first trip in
-two of three cases only. Both count passes of the main loop, which are shorter in OEM Fast ([details](../oem-fast/README.md#monitors-that-count-passes)). With and without the option the values are the same: mean EGR reaction 32.2 and 31.5, 38 are needed; slow sensor recognised in 16 and 15 of 24 trips.
+**The two exceptions** are monitors that stand at their limit in the original as well: the result depends on the moment of the start ([details](../oem-fast/README.md#monitors-at-their-limit)).
 
 ### With a sensor to 255 kPa
 
@@ -106,7 +105,7 @@ two of three cases only. Both count passes of the main loop, which are shorter i
 
 ## What comes next
 
-The pressure is known, but nothing uses it above 104.6 kPa. For boost the base fuel, the spark maps and the enrichment have to follow, each as a further option with its own switch. Until then `MAP16CUT` stays where it is.
+<!-- option fuel16 -->Fuel above 104.6 kPa is the next option, [FUEL16](../fuel16-option/README.md).<!-- /option fuel16 --> For boost the spark maps and the knock retard have to follow as well, each as a further option. Until then `MAP16CUT` stays where it is.
 
 The older [MAP16 stage](../docs/map16.md) and [Enhanced C4](../engine-test/rev-c4-experiment/README.md) contain a similar conversion, C4 for 5007033 only and together with all other stages. This option is new code; the errors found in C4 (fuel cut after a descent, no code for a failed
 sensor, conversion in every timer interrupt) were avoided from the beginning.

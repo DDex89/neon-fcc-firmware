@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks the 16-bit MAP option (enhanced/map16-option) and the ways back from it.
 
-    python3 enhanced/oem-bugfix/build_oem_bugfix.py && python3 enhanced/oem-fast/build_oem_fast.py && python3 emulator/test_map16.py [PART ...]
+    python3 enhanced/oem-bugfix/build_oem_bugfix.py && python3 enhanced/oem-fast/build_oem_fast.py && python3 enhanced/map16-option/test_map16.py [PART ...]
 
 1. The new machine code in the 68HC11 core of the simulator against a model in C and against OEM Fast, every input (map16_check.c),
    with the original sensor and with a sensor to 255 kPa. Broken copies of the code must be noticed.
@@ -11,12 +11,10 @@ The exit code is the number of failed checks. The rest of the controller: test_s
 """
 import argparse, os, subprocess, sys, tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fcc_emu import BASES, HERE, ROOT, Image  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+import build_map16_option as opt  # noqa: E402  (sets the paths of the other tools)
+from fcc_emu import BASES, ROOT, Image  # noqa: E402
 import load_profile  # noqa: E402
-
-sys.path.insert(0, os.path.join(ROOT, "enhanced", "map16-option"))
-import build_map16_option as opt  # noqa: E402
 
 failed = 0
 WIDE = "0.5=0,4.5=250"

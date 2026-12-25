@@ -281,6 +281,7 @@ static double thr_flow(double area_mm2) {   /* kg/s through the throttle plate *
     return area_mm2 * 1e-6 * p0 / sqrt(287 * (in_amb + 273)) * psi; }
 static double ve(double n, double p) { double x = (n - 4800) / 4800; return (0.90 - 0.22 * x * x) * (0.80 + 0.20 * p / 100); }
 static double inj_gain = 1.4;          /* chosen so that the fuel trim is near zero at idle; not a measured flow */
+static double inj_rail = 0;            /* fuel pressure over the air outside, kPa: flow with the root of the pressure across the injector. 0 = always the same flow */
 static int cyl_of_tdc[4] = {0, 2, 3, 1};     /* firing order 1-3-4-2 as index of the injector registers (cyl 1,2,3,4) */
 
 #ifndef FILM_X0
@@ -295,7 +296,9 @@ static double tq_cyc;                         /* torque of the last combustion e
 static void cylinder_event(int tdc) {         /* at TDC number tdc (0..3): burn what was metered */
     int c = cyl_of_tdc[tdc]; events++;
     double m = ve(rpm, map_kpa) * map_kpa * 1000 * 0.0005 / (287 * (iat + 273 + 25));             /* kg air */
+    if (rpm > 0 && fuel_us[c] > 120e6 / rpm) fuel_us[c] = 120e6 / rpm;                            /* open all the time: no more than that */
     double f = fuel_us[c] * 1e-6 * 2.35e-3 * inj_gain;                                            /* kg fuel, 2.35 g/s */
+    if (inj_rail > 0) f *= sqrt(fmax(inj_rail + in_baro - map_kpa, 0) / inj_rail);
     fuel_last[c] = fuel_us[c]; fuel_us[c] = 0; fuel_g += f * 1000;
     /* purge: fuel vapour through the EVAP solenoid, by its duty and the vacuum. Only a plausible amount, for the purge monitor */
     double duty = out_ee & 0x80 || p58_on + p58_off == 0 ? 0 : p58_on / (double)(p58_on + p58_off);
@@ -431,7 +434,7 @@ static Step *steps; static int n_steps;
 typedef struct { const char *n; double *p; } Var;
 static const Var vars[] = { {"key", &in_key}, {"starter", &in_starter}, {"tps", &in_tps}, {"gear", &in_gear}, {"clutch", &in_clutch}, {"ac", &in_ac}, {"ambient", &in_amb}, {"baro", &in_baro},
     {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"edgegrid", &in_edgegrid}, {"noasd", &in_noasd}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"fuel", &in_fuel}, {"egr", &in_egr}, {"purge", &in_purge}, {"catdead", &in_catdead}, {"o2lag", &in_o2lag}, {"heaterfault", &in_heaterfault}, {"fuelv", &in_fuelv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
-    {"coolant", &ect}, {"coilms", &coil_sat_ms}, {"injgain", &inj_gain}, {"map", &map_kpa}, {0, 0} };
+    {"coolant", &ect}, {"coilms", &coil_sat_ms}, {"injgain", &inj_gain}, {"injrail", &inj_rail}, {"map", &map_kpa}, {0, 0} };
 
 int main(int argc, char **argv) {
     const char *romf = 0, *scen = 0, *tr = 0, *cov = 0, *eventf = 0, *watch = 0, *dump = 0, *proff = 0; double step_ms = 20; u16 pmain = 0x9280, pmap = 0xE8DF, plut = 0xFA9D, xamb = 0xE1E4, xcold = 0xE1FF, xhot = 0xE21A;

@@ -172,12 +172,13 @@ def revert(rom, part, vasm):
     return bytes(new), other
 
 
-def write_xdf(rom, part, path):
-    """The TunerPro definition of the original plus the items of the option."""
+def write_xdf(rom, part, path, more=None):
+    """The TunerPro definition of the original plus the items of the option. more(X, cal) adds those of a further option."""
     from xml.etree.ElementTree import SubElement
     from calib import Cal
     import gen_xdf
-    X, _ = gen_xdf.generate(Cal(rom, part), path)
+    c = Cal(rom, part)
+    X, _ = gen_xdf.generate(c, path)
     cat = "MAP16 option"
     k = COUNT / 256 * 51
     for o, size, name, unit, eq, lo, hi, dec, text in (
@@ -193,6 +194,8 @@ def write_xdf(rom, part, path):
             SubElement(e, n).text = v
         X.math(e, eq)
         X.claim(range(a, a + size), name)
+    if more:
+        more(X, c)
     X.write(path)
 
 

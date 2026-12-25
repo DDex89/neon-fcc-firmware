@@ -1,0 +1,8 @@
+{
+ "name": "fuel16",
+ "title": "FUEL16 option",
+ "needs": ["map16"],
+ "build_folder": "build/oem-fast-fuel16",
+ "build": [["build_fuel16_option.py", "--sensor", "0.5=0,4.5=250"]],
+ "block": {"address": "DB20", "signature": "4655454C313601", "items": [["switch", 7, 1], ["injector limit", 8, 2], ["injector limit from", 10, 2], ["pressure row", 15, 9], ["fuel correction", 27, 119]]}
+}

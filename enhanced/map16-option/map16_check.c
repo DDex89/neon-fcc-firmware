@@ -13,7 +13,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "hc11.h"
+#include "../../emulator/hc11.h"
 static u8 mem[2][65536], *m; static int wrote, allowed[4];
 u8 rd8(u16 a) { return m[a]; }
 void wr8(u16 a, u8 v) { m[a] = v; if (a < 0x480 || a > 0x4E0) { int ok = 0; for (int k = 0; k < 4; k++) ok |= allowed[k] == a; if (!ok) wrote = a + 1; } }
