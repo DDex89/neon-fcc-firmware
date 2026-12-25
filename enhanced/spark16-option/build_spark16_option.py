@@ -27,7 +27,7 @@ from generate_xdf import parse_symbols  # noqa: E402
 
 m16 = f16.m16
 off, COUNT = m16.off, m16.COUNT
-BLOCK, LIMIT = 0xDCB0, 0xE000                          # behind the FUEL16 option
+BLOCK, LIMIT = 0xDCE0, 0xE000                          # behind the FUEL16 option
 SIGNATURE = b"SPARK16\x01"
 SW, KNOCK, SENSOR, NOSIGNAL, KD, AD = 8, 9, 10, 11, 15, 35     # offsets in the block: four single values, first cell of both tables
 ROWS, COLS, STEP = 7, 17, 64 * COUNT                   # kPa between two rows: 26.25

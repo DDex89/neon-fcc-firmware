@@ -1,0 +1,8 @@
+{
+ "name": "rise16",
+ "title": "RISE16 option",
+ "needs": ["map16", "fuel16", "spark16"],
+ "build_folder": "build/oem-fast-rise16",
+ "build": [["build_rise16_option.py", "--sensor", "0.5=0,4.5=250"]],
+ "block": {"address": "DE50", "signature": "52495345313601", "items": [["switch", 7, 1], ["largest addition", 8, 1], ["lag that does not count", 9, 2], ["filter", 14, 9], ["how far ahead", 26, 9]]}
+}

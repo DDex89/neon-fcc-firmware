@@ -36,7 +36,7 @@ static Cpu run(int k, u16 pc, u16 e1, u16 e2, u8 a, int keep_xy) {
 static Cpu go(int k, u16 pc, u16 end, u8 a, u16 y) { y_in = y; Cpu c = run(k, pc, end, end, a, 0); y_in = 0x2345; return c; }
 static void test(int ok, const char *f, long a, long b, long c, long got, long want) { n++; if ((!ok || wrote) && !bad++) sprintf(first, "%s (%ld, %ld, %ld): %ld instead of %ld, stray write or register %d", f, a, b, c, got, want, wrote); }
 static void report(const char *name) { printf("%s|%ld|%ld|%.0f|%.0f|%s\n", name, n, bad, cnt[0] ? cyc[0] / cnt[0] : 0, cnt[1] ? cyc[1] / cnt[1] : 0, first); n = bad = 0; cyc[0] = cyc[1] = cnt[0] = cnt[1] = 0; *first = 0; }
-static u8 *B = mem[1] + 0xDCB0, *KD = mem[1] + 0xDCB0 + 15, *AD = mem[1] + 0xDCB0 + 35;                    /* switch, knock limit, signal limit, retard at 8 to 11 */
+static u8 *B = mem[1] + 0xDCE0, *KD = mem[1] + 0xDCE0 + 15, *AD = mem[1] + 0xDCE0 + 35;                    /* switch, knock limit, signal limit, retard at 8 to 11 */
 static void both(u16 a, int v) { mem[0][a] = mem[1][a] = (u8)v; }
 static void pressure(int p) { both(0x464, p >> 8); both(0x465, p); both(0x8B, p > 255 ? 255 : p); }
 static void w16(int k, u16 a, int v) { mem[k][a] = (u8)(v >> 8); mem[k][a + 1] = (u8)v; }

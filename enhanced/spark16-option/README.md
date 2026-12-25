@@ -46,12 +46,12 @@ Everything that the FUEL16 builder understands works here too (`--rail`, `--ve`,
 
 | Item | Address | Value | |
 |---|---|---|---|
-| `SPARK16SW` | `$DCB8` | 1 | 0 = spark, knock retard and spark moment as without the option |
-| `SPARK16KL` | `$DCB9` | 8 degrees | Largest knock retard |
-| `SPARK16KM` | `$DCBA` | 0.10 V | A knock signal below this is none; 0 = no check |
-| `SPARK16KF` | `$DCBB` | 5 degrees | Retard without a signal |
-| `SPARK16KD` | `$DCBF` | 0.2 to 3.5 V | Knock threshold over the average signal, 17 speeds |
-| `SPARK16AD` | `$DCD3` | table above | 7 x 17, the row 104.6 kPa should stay 0 |
+| `SPARK16SW` | `$DCE8` | 1 | 0 = spark, knock retard and spark moment as without the option |
+| `SPARK16KL` | `$DCE9` | 8 degrees | Largest knock retard |
+| `SPARK16KM` | `$DCEA` | 0.10 V | A knock signal below this is none; 0 = no check |
+| `SPARK16KF` | `$DCEB` | 5 degrees | Retard without a signal |
+| `SPARK16KD` | `$DCEF` | 0.2 to 3.5 V | Knock threshold over the average signal, 17 speeds |
+| `SPARK16AD` | `$DD03` | table above | 7 x 17, the row 104.6 kPa should stay 0 |
 
 After an edit in TunerPro: `python3 tools/fixcal.py edited.bin fixed.bin --against IMAGE`.
 
@@ -81,7 +81,7 @@ The simulated engine has no knock of its own. In the check with the knock limit 
 
 ### Cost
 
-359 bytes of ROM (`$DCB0`-`$DE16`), no RAM. The interrupts take 0.1 to 1.2 percentage points more up to 6000 rpm, 1.4 at 7000 rpm and boost, where the main loop becomes up to 5 ms longer (39 to 43.5 ms in 4874154). No crank edge was lost in the test runs because of it.
+359 bytes of ROM (`$DCE0`-`$DE46`), no RAM. The interrupts take 0.1 to 1.2 percentage points more up to 6000 rpm, 1.4 at 7000 rpm and boost, where the main loop becomes up to 5 ms longer (39 to 43.5 ms in 4874154). No crank edge was lost in the test runs because of it.
 
 ## Limits
 
@@ -89,8 +89,8 @@ The simulated engine has no knock of its own. In the check with the knock limit 
 - **The knock sensor under boost is unknown.** Whether its signal still stands out from the noise can only be seen on the engine.
 - **Learned knock retard**: the factory images learn a further retard from repeated knock (`ARMAP` + `ARRPM`, up to 7 degrees) and forget it slowly. That goes on under boost with the values of the original.
 - **Moment of the spark**: with the option within 1.5 degrees of the calculated angle, on average, up to 6000 rpm.
-- **Barometric pressure, rising pressure, injectors**: see [FUEL16](../fuel16-option/README.md#limits).
+- **Barometric pressure, rising pressure, injectors**: see [FUEL16](../fuel16-option/README.md#limits)<!-- option rise16 --> and [RISE16](../rise16-option/README.md)<!-- /option rise16 -->.
 
 ## Remove
 
-`python3 tools/remove_option.py spark16`, then commit. FUEL16, MAP16 and everything below stay as they are ([how it works](../README.md#options)). In a controller: `SPARK16SW` = 0, or the chip from before.
+`python3 tools/remove_option.py spark16<!-- option rise16 --> --all<!-- /option rise16 -->`, then commit. FUEL16, MAP16 and everything below stay as they are ([how it works](../README.md#options)). In a controller: `SPARK16SW` = 0, or the chip from before.

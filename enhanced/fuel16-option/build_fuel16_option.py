@@ -29,9 +29,12 @@ from generate_xdf import parse_symbols  # noqa: E402
 off, COUNT = m16.off, m16.COUNT
 BLOCK, LIMIT = 0xDB20, 0xE000                          # behind the MAP16 option
 SIGNATURE = b"FUEL16\x01"
-SW, DUTY, FROM, PR, VE = 7, 8, 10, 15, 27              # offsets in the block: switch, limit, its pressure, first cell of both tables
+SW, DUTY, FROM, PR, VE, BR = 7, 8, 10, 15, 27, 146     # offsets in the block: switch, limit, its pressure, first cell of both tables, speed for barometric pressure
 PR_COLS, VE_ROWS, VE_COLS, STEP = 9, 7, 17, 64 * COUNT  # kPa between two columns or rows: 26.25
 DUTY_PERCENT = 85                                      # of the time of a cycle, without dead time
+BARO_RPM = 1536                                        # above this speed a higher manifold pressure is boost and not better air
+BARO_DOWN = 64                                         # passes per step down of barometric pressure, about a second: longer than a turbocharger needs to fill the manifold
+LCACA = 0xCACA
 NOP = "FF"
 PLACES = {
     "PRODUCT": (0x8A9F, "96 8B B0 BE B9 24 02 86 00 F6 BE B8 3D 01 01 01", "BD ?? ?? 20 0B" + 11 * NOP, "FuelProduct"),
@@ -40,8 +43,9 @@ PLACES = {
     "ENRICH": (0x7402, "13 65 01 38", "7E ?? ?? FF", "EnrichSelect"),
     "DUTY_ON": (0x7086, "7E @@ON", "7E ?? ??", "DutyFuelOn"),
     "DUTY_OFF": (0x71C3, "7E @@OFF", "7E ?? ??", "DutyFuelOff"),
+    "BARO": (0xE876, "96 81 B1 @@UP", "7E ?? ??" + 2 * NOP, "BaroHigher"),
 }
-ADDRESSES = dict(ScaleYbyA=0xFACF, ScaleYbyD=0xFC0E, Lookup3D=0xB437, MAPMIN=0xBEB9, DFPART=0xBEB8, RET_PART=0x743E, RET_FULL=0x7406, RET_ON_CUT=0x70B6, RET_OFF_CUT=0x71E5)
+ADDRESSES = dict(ScaleYbyA=0xFACF, ScaleYbyD=0xFC0E, Lookup3D=0xB437, MAPMIN=0xBEB9, DFPART=0xBEB8, RET_PART=0x743E, RET_FULL=0x7406, RET_ON_CUT=0x70B6, RET_OFF_CUT=0x71E5, BARO_UP_TIME=0xCAC9, RET_BARO_KEEP=0xE8C7, RET_BARO_HIGHER=0xE87B)
 MAPFAC = 0xBEBA
 
 
@@ -80,9 +84,9 @@ def ve_table(path):
     return [[round(x * 2.56) for x in r] for r in t]
 
 
-def assemble(img, vasm, sym16, rail, ve, duty, switch):
+def assemble(img, vasm, sym16, rail, ve, duty, switch, baro_rpm):
     equ = {k: img.addr(a) for k, a in ADDRESSES.items()}
-    equ.update(AT_BLOCK=BLOCK, CAL_SWITCH=switch, CAL_DUTY=round(duty / 100 * 120 / (4e-6 * 32 * 256)), CAL_DUTY_FROM=round(m16.CUT_KPA / COUNT), OverboostOn=sym16["OVERBOOSTFUELON"], OverboostOff=sym16["OVERBOOSTFUELOFF"])
+    equ.update(AT_BLOCK=BLOCK, CAL_SWITCH=switch, CAL_DUTY=round(duty / 100 * 120 / (4e-6 * 32 * 256)), CAL_DUTY_FROM=round(m16.CUT_KPA / COUNT), CAL_BARO_RPM=baro_rpm // 32, OverboostOn=sym16["OVERBOOSTFUELON"], OverboostOff=sym16["OVERBOOSTFUELOFF"])
     src = open(os.path.join(HERE, "fuel16_option.asm")).read()
     row = lambda v: "        dc.b    " + ",".join(str(x & 255) for x in v)
     src = src.replace("        CAL_PRESSURE\n", row(pressure_row(rail)) + "\n").replace("        CAL_VE\n", "\n".join(map(row, ve)) + "\n")
@@ -94,16 +98,20 @@ def assemble(img, vasm, sym16, rail, ve, duty, switch):
         return open(obj, "rb").read(), {k.upper(): v for k, v in parse_symbols(Path(lst)).items()}
 
 
-def apply(rom, img, vasm, sym16, rail="mapfac", ve=None, duty=DUTY_PERCENT, switch=1):
-    """rom: image with the MAP16 option, sym16: its symbols. Returns (image, symbols, list of (name, address, old, new))."""
+def apply(rom, img, vasm, sym16, rail="mapfac", ve=None, duty=DUTY_PERCENT, switch=1, baro_rpm=None):
+    """rom: image with the MAP16 option, sym16: its symbols. baro_rpm: None = the original way, for a sensor that cannot show boost.
+    Returns (image, symbols, list of (name, address, old, new))."""
     rail = rail_pressure(rom, img) if rail == "mapfac" else rail
-    code, sym = assemble(img, vasm, sym16, rail, ve or ve_table(None), duty, switch)
+    code, sym = assemble(img, vasm, sym16, rail, ve or ve_table(None), duty, switch, baro_rpm or 8160)
     new, places, seen = bytearray(rom), [], set()
     assert BLOCK + len(code) <= LIMIT and set(rom[off(BLOCK):off(LIMIT)]) == {0xFF}, "%s: no free ROM at $%04X" % (img.part, BLOCK)
     jobs = [("NEW_CODE", BLOCK, b"\xff" * len(code), code)]
     for name, (a, old, text, label) in PLACES.items():
-        old = old.replace("@@ON", "%04X" % sym16["OVERBOOSTFUELON"]).replace("@@OFF", "%04X" % sym16["OVERBOOSTFUELOFF"])
+        old = old.replace("@@ON", "%04X" % sym16["OVERBOOSTFUELON"]).replace("@@OFF", "%04X" % sym16["OVERBOOSTFUELOFF"]).replace("@@UP", "%04X" % img.addr(ADDRESSES["BARO_UP_TIME"]))
         jobs.append((name, img.addr(a), bytes.fromhex(old), bytes.fromhex(text.replace("?? ??", "%04X" % sym[label.upper()]))))
+    a = img.addr(LCACA)
+    if baro_rpm and rom[off(a)] < BARO_DOWN:            # one pass per step until now: every opened throttle would lower the value, and nothing raises it at speed
+        jobs.append(("BARO_DOWN", a, rom[off(a):off(a) + 1], bytes([BARO_DOWN])))
     for name, a, old, b in jobs:
         assert len(old) == len(b) and rom[off(a):off(a) + len(old)] == old, "%s: %s at $%04X is not the expected code" % (img.part, name, a)
         r = set(range(a, a + len(b)))
@@ -120,6 +128,7 @@ def build(part, vasm, s=m16.STOCK, cut=m16.CUT_KPA, path=None, **kw):
     """Everything from the original on. Returns (image, symbols, places, MAP16 image, Image)."""
     img, fast = m16.fast(part, vasm, path)
     base, sym16, _ = m16.apply(fast, img, vasm, s, cut)
+    kw.setdefault("baro_rpm", None if m16.is_stock(s) else BARO_RPM)
     new, sym, places = apply(base, img, vasm, sym16, **kw)
     return new, sym, places, base, img
 
@@ -153,6 +162,7 @@ def xdf_items(X, cal):
     for o, size, name, unit, eq, hi, dec, text in (
             (SW, 1, "FUEL16SW Switch", "", "X", 255, 0, "0 = fuel as without this option, 1 = fuel for the real pressure above 104.6 kPa."),
             (DUTY, 2, "FUEL16DC Fuel cut at this injector duty", "%", "X*%.9f" % (100 * 4e-6 * 32 * 256 / 120), 100, 1, "Share of the cycle, without the dead time of the injector. Beyond it the mixture would become lean without any sign."),
+            (BR, 1, "FUEL16BR Barometric pressure goes up below this speed", "rpm", "X*32", 8160, 0, "Manifold pressure above the stored barometric pressure means a lower road, or boost. Above this speed it counts as boost and the stored value stays. 8160 = as in the original."),
             (FROM, 2, "FUEL16DP Injector duty counts above this pressure", "kPa", "X*%.9f" % COUNT, 255, 1, "Below it the fuel is not cut for the duty, as in the original: at high speed its injectors are near their limit without boost.")):
         a = BLOCK + o
         e = X.element("XDFCONSTANT", name, text + " $%04X." % a, [cat], "0xC")

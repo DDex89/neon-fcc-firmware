@@ -42,6 +42,10 @@ An option that others need is removed together with them (`--all`) or after them
 **[SPARK16](spark16-option/README.md)** (needs FUEL16): spark above 104.6 kPa with a table of its own, knock retard for boost in all images, the coils fire at the calculated angle. Careful starting values, not a calibration.
 <!-- /option spark16 -->
 
+<!-- option rise16 -->
+**[RISE16](rise16-option/README.md)** (needs SPARK16): extra fuel while the pressure rises above 104.6 kPa, over coolant temperature, never beyond the reserve of the injectors. Its values fit the simulated engine.
+<!-- /option rise16 -->
+
 The stages below are the older line, for 5007033 only from stage 2 on.
 
 ## MAP16 — stage 1 (experimental, bench only)

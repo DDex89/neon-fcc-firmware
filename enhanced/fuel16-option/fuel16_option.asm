@@ -6,11 +6,13 @@
 ;                x (1 + FUEL16VE(pressure, rpm)) x (1 + FUEL16PR(pressure - barometric))       prepared by the main loop
 ;   the full-throttle enrichment is used at any throttle, which also ends closed loop
 ;   the fuel is cut when the injectors come to their limit
+; Barometric pressure: boost does not raise it, however long it lasts
 ; FUEL16SW = 0 switches all of this off.
 
 BaroPressure          equ $33
 BitFlags65            equ $65           ; bit 0: wide-open throttle
 EngineRpm_HB          equ $7A           ; rpm / 32
+Timer_BaroReadInterval equ $81
 MapValue              equ $8B           ; min(MapPressure16, 255)
 RPMRescaledfor3D      equ $97
 InjectorPulsewidth_HB equ $9A           ; 4 us per count, without dead time
@@ -38,6 +40,10 @@ FUEL16PR:
 FUEL16VE:
         dc.b    9,17,1
         CAL_VE
+; A manifold pressure above the stored barometric pressure counts as better air outside only below this speed, rpm / 32: a
+; turbocharger that turns slowly makes no boost yet. $FF = at any speed, as the original
+FUEL16BR:
+        dc.b    CAL_BARO_RPM
 
 ; ---------------------------------------------------------------- crank interrupt
 ; Takes the place of max(MapValue - MAPMIN, 0) x DFPART. Returns it in D, at most $FFFF (131 ms: longer than any cycle above
@@ -205,4 +211,25 @@ DutyBelowLimit:
 DutyBelow:
         sec
         rts
+
+; Barometric pressure while running, manifold pressure above it: takes the place of "ldaa Timer_BaroReadInterval, cmpa
+; MinTimerBaroRead_A" in front of a branch on carry. The original goes up one count per pass, for it that can only be a lower
+; road. B = stored value, kept.
+BaroHigher:
+        tst     >FUEL16SW
+        beq     BaroHigherOriginal
+        ldaa    >FUEL16BR
+        inca
+        beq     BaroHigherOriginal
+        tst     >MapPressure16          ; above 104.6 kPa: boost, no doubt
+        bne     BaroKeep
+        ldaa    <EngineRpm_HB
+        cmpa    >FUEL16BR
+        bcs     BaroHigherOriginal
+BaroKeep:
+        jmp     >RET_BARO_KEEP
+BaroHigherOriginal:
+        ldaa    <Timer_BaroReadInterval
+        cmpa    >BARO_UP_TIME
+        jmp     >RET_BARO_HIGHER
 END_OPTION:

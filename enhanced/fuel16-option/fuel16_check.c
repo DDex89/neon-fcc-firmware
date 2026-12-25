@@ -1,7 +1,7 @@
 /* The new code of enhanced/fuel16-option in the 68HC11 core of the simulator, against a model in C and against the MAP16 option below it.
  *
  *   fuel16_check OLD NEW CALCULATE PRODUCT PRODUCT_END CORRECT CORRECT_END PREPARE PREPARE_END ENRICH ENRICH_FULL ENRICH_PART
- *                ON ON_GAUGE ON_BELOW ON_CUT OFF OFF_GAUGE OFF_BELOW OFF_CUT MAPMIN DFPART
+ *                ON ON_GAUGE ON_BELOW ON_CUT OFF OFF_GAUGE OFF_BELOW OFF_CUT MAPMIN DFPART BARO BARO_END UP_TIME DOWN_TIME BARO_HIGH
  *
  * OLD: MAP16 image, NEW: with the fuel option. Addresses in hex.
  *   product  (pressure - MAPMIN) x DFPART: all pressures 0..1023, all DFPART, several MAPMIN, switch on and off
@@ -10,6 +10,7 @@
  *   enrich   which enrichment is taken, B kept
  *   cut      fuel cut by injector duty, and otherwise the same decision as OLD
  *   whole    the complete calculation: up to 255 counts the same result as OLD, all pressures x all speed coordinates; above it against the formula
+ *   baro     barometric pressure while running: the same as OLD, but not raised above 104.6 kPa or above the given speed
  * After each piece the stack pointer must be as before and nothing but the stack and the results may be written.
  * Output per group: name, inputs, differences, mean cycles old and new, first difference. */
 #include <math.h>
@@ -17,7 +18,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../../emulator/hc11.h"
-static u8 mem[2][65536], *m; static int wrote; static const u16 allowed[] = {0x466, 0x467, 0x452, 0xA1, 0xA2, 0xF9, 0xFA, 0x96, 0};
+static u8 mem[2][65536], *m; static int wrote; static const u16 allowed[] = {0x466, 0x467, 0x452, 0xA1, 0xA2, 0xF9, 0xFA, 0x96, 0x33, 0x67, 0x81, 0};
 u8 rd8(u16 a) { return m[a]; }
 void wr8(u16 a, u8 v) { m[a] = v; if (a < 0x480 || a > 0x4E0) { int ok = 0; for (const u16 *k = allowed; *k; k++) ok |= *k == a; if (!ok) wrote = a + 1; } }
 static unsigned long long seed = 88172645463325252ull;
@@ -44,9 +45,9 @@ static double factor(int p, int baro, int speed) {                              
     double u = cell(VE, 17 * j + q, 1) * (1 - (c - q)) + cell(VE, 17 * j + q + 1, 1) * (c - q), v = cell(VE, 17 * j + 17 + q, 1) * (1 - (c - q)) + cell(VE, 17 * j + 18 + q, 1) * (c - q);
     return (1 + a / 256) * (1 + (u + (v - u) * (r - j)) / 256); }
 int main(int argc, char **argv) {
-    if (argc != 23) return 2;
+    if (argc != 28) return 2;
     for (int k = 0; k < 2; k++) { FILE *f = fopen(argv[1 + k], "rb"); if (!f || fread(mem[k] + 0x1200, 1, 60928, f) != 60928) return 2; fclose(f); }
-    u16 h[23]; for (int k = 3; k < 23; k++) h[k] = (u16)strtoul(argv[k], 0, 16);
+    u16 h[28]; for (int k = 3; k < 28; k++) h[k] = (u16)strtoul(argv[k], 0, 16);
     u16 calc = h[3], prod = h[4], prod_end = h[5], corr = h[6], corr_end = h[7], prep = h[8], prep_end = h[9], enr = h[10], *cut[2] = {h + 13, h + 17}, mapmin = h[21], dfpart = h[22];
     int lim = B[8] << 8 | B[9], from = B[10] << 8 | B[11], min0 = mem[1][mapmin], df0 = mem[1][dfpart]; u8 pr0[9], ve0[119]; memcpy(pr0, PR, 9); memcpy(ve0, VE, 119);
     if (memcmp(B, "FUEL16\1", 7) || PR[-3] != 1 || PR[-2] != 9 || PR[-1] || VE[-3] != 9 || VE[-2] != 17 || VE[-1] != 1) return 3;
@@ -94,5 +95,17 @@ int main(int argc, char **argv) {
             run(1, prep, &prep_end, 1, 254, 0, 0); run(1, calc, &corr_end, 1, 0, 0, 0); double e = top * (p - min0) * df0 * factor(p, 247, sp);
             test(fabs(r16(1, 0xA1) - e) < e * 0.006 + 2, "above 104.6 kPa: pressure, speed coordinate", p, sp, sw, r16(1, 0xA1), lround(e)); } }
     report("whole");
+    /* baro */
+    u8 br0 = B[146], t0[2][2] = {{mem[0][h[25]], mem[0][h[26]]}, {mem[1][h[25]], mem[1][h[26]]}};
+    for (long j = 0; j < 1500000; j++) {
+        int sw = j % 9 != 0, br = j % 7 ? j % 7 == 1 ? 255 : 48 : (int)(rnd() % 256), p = j % 3 ? (int)(rnd() % 256) : (int)(rnd() % 700), base = p < 256 && j % 4 ? p + (int)(rnd() % 21) - 10 : (int)(rnd() % 256);
+        int baro = base < 0 ? 0 : base > 254 ? 254 : base, rpm = (int)(rnd() % 256), tm = (int)(rnd() % (j & 8 ? 256 : 4)), tps = (int)(rnd() % 256), up = j % 5 ? 1 : (int)(rnd() % 256), down = j % 5 ? j % 5 < 3 ? 1 : 64 : (int)(rnd() % 256);
+        B[7] = (u8)sw; B[146] = (u8)br; pressure(p);
+        for (int k = 0; k < 2; k++) { mem[k][0x33] = (u8)baro; mem[k][0x7A] = (u8)rpm; mem[k][0x81] = 0; mem[k][0x8A] = (u8)tps; mem[k][0x67] = 0x40; mem[k][0x71] = 0; mem[k][h[25]] = 0; mem[k][h[26]] = 0; }
+        u8 lo = mem[0][h[27] + 1], hi = mem[0][h[27]]; mem[0][h[27]] = 255; mem[0][h[27] + 1] = 0; run(0, h[23], h + 24, 1, 0, 0, 0); int higher = mem[0][0x33] == baro + 1; mem[0][h[27]] = hi; mem[0][h[27] + 1] = lo;   /* does it want to go up */
+        for (int k = 0; k < 2; k++) { mem[k][0x33] = (u8)baro; mem[k][0x81] = (u8)tm; mem[k][h[25]] = (u8)up; mem[k][h[26]] = (u8)down; }
+        run(0, h[23], h + 24, 1, 0, 0, 0); run(1, h[23], h + 24, 1, 0, 0, 0); int keep = sw && br != 255 && higher && (p > 255 || rpm >= br), e = keep ? baro : mem[0][0x33], et = keep ? 1 : mem[0][0x81];
+        test(mem[1][0x33] == e && mem[1][0x81] == et, "pressure, stored value, rpm / 32", p, baro, rpm, mem[1][0x33], e); }
+    for (int k = 0; k < 2; k++) { mem[k][h[25]] = t0[k][0]; mem[k][h[26]] = t0[k][1]; } B[146] = br0; report("baro");
     printf("stack|%d\n", depth);
     return 0; }

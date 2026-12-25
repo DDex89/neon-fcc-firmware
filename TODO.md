@@ -29,7 +29,9 @@ Not possible at present, not to be asked again until the condition is met.
 - [x] <!-- option map16 -->Step 5, first function: [MAP16 option](enhanced/map16-option/README.md) on OEM Fast for all 17 images: the pressure itself. Simulator only.<!-- /option map16 -->
 - [x] <!-- option fuel16 -->Step 5, second function: [FUEL16 option](enhanced/fuel16-option/README.md), fuel above 104.6 kPa. Simulator only.<!-- /option fuel16 -->
 - [x] <!-- option spark16 -->Step 5, third function: [SPARK16 option](enhanced/spark16-option/README.md), spark and knock retard above 104.6 kPa. Simulator only. Its values are a start for the calibration, so the fuel cut at 111.6 kPa stays.<!-- /option spark16 -->
-- [ ] <!-- option fuel16 -->Step 5, next: barometric pressure under boost, extra fuel while the pressure rises.<!-- /option fuel16 -->
+- [x] <!-- option fuel16 -->Step 5: boost no longer raises the stored barometric pressure ([FUEL16](enhanced/fuel16-option/README.md), 25 December 2026).<!-- /option fuel16 -->
+- [x] <!-- option rise16 -->Step 5, fourth function: [RISE16 option](enhanced/rise16-option/README.md), extra fuel while the pressure rises above 104.6 kPa. Simulator only; its values fit the simulated engine.<!-- /option rise16 -->
+- [ ] <!-- option fuel16 -->A second pressure sensor for the air outside: under boost the MAP sensor cannot see it, on a long climb the stored value is wrong. Two selections of the analog input AN4 are read and never used ([I/O map](docs/en/io_map.md)); to find out on the board: where they end.<!-- /option fuel16 -->
 - [ ] Driveline shock retard ([finding 17](docs/en/stock_findings.md)): one wrong byte in 11 images. Not repaired because the calibration was tuned with it; as a separate option only if Dmitry wants it.
 - [ ] Spark time from the high byte of the period ([finding 18](docs/en/stock_findings.md#18-spark-time-from-the-high-byte-of-the-period)): in all 17 images the spark comes a little earlier than calculated at high speed. Not repaired for the same reason.<!-- option spark16 --> SPARK16 calculates it exactly above 104.6 kPa, where it matters.<!-- /option spark16 -->
 

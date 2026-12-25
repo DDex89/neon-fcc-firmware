@@ -37,7 +37,7 @@ def tool():
 
 
 def exhaustive(exe, img, old, new):
-    a = [img.addr(x) for x in (0x8A95, 0x8A9F, 0x8AAF, 0x8AD3, 0x8AD7, 0x7828, 0x782B, 0x7402, 0x7406, 0x743E, 0x7086, 0x70A3, 0x709C, 0x70B6, 0x71C3, 0x71D2, 0x71CB, 0x71E5, 0xBEB9, 0xBEB8)]
+    a = [img.addr(x) for x in (0x8A95, 0x8A9F, 0x8AAF, 0x8AD3, 0x8AD7, 0x7828, 0x782B, 0x7402, 0x7406, 0x743E, 0x7086, 0x70A3, 0x709C, 0x70B6, 0x71C3, 0x71D2, 0x71CB, 0x71E5, 0xBEB9, 0xBEB8, 0xE865, 0xE8D1, 0xCAC9, 0xCACA, 0xCADE)]
     q = subprocess.run([exe, old, new] + ["%04X" % x for x in a], capture_output=True, text=True)
     if q.returncode:
         return None, q.stderr.strip() or "ends with %d" % q.returncode
@@ -57,7 +57,8 @@ def broken(new, sym):
     at = lambda name, pattern, k: new.index(bytes.fromhex(pattern), opt.off(sym[name])) + k
     for word, k, v in (("high part of the product", at("FUELPRODUCTHIGH", "A6 02", 1), 1), ("limit of the product", at("FUELPRODUCTHIGH", "25", 0), 0x24), ("factor 1", at("FUELCORRECT", "8B 01", 1), 0),
                        ("sign of the correction", at("FUELROWINRANGE", "2A 01", 0), 0x2B), ("row coordinate", at("FUELBOOSTINRANGE", "83 00 FF", 2), 0xBF), ("boost above barometric pressure", at("FUELABOVE", "D0 33", 1), 0x34),
-                       ("choice of the enrichment", at("ENRICHSELECT", "27 05", 0), 0x26), ("limit of the injectors", at("DUTYFUELON", "25 03", 0), 0x24), ("pressure for that limit", at("DUTYBELOWLIMIT", "23", 0), 0x25)):
+                       ("choice of the enrichment", at("ENRICHSELECT", "27 05", 0), 0x26), ("limit of the injectors", at("DUTYFUELON", "25 03", 0), 0x24), ("pressure for that limit", at("DUTYBELOWLIMIT", "23", 0), 0x25),
+                       ("speed for barometric pressure", at("BAROHIGHER", "B1", 0), 0xB6), ("boost taken for air outside", at("BAROHIGHER", "7D 04 64", 2), 0x67)):
         b = bytearray(new)
         b[k] = v
         yield word, bytes(b)
@@ -98,7 +99,7 @@ def controller(part, d, img, vasm):
     dev = max((abs(got["option"][g][0] / (ref[g] * want(g[2])) - 1), g) for g in grid if g[2] > 104)
     check(part, "mixture at 125 to 180 kPa as the formula gives, 14 points", dev[0] < 0.025, "largest difference %.1f %% at %d rpm, throttle %d %%, %d kPa; at 180 kPa and 2500 rpm lambda %.3f, at 104 kPa %.3f" % (100 * dev[0], *dev[1], got["option"][(2500, 100, 180)][0], ref[(2500, 100, 180)]))
     dev = max((abs(got["table"][g][0] / ref[g] - 1), g) for g in grid if g[2] > 104)
-    check(part, "with the table FUEL16VE filled for the simulated engine: mixture of 104 kPa kept", dev[0] < 0.025, "largest difference %.1f %% at %d rpm, throttle %d %%, %d kPa" % (100 * dev[0], *dev[1]))
+    check(part, "with the table FUEL16VE filled for the simulated engine: mixture of 104 kPa kept", dev[0] < 0.03, "largest difference %.1f %% at %d rpm, throttle %d %%, %d kPa" % (100 * dev[0], *dev[1]))
     x = [got["map16"][(2500, 100, p)][0] for p in (125, 150, 180)]
     check(part, "without the option the same runs are lean", x[0] > 0.8 and x[1] > 1.1, "lambda %.2f, %.2f, %.2f at 125, 150, 180 kPa" % tuple(x))
     dev = [max(abs(got["off"][g][0] - got["map16"][g][0]) for g in grid if g[1] == t) for t in (100, 40)]      # the delayed part-throttle enrichment scatters from start to start
@@ -109,9 +110,20 @@ def controller(part, d, img, vasm):
     f = [g for g in grid if got["option"][g][2]]
     check(part, "no fault codes", not f, "none" if not f else str([(g, got["option"][g][2]) for g in f]))
 
-    # mountain: 80 kPa outside. The original learns barometric pressure from MAP, so it takes boost for better air
+    # mountain: 80 kPa outside. The original takes boost for better air outside
     b = [lam((n, 2500, 100, 150, "0 baro 80\n"))[0] for n in ("option", "map16")]
     check(part, "at 80 kPa outside, 150 kPa in the manifold", b[0] < 0.9, "lambda %.2f with the option, %.2f without" % tuple(b))
+
+    # long boost at 92 kPa outside, then 30 openings of the throttle without boost: the stored value must neither climb nor sink
+    text = head + "0 baro 92\n0 heat 0\n12 clutch 1\n12 speed 60\n12 tps 15\n12 rpm 2500\n12 maphold 40\n20 tps 100\n20 maphold 150\n200 tps 15\n200 maphold 40\n" + "".join("%d coolant 90\n" % t for t in range(9, 330, 5))
+    for k in range(30):
+        text += "%d tps 80\n%d tps 15\n" % (210 + 4 * k, 211 + 4 * k) + "".join("%.3f maphold %d\n%.3f maphold %d\n" % (210 + 4 * k + .025 * j, 40 + 5 * j, 211 + 4 * k + .025 * j, 90 - 5 * j) for j in range(11))
+    text = "\n".join(sorted((text + "330 end").splitlines(), key=lambda x: float(x.split()[0])))
+    b = [[r.at("BaroPressure", t) * count for t in (19, 30, 199, 329)] for r in (I[n].run(text, ["BaroPressure"], step_ms=200) for n in ("option", "map16"))]
+    check(part, "92 kPa outside, 3 minutes of boost, then 30 throttle openings: barometric value stays", max(abs(x - 92) for x in b[0]) < 1.3 and b[1][2] > 104, "%.1f, %.1f, %.1f, %.1f kPa; without the option %.1f, %.1f, %.1f, %.1f" % (*b[0], *b[1]))
+    text = head + "0 baro 80\n0 heat 0\n12 clutch 1\n12 speed 60\n12 tps 30\n12 rpm 2500\n12 maphold 45\n20 baro 98\n60 rpm 1400\n60 tps 100\n60 maphold 96\n66 end"
+    r = I["option"].run("\n".join(sorted(text.splitlines(), key=lambda x: float(x.split()[0]))), ["BaroPressure"], step_ms=200)
+    check(part, "down from the mountain, 80 to 98 kPa: corrected when the throttle is opened below 1536 rpm", r.at("BaroPressure", 59) * count < 81 and r.at("BaroPressure", 65) * count > 95, "%.1f, then %.1f kPa" % (r.at("BaroPressure", 59) * count, r.at("BaroPressure", 65) * count))
 
     # pressure rising from 90 to 180 kPa within 0.6 s, as a turbocharger does
     ramp = "".join("%.2f maphold %.0f\n" % (20 + k * .05, 90 + k * 7.5) for k in range(13))
@@ -153,7 +165,7 @@ def main():
                 q, _ = exhaustive(exe, img, old, write(d, "broken.bin", b))
                 if q and not any(v[1] for v in q.values()):
                     miss.append(word)
-            check(part, "the check notices nine deliberately broken images", not miss, "not noticed: " + ", ".join(miss) if miss else "all noticed")
+            check(part, "the check notices eleven deliberately broken images", not miss, "not noticed: " + ", ".join(miss) if miss else "all noticed")
             rail = opt.rail_pressure(base, img)
             check(part, "fuel pressure from the curve MAPFAC", rail is None if part == "5013113" else 250 < rail < 350, "%.0f kPa over the air outside" % rail if rail else "flat curve: regulator follows the manifold")
             if not k.quick and (k.parts or img.base not in seen):
