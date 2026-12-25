@@ -1,0 +1,8 @@
+{
+ "name": "wide16",
+ "title": "WIDE16 option",
+ "needs": ["map16"],
+ "build_folder": "build/oem-fast-wide16",
+ "build": [["build_wide16_option.py", "--below", "map16", "--sensor", "0.5=0,4.5=250"]],
+ "block": {"address": "DF70", "signature": "57494445313601", "items": [["switch", 7, 1], ["lowest voltage of a signal", 8, 1], ["no signal", 9, 1], ["lambda at 0 V", 10, 2], ["lambda per volt", 12, 2], ["too lean under boost", 14, 2], ["pressure from which that counts", 16, 2], ["time until the fuel is cut", 18, 2]]}
+}

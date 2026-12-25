@@ -549,7 +549,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("parts", nargs="*"); ap.add_argument("--docs", action="store_true"); ap.add_argument("--only", help="group names, comma separated")
     ap.add_argument("--image", metavar="PART=FILE", action="append", help="an edited image; PART is the original it was made from")
+    ap.add_argument("--scenario", metavar="LINE", default="", help='one more line for every scenario, for example "0 wide5 1.5231": a wideband sensor on pin 7')
     a = ap.parse_args()
+    Image.extra = a.scenario + "\n" if a.scenario else ""
     files = dict(x.split("=", 1) for x in a.image or [])
     parts = a.parts or list(files) or [p for ps in BASES.values() for p in ps]
     if files and a.docs:

@@ -88,7 +88,7 @@ def t_pressure(a, b):
         s = order("0 baro %d\n" % p0 + START + "".join("%d baro %.2f\n" % (20 + k, p0 + (p1 - p0) * k / 60) for k in range(61)) + "12 clutch 1\n12 gear 4\n13 tps 25\n13.5 clutch 0\n90 tps 100\n100 end")
         x, y = pair(a, b, s, ["BaroPressure"], step_ms=20)
         v = [(mean(r, "torque", 92, 99), r.at("BaroPressure", 99) * 105 / 256) for r in (x, y)]
-        follows = 83 < v[1][1] < 102 if SLOW_BARO else abs(v[0][1] - v[1][1]) < 2
+        follows = 83 < v[1][1] < v[0][1] + 10 if SLOW_BARO else abs(v[0][1] - v[1][1]) < 2
         check("%s from %d to %d kPa without stopping: torque within 3 %%, barometric value %s" % (name, p0, p1, "between the two" if SLOW_BARO else "follows"), abs(v[1][0] / v[0][0] - 1) < .03 and follows,
               "torque %.0f / %.0f Nm, value %.1f / %.1f kPa" % (v[0][0], v[1][0], v[0][1], v[1][1]))
 
@@ -169,10 +169,12 @@ if __name__ == "__main__":
     p.add_argument("--part", default="5007033", help="original from which the image was made")
     p.add_argument("--settle", type=int, default=30, help="steady points: weigh the fuel from this second on, reset while driving: compare the torque this long after it. The enrichment after a start fades with the passes of the main loop, so an image with a faster loop needs 250")
     p.add_argument("--slow-baro", action="store_true", help="image with FUEL16 and a sensor for boost: its barometric value rises only at low engine speed and falls slowly, so that boost never changes it; while driving up or down only the torque has to agree")
+    p.add_argument("--scenario", metavar="LINE", default="", help='one more line for every scenario of the modified image, for example "0 wide5 1.5231": a wideband sensor on pin 7')
     p.add_argument("--only", help="groups: " + ",".join(GROUPS))
     k = p.parse_args()
     SETTLE, SLOW_BARO = k.settle, k.slow_baro
     one, two = Image(k.part, k.original), Image(k.part, k.image)
+    two.extra = k.scenario + "\n" if k.scenario else ""
     for name, f in GROUPS.items():
         if not k.only or name in k.only.split(","):
             f(one, two)

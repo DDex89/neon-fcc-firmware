@@ -68,6 +68,8 @@ One line per event: time in seconds, key, value. The run ends at `end`.
 | `tps` | accelerator, % |
 | `gear`, `grade` | 0-5; slope in % |
 | `fuel`, `fuelv` | tank, % (default 50); voltage of the fuel level sensor instead |
+| `wide5`, `wide0` | a wideband sensor instead of the downstream one: lambda at 5 V (0 = none, the default) and at 0 V (default 0.5). The voltage follows after 0.1 s of the sensor in steps of 1/12 s, as the output of an Innovate controller |
+| `widedelay`, `widev` | way of the exhaust gas to the wideband sensor, s (default 0.15); force its voltage, 0-5 V |
 | `egr` | exhaust gas that flows with the EGR valve open, as a share of MAP: 0 (default) or about 0.1 |
 | `purge` | fuel vapour through the purge solenoid as a share of the engine's fuel at full duty and idle vacuum: 0 (default) or about 0.15, for the purge monitor of 5269646 |
 | `catdead`, `o2lag`, `heaterfault` | 1: catalyst without effect; time constant of the upstream O2 sensor, s; dead heater, 1 upstream, 2 downstream, 3 both |

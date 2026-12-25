@@ -46,6 +46,10 @@ An option that others need is removed together with them (`--all`) or after them
 **[RISE16](rise16-option/README.md)** (needs SPARK16): extra fuel while the pressure rises above 104.6 kPa, over coolant temperature, never beyond the reserve of the injectors. Its values fit the simulated engine.
 <!-- /option rise16 -->
 
+<!-- option wide16 -->
+**[WIDE16](wide16-option/README.md)** (needs MAP16, lies on whatever is above it): wideband oxygen sensor on pin 7 instead of the downstream sensor, lambda in RAM for logs, fuel cut when the engine stays lean under boost.
+<!-- /option wide16 -->
+
 The stages below are the older line, for 5007033 only from stage 2 on.
 
 ## MAP16 — stage 1 (experimental, bench only)

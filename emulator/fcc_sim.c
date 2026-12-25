@@ -38,6 +38,7 @@ static u8 written[0x1000]; static int uninit_n; static u16 uninit_addr[64], unin
 static double in_key, in_starter, in_tps, in_gear, in_ac, in_amb = 20, in_baro = 100, in_knock, in_knockadv, in_brake, in_heat = 1, in_clutch, in_grade, in_speed = -1, in_o2mode, in_bat, in_rpm = -1, in_fault_cam, in_iso, in_tpsv = -1, in_mapv = -1, in_ectv = -1, in_iatv = -1, in_ambv = -1, in_fuel = 50, in_fuelv = -1, in_drvfault, in_linkfault, in_maph = -1, in_cruisev = -1, in_vss = 4971, in_ps, in_linkwait = 20, in_egr, in_purge, in_catdead, in_o2lag = 0.04, in_heaterfault, egr_kpa, o2temp[2];
 static double rpm, map_kpa = 100, ect = 20, iat = 20, vbat = 12.4, lambda_ = 1, o2v = 0.45, o2v2 = 0.45, speed_kmh, theta, run_s;
 static double o2_line[64]; static int o2_pos;
+static double in_wide0 = 0.5, in_wide5, in_widev = -1, in_widedelay = 0.15, wide_v;       /* wideband sensor instead of the downstream one: lambda at 0 and at 5 V */
 static double map_gain, map_offs;             /* -m: straight MAP sensor line, A/D counts per kPa and at 0 kPa, for images with a wider range */
 static u8 inv_map[256], inv_hot[256], inv_cold[256], inv_amb[256]; static int have_inv;
 static double inj_open_until[4]; static double fuel_us[4], fuel_last[4]; static int inj_n[4], inj_double[4], inj_total;
@@ -79,7 +80,7 @@ static u8 adc_in(int ch) {
             if (sel == 2) return clamp8((in_fuelv >= 0 ? in_fuelv : vbat / 14.1 * (3.25 - 0.026 * in_fuel)) * 51);   /* fuel level sensor, fed from the battery: empty = high */
             return 0;
     case 5: if (sel == 0) { if (in_iatv >= 0) return clamp8(in_iatv * 51); t = iat + 128; return (pin_a & 0x40) ? inv_cold[clamp8(t)] : inv_hot[clamp8(t)]; }
-            if (sel == 1) return clamp8((o2v2 + o2_load(1)) * 51);
+            if (sel == 1) return in_widev >= 0 ? clamp8(in_widev * 51) : in_wide5 > 0 ? clamp8(wide_v * 51) : clamp8((o2v2 + o2_load(1)) * 51);
             if (in_ambv >= 0) return clamp8(in_ambv * 51); return inv_amb[clamp8(in_amb + 128)];
     case 6: if (in_tpsv >= 0) return clamp8(in_tpsv * 51); return clamp8((0.72 + thr() / 100 * 3.5) * 51);
     default: if (in_cruisev >= 0) return clamp8(in_cruisev * 51); return 0xF8;                                                       /* cruise switches: no button */
@@ -356,7 +357,10 @@ static void plant(void) {
     iat += ((in_amb + (rpm > 300 ? 10 : 0)) - iat) * dt / 60;
     int fld = io[0] & 4; double vt = rpm > 500 ? (fld ? 16.5 : 12.6) : in_starter > 0.5 ? 10.4 : 12.4; vbat += (vt - vbat) * dt / (rpm > 500 ? 0.25 : 0.1); if (in_bat > 0) vbat = in_bat;
     /* O2 sensors: transport delay, then a first-order step */
-    static double acc; acc += dt; while (acc > 0.004) { acc -= 0.004; o2_pos = (o2_pos + 1) & 63; o2_line[o2_pos] = lambda_; }
+    static double acc; acc += dt; while (acc > 0.004) { acc -= 0.004; o2_pos = (o2_pos + 1) & 63; o2_line[o2_pos] = lambda_;
+        /* wideband: transport delay, the sensor 0.1 s, the controller sets its output twelve times a second, 0 to 5 V */
+        static double line[256], lw = 1; static int pos, tick; line[pos = (pos + 1) & 255] = lambda_; int back = (int)(in_widedelay * 250);
+        lw += (line[(pos - (back > 255 ? 255 : back)) & 255] - lw) * 0.04; if (++tick >= 21) { tick = 0; wide_v = in_wide5 > 0 ? 5 * (lw - in_wide0) / (in_wide5 - in_wide0) : 0; wide_v = wide_v < 0 ? 0 : wide_v > 5 ? 5 : wide_v; } }
     double lx = o2_line[(o2_pos - 28) & 63], hot = run_s > 15 ? 1 : run_s / 15, tgt = 0.45 - hot * 0.40 * tanh((lx - 1) * 70);
     if (in_o2mode == 1) tgt = 0.05; else if (in_o2mode == 2) tgt = 0.85; else if (in_o2mode == 3) tgt = 0.45;
     o2v += (tgt - o2v) * (1 - exp(-dt / in_o2lag)); o2v2 += (o2v - o2v2) * (1 - exp(-dt / (in_catdead > 0 ? 0.1 : 2.5)));
@@ -433,7 +437,7 @@ typedef struct { double t; char k[24]; double v; char s[500]; } Step;
 static Step *steps; static int n_steps;
 typedef struct { const char *n; double *p; } Var;
 static const Var vars[] = { {"key", &in_key}, {"starter", &in_starter}, {"tps", &in_tps}, {"gear", &in_gear}, {"clutch", &in_clutch}, {"ac", &in_ac}, {"ambient", &in_amb}, {"baro", &in_baro},
-    {"knock", &in_knock}, {"knockadv", &in_knockadv}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"edgegrid", &in_edgegrid}, {"noasd", &in_noasd}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"fuel", &in_fuel}, {"egr", &in_egr}, {"purge", &in_purge}, {"catdead", &in_catdead}, {"o2lag", &in_o2lag}, {"heaterfault", &in_heaterfault}, {"fuelv", &in_fuelv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
+    {"knock", &in_knock}, {"knockadv", &in_knockadv}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"edgegrid", &in_edgegrid}, {"noasd", &in_noasd}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"fuel", &in_fuel}, {"egr", &in_egr}, {"purge", &in_purge}, {"catdead", &in_catdead}, {"o2lag", &in_o2lag}, {"wide0", &in_wide0}, {"wide5", &in_wide5}, {"widev", &in_widev}, {"widedelay", &in_widedelay}, {"heaterfault", &in_heaterfault}, {"fuelv", &in_fuelv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
     {"coolant", &ect}, {"coilms", &coil_sat_ms}, {"injgain", &inj_gain}, {"injrail", &inj_rail}, {"map", &map_kpa}, {0, 0} };
 
 int main(int argc, char **argv) {

@@ -42,6 +42,8 @@ def simulator():
 
 
 class Image:
+    extra = ""                       # scenario lines for every run, for one image or for all
+
     def __init__(self, part, path=None):
         self.part = part
         self.base = next(b for b, ps in BASES.items() if part in ps)
@@ -83,7 +85,7 @@ class Image:
     def run(self, scenario, watch=(), step_ms=50, events=False, coverage=False, profile=False, trace=()):
         with tempfile.TemporaryDirectory() as d:
             f = lambda n: os.path.join(d, n)
-            open(f("s"), "w").write("\n".join(x.strip() for x in scenario.strip().splitlines()))
+            open(f("s"), "w").write("\n".join(x.strip() for x in (self.extra + scenario).strip().splitlines()))
             w = [(x.split(":") + ["1"])[:2] for x in watch]
             cmd = [simulator(), "-r", self.path, "-s", f("s"), "-t", f("t"), "-i", str(step_ms), "-d", f("d"),
                    "-a", ",".join("%x" % self.addr(a) for a in SIM_ADDR)]
