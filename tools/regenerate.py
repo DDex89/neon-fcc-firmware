@@ -84,7 +84,7 @@ def anchors(path):
 
 
 def links():
-    files = [f for p in ("*.md", "docs/en/*.md", "docs/ru/*.md", "emulator/*.md", "edited/*.md", "edited/*/*.md", "research/README.md", "roms/*.md", "enhanced/README.md", "enhanced/oem-*/*.md")
+    files = [f for p in ("*.md", "docs/en/*.md", "docs/ru/*.md", "emulator/*.md", "edited/*.md", "edited/*/*.md", "research/README.md", "roms/*.md", "enhanced/README.md", "enhanced/oem-*/*.md", "enhanced/map16-option/*.md")
              for f in glob.glob(os.path.join(ROOT, p))]
     seen, n = {}, 0
     for f in files:
