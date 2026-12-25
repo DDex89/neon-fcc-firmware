@@ -27,7 +27,7 @@ Both rows go over coolant temperature: a cold port holds more fuel and gives it 
 
 ## What it brings in the simulator
 
-Pressure from 95 to 180 kPa, 5007033. How much leaner than it should be at that pressure the mixture gets, at most:
+Pressure from 95 to 180 kPa, 5007033. How much leaner than it should be at that pressure the mixture gets, at most, not counting the first two engine cycles ([limits](#limits)):
 
 | | 0.2 s | 0.4 s | 0.8 s |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Calibrate it last, when `FUEL16VE` is right at standing pressure: too lean only 
 |---|---|
 | New machine code in the 68HC11 core against a model and against SPARK16, all 17 images, two sensors ([rise16_check.c](rise16_check.c)) | 4.6 million inputs per image, 0 differences. Up to 104.6 kPa the fuel is that of SPARK16; falling pressure never adds any |
 | Does this check notice errors? 15 deliberately broken images per part number | all noticed |
-| The whole controller, seven images from all code bases: 95 to 180 kPa within 0.2, 0.4 and 0.8 s, 2000 to 4500 rpm, 85 °C | leaner than it should be by at most 11 %, 3 % and 1 %; without the option 21 %, 11 % and 5 % |
+| The whole controller, seven images from all code bases: 95 to 180 kPa within 0.2, 0.4 and 0.8 s, 2000 to 4500 rpm, 85 °C | from the third engine cycle on leaner than it should be by at most 11 %, 3 % and 1 %; without the option 21 %, 11 % and 5 % |
 | The same at 20 °C | 22 %, 14 % and 10 %; without 47 %, 38 % and 30 % |
 | Too rich while the pressure rises | by at most 19 %, after a gear change 22 % |
 | Gear change, 180 to 50 kPa and back within 0.3 s | at most 1 % leaner, without the option 3 to 12 % |
