@@ -12,7 +12,7 @@ The order of the development steps is in the [project plan](docs/en/project.md#p
 - [ ] Open any `xdf/*.xdf` in TunerPro and see whether maps and axes read correctly. So far only checked by script. *(planned for the next days)*
 - [ ] **System clock of an SBEC3**, 16.000 or 16.78 MHz. Needs neither engine nor bench: ChryslerScanner on a car or a table with a 128 KiB SBEC3, key on, engine off, then `python3 tools/fcc_peek.py sbec3-clock --port COM5` for a minute. It only reads ([how it works](#sbec3-clock)).
 - [ ] **FCC on the table**, level A of the [test with a real controller](docs/en/bench_test.md#level-a-on-the-table): supply, scanner and two LEDs, no engine and no bench. Settles above all the order of the interrupts (`$15 $10 $3C`).
-- [ ] <!-- option wide16 -->**Does pin 7 pass 0 to 5 V?** Same table as above, a potentiometer and 1 kOhm, any chip: [three steps](enhanced/wide16-option/README.md#why-pin-7). Before a wideband sensor is connected.<!-- /option wide16 -->
+- [ ] <!-- option wide16 -->**Does pin 8 pass 0 to 5 V?** Same table as above, a potentiometer and 1 kOhm, any chip: [three steps](enhanced/wide16-option/README.md#first-does-pin-8-pass-5-v). Before a wideband sensor is connected. Pin 7 in the same go, for the [spare input](#next-on-our-side).<!-- /option wide16 -->
 
 ### Parked
 
@@ -32,8 +32,8 @@ Not possible at present, not to be asked again until the condition is met.
 - [x] <!-- option spark16 -->Step 5, third function: [SPARK16 option](enhanced/spark16-option/README.md), spark and knock retard above 104.6 kPa. Simulator only. Its values are a start for the calibration, so the fuel cut at 111.6 kPa stays.<!-- /option spark16 -->
 - [x] <!-- option fuel16 -->Step 5: boost no longer raises the stored barometric pressure ([FUEL16](enhanced/fuel16-option/README.md), 25 December 2026).<!-- /option fuel16 -->
 - [x] <!-- option rise16 -->Step 5, fourth function: [RISE16 option](enhanced/rise16-option/README.md), extra fuel while the pressure rises above 104.6 kPa. Simulator only; its values fit the simulated engine.<!-- /option rise16 -->
-- [x] <!-- option wide16 -->Step 5, fifth function: [WIDE16 option](enhanced/wide16-option/README.md), wideband oxygen sensor on pin 7: lambda in RAM, fuel cut when the engine runs lean under boost. Simulator only.<!-- /option wide16 -->
-- [ ] <!-- option fuel16 -->A second pressure sensor for the air outside: under boost the MAP sensor cannot see it, on a long climb the stored value is wrong. Two selections of the analog input AN4 are read and never used ([I/O map](docs/en/io_map.md)); to find out on the board: where they end.<!-- /option fuel16 -->
+- [x] <!-- option wide16 -->Step 5, fifth function: [WIDE16 option](enhanced/wide16-option/README.md), one wideband oxygen sensor (Innovate LC-1, LC-2) on pin 8 instead of the upstream sensor: closed loop, lambda in RAM, fuel cut when the engine stays lean under boost. Simulator only.<!-- /option wide16 -->
+- [ ] **Pressure sensor for the air outside on pin 7** (decided by Dmitry, 25 December 2026), the input of the downstream oxygen sensor, in a car without that sensor. The original converts it once per pass of the main loop, 5/255 V per count ([I/O map](docs/en/io_map.md)). Under boost the MAP sensor cannot see the air outside; on a long climb the stored value is wrong. As an option of its own.
 - [ ] Driveline shock retard ([finding 17](docs/en/stock_findings.md)): one wrong byte in 11 images. Not repaired because the calibration was tuned with it; as a separate option only if Dmitry wants it.
 - [ ] Spark time from the high byte of the period ([finding 18](docs/en/stock_findings.md#18-spark-time-from-the-high-byte-of-the-period)): in all 17 images the spark comes a little earlier than calculated at high speed. Not repaired for the same reason.<!-- option spark16 --> SPARK16 calculates it exactly above 104.6 kPa, where it matters.<!-- /option spark16 -->
 

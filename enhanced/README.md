@@ -47,7 +47,7 @@ An option that others need is removed together with them (`--all`) or after them
 <!-- /option rise16 -->
 
 <!-- option wide16 -->
-**[WIDE16](wide16-option/README.md)** (needs MAP16, lies on whatever is above it): wideband oxygen sensor on pin 7 instead of the downstream sensor, lambda in RAM for logs, fuel cut when the engine stays lean under boost.
+**[WIDE16](wide16-option/README.md)** (needs MAP16, lies on whatever is above it): one wideband oxygen sensor on pin 8 instead of the upstream sensor, for closed loop, lambda in RAM for logs, fuel cut when the engine stays lean under boost. As a variant on pin 7.
 <!-- /option wide16 -->
 
 The stages below are the older line, for 5007033 only from stage 2 on.
