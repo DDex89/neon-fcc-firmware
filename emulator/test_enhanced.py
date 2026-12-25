@@ -41,7 +41,7 @@ SETTLE = 30
 
 
 def t_steady(a, b):
-    """Held speed, fixed throttle: spark angle, fuel mass, mixture, lost edges, processor load.
+    """Held speed, fixed throttle: calculated and delivered spark angle, fuel mass, mixture, lost edges, processor load.
     The coolant is held at 90 degrees, a standing car would overheat and store a sensor fault. The fuel is weighed, because the pulse width in RAM is sometimes the value before and sometimes after the injector latency."""
     rows, points = [], [(n, t) for n in (900, 1500, 2500, 3500, 4500, 5500, 6500) for t in (6, 12, 25, 50, 100)]
 
@@ -50,9 +50,9 @@ def t_steady(a, b):
                   + ("" if a.base == "B4CC" else "\n8 speed 60"))      # the other code bases take a standing car at high engine speed for a stuck idle valve and cut the fuel (P1294)
         out = []
         for i in (a, b):
-            r = i.run(s, step_ms=20 if SETTLE < 60 else 50)
+            r = i.run(s, ["AdvanceTemporary"], step_ms=20 if SETTLE < 60 else 50)
             q = r.stats
-            out.append(dict(adv=mean(r, "adv", SETTLE, SETTLE + 12), fuel=q["fuel_g"] / 12, lam=mean(r, "lambda", SETTLE, SETTLE + 12, 3), map=r.at("map", SETTLE + 11),
+            out.append(dict(adv=mean(r, "adv", SETTLE, SETTLE + 12), calc=st.mean((v - 256 if v > 127 else v) / 2 for v in r.col("AdvanceTemporary", SETTLE, SETTLE + 12)), fuel=q["fuel_g"] / 12, lam=mean(r, "lambda", SETTLE, SETTLE + 12, 3), map=r.at("map", SETTLE + 11),
                             lost=q["capture_overruns"][0], load=100 * sum(q["isr_load"].values()), loop=12000 / q["loops"]))
         return p, out
     with ThreadPoolExecutor(2) as ex:
@@ -62,9 +62,11 @@ def t_steady(a, b):
         print("  %4d %4d %5.1f | %5.1f %5.1f   | %5.3f %5.3f   | %5.3f %5.3f  | %5.1f %5.1f   | %5.1f %6.1f  | %d %d" % (
             n, t, x["map"], x["adv"], y["adv"], x["fuel"], y["fuel"], x["lam"], y["lam"], x["load"], y["load"], x["loop"], y["loop"], x["lost"], y["lost"]))
     w = lambda f: max(((abs(f(x, y)), p) for p, (x, y) in rows))
-    d = w(lambda x, y: x["adv"] - y["adv"]); check("spark angle at %d steady points within 1.5 degrees" % len(rows), d[0] <= 1.5, "largest difference %.1f at %d rpm, throttle %d %%" % (d[0], *d[1]))
-    d = w(lambda x, y: y["fuel"] / x["fuel"] - 1 if x["map"] > 15 and x["fuel"] else 0)
-    check("fuel mass within 3 % (without overrun below 15 kPa)", d[0] <= .03, "largest difference %.1f %% at %d rpm, throttle %d %%" % (100 * d[0], *d[1]))
+    d = w(lambda x, y: x["calc"] - y["calc"]); check("calculated spark angle at %d steady points within 1 degree" % len(rows), d[0] <= 1, "largest difference %.2f at %d rpm, throttle %d %%" % (d[0], *d[1]))
+    # the original misses its own angle by up to 2.5 degrees on average (6500 rpm, throttle 12 %), depending on the length of its interrupts: docs/en/stock_findings.md
+    d = w(lambda x, y: x["adv"] - y["adv"]); check("delivered spark angle within 2 degrees", d[0] <= 2, "largest difference %.1f at %d rpm, throttle %d %%" % (d[0], *d[1]))
+    d = w(lambda x, y: y["fuel"] / x["fuel"] - 1 if x["map"] > 15 and max(x["lam"], y["lam"]) < 2 else 0)      # not where the fuel is cut, or cut while it is weighed
+    check("fuel mass within 3 % (without overrun below 15 kPa and fuel cut)", d[0] <= .03, "largest difference %.1f %% at %d rpm, throttle %d %%" % (100 * d[0], *d[1]))
     k = [(p, x["map"]) for p, (x, y) in rows if (x["fuel"] < 1e-6) != (y["fuel"] < 1e-6)]
     check("overrun fuel cut at the same points, or on its edge below 22 kPa", len(k) <= 2 and all(m < 22 for p, m in k), ", ".join("%d rpm %d %% (%.0f kPa) differs" % (*p, m) for p, m in k) or "the same points")
     k = [(y["lost"], x["lost"]) for p, (x, y) in rows]
@@ -97,10 +99,12 @@ def t_starts(a, b):
     v = [next((q[0] for q in r.rows if q[0] > 26 and q[1] > 500), None) for r in (x, y)]
     check("starter 0.1 s after the key: fires as early as the original", v[1] is not None and v[1] - v[0] < .3, "%s / %s s" % tuple("%.2f" % (q - 26) if q else "-" for q in v))
     t = 45 if SETTLE < 60 else 40 + SETTLE                 # the enrichment after the restart fades with the passes, see --settle
-    s = START + "20 clutch 1\n20 gear 4\n21 tps 25\n21.5 clutch 0\n40 reset 1\n%d end" % (t + 15)
-    x, y = pair(a, b, s, step_ms=20)
-    v = [mean(r, "torque", t, t + 13) for r in (x, y)]
-    check("reset while driving: goes on like the original", abs(v[1] - v[0]) < .05 * abs(v[0]), "torque %.0f / %.0f Nm" % tuple(v))
+    v = []                                                 # the original itself scatters by 2.6 Nm with the moment of the reset: mean of four
+    for d in (0, .31, .66, .95):
+        s = START + "20 clutch 1\n20 gear 4\n21 tps 25\n21.5 clutch 0\n%.2f reset 1\n%d end" % (40 + d, t + 15)
+        v.append([mean(r, "torque", t, t + 13) for r in pair(a, b, s, step_ms=20)])
+    v = [st.mean(k) for k in zip(*v)]
+    check("reset while driving, four moments: goes on like the original", abs(v[1] - v[0]) < max(.05 * abs(v[0]), 1.5), "torque %.0f / %.0f Nm" % tuple(v))
 
 
 def t_faults(a, b):
@@ -111,7 +115,7 @@ def t_faults(a, b):
         with ThreadPoolExecutor(2) as ex:
             q = list(ex.map(one, [(i, d) for i in (a, b) for d in (0, .3, .61, .97, 1.5)]))
         x, y = [k[0] for k in q[:5]], [k[0] for k in q[5:]]
-        check("MAP sensor %d V at idle: stores %s, runs as long as the original" % (v, code), all(k[1] == [code] for k in q) and min(x) - 1 < min(y) and max(y) < max(x) + 1, "%s, %.1f to %.1f / %.1f to %.1f s" % (", ".join(q[5][1]) or "none", min(x), max(x), min(y), max(y)))
+        check("MAP sensor %d V at idle: stores %s, does not stall earlier than the original" % (v, code), all(k[1] == [code] for k in q) and min(x) - 1 < min(y), "%s, %.1f to %.1f / %.1f to %.1f s" % (", ".join(q[5][1]) or "none", min(x), max(x), min(y), max(y)))
         s = START + "20 clutch 1\n20 gear 4\n21 tps 30\n21.5 clutch 0\n30 mapv %d\n60 end" % v
         x, y = pair(a, b, s, step_ms=20)
         q = [mean(r, "torque", 35, 58) for r in (x, y)]

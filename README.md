@@ -126,7 +126,7 @@ To improve a description, edit `annotations/` and run `python tools/regenerate.p
 2. An [OEM Bugfix](enhanced/oem-bugfix/README.md) build: only corrections of the [errors found](docs/en/stock_findings.md). **Done, December 2026,** for all 17 images, checked in the simulator only.
 3. Gain processor time, there is almost none left at 6000 rpm. **Done, December 2026:** [OEM Fast](enhanced/oem-fast/README.md), same results, main loop 20 instead of 35 ms at 6000 rpm, checked in the simulator only.
 4. Test with a real controller. **Prepared, December 2026:** [what to measure, with what, and the expected values](docs/en/bench_test.md); the first level needs only a supply and a scan tool.
-5. Enhanced functions one by one: 16-bit MAP, wider maps, wideband input, logging.
+5. Enhanced functions one by one, each an option that can be switched off and removed: 16-bit MAP, wider maps, wideband input, logging. **Begun, December 2026:** [MAP16 option](enhanced/map16-option/README.md), checked in the simulator only.
 
 Details and reasons: [project page](docs/en/project.md). Open items, also those that wait for a dump or a measurement: [TODO.md](TODO.md).
 

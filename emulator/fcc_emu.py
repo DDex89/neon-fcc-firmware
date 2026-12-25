@@ -57,6 +57,10 @@ class Image:
 
     def map_line(self):
         """Enhanced images convert MAP with a slope and an offset in the ROM: the matching sensor as A/D counts per kPa and at 0 kPa."""
+        b = self.rom[0xDA20 - 0x1200:0xDA30 - 0x1200]
+        if b[:6] == b"MAP16\x01":                       # option of enhanced/map16-option: switch, slope Q8, offset Q8 + 32768
+            slope, offset = int.from_bytes(b[7:9], "big"), int.from_bytes(b[9:11], "big") - 32768
+            return (256 / 105 * 256 / slope, -offset / slope) if b[6] and (slope, offset) != (244, 5596) else None
         m = re.search(rb"\x3C\x36\xF6(..)\x3D\xF3(..)\x37\x36\xB6..\x89\x00\x36\x30", self.rom, re.S)     # start of EnhancedMapConvert16
         if self.base != "B4CC" or not m:
             return None

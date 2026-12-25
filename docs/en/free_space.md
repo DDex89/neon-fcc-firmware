@@ -11,7 +11,7 @@ below was also checked against the index bases the code loads.
 | Region | Size | Contents now | Notes |
 |---|---|---|---|
 | $B4CD-$B5FF | 307 bytes | $FF after the last routine of code part 1 (`RescaleEngineRPM_MM`) | B4F3: $B4F4-$B5FF (268), B4C2: $B4C3-$B5FF (317), B559: $B55A-$B5FF (166). Counted by the checksum. [code] |
-| $DA0C-$DFFF | 1,524 bytes | $FF between the end of the fault descriptor table area and the tables at $E000 | B559: $DA12-$DFFF (1,518). No code reference points into it; `ldx #$DDD0` in the cruise code is a constant (a divisor), not an address. Counted by the checksum. [code] |
+| $DA0C-$DFFF | 1,524 bytes | $FF between the end of the fault descriptor table area and the tables at $E000 | B559: $DA12-$DFFF (1,518). No code reference points into it; `ldx #$DDD0` in the cruise code is a constant (a divisor), not an address. Counted by the checksum. The [MAP16 option](../../enhanced/map16-option/README.md) uses $DA20-$DB17. [code] |
 | $FDDA-$FFA2 | 457 bytes | $FF after `VarRevLimit_Return`, before the copyright text | The same in all four code bases. $FF50 inside it is the spare byte that editors use to fix the checksum, so keep one byte for that. The [OEM Bugfix](../../enhanced/oem-bugfix/README.md) uses $FDDA-$FDEB, [OEM Fast](../../enhanced/oem-fast/README.md) $FDEC-$FEF4, Enhanced C4 other parts of the range. [code] |
 | $FFC0-$FFD5 | 22 bytes | $FF between the copyright text and the vectors | [code] |
 | Never called, B4CC only | 8.5 KB in 18 pieces | Code of the OBD-II monitors and the variable rev limit, which 5007033 and 5269718 contain but never call | Largest pieces: $9881-$9FDA (1,882 bytes), $2F58-$32E0 (905), $A337-$A676 (832), $ED24-$EFA9 (646), $A0DB-$A335 (603), $428A-$449E (533), $6180-$634E (463), $6A22-$6BC2 (417), $FC3B-$FDD9 (415). In B559, B4F3 and B4C2 this code runs. Enhanced C4 uses $9881-$9989 for faster arithmetic. [code] |
@@ -29,7 +29,7 @@ taken for code pointers. It holds the injector clear masks FE FD FB F7 FE FD
 |---|---|---|---|
 | $0220-$03FF | 480 bytes | No direct access in normal running | `DrbRamBuffer` ($021C) is the DRB RAM-program download buffer; a download may fill it up to $0437. So this RAM is free while no DRB RAM program is loaded. In B559 the buffer starts at $021E, so the free part is $0222-$03FF. [code] |
 | $04C4-$04FF | 60 bytes | Stack | The reset code sets the stack pointer to $04FF; the deepest use seen in the [simulator](emulation_results.md) is 46 bytes ($04D2). Not free. [code] |
-| $0464-$0467 | 4 bytes | No direct access | |
+| $0464-$0467 | 4 bytes | No direct access | Cleared at reset. The [MAP16 option](../../enhanced/map16-option/README.md) keeps `MapPressure16` in $0464-$0465 |
 
 $000D-$0010, $0012-$0018 and $002A-$002D also have no direct access, but they are in use: the first two are cells of the
 adaptive fuel memory (read through `ldx #$0D`), the last four are the learned start duty of the cruise control and its

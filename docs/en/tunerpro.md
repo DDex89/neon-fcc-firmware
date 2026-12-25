@@ -16,7 +16,7 @@
    python tools/fixcal.py edited.bin fixed.bin
    ```
 
-   It lists every change with old and new value, makes the slopes of the curves, writes the checksum and refuses an image with damage.
+   It lists every change with old and new value, makes the slopes of the curves, writes the checksum and refuses an image with damage. If the edit started from one of our builds instead of the original, name that image: `--against build/oem-fast/5007033-OEM-FAST.bin`; otherwise its new code counts as damage.
 4. Try it: `python emulator/test_stock.py --image 5007033=fixed.bin` runs the checks of the original (45 to 49, depending on the image; one to five minutes), `python emulator/compare_cal.py 5007033 new=5007033:fixed.bin` shows spark, mixture, EGR and knock
    retard next to the original.
 5. Program `fixed.bin`.

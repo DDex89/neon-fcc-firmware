@@ -4,9 +4,10 @@
     python3 tools/fixcal.py edited.bin                 # check only, nothing is written
     python3 tools/fixcal.py edited.bin fixed.bin       # make the slopes and the checksum, check, write fixed.bin
     python3 tools/fixcal.py edited.bin fixed.bin --part 5007033     # when the part number in the image was changed
+    python3 tools/fixcal.py edited.bin fixed.bin --against build/oem-fast/5007033-OEM-FAST.bin     # edited on one of our builds instead of the original
 
 What it does:
-  1. finds the original by the part number and lists every difference by name, old and new value;
+  1. finds the original by the part number (or takes the image given with --against) and lists every difference by name, old and new value;
   2. makes the slopes of all changed curve points again. TunerPro changes only x and y, but the controller uses the stored slope;
      untouched curves stay byte for byte, the staircase curves of the idle control keep slope 0;
   3. writes the checksum correction byte $FF50, so that the 8-bit sum of $1200-$B5FF and $B800-$FFFF is the byte at $B805.
@@ -34,10 +35,20 @@ def show(unit, v):
     return "%d" % v + (" = " + s if s else "")
 
 
+MAP16 = (0xDA20, b"MAP16\x01", (("switch", 6, 1), ("slope", 7, 2), ("offset", 9, 2), ("end of range", 11, 2), ("fuel cut", 13, 2)))   # block of enhanced/map16-option
+
+
 def finish(c, stock):
     """Makes the slopes of c again where points differ from stock. Returns (changes, errors, number of slopes made)."""
     changes, errors, made = [], [], 0
     covered = set()
+    a, sign, items = MAP16
+    if all(bytes(x.data[a - START:a - START + 6]) == sign for x in (c, stock)):
+        for name, o, n in items:
+            u, v = (int.from_bytes(x.data[a + o - START:a + o + n - START], "big") for x in (stock, c))
+            covered.update(range(a + o, a + o + n))
+            if u != v:
+                changes.append("MAP16 option, %s: %d   was %d" % (name, v, u))
     for i in c.items:
         rng = range(i.addr, i.addr + (i.size if i.unit in ("2d", "3d", "list", "step") or i.size < i.bytes else i.bytes))
         covered.update(rng)
@@ -110,12 +121,13 @@ def finish(c, stock):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("image"), ap.add_argument("out", nargs="?"), ap.add_argument("--part"), ap.add_argument("--force", action="store_true")
+    ap.add_argument("--against", help="image the edit started from, when it was not the original")
     a = ap.parse_args()
     c = Cal(open(a.image, "rb").read(), a.part)
-    stock = Cal.stock(c.part)
+    stock = Cal(open(a.against, "rb").read(), c.part) if a.against else Cal.stock(c.part)
     ok = c.checksum() == c.b(TARGET)
     changes, errors, made = finish(c, stock)
-    print("%s, base %s%s: %d items differ from the original" % (c.part, c.base, ", name in the image: " + c.tag if c.tag else "", len(changes)))
+    print("%s, base %s%s: %d items differ from %s" % (c.part, c.base, ", name in the image: " + c.tag if c.tag else "", len(changes), os.path.basename(a.against) if a.against else "the original"))
     for x in changes:
         print("  " + x)
     if c.checksum() != c.b(TARGET):

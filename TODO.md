@@ -26,6 +26,9 @@ Not possible at present, not to be asked again until the condition is met.
 - [x] "OEM Bugfix" build: step 2 of the plan, [done](enhanced/oem-bugfix/README.md) for all 17 images, simulator only.
 - [x] Processor time: step 3, [done](enhanced/oem-fast/README.md) for all 17 images and, together with the repairs, for Enhanced C4. Simulator only.
 - [x] Preparation of the bench test (step 4): [scenarios with expected values](docs/en/bench_test.md) for all 17 images, original, OEM Bugfix and OEM Fast, and a [reading tool](tools/fcc_peek.py) that compares by itself.
+- [x] Step 5, first function: [MAP16 option](enhanced/map16-option/README.md) on OEM Fast for all 17 images, with switch and removal. Simulator only.
+- [ ] **OEM Fast, monitors that count passes:** in 5269709 and 5269646 a working EGR valve can be reported as faulty (P0401) in the simulator, because the test now lasts 2.5 instead of 3.0 s ([details](enhanced/oem-fast/README.md#monitors-that-count-passes)). Proposal: scale the two times in the calibration of the affected images. Changes OEM Fast, so only after Dmitry agrees. 5007033 is not concerned.
+- [ ] Step 5, next: base fuel above 104.6 kPa from `MapPressure16`, as a separate option with its own switch. Then spark, enrichment. Until all three are in, the fuel cut at 111.6 kPa stays.
 - [ ] Driveline shock retard ([finding 17](docs/en/stock_findings.md)): one wrong byte in 11 images. Not repaired because the calibration was tuned with it; as a separate option only if Dmitry wants it.
 
 ## For the bench project (ECU-Test-Bench)

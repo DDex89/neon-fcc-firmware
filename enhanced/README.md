@@ -18,6 +18,11 @@ include the C4 overlays. No engine approval.
 
 [oem-fast](oem-fast/README.md): OEM Bugfix plus table lookups, scaling and crank interrupt filters written more tightly, equality proven routine by routine. Main loop at 6000 rpm 20 instead of 35 ms. For all 17 originals, and as the top layer of C4. Base for all further extensions.
 
+## MAP16 option — the full pressure, with a way back
+
+[map16-option](map16-option/README.md): on top of OEM Fast, for all 17 originals. Manifold pressure up to 255 kPa in 16 bits, the MAP sensor in the calibration, an overboost fuel cut that works. Fuel and spark are unchanged, so it is no boost calibration. A switch byte returns to the original arithmetic, `--revert` to OEM Fast. First function
+of the new line; the stages below are the older one, for 5007033 only from stage 2 on.
+
 ## MAP16 — stage 1 (experimental, bench only)
 
 - Original conversion entry `$E8DF` is replaced in the Enhanced build, preserving its 11-byte footprint and all adjacent routine addresses.

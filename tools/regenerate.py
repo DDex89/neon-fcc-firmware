@@ -52,6 +52,8 @@ def enhanced(accept):
     py("enhanced/engine-test/rev-c4-experiment/build_atmospheric_experiment.py", "--out", "build/enhanced-c4", "--bench-only")
     py("enhanced/oem-bugfix/build_oem_bugfix.py")
     py("enhanced/oem-fast/build_oem_fast.py")
+    py("enhanced/map16-option/build_map16_option.py")
+    py("enhanced/map16-option/build_map16_option.py", "5007033", "--sensor", "0.5=0,4.5=250")      # the invented sensor of the tests
     py("enhanced/engine-test/rev-c4-experiment/build_fast_experiment.py", "--out", "build/enhanced-c4-fast", "--bench-only")
     new = {os.path.relpath(f, ROOT).replace(os.sep, "/"): hashlib.sha256(open(f, "rb").read()).hexdigest()
            for f in sorted(glob.glob(os.path.join(ROOT, "build", "enhanced-*", "**", "*.bin"), recursive=True) + glob.glob(os.path.join(ROOT, "build", "oem-*", "???????-OEM-*.bin"))) if os.path.getmtime(f) >= t}
