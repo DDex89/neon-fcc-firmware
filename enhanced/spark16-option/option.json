@@ -1,0 +1,8 @@
+{
+ "name": "spark16",
+ "title": "SPARK16 option",
+ "needs": ["map16", "fuel16"],
+ "build_folder": "build/oem-fast-spark16",
+ "build": [["build_spark16_option.py", "--sensor", "0.5=0,4.5=250"]],
+ "block": {"address": "DCB0", "signature": "535041524B313601", "items": [["switch", 8, 1], ["knock retard limit", 9, 1], ["knock signal limit", 10, 1], ["retard without signal", 11, 1], ["knock threshold", 15, 17], ["advance", 35, 119]]}
+}

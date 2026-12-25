@@ -6,7 +6,7 @@
 
 The original calculates fuel for 104.6 kPa at most. Under boost the pulse stays the same while the air grows: in the simulator lambda is 1.15 at 150 kPa and 1.54 at 180 kPa. This option lies on top of [MAP16](../map16-option/README.md) and calculates the fuel for the real pressure, for all 17 images.
 
-**It is not yet permission to drive with boost.** The spark is still that of 104.6 kPa, too early for boost. That is why the fuel cut of MAP16 stays at 111.6 kPa. The table for the mixture under boost is empty as well: it needs an engine and a wideband sensor.
+**It is not yet permission to drive with boost.** The spark is still that of 104.6 kPa, too early for boost<!-- option spark16 -->; that is the task of [SPARK16](../spark16-option/README.md)<!-- /option spark16 -->. That is why the fuel cut of MAP16 stays at 111.6 kPa. The table for the mixture under boost is empty as well: it needs an engine and a wideband sensor.
 
 Up to 104.6 kPa nothing changes: the same pulse as before for every pressure and speed.
 
@@ -70,11 +70,11 @@ The simulated engine breathes better with rising pressure than the formula assum
 
 ## Limits
 
-- **Spark** is that of 104.6 kPa. The next option.
+- **Spark** is that of 104.6 kPa.<!-- option spark16 --> [SPARK16](../spark16-option/README.md) changes that.<!-- /option spark16 -->
 - **Barometric pressure** is learned from the manifold pressure when that is higher. Under boost it therefore creeps up to 104.6 kPa. At sea level that means nothing; in the mountains some corrections are off after boost until the next start.
 - **Rising pressure**: the extra fuel for the wall of the intake port is calculated by the original up to 104.6 kPa only. In the simulator, 90 to 180 kPa within 0.6 s, the mixture stays rich; a real port may need more.
 - **Injectors**: with the calibration of 5007033 at full throttle those of the original reach 85 % at about 195 kPa at 3000 rpm, 160 kPa at 4000 rpm and 120 kPa at 5000 rpm. At 6000 rpm they are there without any boost. More than a little boost needs larger ones, and with them a smaller `DFPART` and their own dead time (`BATOFF`).
 
 ## Remove
 
-`python3 tools/remove_option.py fuel16`, then commit. MAP16 and everything below stay as they are ([how it works](../README.md#options)). In a controller: `FUEL16SW` = 0, or the chip from before.
+`python3 tools/remove_option.py fuel16<!-- option spark16 --> --all<!-- /option spark16 -->`, then commit. MAP16 and everything below stay as they are ([how it works](../README.md#options)). In a controller: `FUEL16SW` = 0, or the chip from before.

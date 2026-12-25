@@ -80,8 +80,9 @@ def t_pressure(a, b):
         s = order("0 baro %s\n" % p + START + "20 clutch 1\n20 gear 3\n21 tps 30\n21.5 clutch 0\n28 tps 100\n38 end")
         x, y = pair(a, b, s, ["BaroPressure"], step_ms=20)
         v = [(r.at("rpm", 19), mean(r, "torque", 30, 37), mean(r, "adv", 30, 37)) for r in (x, y)]
-        check("air pressure %.1f kPa (%s): idles, full-throttle torque within 3 %%, spark within 1 degree" % (p, where),
-              v[1][0] > 700 and abs(v[1][1] / v[0][1] - 1) < .03 and abs(v[1][2] - v[0][2]) < 1, "torque %.0f / %.0f Nm, spark %.1f / %.1f" % (v[0][1], v[1][1], v[0][2], v[1][2]))
+        late = 1.5 if p > 104.6 else 1                 # above the range of the original an image may have less spark, as it should under boost
+        check("air pressure %.1f kPa (%s): idles, full-throttle torque within 3 %%, spark at most 1 degree earlier, %g later" % (p, where, late),
+              v[1][0] > 700 and abs(v[1][1] / v[0][1] - 1) < .03 and -late < v[1][2] - v[0][2] < 1, "torque %.0f / %.0f Nm, spark %.1f / %.1f" % (v[0][1], v[1][1], v[0][2], v[1][2]))
     for name, p0, p1 in (("descent", 85, 100), ("climb", 100, 85)):
         s = order("0 baro %d\n" % p0 + START + "".join("%d baro %.2f\n" % (20 + k, p0 + (p1 - p0) * k / 60) for k in range(61)) + "12 clutch 1\n12 gear 4\n13 tps 25\n13.5 clutch 0\n90 tps 100\n100 end")
         x, y = pair(a, b, s, ["BaroPressure"], step_ms=20)

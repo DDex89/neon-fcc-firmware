@@ -28,8 +28,10 @@ Not possible at present, not to be asked again until the condition is met.
 - [x] Preparation of the bench test (step 4): [scenarios with expected values](docs/en/bench_test.md) for all 17 images, original, OEM Bugfix and OEM Fast, and a [reading tool](tools/fcc_peek.py) that compares by itself.
 - [x] <!-- option map16 -->Step 5, first function: [MAP16 option](enhanced/map16-option/README.md) on OEM Fast for all 17 images: the pressure itself. Simulator only.<!-- /option map16 -->
 - [x] <!-- option fuel16 -->Step 5, second function: [FUEL16 option](enhanced/fuel16-option/README.md), fuel above 104.6 kPa. Simulator only.<!-- /option fuel16 -->
-- [ ] <!-- option fuel16 -->Step 5, next: spark above 104.6 kPa as a separate option, with knock retard for boost. Until it is in, the fuel cut at 111.6 kPa stays. After it: barometric pressure under boost, extra fuel while the pressure rises.<!-- /option fuel16 -->
+- [x] <!-- option spark16 -->Step 5, third function: [SPARK16 option](enhanced/spark16-option/README.md), spark and knock retard above 104.6 kPa. Simulator only. Its values are a start for the calibration, so the fuel cut at 111.6 kPa stays.<!-- /option spark16 -->
+- [ ] <!-- option fuel16 -->Step 5, next: barometric pressure under boost, extra fuel while the pressure rises.<!-- /option fuel16 -->
 - [ ] Driveline shock retard ([finding 17](docs/en/stock_findings.md)): one wrong byte in 11 images. Not repaired because the calibration was tuned with it; as a separate option only if Dmitry wants it.
+- [ ] Spark time from the high byte of the period ([finding 18](docs/en/stock_findings.md#18-spark-time-from-the-high-byte-of-the-period)): in all 17 images the spark comes a little earlier than calculated at high speed. Not repaired for the same reason.<!-- option spark16 --> SPARK16 calculates it exactly above 104.6 kPa, where it matters.<!-- /option spark16 -->
 
 ## For the bench project (ECU-Test-Bench)
 
@@ -41,6 +43,7 @@ Found here, to be carried over there; nothing in neon-sbec3-firmware was changed
 
 - [x] The errors that [OEM Bugfix](enhanced/oem-bugfix/README.md) repairs, checked there on 24 December 2026 ([result](https://github.com/DDex89/neon-sbec3-firmware/blob/main/docs/en/fcc-bugfix-crosscheck.md)): the lost step of knock retard is in all images, the freeze frame error in part of them, the others are not there.
 - [ ] Still open from that list: the map of the retard against driveline shock ([finding 17](docs/en/stock_findings.md)), found later. Does `SurgeControl` use both rows of its maps?
+- [ ] Does the crank interrupt there exchange the period and the factor when it sets the spark again ([finding 18](docs/en/stock_findings.md#18-spark-time-from-the-high-byte-of-the-period))?
 - [ ] The faster table lookups, scaling and filters of [OEM Fast](enhanced/oem-fast/README.md) may fit there too: same arithmetic, and the checker `emulator/equal_check.c` works for any HC11 routine.
 
 <a id="sbec3-clock"></a>

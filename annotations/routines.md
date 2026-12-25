@@ -206,7 +206,7 @@ Crank event phase 0, 69 degrees BTDC: start of a cylinder group. [reviewed]
 Crank event phase 1, 49 degrees BTDC: corrects the spark time and starts injections. [reviewed]
 
 Repeats the spark calculation with the time of the last 20 degrees (49 degrees - advance) x 8 / 256 of that time, so a change of speed
-is followed, and handles the case that the compare time has passed or that the coil has to be switched directly. A 20 degree
+is followed (of eight times that time only the high byte enters, up to 12 % too short: finding 18), and handles the case that the compare time has passed or that the coil has to be switched directly. A 20 degree
 time above 10.2 ms sets the direct mode. Without cam signal it also checks that the wide slot is where it should be.
 The part from $7F35 on is common to phases 0, 1 and 2: the injection timing code (InjTimingCode) and CrankEventCounter are compared with the
 table at $822D; the cylinder whose turn it is gets its pulse. $CD marks cylinders already served, $CE those served by the early
@@ -216,7 +216,7 @@ all cylinders (StartInjectionStep).
 ## 8275 CrankInterrupt_HandleCamSensorRisingEdgeB
 Crank event phase 2, 29 degrees BTDC: last correction of the spark time, start-to-run decision, injections. [reviewed]
 
-Same spark calculation as phase 1 with 29 degrees. Then the marks in $CD of the cylinder that has finished are cleared (table $826D).
+Same spark calculation as phase 1 with 29 degrees. Here too only the high byte of the period enters (finding 18). Then the marks in $CD of the cylinder that has finished are cleared (table $826D).
 When the crank period falls below LBD72 while the engine counts as stopped ($71 bit 7), the engine is running from now on:
 run time = 0, the idle feedback delay is loaded from LC582, and ARSUB2 is taken from the learned knock retard. A period above LBD73 sets
 the stopped state again. Continues at $7F35 with the injections.

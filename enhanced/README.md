@@ -38,6 +38,10 @@ An option that others need is removed together with them (`--all`) or after them
 **[FUEL16](fuel16-option/README.md)** (needs MAP16): fuel above 104.6 kPa with a table of its own, the lower pressure across the injector and a cut at the limit of the injectors.
 <!-- /option fuel16 -->
 
+<!-- option spark16 -->
+**[SPARK16](spark16-option/README.md)** (needs FUEL16): spark above 104.6 kPa with a table of its own, knock retard for boost in all images, the coils fire at the calculated angle. Careful starting values, not a calibration.
+<!-- /option spark16 -->
+
 The stages below are the older line, for 5007033 only from stage 2 on.
 
 ## MAP16 — stage 1 (experimental, bench only)

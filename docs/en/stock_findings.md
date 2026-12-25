@@ -29,6 +29,7 @@ sequence was executed on both sides, **[car]** seen on hardware. Nothing on this
 | 15 | A nearly empty tank switches off all OBD-II monitors | B559, B4F3, B4C2 | Intended by OBD-II; matters for test benches and engine swaps without the sensor | know it |
 | 16 | OBD-II request for stored codes (service `$03`) spoils a register of the 1.9 ms tick | all | For one tick per answer the I/O device is not served | repaired |
 | 17 | Retard against driveline shock takes the map value of the lower gear row instead of the interpolated one | effect in 11 images | Slightly more retard between two gear ratios when the throttle is opened suddenly | low, one byte |
+| 18 | At the second and third crank edge the spark is set with the high byte of the period only | all | Spark a little earlier than calculated, on average 0.7° at full throttle, up to 3.7° when it is late | low; matters for boost |
 
 ## 1. No knock control in the two racing images
 
@@ -189,6 +190,21 @@ retard itself into A as well. The product is formed with what the routine happen
 So the retard changes in steps from gear row to gear row and is larger in between, at most by the difference of two rows. The map is all zero in 4874156, 4874158, 4874159, 5269712 and 5269738 and has equal rows in 4874165; the other 11 images are affected. It is not repaired
 in OEM Bugfix, because the values of the map were chosen by driving with this error.
 
+## 18. Spark time from the high byte of the period
+
+The crank interrupt sets the spark time at the edge 69° before top dead center and calculates it again at 49° and 29°, from the time that the last 20° took. It needs `time for 160° x share of 160° / 256` and has a routine for that, `ScaleYbyA`: 16 bits in Y, 8 bits in A. At `$7E1E` and `$829C`
+an `xgdy` exchanges the two before the call. So the share goes in with 16 bits and the time with its high byte only. That the share was rounded to 8 bits just before shows what was meant. The calculation at 69° does it right. [code; the same bytes in all 17 images]
+
+The time therefore comes out too short, never too long. By how much jumps with the speed: 8 % at 6000 rpm, 12 % just above 6510 rpm, almost nothing at 4000 and 6500 rpm, below 2000 rpm never more than 4 %. The spark comes earlier by that share of the angle that is still to go. For 25° at full throttle that is little, for a late spark a lot. [sim]
+
+| | Original | Without the two `xgdy` |
+|---|---|---|
+| Full throttle, 1000 to 7000 rpm, mean deviation from the calculated angle: 5007033, 5269709, 4874162 | 0.7°, 0.8°, 0.7° | 0.2°, 0.3°, 0.3° |
+| 5007033 with 9° in the whole map, 6000 rpm | 3.4° too early | 1.1° |
+| 5007033 with -3° in the whole map, 6750 rpm | 3.7° too early | 0.7° |
+
+It is not repaired in OEM Bugfix: the maps were chosen on engines with this error, and the exact time would give a slightly later spark at high speed everywhere.<!-- option spark16 --> The [SPARK16 option](../../enhanced/spark16-option/README.md) calculates exactly above 104.6 kPa, where the spark is late.<!-- /option spark16 -->
+
 ## Behaviour that looks like an error but is not
 
 | Observation | Explanation |
@@ -199,7 +215,7 @@ in OEM Bugfix, because the values of the map were chosen by driving with this er
 | Cold engine idles 20 to 40 rpm off the target for minutes, automatic images most | Dead band of the idle control, set by the calibration; up to 88 rpm in 4874159. The fine correction starts only at 66 °C coolant, in 5013113 never ([details](engine_control.md#how-exactly-the-idle-speed-is-held)). [code, sim] |
 | After a reset while driving (supply voltage gone for a moment) the factory images give no fuel until the pedal is released or the engine has slowed down, 12 to 22 s at constant pedal | The learned closed-throttle value is lost, and the start value `MTHRMX` is 1.8 V. A pedal below that counts as closed, so the overrun cut works. Releasing the pedal for a second ends it. 5269718 and 5007033 (1.04 V) and 5013113 go on at once. [code, sim] |
 | Service 4 of J1979 gives no answer with the engine running | Clearing faults is refused above 0 rpm. [code, sim] |
-| The spark jumps by a few degrees at high speed although the calculated angle stands still | The spark time is set at the first crank edge and calculated again at the second, in steps of 0.6°; if less than 64 us remain then, the coil is fired at once, too early. Which case occurs depends on how late the interrupt gets there. 5007033 from 1000 to 7000 rpm: median deviation 0.7° at full throttle, 95 % of the sparks within 2.4°, single ones 4.7°. [code; sim, `spark`] |
+| The spark jumps by a few degrees at high speed although the calculated angle stands still | The spark time is set at the first crank edge and calculated again at the second, in steps of 0.6° and with a rounding error ([finding 18](#18-spark-time-from-the-high-byte-of-the-period)); if less than 64 us remain then, the coil is fired at once, too early. Which case occurs depends on how late the interrupt gets there. 5007033 from 1000 to 7000 rpm: median deviation 0.7° at full throttle, 95 % of the sparks within 2.4°, single ones 4.7°. [code; sim, `spark`] |
 | 12° at the timing light although the map says otherwise | Basic timing mode, DRB `$21 $01`. It stays until `$21 $00` |
 | 5013113 shows a wrong vehicle speed in another car | It counts two edges per pulse of the speed sensor (CONFIG2 bit 5), for a sensor with 4 pulses per turn; other cars have 8. Its A/C request is active high, the cruise buttons have other voltages. [code, sim] |
 

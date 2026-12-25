@@ -105,7 +105,7 @@ python3 emulator/test_enhanced.py --part 5007033 --original build/oem-fast/50070
 
 ## What comes next
 
-<!-- option fuel16 -->Fuel above 104.6 kPa is the next option, [FUEL16](../fuel16-option/README.md).<!-- /option fuel16 --> For boost the spark maps and the knock retard have to follow as well, each as a further option. Until then `MAP16CUT` stays where it is.
+<!-- option fuel16 -->Fuel above 104.6 kPa is the next option, [FUEL16](../fuel16-option/README.md).<!-- /option fuel16 --> <!-- option spark16 -->Spark and knock retard above it: [SPARK16](../spark16-option/README.md).<!-- /option spark16 --> Until fuel and spark are calibrated for boost on a real engine, `MAP16CUT` stays where it is.
 
 The older [MAP16 stage](../docs/map16.md) and [Enhanced C4](../engine-test/rev-c4-experiment/README.md) contain a similar conversion, C4 for 5007033 only and together with all other stages. This option is new code; the errors found in C4 (fuel cut after a descent, no code for a failed
 sensor, conversion in every timer interrupt) were avoided from the beginning.

@@ -78,7 +78,8 @@ One line per event: time in seconds, key, value. The run ends at `end`.
 | `rpm`, `speed`, `maphold` | force engine speed, vehicle speed, MAP instead of the model |
 | `o2` | 1 sensor always lean, 2 always rich, 3 stuck in the middle |
 | `tpsv`, `mapv`, `ectv`, `iatv`, `ambv`, `cruisev` | force the sensor voltage, 0-5 V |
-| `knock` | knock sensor signal, A/D counts |
+| `knock` | knock sensor signal, A/D counts over the quiet signal of 20; -20 = no signal |
+| `knockadv` | the engine knocks when the spark comes earlier than this angle, the signal grows with the difference; 0 (default) = off |
 | `nocam` | 1: no camshaft signal |
 | `crankinv`, `caminv` | 1: crankshaft or camshaft signal inverted |
 | `pattern`, `edgegrid` | crank and cam signal of a generator from a file (`patterns/`), full path; its outputs change only every so many us |

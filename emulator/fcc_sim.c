@@ -35,7 +35,7 @@ static u64 bad_write[64]; static int n_bad; static u16 bad_addr[64], bad_pc[64];
 static u8 written[0x1000]; static int uninit_n; static u16 uninit_addr[64], uninit_pc[64];
 
 /* ---------------------------------------------------------------- scenario inputs and engine state */
-static double in_key, in_starter, in_tps, in_gear, in_ac, in_amb = 20, in_baro = 100, in_knock, in_brake, in_heat = 1, in_clutch, in_grade, in_speed = -1, in_o2mode, in_bat, in_rpm = -1, in_fault_cam, in_iso, in_tpsv = -1, in_mapv = -1, in_ectv = -1, in_iatv = -1, in_ambv = -1, in_fuel = 50, in_fuelv = -1, in_drvfault, in_linkfault, in_maph = -1, in_cruisev = -1, in_vss = 4971, in_ps, in_linkwait = 20, in_egr, in_purge, in_catdead, in_o2lag = 0.04, in_heaterfault, egr_kpa, o2temp[2];
+static double in_key, in_starter, in_tps, in_gear, in_ac, in_amb = 20, in_baro = 100, in_knock, in_knockadv, in_brake, in_heat = 1, in_clutch, in_grade, in_speed = -1, in_o2mode, in_bat, in_rpm = -1, in_fault_cam, in_iso, in_tpsv = -1, in_mapv = -1, in_ectv = -1, in_iatv = -1, in_ambv = -1, in_fuel = 50, in_fuelv = -1, in_drvfault, in_linkfault, in_maph = -1, in_cruisev = -1, in_vss = 4971, in_ps, in_linkwait = 20, in_egr, in_purge, in_catdead, in_o2lag = 0.04, in_heaterfault, egr_kpa, o2temp[2];
 static double rpm, map_kpa = 100, ect = 20, iat = 20, vbat = 12.4, lambda_ = 1, o2v = 0.45, o2v2 = 0.45, speed_kmh, theta, run_s;
 static double o2_line[64]; static int o2_pos;
 static double map_gain, map_offs;             /* -m: straight MAP sensor line, A/D counts per kPa and at 0 kPa, for images with a wider range */
@@ -74,7 +74,7 @@ static u8 adc_in(int ch) {
     case 0: if (in_mapv >= 0) return clamp8(in_mapv * 51); if (map_gain > 0) return clamp8((map_kpa + egr_kpa) * map_gain + map_offs); return inv_map[clamp8((map_kpa + egr_kpa) * 256 / 105)];
     case 1: return clamp8(vbat * 16);
     case 2: return clamp8((o2v + o2_load(0)) * 51);
-    case 3: return clamp8(20 + in_knock);
+    case 3: return clamp8(20 + in_knock + (in_knockadv > 0 && !isnan(adv_meas) && adv_meas > in_knockadv ? 60 + 15 * (adv_meas - in_knockadv) : 0));   /* knock grows with the spark beyond knockadv */
     case 4: if (sel == 0) { if (in_ectv >= 0) return clamp8(in_ectv * 51); t = ect + 128; return (io[0] & 0x80) ? inv_cold[clamp8(t)] : inv_hot[clamp8(t)]; }
             if (sel == 2) return clamp8((in_fuelv >= 0 ? in_fuelv : vbat / 14.1 * (3.25 - 0.026 * in_fuel)) * 51);   /* fuel level sensor, fed from the battery: empty = high */
             return 0;
@@ -433,7 +433,7 @@ typedef struct { double t; char k[24]; double v; char s[500]; } Step;
 static Step *steps; static int n_steps;
 typedef struct { const char *n; double *p; } Var;
 static const Var vars[] = { {"key", &in_key}, {"starter", &in_starter}, {"tps", &in_tps}, {"gear", &in_gear}, {"clutch", &in_clutch}, {"ac", &in_ac}, {"ambient", &in_amb}, {"baro", &in_baro},
-    {"knock", &in_knock}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"edgegrid", &in_edgegrid}, {"noasd", &in_noasd}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"fuel", &in_fuel}, {"egr", &in_egr}, {"purge", &in_purge}, {"catdead", &in_catdead}, {"o2lag", &in_o2lag}, {"heaterfault", &in_heaterfault}, {"fuelv", &in_fuelv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
+    {"knock", &in_knock}, {"knockadv", &in_knockadv}, {"brake", &in_brake}, {"heat", &in_heat}, {"grade", &in_grade}, {"speed", &in_speed}, {"o2", &in_o2mode}, {"battery", &in_bat}, {"rpm", &in_rpm}, {"nocam", &in_fault_cam}, {"iso", &in_iso}, {"rxgap", &rx_gap}, {"maphold", &in_maph}, {"cruisev", &in_cruisev}, {"vss", &in_vss}, {"crankinv", &in_crankinv}, {"caminv", &in_caminv}, {"edgegrid", &in_edgegrid}, {"noasd", &in_noasd}, {"linkwait", &in_linkwait}, {"tpsv", &in_tpsv}, {"mapv", &in_mapv}, {"ectv", &in_ectv}, {"iatv", &in_iatv}, {"ambv", &in_ambv}, {"fuel", &in_fuel}, {"egr", &in_egr}, {"purge", &in_purge}, {"catdead", &in_catdead}, {"o2lag", &in_o2lag}, {"heaterfault", &in_heaterfault}, {"fuelv", &in_fuelv}, {"driverfault", &in_drvfault}, {"linkfault", &in_linkfault},
     {"coolant", &ect}, {"coilms", &coil_sat_ms}, {"injgain", &inj_gain}, {"injrail", &inj_rail}, {"map", &map_kpa}, {0, 0} };
 
 int main(int argc, char **argv) {

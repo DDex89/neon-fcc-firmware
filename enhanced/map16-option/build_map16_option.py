@@ -186,7 +186,7 @@ def write_xdf(rom, part, path, more=None):
             (SLP, 2, "MAP16SLP MAP sensor: pressure per volt", "kPa/V", "X*%.9f" % k, 128 * k, 2047 * k, 3, "Slope of the sensor. After a change make the image again with --sensor: the limits of the sensor check are in A/D steps and depend on it."),
             (OFS, 2, "MAP16OFS MAP sensor: pressure at 0 V", "kPa", "(X-32768)*%.9f" % (COUNT / 256), -52.5, 52.49, 2, "Where the straight line of the sensor meets 0 V; may be negative."),
             (MAX, 2, "MAP16MAX MAP sensor: end of range", "kPa", "X*%.9f" % COUNT, 0, 255, 1, "Higher results are limited to this. 104.6 kPa with the original sensor."),
-            (CUT, 2, "MAP16CUT Fuel cut above this pressure", "kPa", "X*%.9f" % COUNT, 0, 255, 1, "Absolute pressure, without delay; stores code 45 if that is enabled (it is in images for another sensor). Fuel and spark are calculated for 104.6 kPa at most: do not raise it before an extension for boost is in.")):
+            (CUT, 2, "MAP16CUT Fuel cut above this pressure", "kPa", "X*%.9f" % COUNT, 0, 255, 1, "Absolute pressure, without delay; stores code 45 if that is enabled (it is in images for another sensor). Fuel and spark of the original end at 104.6 kPa: do not raise it before extensions for boost are in and calibrated on the engine.")):
         a = BLOCK + o
         e = X.element("XDFCONSTANT", name, text + " $%04X." % a, [cat], "0xC")
         SubElement(e, "EMBEDDEDDATA", mmedaddress="0x%X" % (a - 0x1200), mmedelementsizebits=str(8 * size), mmedtypeflags="0x00")
